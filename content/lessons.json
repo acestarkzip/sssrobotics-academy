@@ -1095,6 +1095,1151 @@
         "SRC-TR-ARCS"
       ],
       "questionIds": []
+    },
+    {
+      "id": "L-D3-01",
+      "domainId": "D3",
+      "objectiveIds": [
+        "3.1"
+      ],
+      "order": 15,
+      "title": "Modeling Workstreams with Layer Stacks",
+      "titleKo": "레이어 스택으로 워크스트림 모델링",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 30,
+      "prerequisiteLessonIds": [
+        "L-D2-06"
+      ],
+      "summaryEn": "Map each team's responsibilities (which paths it authors, its inputs and its outputs) before organizing layers. Then give each workstream its own sublayer, ordered by which contributions should win. Sublayers represent concurrent workstreams, not a history of edits.",
+      "keyPointsEn": [
+        "Start with responsibilities: who authors which prim paths and properties, what they consume and publish.",
+        "One sublayer per workstream (e.g. layout, animation, lighting, simulation setup).",
+        "Order sublayers so the contributions that must win are stronger (earlier in the list).",
+        "Do not add a sublayer per historical edit; version control handles history.",
+        "Clear ownership reduces overwrite conflicts and merge pain."
+      ],
+      "explanationKo": "워크스트림(workstream)은 '한 팀/역할이 책임지는 작업 흐름'입니다. 레이어 구조를 먼저 그리기보다, 각 팀이 무엇을 책임지는지부터 정리해야 합니다.\n\n1) 책임 정의: 어떤 팀이 어떤 프림 경로와 프로퍼티를 작성하는가? 무엇을 입력으로 받고 무엇을 출력(퍼블리시)하는가?\n2) 레이어 배치: 워크스트림마다 서브레이어를 하나씩 둡니다. 예: shot.usda의 subLayers = [sim_setup.usda, lighting.usda, layout.usda]\n3) 강도 순서: 충돌 시 이겨야 할 작업을 앞(더 강한 위치)에 둡니다.\n\n동시에 여러 팀이 각자 레이어에 작성하므로 서로의 파일을 덮어쓰지 않고 병렬 작업이 가능합니다.\n\n흔한 실수는 '수정할 때마다 서브레이어를 하나씩 추가'하는 것입니다. 이것은 워크스트림 구조와 버전 이력을 혼동한 것으로, 레이어가 수십 개로 늘어나 누가 무엇을 책임지는지 알 수 없게 됩니다. 이력은 Git이나 에셋 관리 시스템 같은 버전 관리 도구로 다룹니다.",
+      "keyTerms": [
+        {
+          "term": "Workstream",
+          "ko": "워크스트림",
+          "definitionKo": "한 팀/역할이 책임지는 작업 흐름."
+        },
+        {
+          "term": "Department layer",
+          "ko": "부서 레이어",
+          "definitionKo": "워크스트림별로 분리한 서브레이어."
+        },
+        {
+          "term": "Publish",
+          "ko": "퍼블리시",
+          "definitionKo": "다른 팀이 사용하도록 결과물을 공개·확정하는 행위."
+        }
+      ],
+      "codeExamples": [
+        {
+          "id": "CX-D3-01-a",
+          "language": "usda",
+          "title": "A shot assembled from workstream layers",
+          "code": "#usda 1.0\n(\n    doc = \"Pick-and-place cell: each workstream owns one sublayer\"\n    subLayers = [\n        @./workstreams/safety_review.usda@,\n        @./workstreams/sim_setup.usda@,\n        @./workstreams/lighting.usda@,\n        @./workstreams/layout.usda@\n    ]\n)\n",
+          "explanationKo": "안전 검토 결과가 가장 강하도록 맨 앞에 두었습니다. 레이어 이름은 '팀/역할' 기준이지 'edit_v1, edit_v2' 같은 이력 기준이 아닙니다."
+        },
+        {
+          "id": "CX-D3-01-b",
+          "language": "python",
+          "title": "Document workstream ownership",
+          "code": "WORKSTREAMS = {\n    \"layout\":        {\"authors\": [\"/Cell/*  (placement)\"], \"inputs\": [\"asset library\"], \"outputs\": [\"layout.usda\"]},\n    \"sim_setup\":     {\"authors\": [\"physics:* properties\", \"/Cell/PhysicsScene\"], \"inputs\": [\"layout.usda\"], \"outputs\": [\"sim_setup.usda\"]},\n    \"lighting\":      {\"authors\": [\"/Cell/Lights\"], \"inputs\": [\"layout.usda\"], \"outputs\": [\"lighting.usda\"]},\n    \"safety_review\": {\"authors\": [\"sss:maxSpeed overrides\"], \"inputs\": [\"all\"], \"outputs\": [\"safety_review.usda\"]},\n}\nfor name, w in WORKSTREAMS.items():\n    print(f\"{name:14s} authors={w['authors']} -> {w['outputs'][0]}\")\n",
+          "explanationKo": "레이어를 나누기 전에 이런 책임 표를 먼저 합의하면 충돌이 줄어듭니다."
+        }
+      ],
+      "roboticsUseCaseKo": {
+        "title": "로봇 시뮬레이션 팀 분업",
+        "description": "레이아웃 엔지니어, 물리 세팅 담당, 센서/인지 담당, 안전 검토자가 각자 레이어를 소유하면, 센서 위치 수정과 물리 파라미터 튜닝을 동시에 진행해도 서로의 작업을 덮어쓰지 않습니다."
+      },
+      "commonMistakesKo": [
+        "수정 이력마다 서브레이어를 추가함",
+        "책임 정의 없이 레이어부터 만듦",
+        "여러 팀이 하나의 레이어를 공동 편집함"
+      ],
+      "sourceIds": [
+        "R14",
+        "SRC-TR-ASSET-STRUCTURE"
+      ],
+      "questionIds": []
+    },
+    {
+      "id": "L-D3-02",
+      "domainId": "D3",
+      "objectiveIds": [
+        "3.2"
+      ],
+      "order": 16,
+      "title": "Workflow Diagrams",
+      "titleKo": "워크플로 다이어그램",
+      "difficulty": "Beginner",
+      "estimatedMinutes": 25,
+      "prerequisiteLessonIds": [
+        "L-D3-01"
+      ],
+      "summaryEn": "A useful workflow diagram shows producers, artifacts, consumers and checks, labels what data moves across each arrow, and names who owns each publication boundary. Data flow (who hands what to whom) is a different relationship from composition (which layer references which).",
+      "keyPointsEn": [
+        "Nodes: producers (teams/tools), artifacts (layers, packages), consumers, validation checks.",
+        "Edges: label what moves (geometry, materials, physics, units) and in which direction.",
+        "Mark publication boundaries and their owners.",
+        "A box labeled only with a format name (e.g. 'USD') does not tell who exports, who reviews, or what survives.",
+        "Keep data-flow diagrams separate from composition diagrams."
+      ],
+      "explanationKo": "워크플로 다이어그램은 데이터가 누구에게서 누구에게로, 어떤 형태로, 어떤 검사를 거쳐 이동하는지를 보여줍니다.\n\n좋은 다이어그램의 구성 요소:\n• 생산자(Producer): CAD 팀, 시뮬레이션 팀, 변환 툴 등\n• 산출물(Artifact): robot_asset.usd, cell_layout.usda, delivery.usdz 등\n• 소비자(Consumer): 시뮬레이터, 리뷰 툴, 고객사\n• 검사(Check): 에셋 검증(usdchecker 등), 단위·축 확인, 리뷰 승인\n• 화살표 라벨: 무엇이 이동하는가 (형상, 재질, 조인트, 단위)\n• 퍼블리시 경계와 소유자: 누가 이 산출물을 확정하고 책임지는가\n\n나쁜 예: 'CAD → [USD] → 시뮬레이터'. 'USD'라는 상자만으로는 누가 내보내는지, 누가 검토하는지, 재질과 조인트가 살아남는지 알 수 없습니다.\n\n또 하나: 데이터 흐름(누가 무엇을 넘기는가)과 컴포지션 관계(어떤 레이어가 어떤 레이어를 레퍼런스하는가)는 서로 다른 관계입니다. 한 그림에 섞으면 혼란스러우므로 분리해서 그리는 것이 좋습니다.",
+      "keyTerms": [
+        {
+          "term": "Producer / Consumer",
+          "ko": "생산자 / 소비자",
+          "definitionKo": "데이터를 만들어 내보내는 쪽 / 받아서 사용하는 쪽."
+        },
+        {
+          "term": "Publication boundary",
+          "ko": "퍼블리시 경계",
+          "definitionKo": "산출물이 확정되어 다음 단계로 넘어가는 지점."
+        },
+        {
+          "term": "Data flow vs composition",
+          "ko": "데이터 흐름 vs 컴포지션",
+          "definitionKo": "전달 관계와 레이어 합성 관계는 별개."
+        }
+      ],
+      "codeExamples": [
+        {
+          "id": "CX-D3-02-a",
+          "language": "text",
+          "title": "A labeled data-flow diagram (text form)",
+          "code": "[Mech Design / CAD tool] --exports geometry+units(mm)--> (robot_cad.usdc)\n      owner: mech team, check: units & upAxis validation\n(robot_cad.usdc) --adds joints, mass, colliders--> [Sim Setup team] --> (robot_sim.usd)\n      owner: sim team, check: joint limits test in simulator\n(robot_sim.usd) --referenced into--> [Layout team] --> (cell_layout.usda)\n(cell_layout.usda) --review package (geometry+materials only)--> [Customer review] (delivery.usdz)\n      owner: project lead, check: usdchecker + visual sign-off",
+          "explanationKo": "각 화살표에 무엇이 이동하는지, 각 산출물의 소유자와 검사 항목이 적혀 있습니다."
+        }
+      ],
+      "roboticsUseCaseKo": {
+        "title": "CAD→시뮬레이션 파이프라인 설명",
+        "description": "고객사에 '우리 파이프라인은 USD 기반입니다'라고만 말하는 대신, CAD 변환·물리 세팅·검증·리뷰 패키지 단계를 라벨링한 다이어그램을 보여주면 어떤 데이터가 어디서 빠질 수 있는지 함께 점검할 수 있습니다."
+      },
+      "commonMistakesKo": [
+        "상자에 포맷 이름만 적음",
+        "소유자와 검사 단계를 생략함",
+        "데이터 흐름과 컴포지션 구조를 한 그림에 섞음"
+      ],
+      "sourceIds": [
+        "R16",
+        "SRC-TR-DATA-EXCHANGE"
+      ],
+      "questionIds": []
+    },
+    {
+      "id": "L-D3-03",
+      "domainId": "D3",
+      "objectiveIds": [
+        "3.3"
+      ],
+      "order": 17,
+      "title": "Naming Conventions and the Asset Interface",
+      "titleKo": "명명 규칙과 에셋 인터페이스",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 25,
+      "prerequisiteLessonIds": [
+        "L-D3-02"
+      ],
+      "summaryEn": "Treat public prim paths as an interface that downstream layers depend on. Distinguish asset identity (what it is), scene placement (where an instance lives) and release identifier (which version). Renaming a file and renaming a prim path are different changes: downstream overrides target prim paths, so renaming a prim can orphan them.",
+      "keyPointsEn": [
+        "Downstream overrides are keyed by prim path; changing a public path breaks them silently.",
+        "Asset identity (e.g. 'GripperTwoFinger'), placement path (/Cell/Robot_03/Gripper) and release id (v1.4.0) are separate concerns.",
+        "A file rename breaks asset paths in arcs; a prim rename breaks path-based overrides and relationship targets.",
+        "Use valid, consistent identifiers (letters, digits, underscores; no spaces).",
+        "Keep the root prim (defaultPrim) and public children stable across releases."
+      ],
+      "explanationKo": "에셋의 프림 경로는 다른 팀이 의존하는 '인터페이스'입니다. 레이아웃 팀이 over \"Robot\" { over \"Gripper\" {...} } 처럼 오버라이드를 작성했다면, 에셋에서 Gripper를 EndEffector로 이름만 바꿔도 그 오버라이드는 더 이상 아무 프림에도 적용되지 않습니다(오류 없이 조용히 무시되는 경우가 많습니다).\n\n세 가지 이름을 구분하세요.\n• 에셋 정체성(identity): 이것이 무엇인가 – GripperTwoFinger\n• 씬 배치(placement): 씬 어디에 놓였는가 – /Cell/Robot_03/Gripper\n• 릴리스 식별자(release): 어떤 버전인가 – v1.4.0 (assetInfo나 버전 관리 시스템에 기록)\n\n파일 이름 변경과 프림 경로 변경은 다른 영향을 줍니다. 파일 이름을 바꾸면 그 파일을 가리키는 레퍼런스/서브레이어의 에셋 경로가 깨집니다. 프림 경로를 바꾸면 경로 기반 오버라이드와 릴레이션십 타깃이 깨집니다.\n\n프림 이름은 영문자, 숫자, 밑줄을 사용하고(공백·하이픈 불가), 숫자로 시작하지 않는 것이 규칙입니다. 버전 번호를 프림 이름에 넣으면(Robot_v3) 버전업마다 경로가 바뀌므로 피해야 합니다.",
+      "keyTerms": [
+        {
+          "term": "Asset interface",
+          "ko": "에셋 인터페이스",
+          "definitionKo": "하위 사용자가 의존하는 공개 구조(루트 프림, 공개 경로, 프로퍼티)."
+        },
+        {
+          "term": "Prim path",
+          "ko": "프림 경로",
+          "definitionKo": "/A/B/C 형식의 프림 주소. 오버라이드의 키."
+        },
+        {
+          "term": "Release identifier",
+          "ko": "릴리스 식별자",
+          "definitionKo": "에셋의 특정 버전을 가리키는 값."
+        }
+      ],
+      "codeExamples": [
+        {
+          "id": "CX-D3-03-a",
+          "language": "python",
+          "title": "A renamed prim orphans a downstream override",
+          "code": "from pxr import Usd, Sdf\n\ndef layer(t):\n    l = Sdf.Layer.CreateAnonymous(\".usda\"); l.ImportFromString(\"#usda 1.0\\n\" + t); return l\n\nasset_v2 = layer('(\\n defaultPrim = \"Robot\"\\n)\\ndef Xform \"Robot\"\\n{\\n def Xform \"EndEffector\"\\n {\\n }\\n}\\n')   # was \"Gripper\" in v1\nshot = layer('def \"Robot\" (\\n references = @%s@\\n)\\n{\\n over \"Gripper\"\\n {\\n double sss:gripForceN = 40\\n }\\n}\\n' % asset_v2.identifier)\n\nstage = Usd.Stage.Open(shot)\nprint(stage.GetPrimAtPath(\"/Robot/EndEffector\").GetAttribute(\"sss:gripForceN\").IsValid())  # False\norphan = stage.GetPrimAtPath(\"/Robot/Gripper\")\nprint(orphan.IsValid(), orphan.IsDefined())   # True False -> an 'over' with no definition\n",
+          "explanationKo": "v2에서 Gripper를 EndEffector로 바꾸자 하위 씬의 힘 설정(40N)이 정의 없는 over 프림에 남아 실제 그리퍼에 적용되지 않습니다."
+        },
+        {
+          "id": "CX-D3-03-b",
+          "language": "python",
+          "title": "Validate prim names",
+          "code": "from pxr import Sdf\n\nfor name in [\"Gripper_L\", \"gripper-left\", \"2ndArm\", \"Arm 2\", \"Lidar01\"]:\n    print(f\"{name:12s}\", Sdf.Path.IsValidIdentifier(name))\n",
+          "explanationKo": "Sdf.Path.IsValidIdentifier로 프림 이름 유효성을 확인할 수 있습니다. 하이픈, 공백, 숫자 시작은 유효하지 않습니다."
+        }
+      ],
+      "roboticsUseCaseKo": {
+        "title": "그리퍼 에셋 업데이트",
+        "description": "그리퍼 공급사가 새 버전에서 프림 이름을 바꾸면 우리 셀 레이아웃의 힘·오프셋 오버라이드가 조용히 사라질 수 있습니다. 공개 경로를 계약으로 정하고, 변경 시 사전 공지와 마이그레이션을 요구해야 합니다."
+      },
+      "commonMistakesKo": [
+        "프림 이름 변경을 파일 이름 변경과 같은 영향으로 생각함",
+        "프림 이름에 버전 번호를 넣음",
+        "하이픈이나 공백이 들어간 이름 사용"
+      ],
+      "sourceIds": [
+        "R15",
+        "SRC-TR-ASSET-STRUCTURE"
+      ],
+      "questionIds": []
+    },
+    {
+      "id": "L-D3-04",
+      "domainId": "D3",
+      "objectiveIds": [
+        "3.4"
+      ],
+      "order": 18,
+      "title": "Versioning and Reproducibility",
+      "titleKo": "버전 관리와 재현성",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 25,
+      "prerequisiteLessonIds": [
+        "L-D3-03"
+      ],
+      "summaryEn": "Record exactly which asset revisions and dependencies produced a deliverable. A 'latest approved' pointer is convenient for daily work, but reproducing a reviewed scene requires pinned versions. A floating filename or a layer stack alone is not a reproducibility or approval record.",
+      "keyPointsEn": [
+        "Pinned versions (explicit release paths or resolver-pinned identifiers) make a scene reproducible.",
+        "'latest' pointers are convenient but change over time.",
+        "Store a manifest of dependencies and versions with each review or delivery.",
+        "Approval is a recorded process (who, when, what version), not a file name.",
+        "Asset resolvers (Ar) can map logical identifiers to specific versions."
+      ],
+      "explanationKo": "버전 관리에는 서로 다른 두 목적이 있습니다.\n\n1) 편의: '항상 최신 승인본을 쓰고 싶다' → robot/latest/robot.usd 같은 유동(floating) 경로\n2) 재현: '지난주 고객 리뷰 때 본 장면을 그대로 다시 열고 싶다' → robot/v1.4.0/robot.usd 처럼 고정(pinned)된 경로나 식별자\n\n유동 경로만 쓰면 시간이 지나 내용이 바뀌므로 과거 장면을 재현할 수 없습니다. 레이어 스택 구조만 저장해도, 그 안의 각 파일이 어떤 버전이었는지 모르면 재현이 불가능합니다.\n\n따라서 리뷰나 납품 시점에는 '이 결과물을 만든 모든 에셋과 의존성(텍스처 포함)의 정확한 버전 목록(매니페스트)'을 기록해야 합니다. OpenUSD의 에셋 해석기(Ar, Asset Resolver)를 커스터마이즈하면 논리적 식별자를 특정 버전으로 매핑하는 방식도 쓸 수 있습니다.\n\n승인 기록도 마찬가지입니다. 파일 이름에 _approved를 붙이는 것은 승인 기록이 아닙니다. 누가, 언제, 어떤 버전을 승인했는지가 기록되어야 합니다.",
+      "keyTerms": [
+        {
+          "term": "Pinned version",
+          "ko": "고정 버전",
+          "definitionKo": "특정 릴리스를 명시적으로 가리키는 참조."
+        },
+        {
+          "term": "Floating reference",
+          "ko": "유동 참조",
+          "definitionKo": "latest처럼 시간이 지나면 다른 내용을 가리키는 참조."
+        },
+        {
+          "term": "Manifest",
+          "ko": "매니페스트",
+          "definitionKo": "결과물에 사용된 의존성과 버전 목록."
+        },
+        {
+          "term": "Asset resolver (Ar)",
+          "ko": "에셋 해석기",
+          "definitionKo": "에셋 경로를 실제 리소스 위치로 변환하는 OpenUSD 플러그인 계층."
+        }
+      ],
+      "codeExamples": [
+        {
+          "id": "CX-D3-04-a",
+          "language": "python",
+          "title": "Record a dependency manifest for a review",
+          "code": "from pxr import Usd, Sdf, UsdUtils\nimport json, os, tempfile\n\nd = tempfile.mkdtemp()\nSdf.Layer.CreateNew(os.path.join(d, \"robot_v1.4.0.usda\")).Save()\nshot = Sdf.Layer.CreateNew(os.path.join(d, \"review_shot.usda\"))\nshot.subLayerPaths.append(\"./robot_v1.4.0.usda\")\nshot.Save()\n\nlayers, assets, unresolved = UsdUtils.ComputeAllDependencies(shot.identifier)\nmanifest = {\n    \"deliverable\": \"review_shot.usda\",\n    \"layers\": [os.path.basename(l.realPath) for l in layers],\n    \"unresolved\": list(unresolved),\n}\nprint(json.dumps(manifest, indent=2))\n",
+          "explanationKo": "UsdUtils.ComputeAllDependencies로 결과물이 의존하는 레이어/에셋을 수집해 리뷰 기록에 남길 수 있습니다."
+        },
+        {
+          "id": "CX-D3-04-b",
+          "language": "usda",
+          "title": "Pinned vs floating references",
+          "code": "#usda 1.0\n\ndef \"Robot_Review\" (\n    doc = \"Pinned: reproducible for the customer review\"\n    prepend references = @./assets/robot/v1.4.0/robot.usd@\n)\n{\n}\n\ndef \"Robot_Daily\" (\n    doc = \"Floating: convenient for daily work, not reproducible\"\n    prepend references = @./assets/robot/latest/robot.usd@\n)\n{\n}\n",
+          "explanationKo": "리뷰/납품 씬은 고정 경로, 일상 작업 씬은 유동 경로를 쓰는 식으로 목적을 구분합니다."
+        }
+      ],
+      "roboticsUseCaseKo": {
+        "title": "안전 인증용 시뮬레이션 재현",
+        "description": "협동로봇 셀의 안전 검증 시뮬레이션 결과를 인증 기관에 제출했다면, 6개월 뒤에도 같은 로봇·그리퍼·셀 버전으로 재현할 수 있어야 합니다. latest 경로가 아니라 버전 고정 매니페스트를 함께 보관해야 합니다."
+      },
+      "commonMistakesKo": [
+        "latest 경로로 납품 씬을 구성함",
+        "레이어 스택만 저장하면 재현 가능하다고 생각함",
+        "파일 이름의 'approved'를 승인 기록으로 간주함"
+      ],
+      "sourceIds": [
+        "R14",
+        "R15",
+        "SRC-TR-ASSET-STRUCTURE"
+      ],
+      "questionIds": []
+    },
+    {
+      "id": "L-D3-05",
+      "domainId": "D3",
+      "objectiveIds": [
+        "3.5"
+      ],
+      "order": 19,
+      "title": "Extension Decisions: Custom Properties vs Custom Schemas",
+      "titleKo": "확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 30,
+      "prerequisiteLessonIds": [
+        "L-D3-04"
+      ],
+      "summaryEn": "First check whether an existing schema already covers the need. If one tool needs extra data, a documented, namespaced custom property may be enough. When several consumers must share the same semantics, a custom (possibly codeless) schema may be justified, but it adds maintenance and does not make other applications understand the data automatically.",
+      "keyPointsEn": [
+        "Step 1: search existing schemas (UsdGeom, UsdPhysics, UsdShade, UsdSkel, UsdLux, etc.).",
+        "Custom properties: namespaced (e.g. sss:maxPayloadKg), documented, quick to add.",
+        "Custom schemas: shared, validated definitions with fallbacks; require distribution and maintenance.",
+        "Codeless schemas are defined by generated plugin data (schema.usda / plugInfo) without compiled C++ code.",
+        "A schema does not make every application interpret the data; each consumer must support it."
+      ],
+      "explanationKo": "USD에 표준으로 없는 데이터를 담아야 할 때, 어떻게 확장할지 판단하는 순서가 중요합니다.\n\n1단계 – 기존 스키마 확인: 이미 UsdPhysics(질량, 조인트), UsdGeom(바운드, 가시성), UsdShade 등에 해당 개념이 있는지 먼저 찾습니다. 표준을 쓰면 다른 툴과의 호환성이 가장 좋습니다.\n\n2단계 – 커스텀 프로퍼티: 특정 툴 한 곳에서만 쓰는 데이터라면, 네임스페이스를 붙인 커스텀 프로퍼티(예: sss:maxPayloadKg)와 문서화로 충분할 수 있습니다. 빠르고 가볍지만, 타입·기본값·검증 규칙이 강제되지 않습니다.\n\n3단계 – 커스텀 스키마: 여러 소비자(시뮬레이터, 검증 툴, 리뷰 툴)가 같은 의미로 데이터를 읽어야 한다면 커스텀 스키마를 고려합니다. 프로퍼티 이름·타입·폴백 값이 정의되고, API 스키마 형태로 기존 프림에 적용할 수도 있습니다. C++ 코드 없이 생성된 정의 파일만으로 동작하는 코드리스(codeless) 스키마 방식도 있습니다.\n\n주의: 스키마를 만들면 배포·버전 관리·문서화 등 유지보수 책임이 생깁니다. 또한 스키마를 만들었다고 해서 다른 애플리케이션이 자동으로 그 의미를 이해하지는 않습니다. 각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현해야 합니다.",
+      "keyTerms": [
+        {
+          "term": "Custom property",
+          "ko": "커스텀 프로퍼티",
+          "definitionKo": "스키마에 정의되지 않은 사용자 프로퍼티. USDA에서 custom 키워드로 표시됨."
+        },
+        {
+          "term": "Namespace",
+          "ko": "네임스페이스",
+          "definitionKo": "sss:maxPayloadKg처럼 콜론으로 구분한 접두사. 이름 충돌 방지."
+        },
+        {
+          "term": "Custom schema",
+          "ko": "커스텀 스키마",
+          "definitionKo": "사용자가 정의한 타입/API 스키마."
+        },
+        {
+          "term": "Codeless schema",
+          "ko": "코드리스 스키마",
+          "definitionKo": "컴파일된 C++ 클래스 없이 정의 데이터만으로 등록되는 스키마."
+        }
+      ],
+      "codeExamples": [
+        {
+          "id": "CX-D3-05-a",
+          "language": "python",
+          "title": "A documented, namespaced custom property",
+          "code": "from pxr import Usd, Sdf\n\nstage = Usd.Stage.CreateInMemory()\narm = stage.DefinePrim(\"/Robot\", \"Xform\")\n\nattr = arm.CreateAttribute(\"sss:maxPayloadKg\", Sdf.ValueTypeNames.Float, custom=True)\nattr.Set(5.0)\nattr.SetDocumentation(\"Rated payload in kilograms. Read by the SSS cell planner only.\")\n\nprint(attr.IsCustom(), attr.Get(), attr.GetDocumentation())\nprint(stage.GetRootLayer().ExportToString())\n",
+          "explanationKo": "한 툴만 쓰는 데이터라면 네임스페이스와 문서화를 갖춘 커스텀 프로퍼티로 충분할 수 있습니다. USDA에는 custom float sss:maxPayloadKg 로 기록됩니다."
+        },
+        {
+          "id": "CX-D3-05-b",
+          "language": "usda",
+          "title": "Sketch of a codeless API schema definition (schema.usda)",
+          "code": "#usda 1.0\n(\n    subLayers = [\n        @usd/schema.usda@\n    ]\n)\n\nover \"GLOBAL\" (\n    customData = {\n        string libraryName = \"sssRobotics\"\n        string libraryPath = \".\"\n        bool skipCodeGeneration = 1\n    }\n)\n{\n}\n\nclass \"SssPayloadAPI\" (\n    inherits = </APISchemaBase>\n    customData = {\n        token apiSchemaType = \"singleApply\"\n    }\n    doc = \"Shared payload rating read by planner, validator and review tools.\"\n)\n{\n    float sss:maxPayloadKg = 0 (\n        doc = \"Rated payload in kilograms.\"\n    )\n}\n",
+          "explanationKo": "여러 툴이 공유해야 할 때의 코드리스 API 스키마 정의 예시입니다. usdGenSchema로 플러그인 정보를 생성해 각 소비자 환경에 배포해야 하므로 유지보수 비용이 따릅니다. (학습용 스케치이며, 실제 배포 절차는 OpenUSD 문서를 확인하세요.)"
+        }
+      ],
+      "roboticsUseCaseKo": {
+        "title": "로봇 가반하중 정보",
+        "description": "가반하중을 셀 플래너 한 곳에서만 쓴다면 sss:maxPayloadKg 커스텀 프로퍼티로 시작합니다. 이후 검증 툴과 고객 리뷰 툴까지 같은 의미로 읽어야 한다면 API 스키마로 승격을 검토하되, 각 툴에 스키마 배포와 지원 구현이 필요함을 계획에 포함합니다."
+      },
+      "commonMistakesKo": [
+        "기존 스키마를 확인하지 않고 바로 커스텀 스키마를 만듦",
+        "스키마를 만들면 모든 앱이 자동으로 이해한다고 생각함",
+        "네임스페이스 없이 일반적인 이름(mass, speed)으로 커스텀 프로퍼티를 만듦"
+      ],
+      "sourceIds": [
+        "R05",
+        "R20",
+        "SRC-TR-BLUEPRINTS"
+      ],
+      "questionIds": []
+    },
+    {
+      "id": "L-D3-06",
+      "domainId": "D3",
+      "objectiveIds": [
+        "3.6"
+      ],
+      "order": 20,
+      "title": "Dependencies and Handoffs",
+      "titleKo": "의존성과 핸드오프",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 25,
+      "prerequisiteLessonIds": [
+        "L-D3-05"
+      ],
+      "summaryEn": "For each downstream task, list what it depends on: layers, textures, asset versions and application assumptions (units, up axis, schema support). When an input changes, rerun the checks that depend on it. Parallel work does not keep an earlier approval valid after upstream topology changes.",
+      "keyPointsEn": [
+        "Dependencies include layers, textures/materials, specific versions and tool/plugin assumptions.",
+        "A handoff should state what is delivered, what is guaranteed and what checks passed.",
+        "Upstream changes (e.g. topology, prim paths, units) invalidate dependent approvals and checks.",
+        "Use dependency tools (e.g. UsdUtils.ComputeAllDependencies, usdresolve) to find what a layer needs.",
+        "Rerun only the relevant checks when inputs change, but do rerun them."
+      ],
+      "explanationKo": "핸드오프(handoff)는 한 팀의 결과물이 다음 팀으로 넘어가는 순간입니다. 여기서 문제가 가장 많이 생깁니다.\n\n의존성의 종류:\n• 레이어 의존성: 서브레이어, 레퍼런스, 페이로드로 연결된 파일\n• 에셋 의존성: 텍스처, MDL/셰이더 파일 등\n• 버전 의존성: 어떤 릴리스의 에셋을 기준으로 작업했는가\n• 애플리케이션 가정: 단위(metersPerUnit), 축(upAxis), 필요한 스키마/플러그인, 렌더러\n\n좋은 핸드오프에는 '무엇을 넘기는지, 무엇을 보장하는지, 어떤 검사를 통과했는지'가 명시되어야 합니다.\n\n가장 흔한 함정: 상위 에셋이 바뀌었는데 하위 승인이 그대로 유효하다고 착각하는 것입니다. 예를 들어 로봇 메시의 토폴로지(정점 구조)가 바뀌면, 그 메시에 맞춰 작성된 UV, 스키닝, 충돌체, 센서 마운트 오프셋 검사가 다시 필요할 수 있습니다. 병렬 작업을 했다고 해서 예전 승인이 새 입력에도 적용되는 것이 아닙니다. 입력이 바뀌면 관련 검사를 다시 실행해야 합니다.",
+      "keyTerms": [
+        {
+          "term": "Handoff",
+          "ko": "핸드오프",
+          "definitionKo": "결과물이 다음 단계/팀으로 넘어가는 지점."
+        },
+        {
+          "term": "Dependency",
+          "ko": "의존성",
+          "definitionKo": "작업 결과가 올바르기 위해 필요한 입력과 가정."
+        },
+        {
+          "term": "Topology change",
+          "ko": "토폴로지 변경",
+          "definitionKo": "메시의 정점/면 구조 변경. 하위 작업 무효화 가능."
+        }
+      ],
+      "codeExamples": [
+        {
+          "id": "CX-D3-06-a",
+          "language": "python",
+          "title": "Invalidate checks when an input changes",
+          "code": "import hashlib\n\ndef fingerprint(text):\n    return hashlib.sha256(text.encode()).hexdigest()[:12]\n\napproved = {\n    \"input\": \"robot_v1.usda\",\n    \"input_hash\": fingerprint(\"points=[...v1...]\"),\n    \"checks\": [\"collider_fit\", \"sensor_offsets\", \"joint_limits\"],\n}\n\nnew_input_hash = fingerprint(\"points=[...v2 new topology...]\")\nif new_input_hash != approved[\"input_hash\"]:\n    print(\"Upstream changed -> rerun:\", \", \".join(approved[\"checks\"]))\n",
+          "explanationKo": "승인 시점의 입력 지문(hash)을 기록해 두면, 입력이 바뀌었을 때 어떤 검사를 다시 돌려야 하는지 자동으로 알 수 있습니다."
+        },
+        {
+          "id": "CX-D3-06-b",
+          "language": "shell",
+          "title": "Inspect dependencies from the command line",
+          "code": "# print the composed (flattened) prim tree of a stage\nusdtree --flatten cell.usda\n\n# resolve an asset path the way USD would\nusdresolve ./assets/robot/v1.4.0/robot.usd\n",
+          "explanationKo": "usdtree로 합성된 프림 트리를, usdresolve로 에셋 경로 해석 결과를 확인할 수 있습니다. (옵션은 USD 버전에 따라 다를 수 있으니 --help로 확인하세요.)"
+        }
+      ],
+      "roboticsUseCaseKo": {
+        "title": "로봇 링크 메시 변경",
+        "description": "기구팀이 링크 메시를 경량화하며 토폴로지가 바뀌었다면, 시뮬레이션팀의 충돌체 피팅과 인지팀의 센서 마운트 검증을 다시 실행해야 합니다. 핸드오프 문서에 '토폴로지 변경 있음'을 명시하면 누락을 막을 수 있습니다."
+      },
+      "commonMistakesKo": [
+        "상위 변경 후에도 기존 승인을 유지함",
+        "텍스처·플러그인 같은 비레이어 의존성을 빠뜨림",
+        "핸드오프에 보장 범위와 검사 결과를 적지 않음"
+      ],
+      "sourceIds": [
+        "R15",
+        "R16",
+        "SRC-TR-DATA-EXCHANGE"
+      ],
+      "questionIds": []
+    },
+    {
+      "id": "L-D3-07",
+      "domainId": "D3",
+      "objectiveIds": [
+        "3.7"
+      ],
+      "order": 21,
+      "title": "Asset Guidelines as a Contract",
+      "titleKo": "계약으로서의 에셋 가이드라인",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 30,
+      "prerequisiteLessonIds": [
+        "L-D3-06"
+      ],
+      "summaryEn": "An asset guideline is a contract covering units (metersPerUnit), up axis, public structure (defaultPrim, kind, stable paths), schemas used, dependencies and how they are packaged, configuration choices (variant sets), release identification and acceptable variation. Validate assets automatically and test in a clean environment: opening on the author's machine is not proof of portability.",
+      "keyPointsEn": [
+        "Units and axis: metersPerUnit, upAxis declared on every layer that defines geometry.",
+        "Structure: defaultPrim, root prim kind, stable public paths, naming rules.",
+        "Schemas: which standard and custom schemas are allowed/required.",
+        "Dependencies: relative/anchored asset paths, bundled textures.",
+        "Configuration: allowed variant sets and default selections.",
+        "Validation: automated checks (e.g. usdchecker / UsdValidation) plus testing in a clean environment."
+      ],
+      "explanationKo": "에셋 가이드라인은 '에셋을 만드는 쪽과 쓰는 쪽 사이의 계약서'입니다. 포함해야 할 항목:\n\n• 단위와 축: metersPerUnit, upAxis를 명시 (작성하지 않으면 각각 0.01, Y가 폴백)\n• 공개 구조: defaultPrim, 루트 프림의 kind(component 등), 안정적인 공개 경로, 명명 규칙\n• 스키마: 사용해야/사용하면 안 되는 스키마, 커스텀 프로퍼티 네임스페이스\n• 의존성: 상대 경로 사용, 텍스처 동봉 방식, 외부 절대 경로 금지\n• 구성 선택: 허용되는 배리언트 세트와 기본 선택\n• 릴리스 식별: 버전 표기 방식(assetInfo 등)\n• 허용 오차: 폴리곤 수, 크기 범위 등\n\n그리고 계약은 검증되어야 의미가 있습니다. usdchecker(또는 최신 UsdValidation 프레임워크) 같은 자동 검사로 규칙 위반을 찾고, 반드시 '깨끗한 환경'(작성자의 로컬 경로·플러그인·환경변수가 없는 곳)에서 열어 봐야 합니다. 작성자 PC에서 잘 열린다는 것은 이식성의 증거가 아닙니다. 그 PC에만 있는 절대 경로 텍스처나 플러그인 때문에 열렸을 수 있습니다.",
+      "keyTerms": [
+        {
+          "term": "Asset guideline",
+          "ko": "에셋 가이드라인",
+          "definitionKo": "에셋 제작·납품 규칙을 정의한 계약."
+        },
+        {
+          "term": "metersPerUnit / upAxis",
+          "ko": "단위 / 업 축",
+          "definitionKo": "장면 단위와 위쪽 축을 정의하는 레이어 메타데이터."
+        },
+        {
+          "term": "usdchecker",
+          "ko": "usdchecker",
+          "definitionKo": "USD 에셋 규칙 준수를 검사하는 명령줄 도구."
+        },
+        {
+          "term": "Clean environment",
+          "ko": "깨끗한 환경",
+          "definitionKo": "작성자 고유 경로·설정이 없는 테스트 환경."
+        }
+      ],
+      "codeExamples": [
+        {
+          "id": "CX-D3-07-a",
+          "language": "python",
+          "title": "A tiny guideline checker",
+          "code": "from pxr import Usd, UsdGeom, Sdf\n\nlayer = Sdf.Layer.CreateAnonymous(\"gripper.usda\")\nlayer.ImportFromString(\"\"\"#usda 1.0\n(\n    defaultPrim = \"Gripper\"\n    upAxis = \"Z\"\n)\ndef Xform \"Gripper\" (\n    kind = \"component\"\n)\n{\n    def Mesh \"Body\"\n    {\n        asset sss:texture = @/Users/kim/Desktop/steel.png@\n    }\n}\n\"\"\")\nstage = Usd.Stage.Open(layer)\n\nproblems = []\nif not stage.GetDefaultPrim():\n    problems.append(\"missing defaultPrim\")\nif not stage.HasAuthoredMetadata(\"metersPerUnit\"):\n    problems.append(\"metersPerUnit not authored (fallback is 0.01 = cm)\")\nif UsdGeom.GetStageUpAxis(stage) != UsdGeom.Tokens.z:\n    problems.append(\"upAxis must be Z\")\nfor prim in stage.Traverse():\n    for attr in prim.GetAttributes():\n        v = attr.Get()\n        if isinstance(v, Sdf.AssetPath) and v.path.startswith(\"/\"):\n            problems.append(f\"absolute asset path on {attr.GetPath()}\")\nprint(problems or \"OK\")\n",
+          "explanationKo": "단위 미작성, 절대 경로 텍스처 같은 계약 위반을 자동으로 찾아냅니다. 실제 파이프라인에서는 usdchecker/UsdValidation 규칙과 함께 사용합니다."
+        },
+        {
+          "id": "CX-D3-07-b",
+          "language": "shell",
+          "title": "Run the standard compliance checker",
+          "code": "# check an asset against USD compliance rules\nusdchecker gripper.usda\n\n# stricter checks intended for USDZ delivery packages\nusdchecker --arkit gripper_delivery.usdz\n",
+          "explanationKo": "usdchecker는 OpenUSD에 포함된 규칙 검사 도구입니다. 옵션은 버전에 따라 다를 수 있으니 --help로 확인하세요."
+        }
+      ],
+      "roboticsUseCaseKo": {
+        "title": "협력사 로봇 에셋 납품 규칙",
+        "description": "여러 협력사가 로봇·지그·센서 에셋을 납품한다면 'Z-up, metersPerUnit=1, defaultPrim 필수, 상대 경로 텍스처, 조인트는 UsdPhysics 사용' 같은 가이드라인을 계약에 포함하고, 수령 시 CI에서 자동 검증합니다."
+      },
+      "commonMistakesKo": [
+        "작성자 PC에서 열리면 납품 가능하다고 판단함",
+        "단위·축을 문서에만 적고 파일에 작성하지 않음",
+        "가이드라인을 만들고 자동 검증을 하지 않음"
+      ],
+      "sourceIds": [
+        "R15",
+        "R17",
+        "R24",
+        "SRC-TR-DATA-EXCHANGE"
+      ],
+      "questionIds": []
+    },
+    {
+      "id": "L-D3-08",
+      "domainId": "D3",
+      "objectiveIds": [
+        "3.8"
+      ],
+      "order": 22,
+      "title": "Matching Features to Measured Bottlenecks",
+      "titleKo": "측정된 병목에 맞는 기능 선택",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 30,
+      "prerequisiteLessonIds": [
+        "L-D3-07"
+      ],
+      "summaryEn": "State the measured cost before choosing a feature. Match payloads/load policies to loading problems, instancing to repetition (memory and scene-graph size), and ownership or layer changes to overwrite problems. A feature that targets a different bottleneck will not help: switching references to payloads does not fix a slow approval queue.",
+      "keyPointsEn": [
+        "Measure first: open time, memory, frame time, review turnaround, rework count.",
+        "Slow opening / huge working set -> payloads + load policy / population masks.",
+        "Many identical copies -> scenegraph instancing (or point instancing for very many).",
+        "Teams overwriting each other -> ownership and layer separation.",
+        "Process bottlenecks (approvals, communication) need process changes, not composition features.",
+        "Re-measure on representative scenes after the change."
+      ],
+      "explanationKo": "'USD 기능을 쓰면 빨라진다'는 막연한 기대 대신, 먼저 병목을 측정하고 그에 맞는 기능을 고르는 것이 이 과제의 핵심입니다.\n\n병목 → 적합한 해결책\n• 씬을 여는 데 오래 걸리고 메모리가 부족 → 페이로드 + 로드 정책(LoadNone 후 필요한 부분만 로드), 스테이지 population mask\n• 같은 물체(선반, 로봇, 부품)가 수천 개 반복되어 메모리·씬 그래프가 비대 → 인스턴싱(instanceable 레퍼런스), 매우 많은 단순 복제는 PointInstancer\n• 여러 팀이 서로의 작업을 덮어써서 재작업 발생 → 소유권 정의, 레이어 분리, 편집 대상 규칙\n• 리뷰 승인이 늦어서 일정 지연 → 리뷰 담당자·절차 정비 (프로세스 문제)\n\n마지막 항목이 중요합니다. 승인 대기열이 느린 문제는 레퍼런스를 페이로드로 바꾼다고 해결되지 않습니다. 병목이 '사람/프로세스'에 있으면 해결책도 프로세스입니다.\n\n그리고 변경 후에는 대표성 있는 씬(실제 규모와 비슷한 씬)에서 다시 측정해 효과를 확인합니다. 작은 테스트 씬에서의 개선이 실제 씬에서도 나타난다는 보장은 없습니다.",
+      "keyTerms": [
+        {
+          "term": "Bottleneck",
+          "ko": "병목",
+          "definitionKo": "전체 성능/일정을 제한하는 가장 느린 지점."
+        },
+        {
+          "term": "Population mask",
+          "ko": "포퓰레이션 마스크",
+          "definitionKo": "스테이지에 구성할 프림 경로 범위를 제한하는 기능."
+        },
+        {
+          "term": "Point instancing",
+          "ko": "포인트 인스턴싱",
+          "definitionKo": "UsdGeomPointInstancer로 대량의 복제를 배열 데이터로 표현."
+        },
+        {
+          "term": "Representative scene",
+          "ko": "대표 씬",
+          "definitionKo": "실제 사용 규모와 특성을 반영한 측정용 씬."
+        }
+      ],
+      "codeExamples": [
+        {
+          "id": "CX-D3-08-a",
+          "language": "python",
+          "title": "Measure before and after",
+          "code": "import time\nfrom pxr import Usd, Sdf\n\ngeo = Sdf.Layer.CreateAnonymous(\"rack.usda\")\ngeo.ImportFromString('#usda 1.0\\n(\\n defaultPrim = \"Rack\"\\n)\\ndef Xform \"Rack\"\\n{\\n def Cube \"Shelf\"\\n {\\n }\\n}\\n')\n\nlines = ['#usda 1.0', 'def Xform \"Warehouse\"', '{']\nfor i in range(2000):\n    lines += [f'    def \"Rack_{i:04d}\" (', f'        payload = @{geo.identifier}@', '    )', '    {', '    }']\nlines.append('}')\nscene = Sdf.Layer.CreateAnonymous(\"warehouse.usda\")\nscene.ImportFromString(\"\\n\".join(lines) + \"\\n\")\n\nfor policy, name in [(Usd.Stage.LoadAll, \"LoadAll\"), (Usd.Stage.LoadNone, \"LoadNone\")]:\n    t = time.perf_counter()\n    stage = Usd.Stage.Open(scene, policy)\n    n = sum(1 for _ in stage.Traverse())\n    print(f\"{name:8s} prims={n:5d} open={time.perf_counter() - t:.3f}s\")\n",
+          "explanationKo": "로드 정책에 따라 순회되는 프림 수와 오픈 시간이 달라집니다(Traverse()의 기본 조건은 로드된 프림만 포함하므로 LoadNone에서는 언로드된 랙이 순회되지 않습니다). 실제 결정은 대표 씬에서 측정한 수치로 내려야 합니다."
+        },
+        {
+          "id": "CX-D3-08-b",
+          "language": "python",
+          "title": "Bottleneck -> feature mapping",
+          "code": "BOTTLENECK_TO_ACTION = {\n    \"stage takes minutes to open\": \"payloads + Usd.Stage.LoadNone, load what you need\",\n    \"thousands of identical racks\": \"instanceable references or PointInstancer\",\n    \"teams overwrite each other\": \"ownership + separate workstream layers\",\n    \"approvals wait for days\": \"assign review owners / fix the process (not a USD feature)\",\n}\nfor b, a in BOTTLENECK_TO_ACTION.items():\n    print(f\"{b:30s} -> {a}\")\n",
+          "explanationKo": "병목 유형과 해결책의 짝을 외워 두면 시나리오 문제에 도움이 됩니다."
+        }
+      ],
+      "roboticsUseCaseKo": {
+        "title": "창고 시뮬레이션 성능 개선",
+        "description": "AMR 경로 시뮬레이션 씬이 느리다는 불만이 있을 때, 먼저 오픈 시간·메모리·프레임 시간을 측정합니다. 동일 선반 5,000개가 원인이면 인스턴싱, 고해상도 설비 메시가 원인이면 페이로드, 시나리오 승인 지연이 원인이면 리뷰 프로세스 개선이 답입니다."
+      },
+      "commonMistakesKo": [
+        "측정 없이 기능부터 적용함",
+        "프로세스 병목을 USD 기능으로 해결하려 함",
+        "작은 테스트 씬의 결과를 실제 씬에 일반화함"
+      ],
+      "sourceIds": [
+        "R10",
+        "R19",
+        "R26",
+        "SRC-TR-MODULARITY"
+      ],
+      "questionIds": []
+    },
+    {
+      "id": "L-D4-01",
+      "domainId": "D4",
+      "objectiveIds": [
+        "4.1"
+      ],
+      "order": 23,
+      "title": "Stakeholder Benefits",
+      "titleKo": "이해관계자 가치",
+      "difficulty": "Beginner",
+      "estimatedMinutes": 25,
+      "prerequisiteLessonIds": [
+        "L-D3-08"
+      ],
+      "summaryEn": "Connect each OpenUSD capability to an observable outcome for a specific stakeholder, state the assumptions and remaining integration work, and frame adoption as a testable pilot claim. Activity counts (files exported, people trained) are not outcomes.",
+      "keyPointsEn": [
+        "Capability -> outcome: e.g. layered non-destructive editing -> fewer overwrite conflicts for parallel teams.",
+        "Different stakeholders value different outcomes (engineers, reviewers, managers, customers).",
+        "State assumptions (tool support, training) and remaining integration work.",
+        "Adoption is a hypothesis to test in a pilot, not a guarantee of faster delivery.",
+        "Measure outcomes (handoff time, rework, review turnaround), not activity."
+      ],
+      "explanationKo": "OpenUSD 도입을 제안할 때는 '기능 목록'이 아니라 '누구에게 어떤 관찰 가능한 결과가 생기는가'로 설명해야 합니다.\n\n예시\n• 레이어 기반 비파괴 편집 → 여러 엔지니어가 동시에 작업해도 덮어쓰기 충돌 감소 (엔지니어)\n• 레퍼런스/인스턴싱 → 동일 설비 반복 배치 시 메모리 절감과 일괄 업데이트 (시뮬레이션 담당)\n• 공통 씬 기술 → 툴 간 변환 단계와 재작업 감소 (파이프라인 담당)\n• 표준 기반 데이터 → 특정 벤더 종속 감소 (관리자)\n\n함께 적어야 할 것: 전제(각 툴이 필요한 기능을 지원하는가, 교육이 필요한가)와 남은 통합 작업(변환기, 검증 스크립트 등).\n\n도입 효과는 '증명된 사실'이 아니라 '검증할 가설'입니다. \"파일럿 프로젝트에서 핸드오프 시간을 X% 줄일 수 있는지 확인한다\"처럼 테스트 가능한 형태로 제안합니다. 'USD 파일 1,000개 변환', '직원 30명 교육 완료' 같은 활동 지표는 결과(outcome)가 아닙니다.",
+      "keyTerms": [
+        {
+          "term": "Stakeholder",
+          "ko": "이해관계자",
+          "definitionKo": "도입에 영향을 받거나 결정하는 사람/조직."
+        },
+        {
+          "term": "Outcome vs activity",
+          "ko": "결과 vs 활동",
+          "definitionKo": "개선된 지표(결과)와 수행한 작업량(활동)의 구분."
+        },
+        {
+          "term": "Pilot",
+          "ko": "파일럿",
+          "definitionKo": "작은 범위에서 가설을 검증하는 시범 프로젝트."
+        }
+      ],
+      "codeExamples": [
+        {
+          "id": "CX-D4-01-a",
+          "language": "python",
+          "title": "A testable benefit statement",
+          "code": "claim = {\n    \"stakeholder\": \"simulation engineers\",\n    \"capability\": \"per-team layers with non-destructive overrides\",\n    \"expected_outcome\": \"fewer overwrite-related rework tickets per sprint\",\n    \"baseline\": 14,\n    \"target\": 5,\n    \"assumptions\": [\"sim tool reads layered USD\", \"teams trained on edit targets\"],\n    \"remaining_work\": [\"layer naming rules\", \"CI validation script\"],\n}\nprint(f\"Pilot claim: {claim['capability']} -> {claim['expected_outcome']} \"\n      f\"({claim['baseline']} -> {claim['target']})\")\n",
+          "explanationKo": "기능, 기대 결과, 기준값, 목표값, 전제, 남은 작업을 함께 적으면 검증 가능한 주장이 됩니다."
+        }
+      ],
+      "roboticsUseCaseKo": {
+        "title": "로봇 SI 업체의 도입 제안",
+        "description": "'USD를 쓰면 빨라진다'가 아니라 '로봇 셀 레이아웃 변경 시 시뮬레이션 재구성 시간을 2일→0.5일로 줄일 수 있는지 한 프로젝트에서 검증한다'로 제안하고, 필요한 변환기 개발과 교육 비용을 함께 제시합니다."
+      },
+      "commonMistakesKo": [
+        "도입하면 무조건 빨라진다고 단정함",
+        "변환 파일 수, 교육 인원 같은 활동 지표를 성과로 제시함",
+        "전제와 남은 통합 작업을 생략함"
+      ],
+      "sourceIds": [
+        "R21",
+        "SRC-TR-WHAT-OPENUSD"
+      ],
+      "questionIds": []
+    },
+    {
+      "id": "L-D4-02",
+      "domainId": "D4",
+      "objectiveIds": [
+        "4.2"
+      ],
+      "order": 24,
+      "title": "Hydra Architecture",
+      "titleKo": "Hydra 아키텍처",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 30,
+      "prerequisiteLessonIds": [
+        "L-D4-01"
+      ],
+      "summaryEn": "Hydra is OpenUSD's rendering framework. It separates scene-facing integration (getting scene data in, e.g. via UsdImaging) from renderer-specific work done by a render delegate (e.g. Storm, the default real-time delegate in usdview). A render delegate draws what Hydra gives it; it does not edit the stage's layer stack.",
+      "keyPointsEn": [
+        "Hydra sits between scene data and renderers.",
+        "Scene side: UsdImaging translates USD stages for Hydra (newer versions use scene indices).",
+        "Render side: render delegates implement drawing for a specific renderer (Storm, third-party path tracers).",
+        "One scene integration can drive multiple renderers by swapping delegates.",
+        "A render delegate consumes data; it does not author opinions into layers.",
+        "Hydra is not limited to USD; other scene sources can feed it."
+      ],
+      "explanationKo": "Hydra는 OpenUSD에 포함된 렌더링 프레임워크로, '씬 데이터를 공급하는 쪽'과 '실제로 그리는 쪽(렌더러)'을 분리합니다.\n\n• 씬 측(scene-facing): USD 스테이지의 데이터를 Hydra가 이해하는 형태로 넘겨줍니다. UsdImaging이 이 역할을 하며, 최신 버전에서는 씬 인덱스(scene index) 구조가 도입되었습니다. (씬 인덱스의 세부 내용은 이 시험 범위를 넘어섭니다.)\n• 렌더 측: 렌더 델리게이트(render delegate)가 특정 렌더러의 구현을 담당합니다. usdview의 기본 실시간 렌더러인 Storm(HdStorm)이 대표적이며, 여러 상용·오픈소스 렌더러가 Hydra 델리게이트를 제공합니다.\n\n이 분리 덕분에, 애플리케이션은 씬 통합을 한 번만 구현하고 델리게이트만 바꿔 여러 렌더러로 같은 씬을 볼 수 있습니다. 렌더러 개발자는 델리게이트만 구현하면 Hydra를 지원하는 여러 앱에서 쓰일 수 있습니다.\n\n주의: 렌더 델리게이트는 데이터를 '소비'할 뿐, 스테이지의 레이어 스택에 의견을 작성하지 않습니다. 렌더러를 바꾼다고 USD 파일 내용이 바뀌지는 않습니다.",
+      "keyTerms": [
+        {
+          "term": "Hydra",
+          "ko": "하이드라",
+          "definitionKo": "씬 데이터와 렌더러를 분리하는 OpenUSD 렌더링 프레임워크."
+        },
+        {
+          "term": "Render delegate",
+          "ko": "렌더 델리게이트",
+          "definitionKo": "Hydra의 렌더러 측 구현."
+        },
+        {
+          "term": "Storm",
+          "ko": "스톰",
+          "definitionKo": "OpenUSD에 포함된 실시간 래스터 렌더 델리게이트."
+        },
+        {
+          "term": "UsdImaging",
+          "ko": "UsdImaging",
+          "definitionKo": "USD 스테이지를 Hydra에 공급하는 계층."
+        }
+      ],
+      "codeExamples": [
+        {
+          "id": "CX-D4-02-a",
+          "language": "text",
+          "title": "Hydra data flow",
+          "code": "USD Stage (layers composed)\n      |\n      v\nUsdImaging  (scene-facing integration / scene index)\n      |\n      v\n  Hydra core  (change tracking, render index)\n      |\n      +--> Storm render delegate      (real-time preview)\n      +--> Path-tracer render delegate (final-quality images)\n      +--> Custom delegate             (e.g. sensor simulation)",
+          "explanationKo": "같은 스테이지를 여러 델리게이트로 볼 수 있습니다. 화살표는 한 방향(데이터 소비)입니다."
+        },
+        {
+          "id": "CX-D4-02-b",
+          "language": "shell",
+          "title": "Choosing a renderer in usdview",
+          "code": "# open a stage in usdview (uses Hydra; Storm is the default delegate)\nusdview robot_cell.usda\n\n# list or pick a different render delegate if plugins are installed\nusdview --renderer Storm robot_cell.usda\n",
+          "explanationKo": "usdview는 Hydra 기반 뷰어입니다. 설치된 델리게이트 플러그인에 따라 선택 가능한 렌더러가 달라집니다."
+        }
+      ],
+      "roboticsUseCaseKo": {
+        "title": "센서 시뮬레이션 렌더링",
+        "description": "로봇 시뮬레이터는 같은 USD 씬을 사람이 보는 실시간 뷰포트와 카메라/라이다 센서 시뮬레이션용 렌더러로 동시에 활용할 수 있습니다. 렌더러 측 구현이 씬 데이터와 분리되어 있기 때문입니다."
+      },
+      "commonMistakesKo": [
+        "렌더 델리게이트가 USD 레이어를 수정한다고 생각함",
+        "Hydra가 특정 렌더러 하나의 이름이라고 생각함"
+      ],
+      "sourceIds": [
+        "R18"
+      ],
+      "questionIds": []
+    },
+    {
+      "id": "L-D4-03",
+      "domainId": "D4",
+      "objectiveIds": [
+        "4.3"
+      ],
+      "order": 25,
+      "title": "Visualization Strategy",
+      "titleKo": "시각화 전략",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 25,
+      "prerequisiteLessonIds": [
+        "L-D4-02"
+      ],
+      "summaryEn": "For comparable reviews, align the whole rendering setup: render delegate and version, renderer settings, color management, camera, lighting and scene state (variant selections, loaded payloads, time code). Architectural compatibility through Hydra does not guarantee identical images, and a shared filename is not a full rendering contract.",
+      "keyPointsEn": [
+        "Same scene file + different delegate/settings can produce different images.",
+        "Specify: delegate, renderer settings, color management, camera, lighting, time code.",
+        "Scene state matters: variant selections, payload load state, session-layer overrides.",
+        "Store review settings explicitly (e.g. in a review layer) so others can reproduce them.",
+        "Hydra compatibility means data can flow, not that every renderer interprets materials identically."
+      ],
+      "explanationKo": "리뷰어 A와 B가 '같은 USD 파일'을 열었는데 이미지가 다르게 보이는 일은 흔합니다. 비교 가능한 리뷰를 하려면 렌더링 환경 전체를 맞춰야 합니다.\n\n맞춰야 할 항목\n• 렌더 델리게이트와 버전 (Storm vs 패스 트레이서)\n• 렌더러 설정 (샘플 수, 해상도 등)\n• 컬러 매니지먼트 (색 공간, 디스플레이 변환)\n• 카메라 (어떤 카메라 프림, 초점 거리)\n• 조명 (어떤 조명 레이어 사용)\n• 씬 상태 (배리언트 선택, 페이로드 로드 여부, 타임코드, 세션 레이어 오버라이드)\n\nHydra 덕분에 여러 렌더러가 같은 데이터를 받을 수 있지만, '아키텍처 호환성 = 동일한 이미지'는 아닙니다. 렌더러마다 재질 해석, 조명 계산 방식이 다를 수 있습니다.\n\n실무 팁: 리뷰용 카메라·조명·배리언트 선택을 별도의 리뷰 레이어로 만들고, 렌더러 설정을 문서화해 함께 공유하면 재현성이 높아집니다.",
+      "keyTerms": [
+        {
+          "term": "Color management",
+          "ko": "컬러 매니지먼트",
+          "definitionKo": "색 공간과 디스플레이 변환을 일관되게 관리하는 것."
+        },
+        {
+          "term": "Review layer",
+          "ko": "리뷰 레이어",
+          "definitionKo": "리뷰용 카메라·조명·선택 상태를 담은 레이어."
+        },
+        {
+          "term": "Rendering contract",
+          "ko": "렌더링 계약",
+          "definitionKo": "비교 가능한 이미지를 위해 합의된 렌더링 조건 전체."
+        }
+      ],
+      "codeExamples": [
+        {
+          "id": "CX-D4-03-a",
+          "language": "usda",
+          "title": "A review layer that pins scene state",
+          "code": "#usda 1.0\n(\n    doc = \"Review setup v3: delegate=Storm, display=sRGB, time=48\"\n    subLayers = [\n        @./cell_layout.usda@\n    ]\n)\n\nover \"Cell\"\n{\n    over \"Robot_01\" (\n        variants = {\n            string gripper = \"suction\"\n        }\n    )\n    {\n    }\n}\n\ndef Camera \"ReviewCam\"\n{\n    float focalLength = 35\n    double3 xformOp:translate = (4, -4, 2)\n    uniform token[] xformOpOrder = [\"xformOp:translate\"]\n}\n\ndef DistantLight \"ReviewKey\"\n{\n    float inputs:intensity = 3\n}\n",
+          "explanationKo": "리뷰 카메라, 조명, 배리언트 선택을 한 레이어에 고정했습니다. 렌더러·색 관리 설정은 레이어 문서와 별도 리뷰 지침에 함께 기록합니다."
+        }
+      ],
+      "roboticsUseCaseKo": {
+        "title": "고객사 셀 디자인 리뷰",
+        "description": "고객사와 원격으로 로봇 셀 디자인을 리뷰할 때 리뷰 레이어(카메라·조명·그리퍼 선택)와 렌더러 설정을 공유하면, 양쪽이 같은 화면을 보고 간섭 여부를 논의할 수 있습니다."
+      },
+      "commonMistakesKo": [
+        "같은 파일이면 같은 이미지가 나온다고 생각함",
+        "배리언트 선택/페이로드 로드 상태를 맞추지 않음",
+        "Hydra 지원이 동일한 재질 표현을 보장한다고 생각함"
+      ],
+      "sourceIds": [
+        "R18"
+      ],
+      "questionIds": []
+    },
+    {
+      "id": "L-D4-04",
+      "domainId": "D4",
+      "objectiveIds": [
+        "4.4"
+      ],
+      "order": 26,
+      "title": "Tool Compatibility: Beyond 'Supports USD'",
+      "titleKo": "도구 호환성: 'USD 지원'을 넘어서",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 30,
+      "prerequisiteLessonIds": [
+        "L-D4-03"
+      ],
+      "summaryEn": "Replace a vague 'supports USD' claim with a feature-based acceptance plan: data direction (import/export), composition preservation (layers, references, variants), geometry, materials, animation, physics, custom data and versions. Flattening bakes the selected variant and removes alternatives; check that tools preserve properties they do not interpret.",
+      "keyPointsEn": [
+        "Test import and export separately; round trips may lose structure.",
+        "Does the tool preserve composition (sublayers, references, variants) or flatten it?",
+        "Check geometry, materials, animation, physics schemas, custom properties and metadata.",
+        "Stage.Flatten() writes one layer with arcs resolved: only the selected variant survives.",
+        "Unknown/custom properties should pass through untouched; verify it.",
+        "Opening or rendering a file once is one observation, not full compatibility."
+      ],
+      "explanationKo": "'이 툴은 USD를 지원합니다'라는 말은 너무 모호합니다. 실제로는 기능별로 확인해야 합니다.\n\n호환성 검증 항목(수용 기준)\n• 데이터 방향: 가져오기(import)만? 내보내기(export)도? 왕복(round trip) 시 무엇이 남는가?\n• 컴포지션 보존: 서브레이어/레퍼런스/배리언트 구조를 유지하는가, 하나로 평탄화(flatten)하는가?\n• 지오메트리: 메시, 노멀, UV, 서브디비전\n• 재질: UsdPreviewSurface, MDL 등 어떤 셰이딩을 이해하는가\n• 애니메이션: 타임 샘플, 스켈레톤\n• 물리: UsdPhysics 리지드 바디, 조인트\n• 커스텀 데이터: 이해하지 못하는 커스텀 프로퍼티·메타데이터를 그대로 보존하는가\n• 버전: 어떤 USD 버전/스키마 버전 기준인가\n\nFlatten에 대한 정확한 이해가 중요합니다. Stage.Flatten()은 합성 결과를 단일 레이어로 굽습니다. 이때 컴포지션 아크가 사라지고, 배리언트는 현재 선택된 것만 남고 나머지 대안은 제거됩니다. 이는 단순히 레이어를 합치는 것(layer stack 병합)과 다릅니다.\n\n파일을 한 번 열어 화면에 보였다는 것은 '관찰 하나'일 뿐입니다. 위 항목별 테스트 케이스를 만들어 통과 여부를 확인해야 호환성을 말할 수 있습니다.",
+      "keyTerms": [
+        {
+          "term": "Acceptance plan",
+          "ko": "수용 계획",
+          "definitionKo": "기능별 테스트와 통과 기준을 정의한 검증 계획."
+        },
+        {
+          "term": "Flatten",
+          "ko": "평탄화",
+          "definitionKo": "합성 결과를 아크 없는 단일 레이어로 굽는 것."
+        },
+        {
+          "term": "Round trip",
+          "ko": "왕복 변환",
+          "definitionKo": "가져온 뒤 다시 내보낼 때 데이터가 보존되는지 여부."
+        },
+        {
+          "term": "Pass-through",
+          "ko": "통과 보존",
+          "definitionKo": "툴이 해석하지 않는 데이터를 손대지 않고 유지하는 것."
+        }
+      ],
+      "codeExamples": [
+        {
+          "id": "CX-D4-04-a",
+          "language": "python",
+          "title": "Flatten bakes the selected variant",
+          "code": "from pxr import Usd, Sdf\n\nlayer = Sdf.Layer.CreateAnonymous(\"amr.usda\")\nlayer.ImportFromString(\"\"\"#usda 1.0\ndef Xform \"AMR\" (\n    variants = {\n        string module = \"lift\"\n    }\n    prepend variantSets = \"module\"\n)\n{\n    variantSet \"module\" = {\n        \"conveyor\" {\n            double sss:topHeightM = 0.6\n        }\n        \"lift\" {\n            double sss:topHeightM = 0.9\n        }\n    }\n}\n\"\"\")\nstage = Usd.Stage.Open(layer)\nflat = stage.Flatten()\ntext = flat.ExportToString()\nprint(\"variantSet kept?\", \"variantSet\" in text)     # False\nprint(\"value baked:\", \"0.9\" in text, \"| conveyor kept?\", \"0.6\" in text)\n",
+          "explanationKo": "Flatten 결과에는 선택된 lift 배리언트 값(0.9)만 남고 conveyor 대안과 variantSet 구조는 사라집니다."
+        },
+        {
+          "id": "CX-D4-04-b",
+          "language": "python",
+          "title": "Check that a tool preserved custom data",
+          "code": "from pxr import Usd, Sdf\n\ndef custom_props(stage):\n    return {(str(p.GetPath()), a.GetName()) for p in stage.Traverse()\n            for a in p.GetAttributes() if a.GetName().startswith(\"sss:\")}\n\nbefore = Usd.Stage.CreateInMemory()\nprim = before.DefinePrim(\"/Robot\", \"Xform\")\nprim.CreateAttribute(\"sss:maxPayloadKg\", Sdf.ValueTypeNames.Float).Set(5.0)\n\n# simulate a tool export that dropped unknown properties\nafter = Usd.Stage.CreateInMemory()\nafter.DefinePrim(\"/Robot\", \"Xform\")\n\nlost = custom_props(before) - custom_props(after)\nprint(\"lost custom properties:\", lost)\n",
+          "explanationKo": "툴 왕복 전후의 커스텀 프로퍼티를 비교하는 수용 테스트의 한 예입니다."
+        }
+      ],
+      "roboticsUseCaseKo": {
+        "title": "CAD/시뮬레이터 툴 선정",
+        "description": "새 로봇 시뮬레이터를 도입할 때 '조인트 한계 유지, 충돌체 유지, 재질 유지, sss: 커스텀 프로퍼티 보존, 배리언트 보존' 같은 테스트 케이스로 기존 툴과 비교 검증합니다."
+      },
+      "commonMistakesKo": [
+        "파일이 열리면 호환된다고 판단함",
+        "Flatten이 배리언트를 모두 보존한다고 생각함",
+        "import 지원을 export/왕복 지원과 같다고 생각함"
+      ],
+      "sourceIds": [
+        "R16",
+        "R17",
+        "R29",
+        "SRC-TR-DATA-EXCHANGE"
+      ],
+      "questionIds": []
+    },
+    {
+      "id": "L-D4-05",
+      "domainId": "D4",
+      "objectiveIds": [
+        "4.5"
+      ],
+      "order": 27,
+      "title": "Interoperability and Data Exchange",
+      "titleKo": "상호운용성과 데이터 교환",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 30,
+      "prerequisiteLessonIds": [
+        "L-D4-04"
+      ],
+      "summaryEn": "Identify which data must survive each boundary and define acceptance criteria per consumer. A common two-phase pattern first extracts source data faithfully into USD (conceptual mapping), then applies consumer-specific transforms (units, axis, simplification). A visualization exchange need not be an editable round trip, and two-phase export is a useful pattern rather than a universal requirement.",
+      "keyPointsEn": [
+        "Conceptual data mapping: map source concepts (parts, assemblies, joints, materials) to USD concepts (prims, schemas, properties).",
+        "Phase 1 (extract): faithful translation into USD, preserving source structure and units metadata.",
+        "Phase 2 (transform): consumer-specific changes, e.g. unit/axis conversion, decimation, renaming.",
+        "Units and axis must be declared and handled (metersPerUnit, upAxis).",
+        "Acceptance criteria differ per consumer: viewing vs editing vs simulation.",
+        "Data exchange can be implemented by exporters/importers, converters or file-format plugins."
+      ],
+      "explanationKo": "상호운용성은 '다른 툴 사이에서 필요한 데이터가 살아남는 것'입니다. 모든 데이터를 완벽히 왕복시키는 것이 아니라, 각 경계에서 '무엇이 반드시 살아남아야 하는가'를 정하는 것에서 시작합니다.\n\n개념 데이터 매핑(Conceptual Data Mapping): 원본 툴의 개념(CAD의 파트·어셈블리·조인트·재질)을 USD 개념(프림 계층, 스키마, 프로퍼티)에 대응시키는 작업입니다. 예: 어셈블리 → Xform 계층, 파트 → Mesh, 조인트 → UsdPhysics 조인트 프림.\n\n2단계 교환 패턴\n 1단계(추출): 원본 데이터를 최대한 충실하게 USD로 옮깁니다. 원본 단위·구조를 유지하고 metersPerUnit, upAxis를 정확히 기록합니다.\n 2단계(변환): 소비자별 요구에 맞게 변환합니다. 단위/축 변환, 폴리곤 단순화, 이름 정리, 불필요 데이터 제거 등.\n이렇게 나누면 원본 충실 데이터가 남아 있어 다른 소비자용 변환을 다시 만들 수 있습니다.\n\n단, 2단계 패턴은 유용한 '패턴'이지 모든 툴에 필수인 '규칙'은 아닙니다. 또한 소비자마다 수용 기준이 다릅니다. 고객 시각화 리뷰용이라면 편집 가능한 왕복이 필요 없고 형상·재질만 맞으면 될 수 있습니다. 시뮬레이션용이라면 조인트·질량·충돌체가 필수입니다.\n\n구현 방식은 내보내기/가져오기 플러그인, 독립 변환기, 또는 다른 포맷을 USD처럼 읽게 해주는 파일 포맷 플러그인(Sdf file format plugin) 등이 있습니다.",
+      "keyTerms": [
+        {
+          "term": "Conceptual data mapping",
+          "ko": "개념 데이터 매핑",
+          "definitionKo": "원본 툴 개념을 USD 개념에 대응시키는 설계."
+        },
+        {
+          "term": "Two-phase exchange",
+          "ko": "2단계 교환",
+          "definitionKo": "충실한 추출 후 소비자별 변환을 적용하는 패턴."
+        },
+        {
+          "term": "File format plugin",
+          "ko": "파일 포맷 플러그인",
+          "definitionKo": "다른 포맷을 USD 레이어로 읽고 쓸 수 있게 하는 Sdf 플러그인."
+        },
+        {
+          "term": "Acceptance criteria",
+          "ko": "수용 기준",
+          "definitionKo": "소비자별로 반드시 보존되어야 할 데이터와 허용 오차."
+        }
+      ],
+      "codeExamples": [
+        {
+          "id": "CX-D4-05-a",
+          "language": "python",
+          "title": "Phase 1 extract (mm, Z-up) then phase 2 transform for a meters consumer",
+          "code": "from pxr import Usd, UsdGeom, Gf\n\n# Phase 1: faithful extract, keep source units (millimeters) and declare them\nsrc = Usd.Stage.CreateInMemory()\nUsdGeom.SetStageUpAxis(src, UsdGeom.Tokens.z)\nUsdGeom.SetStageMetersPerUnit(src, UsdGeom.LinearUnits.millimeters)\nbase = UsdGeom.Xform.Define(src, \"/Robot/Base\")\nbase.AddTranslateOp().Set(Gf.Vec3d(0, 0, 450))   # 450 mm\n\n# Phase 2: consumer wants meters -> wrap with a scale on a new root layer\ndst = Usd.Stage.CreateInMemory()\nUsdGeom.SetStageUpAxis(dst, UsdGeom.Tokens.z)\nUsdGeom.SetStageMetersPerUnit(dst, UsdGeom.LinearUnits.meters)\nwrapper = UsdGeom.Xform.Define(dst, \"/Robot\")\nwrapper.GetPrim().GetReferences().AddReference(src.GetRootLayer().identifier, \"/Robot\")\nfactor = UsdGeom.LinearUnits.millimeters / UsdGeom.LinearUnits.meters\nwrapper.AddScaleOp().Set(Gf.Vec3f(factor))\n\npt = UsdGeom.Xformable(dst.GetPrimAtPath(\"/Robot/Base\")).ComputeLocalToWorldTransform(0).ExtractTranslation()\nprint(\"base height in meters:\", round(pt[2], 6))   # 0.45\n",
+          "explanationKo": "1단계에서는 원본 단위(mm)를 그대로 두고 metersPerUnit으로 선언합니다. 2단계에서 미터 단위 소비자용으로 스케일을 적용한 래퍼 레이어를 만들어 원본은 보존합니다."
+        }
+      ],
+      "roboticsUseCaseKo": {
+        "title": "CAD → 시뮬레이터 / 고객 리뷰",
+        "description": "같은 로봇 CAD 데이터를 1단계로 충실히 USD화한 뒤, 시뮬레이터용(미터 단위, 충돌체 단순화, 조인트 포함)과 고객 리뷰용(USDZ, 형상·재질만) 두 가지로 2단계 변환합니다. 각각 수용 기준이 다릅니다."
+      },
+      "commonMistakesKo": [
+        "모든 교환은 편집 가능한 왕복이어야 한다고 생각함",
+        "단위·축을 기록하지 않고 변환함",
+        "2단계 패턴을 모든 경우의 필수 규칙으로 생각함"
+      ],
+      "sourceIds": [
+        "R16",
+        "R24",
+        "R25",
+        "R31",
+        "SRC-TR-DATA-EXCHANGE"
+      ],
+      "questionIds": []
+    },
+    {
+      "id": "L-D4-06",
+      "domainId": "D4",
+      "objectiveIds": [
+        "4.6"
+      ],
+      "order": 28,
+      "title": "Large-Scene Scalability: Payloads and Instancing",
+      "titleKo": "대규모 씬 확장성: 페이로드와 인스턴싱",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 30,
+      "prerequisiteLessonIds": [
+        "L-D4-05"
+      ],
+      "summaryEn": "Payloads control what loads; scenegraph instancing shares the composed structure of repeated assets (instanceable prims with identical composition share a prototype). They can coexist. References alone do not guarantee sharing. Instance roots keep their own transforms and can still be overridden, but descendants (instance proxies) cannot be edited directly. Measure benefits on representative scenes.",
+      "keyPointsEn": [
+        "instanceable = true on a prim with composition arcs lets identical prims share a prototype.",
+        "Only instance roots are individually editable (e.g. transform, variant selection); descendants are instance proxies and read-only.",
+        "Changing a variant selection on one instance can create a different prototype.",
+        "References without instanceable do not share scene-graph structure.",
+        "Point instancing (UsdGeomPointInstancer) handles very large numbers of simple copies via arrays.",
+        "Payloads (what loads) and instancing (sharing what is loaded) solve different problems and combine well."
+      ],
+      "explanationKo": "대규모 씬에서 성능을 다루는 두 가지 핵심 도구가 있습니다.\n\n1) 페이로드 – '무엇을 로드할지' 제어합니다. 필요 없는 부분을 아예 메모리에 올리지 않습니다.\n\n2) 씬그래프 인스턴싱 – '로드된 것을 공유'합니다. 같은 에셋을 레퍼런스하는 프림에 instanceable = true를 지정하면, 컴포지션이 동일한 프림들은 하나의 프로토타입(prototype)을 공유합니다. 창고 선반 5,000개가 모두 같은 내부 구조를 공유하므로 메모리와 처리량이 크게 줄 수 있습니다.\n\n인스턴싱의 규칙\n• 인스턴스 루트(instanceable 프림 자체)는 각자의 위치(transform)를 가지며, 배리언트 선택 같은 의견도 작성할 수 있습니다.\n• 인스턴스 루트 아래 자식들은 '인스턴스 프록시'로, 개별 편집이 불가능합니다. 특정 선반 하나의 내부 부품만 바꾸려면 그 프림의 instanceable을 해제하거나 배리언트를 다르게 선택해야 합니다(그러면 별도 프로토타입이 생김).\n• 레퍼런스만 쓰고 instanceable을 지정하지 않으면 구조가 공유되지 않습니다. '레퍼런스 = 자동 공유'가 아닙니다.\n• 수만~수백만 개의 단순 복제(나무, 볼트, 파티클)는 배열로 위치를 저장하는 포인트 인스턴서(UsdGeomPointInstancer)가 적합합니다.\n\n페이로드와 인스턴싱은 함께 쓸 수 있으며(인스턴스 안에 페이로드), 효과는 실제 규모의 대표 씬에서 측정해야 합니다.",
+      "keyTerms": [
+        {
+          "term": "Scenegraph instancing",
+          "ko": "씬그래프 인스턴싱",
+          "definitionKo": "instanceable 프림들이 프로토타입을 공유하는 방식."
+        },
+        {
+          "term": "Prototype",
+          "ko": "프로토타입",
+          "definitionKo": "인스턴스들이 공유하는 합성된 하위 구조."
+        },
+        {
+          "term": "Instance proxy",
+          "ko": "인스턴스 프록시",
+          "definitionKo": "인스턴스 아래 자식 프림의 읽기 전용 표현."
+        },
+        {
+          "term": "PointInstancer",
+          "ko": "포인트 인스턴서",
+          "definitionKo": "배열 데이터로 대량 복제를 표현하는 UsdGeom 스키마."
+        }
+      ],
+      "codeExamples": [
+        {
+          "id": "CX-D4-06-a",
+          "language": "python",
+          "title": "Instanceable racks share one prototype",
+          "code": "from pxr import Usd, Sdf, Gf, UsdGeom\n\nrack = Sdf.Layer.CreateAnonymous(\"rack.usda\")\nrack.ImportFromString('#usda 1.0\\n(\\n defaultPrim = \"Rack\"\\n)\\ndef Xform \"Rack\"\\n{\\n def Cube \"Shelf\"\\n {\\n }\\n}\\n')\n\nstage = Usd.Stage.CreateInMemory()\nfor i in range(100):\n    p = stage.DefinePrim(f\"/Warehouse/Rack_{i:03d}\", \"Xform\")\n    p.GetReferences().AddReference(rack.identifier)\n    p.SetInstanceable(True)\n    UsdGeom.Xformable(p).AddTranslateOp().Set(Gf.Vec3d(i * 2.0, 0, 0))  # instance root: editable\n\nprint(\"prototypes:\", len(stage.GetPrototypes()))          # 1\nshelf = stage.GetPrimAtPath(\"/Warehouse/Rack_005/Shelf\")\nprint(\"instance proxy:\", shelf.IsInstanceProxy())          # True\ntry:\n    shelf.CreateAttribute(\"sss:damaged\", Sdf.ValueTypeNames.Bool).Set(True)\nexcept Exception:\n    print(\"cannot edit inside an instance -> de-instance Rack_005 or use a variant\")\n",
+          "explanationKo": "100개의 랙이 프로토타입 1개를 공유합니다. 인스턴스 루트의 위치는 개별 설정 가능하지만, 내부 Shelf는 인스턴스 프록시라 편집할 수 없습니다."
+        }
+      ],
+      "roboticsUseCaseKo": {
+        "title": "물류센터 디지털 트윈",
+        "description": "동일한 랙 수천 개는 instanceable 레퍼런스로, 각 랙의 고해상도 상품 메시는 페이로드로 두면, AMR 경로 계획 시에는 가볍게, 피킹 시뮬레이션 시에는 필요한 구역만 로드해 사용할 수 있습니다."
+      },
+      "commonMistakesKo": [
+        "레퍼런스만으로 자동 공유된다고 생각함",
+        "인스턴스 내부 자식을 개별 편집하려 함",
+        "페이로드와 인스턴싱이 같은 문제를 푼다고 생각함"
+      ],
+      "sourceIds": [
+        "R10",
+        "R19",
+        "R26",
+        "SRC-TR-MODULARITY"
+      ],
+      "questionIds": []
+    },
+    {
+      "id": "L-D4-07",
+      "domainId": "D4",
+      "objectiveIds": [
+        "4.7"
+      ],
+      "order": 29,
+      "title": "Building a Credible Adoption Case",
+      "titleKo": "신뢰할 수 있는 도입 사례 만들기",
+      "difficulty": "Beginner",
+      "estimatedMinutes": 25,
+      "prerequisiteLessonIds": [
+        "L-D4-06"
+      ],
+      "summaryEn": "A credible adoption case records the current problem, the proposed change, the expected result, cost, acceptance evidence and a fallback plan. Measure outcomes such as handoff time or avoidable rework. One attractive render or activity counts are not evidence that the target delay improved.",
+      "keyPointsEn": [
+        "Problem: what hurts today, with a baseline measurement.",
+        "Change: what OpenUSD capability is applied, in what scope.",
+        "Expected result and how it will be measured.",
+        "Cost: tooling, integration, training, maintenance.",
+        "Acceptance evidence and decision criteria.",
+        "Fallback: what happens if the pilot does not meet the criteria."
+      ],
+      "explanationKo": "도입 사례(adoption case)는 의사결정자를 설득하는 문서입니다. 신뢰를 얻으려면 다음 여섯 가지가 필요합니다.\n\n1. 현재 문제: 지금 무엇이 문제인가? 기준값(baseline)을 측정해 제시 (예: 셀 레이아웃 변경 반영에 평균 3일)\n2. 제안 변경: 어떤 OpenUSD 기능을 어떤 범위에 적용하는가 (예: 팀별 레이어 + 레퍼런스 기반 셀 조립)\n3. 기대 결과: 어떤 지표가 얼마나 좋아질 것인가, 어떻게 측정할 것인가\n4. 비용: 툴 라이선스, 변환기 개발, 교육, 유지보수\n5. 수용 증거: 어떤 결과가 나오면 성공으로 판단하는가\n6. 대안(fallback): 기준을 충족하지 못하면 어떻게 되돌리거나 축소하는가\n\n멋진 렌더 이미지 한 장은 사례가 아닙니다. '변환된 파일 수', '교육 이수 인원' 같은 활동 수치도 목표로 한 지연이 줄었다는 증거가 아닙니다. 핸드오프 시간, 회피 가능한 재작업 건수처럼 '결과'를 측정해야 합니다.",
+      "keyTerms": [
+        {
+          "term": "Adoption case",
+          "ko": "도입 사례",
+          "definitionKo": "문제·변경·기대 결과·비용·증거·대안을 담은 제안."
+        },
+        {
+          "term": "Baseline",
+          "ko": "기준값",
+          "definitionKo": "변경 전 측정한 현재 수준."
+        },
+        {
+          "term": "Fallback plan",
+          "ko": "대안 계획",
+          "definitionKo": "실패 시 되돌리거나 축소하는 계획."
+        }
+      ],
+      "codeExamples": [
+        {
+          "id": "CX-D4-07-a",
+          "language": "python",
+          "title": "Adoption case completeness check",
+          "code": "REQUIRED = [\"problem\", \"baseline\", \"change\", \"expected_result\", \"cost\", \"acceptance\", \"fallback\"]\n\ncase = {\n    \"problem\": \"Cell layout changes take days to reach simulation\",\n    \"baseline\": \"3.0 days average over last 10 changes\",\n    \"change\": \"Per-team layers + referenced robot assets for one production line\",\n    \"expected_result\": \"<= 1.0 day average\",\n    \"cost\": \"2 engineer-months converter work + training\",\n    \"acceptance\": \"10 consecutive changes measured in pilot\",\n    \"fallback\": \"\",\n}\nmissing = [k for k in REQUIRED if not case.get(k)]\nprint(\"missing:\", missing or \"none\")\n",
+          "explanationKo": "필수 항목이 빠진 도입 사례를 찾아내는 간단한 점검 예시입니다. 여기서는 fallback이 비어 있습니다."
+        }
+      ],
+      "roboticsUseCaseKo": {
+        "title": "로봇 셀 설계 프로세스 개선 제안",
+        "description": "'USD 기반 디지털 트윈 도입' 제안서에 현재 레이아웃 변경 반영 시간(기준값), 파일럿 라인 범위, 목표 시간, 개발·교육 비용, 성공 판정 기준, 실패 시 기존 프로세스 복귀 계획을 모두 포함합니다."
+      },
+      "commonMistakesKo": [
+        "렌더 이미지나 데모만으로 사례를 구성함",
+        "활동 지표를 성과로 제시함",
+        "실패 시 대안을 생략함"
+      ],
+      "sourceIds": [
+        "R21",
+        "SRC-TR-WHAT-OPENUSD"
+      ],
+      "questionIds": []
+    },
+    {
+      "id": "L-D4-08",
+      "domainId": "D4",
+      "objectiveIds": [
+        "4.8"
+      ],
+      "order": 30,
+      "title": "AOUSD and the OpenUSD Community",
+      "titleKo": "AOUSD와 OpenUSD 커뮤니티",
+      "difficulty": "Beginner",
+      "estimatedMinutes": 20,
+      "prerequisiteLessonIds": [
+        "L-D4-07"
+      ],
+      "summaryEn": "USD was developed at Pixar and open-sourced in 2016. The Alliance for OpenUSD (AOUSD), founded in 2023 by Pixar, Adobe, Apple, Autodesk and NVIDIA under the Joint Development Foundation (part of the Linux Foundation family), works on standardization and interoperability. Open-source code, documentation and forums support implementation and learning, but alliance participation does not replace product- and version-specific acceptance tests or vendor support agreements.",
+      "keyPointsEn": [
+        "Origin: Pixar; open-sourced in 2016.",
+        "AOUSD: founded 2023 (Pixar, Adobe, Apple, Autodesk, NVIDIA) under the Joint Development Foundation.",
+        "AOUSD focuses on written specifications, standardization and interoperability.",
+        "Community resources: the open-source repository, openusd.org docs, Learn OpenUSD, forums.",
+        "Membership or participation is not a compatibility guarantee for a given product version."
+      ],
+      "explanationKo": "USD는 Pixar에서 영화 제작 파이프라인을 위해 개발되었고 2016년에 오픈소스로 공개되었습니다.\n\nAOUSD(Alliance for OpenUSD)는 2023년 Pixar, Adobe, Apple, Autodesk, NVIDIA가 설립한 단체로, 리눅스 재단 계열의 Joint Development Foundation 산하에 있습니다. OpenUSD의 사양(specification)을 문서화하고 표준화하여 여러 산업과 툴 간 상호운용성을 높이는 것이 목표입니다.\n\n커뮤니티 자원\n• 오픈소스 저장소와 openusd.org 공식 문서 (API, 스펙, 툴셋)\n• NVIDIA Learn OpenUSD 커리큘럼\n• 포럼과 커뮤니티 토론\n\n주의할 점: 어떤 회사가 AOUSD 회원이라고 해서 그 회사 제품의 특정 버전이 우리 파이프라인의 모든 기능을 지원한다는 보장은 없습니다. 제품·버전별 수용 테스트와 벤더 지원 계약은 여전히 필요합니다. 표준화는 장기적인 상호운용성의 기반이지, 개별 통합 검증을 대신하지 않습니다.",
+      "keyTerms": [
+        {
+          "term": "AOUSD",
+          "ko": "OpenUSD 얼라이언스",
+          "definitionKo": "OpenUSD 표준화와 상호운용성을 추진하는 산업 단체 (2023년 설립)."
+        },
+        {
+          "term": "Joint Development Foundation",
+          "ko": "공동 개발 재단",
+          "definitionKo": "AOUSD가 속한 리눅스 재단 계열 조직."
+        },
+        {
+          "term": "Specification",
+          "ko": "사양",
+          "definitionKo": "구현과 무관하게 동작을 정의하는 표준 문서."
+        }
+      ],
+      "codeExamples": [
+        {
+          "id": "CX-D4-08-a",
+          "language": "python",
+          "title": "Check which OpenUSD version a tool environment uses",
+          "code": "from pxr import Usd\n\nmajor, minor, patch = Usd.GetVersion()      # e.g. (0, 26, 11) for release 26.11\nprint(f\"OpenUSD runtime version: {minor}.{patch:02d}\")\n# Record this in acceptance tests: community standards do not replace\n# product- and version-specific verification.\n",
+          "explanationKo": "툴 환경의 USD 버전을 기록하는 것은 버전별 수용 테스트의 기본입니다."
+        }
+      ],
+      "roboticsUseCaseKo": {
+        "title": "로보틱스 생태계와 표준",
+        "description": "로봇 시뮬레이션, CAD, 디지털 트윈 툴이 OpenUSD를 공통 언어로 채택하는 추세입니다. 하지만 도입 시에는 실제로 사용할 툴 버전으로 조인트·센서·재질 데이터가 보존되는지 직접 테스트해야 합니다."
+      },
+      "commonMistakesKo": [
+        "AOUSD 회원사 제품이면 호환성이 보장된다고 생각함",
+        "USD가 처음부터 NVIDIA가 만든 것이라고 생각함 (Pixar에서 시작)"
+      ],
+      "sourceIds": [
+        "R22",
+        "R21",
+        "SRC-TR-WHAT-OPENUSD"
+      ],
+      "questionIds": []
     }
   ]
 }
