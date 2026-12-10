@@ -6,6 +6,7 @@
 
 | 파일 | 역할 | 커버 항목 |
 |---|---|---|
+| `tests/ux_perf_audit.mjs` | 출시 전 반응형(320~1280px)·터치 타깃·WCAG 명암비·키보드 접근성·로딩/캐시/오프라인 성능 CDP 감사 | `TASK 02`, `TASK 03`, `BUG-023`, `BUG-024` |
 | `tests/integration_r3.mjs` | 3차 전체 통합·신규 기능 Chrome CDP E2E 자동화 | `IT-01`~`IT-22`, `NF-01`~`NF-07`, `CONSOLE` |
 | `tests/reverify_unverified.mjs` | Chrome DevTools Protocol(CDP) 기반 미검증 4건 재검수 E2E 자동화 | `TC-11`, `TC-18A`, `TC-18B`, `TC-30`, `TC-31`, `REG-01`(`BUG-002`) |
 | `tests/verify_pwa_assets.py` | PWA 브랜드 아이콘 5종 픽셀 규격·투명도·W3C maskable 안전 영역(80% 원, 반경 204.8px)·멀티프레임 ICO 검증 | `BUG-003` 에셋 검증 |
