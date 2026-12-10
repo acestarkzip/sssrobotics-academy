@@ -673,11 +673,16 @@ async function main() {
         const koSynthH2 = document.querySelector('#app h2')?.textContent?.trim();
         const koSynthOpt0 = document.querySelector('#app .option')?.textContent?.trim();
 
+        // Verify selected answer persists across ko -> both -> en language switches
+        chooseBank(0);
+        const pickedBeforeSwitch = bankRun.answers[0];
         setQuestionLanguage('both');
         const bothSynthSpan = document.querySelector('#app h2 .translation')?.textContent?.trim();
+        const keptAfterBoth = bankRun.answers[0] === pickedBeforeSwitch && Boolean(document.querySelector('#app .option.selected'));
 
         setQuestionLanguage('en');
         const enSynthHasKo = document.querySelector('#app h2')?.textContent?.includes('테스트 한국어');
+        const keptAfterEn = bankRun.answers[0] === pickedBeforeSwitch && Boolean(document.querySelector('#app .option.selected'));
 
         // Timed mock MUST lock to English even if questionLanguage === 'ko'
         state.questionLanguage = 'ko';
@@ -697,6 +702,8 @@ async function main() {
           koSynthOpt0,
           bothSynthSpan,
           enSynthHasKo,
+          keptAfterBoth,
+          keptAfterEn,
           timedLockedToEn,
           timedBlocksLangChange,
         };
@@ -709,6 +716,8 @@ async function main() {
         langRes.koSynthOpt0 === 'A. 한국어 보기 1' &&
         langRes.bothSynthSpan === '테스트 한국어 문항입니다.' &&
         !langRes.enSynthHasKo &&
+        langRes.keptAfterBoth &&
+        langRes.keptAfterEn &&
         langRes.timedLockedToEn &&
         langRes.timedBlocksLangChange;
       record('NF-02', '한국어·한영 병행·영어 학습 모드(미번역 폴백 + 합성 번역 + 실전 영어 고정) 검증', ok ? 'PASS' : 'FAIL', langRes);
