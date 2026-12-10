@@ -288,7 +288,7 @@
       "lessonIds": [
         "L-D1-01"
       ],
-      "difficulty": "Advanced",
+      "difficulty": "Intermediate",
       "type": "single-choice",
       "stem": "A reviewer says: \"Our cell has 12 files, so the scene contains 12 objects.\" What is the best correction?",
       "options": [
@@ -647,7 +647,7 @@
       "lessonIds": [
         "L-D1-02"
       ],
-      "difficulty": "Advanced",
+      "difficulty": "Intermediate",
       "type": "single-choice",
       "stem": "A physics engineer wants to connect a revolute joint to the two links it constrains. Which modeling is consistent with UsdPhysics?",
       "options": [
@@ -1615,7 +1615,7 @@
       "lessonIds": [
         "L-D1-05"
       ],
-      "difficulty": "Advanced",
+      "difficulty": "Intermediate",
       "type": "single-choice",
       "stem": "Which statement correctly distinguishes typed and API schemas?",
       "options": [
@@ -1839,7 +1839,7 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "Same attribute (samples {0: 0.0, 24: 0.08}, double type, default stage settings). What does attr.Get(12) return?",
+      "stem": "A double attribute has time samples {0: 0.0, 24: 0.08}, no default value, and the stage uses its default interpolation settings. What does attr.Get(12) return?",
       "options": [
         {
           "id": "A",
@@ -2012,7 +2012,7 @@
       "lessonIds": [
         "L-D1-06"
       ],
-      "difficulty": "Advanced",
+      "difficulty": "Intermediate",
       "type": "single-choice",
       "stem": "A log recorder writes gripper openings as time samples. A colleague expects the simulator to \"replay the physics\" from these samples. What is the correct clarification?",
       "options": [
@@ -2100,37 +2100,38 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "Can metadata be time-sampled?",
+      "stem": "Which pair of layer metadata fields describes the intended playback range of a layer's time samples?",
       "options": [
         {
           "id": "A",
-          "text": "Only customData can be time-sampled",
+          "text": "defaultPrim and kind",
           "correct": false,
-          "explanationKo": "customData도 시간 샘플을 가질 수 없습니다."
+          "explanationKo": "defaultPrim은 기본 레퍼런스 대상, kind는 프림의 모델 계층 분류입니다."
         },
         {
           "id": "B",
-          "text": "Yes, any metadata field can have time samples",
+          "text": "upAxis and metersPerUnit",
           "correct": false,
-          "explanationKo": "메타데이터는 시간에 따라 변할 수 없습니다."
+          "explanationKo": "좌표축과 길이 단위를 설명하는 메타데이터입니다."
         },
         {
           "id": "C",
-          "text": "No; values that change over time belong in time-sampled attributes",
+          "text": "startTimeCode and endTimeCode",
           "correct": true,
-          "explanationKo": "메타데이터는 시간 샘플을 가질 수 없습니다. 변화하는 값은 어트리뷰트로 작성합니다."
+          "explanationKo": "startTimeCode/endTimeCode는 레이어의 재생(타임코드) 범위를 설명하는 레이어 메타데이터입니다."
         },
         {
           "id": "D",
-          "text": "Only in .usdc files",
+          "text": "customData and assetInfo",
           "correct": false,
-          "explanationKo": "포맷과 무관합니다."
+          "explanationKo": "사용자 주석과 에셋 식별 정보를 담는 딕셔너리입니다."
         }
       ],
       "answer": "C",
-      "explanationKo": "가이드: Changing values such as pressure belong in time-sampled attributes.",
+      "explanationKo": "시간 관련 레이어 메타데이터: timeCodesPerSecond, startTimeCode, endTimeCode.",
       "sourceIds": [
-        "R07"
+        "R07",
+        "R06"
       ],
       "tags": []
     },
@@ -2358,7 +2359,7 @@
       "lessonIds": [
         "L-D1-07"
       ],
-      "difficulty": "Advanced",
+      "difficulty": "Intermediate",
       "type": "single-choice",
       "stem": "A pneumatic gripper's air pressure changes during a cycle. A developer stores it as prim metadata. What is the best correction?",
       "options": [
@@ -3406,37 +3407,37 @@
       "lessonIds": [
         "L-D2-04"
       ],
-      "difficulty": "Beginner",
+      "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "If a reference does not specify a prim path, which prim in the target layer is used?",
+      "stem": "A prim references robot.usda without a prim path, but robot.usda authors no defaultPrim. What happens?",
       "options": [
         {
           "id": "A",
-          "text": "The first prim alphabetically",
+          "text": "The first root prim in robot.usda is used automatically",
           "correct": false,
-          "explanationKo": "알파벳 순서는 사용되지 않습니다."
+          "explanationKo": "첫 번째 루트 프림을 자동으로 고르지 않습니다."
         },
         {
           "id": "B",
-          "text": "All root prims at once",
+          "text": "All root prims of robot.usda are composed under the prim",
           "correct": false,
-          "explanationKo": "모든 루트 프림이 한꺼번에 들어오지 않습니다."
+          "explanationKo": "모든 루트 프림을 한꺼번에 가져오지 않습니다."
         },
         {
           "id": "C",
-          "text": "The last prim defined in the file",
+          "text": "The stage refuses to open",
           "correct": false,
-          "explanationKo": "파일 내 정의 순서는 무관합니다."
+          "explanationKo": "스테이지는 열리며, 해당 레퍼런스만 오류로 보고됩니다."
         },
         {
           "id": "D",
-          "text": "The layer's defaultPrim",
+          "text": "The reference cannot be resolved: a composition error is reported and nothing from robot.usda is composed under the prim",
           "correct": true,
-          "explanationKo": "프림 경로를 생략하면 대상 레이어의 defaultPrim이 사용됩니다."
+          "explanationKo": "대상 프림을 정할 수 없으므로 '미해결 레퍼런스' 컴포지션 오류가 보고되고 아무 내용도 합성되지 않습니다(실행 검증됨)."
         }
       ],
       "answer": "D",
-      "explanationKo": "에셋 파일에 defaultPrim을 지정해 두면 레퍼런스가 간단해집니다.",
+      "explanationKo": "에셋 레이어에 defaultPrim을 지정하거나, 레퍼런스에 프림 경로를 명시해야 합니다.",
       "sourceIds": [
         "R09",
         "R07"
@@ -3581,35 +3582,35 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "What is the result of opening a stage with LoadNone where /Conveyor has a payload containing /Conveyor/Belt?",
+      "stem": "A stage was opened with Usd.Stage.LoadNone. Which call loads only the payload of /Cell/Robot_07 (and its descendants)?",
       "options": [
         {
           "id": "A",
-          "text": "Neither /Conveyor nor /Conveyor/Belt exists",
+          "text": "stage.Reload()",
           "correct": false,
-          "explanationKo": "페이로드 아크를 가진 프림은 존재합니다."
+          "explanationKo": "Reload는 레이어를 디스크에서 다시 읽는 함수이며 페이로드 로드 범위를 바꾸지 않습니다."
         },
         {
           "id": "B",
-          "text": "/Conveyor exists, but /Conveyor/Belt is not populated until /Conveyor is loaded",
+          "text": "stage.Load(\"/Cell/Robot_07\")",
           "correct": true,
-          "explanationKo": "페이로드를 가진 프림 자체는 존재하지만 페이로드 내용(Belt)은 로드 전까지 구성되지 않습니다(실행 검증됨)."
+          "explanationKo": "Load(path)는 지정한 경로의 페이로드를 로드해 작업 집합에 추가합니다(레슨 예제로 실행 검증)."
         },
         {
           "id": "C",
-          "text": "The stage fails to open",
+          "text": "stage.Flatten()",
           "correct": false,
-          "explanationKo": "정상적으로 열립니다."
+          "explanationKo": "Flatten은 단일 레이어를 만드는 함수이며 로드 제어 기능이 아닙니다."
         },
         {
           "id": "D",
-          "text": "Both exist, but Belt has no attributes",
+          "text": "Usd.Stage.Open(path, Usd.Stage.LoadAll)",
           "correct": false,
-          "explanationKo": "자식은 아예 구성되지 않습니다."
+          "explanationKo": "새 스테이지를 열면서 모든 페이로드를 로드하므로 '하나만' 로드한다는 요구와 다릅니다."
         }
       ],
       "answer": "B",
-      "explanationKo": "stage.Load('/Conveyor')로 해당 페이로드를 로드합니다.",
+      "explanationKo": "LoadNone으로 연 뒤 stage.Load(path)/stage.Unload(path)로 작업 집합을 조절합니다.",
       "sourceIds": [
         "R10"
       ],
@@ -5841,13 +5842,13 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "How does a custom property appear in USDA when it is not defined by any schema?",
+      "stem": "A script calls prim.CreateAttribute(\"sss:maxPayloadKg\", Sdf.ValueTypeNames.Float) with default arguments for a property no schema defines, sets 5.0, and exports the layer to USDA. How is the property written?",
       "options": [
         {
           "id": "A",
-          "text": "It is marked with the custom keyword, e.g. custom float sss:maxPayloadKg = 5",
+          "text": "As custom float sss:maxPayloadKg = 5",
           "correct": true,
-          "explanationKo": "스키마에 정의되지 않은 프로퍼티는 custom 키워드로 표시됩니다(레슨 예제로 실행 검증)."
+          "explanationKo": "CreateAttribute의 custom 인자 기본값은 True이므로 USDA에 custom 키워드가 붙습니다(실행 검증됨)."
         },
         {
           "id": "B",
@@ -5982,21 +5983,21 @@
         },
         {
           "id": "B",
-          "text": "The number of meetings held",
+          "text": "The text editor the author used",
           "correct": false,
-          "explanationKo": "무관한 정보입니다."
+          "explanationKo": "작성 도구의 편집기 종류는 소비자가 필요로 하는 의존성이 아닙니다."
         },
         {
           "id": "C",
-          "text": "The color of the project logo",
+          "text": "The number of prims in each layer",
           "correct": false,
-          "explanationKo": "무관한 정보입니다."
+          "explanationKo": "프림 수는 통계 정보일 뿐 의존성(필요한 입력)이 아닙니다."
         },
         {
           "id": "D",
-          "text": "The reviewer's monitor brand",
+          "text": "The operating-system creation date of each layer file",
           "correct": false,
-          "explanationKo": "무관한 정보입니다."
+          "explanationKo": "파일 생성 날짜는 결과물이 올바르게 동작하는 데 필요한 입력이 아닙니다."
         }
       ],
       "answer": "A",
@@ -6244,21 +6245,21 @@
         },
         {
           "id": "B",
-          "text": "The office location",
+          "text": "The modeler's personal viewport color theme",
           "correct": false,
-          "explanationKo": "무관합니다."
+          "explanationKo": "개인 UI 설정은 에셋 품질 계약과 무관합니다."
         },
         {
           "id": "C",
-          "text": "The email client used",
+          "text": "The time of day the asset was exported",
           "correct": false,
-          "explanationKo": "무관합니다."
+          "explanationKo": "내보낸 시각은 릴리스 식별 방식이 아니며 계약 항목이 아닙니다."
         },
         {
           "id": "D",
-          "text": "The artist's favorite renderer",
+          "text": "The hostname of the workstation that exported the asset",
           "correct": false,
-          "explanationKo": "개인 선호는 계약 항목이 아닙니다."
+          "explanationKo": "작성 환경 정보는 소비자에게 보장할 계약 항목이 아닙니다."
         }
       ],
       "answer": "A",
@@ -6365,35 +6366,35 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A guideline requires that every asset layer declare its root prim for referencing. Which metadata enforces this?",
+      "stem": "An asset guideline requires each delivered robot's root prim to be marked as a leaf model in the model hierarchy. Which authored metadata satisfies this?",
       "options": [
         {
           "id": "A",
-          "text": "doc",
+          "text": "instanceable = true",
           "correct": false,
-          "explanationKo": "설명입니다."
+          "explanationKo": "인스턴싱 여부이며 모델 계층 분류가 아닙니다."
         },
         {
           "id": "B",
-          "text": "startTimeCode",
+          "text": "kind = \"assembly\"",
           "correct": false,
-          "explanationKo": "시간 범위 정보입니다."
+          "explanationKo": "assembly는 여러 컴포넌트를 묶는 상위 모델입니다."
         },
         {
           "id": "C",
-          "text": "hidden",
+          "text": "active = false",
           "correct": false,
-          "explanationKo": "UI 표시 힌트입니다."
+          "explanationKo": "프림을 비활성화하는 메타데이터입니다."
         },
         {
           "id": "D",
-          "text": "defaultPrim",
+          "text": "kind = \"component\"",
           "correct": true,
-          "explanationKo": "defaultPrim이 있어야 프림 경로 없이 레퍼런스할 수 있습니다."
+          "explanationKo": "component는 모델 계층에서 하위에 다른 모델을 두지 않는 리프 모델을 뜻하는 kind 값입니다."
         }
       ],
       "answer": "D",
-      "explanationKo": "공개 구조 항목: defaultPrim, kind, 안정적 경로.",
+      "explanationKo": "공개 구조 항목: defaultPrim, 루트 프림의 kind, 안정적 경로.",
       "sourceIds": [
         "R15",
         "R07"
@@ -6973,7 +6974,7 @@
       "lessonIds": [
         "L-D4-01"
       ],
-      "difficulty": "Advanced",
+      "difficulty": "Intermediate",
       "type": "single-choice",
       "stem": "A director asks, \"Will OpenUSD make our robot projects ship faster?\" What is the most accurate answer?",
       "options": [
@@ -7104,7 +7105,7 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "Which render delegate ships with OpenUSD and is used by default in usdview for real-time viewing?",
+      "stem": "Which real-time render delegate ships with OpenUSD and is used by usdview?",
       "options": [
         {
           "id": "A",
@@ -7126,9 +7127,9 @@
         },
         {
           "id": "D",
-          "text": "Storm",
+          "text": "Storm (HdStorm)",
           "correct": true,
-          "explanationKo": "Storm은 OpenUSD에 포함된 실시간 래스터 렌더 델리게이트로 usdview의 기본 렌더러입니다."
+          "explanationKo": "NVIDIA Hydra 문서: OpenUSD는 usdview 등에서 사용하는 실시간 OpenGL/Metal/Vulkan 렌더 델리게이트 HdStorm을 포함합니다."
         }
       ],
       "answer": "D",
@@ -7243,9 +7244,9 @@
         },
         {
           "id": "B",
-          "text": "USD stage → scene-facing integration (UsdImaging/scene index) → Hydra → render delegate",
+          "text": "USD stage → scene delegate (e.g. UsdImaging) → Hydra render index → render delegate",
           "correct": true,
-          "explanationKo": "스테이지 데이터가 씬 측 통합 계층을 거쳐 Hydra로, 다시 렌더 델리게이트로 한 방향으로 흐릅니다."
+          "explanationKo": "NVIDIA Hydra 문서의 세 구성 요소(씬 델리게이트, 렌더 인덱스, 렌더 델리게이트)를 따라 데이터가 한 방향으로 흐릅니다."
         },
         {
           "id": "C",
@@ -7621,7 +7622,7 @@
       "lessonIds": [
         "L-D4-04"
       ],
-      "difficulty": "Intermediate",
+      "difficulty": "Advanced",
       "type": "single-choice",
       "stem": "How does UsdUtils.FlattenLayerStack differ from Usd.Stage.Flatten?",
       "options": [
@@ -8494,7 +8495,7 @@
       "lessonIds": [
         "L-D4-07"
       ],
-      "difficulty": "Advanced",
+      "difficulty": "Intermediate",
       "type": "single-choice",
       "stem": "A team presents a stunning real-time render of a digital twin as proof that OpenUSD reduced rework. What is missing?",
       "options": [
@@ -8672,7 +8673,7 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "Under which organization does AOUSD operate?",
+      "stem": "Which organization was chosen to host the Alliance for OpenUSD project?",
       "options": [
         {
           "id": "A",
@@ -8682,9 +8683,9 @@
         },
         {
           "id": "B",
-          "text": "The Joint Development Foundation, part of the Linux Foundation family",
+          "text": "The Joint Development Foundation (JDF), part of the Linux Foundation family",
           "correct": true,
-          "explanationKo": "AOUSD는 리눅스 재단 계열인 Joint Development Foundation 산하에서 운영됩니다."
+          "explanationKo": "리눅스 재단 발표문: JDF가 AOUSD 프로젝트를 호스팅하도록 선정되었습니다."
         },
         {
           "id": "C",
@@ -8714,7 +8715,7 @@
       "lessonIds": [
         "L-D4-08"
       ],
-      "difficulty": "Advanced",
+      "difficulty": "Intermediate",
       "type": "single-choice",
       "stem": "A vendor says, \"We are an AOUSD member, so our tool is fully compatible with your pipeline.\" What is the best response?",
       "options": [
