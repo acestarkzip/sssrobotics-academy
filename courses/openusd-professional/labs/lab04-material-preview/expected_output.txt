@@ -1,0 +1,22 @@
+bindings: {'Base': 'Steel', 'Link1': 'Steel', 'Pad': 'Rubber', 'Cover': 'TeamColor'}
+diagnosis (broken Cover): ["primvar 'displayColour' missing: reader fallback (1, 0, 1) will be used"]
+
+        {
+            token outputs:surface.connect = </Robot/Looks/TeamColor/PreviewSurface.outputs:surface>
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Robot/Looks/TeamColor/PrimvarReader.outputs:result>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+
+            def Shader "PrimvarReader"
+            {
+                uniform token info:id = "UsdPrimvarReader_float3"
+                float3 inputs:fallback = (1, 0, 1)
+                string inputs:varname = "displayColour"
+
+LAB04 OK

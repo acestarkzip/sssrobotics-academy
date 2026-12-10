@@ -1,0 +1,400 @@
+{
+  "runAt": "2026-12-10",
+  "python": "3.13.18",
+  "usdCoreVersion": "0.26.11",
+  "codeExamples": [
+    {
+      "id": "PCX-M01-01-a",
+      "result": "pass",
+      "stdoutTail": [
+        "Vec3fArray Vec3f",
+        "PrimSpec Mesh",
+        "Tf.ErrorException raised"
+      ]
+    },
+    {
+      "id": "PCX-M01-01-b",
+      "result": "pass",
+      "stdoutTail": [
+        "['/Robot', '/Robot/Arm']",
+        "['/Robot', '/Robot/Arm', '/_class_Robot', '/Fixes', '/OldRobot']"
+      ]
+    },
+    {
+      "id": "PCX-M01-02-a",
+      "result": "pass",
+      "stdoutTail": [
+        "9.0",
+        "0.5",
+        "['tmp-session.usda', 'tmp.usda', 'weak']"
+      ]
+    },
+    {
+      "id": "PCX-M01-02-b",
+      "result": "pass",
+      "stdoutTail": [
+        "[]",
+        "3.5",
+        "['/Robot', '/Robot/Link0', '/Robot/Link1', '/Robot/Link2']"
+      ]
+    },
+    {
+      "id": "PCX-M01-03-a",
+      "result": "pass",
+      "stdoutTail": [
+        "False False",
+        "0",
+        "True"
+      ]
+    },
+    {
+      "id": "PCX-M01-03-b",
+      "result": "pass",
+      "stdoutTail": [
+        "Vector3f  storage=GfVec3f    role='Vector'",
+        "Normal3f  storage=GfVec3f    role='Normal'",
+        "Color3f   storage=GfVec3f    role='Color'"
+      ]
+    },
+    {
+      "id": "PCX-M01-03-c",
+      "result": "pass",
+      "stdoutTail": [
+        "        }",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "id": "PCX-M01-04-a",
+      "result": "pass",
+      "stdoutTail": [
+        "{'name': 'sss_arm', 'version': '2.1.0'}",
+        "{'sss:exportedBy': 'cad2usd'}",
+        "unregistered metadata key rejected"
+      ]
+    },
+    {
+      "id": "PCX-M01-04-b",
+      "result": "pass",
+      "stdoutTail": [
+        "{'owner': 'rigging', 'rev': 3, 'reviewer': 'sim'}"
+      ]
+    },
+    {
+      "id": "PCX-M02-01-a",
+      "result": "pass",
+      "stdoutTail": [
+        "{'constant': 1, 'uniform': 2, 'vertex': 6, 'varying': 6, 'faceVarying': 8}",
+        "primvars:partHealth uniform"
+      ]
+    },
+    {
+      "id": "PCX-M02-01-b",
+      "result": "pass",
+      "stdoutTail": [
+        "True 4",
+        "True",
+        "False"
+      ]
+    },
+    {
+      "id": "PCX-M02-02-a",
+      "result": "pass",
+      "stdoutTail": [
+        "[(10, 0, 0)...(11, 1, 0)]",
+        "[(10, 0, 0)...(14, 2, 0)]"
+      ]
+    },
+    {
+      "id": "PCX-M02-02-b",
+      "result": "pass",
+      "stdoutTail": [
+        "[(0, 0, 0), (1, 3, 1)]",
+        "[(0, 0, 0), (2, 0, 0)]",
+        "[(-0.25, -0.25, -0.25), (2.25, 0.25, 0.25)]"
+      ]
+    },
+    {
+      "id": "PCX-M02-03-a",
+      "result": "pass",
+      "stdoutTail": [
+        "/Robot/Looks/BrushedSteel",
+        "['MaterialBindingAPI']",
+        "[Sdf.Path('/Robot/Looks/BrushedSteel')]"
+      ]
+    },
+    {
+      "id": "PCX-M02-03-b",
+      "result": "pass",
+      "stdoutTail": [
+        "/Looks/Paint",
+        "/Looks/FastPreview",
+        "/Looks/Paint"
+      ]
+    },
+    {
+      "id": "PCX-M02-04-a",
+      "result": "pass",
+      "stdoutTail": [
+        "/Robot/Looks/TeamColor/ColorReader result",
+        "True"
+      ]
+    },
+    {
+      "id": "PCX-M02-04-b",
+      "result": "pass",
+      "stdoutTail": [
+        "        }",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "id": "PCX-M02-05-a",
+      "result": "pass",
+      "stdoutTail": [
+        "- subdivisionScheme falls back to catmullClark",
+        "- displayColor: 1 values for vertex",
+        "- metersPerUnit = 0.01"
+      ]
+    }
+  ],
+  "questionChecks": [
+    {
+      "id": "PQ-D5-001",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-002",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-004",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-006",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D1-001",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D1-002",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D1-003",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-007",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-008",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-010",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-011",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-012",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-013",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-014",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-016",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-017",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-018",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-019",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-020",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-022",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D7-002",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-023",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-024",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-025",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-026",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D8-002",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-027",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-028",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-029",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-030",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-032",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D8-004",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D8-005",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D8-006",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D8-007",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D8-008",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D8-009",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D8-010",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D8-012",
+      "kind": "extra",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D8-014",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D8-015",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D8-016",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-033",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-034",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D5-035",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D6-002",
+      "kind": "inline",
+      "result": "pass"
+    },
+    {
+      "id": "PQ-D6-003",
+      "kind": "inline",
+      "result": "pass"
+    }
+  ]
+}
