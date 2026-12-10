@@ -3,7 +3,7 @@ on:
   push:
     branches: [release/beta-integration, release/beta-preview, main]
   pull_request:
-    branches: [release/beta-integration, main]
+    branches: [release/beta-integration, release/beta-preview, main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,3 +18,4 @@ jobs:
           node-version: '22'
       - run: node tools/check-release.mjs
       - run: node tools/check-preview.mjs
+      - run: node tools/check-pwa.mjs
