@@ -1,0 +1,2399 @@
+{
+  "schemaVersion": "1.0.0",
+  "language": {
+    "stem": "en",
+    "options": "en",
+    "explanations": "ko"
+  },
+  "answerFormat": "options[].correct is true for exactly one option; 'answer' repeats that option id. Options are pre-shuffled.",
+  "questions": [
+    {
+      "id": "Q-D1-001",
+      "domainId": "D1",
+      "objectiveId": "1.1",
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "In OpenUSD, what is a stage?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A render delegate that draws the scene",
+          "correct": false,
+          "explanationKo": "렌더 델리게이트는 Hydra의 렌더러 측 구현으로, 스테이지와는 별개입니다."
+        },
+        {
+          "id": "B",
+          "text": "A prim that groups other prims",
+          "correct": false,
+          "explanationKo": "프림을 묶는 것은 Xform이나 Scope 같은 프림입니다. 스테이지는 프림이 아닙니다."
+        },
+        {
+          "id": "C",
+          "text": "A single .usda file on disk",
+          "correct": false,
+          "explanationKo": "파일 하나는 레이어입니다. 스테이지는 여러 레이어를 합성한 결과입니다."
+        },
+        {
+          "id": "D",
+          "text": "The composed view of scene data produced from a root layer and every layer it brings in",
+          "correct": true,
+          "explanationKo": "스테이지는 루트 레이어와 그것이 끌어오는 모든 레이어(서브레이어, 레퍼런스 등)의 의견을 합성한 결과 뷰입니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "스테이지(UsdStage)는 여러 레이어의 의견을 컴포지션 규칙으로 합친 '최종 씬 뷰'입니다. 앱에서 보는 장면은 항상 스테이지입니다.",
+      "sourceIds": [
+        "R01",
+        "R21",
+        "SRC-TR-STAGE-SETTING"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-002",
+      "domainId": "D1",
+      "objectiveId": "1.1",
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Which statement best describes a layer?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The final, composed result shown in a viewer",
+          "correct": false,
+          "explanationKo": "뷰어에 보이는 합성 결과는 스테이지입니다."
+        },
+        {
+          "id": "B",
+          "text": "A named alternative inside a variant set",
+          "correct": false,
+          "explanationKo": "배리언트 세트 안의 대안은 배리언트입니다."
+        },
+        {
+          "id": "C",
+          "text": "A document that stores opinions about prims and properties, typically one USD file",
+          "correct": true,
+          "explanationKo": "레이어는 의견(opinion)을 저장하는 문서 단위이며 보통 USD 파일 하나에 해당합니다(메모리상 익명 레이어도 있음)."
+        },
+        {
+          "id": "D",
+          "text": "A typed value attached to a prim",
+          "correct": false,
+          "explanationKo": "타입이 있는 값은 어트리뷰트입니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "레이어 = 의견 저장소, 스테이지 = 합성 결과라는 구분이 시험의 출발점입니다.",
+      "sourceIds": [
+        "R01",
+        "R21",
+        "SRC-TR-STAGE-SETTING"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-003",
+      "domainId": "D1",
+      "objectiveId": "1.1",
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "What are the two kinds of properties a prim can have?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Metadata and kinds",
+          "correct": false,
+          "explanationKo": "메타데이터는 프로퍼티와 별개의 개념이며 kind는 메타데이터의 한 필드입니다."
+        },
+        {
+          "id": "B",
+          "text": "Attributes and relationships",
+          "correct": true,
+          "explanationKo": "프로퍼티는 타입 값을 담는 어트리뷰트와 경로를 가리키는 릴레이션십 두 종류입니다."
+        },
+        {
+          "id": "C",
+          "text": "References and payloads",
+          "correct": false,
+          "explanationKo": "레퍼런스와 페이로드는 컴포지션 아크입니다."
+        },
+        {
+          "id": "D",
+          "text": "Layers and sublayers",
+          "correct": false,
+          "explanationKo": "레이어와 서브레이어는 프로퍼티가 아니라 의견 저장/합성 구조입니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "Property = Attribute(값) + Relationship(경로). 프림은 그릇이고 데이터는 프로퍼티에 담깁니다.",
+      "sourceIds": [
+        "R01",
+        "R21",
+        "SRC-TR-STAGE-SETTING"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-004",
+      "domainId": "D1",
+      "objectiveId": "1.1",
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A stage is opened from shot.usda, which sublayers layout.usda and lighting.usda and references robot.usda under /Cell/Robot. How many layers can contribute opinions to the prim /Cell/Robot?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Potentially all four layers, because composition can gather opinions for one prim from many layers",
+          "correct": true,
+          "explanationKo": "/Cell/Robot에는 shot·layout·lighting(레이어 스택)과 레퍼런스된 robot.usda가 모두 의견을 줄 수 있습니다. 세션 레이어도 포함될 수 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "Only shot.usda, because it is the root layer",
+          "correct": false,
+          "explanationKo": "루트 레이어 외에도 서브레이어와 레퍼런스된 레이어가 의견을 제공합니다."
+        },
+        {
+          "id": "C",
+          "text": "Only one, because each prim is defined in exactly one file",
+          "correct": false,
+          "explanationKo": "프림은 여러 레이어의 의견을 동시에 받을 수 있습니다. '파일 수=객체 수'는 흔한 오해입니다."
+        },
+        {
+          "id": "D",
+          "text": "Only robot.usda, because the prim is referenced",
+          "correct": false,
+          "explanationKo": "레퍼런스를 작성한 쪽 레이어 스택의 의견(로컬)도 같은 프림에 기여하며 더 강합니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "한 프림의 최종 값은 여러 레이어가 함께 결정합니다. 어느 레이어가 어떤 값을 제공하는지 추적하는 능력이 중요합니다.",
+      "sourceIds": [
+        "R01",
+        "R21",
+        "SRC-TR-STAGE-SETTING"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-005",
+      "domainId": "D1",
+      "objectiveId": "1.1",
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which layer on a stage is stronger than the root layer and, by default, is not saved with the root layer?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The session layer",
+          "correct": true,
+          "explanationKo": "세션 레이어는 루트 레이어보다 강하며, 임시 편집(뷰어 설정 등)에 쓰이고 기본적으로 루트 레이어와 함께 저장되지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "The payload layer",
+          "correct": false,
+          "explanationKo": "페이로드로 가져온 레이어는 강도 순서에서 로컬 레이어 스택보다 약합니다."
+        },
+        {
+          "id": "C",
+          "text": "The defaultPrim layer",
+          "correct": false,
+          "explanationKo": "defaultPrim은 레이어가 아니라 레이어 메타데이터 필드입니다."
+        },
+        {
+          "id": "D",
+          "text": "The first sublayer",
+          "correct": false,
+          "explanationKo": "서브레이어는 그것을 포함하는 루트 레이어보다 약합니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "레이어 스택 강도: 세션 레이어 > 루트 레이어 > 서브레이어(앞쪽이 강함).",
+      "sourceIds": [
+        "R01",
+        "R21",
+        "SRC-TR-STAGE-SETTING"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-006",
+      "domainId": "D1",
+      "objectiveId": "1.1",
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "What does the following Python print?",
+      "code": {
+        "language": "python",
+        "source": "from pxr import Usd, UsdGeom\nstage = Usd.Stage.CreateInMemory()\nUsdGeom.Xform.Define(stage, \"/World\")\nUsdGeom.Xform.Define(stage, \"/World/Robot\")\nUsdGeom.Cube.Define(stage, \"/World/Robot/Base\")\nfor prim in stage.Traverse():\n    print(prim.GetPath(), prim.GetTypeName())"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "The layer identifiers of the stage",
+          "correct": false,
+          "explanationKo": "레이어 목록은 GetLayerStack()으로 얻습니다. Traverse는 프림을 순회합니다."
+        },
+        {
+          "id": "B",
+          "text": "Nothing, because the stage was never saved",
+          "correct": false,
+          "explanationKo": "메모리 스테이지도 순회할 수 있으며 저장 여부와 무관합니다."
+        },
+        {
+          "id": "C",
+          "text": "/World, /World/Robot and /World/Robot/Base (one per line, with their type names)",
+          "correct": true,
+          "explanationKo": "Traverse()는 합성된 스테이지의 정의된 활성 프림을 깊이 우선으로 순회하므로 세 프림이 모두 출력됩니다."
+        },
+        {
+          "id": "D",
+          "text": "Only /World/Robot/Base, because Traverse returns leaf prims",
+          "correct": false,
+          "explanationKo": "Traverse는 리프만이 아니라 모든 하위 프림을 순회합니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "Usd.Stage.Traverse()는 기본 조건(활성·정의됨·로드됨·비추상)을 만족하는 프림을 순회합니다.",
+      "sourceIds": [
+        "R01",
+        "R21",
+        "SRC-TR-STAGE-SETTING"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-007",
+      "domainId": "D1",
+      "objectiveId": "1.1",
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A reviewer says: \"Our cell has 12 files, so the scene contains 12 objects.\" What is the best correction?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Correct only if all files are .usdc",
+          "correct": false,
+          "explanationKo": "인코딩 포맷은 객체 수와 아무 관련이 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "Correct, because every USD file must define exactly one root prim",
+          "correct": false,
+          "explanationKo": "USD 파일이 루트 프림 하나만 정의해야 한다는 규칙은 없습니다(defaultPrim은 하나지만 루트 프림은 여러 개 가능)."
+        },
+        {
+          "id": "C",
+          "text": "Incorrect, because the session layer always adds one extra object",
+          "correct": false,
+          "explanationKo": "세션 레이어는 레이어이지 객체를 추가하지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "File count does not equal object count: one prim can receive opinions from several layers, and one layer can describe many prims",
+          "correct": true,
+          "explanationKo": "레이어 수와 프림 수는 무관합니다. 한 레이어가 수많은 프림을 기술할 수 있고, 한 프림이 여러 레이어에서 의견을 받을 수 있습니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "가이드가 강조하는 오해: '파일 수 = 객체 수'가 아닙니다. 프림 경로별로 기여 레이어를 추적해야 합니다.",
+      "sourceIds": [
+        "R01",
+        "R21",
+        "SRC-TR-STAGE-SETTING"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-008",
+      "domainId": "D1",
+      "objectiveId": "1.1",
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "You need to find which contributing layer supplies the winning value of /Cell/Robot.sss:speed. Which approach is most direct?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Open each layer in a text editor and take the last value found",
+          "correct": false,
+          "explanationKo": "텍스트 검색 순서는 강도 순서와 다릅니다."
+        },
+        {
+          "id": "B",
+          "text": "Inspect the attribute's property stack (e.g. attr.GetPropertyStack()), which lists contributing specs strongest first",
+          "correct": true,
+          "explanationKo": "프로퍼티 스택은 해당 프로퍼티에 기여하는 스펙을 강한 순으로 보여주므로 첫 번째 스펙의 레이어가 승리한 의견의 출처입니다."
+        },
+        {
+          "id": "C",
+          "text": "Check which file has the most recent modification time",
+          "correct": false,
+          "explanationKo": "강도는 구조로 결정되며 파일 수정 시간과 무관합니다."
+        },
+        {
+          "id": "D",
+          "text": "Flatten the stage and read the value",
+          "correct": false,
+          "explanationKo": "Flatten은 결과 값만 남기고 출처 정보를 없애므로 어느 레이어인지 알 수 없습니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "GetPropertyStack()/GetPrimStack()과 usdview의 레이어 스택 패널이 '어디서 온 값인가'를 확인하는 정석 도구입니다.",
+      "sourceIds": [
+        "R01",
+        "R13"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-009",
+      "domainId": "D1",
+      "objectiveId": "1.2",
+      "lessonIds": [
+        "L-D1-02"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Which property type should store a typed value such as a mass in kilograms?",
+      "options": [
+        {
+          "id": "A",
+          "text": "An attribute",
+          "correct": true,
+          "explanationKo": "질량 같은 타입 있는 값(double/float)은 어트리뷰트에 저장합니다."
+        },
+        {
+          "id": "B",
+          "text": "A variant",
+          "correct": false,
+          "explanationKo": "배리언트는 대안 구성을 선택하는 메커니즘입니다."
+        },
+        {
+          "id": "C",
+          "text": "A sublayer",
+          "correct": false,
+          "explanationKo": "서브레이어는 레이어를 쌓는 컴포지션 방식입니다."
+        },
+        {
+          "id": "D",
+          "text": "A relationship",
+          "correct": false,
+          "explanationKo": "릴레이션십은 다른 객체를 가리키는 경로를 저장합니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "Attribute = 타입 값, Relationship = 대상 경로.",
+      "sourceIds": [
+        "R02",
+        "R03",
+        "R28"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-010",
+      "domainId": "D1",
+      "objectiveId": "1.2",
+      "lessonIds": [
+        "L-D1-02"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "What does a relationship store?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Time-sampled numeric values",
+          "correct": false,
+          "explanationKo": "시간에 따라 변하는 숫자는 어트리뷰트의 타임 샘플입니다. 릴레이션십은 시간 샘플을 가질 수 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "Binary mesh data",
+          "correct": false,
+          "explanationKo": "메시 데이터는 points, faceVertexIndices 같은 어트리뷰트에 저장됩니다."
+        },
+        {
+          "id": "C",
+          "text": "Paths that target other prims or properties",
+          "correct": true,
+          "explanationKo": "릴레이션십은 다른 프림이나 프로퍼티를 가리키는 타깃 경로를 저장합니다."
+        },
+        {
+          "id": "D",
+          "text": "The file format of the layer",
+          "correct": false,
+          "explanationKo": "파일 포맷은 레이어 인코딩 문제이며 릴레이션십과 무관합니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "material:binding, physics:body0/body1처럼 '무엇을 가리키는가'가 릴레이션십입니다.",
+      "sourceIds": [
+        "R02",
+        "R03",
+        "R28"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-011",
+      "domainId": "D1",
+      "objectiveId": "1.2",
+      "lessonIds": [
+        "L-D1-02"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "In the USDA below, which line declares a relationship?",
+      "code": {
+        "language": "usda",
+        "source": "def Cube \"Bracket\"\n{\n    double size = 0.5\n    token visibility = \"inherited\"\n    string label = \"/Looks/Steel\"\n    rel material:binding = </Looks/Steel>\n}"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "string label = \"/Looks/Steel\"",
+          "correct": false,
+          "explanationKo": "경로처럼 보여도 string 어트리뷰트일 뿐 릴레이션십이 아닙니다."
+        },
+        {
+          "id": "B",
+          "text": "rel material:binding = </Looks/Steel>",
+          "correct": true,
+          "explanationKo": "'rel' 키워드로 선언되며 경로 타깃(</...>)을 가집니다."
+        },
+        {
+          "id": "C",
+          "text": "token visibility = \"inherited\"",
+          "correct": false,
+          "explanationKo": "token 타입의 어트리뷰트입니다."
+        },
+        {
+          "id": "D",
+          "text": "double size = 0.5",
+          "correct": false,
+          "explanationKo": "double 타입의 어트리뷰트입니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "USDA에서 릴레이션십은 rel 키워드와 <경로> 표기로 구분합니다.",
+      "sourceIds": [
+        "R02",
+        "R03",
+        "R28"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-012",
+      "domainId": "D1",
+      "objectiveId": "1.2",
+      "lessonIds": [
+        "L-D1-02"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A tool stores \"/Robot/Looks/Rubber\" in a string attribute named materialPath. When the robot asset is referenced at /Cell/Robot_01, what happens to that value?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Composition fails with an error",
+          "correct": false,
+          "explanationKo": "문자열 값은 컴포지션 오류를 일으키지 않고 그냥 텍스트로 남습니다."
+        },
+        {
+          "id": "B",
+          "text": "It is automatically remapped to /Cell/Robot_01/Looks/Rubber",
+          "correct": false,
+          "explanationKo": "자동 리맵은 릴레이션십 타깃(및 커넥션) 경로에만 적용됩니다."
+        },
+        {
+          "id": "C",
+          "text": "It becomes a material binding",
+          "correct": false,
+          "explanationKo": "문자열 어트리뷰트는 재질 바인딩 의미를 갖지 않습니다. material:binding 릴레이션십이 필요합니다."
+        },
+        {
+          "id": "D",
+          "text": "Nothing: it stays the literal text \"/Robot/Looks/Rubber\", because string values are not remapped by composition",
+          "correct": true,
+          "explanationKo": "문자열은 단순 텍스트이므로 컴포지션 시 경로 리맵이 일어나지 않아 새 위치(/Cell/Robot_01/...)를 가리키지 않습니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "경로를 문자열로 저장하면 동작하는 관계가 아닙니다. 대상 연결은 릴레이션십으로 작성해야 합니다.",
+      "sourceIds": [
+        "R03",
+        "R28"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-013",
+      "domainId": "D1",
+      "objectiveId": "1.2",
+      "lessonIds": [
+        "L-D1-02"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Why might a relationship target stop resolving after an asset is referenced into a new scene?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Relationships only work in .usdc files",
+          "correct": false,
+          "explanationKo": "포맷과 무관하게 동작합니다."
+        },
+        {
+          "id": "B",
+          "text": "Relationships are always deleted when referenced",
+          "correct": false,
+          "explanationKo": "릴레이션십은 레퍼런스 시 삭제되지 않으며 내부 타깃은 리맵됩니다."
+        },
+        {
+          "id": "C",
+          "text": "The target points outside the referenced subtree, so it may not exist at the new location",
+          "correct": true,
+          "explanationKo": "레퍼런스된 서브트리 내부를 가리키는 타깃은 리맵되지만, 서브트리 밖을 가리키던 타깃은 새 씬에 해당 경로가 없을 수 있습니다."
+        },
+        {
+          "id": "D",
+          "text": "Relationship targets must be time-sampled to survive composition",
+          "correct": false,
+          "explanationKo": "릴레이션십은 타임 샘플을 가질 수 없으며, 그것과 해석 여부는 무관합니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "에셋 내부 대상만 가리키도록 설계하면 레퍼런스 후에도 관계가 안전하게 유지됩니다.",
+      "sourceIds": [
+        "R03",
+        "R28"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-014",
+      "domainId": "D1",
+      "objectiveId": "1.2",
+      "lessonIds": [
+        "L-D1-02"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which statement about relationships is correct?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A relationship can hold multiple targets but cannot be time-sampled",
+          "correct": true,
+          "explanationKo": "릴레이션십은 여러 타깃을 가질 수 있지만 시간에 따라 변하는 값(타임 샘플)을 가질 수 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "A relationship is a kind of metadata",
+          "correct": false,
+          "explanationKo": "릴레이션십은 프로퍼티이며 메타데이터가 아닙니다."
+        },
+        {
+          "id": "C",
+          "text": "A relationship stores a typed float value",
+          "correct": false,
+          "explanationKo": "타입 값은 어트리뷰트가 저장합니다."
+        },
+        {
+          "id": "D",
+          "text": "A relationship holds exactly one target and can be animated",
+          "correct": false,
+          "explanationKo": "타깃 수 제한은 없고, 애니메이션(타임 샘플)은 불가능합니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "예: collection:...:includes 릴레이션십은 여러 프림을 타깃으로 가질 수 있습니다.",
+      "sourceIds": [
+        "R28"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-015",
+      "domainId": "D1",
+      "objectiveId": "1.2",
+      "lessonIds": [
+        "L-D1-02"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A physics engineer wants to connect a revolute joint to the two links it constrains. Which modeling is consistent with UsdPhysics?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A metadata entry jointTarget on the parent Xform",
+          "correct": false,
+          "explanationKo": "메타데이터는 조인트 연결을 표현하는 수단이 아닙니다."
+        },
+        {
+          "id": "B",
+          "text": "A separate joint prim with physics:body0 and physics:body1 relationships targeting the two link prims",
+          "correct": true,
+          "explanationKo": "UsdPhysics 조인트는 독립 프림이며 body0/body1 릴레이션십으로 연결할 바디를 가리킵니다."
+        },
+        {
+          "id": "C",
+          "text": "A sublayer that contains only the second link",
+          "correct": false,
+          "explanationKo": "서브레이어는 레이어 합성 방식이며 조인트 연결과 무관합니다."
+        },
+        {
+          "id": "D",
+          "text": "A string attribute on the first link mesh containing the second link's name",
+          "correct": false,
+          "explanationKo": "이름 문자열은 관계가 아니며 UsdPhysics 조인트 모델링이 아닙니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "가이드의 오해 포인트: 조인트는 메시의 프로퍼티가 아니라 릴레이션십으로 연결된 프림입니다.",
+      "sourceIds": [
+        "R27",
+        "R03"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-016",
+      "domainId": "D1",
+      "objectiveId": "1.2",
+      "lessonIds": [
+        "L-D1-02"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "What does this script print?",
+      "code": {
+        "language": "python",
+        "source": "from pxr import Usd, Sdf\nasset = Sdf.Layer.CreateAnonymous(\"robot.usda\")\nasset.ImportFromString(\"\"\"#usda 1.0\n(\n    defaultPrim = \"Robot\"\n)\ndef Xform \"Robot\"\n{\n    def Mesh \"Body\"\n    {\n        rel material:binding = </Robot/Looks/Steel>\n    }\n    def Scope \"Looks\"\n    {\n        def Material \"Steel\"\n        {\n        }\n    }\n}\n\"\"\")\nstage = Usd.Stage.CreateInMemory()\nstage.DefinePrim(\"/Cell/Robot_01\").GetReferences().AddReference(asset.identifier)\nrel = stage.GetPrimAtPath(\"/Cell/Robot_01/Body\").GetRelationship(\"material:binding\")\nprint(rel.GetTargets())"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "[]",
+          "correct": false,
+          "explanationKo": "타깃은 서브트리 내부를 가리키므로 유효하게 유지됩니다."
+        },
+        {
+          "id": "B",
+          "text": "[Sdf.Path('/Robot/Looks/Steel')]",
+          "correct": false,
+          "explanationKo": "릴레이션십 타깃은 레퍼런스 시 대상 위치로 리맵되므로 원래 경로가 그대로 남지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "An error, because relationships cannot cross a reference",
+          "correct": false,
+          "explanationKo": "릴레이션십은 레퍼런스를 통해 정상적으로 합성됩니다."
+        },
+        {
+          "id": "D",
+          "text": "[Sdf.Path('/Cell/Robot_01/Looks/Steel')]",
+          "correct": true,
+          "explanationKo": "레퍼런스된 서브트리 내부를 가리키는 타깃 </Robot/Looks/Steel>이 새 위치 /Cell/Robot_01 기준으로 리맵됩니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "레퍼런스 시 네임스페이스가 매핑되며 내부 타깃 경로도 함께 변환됩니다(실행 검증됨).",
+      "sourceIds": [
+        "R03",
+        "R28",
+        "R09"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-017",
+      "domainId": "D1",
+      "objectiveId": "1.3",
+      "lessonIds": [
+        "L-D1-03"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Which USD file extension always indicates a human-readable text encoding?",
+      "options": [
+        {
+          "id": "A",
+          "text": ".usd",
+          "correct": false,
+          "explanationKo": ".usd는 텍스트일 수도 바이너리일 수도 있습니다."
+        },
+        {
+          "id": "B",
+          "text": ".usdc",
+          "correct": false,
+          "explanationKo": "usdc는 바이너리(Crate) 인코딩입니다."
+        },
+        {
+          "id": "C",
+          "text": ".usda",
+          "correct": true,
+          "explanationKo": "usda는 ASCII 텍스트 인코딩입니다."
+        },
+        {
+          "id": "D",
+          "text": ".usdz",
+          "correct": false,
+          "explanationKo": "usdz는 패키지(zip 아카이브)입니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": ".usda=텍스트, .usdc=바이너리, .usd=둘 중 하나, .usdz=패키지.",
+      "sourceIds": [
+        "R04",
+        "R33",
+        "SRC-TR-STAGE-SETTING"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-018",
+      "domainId": "D1",
+      "objectiveId": "1.3",
+      "lessonIds": [
+        "L-D1-03"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "What is a key characteristic of the .usd extension?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It is always a zip package",
+          "correct": false,
+          "explanationKo": "zip 패키지는 .usdz입니다."
+        },
+        {
+          "id": "B",
+          "text": "It can contain either the text or the binary encoding",
+          "correct": true,
+          "explanationKo": "범용 .usd 확장자는 내용에 따라 텍스트나 바이너리일 수 있으며, 확장자를 유지한 채 인코딩을 바꿀 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "It cannot be referenced by other layers",
+          "correct": false,
+          "explanationKo": ".usd 파일도 다른 레이어에서 레퍼런스할 수 있습니다."
+        },
+        {
+          "id": "D",
+          "text": "It is always ASCII text",
+          "correct": false,
+          "explanationKo": "항상 텍스트인 것은 .usda입니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": ".usd는 인코딩을 숨기는 '우산' 확장자입니다.",
+      "sourceIds": [
+        "R04",
+        "R33",
+        "SRC-TR-STAGE-SETTING"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-019",
+      "domainId": "D1",
+      "objectiveId": "1.3",
+      "lessonIds": [
+        "L-D1-03"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "A team wants to package a robot model together with its textures into a single file for delivery to a reviewer. Which format fits best?",
+      "options": [
+        {
+          "id": "A",
+          "text": ".usdz",
+          "correct": true,
+          "explanationKo": ".usdz는 레이어와 텍스처 같은 의존 파일을 하나로 묶는 전달용 패키지입니다."
+        },
+        {
+          "id": "B",
+          "text": ".usda",
+          "correct": false,
+          "explanationKo": "텍스트 레이어 하나일 뿐 텍스처를 포함하지 못합니다."
+        },
+        {
+          "id": "C",
+          "text": ".mtlx",
+          "correct": false,
+          "explanationKo": "MaterialX 문서 확장자로, USD 패키지가 아닙니다."
+        },
+        {
+          "id": "D",
+          "text": ".usdc",
+          "correct": false,
+          "explanationKo": "바이너리 레이어일 뿐 의존 파일을 묶지 않습니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "USDZ는 자체 완결형 에셋 전달에 적합합니다. 단, 수신 측 지원 여부를 확인해야 합니다.",
+      "sourceIds": [
+        "R04",
+        "R33"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-020",
+      "domainId": "D1",
+      "objectiveId": "1.3",
+      "lessonIds": [
+        "L-D1-03"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which statement about USDZ is accurate?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It can only contain text layers",
+          "correct": false,
+          "explanationKo": "USDZ에는 usdc/usda 레이어와 이미지 등 에셋이 들어갈 수 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "It is the format used for live multi-user editing",
+          "correct": false,
+          "explanationKo": "USDZ는 읽기 전용 전달 패키지로 다루며 편집용 포맷이 아닙니다."
+        },
+        {
+          "id": "C",
+          "text": "It is simply a more compressed version of USDC",
+          "correct": false,
+          "explanationKo": "USDZ는 압축 USDC가 아니라 여러 파일을 묶는 패키지입니다."
+        },
+        {
+          "id": "D",
+          "text": "It is a zip archive whose files are stored uncompressed so their data can be read in place",
+          "correct": true,
+          "explanationKo": "USDZ는 압축하지 않은(stored) zip 아카이브로, 파일 데이터를 바로 읽을 수 있게 정렬되어 있습니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "USDZ 스펙: 비압축 zip, 데이터 정렬, 전달·배포용 패키지.",
+      "sourceIds": [
+        "R33"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-021",
+      "domainId": "D1",
+      "objectiveId": "1.3",
+      "lessonIds": [
+        "L-D1-03"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "An artist re-saves a sublayer from .usda to .usdc. What happens to opinion strength on the stage?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The .usdc layer becomes weaker than text layers",
+          "correct": false,
+          "explanationKo": "포맷에 따른 강도 차이는 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "The .usdc layer becomes stronger because binary is loaded first",
+          "correct": false,
+          "explanationKo": "로딩 순서나 포맷이 강도를 바꾸지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "All time samples are converted to defaults",
+          "correct": false,
+          "explanationKo": "포맷 변환은 값의 의미를 바꾸지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "Nothing changes: encoding does not affect composition strength",
+          "correct": true,
+          "explanationKo": "인코딩은 데이터 저장 방식일 뿐이며 강도는 레이어 스택과 아크 구조로 결정됩니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "가이드의 오해 포인트: 포맷 선택은 어떤 의견이 이기는지 결정하지 않습니다.",
+      "sourceIds": [
+        "R04"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-022",
+      "domainId": "D1",
+      "objectiveId": "1.3",
+      "lessonIds": [
+        "L-D1-03"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "For a 2 GB scanned factory mesh used by many tools, which encoding is typically the better working choice and why?",
+      "options": [
+        {
+          "id": "A",
+          "text": "USDA, because only text files can be referenced",
+          "correct": false,
+          "explanationKo": "바이너리 레이어도 레퍼런스할 수 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "USDC, because the binary crate format is compact and fast to load for large data",
+          "correct": true,
+          "explanationKo": "대용량 지오메트리에는 압축적이고 로딩이 빠른 바이너리 Crate(usdc)가 일반적으로 적합합니다."
+        },
+        {
+          "id": "C",
+          "text": "USDZ, because it is required for any file larger than 1 GB",
+          "correct": false,
+          "explanationKo": "그런 규칙은 없으며 USDZ는 전달용 패키지입니다."
+        },
+        {
+          "id": "D",
+          "text": "USDA, because text is always smaller",
+          "correct": false,
+          "explanationKo": "텍스트는 대용량 데이터에서 더 크고 느립니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "텍스트는 리뷰·디버깅에, 바이너리는 대용량·성능에 유리합니다.",
+      "sourceIds": [
+        "R04"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-023",
+      "domainId": "D1",
+      "objectiveId": "1.3",
+      "lessonIds": [
+        "L-D1-03"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A supplier insists on delivering .usdz because \"it is the most efficient USD format.\" Your simulation pipeline edits the asset in layers. What is the best response?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Choose the format by use: USDZ is a read-only delivery package, so request editable .usd/.usdc layers for pipeline work and confirm what your tools support",
+          "correct": true,
+          "explanationKo": "포맷은 용도와 수신 측 지원으로 선택합니다. 편집 파이프라인에는 편집 가능한 레이어가 적합하고, USDZ는 전달·리뷰용 패키지입니다."
+        },
+        {
+          "id": "B",
+          "text": "Accept, because USDZ always gives the strongest opinions",
+          "correct": false,
+          "explanationKo": "포맷은 강도와 무관합니다."
+        },
+        {
+          "id": "C",
+          "text": "Reject USD entirely and use screenshots",
+          "correct": false,
+          "explanationKo": "요구사항에 맞는 포맷을 고르면 되며 USD를 버릴 이유가 없습니다."
+        },
+        {
+          "id": "D",
+          "text": "Accept, because USDZ is the binary format with the best compression",
+          "correct": false,
+          "explanationKo": "USDZ는 압축 포맷이 아니라 비압축 패키지입니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "핵심: 사용 목적과 수신 측 지원을 확인해 포맷을 선택합니다.",
+      "sourceIds": [
+        "R04",
+        "R33"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-024",
+      "domainId": "D1",
+      "objectiveId": "1.4",
+      "lessonIds": [
+        "L-D1-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Which OpenUSD schema domain describes lights such as DistantLight and DomeLight?",
+      "options": [
+        {
+          "id": "A",
+          "text": "UsdSkel",
+          "correct": false,
+          "explanationKo": "UsdSkel은 스켈레톤과 스키닝을 다룹니다."
+        },
+        {
+          "id": "B",
+          "text": "UsdPhysics",
+          "correct": false,
+          "explanationKo": "UsdPhysics는 물리 속성과 조인트를 다룹니다."
+        },
+        {
+          "id": "C",
+          "text": "UsdLux",
+          "correct": true,
+          "explanationKo": "UsdLux가 조명 스키마를 제공합니다."
+        },
+        {
+          "id": "D",
+          "text": "UsdShade",
+          "correct": false,
+          "explanationKo": "UsdShade는 재질과 셰이더를 다룹니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "Geom=형상, Shade=재질, Lux=조명, Skel=스켈레톤, Physics=물리.",
+      "sourceIds": [
+        "R21",
+        "R31"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-025",
+      "domainId": "D1",
+      "objectiveId": "1.4",
+      "lessonIds": [
+        "L-D1-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Which schema domain would you use to describe rigid bodies, colliders and joints for a robot?",
+      "options": [
+        {
+          "id": "A",
+          "text": "UsdGeomCamera",
+          "correct": false,
+          "explanationKo": "카메라 스키마입니다."
+        },
+        {
+          "id": "B",
+          "text": "UsdPhysics",
+          "correct": true,
+          "explanationKo": "UsdPhysics가 리지드 바디, 충돌, 질량, 조인트를 기술합니다."
+        },
+        {
+          "id": "C",
+          "text": "UsdShade",
+          "correct": false,
+          "explanationKo": "재질 스키마입니다."
+        },
+        {
+          "id": "D",
+          "text": "UsdLux",
+          "correct": false,
+          "explanationKo": "조명 스키마입니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "로봇의 물리 기술에는 UsdPhysics(RigidBodyAPI, CollisionAPI, MassAPI, 조인트 타입)를 사용합니다.",
+      "sourceIds": [
+        "R27"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-026",
+      "domainId": "D1",
+      "objectiveId": "1.4",
+      "lessonIds": [
+        "L-D1-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Which domain covers skeletons, skinning and skeletal animation?",
+      "options": [
+        {
+          "id": "A",
+          "text": "UsdSkel",
+          "correct": true,
+          "explanationKo": "UsdSkel은 Skeleton, SkelRoot, SkelAnimation 등을 제공합니다."
+        },
+        {
+          "id": "B",
+          "text": "UsdRender",
+          "correct": false,
+          "explanationKo": "렌더 설정 관련 스키마입니다."
+        },
+        {
+          "id": "C",
+          "text": "UsdLux",
+          "correct": false,
+          "explanationKo": "조명 스키마입니다."
+        },
+        {
+          "id": "D",
+          "text": "UsdGeom",
+          "correct": false,
+          "explanationKo": "형상(메시, Xform 등)을 다루지만 스켈레탈 애니메이션 전용 도메인은 UsdSkel입니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "휴머노이드 캐릭터 애니메이션 데이터 교환에 UsdSkel이 쓰입니다.",
+      "sourceIds": [
+        "R21",
+        "R31"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-027",
+      "domainId": "D1",
+      "objectiveId": "1.4",
+      "lessonIds": [
+        "L-D1-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A robot file with UsdPhysics joints opens correctly in a viewer that does not support physics. What can you conclude?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The joints will simulate identically in every application",
+          "correct": false,
+          "explanationKo": "런타임과 스키마 지원이 없으면 동작을 재현할 수 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "The physics data was deleted when the file opened",
+          "correct": false,
+          "explanationKo": "읽기만으로는 데이터가 삭제되지 않습니다. 다만 해석되지 않을 뿐입니다."
+        },
+        {
+          "id": "C",
+          "text": "Only that the geometry is readable; reproducing joint behavior needs schema support and a physics runtime",
+          "correct": true,
+          "explanationKo": "파일이 열린다는 것은 데이터가 읽힌다는 의미일 뿐입니다. 조인트 동작 재현에는 해당 스키마 지원과 시뮬레이션 런타임이 필요합니다."
+        },
+        {
+          "id": "D",
+          "text": "USD executed the simulation internally",
+          "correct": false,
+          "explanationKo": "USD는 데이터를 기술할 뿐 시뮬레이션을 실행하지 않습니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "가이드 핵심: 기술(description) ≠ 실행(behavior). '열린다'는 '동작이 같다'가 아닙니다.",
+      "sourceIds": [
+        "R21",
+        "R27"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-028",
+      "domainId": "D1",
+      "objectiveId": "1.4",
+      "lessonIds": [
+        "L-D1-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "What is the role of OpenUSD with respect to a robot's motion during a simulation?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It solves the physics equations each frame",
+          "correct": false,
+          "explanationKo": "물리 방정식 계산은 시뮬레이터의 역할입니다."
+        },
+        {
+          "id": "B",
+          "text": "It compiles robot control code",
+          "correct": false,
+          "explanationKo": "제어 코드 컴파일은 USD의 기능이 아닙니다."
+        },
+        {
+          "id": "C",
+          "text": "It replaces the need for a simulator",
+          "correct": false,
+          "explanationKo": "USD는 시뮬레이터를 대체하지 않고 시뮬레이터에 데이터를 제공합니다."
+        },
+        {
+          "id": "D",
+          "text": "It describes the scene data (bodies, joints, limits, animation samples); a separate runtime computes the motion",
+          "correct": true,
+          "explanationKo": "USD는 장면을 기술하는 데이터 모델입니다. 운동 계산은 물리 엔진 같은 런타임이 수행합니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "USD = 씬 기술(represented data), 런타임 = 실행(executing behavior).",
+      "sourceIds": [
+        "R21"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-029",
+      "domainId": "D1",
+      "objectiveId": "1.4",
+      "lessonIds": [
+        "L-D1-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which pair correctly matches a schema type to its domain?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Material – UsdLux",
+          "correct": false,
+          "explanationKo": "Material은 UsdShade에 속합니다."
+        },
+        {
+          "id": "B",
+          "text": "DomeLight – UsdPhysics",
+          "correct": false,
+          "explanationKo": "DomeLight는 UsdLux에 속합니다."
+        },
+        {
+          "id": "C",
+          "text": "Camera – UsdGeom",
+          "correct": true,
+          "explanationKo": "Camera 스키마는 UsdGeom 도메인(UsdGeomCamera)에 속합니다."
+        },
+        {
+          "id": "D",
+          "text": "Mesh – UsdShade",
+          "correct": false,
+          "explanationKo": "Mesh는 UsdGeom에 속합니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "카메라는 별도 도메인이 아니라 UsdGeom에 포함된다는 점을 기억하세요.",
+      "sourceIds": [
+        "R31"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-030",
+      "domainId": "D1",
+      "objectiveId": "1.4",
+      "lessonIds": [
+        "L-D1-04"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A team exports a robot from tool A (which understands UsdPhysics) to tool B. Tool B opens it and shows the robot, but the gripper does not move when simulated. What is the most appropriate first conclusion?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Check whether tool B supports the physics schemas used and has a runtime that interprets them; opening the file does not prove equivalent behavior",
+          "correct": true,
+          "explanationKo": "수신 툴이 해당 스키마를 이해하고 실행할 런타임이 있어야 동작이 재현됩니다. 먼저 툴 B의 스키마 지원 범위를 확인해야 합니다."
+        },
+        {
+          "id": "B",
+          "text": "The USD file is corrupt because all data should behave the same everywhere",
+          "correct": false,
+          "explanationKo": "USD는 동작 동일성을 보장하지 않습니다. 파일 손상보다 지원 범위를 먼저 의심해야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "Convert the file to .usdc so physics will run",
+          "correct": false,
+          "explanationKo": "인코딩 변경은 해석 능력을 추가하지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "Move the joint data into prim metadata",
+          "correct": false,
+          "explanationKo": "조인트를 메타데이터로 옮기는 것은 표준 모델링이 아니며 해결책이 되지 않습니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "기술과 실행을 구분하고, 소비자별 스키마 지원과 런타임을 확인하세요.",
+      "sourceIds": [
+        "R27",
+        "R21"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-031",
+      "domainId": "D1",
+      "objectiveId": "1.5",
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "What does a typed (IsA) schema define?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The load state of a payload",
+          "correct": false,
+          "explanationKo": "로드 상태는 스테이지 로드 정책의 문제입니다."
+        },
+        {
+          "id": "B",
+          "text": "What kind of prim something is, e.g. Mesh or Xform",
+          "correct": true,
+          "explanationKo": "타입 스키마는 프림의 타입(종류)을 정의합니다."
+        },
+        {
+          "id": "C",
+          "text": "A bundle of properties added to any prim without changing its type",
+          "correct": false,
+          "explanationKo": "그것은 API 스키마의 설명입니다."
+        },
+        {
+          "id": "D",
+          "text": "The file encoding of a layer",
+          "correct": false,
+          "explanationKo": "파일 인코딩은 스키마와 무관합니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "IsA 스키마 = 프림 타입(def Mesh, def Xform 등). 프림은 하나의 타입만 가집니다.",
+      "sourceIds": [
+        "R05"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-032",
+      "domainId": "D1",
+      "objectiveId": "1.5",
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "How is an API schema such as PhysicsRigidBodyAPI typically recorded on a prim in USDA?",
+      "options": [
+        {
+          "id": "A",
+          "text": "As a separate sublayer",
+          "correct": false,
+          "explanationKo": "서브레이어와 무관합니다."
+        },
+        {
+          "id": "B",
+          "text": "As the prim's type name: def PhysicsRigidBodyAPI \"Box\"",
+          "correct": false,
+          "explanationKo": "API 스키마는 타입으로 정의하지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "As a string attribute named schema",
+          "correct": false,
+          "explanationKo": "문자열 어트리뷰트는 스키마 적용으로 인식되지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "In the prim's apiSchemas metadata, e.g. prepend apiSchemas = [\"PhysicsRigidBodyAPI\"]",
+          "correct": true,
+          "explanationKo": "API 스키마는 apiSchemas 메타데이터 목록으로 적용 기록됩니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "타입은 그대로 두고 apiSchemas로 기능을 추가합니다.",
+      "sourceIds": [
+        "R05",
+        "R32"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-033",
+      "domainId": "D1",
+      "objectiveId": "1.5",
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "After applying PhysicsRigidBodyAPI to a Cube prim, what is the prim's type name?",
+      "options": [
+        {
+          "id": "A",
+          "text": "PhysicsRigidBodyAPI",
+          "correct": false,
+          "explanationKo": "API 스키마는 타입 이름이 되지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "RigidBody",
+          "correct": false,
+          "explanationKo": "그런 타입으로 바뀌지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "Xform",
+          "correct": false,
+          "explanationKo": "타입은 변경되지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "Cube",
+          "correct": true,
+          "explanationKo": "API 스키마 적용은 타입을 바꾸지 않으므로 여전히 Cube입니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "API 스키마는 '추가 기능', 타입 스키마는 '정체성'입니다.",
+      "sourceIds": [
+        "R05"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-034",
+      "domainId": "D1",
+      "objectiveId": "1.5",
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "What does this code print?",
+      "code": {
+        "language": "python",
+        "source": "from pxr import Usd, UsdGeom\nstage = Usd.Stage.CreateInMemory()\ncube = UsdGeom.Cube.Define(stage, \"/Box\")\nprint(cube.GetSizeAttr().Get())"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "1.0",
+          "correct": false,
+          "explanationKo": "Cube의 size 폴백은 1이 아닌 2입니다."
+        },
+        {
+          "id": "B",
+          "text": "None",
+          "correct": false,
+          "explanationKo": "스키마 어트리뷰트는 작성되지 않아도 폴백 값을 반환합니다."
+        },
+        {
+          "id": "C",
+          "text": "2.0",
+          "correct": true,
+          "explanationKo": "Cube 스키마의 size 폴백 값은 2이며, 값을 작성하지 않으면 폴백이 반환됩니다."
+        },
+        {
+          "id": "D",
+          "text": "0.0",
+          "correct": false,
+          "explanationKo": "폴백 값은 0이 아니라 스키마가 정의한 2입니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "스키마는 프로퍼티 정의와 폴백 값을 제공합니다(실행 검증됨).",
+      "sourceIds": [
+        "R05"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-035",
+      "domainId": "D1",
+      "objectiveId": "1.5",
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which is an example of a multiple-apply API schema, applied with an instance name?",
+      "options": [
+        {
+          "id": "A",
+          "text": "CollectionAPI (e.g. CollectionAPI:lidarVisible)",
+          "correct": true,
+          "explanationKo": "CollectionAPI는 인스턴스 이름을 붙여 같은 프림에 여러 번 적용할 수 있는 다중 적용 스키마입니다."
+        },
+        {
+          "id": "B",
+          "text": "PhysicsRigidBodyAPI",
+          "correct": false,
+          "explanationKo": "단일 적용 API 스키마입니다."
+        },
+        {
+          "id": "C",
+          "text": "Mesh",
+          "correct": false,
+          "explanationKo": "타입 스키마입니다."
+        },
+        {
+          "id": "D",
+          "text": "Xform",
+          "correct": false,
+          "explanationKo": "타입 스키마입니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "다중 적용 스키마는 'SchemaName:instanceName' 형태로 적용됩니다.",
+      "sourceIds": [
+        "R05"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-036",
+      "domainId": "D1",
+      "objectiveId": "1.5",
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A teammate converts an asset from .usda to .usdc hoping that tool B will now understand a custom 'sss:payloadKg' property. Why will this not help?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It will help, because binary files are self-describing",
+          "correct": false,
+          "explanationKo": "바이너리도 데이터의 '의미'를 스스로 설명하지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "Encoding changes do not add meaning; tool B needs agreed semantics and support for that property or schema",
+          "correct": true,
+          "explanationKo": "포맷 변환은 의미를 추가하지 않습니다. 소비자가 해당 프로퍼티/스키마의 의미를 알고 지원해야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "Because custom properties are deleted on export",
+          "correct": false,
+          "explanationKo": "정상적인 저장에서는 커스텀 프로퍼티가 삭제되지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "Because .usdc files cannot store custom properties",
+          "correct": false,
+          "explanationKo": "usdc도 커스텀 프로퍼티를 저장할 수 있습니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "가이드의 오해 포인트: 인코딩을 바꿔도 누락된 해석이 생기지 않습니다.",
+      "sourceIds": [
+        "R05"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-037",
+      "domainId": "D1",
+      "objectiveId": "1.5",
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "Which statement correctly distinguishes typed and API schemas?",
+      "options": [
+        {
+          "id": "A",
+          "text": "API schemas can only be applied to prims with no type",
+          "correct": false,
+          "explanationKo": "API 스키마는 적절한 타입의 프림에 적용됩니다(타입 없는 프림에만 해당하지 않음)."
+        },
+        {
+          "id": "B",
+          "text": "A prim can have several typed schemas and only one API schema",
+          "correct": false,
+          "explanationKo": "반대입니다."
+        },
+        {
+          "id": "C",
+          "text": "Typed schemas are stored in customData",
+          "correct": false,
+          "explanationKo": "타입은 프림의 typeName으로 기록됩니다."
+        },
+        {
+          "id": "D",
+          "text": "A prim has one typed schema, but can have several applied API schemas that add properties without changing that type",
+          "correct": true,
+          "explanationKo": "프림 타입은 하나이며, API 스키마는 여러 개 적용해 기능을 추가할 수 있습니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "예: Mesh(타입) + PhysicsRigidBodyAPI + PhysicsCollisionAPI + MaterialBindingAPI(API들).",
+      "sourceIds": [
+        "R05",
+        "R31"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-038",
+      "domainId": "D1",
+      "objectiveId": "1.5",
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "What does this code print?",
+      "code": {
+        "language": "python",
+        "source": "from pxr import Usd, UsdGeom, UsdPhysics\nstage = Usd.Stage.CreateInMemory()\nprim = UsdGeom.Cube.Define(stage, \"/Box\").GetPrim()\nUsdPhysics.RigidBodyAPI.Apply(prim)\nUsdPhysics.CollisionAPI.Apply(prim)\nprint(prim.GetTypeName(), prim.GetAppliedSchemas())"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "Cube ['PhysicsRigidBodyAPI', 'PhysicsCollisionAPI']",
+          "correct": true,
+          "explanationKo": "타입은 Cube 그대로이고 적용된 API 스키마가 순서대로 나열됩니다(실행 검증됨)."
+        },
+        {
+          "id": "B",
+          "text": "RigidBody ['Cube']",
+          "correct": false,
+          "explanationKo": "타입과 API 목록이 뒤바뀐 잘못된 결과입니다."
+        },
+        {
+          "id": "C",
+          "text": "PhysicsCollisionAPI []",
+          "correct": false,
+          "explanationKo": "마지막에 적용한 API가 타입이 되지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "Cube []",
+          "correct": false,
+          "explanationKo": "Apply()는 apiSchemas 메타데이터에 스키마를 기록하므로 목록이 비어 있지 않습니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "GetTypeName()은 IsA 타입을, GetAppliedSchemas()는 적용된 API 스키마를 반환합니다.",
+      "sourceIds": [
+        "R05",
+        "R32"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-039",
+      "domainId": "D1",
+      "objectiveId": "1.6",
+      "lessonIds": [
+        "L-D1-06"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "What is an attribute's default value in OpenUSD?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The value at frame 0",
+          "correct": false,
+          "explanationKo": "가장 흔한 오해입니다. 기본값은 0프레임 값이 아닙니다."
+        },
+        {
+          "id": "B",
+          "text": "The average of all time samples",
+          "correct": false,
+          "explanationKo": "평균값이 아닙니다."
+        },
+        {
+          "id": "C",
+          "text": "A time-independent value, queried separately from values at numeric time codes",
+          "correct": true,
+          "explanationKo": "기본값은 시간과 무관한 별도의 값이며 Default 타임코드로 질의합니다."
+        },
+        {
+          "id": "D",
+          "text": "The value at the stage's endTimeCode",
+          "correct": false,
+          "explanationKo": "종료 타임코드와 무관합니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "Default ≠ frame 0. 기본값과 타임 샘플은 서로 다른 의견입니다.",
+      "sourceIds": [
+        "R06"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-040",
+      "domainId": "D1",
+      "objectiveId": "1.6",
+      "lessonIds": [
+        "L-D1-06"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Which layer metadata maps time codes to seconds?",
+      "options": [
+        {
+          "id": "A",
+          "text": "upAxis",
+          "correct": false,
+          "explanationKo": "좌표계 위쪽 축입니다."
+        },
+        {
+          "id": "B",
+          "text": "timeCodesPerSecond",
+          "correct": true,
+          "explanationKo": "timeCodesPerSecond가 타임코드와 실제 시간(초)의 관계를 정의합니다. 작성하지 않으면 24입니다."
+        },
+        {
+          "id": "C",
+          "text": "metersPerUnit",
+          "correct": false,
+          "explanationKo": "길이 단위입니다."
+        },
+        {
+          "id": "D",
+          "text": "defaultPrim",
+          "correct": false,
+          "explanationKo": "기본 레퍼런스 대상 프림입니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "타임코드는 단위 없는 숫자이며 timeCodesPerSecond로 초와 연결됩니다.",
+      "sourceIds": [
+        "R06"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-041",
+      "domainId": "D1",
+      "objectiveId": "1.6",
+      "lessonIds": [
+        "L-D1-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "An attribute has time samples {0: 0.0, 24: 0.08} and no default value. What does attr.Get() (Default time) return?",
+      "options": [
+        {
+          "id": "A",
+          "text": "None, because no default value is authored",
+          "correct": true,
+          "explanationKo": "Default 시간 질의는 타임 샘플을 사용하지 않으므로 기본값이 없으면 값이 없습니다(실행 검증됨)."
+        },
+        {
+          "id": "B",
+          "text": "0.08, the last sample",
+          "correct": false,
+          "explanationKo": "마지막 샘플도 반환되지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "0.04, the midpoint",
+          "correct": false,
+          "explanationKo": "보간은 숫자 시간 질의에서만 일어납니다."
+        },
+        {
+          "id": "D",
+          "text": "0.0, the first sample",
+          "correct": false,
+          "explanationKo": "Default 질의는 첫 샘플을 반환하지 않습니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "Default 질의와 숫자 시간 질의는 서로 다른 데이터를 읽습니다.",
+      "sourceIds": [
+        "R06",
+        "R13"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-042",
+      "domainId": "D1",
+      "objectiveId": "1.6",
+      "lessonIds": [
+        "L-D1-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Same attribute (samples {0: 0.0, 24: 0.08}, double type, default stage settings). What does attr.Get(12) return?",
+      "options": [
+        {
+          "id": "A",
+          "text": "None",
+          "correct": false,
+          "explanationKo": "숫자 시간에는 샘플이 있으므로 값이 존재합니다."
+        },
+        {
+          "id": "B",
+          "text": "0.08",
+          "correct": false,
+          "explanationKo": "다음 샘플 값이 아닙니다."
+        },
+        {
+          "id": "C",
+          "text": "0.0",
+          "correct": false,
+          "explanationKo": "Held 보간일 때의 값입니다. 기본은 Linear입니다."
+        },
+        {
+          "id": "D",
+          "text": "0.04",
+          "correct": true,
+          "explanationKo": "double 타입은 기본적으로 선형 보간되므로 0과 24의 중간인 12에서 0.04입니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "실수형은 Linear 보간이 기본, stage.SetInterpolationType(Held)로 바꿀 수 있습니다.",
+      "sourceIds": [
+        "R06",
+        "R30"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-043",
+      "domainId": "D1",
+      "objectiveId": "1.6",
+      "lessonIds": [
+        "L-D1-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "An int attribute has samples {0: 0, 10: 10}. What value is returned at time 5?",
+      "options": [
+        {
+          "id": "A",
+          "text": "5, because all numeric types interpolate linearly",
+          "correct": false,
+          "explanationKo": "정수형은 선형 보간되지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "None, because 5 has no sample",
+          "correct": false,
+          "explanationKo": "샘플 사이에도 값은 존재합니다."
+        },
+        {
+          "id": "C",
+          "text": "0, because integer values are held rather than interpolated",
+          "correct": true,
+          "explanationKo": "int 같은 비보간 타입은 이전 샘플 값이 유지(held)됩니다(실행 검증됨)."
+        },
+        {
+          "id": "D",
+          "text": "10, the next sample",
+          "correct": false,
+          "explanationKo": "다음 샘플이 아니라 이전 샘플이 유지됩니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "보간 여부는 값 타입에 따라 다릅니다: float/double 계열은 보간, int/string/token/bool은 held.",
+      "sourceIds": [
+        "R30"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-044",
+      "domainId": "D1",
+      "objectiveId": "1.6",
+      "lessonIds": [
+        "L-D1-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "An attribute has only a default value of 2.0 and no time samples. What does attr.Get(100) return?",
+      "options": [
+        {
+          "id": "A",
+          "text": "0.0",
+          "correct": false,
+          "explanationKo": "작성되지 않은 0이 반환되지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "2.0",
+          "correct": true,
+          "explanationKo": "숫자 시간에 타임 샘플이 없으면 기본값이 반환됩니다."
+        },
+        {
+          "id": "C",
+          "text": "An error, because time 100 is outside the stage range",
+          "correct": false,
+          "explanationKo": "타임코드 범위 밖이라도 기본값이 반환됩니다."
+        },
+        {
+          "id": "D",
+          "text": "None",
+          "correct": false,
+          "explanationKo": "기본값이 있으므로 None이 아닙니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "숫자 시간 질의: 샘플이 있으면 샘플, 없으면 기본값.",
+      "sourceIds": [
+        "R06",
+        "R13"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-045",
+      "domainId": "D1",
+      "objectiveId": "1.6",
+      "lessonIds": [
+        "L-D1-06"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A weaker layer authors time samples for sss:opening; a stronger layer authors only a default value of 0.05. What does the stage return at time 12?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The interpolated value from the weaker samples, because samples always beat defaults",
+          "correct": false,
+          "explanationKo": "샘플이 기본값을 이기는 것은 '같은 레이어 안'에서의 규칙입니다."
+        },
+        {
+          "id": "B",
+          "text": "None, because the layers conflict",
+          "correct": false,
+          "explanationKo": "충돌 시 강도 규칙으로 하나가 선택됩니다."
+        },
+        {
+          "id": "C",
+          "text": "The average of both opinions",
+          "correct": false,
+          "explanationKo": "USD는 의견을 평균하지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "0.05, because the stronger layer's default masks the weaker layer's time samples",
+          "correct": true,
+          "explanationKo": "값 해석은 가장 강한 레이어의 의견을 사용합니다. 강한 레이어에 기본값만 있으면 약한 레이어의 타임 샘플은 가려집니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "가이드 오해 포인트: 더 강한 의견이 약한 샘플을 가릴 수 있습니다.",
+      "sourceIds": [
+        "R13",
+        "R06"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-046",
+      "domainId": "D1",
+      "objectiveId": "1.6",
+      "lessonIds": [
+        "L-D1-06"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A log recorder writes gripper openings as time samples. A colleague expects the simulator to \"replay the physics\" from these samples. What is the correct clarification?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Time samples must be converted to metadata first",
+          "correct": false,
+          "explanationKo": "메타데이터는 시간 샘플을 가질 수 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "Time samples record values over time; they are not simulation instructions, so physics behavior must come from a runtime",
+          "correct": true,
+          "explanationKo": "타임 샘플은 기록된 값입니다. 물리 동작(힘, 접촉)은 시뮬레이터가 계산해야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "Time samples are only valid at frame 0",
+          "correct": false,
+          "explanationKo": "샘플은 모든 타임코드에서 작성할 수 있습니다."
+        },
+        {
+          "id": "D",
+          "text": "Time samples automatically drive the physics engine's solver",
+          "correct": false,
+          "explanationKo": "타임 샘플이 솔버를 자동 구동하지 않습니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "가이드 오해 포인트: 타임 샘플은 시뮬레이션 명령이 아닙니다.",
+      "sourceIds": [
+        "R06"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-047",
+      "domainId": "D1",
+      "objectiveId": "1.7",
+      "lessonIds": [
+        "L-D1-07"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Which of the following is layer-level metadata?",
+      "options": [
+        {
+          "id": "A",
+          "text": "upAxis",
+          "correct": true,
+          "explanationKo": "upAxis는 레이어(스테이지) 메타데이터로 위쪽 축을 지정합니다."
+        },
+        {
+          "id": "B",
+          "text": "material:binding",
+          "correct": false,
+          "explanationKo": "재질 바인딩 릴레이션십입니다."
+        },
+        {
+          "id": "C",
+          "text": "points",
+          "correct": false,
+          "explanationKo": "메시 정점 어트리뷰트입니다."
+        },
+        {
+          "id": "D",
+          "text": "xformOp:translate",
+          "correct": false,
+          "explanationKo": "변환 어트리뷰트입니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "레이어 메타데이터: defaultPrim, upAxis, metersPerUnit, timeCodesPerSecond 등.",
+      "sourceIds": [
+        "R07"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-048",
+      "domainId": "D1",
+      "objectiveId": "1.7",
+      "lessonIds": [
+        "L-D1-07"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Can metadata be time-sampled?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only customData can be time-sampled",
+          "correct": false,
+          "explanationKo": "customData도 시간 샘플을 가질 수 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "Yes, any metadata field can have time samples",
+          "correct": false,
+          "explanationKo": "메타데이터는 시간에 따라 변할 수 없습니다."
+        },
+        {
+          "id": "C",
+          "text": "No; values that change over time belong in time-sampled attributes",
+          "correct": true,
+          "explanationKo": "메타데이터는 시간 샘플을 가질 수 없습니다. 변화하는 값은 어트리뷰트로 작성합니다."
+        },
+        {
+          "id": "D",
+          "text": "Only in .usdc files",
+          "correct": false,
+          "explanationKo": "포맷과 무관합니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "가이드: Changing values such as pressure belong in time-sampled attributes.",
+      "sourceIds": [
+        "R07"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-049",
+      "domainId": "D1",
+      "objectiveId": "1.7",
+      "lessonIds": [
+        "L-D1-07"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Where should a project-specific annotation such as the owning team's name be stored, using agreed keys?",
+      "options": [
+        {
+          "id": "A",
+          "text": "In a relationship target",
+          "correct": false,
+          "explanationKo": "릴레이션십은 경로 타깃을 저장합니다."
+        },
+        {
+          "id": "B",
+          "text": "In the stage's upAxis",
+          "correct": false,
+          "explanationKo": "upAxis는 좌표축 정보입니다."
+        },
+        {
+          "id": "C",
+          "text": "In the prim's typeName",
+          "correct": false,
+          "explanationKo": "typeName은 스키마 타입입니다."
+        },
+        {
+          "id": "D",
+          "text": "In the prim's customData dictionary",
+          "correct": true,
+          "explanationKo": "customData는 프로젝트 고유 키-값 주석을 위한 메타데이터 딕셔너리입니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "팀이 합의한 키로 customData에 주석을 기록합니다.",
+      "sourceIds": [
+        "R07"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-050",
+      "domainId": "D1",
+      "objectiveId": "1.7",
+      "lessonIds": [
+        "L-D1-07"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "If metersPerUnit is not authored on a stage, what fallback does UsdGeom use?",
+      "options": [
+        {
+          "id": "A",
+          "text": "0.01 (centimeters)",
+          "correct": true,
+          "explanationKo": "UsdGeom의 metersPerUnit 폴백은 0.01, 즉 1단위=1cm입니다(실행 검증됨)."
+        },
+        {
+          "id": "B",
+          "text": "1.0 (meters)",
+          "correct": false,
+          "explanationKo": "미터 단위로 쓰려면 metersPerUnit = 1을 명시해야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "0.001 (millimeters)",
+          "correct": false,
+          "explanationKo": "폴백은 mm가 아닙니다."
+        },
+        {
+          "id": "D",
+          "text": "There is no fallback; the stage fails to open",
+          "correct": false,
+          "explanationKo": "폴백이 있으므로 정상적으로 열립니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "단위를 명시하지 않으면 cm로 해석되므로 로봇 에셋은 단위를 반드시 작성해야 합니다.",
+      "sourceIds": [
+        "R24",
+        "R07"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-051",
+      "domainId": "D1",
+      "objectiveId": "1.7",
+      "lessonIds": [
+        "L-D1-07"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which metadata field identifies the prim used when another layer references this layer without specifying a prim path?",
+      "options": [
+        {
+          "id": "A",
+          "text": "doc",
+          "correct": false,
+          "explanationKo": "doc은 설명 문자열입니다."
+        },
+        {
+          "id": "B",
+          "text": "defaultPrim",
+          "correct": true,
+          "explanationKo": "defaultPrim은 프림 경로 없이 레퍼런스할 때의 대상 프림을 지정합니다."
+        },
+        {
+          "id": "C",
+          "text": "startTimeCode",
+          "correct": false,
+          "explanationKo": "재생 시작 시간입니다."
+        },
+        {
+          "id": "D",
+          "text": "kind",
+          "correct": false,
+          "explanationKo": "kind는 모델 계층 분류입니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "에셋 레이어에는 defaultPrim을 지정하는 것이 좋은 관행입니다.",
+      "sourceIds": [
+        "R07",
+        "R09"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-052",
+      "domainId": "D1",
+      "objectiveId": "1.7",
+      "lessonIds": [
+        "L-D1-07"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A pipeline sets customData = { bool approved = 1 } on an asset. What does this guarantee?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Composition rejects unapproved layers",
+          "correct": false,
+          "explanationKo": "컴포지션은 customData를 승인 기준으로 쓰지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "Only approved users can open the stage",
+          "correct": false,
+          "explanationKo": "접근 제어 기능이 아닙니다."
+        },
+        {
+          "id": "C",
+          "text": "Nothing by itself; it is an annotation and does not enforce approval or access control",
+          "correct": true,
+          "explanationKo": "customData는 주석일 뿐 승인 절차나 접근 제어를 강제하지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "The asset becomes read-only for other teams",
+          "correct": false,
+          "explanationKo": "USD 메타데이터는 파일 권한을 바꾸지 않습니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "가이드 오해 포인트: Annotations do not enforce access control or approval.",
+      "sourceIds": [
+        "R07"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-053",
+      "domainId": "D1",
+      "objectiveId": "1.7",
+      "lessonIds": [
+        "L-D1-07"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "Which metadata change can alter what the composed stage contains, not just how it is described?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Changing the layer's file name in a text editor title bar",
+          "correct": false,
+          "explanationKo": "파일 표시 이름은 메타데이터가 아닙니다."
+        },
+        {
+          "id": "B",
+          "text": "Editing the doc string",
+          "correct": false,
+          "explanationKo": "설명 문자열은 합성 결과를 바꾸지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "Changing a variant selection or setting active = false on a prim",
+          "correct": true,
+          "explanationKo": "배리언트 선택과 active는 합성 결과(어떤 의견/프림이 존재하는지)를 바꾸는 메타데이터입니다."
+        },
+        {
+          "id": "D",
+          "text": "Adding a comment to customData",
+          "correct": false,
+          "explanationKo": "주석은 합성에 영향을 주지 않습니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "메타데이터는 단순 주석이 아닙니다. 일부 필드는 컴포지션이나 해석에 영향을 줍니다.",
+      "sourceIds": [
+        "R07"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D1-054",
+      "domainId": "D1",
+      "objectiveId": "1.7",
+      "lessonIds": [
+        "L-D1-07"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A pneumatic gripper's air pressure changes during a cycle. A developer stores it as prim metadata. What is the best correction?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Store it in the layer's upAxis",
+          "correct": false,
+          "explanationKo": "upAxis는 축 정보입니다."
+        },
+        {
+          "id": "B",
+          "text": "Store pressure as an attribute with time samples, since metadata is not time-varying",
+          "correct": true,
+          "explanationKo": "압력처럼 시간에 따라 변하는 값은 타임 샘플 어트리뷰트로 작성해야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "Keep it in metadata but write one layer per frame",
+          "correct": false,
+          "explanationKo": "프레임마다 레이어를 만드는 것은 잘못된 설계입니다."
+        },
+        {
+          "id": "D",
+          "text": "Store it as a relationship target",
+          "correct": false,
+          "explanationKo": "릴레이션십은 경로를 저장합니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "가이드 예시 그대로: 변화하는 압력 값은 타임 샘플 어트리뷰트에 속합니다.",
+      "sourceIds": [
+        "R07",
+        "R06"
+      ],
+      "tags": []
+    }
+  ]
+}
