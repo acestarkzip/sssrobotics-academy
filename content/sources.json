@@ -1,0 +1,576 @@
+{
+  "schemaVersion": "1.0.0",
+  "verifiedAt": "2026-12-10",
+  "note": "All URLs were taken from the official NVIDIA exam page (NCA-OFW) and the NVIDIA Learn OpenUSD study guide page on the verification date. Reading IDs (R01 ...) follow the numbering used on the official exam page.",
+  "sources": [
+    {
+      "id": "SRC-EXAM",
+      "title": "NVIDIA-Certified Associate: OpenUSD Foundations and Workflows (NCA-OFW) – official exam page",
+      "url": "https://www.nvidia.com/en-us/learn/certification/openusd-foundations-workflows-associate/",
+      "publisher": "NVIDIA",
+      "type": "exam-page",
+      "readingId": null,
+      "domainIds": [
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ]
+    },
+    {
+      "id": "SRC-GUIDE",
+      "title": "NCA OpenUSD Foundations and Workflows Study Guide (web page)",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/nca-ousd-study-guide.html",
+      "publisher": "NVIDIA",
+      "type": "study-guide",
+      "readingId": null,
+      "domainIds": [
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ]
+    },
+    {
+      "id": "SRC-GUIDE-PDF",
+      "title": "NCA OpenUSD Foundations and Workflows Study Guide v0.4 (PDF, provisional blueprint)",
+      "url": "https://developer.nvidia.com/downloads/omniverse/learning/openusd/nca-openusd-foundations-and-workflows-study-guide-v0.4.pdf",
+      "publisher": "NVIDIA",
+      "type": "study-guide",
+      "readingId": null,
+      "domainIds": [
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ]
+    },
+    {
+      "id": "SRC-CERT-PATHS",
+      "title": "Choose Your OpenUSD Certification Path",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/certification-paths.html",
+      "publisher": "NVIDIA",
+      "type": "guide",
+      "readingId": null,
+      "domainIds": []
+    },
+    {
+      "id": "SRC-LEARN",
+      "title": "Learn OpenUSD (curriculum home)",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/index.html",
+      "publisher": "NVIDIA",
+      "type": "course",
+      "readingId": null,
+      "domainIds": [
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ]
+    },
+    {
+      "id": "SRC-GLOSSARY",
+      "title": "Learn OpenUSD Glossary",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/glossary.html",
+      "publisher": "NVIDIA",
+      "type": "reference",
+      "readingId": null,
+      "domainIds": [
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ]
+    },
+    {
+      "id": "SRC-CHEATSHEET",
+      "title": "OpenUSD Cheatsheet",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/openusd-cheatsheet.html",
+      "publisher": "NVIDIA",
+      "type": "reference",
+      "readingId": null,
+      "domainIds": [
+        "D1",
+        "D2"
+      ]
+    },
+    {
+      "id": "SRC-USDVIEW",
+      "title": "Installing usdview and Setting Up Python",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/usdview-install-instructions.html",
+      "publisher": "NVIDIA",
+      "type": "how-to",
+      "readingId": null,
+      "domainIds": [
+        "D1"
+      ]
+    },
+    {
+      "id": "SRC-TR-STAGE-SETTING",
+      "title": "Learn OpenUSD: Setting the Stage (training module)",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/stage-setting/index.html",
+      "publisher": "NVIDIA",
+      "type": "course",
+      "readingId": null,
+      "domainIds": [
+        "D1"
+      ]
+    },
+    {
+      "id": "SRC-TR-BLUEPRINTS",
+      "title": "Learn OpenUSD: Scene Description Blueprints (training module)",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/scene-description-blueprints/index.html",
+      "publisher": "NVIDIA",
+      "type": "course",
+      "readingId": null,
+      "domainIds": [
+        "D1"
+      ]
+    },
+    {
+      "id": "SRC-TR-COMP-BASICS",
+      "title": "Learn OpenUSD: Composition Basics (training module)",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/composition-basics/index.html",
+      "publisher": "NVIDIA",
+      "type": "course",
+      "readingId": null,
+      "domainIds": [
+        "D2"
+      ]
+    },
+    {
+      "id": "SRC-TR-ARCS",
+      "title": "Learn OpenUSD: Creating Composition Arcs (training module)",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/creating-composition-arcs/index.html",
+      "publisher": "NVIDIA",
+      "type": "course",
+      "readingId": null,
+      "domainIds": [
+        "D2"
+      ]
+    },
+    {
+      "id": "SRC-TR-ASSET-STRUCTURE",
+      "title": "Learn OpenUSD: Asset Structure Principles and Content Aggregation (training module)",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/asset-structure/index.html",
+      "publisher": "NVIDIA",
+      "type": "course",
+      "readingId": null,
+      "domainIds": [
+        "D3"
+      ]
+    },
+    {
+      "id": "SRC-TR-DATA-EXCHANGE",
+      "title": "Learn OpenUSD: Developing Data Exchange Pipelines (training module)",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/data-exchange/index.html",
+      "publisher": "NVIDIA",
+      "type": "course",
+      "readingId": null,
+      "domainIds": [
+        "D3",
+        "D4"
+      ]
+    },
+    {
+      "id": "SRC-TR-WHAT-OPENUSD",
+      "title": "Learn OpenUSD: What Is OpenUSD? (training module)",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/what-openusd/index.html",
+      "publisher": "NVIDIA",
+      "type": "course",
+      "readingId": null,
+      "domainIds": [
+        "D4"
+      ]
+    },
+    {
+      "id": "SRC-TR-MODULARITY",
+      "title": "Learn OpenUSD: Asset Modularity and Instancing (training module)",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/asset-modularity-instancing/index.html",
+      "publisher": "NVIDIA",
+      "type": "course",
+      "readingId": null,
+      "domainIds": [
+        "D3",
+        "D4"
+      ]
+    },
+    {
+      "id": "R01",
+      "title": "Stage",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/stage-setting/stage.html",
+      "publisher": "NVIDIA",
+      "type": "reading",
+      "readingId": "R01",
+      "domainIds": [
+        "D1"
+      ]
+    },
+    {
+      "id": "R02",
+      "title": "Attributes",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/stage-setting/properties/attributes.html",
+      "publisher": "NVIDIA",
+      "type": "reading",
+      "readingId": "R02",
+      "domainIds": [
+        "D1"
+      ]
+    },
+    {
+      "id": "R03",
+      "title": "Relationships",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/stage-setting/properties/relationships.html",
+      "publisher": "NVIDIA",
+      "type": "reading",
+      "readingId": "R03",
+      "domainIds": [
+        "D1"
+      ]
+    },
+    {
+      "id": "R04",
+      "title": "USD File Formats",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/stage-setting/usd-file-formats.html",
+      "publisher": "NVIDIA",
+      "type": "reading",
+      "readingId": "R04",
+      "domainIds": [
+        "D1"
+      ]
+    },
+    {
+      "id": "R05",
+      "title": "Schemas",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/scene-description-blueprints/schemas.html",
+      "publisher": "NVIDIA",
+      "type": "reading",
+      "readingId": "R05",
+      "domainIds": [
+        "D1",
+        "D3"
+      ]
+    },
+    {
+      "id": "R06",
+      "title": "Time Codes and Time Samples",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/stage-setting/timecodes-timesamples.html",
+      "publisher": "NVIDIA",
+      "type": "reading",
+      "readingId": "R06",
+      "domainIds": [
+        "D1"
+      ]
+    },
+    {
+      "id": "R07",
+      "title": "Metadata",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/stage-setting/metadata.html",
+      "publisher": "NVIDIA",
+      "type": "reading",
+      "readingId": "R07",
+      "domainIds": [
+        "D1"
+      ]
+    },
+    {
+      "id": "R08",
+      "title": "What Are Sublayers?",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/creating-composition-arcs/sublayers/what-are-sublayers.html",
+      "publisher": "NVIDIA",
+      "type": "reading",
+      "readingId": "R08",
+      "domainIds": [
+        "D2"
+      ]
+    },
+    {
+      "id": "R09",
+      "title": "What Are References?",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/creating-composition-arcs/references-payloads/what-are-references.html",
+      "publisher": "NVIDIA",
+      "type": "reading",
+      "readingId": "R09",
+      "domainIds": [
+        "D2"
+      ]
+    },
+    {
+      "id": "R10",
+      "title": "What Are Payloads?",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/creating-composition-arcs/references-payloads/what-are-payloads.html",
+      "publisher": "NVIDIA",
+      "type": "reading",
+      "readingId": "R10",
+      "domainIds": [
+        "D2",
+        "D3",
+        "D4"
+      ]
+    },
+    {
+      "id": "R11",
+      "title": "What Are Variant Sets?",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/creating-composition-arcs/variant-sets/what-are-variant-sets.html",
+      "publisher": "NVIDIA",
+      "type": "reading",
+      "readingId": "R11",
+      "domainIds": [
+        "D2"
+      ]
+    },
+    {
+      "id": "R12",
+      "title": "What Is LIVERPS? (strength ordering)",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/creating-composition-arcs/strength-ordering/what-is-liverps.html",
+      "publisher": "NVIDIA",
+      "type": "reading",
+      "readingId": "R12",
+      "domainIds": [
+        "D2"
+      ]
+    },
+    {
+      "id": "R13",
+      "title": "Value Resolution",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/beyond-basics/value-resolution.html",
+      "publisher": "NVIDIA",
+      "type": "reading",
+      "readingId": "R13",
+      "domainIds": [
+        "D1",
+        "D2"
+      ]
+    },
+    {
+      "id": "R14",
+      "title": "Modeling Workstreams With Layer Stacks",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/asset-structure/workstreams/modeling-workstreams.html",
+      "publisher": "NVIDIA",
+      "type": "reading",
+      "readingId": "R14",
+      "domainIds": [
+        "D2",
+        "D3"
+      ]
+    },
+    {
+      "id": "R15",
+      "title": "Asset Interface",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/asset-structure/asset-structure-principles/asset-interface-pt1.html",
+      "publisher": "NVIDIA",
+      "type": "reading",
+      "readingId": "R15",
+      "domainIds": [
+        "D3"
+      ]
+    },
+    {
+      "id": "R16",
+      "title": "What Is Data Exchange?",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/data-exchange/data-exchange/what-is-data-exchange.html",
+      "publisher": "NVIDIA",
+      "type": "reading",
+      "readingId": "R16",
+      "domainIds": [
+        "D3",
+        "D4"
+      ]
+    },
+    {
+      "id": "R17",
+      "title": "What Is Asset Validation?",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/data-exchange/asset-validation/what-is-asset-validation.html",
+      "publisher": "NVIDIA",
+      "type": "reading",
+      "readingId": "R17",
+      "domainIds": [
+        "D3",
+        "D4"
+      ]
+    },
+    {
+      "id": "R18",
+      "title": "Hydra",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/beyond-basics/hydra.html",
+      "publisher": "NVIDIA",
+      "type": "reading",
+      "readingId": "R18",
+      "domainIds": [
+        "D4"
+      ]
+    },
+    {
+      "id": "R19",
+      "title": "What Is Instancing?",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/asset-modularity-instancing/what-is-instancing.html",
+      "publisher": "NVIDIA",
+      "type": "reading",
+      "readingId": "R19",
+      "domainIds": [
+        "D3",
+        "D4"
+      ]
+    },
+    {
+      "id": "R20",
+      "title": "Custom Properties",
+      "url": "https://docs.nvidia.com/learn-openusd/latest/beyond-basics/custom-properties.html",
+      "publisher": "NVIDIA",
+      "type": "reading",
+      "readingId": "R20",
+      "domainIds": [
+        "D3"
+      ]
+    },
+    {
+      "id": "R21",
+      "title": "Introduction to USD (openusd.org)",
+      "url": "https://openusd.org/release/intro.html",
+      "publisher": "OpenUSD (Pixar)",
+      "type": "reading",
+      "readingId": "R21",
+      "domainIds": [
+        "D1",
+        "D4"
+      ]
+    },
+    {
+      "id": "R22",
+      "title": "Alliance for OpenUSD (AOUSD)",
+      "url": "https://aousd.org/",
+      "publisher": "AOUSD",
+      "type": "reading",
+      "readingId": "R22",
+      "domainIds": [
+        "D4"
+      ]
+    },
+    {
+      "id": "SRC-AOUSD-PR",
+      "title": "Pixar, Adobe, Apple, Autodesk, and NVIDIA Form Alliance for OpenUSD (Linux Foundation press release, 2023)",
+      "url": "https://www.linuxfoundation.org/press/announcing-alliance-for-open-usd-aousd",
+      "publisher": "Linux Foundation",
+      "type": "press-release",
+      "readingId": null,
+      "domainIds": [
+        "D4"
+      ]
+    },
+    {
+      "id": "R24",
+      "title": "UsdGeom Stage Linear Units",
+      "url": "https://openusd.org/release/api/group___usd_geom_linear_units__group.html",
+      "publisher": "OpenUSD (Pixar)",
+      "type": "reading",
+      "readingId": "R24",
+      "domainIds": [
+        "D3",
+        "D4"
+      ]
+    },
+    {
+      "id": "R25",
+      "title": "Conceptual Data Mapping",
+      "url": "https://docs.omniverse.nvidia.com/usd/latest/technical_reference/conceptual_data_mapping/index.html",
+      "publisher": "NVIDIA",
+      "type": "reading",
+      "readingId": "R25",
+      "domainIds": [
+        "D3",
+        "D4"
+      ]
+    },
+    {
+      "id": "R26",
+      "title": "Scenegraph Instancing (USD API docs)",
+      "url": "https://openusd.org/release/api/_usd__page__scenegraph_instancing.html",
+      "publisher": "OpenUSD (Pixar)",
+      "type": "reading",
+      "readingId": "R26",
+      "domainIds": [
+        "D3",
+        "D4"
+      ]
+    },
+    {
+      "id": "R27",
+      "title": "USD Physics Schema (UsdPhysics overview)",
+      "url": "https://openusd.org/release/api/usd_physics_page_front.html",
+      "publisher": "OpenUSD (Pixar)",
+      "type": "reading",
+      "readingId": "R27",
+      "domainIds": [
+        "D1"
+      ]
+    },
+    {
+      "id": "R28",
+      "title": "UsdRelationship class reference",
+      "url": "https://openusd.org/release/api/class_usd_relationship.html",
+      "publisher": "OpenUSD (Pixar)",
+      "type": "reading",
+      "readingId": "R28",
+      "domainIds": [
+        "D1"
+      ]
+    },
+    {
+      "id": "R29",
+      "title": "UsdStage class reference (incl. Flatten)",
+      "url": "https://openusd.org/release/api/class_usd_stage.html",
+      "publisher": "OpenUSD (Pixar)",
+      "type": "reading",
+      "readingId": "R29",
+      "domainIds": [
+        "D2",
+        "D4"
+      ]
+    },
+    {
+      "id": "R30",
+      "title": "UsdAttribute class reference (values and interpolation)",
+      "url": "https://openusd.org/release/api/class_usd_attribute.html",
+      "publisher": "OpenUSD (Pixar)",
+      "type": "reading",
+      "readingId": "R30",
+      "domainIds": [
+        "D1"
+      ]
+    },
+    {
+      "id": "R31",
+      "title": "USD API class hierarchy (schema hierarchy)",
+      "url": "https://openusd.org/release/api/hierarchy.html",
+      "publisher": "OpenUSD (Pixar)",
+      "type": "reading",
+      "readingId": "R31",
+      "domainIds": [
+        "D1",
+        "D4"
+      ]
+    },
+    {
+      "id": "R32",
+      "title": "UsdPhysicsCollisionAPI class reference",
+      "url": "https://openusd.org/release/api/class_usd_physics_collision_a_p_i.html",
+      "publisher": "OpenUSD (Pixar)",
+      "type": "reading",
+      "readingId": "R32",
+      "domainIds": [
+        "D1"
+      ]
+    },
+    {
+      "id": "R33",
+      "title": "USDZ File Format Specification",
+      "url": "https://openusd.org/release/spec_usdz.html",
+      "publisher": "OpenUSD (Pixar)",
+      "type": "reading",
+      "readingId": "R33",
+      "domainIds": [
+        "D1"
+      ]
+    }
+  ]
+}
