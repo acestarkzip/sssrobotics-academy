@@ -241,7 +241,7 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "What does the following Python print?",
+      "stem": "What does the following Python print when traversing the stage?",
       "code": {
         "language": "python",
         "source": "from pxr import Usd, UsdGeom\nstage = Usd.Stage.CreateInMemory()\nUsdGeom.Xform.Define(stage, \"/World\")\nUsdGeom.Xform.Define(stage, \"/World/Robot\")\nUsdGeom.Cube.Define(stage, \"/World/Robot/Base\")\nfor prim in stage.Traverse():\n    print(prim.GetPath(), prim.GetTypeName())"
@@ -693,7 +693,7 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "What does this script print?",
+      "stem": "An asset with an internal material binding is referenced at /Cell/Robot_01. What does this script print for the binding targets?",
       "code": {
         "language": "python",
         "source": "from pxr import Usd, Sdf\nasset = Sdf.Layer.CreateAnonymous(\"robot.usda\")\nasset.ImportFromString(\"\"\"#usda 1.0\n(\n    defaultPrim = \"Robot\"\n)\ndef Xform \"Robot\"\n{\n    def Mesh \"Body\"\n    {\n        rel material:binding = </Robot/Looks/Steel>\n    }\n    def Scope \"Looks\"\n    {\n        def Material \"Steel\"\n        {\n        }\n    }\n}\n\"\"\")\nstage = Usd.Stage.CreateInMemory()\nstage.DefinePrim(\"/Cell/Robot_01\").GetReferences().AddReference(asset.identifier)\nrel = stage.GetPrimAtPath(\"/Cell/Robot_01/Body\").GetRelationship(\"material:binding\")\nprint(rel.GetTargets())"
@@ -1484,7 +1484,7 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "What does this code print?",
+      "stem": "What does this code print for the size of a newly defined Cube?",
       "code": {
         "language": "python",
         "source": "from pxr import Usd, UsdGeom\nstage = Usd.Stage.CreateInMemory()\ncube = UsdGeom.Cube.Define(stage, \"/Box\")\nprint(cube.GetSizeAttr().Get())"
@@ -1661,7 +1661,7 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "What does this code print?",
+      "stem": "What does this code print for the prim type and its applied schemas?",
       "code": {
         "language": "python",
         "source": "from pxr import Usd, UsdGeom, UsdPhysics\nstage = Usd.Stage.CreateInMemory()\nprim = UsdGeom.Cube.Define(stage, \"/Box\").GetPrim()\nUsdPhysics.RigidBodyAPI.Apply(prim)\nUsdPhysics.CollisionAPI.Apply(prim)\nprint(prim.GetTypeName(), prim.GetAppliedSchemas())"
@@ -3711,7 +3711,7 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "What does this code print?",
+      "stem": "A stage is opened with LoadNone. What does this code print for the payload content and the prim's kind?",
       "code": {
         "language": "python",
         "source": "from pxr import Usd, Sdf\ngeo = Sdf.Layer.CreateAnonymous(\"geo.usda\")\ngeo.ImportFromString(\"\"\"#usda 1.0\n(\n    defaultPrim = \"Geo\"\n)\ndef Xform \"Geo\"\n{\n    def Cube \"Belt\"\n    {\n    }\n}\n\"\"\")\nshot = Sdf.Layer.CreateAnonymous(\"shot.usda\")\nshot.ImportFromString(\"\"\"#usda 1.0\ndef Xform \"Conveyor\" (\n    kind = \"component\"\n    payload = @%s@\n)\n{\n}\n\"\"\" % geo.identifier)\nstage = Usd.Stage.Open(shot, Usd.Stage.LoadNone)\nconveyor = stage.GetPrimAtPath(\"/Conveyor\")\nprint(stage.GetPrimAtPath(\"/Conveyor/Belt\").IsValid(),\n      Usd.ModelAPI(conveyor).GetKind() == \"component\")"
@@ -4016,7 +4016,7 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "What does this script print?",
+      "stem": "An edit is made after setting the edit target to the layout layer. What does this script print?",
       "code": {
         "language": "python",
         "source": "from pxr import Usd, Sdf\nasset = Sdf.Layer.CreateAnonymous(\"asset.usda\")\nasset.ImportFromString(\"\"\"#usda 1.0\ndef Xform \"Robot_01\"\n{\n    double sss:speed = 1\n}\n\"\"\")\nlayout = Sdf.Layer.CreateAnonymous(\"layout.usda\")\nroot = Sdf.Layer.CreateAnonymous(\"shot.usda\")\nroot.subLayerPaths = [layout.identifier, asset.identifier]\nstage = Usd.Stage.Open(root)\nstage.SetEditTarget(Usd.EditTarget(layout))\nstage.GetPrimAtPath(\"/Robot_01\").GetAttribute(\"sss:speed\").Set(0.5)\nprint('over \"Robot_01\"' in layout.ExportToString(),\n      \"asset untouched:\", \"0.5\" not in asset.ExportToString())"
@@ -4322,7 +4322,7 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "What does this script print?",
+      "stem": "A gripper variant set is switched between selections. What does this script print?",
       "code": {
         "language": "python",
         "source": "from pxr import Usd, UsdGeom\nstage = Usd.Stage.CreateInMemory()\nrobot = UsdGeom.Xform.Define(stage, \"/Robot\").GetPrim()\nvset = robot.GetVariantSets().AddVariantSet(\"gripper\")\nfor name, child in [(\"twoFinger\", \"FingerL\"), (\"suction\", \"Cup\")]:\n    vset.AddVariant(name)\n    vset.SetVariantSelection(name)\n    with vset.GetVariantEditContext():\n        stage.DefinePrim(f\"/Robot/{child}\", \"Cube\")\nvset.SetVariantSelection(\"suction\")\nprint([str(p.GetPath()) for p in stage.Traverse()])\nvset.SetVariantSelection(\"twoFinger\")\nprint([str(p.GetPath()) for p in stage.Traverse()])"
@@ -7623,38 +7623,38 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "What happens to variant sets when a stage is flattened?",
+      "stem": "How does UsdUtils.FlattenLayerStack differ from Usd.Stage.Flatten?",
       "options": [
         {
           "id": "A",
-          "text": "Variants are converted into sublayers",
+          "text": "FlattenLayerStack produces a USDZ package",
           "correct": false,
-          "explanationKo": "서브레이어로 변환되지 않습니다."
+          "explanationKo": "USDZ 패키징 기능이 아닙니다."
         },
         {
           "id": "B",
-          "text": "Only the currently selected variant's opinions are baked in; alternatives are removed",
+          "text": "FlattenLayerStack merges only the layer stack (sublayers) into one layer and keeps other arcs such as variant sets; Stage.Flatten bakes the fully composed result",
           "correct": true,
-          "explanationKo": "선택된 배리언트 내용만 남고 대안은 사라집니다(실행 검증됨)."
+          "explanationKo": "FlattenLayerStack는 서브레이어만 하나로 합치고 배리언트 등 다른 아크는 유지합니다. Stage.Flatten은 모든 아크를 해석해 선택된 결과만 굽습니다(실행 검증됨)."
         },
         {
           "id": "C",
-          "text": "All variants are deleted, including the selected one",
+          "text": "FlattenLayerStack removes every variant set; Stage.Flatten keeps them",
           "correct": false,
-          "explanationKo": "선택된 배리언트 의견은 남습니다."
+          "explanationKo": "반대입니다. Stage.Flatten이 비선택 배리언트를 제거합니다."
         },
         {
           "id": "D",
-          "text": "All variants are kept with their selections",
+          "text": "They are identical",
           "correct": false,
-          "explanationKo": "대안은 보존되지 않습니다."
+          "explanationKo": "두 함수의 결과는 다릅니다. 컴포지션 보존 범위가 다릅니다."
         }
       ],
       "answer": "B",
-      "explanationKo": "가이드: Flattening bakes a selected variant and removes the alternatives.",
+      "explanationKo": "가이드: 평탄화(Flatten)는 '단순히 레이어를 합치는 것'과 다릅니다. 툴이 어느 쪽으로 내보내는지 수용 테스트에서 확인하세요.",
       "sourceIds": [
         "R29",
-        "R11"
+        "R16"
       ],
       "tags": []
     },
@@ -8453,35 +8453,35 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "Which list contains the components of a credible adoption case?",
+      "stem": "A pilot ends and the measured handoff time missed its target. According to a well-formed adoption case, what should happen next?",
       "options": [
         {
           "id": "A",
-          "text": "Feature list, file count, training count",
+          "text": "Hide the results and start a larger rollout",
           "correct": false,
-          "explanationKo": "활동과 기능 나열입니다."
+          "explanationKo": "근거 없이 확대하는 것은 위험합니다."
         },
         {
           "id": "B",
-          "text": "Logo, slogan, render, price",
+          "text": "Declare success anyway because many files were converted",
           "correct": false,
-          "explanationKo": "마케팅 요소일 뿐입니다."
+          "explanationKo": "활동 지표로 결과를 대체하는 오류입니다."
         },
         {
           "id": "C",
-          "text": "Vendor names, conference talks, social media posts",
+          "text": "Change the baseline after the fact so the target appears met",
           "correct": false,
-          "explanationKo": "외부 화제성은 증거가 아닙니다."
+          "explanationKo": "사후 기준 변경은 증거를 왜곡합니다."
         },
         {
           "id": "D",
-          "text": "Problem, proposed change, expected result, cost, acceptance evidence, fallback",
+          "text": "Apply the predefined decision criteria and fallback (revise scope, extend with a new hypothesis, or stop) and report the measured results honestly",
           "correct": true,
-          "explanationKo": "가이드가 제시한 여섯 요소입니다."
+          "explanationKo": "잘 만든 도입 사례는 실패 시 대안과 판단 기준을 미리 정해 두므로, 그에 따라 결정하고 측정 결과를 그대로 보고합니다."
         }
       ],
       "answer": "D",
-      "explanationKo": "레슨 예제: 필수 항목 점검 코드.",
+      "explanationKo": "수용 증거와 대안(fallback)은 실패한 파일럿에서도 의사결정을 가능하게 합니다.",
       "sourceIds": [
         "R21"
       ],
