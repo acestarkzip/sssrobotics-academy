@@ -11,12 +11,27 @@ const state=clean(legacy);for(const k of Object.keys(legacy)){if(k==='bankHistor
 assert.deepEqual(clean({...legacy,bookmarks:['<img onerror=alert(1)>','Q-D1-002']}).bookmarks,['Q-D1-002']);
 assert.equal(clean({...legacy,target:'2026-02-31'}).target,undefined);
 assert.equal(clean({...legacy,right:999}).right,12);
-const render=new Function('esc',extract('function resourceMarkup(md)','async function openResource')+'return resourceMarkup')(esc);
+let paths=JSON.parse(script.match(/const resourceDocs=(\[[^;]+\]);/)[1]);
+const render=new Function('esc','resourceDocs',extract('function resourceMarkup(md)','async function openResource')+'return resourceMarkup')(esc,paths);
 for(const malicious of ['<script>alert(1)</script>','<img src=x onerror=alert(1)>','[click](javascript:alert(1))','**<svg onload=alert(1)>**'])assert(!/<(?:script|img|svg|a)\b/i.test(render(malicious)));
 assert(render('| A | B |\n|---|---|\n| C | D |').includes('<table>'));
 assert(render('\x60\x60\x60python\nx=1\n\x60\x60\x60').includes('<pre>'));
-let paths=JSON.parse(script.match(/const resourceDocs=(\[[^;]+\]);/)[1]);assert.equal(paths.length,5);
+assert.equal(paths.length,5);
 const sw=fs.readFileSync('sw.js','utf8');new Function(sw);for(const path of paths){assert(fs.existsSync(path));assert(sw.includes("'./"+path+"'"));assert(render(fs.readFileSync(path,'utf8')).length>100)}
 assert(html.includes("localStorage.getItem('sss-academy-v1')"));
-assert(sw.includes("sss-academy-v8"));
+assert(sw.includes("sss-academy-v9"));
 console.log('PASS: syntax, legacy state, invalid input, resource HTML escaping, five documents and cache paths');
+
+const rendered=paths.map(p=>render(fs.readFileSync(p,'utf8')));
+assert.equal(rendered.reduce((s,x)=>s+(x.match(/<a href=/g)||[]).length,0),55);
+assert.equal(rendered.reduce((s,x)=>s+(x.match(/<hr>/g)||[]).length,0),23);
+assert(rendered.every(x=>!/<p>---<\/p>|<code><strong>|<strong><code>|<h[234][^>]*>TASK \d+/.test(x)));
+assert(render('- one\n- two\n\n1. first\n2. second\n\n*italic*').includes('<ul><li>one</li><li>two</li></ul>'));
+assert(render('*italic*').includes('<em>italic</em>'));
+assert(render('\x60**code**\x60').includes('<code>**code**</code>'));
+assert(!render('[x](data:text/html,<script>)').includes('<a '));
+assert(!render('[x](https://example.com/"onclick="alert(1))').includes('<a '));
+assert(render('[x](https://example.com/)').includes('rel="noopener noreferrer"'));
+for(let i=0;i<rendered.length;i++)for(const m of rendered[i].matchAll(/<a href="[^"]*" data-resource="(-?\d+)" data-anchor="([^"]*)">/g)){const idx=Number(m[1]);if(m[2])assert(rendered[idx<0?i:idx].includes('id="'+m[2]+'"'),m[2])}
+assert(html.includes('.toolsgrid .resource-feature{grid-column:1/-1'));
+console.log('PASS: 55 links, 23 separators, list and inline syntax, internal anchors, unsafe link rejection and grid layout rule');
