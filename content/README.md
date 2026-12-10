@@ -152,4 +152,4 @@ Questions whose `review.status` is `code-verified` have answers confirmed by run
 - The NVIDIA study guide is labelled provisional; re-check the official exam page before each cohort.
 - Some docs.nvidia.com pages could not be fetched directly from the build environment; their URLs come from the official exam page's reading list.
 - Hydra scene-index internals are intentionally covered only at a high level, matching the study guide's stated depth.
-- In 148 of 200 questions the correct option is the longest one (see `CONTENT_REVIEW.md` §7). A distractor-length rebalancing pass is recommended as a follow-up.
+- Answer-length bias was reduced in round 3: the correct option is clearly longest (>10% over every distractor) in 19/200 English and 9/200 Korean questions, down from 142/143 (see `CONTENT_REVIEW.md` §8). `validate_content.py` now fails if that share exceeds 15% and lists the remaining IDs as warnings.

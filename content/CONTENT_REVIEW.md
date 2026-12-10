@@ -1,9 +1,10 @@
-# OpenUSD 콘텐츠 품질 검증 보고서 (2차 검수)
+# OpenUSD 콘텐츠 품질 검증 보고서 (2차 검수 + 3차 길이 편향 개선)
 
 - 대상: `content/` 콘텐츠 팩 (NCA-OFW 대비 자체 제작 문항)
 - 검수일: 2026-12-10
 - 기준선: PR #2의 1차 제출본(커밋 `5ecbe3c`, Technical Lead 데이터 검사 통과본)
 - 작성: 교육팀(Claude, Education Engineer)
+- 3차(베타 전 마지막 개선): 정답 선택지 길이 편향 개선. 9장에 정리했습니다. 2~7장은 2차 검수 시점 기준입니다.
 - 이 문서는 자체 검수 기록입니다. 시험 합격을 보장하지 않으며, NVIDIA 공식 교육 서비스가 아닙니다.
 
 ## 1. 요약
@@ -388,10 +389,103 @@
 | 워크플로·이해관계자 판단형 문항 | `guide-aligned` 66개 (주로 D3·D4) | 실행으로 검증할 수 없는 '가장 적절한 선택' 문항. 스터디 가이드 과제 설명과 학습 모듈 원칙에 맞췄지만, 실제 시험 채점 기준과 같다는 보장은 없음 |
 | 스터디 가이드 버전 | 전체 | 과제 1.1–4.8은 스터디 가이드 v0.4(provisional) 기준. 가이드 개정 시 재검토 필요 |
 | 실제 시험 문항과의 관계 | 전체 | 모든 문항은 자체 제작 예상 문제이며 실제 시험 문항이 아님 |
-| **정답 선택지 길이 편향** | 전체 | 영문 기준 200문항 중 148개(74%)에서 정답이 가장 긴 선택지(정답 평균 67자, 오답 평균 33자). 내용은 정확하지만 '가장 긴 보기 고르기'로 맞힐 수 있어 학습 효과를 떨어뜨림. 이번 검수 범위(정확성·번역)에서는 수정하지 않았고, 오답을 정답과 비슷한 길이·구체성으로 다시 쓰는 후속 작업을 권장 |
+| 정답 선택지 길이 편향 | 전체 | 2차 검수에서 발견(영문 146문항에서 정답이 가장 긴 보기). **3차에서 개선함, 9장 참고** |
 | 공식 문서 접근 방식 | 전체 | 샌드박스에서 docs.nvidia.com·openusd.org에 직접 접속이 막혀 있어 웹 조회 도구로 내용을 확인함 |
 
-## 8. 재현 방법
+## 8. 3차 개선: 정답 선택지 길이 편향 (베타 전 마지막 콘텐츠 개선)
+
+### 8.1 결과 요약
+
+측정 단위는 글자 수입니다. '정답이 가장 긴 보기'는 정답이 세 오답보다 모두 긴 경우, '뚜렷하게 가장 긴 보기'는 가장 긴 오답보다 10% 넘게 긴 경우입니다. 길이 순위는 정답이 네 보기 중 몇 번째로 긴지(1 = 가장 김)이며, 무작위라면 각 순위가 약 50문항(25%)입니다.
+
+| 지표 | 영문 수정 전 | 영문 수정 후 | 한국어 수정 전 | 한국어 수정 후 |
+|---|---|---|---|---|
+| 정답이 가장 긴 보기 | 146 (73%) | **43 (22%)** | 150 (75%) | **57 (28%)** |
+| 뚜렷하게 가장 긴 보기 (>10%) | 142 | **19** | 143 | **9** |
+| 정답 길이 ÷ 오답 평균 길이 (평균) | 1.94 | **1.08** | 2.13 | **1.13** |
+| 정답 길이 순위 분포 (1/2/3/4위) | 154 / 28 / 11 / 7 | **63 / 78 / 36 / 23** | 156 / 23 / 17 / 4 | **75 / 72 / 37 / 16** |
+
+- 영문 선택지를 바꾼 문항: **142개** (선택지 448개). 한국어 선택지만 바꾼 문항: 16개. 합계 158개 문항.
+- 문항 ID, 선택지 ID(A–D), 정답 ID는 200문항 모두 그대로입니다(스크립트로 비교 확인). 문제 본문(stem/stemKo), 난이도, 레슨 연결도 바꾸지 않았습니다.
+- 정답 문자 분포는 A 50 / B 51 / C 50 / D 49로 그대로입니다.
+
+### 8.2 작업 원칙
+
+1. **정답은 간결하게**: 정답의 핵심 의미는 유지하고, 정답만 길게 만들던 부연 설명(이유 절, 괄호 예시)을 줄였습니다. 줄인 내용은 정답 해설(`explanationKo`)에 이미 들어 있습니다.
+2. **오답은 그럴듯하지만 명확히 틀리게**: 너무 짧거나 무관하던 오답을, 실제로 헷갈리는 오개념(강도 순서 착각, 포맷과 의미 혼동, 활동 지표와 결과 지표 혼동 등)으로 다시 썼습니다. 오답마다 왜 틀렸는지 한국어 해설을 새로 맞췄습니다.
+3. **불필요한 늘리기 금지**: 늘린 오답은 틀린 이유가 되는 구체적 주장을 담도록 했고, 반대로 너무 길어진 오답은 다시 줄였습니다.
+4. **새 편향 방지**: 정답이 항상 '두 번째로 긴 보기'가 되지 않도록 길이 순위 분포를 확인하며 일부 정답은 가장 짧게, 일부는 가장 길게 두었습니다.
+5. **영문·한국어 의미 일치**: 바꾼 선택지는 영문과 한국어를 함께 작성했습니다. 한국어는 정답 쪽 번역만 길어지지 않도록 오답 번역을 원문에 충실하게 보완했습니다.
+6. **용어 병기 일관성**: 긴 선택지에서는 '(Prim)' 같은 영어 병기를 없애고(문제 본문에 이미 병기), 용어 하나로 된 선택지는 네 보기 모두에 병기했습니다. 정답 번역에만 병기가 붙어 길어지던 문제를 없앴습니다.
+
+### 8.3 변경 문항 ID
+
+영문·한국어 선택지 변경: Q-D1-001, Q-D1-002, Q-D1-003, Q-D1-004, Q-D1-006, Q-D1-007, Q-D1-008, Q-D1-010, Q-D1-012, Q-D1-013, Q-D1-014, Q-D1-015, Q-D1-018, Q-D1-020, Q-D1-021, Q-D1-022, Q-D1-023, Q-D1-027, Q-D1-028, Q-D1-030, Q-D1-032, Q-D1-035, Q-D1-036, Q-D1-037, Q-D1-039, Q-D1-040, Q-D1-041, Q-D1-043, Q-D1-046, Q-D1-048, Q-D1-049, Q-D1-052, Q-D1-053, Q-D1-054, Q-D2-001, Q-D2-004, Q-D2-007, Q-D2-008, Q-D2-012, Q-D2-014, Q-D2-015, Q-D2-016, Q-D2-019, Q-D2-022, Q-D2-023, Q-D2-024, Q-D2-027, Q-D2-030, Q-D2-032, Q-D2-034, Q-D2-035, Q-D2-036, Q-D2-037, Q-D2-040, Q-D2-041, Q-D2-042, Q-D2-043, Q-D2-044, Q-D2-046, Q-D2-047, Q-D2-048, Q-D2-049, Q-D2-050, Q-D2-051, Q-D2-052, Q-D3-001, Q-D3-002, Q-D3-003, Q-D3-004, Q-D3-005, Q-D3-006, Q-D3-007, Q-D3-008, Q-D3-009, Q-D3-010, Q-D3-011, Q-D3-012, Q-D3-014, Q-D3-015, Q-D3-016, Q-D3-017, Q-D3-018, Q-D3-019, Q-D3-020, Q-D3-021, Q-D3-022, Q-D3-023, Q-D3-024, Q-D3-026, Q-D3-029, Q-D3-030, Q-D3-032, Q-D3-033, Q-D3-034, Q-D3-035, Q-D3-036, Q-D3-038, Q-D3-039, Q-D3-042, Q-D3-043, Q-D3-045, Q-D3-046, Q-D3-047, Q-D3-048, Q-D4-001, Q-D4-002, Q-D4-003, Q-D4-004, Q-D4-006, Q-D4-007, Q-D4-008, Q-D4-010, Q-D4-011, Q-D4-012, Q-D4-013, Q-D4-014, Q-D4-016, Q-D4-017, Q-D4-018, Q-D4-019, Q-D4-020, Q-D4-021, Q-D4-022, Q-D4-023, Q-D4-024, Q-D4-025, Q-D4-026, Q-D4-027, Q-D4-028, Q-D4-030, Q-D4-031, Q-D4-032, Q-D4-035, Q-D4-036, Q-D4-038, Q-D4-039, Q-D4-040, Q-D4-041, Q-D4-043, Q-D4-044, Q-D4-045, Q-D4-046
+
+한국어 선택지만 변경: Q-D1-005, Q-D1-016, Q-D1-031, Q-D1-045, Q-D2-009, Q-D2-011, Q-D2-020, Q-D2-038, Q-D3-025, Q-D3-027, Q-D3-031, Q-D3-041, Q-D4-015, Q-D4-034, Q-D4-037, Q-D4-042
+
+### 8.4 수정 전후 예시
+
+**Q-D1-007** — A reviewer says: "Our cell has 12 files, so the scene contains 12 objects." What is the best correction?
+
+| | 수정 전 | 수정 후 |
+|---|---|---|
+| A | Correct only if all files are .usdc (35자) | Correct only if all files are .usdc (35자) |
+| B | Correct, because every USD file must define exactly one root prim (65자) | Correct, because every USD file must define exactly one root prim, which is one object (86자) |
+| C | Incorrect, because the session layer always adds one extra object (65자) | Incorrect, because the session layer always adds one extra object, so there are 13 (82자) |
+| D ✅ | File count does not equal object count: one prim can receive opinions from several layers, and one layer can describe many prims (128자) | Not necessarily: one prim can draw on many files, and one file can describe many prims (86자) |
+
+**Q-D2-024** — A prim references robot.usda without a prim path, but robot.usda authors no defaultPrim. What happens?
+
+| | 수정 전 | 수정 후 |
+|---|---|---|
+| A | The first root prim in robot.usda is used automatically (55자) | The first root prim in robot.usda is used automatically as the target (69자) |
+| B | All root prims of robot.usda are composed under the prim (56자) | All root prims of robot.usda are composed together under the prim (65자) |
+| C | The stage refuses to open (25자) | The stage refuses to open and raises an exception for the whole file (68자) |
+| D ✅ | The reference cannot be resolved: a composition error is reported and nothing from robot.usda is composed under the prim (120자) | It does not resolve: an error is reported and nothing is composed (65자) |
+
+**Q-D3-024** — A certification body asks you to re-run a safety simulation submitted six months ago. Your shot references latest/ paths only. What is the core problem and fix for the future?
+
+| | 수정 전 | 수정 후 |
+|---|---|---|
+| A | Nothing is wrong; latest always equals what was submitted (57자) | Nothing is wrong, because latest always points to exactly what was submitted (76자) |
+| B ✅ | Floating references make the old scene irreproducible; pin versions and store a dependency manifest with each submission (120자) | Floating paths are not reproducible; pin versions and keep a manifest (69자) |
+| C | The fix is to save the shot as .usdc (36자) | The fix is to save the shot as .usdc so its contents are frozen (63자) |
+| D | The fix is to add more sublayers (32자) | The fix is to add a sublayer that records the submission date (61자) |
+
+**Q-D4-003** — Which benefit statement is best framed for a pilot?
+
+| | 수정 전 | 수정 후 |
+|---|---|---|
+| A ✅ | "Per-team layers should cut overwrite-related rework from 14 to 5 tickets per sprint in one pilot line; assumes our sim tool reads layered USD" (143자) | "Per-team layers should cut overwrite rework from 14 to 5 tickets per sprint on one pilot line; assumes our sim tool reads layered USD" (135자) |
+| B | "We converted 1,000 files to USD" (33자) | "We converted 1,000 files to USD in one sprint, so the pilot has already succeeded" (83자) |
+| C | "USD is used by big companies, so it will work for us" (54자) | "Per-team layers will eliminate all rework on every line within a month, because USD is the industry standard used by large companies" (134자) |
+| D | "USD will make everything faster" (33자) | "USD will make every team faster across all projects starting next quarter" (75자) |
+
+**Q-D4-045** — Which organization was chosen to host the Alliance for OpenUSD project?
+
+| | 수정 전 | 수정 후 |
+|---|---|---|
+| A | NVIDIA's internal legal department (34자) | NVIDIA's internal standards and legal department (48자) |
+| B ✅ | The Joint Development Foundation (JDF), part of the Linux Foundation family (75자) | The Joint Development Foundation, part of the Linux Foundation (62자) |
+| C | The Academy of Motion Picture Arts and Sciences (47자) | The Academy Software Foundation (ASWF), which hosts OpenEXR (59자) |
+| D | ISO directly, as a sub-committee (32자) | ISO directly, as a technical sub-committee for 3D data (54자) |
+
+### 8.5 기술 정확성과 번역 정합성 재검증
+
+- 바꾼 정답은 모두 기존 정답과 같은 사실을 말하는지 확인했고, 코드로 확인된 문항(`review.status = code-verified`)은 `verify_usd_behaviors.py`를 다시 실행해 39/39 통과를 확인했습니다.
+- 새로 넣은 오답 중 실제 이름을 쓰는 것은 공식 문서 기준으로 '존재하지만 이 문제의 정답은 아님'을 확인했습니다: `framesPerSecond`(재생 속도 힌트, 타임코드-초 변환은 `timeCodesPerSecond`), `usdresolve`·`usdstitch`(실제 OpenUSD 도구이지만 규칙 검사 도구가 아님), `prim.GetPrimStack()`(프림 스펙 목록), `UsdUtils.FlattenLayerStack`(의존성 수집 기능 아님), Academy Software Foundation(OpenEXR 등을 호스팅하지만 AOUSD 호스트는 JDF).
+- 검증 스크립트에 길이 편향 검사를 추가했습니다(`validate_content.py`): 뚜렷하게 가장 긴 정답이 15%를 넘으면 오류, 그 이하는 문항 ID를 경고로 출력합니다. 그 밖에 코드 토큰 보존, 한국어 누락, 금지 표기 검사를 다시 통과했습니다.
+- 코드 예제 61개 실행·파싱 0 실패, USD 동작 검사 39/39 통과.
+
+### 8.6 남은 항목
+
+- 영문에서 정답이 뚜렷하게 가장 긴 문항 19개 중 7개(Q-D1-011, Q-D1-038, Q-D1-040, Q-D2-011, Q-D2-047, Q-D3-023, Q-D4-009)는 정답이 코드 출력·API 이름·용어 이름이라 길이를 바꿀 수 없습니다. 이 중 Q-D1-040, Q-D2-047, Q-D3-023은 비슷한 길이의 실제 식별자를 오답으로 넣어 차이를 줄였습니다. 나머지는 오답을 줄이면서 생긴 작은 차이입니다.
+- 한국어는 뚜렷하게 가장 긴 정답이 9개로 줄었지만, 단순히 가장 긴 보기인 비율은 28%로 무작위 기대치(25%)보다 약간 높습니다. 대부분 몇 글자 차이입니다.
+- 영문 길이 순위 2위 비율이 39%로 무작위 기대치보다 높습니다. 길이 차이가 작은 경우가 많아 실제 단서가 되기는 어렵지만, 다음 개정에서 계속 확인할 항목입니다.
+- 글자 수 기준 측정이므로 화면에서 보이는 폭(한글·영문 폭 차이)과는 다를 수 있습니다.
+
+## 9. 재현 방법
 
 ```bash
 pip install usd-core

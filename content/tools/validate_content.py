@@ -17,6 +17,8 @@ Checks (standard library only):
     Korean form (warning if the Korean form appears without the English term)
   * glossary.json integrity and forbidden Korean spellings (glossary avoidKo)
   * optional per-question review record (status / methods)
+  * answer-length bias: share of questions whose correct option is clearly the longest
+    (more than 10% longer than every distractor), in English and Korean
 Exit code 0 = OK, 1 = errors found.
 """
 import difflib
@@ -29,6 +31,8 @@ from collections import Counter
 DIFFICULTIES = {"Beginner", "Intermediate", "Advanced"}
 BANNED = [r"guarantee[sd]? (a )?pass", r"합격(을)? 보장(합니다|됩니다)", r"official NVIDIA training", r"NVIDIA 공식 교육(입니다| 과정입니다)"]
 NEAR_DUP_RATIO = 0.90
+LENGTH_CLEAR_MARGIN = 1.10      # "clearly longest" = correct > 110% of the longest distractor
+LENGTH_CLEAR_MAX_SHARE = 0.15   # error if more questions than this are clearly longest
 HANGUL = re.compile(r"[\uac00-\ud7a3]")
 REVIEW_STATUS = {"code-verified", "doc-verified", "guide-aligned", "unverified"}
 # code identifiers that must survive translation unchanged
@@ -253,6 +257,23 @@ def main():
     print(f"lessons={len(lessons)} questions={len(qids)} sources={len(source_ids)}")
     print("per domain:", dict(sorted(per_dom.items())))
     print("difficulty:", dict(diff), "| answer letters:", dict(sorted(ans.items())))
+    # answer-length bias
+    for lang, field in (("en", "text"), ("ko", "textKo")):
+        clear, rank = [], Counter()
+        for q in qs["questions"]:
+            lens = {o["id"]: len(o.get(field, "")) for o in q["options"]}
+            c = lens[q["answer"]]
+            w = [v for k, v in lens.items() if k != q["answer"]]
+            rank[1 + sum(v > c for v in w)] += 1
+            if c > LENGTH_CLEAR_MARGIN * max(w):
+                clear.append(q["id"])
+        share = len(clear) / len(qs["questions"])
+        print(f"length bias [{lang}]: correct clearly longest in {len(clear)} ({share:.0%}); "
+              f"length rank of correct option 1..4 = {[rank[r] for r in (1, 2, 3, 4)]}")
+        if share > LENGTH_CLEAR_MAX_SHARE:
+            err(f"answer-length bias [{lang}]: {len(clear)} questions have a clearly longest correct option")
+        elif clear:
+            warnings.append(f"[{lang}] correct option clearly longest: {', '.join(clear)}")
     n_opts = sum(len(q["options"]) for q in qs["questions"])
     n_stem_ko = sum(1 for q in qs["questions"] if q.get("stemKo"))
     n_text_ko = sum(1 for q in qs["questions"] for o in q["options"] if o.get("textKo"))
