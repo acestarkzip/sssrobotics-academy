@@ -6,7 +6,8 @@
 
 | 파일 | 역할 | 커버 항목 |
 |---|---|---|
-| `tests/reverify_unverified.mjs` | Chrome DevTools Protocol(CDP) 기반 헤드리스 브라우저 E2E 자동화 | `TC-11`, `TC-18A`, `TC-18B`, `TC-30`, `TC-31`, `REG-01`(`BUG-002`) |
+| `tests/integration_r3.mjs` | 3차 전체 통합·신규 기능 Chrome CDP E2E 자동화 | `IT-01`~`IT-22`, `NF-01`~`NF-07`, `CONSOLE` |
+| `tests/reverify_unverified.mjs` | Chrome DevTools Protocol(CDP) 기반 미검증 4건 재검수 E2E 자동화 | `TC-11`, `TC-18A`, `TC-18B`, `TC-30`, `TC-31`, `REG-01`(`BUG-002`) |
 | `tests/verify_pwa_assets.py` | PWA 브랜드 아이콘 5종 픽셀 규격·투명도·W3C maskable 안전 영역(80% 원, 반경 204.8px)·멀티프레임 ICO 검증 | `BUG-003` 에셋 검증 |
 
 ## 실행 방법
