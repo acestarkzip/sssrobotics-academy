@@ -4664,6 +4664,2091 @@
         "R10"
       ],
       "tags": []
+    },
+    {
+      "id": "Q-D3-001",
+      "domainId": "D3",
+      "objectiveId": "3.1",
+      "lessonIds": [
+        "L-D3-01"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "When modeling workstreams with layer stacks, what should you define first?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The renderer used for final images",
+          "correct": false,
+          "explanationKo": "렌더러 선택은 워크스트림 구조와 무관합니다."
+        },
+        {
+          "id": "B",
+          "text": "The file encoding for every layer",
+          "correct": false,
+          "explanationKo": "포맷은 부차적인 결정입니다."
+        },
+        {
+          "id": "C",
+          "text": "The number of sublayers allowed per shot",
+          "correct": false,
+          "explanationKo": "숫자보다 책임 구조가 먼저입니다."
+        },
+        {
+          "id": "D",
+          "text": "Each team's responsibilities: which paths it authors, its inputs and its outputs",
+          "correct": true,
+          "explanationKo": "레이어를 나누기 전에 팀별 책임(작성 경로, 입력, 출력)을 먼저 정의해야 합니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "책임 → 레이어 구조 순서로 설계합니다.",
+      "sourceIds": [
+        "R14"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-002",
+      "domainId": "D3",
+      "objectiveId": "3.1",
+      "lessonIds": [
+        "L-D3-01"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "What does a sublayer typically represent in a well-organized shot?",
+      "options": [
+        {
+          "id": "A",
+          "text": "One historical edit made last Tuesday",
+          "correct": false,
+          "explanationKo": "수정 이력은 버전 관리 도구가 다룹니다."
+        },
+        {
+          "id": "B",
+          "text": "A workstream owned by one team or role, such as layout or lighting",
+          "correct": true,
+          "explanationKo": "서브레이어는 보통 한 팀/역할의 워크스트림을 나타냅니다."
+        },
+        {
+          "id": "C",
+          "text": "A single prim",
+          "correct": false,
+          "explanationKo": "레이어는 여러 프림을 담을 수 있습니다."
+        },
+        {
+          "id": "D",
+          "text": "A render pass",
+          "correct": false,
+          "explanationKo": "렌더 패스는 렌더 설정 개념입니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "워크스트림 = 동시 진행되는 책임 영역.",
+      "sourceIds": [
+        "R14"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-003",
+      "domainId": "D3",
+      "objectiveId": "3.1",
+      "lessonIds": [
+        "L-D3-01"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A team adds a new sublayer every time someone makes a fix, reaching 40 sublayers. What is the main problem?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Each sublayer doubles render time",
+          "correct": false,
+          "explanationKo": "렌더 시간과 직접적인 관계가 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "Sublayers cannot hold fixes",
+          "correct": false,
+          "explanationKo": "서브레이어도 어떤 의견이든 담을 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "It confuses workstream organization with version history, obscuring ownership",
+          "correct": true,
+          "explanationKo": "가이드 오해 포인트: 편집마다 서브레이어를 만드는 것은 워크스트림과 버전 이력을 혼동한 것입니다."
+        },
+        {
+          "id": "D",
+          "text": "USD forbids more than 32 sublayers",
+          "correct": false,
+          "explanationKo": "그런 고정 제한은 없습니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "이력은 Git/에셋 관리 시스템으로, 구조는 책임 기준으로.",
+      "sourceIds": [
+        "R14"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-004",
+      "domainId": "D3",
+      "objectiveId": "3.1",
+      "lessonIds": [
+        "L-D3-01"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "The safety review team's speed limits must win over the layout team's values in a shot. How should their sublayers be ordered?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Place safety_review.usda earlier (stronger) than layout.usda in the subLayers list",
+          "correct": true,
+          "explanationKo": "서브레이어 목록 앞쪽이 더 강하므로 이겨야 할 레이어를 앞에 둡니다."
+        },
+        {
+          "id": "B",
+          "text": "Put both teams' values in one layer",
+          "correct": false,
+          "explanationKo": "소유권 분리가 깨집니다."
+        },
+        {
+          "id": "C",
+          "text": "Order does not matter; USD merges values",
+          "correct": false,
+          "explanationKo": "강도 순서로 하나가 선택됩니다."
+        },
+        {
+          "id": "D",
+          "text": "Place safety_review.usda last so it is applied last",
+          "correct": false,
+          "explanationKo": "뒤쪽은 더 약합니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "충돌 시 이겨야 할 워크스트림을 더 강한 위치에 둡니다.",
+      "sourceIds": [
+        "R14",
+        "R12"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-005",
+      "domainId": "D3",
+      "objectiveId": "3.1",
+      "lessonIds": [
+        "L-D3-01"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "What is the main collaboration benefit of giving each workstream its own layer?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It guarantees faster rendering",
+          "correct": false,
+          "explanationKo": "렌더링 속도와 직접 관련이 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "Teams can work in parallel without overwriting each other's source files",
+          "correct": true,
+          "explanationKo": "각자 레이어에 작성하므로 서로의 파일을 덮어쓰지 않고 병렬 작업이 가능합니다."
+        },
+        {
+          "id": "C",
+          "text": "It automatically validates every asset",
+          "correct": false,
+          "explanationKo": "검증은 별도 단계입니다."
+        },
+        {
+          "id": "D",
+          "text": "It removes the need for any communication between teams",
+          "correct": false,
+          "explanationKo": "의도 충돌은 여전히 합의가 필요합니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "레이어 분리는 덮어쓰기 충돌을 줄입니다.",
+      "sourceIds": [
+        "R14"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-006",
+      "domainId": "D3",
+      "objectiveId": "3.1",
+      "lessonIds": [
+        "L-D3-01"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "Physics setup and sensor teams both need to author properties on /Cell/Robot_01. Which arrangement best supports parallel work with clear ownership?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Each team creates its own copy of the robot asset",
+          "correct": false,
+          "explanationKo": "분기된 복사본은 업데이트를 받지 못합니다."
+        },
+        {
+          "id": "B",
+          "text": "Both teams edit the robot asset file directly",
+          "correct": false,
+          "explanationKo": "원본 공동 편집은 덮어쓰기와 충돌을 유발합니다."
+        },
+        {
+          "id": "C",
+          "text": "Separate sublayers per team, with agreed ownership of property namespaces (e.g. physics:* vs sensor-specific properties)",
+          "correct": true,
+          "explanationKo": "같은 프림이라도 팀별 레이어와 프로퍼티 소유권을 합의하면 충돌 없이 병렬 작업이 가능합니다."
+        },
+        {
+          "id": "D",
+          "text": "Put the sensor team's work in a variant so only one team's work is visible at a time",
+          "correct": false,
+          "explanationKo": "배리언트는 한 번에 하나만 선택되어 두 팀의 결과를 동시에 합칠 수 없습니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "레이어 분리 + 소유 범위 합의 = 워크스트림 모델링.",
+      "sourceIds": [
+        "R14"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-007",
+      "domainId": "D3",
+      "objectiveId": "3.2",
+      "lessonIds": [
+        "L-D3-02"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Which elements should a useful workflow diagram show?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Producers, artifacts, consumers and checks, with labels for what moves",
+          "correct": true,
+          "explanationKo": "생산자·산출물·소비자·검사와 화살표별 이동 데이터를 표시해야 합니다."
+        },
+        {
+          "id": "B",
+          "text": "Only the final rendered image",
+          "correct": false,
+          "explanationKo": "결과 이미지는 흐름을 설명하지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "Only file format names in boxes",
+          "correct": false,
+          "explanationKo": "포맷 이름만으로는 누가 무엇을 하는지 알 수 없습니다."
+        },
+        {
+          "id": "D",
+          "text": "Only the list of software licenses",
+          "correct": false,
+          "explanationKo": "라이선스 목록은 데이터 흐름이 아닙니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "가이드: Show producers, artifacts, consumers, and checks.",
+      "sourceIds": [
+        "R16"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-008",
+      "domainId": "D3",
+      "objectiveId": "3.2",
+      "lessonIds": [
+        "L-D3-02"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "What should be labeled at each publication boundary in a workflow diagram?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The color of the arrow",
+          "correct": false,
+          "explanationKo": "색상은 정보가 아닙니다."
+        },
+        {
+          "id": "B",
+          "text": "The renderer's sample count",
+          "correct": false,
+          "explanationKo": "렌더 설정은 무관합니다."
+        },
+        {
+          "id": "C",
+          "text": "The file size of every layer",
+          "correct": false,
+          "explanationKo": "크기는 경계의 핵심 정보가 아닙니다."
+        },
+        {
+          "id": "D",
+          "text": "Who owns the publication and what data crosses it",
+          "correct": true,
+          "explanationKo": "퍼블리시 경계마다 소유자와 넘어가는 데이터를 표시합니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "소유권이 명확해야 핸드오프 문제를 추적할 수 있습니다.",
+      "sourceIds": [
+        "R16"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-009",
+      "domainId": "D3",
+      "objectiveId": "3.2",
+      "lessonIds": [
+        "L-D3-02"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A diagram shows 'CAD → [USD] → Simulator'. What key information is missing?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The simulator's logo",
+          "correct": false,
+          "explanationKo": "로고는 정보가 아닙니다."
+        },
+        {
+          "id": "B",
+          "text": "The USD version number only",
+          "correct": false,
+          "explanationKo": "버전만 추가해서는 부족합니다."
+        },
+        {
+          "id": "C",
+          "text": "Nothing; the diagram is complete",
+          "correct": false,
+          "explanationKo": "가이드 오해 포인트에 해당하는 불완전한 다이어그램입니다."
+        },
+        {
+          "id": "D",
+          "text": "Who exports and reviews, which data (e.g. joints, materials, units) survives, and which checks run",
+          "correct": true,
+          "explanationKo": "포맷 상자 하나로는 내보내는 사람, 검토자, 보존 데이터, 검사 단계를 알 수 없습니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "가이드: A box labeled with a format name does not show who exports, reviews, or what data survives.",
+      "sourceIds": [
+        "R16"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-010",
+      "domainId": "D3",
+      "objectiveId": "3.2",
+      "lessonIds": [
+        "L-D3-02"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Why should data-flow diagrams be kept separate from composition diagrams?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Because composition diagrams are illegal in documentation",
+          "correct": false,
+          "explanationKo": "그런 규칙은 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "Handing data from one team to another is a different relationship from one layer referencing another",
+          "correct": true,
+          "explanationKo": "데이터 전달(누가 무엇을 넘기나)과 컴포지션(어떤 레이어가 무엇을 레퍼런스하나)은 다른 관계입니다."
+        },
+        {
+          "id": "C",
+          "text": "Because data flow always matches composition exactly",
+          "correct": false,
+          "explanationKo": "항상 일치하지 않기 때문에 분리해야 합니다."
+        },
+        {
+          "id": "D",
+          "text": "Because composition only exists at render time",
+          "correct": false,
+          "explanationKo": "컴포지션은 스테이지를 열 때 일어납니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "두 관계를 섞으면 혼란을 일으킵니다.",
+      "sourceIds": [
+        "R16"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-011",
+      "domainId": "D3",
+      "objectiveId": "3.2",
+      "lessonIds": [
+        "L-D3-02"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "In a robot pipeline diagram, where should a 'units and upAxis validation' step be placed?",
+      "options": [
+        {
+          "id": "A",
+          "text": "At the boundary where CAD-derived geometry is published to downstream teams, with a named owner",
+          "correct": true,
+          "explanationKo": "변환 결과가 하위 팀에 퍼블리시되는 경계에서 검사하고 소유자를 표시합니다."
+        },
+        {
+          "id": "B",
+          "text": "Inside the renderer settings",
+          "correct": false,
+          "explanationKo": "렌더러 설정은 단위 검증 위치가 아닙니다."
+        },
+        {
+          "id": "C",
+          "text": "Nowhere; units never change between tools",
+          "correct": false,
+          "explanationKo": "툴 간 단위·축 불일치는 흔한 문제입니다."
+        },
+        {
+          "id": "D",
+          "text": "After the final customer review",
+          "correct": false,
+          "explanationKo": "너무 늦어 재작업이 커집니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "검사는 산출물이 경계를 넘는 시점에 둡니다.",
+      "sourceIds": [
+        "R16",
+        "R17"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-012",
+      "domainId": "D3",
+      "objectiveId": "3.2",
+      "lessonIds": [
+        "L-D3-02"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A stakeholder asks why a supplier delivery broke the simulation. Which diagram detail would most quickly reveal the cause?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A list of all USD file extensions used",
+          "correct": false,
+          "explanationKo": "확장자 목록은 원인을 알려주지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "The composition strength order of all layers only",
+          "correct": false,
+          "explanationKo": "강도 순서는 데이터 흐름의 누락을 보여주지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "Edge labels listing what data each handoff carries and which checks passed at each boundary",
+          "correct": true,
+          "explanationKo": "각 핸드오프가 어떤 데이터를 운반하고 어떤 검사를 통과했는지 알면 누락 지점을 빠르게 찾을 수 있습니다."
+        },
+        {
+          "id": "D",
+          "text": "The total number of prims in the scene",
+          "correct": false,
+          "explanationKo": "프림 수는 누락 원인을 설명하지 않습니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "좋은 다이어그램은 문제 추적 도구가 됩니다.",
+      "sourceIds": [
+        "R16"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-013",
+      "domainId": "D3",
+      "objectiveId": "3.3",
+      "lessonIds": [
+        "L-D3-03"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Which prim name is valid in OpenUSD?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Gripper_L",
+          "correct": true,
+          "explanationKo": "영문자, 숫자, 밑줄로 구성되어 유효합니다(Sdf.Path.IsValidIdentifier로 검증)."
+        },
+        {
+          "id": "B",
+          "text": "gripper-left",
+          "correct": false,
+          "explanationKo": "하이픈은 프림 이름에 쓸 수 없습니다."
+        },
+        {
+          "id": "C",
+          "text": "2ndArm",
+          "correct": false,
+          "explanationKo": "숫자로 시작할 수 없습니다."
+        },
+        {
+          "id": "D",
+          "text": "Arm 2",
+          "correct": false,
+          "explanationKo": "공백은 쓸 수 없습니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "명명 규칙을 가이드라인에 포함하고 자동 검사하세요.",
+      "sourceIds": [
+        "R15"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-014",
+      "domainId": "D3",
+      "objectiveId": "3.3",
+      "lessonIds": [
+        "L-D3-03"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Why should public prim paths of an asset be treated as an interface?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Because prim paths determine file size",
+          "correct": false,
+          "explanationKo": "파일 크기와 무관합니다."
+        },
+        {
+          "id": "B",
+          "text": "Downstream layers address overrides and relationships by prim path",
+          "correct": true,
+          "explanationKo": "하위 레이어의 오버라이드와 릴레이션십이 프림 경로를 키로 사용하므로 경로가 곧 인터페이스입니다."
+        },
+        {
+          "id": "C",
+          "text": "Because paths are encrypted",
+          "correct": false,
+          "explanationKo": "경로는 암호화되지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "Because renderers require paths to be alphabetical",
+          "correct": false,
+          "explanationKo": "그런 요구는 없습니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "가이드: Treat public prim paths as interface.",
+      "sourceIds": [
+        "R15"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-015",
+      "domainId": "D3",
+      "objectiveId": "3.3",
+      "lessonIds": [
+        "L-D3-03"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "An asset renames its child prim Gripper to EndEffector in v2. A shot has 'over \"Gripper\"' setting a grip force. What happens?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The stage refuses to open",
+          "correct": false,
+          "explanationKo": "보통 오류 없이 조용히 적용되지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "The grip force moves to the asset root",
+          "correct": false,
+          "explanationKo": "그런 동작은 없습니다."
+        },
+        {
+          "id": "C",
+          "text": "USD automatically remaps the override to EndEffector",
+          "correct": false,
+          "explanationKo": "이름 변경을 자동 추적하지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "The override no longer applies to the real end effector; it sits on an undefined over prim",
+          "correct": true,
+          "explanationKo": "경로가 바뀌어 오버라이드가 정의 없는 over 프림에 남고 실제 프림에는 적용되지 않습니다(실행 검증됨)."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "공개 경로 변경은 하위 작업을 조용히 깨뜨립니다.",
+      "sourceIds": [
+        "R15"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-016",
+      "domainId": "D3",
+      "objectiveId": "3.3",
+      "lessonIds": [
+        "L-D3-03"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which pair correctly contrasts a file rename and a prim rename?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A file rename is always safe; a prim rename is always safe",
+          "correct": false,
+          "explanationKo": "둘 다 하위 영향이 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "Both have identical downstream effects",
+          "correct": false,
+          "explanationKo": "가이드 오해 포인트: 서로 다른 변경입니다."
+        },
+        {
+          "id": "C",
+          "text": "A file rename breaks asset paths in arcs; a prim rename breaks path-based overrides and relationship targets",
+          "correct": true,
+          "explanationKo": "파일 이름 변경은 레퍼런스/서브레이어 에셋 경로에, 프림 이름 변경은 경로 기반 오버라이드와 타깃에 영향을 줍니다."
+        },
+        {
+          "id": "D",
+          "text": "Only prim renames affect references",
+          "correct": false,
+          "explanationKo": "파일 이름 변경도 레퍼런스 경로를 깨뜨립니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "두 변경의 영향 범위를 구분하세요.",
+      "sourceIds": [
+        "R15"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-017",
+      "domainId": "D3",
+      "objectiveId": "3.3",
+      "lessonIds": [
+        "L-D3-03"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which naming practice best separates asset identity from release identity?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Encode the version in the prim's type name",
+          "correct": false,
+          "explanationKo": "타입 이름은 스키마입니다."
+        },
+        {
+          "id": "B",
+          "text": "Keep a stable prim name like Robot and record the version (e.g. 1.4.0) in assetInfo or version control",
+          "correct": true,
+          "explanationKo": "프림 이름은 안정적으로 유지하고 버전은 assetInfo나 버전 관리 시스템에 기록합니다."
+        },
+        {
+          "id": "C",
+          "text": "Put the version in the upAxis metadata",
+          "correct": false,
+          "explanationKo": "upAxis는 축 정보입니다."
+        },
+        {
+          "id": "D",
+          "text": "Name the root prim Robot_v1_4_0 and rename it each release",
+          "correct": false,
+          "explanationKo": "버전마다 경로가 바뀌어 하위 오버라이드가 깨집니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정체성(identity), 배치(placement), 릴리스(release)를 구분합니다.",
+      "sourceIds": [
+        "R15"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-018",
+      "domainId": "D3",
+      "objectiveId": "3.3",
+      "lessonIds": [
+        "L-D3-03"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A supplier must restructure an asset's hierarchy. What is the best way to protect downstream work?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Treat public paths as a contract: announce the change, provide a mapping/migration, and validate dependent shots",
+          "correct": true,
+          "explanationKo": "공개 경로를 계약으로 취급하고 변경 공지·매핑·하위 씬 검증을 함께 진행해야 합니다."
+        },
+        {
+          "id": "B",
+          "text": "Flatten all downstream shots before the change",
+          "correct": false,
+          "explanationKo": "하위 구조를 파괴하는 방식입니다."
+        },
+        {
+          "id": "C",
+          "text": "Rename freely; composition will adapt",
+          "correct": false,
+          "explanationKo": "경로 기반 오버라이드는 자동 적응하지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "Keep the same file name so nothing breaks",
+          "correct": false,
+          "explanationKo": "파일 이름이 같아도 프림 경로 변경은 하위 작업을 깨뜨립니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "보조 주제 S2: 하위 작업을 잃지 않는 상위 에셋 업데이트.",
+      "sourceIds": [
+        "R15"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-019",
+      "domainId": "D3",
+      "objectiveId": "3.4",
+      "lessonIds": [
+        "L-D3-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "What is required to reproduce exactly the scene that was reviewed last week?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A screenshot of the review",
+          "correct": false,
+          "explanationKo": "이미지는 씬을 재현하지 못합니다."
+        },
+        {
+          "id": "B",
+          "text": "Only the shot's layer stack structure",
+          "correct": false,
+          "explanationKo": "구조만으로는 각 파일의 버전을 알 수 없습니다."
+        },
+        {
+          "id": "C",
+          "text": "A record of the exact asset revisions and dependencies used",
+          "correct": true,
+          "explanationKo": "리뷰 당시 사용한 정확한 에셋 버전과 의존성 기록이 있어야 재현할 수 있습니다."
+        },
+        {
+          "id": "D",
+          "text": "The current 'latest' version of every asset",
+          "correct": false,
+          "explanationKo": "latest는 시간이 지나면 바뀝니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "가이드: Record which asset revisions and dependencies produced a deliverable.",
+      "sourceIds": [
+        "R14",
+        "R15"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-020",
+      "domainId": "D3",
+      "objectiveId": "3.4",
+      "lessonIds": [
+        "L-D3-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "What is the trade-off of referencing robot/latest/robot.usd?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It is slower to load than pinned paths",
+          "correct": false,
+          "explanationKo": "로딩 속도와 무관합니다."
+        },
+        {
+          "id": "B",
+          "text": "It locks the asset so nobody can update it",
+          "correct": false,
+          "explanationKo": "오히려 계속 바뀝니다."
+        },
+        {
+          "id": "C",
+          "text": "It cannot be referenced by USD",
+          "correct": false,
+          "explanationKo": "레퍼런스 가능합니다."
+        },
+        {
+          "id": "D",
+          "text": "Convenient for daily work, but the content changes over time, so it is not reproducible",
+          "correct": true,
+          "explanationKo": "유동 경로는 편리하지만 시간이 지나면 내용이 바뀌어 재현성이 없습니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "편의(latest)와 재현(pinned)을 구분합니다.",
+      "sourceIds": [
+        "R14"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-021",
+      "domainId": "D3",
+      "objectiveId": "3.4",
+      "lessonIds": [
+        "L-D3-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which approach records an approval properly?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Move the file to a folder named final",
+          "correct": false,
+          "explanationKo": "폴더 이름도 기록이 아닙니다."
+        },
+        {
+          "id": "B",
+          "text": "Rename the file to robot_approved.usd",
+          "correct": false,
+          "explanationKo": "파일 이름은 승인 기록이 아닙니다."
+        },
+        {
+          "id": "C",
+          "text": "Record who approved which exact version and when, in the review/asset management system",
+          "correct": true,
+          "explanationKo": "승인은 누가·언제·어떤 버전을 승인했는지 기록되는 절차입니다."
+        },
+        {
+          "id": "D",
+          "text": "Set customData approved = true only",
+          "correct": false,
+          "explanationKo": "주석은 승인 절차를 강제하지 않습니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "가이드 오해 포인트: A floating filename alone does not establish an approval record.",
+      "sourceIds": [
+        "R14",
+        "R15"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-022",
+      "domainId": "D3",
+      "objectiveId": "3.4",
+      "lessonIds": [
+        "L-D3-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which OpenUSD subsystem can map logical asset identifiers to specific versions or locations?",
+      "options": [
+        {
+          "id": "A",
+          "text": "UsdSkel",
+          "correct": false,
+          "explanationKo": "스켈레톤 스키마입니다."
+        },
+        {
+          "id": "B",
+          "text": "Hydra",
+          "correct": false,
+          "explanationKo": "Hydra는 렌더링 프레임워크입니다."
+        },
+        {
+          "id": "C",
+          "text": "The session layer",
+          "correct": false,
+          "explanationKo": "세션 레이어는 임시 의견 레이어입니다."
+        },
+        {
+          "id": "D",
+          "text": "The asset resolver (Ar)",
+          "correct": true,
+          "explanationKo": "에셋 해석기(Ar)는 에셋 경로를 실제 리소스로 해석하며, 커스텀 리졸버로 버전 매핑을 구현할 수 있습니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "Ar 플러그인으로 스튜디오/회사별 에셋 관리 시스템과 연동합니다.",
+      "sourceIds": [
+        "R15"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-023",
+      "domainId": "D3",
+      "objectiveId": "3.4",
+      "lessonIds": [
+        "L-D3-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which Python utility helps collect the layers and assets a deliverable depends on, for a version manifest?",
+      "options": [
+        {
+          "id": "A",
+          "text": "UsdUtils.ComputeAllDependencies",
+          "correct": true,
+          "explanationKo": "레이어·에셋·미해결 경로 목록을 계산해 매니페스트 작성에 활용할 수 있습니다(레슨 예제로 실행 검증)."
+        },
+        {
+          "id": "B",
+          "text": "Usd.Stage.Flatten",
+          "correct": false,
+          "explanationKo": "단일 레이어를 만드는 함수로 의존성 목록을 주지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "UsdGeom.GetStageUpAxis",
+          "correct": false,
+          "explanationKo": "축 정보를 읽는 함수입니다."
+        },
+        {
+          "id": "D",
+          "text": "Sdf.Path.IsValidIdentifier",
+          "correct": false,
+          "explanationKo": "이름 유효성 검사 함수입니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "재현성 기록 자동화에 활용할 수 있습니다.",
+      "sourceIds": [
+        "R15"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-024",
+      "domainId": "D3",
+      "objectiveId": "3.4",
+      "lessonIds": [
+        "L-D3-04"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A certification body asks you to re-run a safety simulation submitted six months ago. Your shot references latest/ paths only. What is the core problem and fix for the future?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Nothing is wrong; latest always equals what was submitted",
+          "correct": false,
+          "explanationKo": "latest는 시간이 지나며 바뀝니다."
+        },
+        {
+          "id": "B",
+          "text": "Floating references make the old scene irreproducible; pin versions and store a dependency manifest with each submission",
+          "correct": true,
+          "explanationKo": "유동 참조는 과거 상태를 재현하지 못합니다. 제출물마다 고정 버전과 의존성 매니페스트를 보관해야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "The fix is to save the shot as .usdc",
+          "correct": false,
+          "explanationKo": "포맷은 재현성과 무관합니다."
+        },
+        {
+          "id": "D",
+          "text": "The fix is to add more sublayers",
+          "correct": false,
+          "explanationKo": "레이어 추가는 버전 고정이 아닙니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "가이드: Separate 'latest approved' convenience from exact reproduction of a reviewed scene.",
+      "sourceIds": [
+        "R14",
+        "R15"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-025",
+      "domainId": "D3",
+      "objectiveId": "3.5",
+      "lessonIds": [
+        "L-D3-05"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Before adding new data to an asset, what should you check first?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Whether the file is text or binary",
+          "correct": false,
+          "explanationKo": "포맷은 확장 결정과 무관합니다."
+        },
+        {
+          "id": "B",
+          "text": "Whether you can create a custom schema immediately",
+          "correct": false,
+          "explanationKo": "스키마 생성은 마지막 선택지입니다."
+        },
+        {
+          "id": "C",
+          "text": "Whether the renderer supports the color",
+          "correct": false,
+          "explanationKo": "렌더러 기능은 별개 문제입니다."
+        },
+        {
+          "id": "D",
+          "text": "Whether an existing schema already covers the need",
+          "correct": true,
+          "explanationKo": "기존 스키마(UsdPhysics, UsdGeom 등)에 이미 있는지 먼저 확인하는 것이 호환성에 가장 좋습니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "가이드: Check existing schemas first.",
+      "sourceIds": [
+        "R05",
+        "R20"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-026",
+      "domainId": "D3",
+      "objectiveId": "3.5",
+      "lessonIds": [
+        "L-D3-05"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "How should a team-specific custom property be named?",
+      "options": [
+        {
+          "id": "A",
+          "text": "With spaces, like max payload",
+          "correct": false,
+          "explanationKo": "공백은 유효하지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "With a namespace prefix such as sss:maxPayloadKg",
+          "correct": true,
+          "explanationKo": "네임스페이스 접두사는 표준 프로퍼티나 다른 팀과의 이름 충돌을 막아줍니다."
+        },
+        {
+          "id": "C",
+          "text": "With a generic name like mass",
+          "correct": false,
+          "explanationKo": "표준/타 툴 이름과 충돌할 수 있습니다."
+        },
+        {
+          "id": "D",
+          "text": "With the version number, like mass_v3",
+          "correct": false,
+          "explanationKo": "버전을 이름에 넣으면 인터페이스가 바뀝니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "네임스페이스 + 문서화가 커스텀 프로퍼티의 기본입니다.",
+      "sourceIds": [
+        "R20"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-027",
+      "domainId": "D3",
+      "objectiveId": "3.5",
+      "lessonIds": [
+        "L-D3-05"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Only your internal cell planner reads a rated-payload value. What is the most proportionate way to store it?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A new compiled C++ schema distributed to all partners",
+          "correct": false,
+          "explanationKo": "과도한 유지보수 부담입니다."
+        },
+        {
+          "id": "B",
+          "text": "A metadata comment in the doc string",
+          "correct": false,
+          "explanationKo": "doc 문자열은 구조화된 데이터 저장에 부적합합니다."
+        },
+        {
+          "id": "C",
+          "text": "A documented, namespaced custom property",
+          "correct": true,
+          "explanationKo": "한 툴만 쓰는 데이터라면 문서화된 네임스페이스 커스텀 프로퍼티로 충분할 수 있습니다."
+        },
+        {
+          "id": "D",
+          "text": "A new file format plugin",
+          "correct": false,
+          "explanationKo": "포맷 플러그인은 다른 포맷을 읽기 위한 것입니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "가이드: A documented custom property may suffice for one tool.",
+      "sourceIds": [
+        "R20"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-028",
+      "domainId": "D3",
+      "objectiveId": "3.5",
+      "lessonIds": [
+        "L-D3-05"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "How does a custom property appear in USDA when it is not defined by any schema?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It is marked with the custom keyword, e.g. custom float sss:maxPayloadKg = 5",
+          "correct": true,
+          "explanationKo": "스키마에 정의되지 않은 프로퍼티는 custom 키워드로 표시됩니다(레슨 예제로 실행 검증)."
+        },
+        {
+          "id": "B",
+          "text": "It must be stored as metadata",
+          "correct": false,
+          "explanationKo": "프로퍼티로 저장됩니다."
+        },
+        {
+          "id": "C",
+          "text": "It is written only in the session layer",
+          "correct": false,
+          "explanationKo": "어느 레이어에나 저장할 수 있습니다."
+        },
+        {
+          "id": "D",
+          "text": "It is wrapped in a variant set",
+          "correct": false,
+          "explanationKo": "배리언트와 무관합니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "custom 플래그는 스키마 정의가 없는 프로퍼티임을 나타냅니다.",
+      "sourceIds": [
+        "R20"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-029",
+      "domainId": "D3",
+      "objectiveId": "3.5",
+      "lessonIds": [
+        "L-D3-05"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "When does creating a custom schema become justified?",
+      "options": [
+        {
+          "id": "A",
+          "text": "When you want every application to understand the data automatically",
+          "correct": false,
+          "explanationKo": "스키마도 각 소비자의 지원이 필요합니다."
+        },
+        {
+          "id": "B",
+          "text": "When you want the data to render faster",
+          "correct": false,
+          "explanationKo": "렌더 성능과 무관합니다."
+        },
+        {
+          "id": "C",
+          "text": "Whenever any new property is added",
+          "correct": false,
+          "explanationKo": "대부분은 커스텀 프로퍼티로 충분할 수 있습니다."
+        },
+        {
+          "id": "D",
+          "text": "When several consumers must share the same semantics, types and fallbacks for the data",
+          "correct": true,
+          "explanationKo": "여러 소비자가 같은 의미로 읽어야 할 때 스키마가 정당화될 수 있습니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "공유 의미가 핵심 기준입니다.",
+      "sourceIds": [
+        "R05",
+        "R20"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-030",
+      "domainId": "D3",
+      "objectiveId": "3.5",
+      "lessonIds": [
+        "L-D3-05"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A manager believes that publishing a custom 'SssPayloadAPI' schema will make every partner tool understand payload ratings. What is the accurate response?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Schemas cannot be custom; only Pixar can create them",
+          "correct": false,
+          "explanationKo": "사용자 정의 스키마(코드리스 포함)를 만들 수 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "Correct; schemas are understood universally once published",
+          "correct": false,
+          "explanationKo": "가이드 오해 포인트: 스키마가 모든 앱의 이해를 보장하지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "A schema adds maintenance responsibility; each consumer must install it and implement support before it understands the data",
+          "correct": true,
+          "explanationKo": "스키마를 만들면 배포·버전 관리 책임이 생기고, 각 툴이 스키마를 설치하고 해석을 구현해야 합니다."
+        },
+        {
+          "id": "D",
+          "text": "Correct, if the schema is saved in .usdz",
+          "correct": false,
+          "explanationKo": "포맷은 의미 이해와 무관합니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "가이드: Creating a schema adds maintenance responsibility and does not make every application understand the data.",
+      "sourceIds": [
+        "R05",
+        "R20"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-031",
+      "domainId": "D3",
+      "objectiveId": "3.6",
+      "lessonIds": [
+        "L-D3-06"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Which item is a dependency that a handoff should list besides layers?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Textures and other referenced asset files",
+          "correct": true,
+          "explanationKo": "텍스처 같은 비레이어 에셋도 의존성입니다."
+        },
+        {
+          "id": "B",
+          "text": "The number of meetings held",
+          "correct": false,
+          "explanationKo": "무관한 정보입니다."
+        },
+        {
+          "id": "C",
+          "text": "The color of the project logo",
+          "correct": false,
+          "explanationKo": "무관한 정보입니다."
+        },
+        {
+          "id": "D",
+          "text": "The reviewer's monitor brand",
+          "correct": false,
+          "explanationKo": "무관한 정보입니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "레이어·텍스처·버전·애플리케이션 가정을 모두 포함합니다.",
+      "sourceIds": [
+        "R15",
+        "R16"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-032",
+      "domainId": "D3",
+      "objectiveId": "3.6",
+      "lessonIds": [
+        "L-D3-06"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "What should a good handoff state?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only the author's email",
+          "correct": false,
+          "explanationKo": "연락처만으로는 부족합니다."
+        },
+        {
+          "id": "B",
+          "text": "What is delivered, what is guaranteed, and which checks passed",
+          "correct": true,
+          "explanationKo": "무엇을 넘기고, 무엇을 보장하며, 어떤 검사를 통과했는지 명시해야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "Only the date",
+          "correct": false,
+          "explanationKo": "날짜만으로는 부족합니다."
+        },
+        {
+          "id": "D",
+          "text": "Only the file name",
+          "correct": false,
+          "explanationKo": "파일 이름만으로는 부족합니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "핸드오프는 계약의 일부입니다.",
+      "sourceIds": [
+        "R16"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-033",
+      "domainId": "D3",
+      "objectiveId": "3.6",
+      "lessonIds": [
+        "L-D3-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "The mechanical team changes the topology of a robot link mesh. The simulation team's collider fit was approved earlier. What should happen?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Keep the old approval because work happened in parallel",
+          "correct": false,
+          "explanationKo": "가이드 오해 포인트: 병렬 작업이 이전 승인을 유지시키지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "Rerun the collider-fit and other checks that depend on the changed mesh",
+          "correct": true,
+          "explanationKo": "상위 토폴로지가 바뀌면 그에 의존하는 승인과 검사는 다시 확인해야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "Delete the collider",
+          "correct": false,
+          "explanationKo": "검증 없이 삭제하는 것은 해결책이 아닙니다."
+        },
+        {
+          "id": "D",
+          "text": "Approve automatically since the file name did not change",
+          "correct": false,
+          "explanationKo": "파일 이름이 같아도 내용이 바뀌었습니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "입력이 바뀌면 관련 검사를 다시 실행합니다.",
+      "sourceIds": [
+        "R15",
+        "R16"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-034",
+      "domainId": "D3",
+      "objectiveId": "3.6",
+      "lessonIds": [
+        "L-D3-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which 'application assumption' is most likely to break a handoff between a Z-up CAD tool and a Y-up simulator?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The number of CPU cores on each machine",
+          "correct": false,
+          "explanationKo": "하드웨어는 데이터 해석과 무관합니다."
+        },
+        {
+          "id": "B",
+          "text": "The order of prims in a text editor",
+          "correct": false,
+          "explanationKo": "텍스트 순서는 무관합니다."
+        },
+        {
+          "id": "C",
+          "text": "Up axis and units (upAxis, metersPerUnit) not being declared or honored",
+          "correct": true,
+          "explanationKo": "축과 단위 가정이 다르면 로봇이 눕거나 크기가 틀어집니다."
+        },
+        {
+          "id": "D",
+          "text": "The layer's doc string",
+          "correct": false,
+          "explanationKo": "설명 문자열은 해석에 영향을 주지 않습니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "애플리케이션 가정(단위·축·스키마 지원)도 의존성입니다.",
+      "sourceIds": [
+        "R24",
+        "R16"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-035",
+      "domainId": "D3",
+      "objectiveId": "3.6",
+      "lessonIds": [
+        "L-D3-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "How can you avoid rerunning every check when only one input changes?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Never rerun checks after approval",
+          "correct": false,
+          "explanationKo": "승인 후에도 입력이 바뀌면 재검사가 필요합니다."
+        },
+        {
+          "id": "B",
+          "text": "Skip checks for binary files",
+          "correct": false,
+          "explanationKo": "포맷과 무관하게 검사가 필요합니다."
+        },
+        {
+          "id": "C",
+          "text": "Rerun checks only once per year",
+          "correct": false,
+          "explanationKo": "입력 변경 시점과 무관한 주기는 위험합니다."
+        },
+        {
+          "id": "D",
+          "text": "Track which checks depend on which inputs (e.g. by input fingerprints) and rerun only the affected ones",
+          "correct": true,
+          "explanationKo": "입력별 의존 관계와 지문을 기록하면 영향받은 검사만 다시 실행할 수 있습니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "레슨 예제: 입력 해시 비교로 재검사 대상 결정.",
+      "sourceIds": [
+        "R16"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-036",
+      "domainId": "D3",
+      "objectiveId": "3.6",
+      "lessonIds": [
+        "L-D3-06"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A downstream lighting team works from robot v1.3 while the asset team publishes v1.4 with renamed materials. What is the best handoff practice?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Announce dependency-impacting changes, pin versions per shot, and have dependent teams rerun relevant checks when they move to v1.4",
+          "correct": true,
+          "explanationKo": "의존성에 영향을 주는 변경을 공지하고, 샷별 버전을 고정하며, 업그레이드 시 관련 검사를 다시 수행합니다."
+        },
+        {
+          "id": "B",
+          "text": "Merge both versions into one layer",
+          "correct": false,
+          "explanationKo": "버전 혼합은 혼란을 만듭니다."
+        },
+        {
+          "id": "C",
+          "text": "Forbid the asset team from ever changing materials",
+          "correct": false,
+          "explanationKo": "변경 자체를 막는 것은 비현실적입니다."
+        },
+        {
+          "id": "D",
+          "text": "Silently replace v1.3 with v1.4 everywhere",
+          "correct": false,
+          "explanationKo": "하위 작업이 예고 없이 깨질 수 있습니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "보조 주제 S2와 연결: 하위 작업을 잃지 않는 상위 업데이트.",
+      "sourceIds": [
+        "R15",
+        "R16"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-037",
+      "domainId": "D3",
+      "objectiveId": "3.7",
+      "lessonIds": [
+        "L-D3-07"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Which item belongs in an asset guideline (contract)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Required units and up axis",
+          "correct": true,
+          "explanationKo": "단위와 축은 에셋 계약의 기본 항목입니다."
+        },
+        {
+          "id": "B",
+          "text": "The office location",
+          "correct": false,
+          "explanationKo": "무관합니다."
+        },
+        {
+          "id": "C",
+          "text": "The email client used",
+          "correct": false,
+          "explanationKo": "무관합니다."
+        },
+        {
+          "id": "D",
+          "text": "The artist's favorite renderer",
+          "correct": false,
+          "explanationKo": "개인 선호는 계약 항목이 아닙니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "단위, 축, 공개 구조, 스키마, 의존성, 구성, 릴리스 식별, 허용 오차.",
+      "sourceIds": [
+        "R15",
+        "R17"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-038",
+      "domainId": "D3",
+      "objectiveId": "3.7",
+      "lessonIds": [
+        "L-D3-07"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Which OpenUSD command-line tool checks assets against compliance rules?",
+      "options": [
+        {
+          "id": "A",
+          "text": "usdview",
+          "correct": false,
+          "explanationKo": "usdview는 뷰어입니다."
+        },
+        {
+          "id": "B",
+          "text": "usdcat",
+          "correct": false,
+          "explanationKo": "usdcat은 출력/변환 도구입니다."
+        },
+        {
+          "id": "C",
+          "text": "usdchecker",
+          "correct": true,
+          "explanationKo": "usdchecker는 USD 에셋의 규칙 준수 여부를 검사합니다."
+        },
+        {
+          "id": "D",
+          "text": "usdzip",
+          "correct": false,
+          "explanationKo": "usdzip은 USDZ 패키지 생성 도구입니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "자동 검증은 가이드라인을 실효성 있게 만듭니다.",
+      "sourceIds": [
+        "R17"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-039",
+      "domainId": "D3",
+      "objectiveId": "3.7",
+      "lessonIds": [
+        "L-D3-07"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "An asset opens perfectly on its author's workstation. Why is this not proof of portability?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Because workstations cannot run usdchecker",
+          "correct": false,
+          "explanationKo": "실행 가능합니다."
+        },
+        {
+          "id": "B",
+          "text": "It may depend on local absolute paths, plugins or environment settings absent elsewhere; test in a clean environment",
+          "correct": true,
+          "explanationKo": "작성자 PC에만 있는 절대 경로나 플러그인 덕분에 열렸을 수 있습니다. 깨끗한 환경에서 테스트해야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "Because portability requires the .usdz format",
+          "correct": false,
+          "explanationKo": "포맷과 무관합니다."
+        },
+        {
+          "id": "D",
+          "text": "Because USD files always break when copied",
+          "correct": false,
+          "explanationKo": "복사 자체로 깨지지 않습니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "가이드: Opening an asset on the author's machine is not evidence of portability.",
+      "sourceIds": [
+        "R15",
+        "R17"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-040",
+      "domainId": "D3",
+      "objectiveId": "3.7",
+      "lessonIds": [
+        "L-D3-07"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A guideline requires that every asset layer declare its root prim for referencing. Which metadata enforces this?",
+      "options": [
+        {
+          "id": "A",
+          "text": "doc",
+          "correct": false,
+          "explanationKo": "설명입니다."
+        },
+        {
+          "id": "B",
+          "text": "startTimeCode",
+          "correct": false,
+          "explanationKo": "시간 범위 정보입니다."
+        },
+        {
+          "id": "C",
+          "text": "hidden",
+          "correct": false,
+          "explanationKo": "UI 표시 힌트입니다."
+        },
+        {
+          "id": "D",
+          "text": "defaultPrim",
+          "correct": true,
+          "explanationKo": "defaultPrim이 있어야 프림 경로 없이 레퍼런스할 수 있습니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "공개 구조 항목: defaultPrim, kind, 안정적 경로.",
+      "sourceIds": [
+        "R15",
+        "R07"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-041",
+      "domainId": "D3",
+      "objectiveId": "3.7",
+      "lessonIds": [
+        "L-D3-07"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which asset path practice best supports portability?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Network drive letters specific to one office",
+          "correct": false,
+          "explanationKo": "특정 환경에 종속됩니다."
+        },
+        {
+          "id": "B",
+          "text": "Paths stored in string attributes instead of asset-valued attributes",
+          "correct": false,
+          "explanationKo": "문자열은 에셋 해석/의존성 추적 대상이 아닙니다."
+        },
+        {
+          "id": "C",
+          "text": "Absolute paths to the author's desktop",
+          "correct": false,
+          "explanationKo": "다른 환경에서 해석되지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "Relative (anchored) paths to dependencies packaged with the asset",
+          "correct": true,
+          "explanationKo": "상대 경로는 에셋 위치 기준으로 해석되어 다른 환경에서도 동작합니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "레슨 예제의 검사기는 절대 경로를 위반으로 보고합니다.",
+      "sourceIds": [
+        "R15",
+        "R17"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-042",
+      "domainId": "D3",
+      "objectiveId": "3.7",
+      "lessonIds": [
+        "L-D3-07"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A partner delivers a gripper in millimeters with no metersPerUnit authored and Y-up, while your guideline requires meters and Z-up. What should your intake process do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Accept it, since it opened in the partner's tool",
+          "correct": false,
+          "explanationKo": "작성자 환경에서 열린 것은 증거가 아닙니다."
+        },
+        {
+          "id": "B",
+          "text": "Accept it; USD converts units automatically on reference",
+          "correct": false,
+          "explanationKo": "레퍼런스 시 단위가 자동 변환되지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "Fail automated validation, report the violations, and require declared units/axis (or apply a documented conversion step)",
+          "correct": true,
+          "explanationKo": "계약 위반을 자동 검증으로 잡아내고, 단위·축 명시 또는 문서화된 변환 단계를 요구합니다. 미작성 시 cm(0.01)로 해석된다는 점도 함께 지적합니다."
+        },
+        {
+          "id": "D",
+          "text": "Edit the partner's source file directly without telling them",
+          "correct": false,
+          "explanationKo": "비파괴 원칙과 계약 절차에 어긋납니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "가이드라인 + 자동 검증 + 깨끗한 환경 테스트.",
+      "sourceIds": [
+        "R15",
+        "R17",
+        "R24"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-043",
+      "domainId": "D3",
+      "objectiveId": "3.8",
+      "lessonIds": [
+        "L-D3-08"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "What should you do before choosing an OpenUSD feature to fix a slow workflow?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Measure and state the actual bottleneck",
+          "correct": true,
+          "explanationKo": "측정된 비용을 먼저 확인해야 맞는 기능을 고를 수 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "Convert all references to payloads",
+          "correct": false,
+          "explanationKo": "측정 없이 적용하는 것은 오해 포인트입니다."
+        },
+        {
+          "id": "C",
+          "text": "Enable instancing everywhere",
+          "correct": false,
+          "explanationKo": "반복이 병목이 아니면 효과가 없습니다."
+        },
+        {
+          "id": "D",
+          "text": "Add more sublayers",
+          "correct": false,
+          "explanationKo": "병목과 무관할 수 있습니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "가이드: State the measured cost before choosing a feature.",
+      "sourceIds": [
+        "R10",
+        "R19"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-044",
+      "domainId": "D3",
+      "objectiveId": "3.8",
+      "lessonIds": [
+        "L-D3-08"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Thousands of identical shelves make a warehouse scene use too much memory. Which feature targets this?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Variant sets",
+          "correct": false,
+          "explanationKo": "배리언트는 대안 선택용입니다."
+        },
+        {
+          "id": "B",
+          "text": "Instancing",
+          "correct": true,
+          "explanationKo": "반복되는 동일 구조에는 인스턴싱이 맞습니다."
+        },
+        {
+          "id": "C",
+          "text": "customData",
+          "correct": false,
+          "explanationKo": "메타데이터는 메모리 문제를 해결하지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "Sublayers",
+          "correct": false,
+          "explanationKo": "레이어 분리는 반복 비용을 줄이지 않습니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "반복 → 인스턴싱, 로딩 → 페이로드, 덮어쓰기 → 소유권.",
+      "sourceIds": [
+        "R19",
+        "R26"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-045",
+      "domainId": "D3",
+      "objectiveId": "3.8",
+      "lessonIds": [
+        "L-D3-08"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Opening a factory scene takes minutes, but engineers only need one production line at a time. Which approach fits?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Converting the scene to USDA",
+          "correct": false,
+          "explanationKo": "텍스트는 대개 더 느립니다."
+        },
+        {
+          "id": "B",
+          "text": "Adding customData flags",
+          "correct": false,
+          "explanationKo": "메타데이터는 로딩을 제어하지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "Payloads with a load policy (open with LoadNone, then load the needed line)",
+          "correct": true,
+          "explanationKo": "로딩 문제에는 페이로드와 로드 정책이 맞습니다."
+        },
+        {
+          "id": "D",
+          "text": "Instancing the entire factory as one instance",
+          "correct": false,
+          "explanationKo": "인스턴싱은 반복 공유용이며 선택 로딩을 제공하지 않습니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "Match loading strategies to loading problems.",
+      "sourceIds": [
+        "R10"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-046",
+      "domainId": "D3",
+      "objectiveId": "3.8",
+      "lessonIds": [
+        "L-D3-08"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Teams keep overwriting each other's changes, causing rework. Which change targets this bottleneck?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increase renderer samples",
+          "correct": false,
+          "explanationKo": "무관합니다."
+        },
+        {
+          "id": "B",
+          "text": "Enable instancing",
+          "correct": false,
+          "explanationKo": "반복 공유는 무관합니다."
+        },
+        {
+          "id": "C",
+          "text": "Switch to payloads",
+          "correct": false,
+          "explanationKo": "로드 제어는 덮어쓰기 문제와 무관합니다."
+        },
+        {
+          "id": "D",
+          "text": "Define ownership and separate workstream layers",
+          "correct": true,
+          "explanationKo": "덮어쓰기 문제에는 소유권과 레이어 분리가 맞습니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "Match ownership changes to overwrite problems.",
+      "sourceIds": [
+        "R14"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-047",
+      "domainId": "D3",
+      "objectiveId": "3.8",
+      "lessonIds": [
+        "L-D3-08"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "After enabling instancing in a small test scene, memory dropped 60%. What should you do before claiming the same benefit for production?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Re-measure on a representative production-scale scene",
+          "correct": true,
+          "explanationKo": "작은 씬 결과가 실제 규모에 그대로 나타난다는 보장이 없으므로 대표 씬에서 다시 측정해야 합니다."
+        },
+        {
+          "id": "B",
+          "text": "Nothing; test scenes always predict production",
+          "correct": false,
+          "explanationKo": "대표성이 없을 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "Disable payloads to isolate the effect permanently",
+          "correct": false,
+          "explanationKo": "측정 설계와 무관한 영구 변경입니다."
+        },
+        {
+          "id": "D",
+          "text": "Announce a 60% saving for all projects",
+          "correct": false,
+          "explanationKo": "일반화는 근거가 부족합니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "가이드: benefits should be measured on representative scenes.",
+      "sourceIds": [
+        "R19",
+        "R26"
+      ],
+      "tags": []
+    },
+    {
+      "id": "Q-D3-048",
+      "domainId": "D3",
+      "objectiveId": "3.8",
+      "lessonIds": [
+        "L-D3-08"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "Reviews are delayed because approvals wait days in a queue. A developer proposes converting references to payloads. What is the best response?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Agree, and also flatten every scene",
+          "correct": false,
+          "explanationKo": "근본 원인과 무관합니다."
+        },
+        {
+          "id": "B",
+          "text": "This targets loading, not the approval queue; assign review ownership and fix the process instead",
+          "correct": true,
+          "explanationKo": "승인 대기열은 프로세스 병목이므로 페이로드 전환으로 해결되지 않습니다. 리뷰 담당자 지정 등 프로세스를 개선해야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "Replace approvals with customData flags",
+          "correct": false,
+          "explanationKo": "주석은 승인 절차를 대체하지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "Agree; payloads speed up all parts of a pipeline",
+          "correct": false,
+          "explanationKo": "페이로드는 로딩만 다룹니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "가이드 예시 그대로: changing references to payloads does not fix a slow approval queue.",
+      "sourceIds": [
+        "R10"
+      ],
+      "tags": []
     }
   ]
 }
