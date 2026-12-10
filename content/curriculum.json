@@ -1,0 +1,685 @@
+{
+  "schemaVersion": "1.0.0",
+  "course": {
+    "id": "openusd-associate",
+    "title": "OpenUSD Associate Exam Preparation",
+    "titleKo": "OpenUSD 어소시에이트 자격증 대비 과정",
+    "provider": "SSS Robotics Academy (S급로봇연구소)",
+    "audience": "Robotics trainees and OpenUSD beginners",
+    "audienceKo": "로보틱스 교육생 및 OpenUSD 입문자",
+    "disclaimerKo": "본 과정은 S급로봇연구소가 자체 제작한 학습 자료이며 NVIDIA 공식 교육 서비스가 아닙니다. 수록된 문제는 실제 시험 문항이 아닌 자체 제작 예상 문제이며, 시험 합격을 보장하지 않습니다. 최신 시험 정보는 반드시 NVIDIA 공식 페이지에서 확인하세요.",
+    "disclaimerEn": "This course is independently produced study material by SSS Robotics Academy and is not an official NVIDIA training service. Questions are original practice items, not actual exam questions, and do not guarantee a passing result. Always confirm current exam details on the official NVIDIA page."
+  },
+  "exam": {
+    "name": "NVIDIA-Certified Associate: OpenUSD Foundations and Workflows",
+    "code": "NCA-OFW",
+    "level": "Associate",
+    "durationMinutes": 60,
+    "questionCountRange": [
+      50,
+      60
+    ],
+    "format": "Multiple choice",
+    "language": "English",
+    "priceUsd": 125,
+    "scoring": "Pass/Fail",
+    "validityYears": 2,
+    "prerequisites": "None listed",
+    "officialUrl": "https://www.nvidia.com/en-us/learn/certification/openusd-foundations-workflows-associate/",
+    "studyGuideUrl": "https://docs.nvidia.com/learn-openusd/latest/nca-ousd-study-guide.html",
+    "blueprintStatusNote": "The NVIDIA study guide (v0.4) states it is based on a provisional exam blueprint with 30 tasks across four domains. Domain weights below are from the official exam page.",
+    "verifiedAt": "2026-12-10",
+    "sourceIds": [
+      "SRC-EXAM",
+      "SRC-GUIDE",
+      "SRC-GUIDE-PDF"
+    ]
+  },
+  "domains": [
+    {
+      "id": "D1",
+      "title": "OpenUSD Fundamentals",
+      "titleKo": "OpenUSD 기초",
+      "weightPercent": 27,
+      "targetQuestionCount": 54,
+      "objectives": [
+        {
+          "id": "1.1",
+          "title": "Stages, layers, prims, properties",
+          "titleKo": "스테이지·레이어·프림·프로퍼티",
+          "lessonIds": [
+            "L-D1-01"
+          ],
+          "targetQuestionCount": 8,
+          "questionIdPrefix": "Q-D1-"
+        },
+        {
+          "id": "1.2",
+          "title": "Attributes and relationships",
+          "titleKo": "어트리뷰트와 릴레이션십",
+          "lessonIds": [
+            "L-D1-02"
+          ],
+          "targetQuestionCount": 8,
+          "questionIdPrefix": "Q-D1-"
+        },
+        {
+          "id": "1.3",
+          "title": "File formats",
+          "titleKo": "파일 포맷",
+          "lessonIds": [
+            "L-D1-03"
+          ],
+          "targetQuestionCount": 7,
+          "questionIdPrefix": "Q-D1-"
+        },
+        {
+          "id": "1.4",
+          "title": "Representable domains",
+          "titleKo": "표현 가능한 데이터 영역",
+          "lessonIds": [
+            "L-D1-04"
+          ],
+          "targetQuestionCount": 7,
+          "questionIdPrefix": "Q-D1-"
+        },
+        {
+          "id": "1.5",
+          "title": "Schemas",
+          "titleKo": "스키마",
+          "lessonIds": [
+            "L-D1-05"
+          ],
+          "targetQuestionCount": 8,
+          "questionIdPrefix": "Q-D1-"
+        },
+        {
+          "id": "1.6",
+          "title": "Defaults and time samples",
+          "titleKo": "기본값과 타임 샘플",
+          "lessonIds": [
+            "L-D1-06"
+          ],
+          "targetQuestionCount": 8,
+          "questionIdPrefix": "Q-D1-"
+        },
+        {
+          "id": "1.7",
+          "title": "Metadata",
+          "titleKo": "메타데이터",
+          "lessonIds": [
+            "L-D1-07"
+          ],
+          "targetQuestionCount": 8,
+          "questionIdPrefix": "Q-D1-"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "title": "Composition and Scene Assembly",
+      "titleKo": "컴포지션과 씬 조립",
+      "weightPercent": 26,
+      "targetQuestionCount": 52,
+      "objectives": [
+        {
+          "id": "2.1",
+          "title": "Composition mechanisms",
+          "titleKo": "컴포지션 메커니즘",
+          "lessonIds": [
+            "L-D2-01"
+          ],
+          "targetQuestionCount": 8,
+          "questionIdPrefix": "Q-D2-"
+        },
+        {
+          "id": "2.2",
+          "title": "Strength ordering",
+          "titleKo": "강도 순서 (LIVERPS)",
+          "lessonIds": [
+            "L-D2-02"
+          ],
+          "targetQuestionCount": 8,
+          "questionIdPrefix": "Q-D2-"
+        },
+        {
+          "id": "2.3",
+          "title": "Arc selection",
+          "titleKo": "요구사항에 맞는 아크 선택",
+          "lessonIds": [
+            "L-D2-03"
+          ],
+          "targetQuestionCount": 7,
+          "questionIdPrefix": "Q-D2-"
+        },
+        {
+          "id": "2.4",
+          "title": "References and payloads",
+          "titleKo": "레퍼런스와 페이로드",
+          "lessonIds": [
+            "L-D2-04"
+          ],
+          "targetQuestionCount": 8,
+          "questionIdPrefix": "Q-D2-"
+        },
+        {
+          "id": "2.5",
+          "title": "Non-destructive collaboration",
+          "titleKo": "비파괴 협업",
+          "lessonIds": [
+            "L-D2-05"
+          ],
+          "targetQuestionCount": 7,
+          "questionIdPrefix": "Q-D2-"
+        },
+        {
+          "id": "2.6",
+          "title": "Variant sets",
+          "titleKo": "배리언트 세트",
+          "lessonIds": [
+            "L-D2-06"
+          ],
+          "targetQuestionCount": 7,
+          "questionIdPrefix": "Q-D2-"
+        },
+        {
+          "id": "2.7",
+          "title": "Missing opinions",
+          "titleKo": "보이지 않는 오피니언 진단",
+          "lessonIds": [
+            "L-D2-07"
+          ],
+          "targetQuestionCount": 7,
+          "questionIdPrefix": "Q-D2-"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "title": "Workflow Architecture",
+      "titleKo": "워크플로 아키텍처",
+      "weightPercent": 24,
+      "targetQuestionCount": 48,
+      "objectives": [
+        {
+          "id": "3.1",
+          "title": "Workstreams",
+          "titleKo": "워크스트림과 서브레이어",
+          "lessonIds": [
+            "L-D3-01"
+          ],
+          "targetQuestionCount": 6,
+          "questionIdPrefix": "Q-D3-"
+        },
+        {
+          "id": "3.2",
+          "title": "Workflow diagrams",
+          "titleKo": "워크플로 다이어그램",
+          "lessonIds": [
+            "L-D3-02"
+          ],
+          "targetQuestionCount": 6,
+          "questionIdPrefix": "Q-D3-"
+        },
+        {
+          "id": "3.3",
+          "title": "Naming conventions",
+          "titleKo": "명명 규칙",
+          "lessonIds": [
+            "L-D3-03"
+          ],
+          "targetQuestionCount": 6,
+          "questionIdPrefix": "Q-D3-"
+        },
+        {
+          "id": "3.4",
+          "title": "Versioning",
+          "titleKo": "버전 관리와 재현성",
+          "lessonIds": [
+            "L-D3-04"
+          ],
+          "targetQuestionCount": 6,
+          "questionIdPrefix": "Q-D3-"
+        },
+        {
+          "id": "3.5",
+          "title": "Extension decisions",
+          "titleKo": "확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마",
+          "lessonIds": [
+            "L-D3-05"
+          ],
+          "targetQuestionCount": 6,
+          "questionIdPrefix": "Q-D3-"
+        },
+        {
+          "id": "3.6",
+          "title": "Dependencies and handoffs",
+          "titleKo": "의존성과 핸드오프",
+          "lessonIds": [
+            "L-D3-06"
+          ],
+          "targetQuestionCount": 6,
+          "questionIdPrefix": "Q-D3-"
+        },
+        {
+          "id": "3.7",
+          "title": "Asset guidelines",
+          "titleKo": "에셋 가이드라인(계약)",
+          "lessonIds": [
+            "L-D3-07"
+          ],
+          "targetQuestionCount": 6,
+          "questionIdPrefix": "Q-D3-"
+        },
+        {
+          "id": "3.8",
+          "title": "Workflow bottlenecks",
+          "titleKo": "측정 기반 병목 해결",
+          "lessonIds": [
+            "L-D3-08"
+          ],
+          "targetQuestionCount": 6,
+          "questionIdPrefix": "Q-D3-"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "title": "OpenUSD Value and Ecosystem",
+      "titleKo": "OpenUSD 가치와 생태계",
+      "weightPercent": 23,
+      "targetQuestionCount": 46,
+      "objectives": [
+        {
+          "id": "4.1",
+          "title": "Stakeholder benefits",
+          "titleKo": "이해관계자 가치",
+          "lessonIds": [
+            "L-D4-01"
+          ],
+          "targetQuestionCount": 6,
+          "questionIdPrefix": "Q-D4-"
+        },
+        {
+          "id": "4.2",
+          "title": "Hydra architecture",
+          "titleKo": "Hydra 아키텍처",
+          "lessonIds": [
+            "L-D4-02"
+          ],
+          "targetQuestionCount": 6,
+          "questionIdPrefix": "Q-D4-"
+        },
+        {
+          "id": "4.3",
+          "title": "Visualization strategy",
+          "titleKo": "시각화 전략",
+          "lessonIds": [
+            "L-D4-03"
+          ],
+          "targetQuestionCount": 6,
+          "questionIdPrefix": "Q-D4-"
+        },
+        {
+          "id": "4.4",
+          "title": "Tool compatibility",
+          "titleKo": "도구 호환성 검증",
+          "lessonIds": [
+            "L-D4-04"
+          ],
+          "targetQuestionCount": 6,
+          "questionIdPrefix": "Q-D4-"
+        },
+        {
+          "id": "4.5",
+          "title": "Interoperability",
+          "titleKo": "상호운용성과 데이터 교환",
+          "lessonIds": [
+            "L-D4-05"
+          ],
+          "targetQuestionCount": 6,
+          "questionIdPrefix": "Q-D4-"
+        },
+        {
+          "id": "4.6",
+          "title": "Scalability",
+          "titleKo": "대규모 씬 확장성",
+          "lessonIds": [
+            "L-D4-06"
+          ],
+          "targetQuestionCount": 6,
+          "questionIdPrefix": "Q-D4-"
+        },
+        {
+          "id": "4.7",
+          "title": "Adoption cases",
+          "titleKo": "도입 사례(비즈니스 케이스)",
+          "lessonIds": [
+            "L-D4-07"
+          ],
+          "targetQuestionCount": 5,
+          "questionIdPrefix": "Q-D4-"
+        },
+        {
+          "id": "4.8",
+          "title": "AOUSD and community",
+          "titleKo": "AOUSD와 커뮤니티",
+          "lessonIds": [
+            "L-D4-08"
+          ],
+          "targetQuestionCount": 5,
+          "questionIdPrefix": "Q-D4-"
+        }
+      ]
+    }
+  ],
+  "supplementalTopics": [
+    {
+      "id": "S1",
+      "title": "Conceptual mapping, units and exchange stages",
+      "titleKo": "개념 매핑·단위·2단계 교환",
+      "relatedObjectiveIds": [
+        "4.5",
+        "3.7",
+        "1.5"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Updating upstream assets without losing downstream work",
+      "titleKo": "하위 작업을 잃지 않는 상위 에셋 업데이트",
+      "relatedObjectiveIds": [
+        "3.3",
+        "3.4",
+        "3.6",
+        "2.5"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Scaling the working set and retaining sparse edits",
+      "titleKo": "작업 집합 확장과 희소(sparse) 편집 유지",
+      "relatedObjectiveIds": [
+        "2.4",
+        "4.6",
+        "3.8"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "M01",
+      "order": 1,
+      "domainId": "D1",
+      "title": "Scene description basics",
+      "titleKo": "씬 기술의 기본 구조",
+      "objectiveIds": [
+        "1.1",
+        "1.2"
+      ],
+      "lessonIds": [
+        "L-D1-01",
+        "L-D1-02"
+      ],
+      "prerequisiteModuleIds": [],
+      "estimatedMinutes": 65
+    },
+    {
+      "id": "M02",
+      "order": 2,
+      "domainId": "D1",
+      "title": "Formats, domains and schemas",
+      "titleKo": "포맷·데이터 영역·스키마",
+      "objectiveIds": [
+        "1.3",
+        "1.4",
+        "1.5"
+      ],
+      "lessonIds": [
+        "L-D1-03",
+        "L-D1-04",
+        "L-D1-05"
+      ],
+      "prerequisiteModuleIds": [
+        "M01"
+      ],
+      "estimatedMinutes": 85
+    },
+    {
+      "id": "M03",
+      "order": 3,
+      "domainId": "D1",
+      "title": "Time and metadata",
+      "titleKo": "시간 값과 메타데이터",
+      "objectiveIds": [
+        "1.6",
+        "1.7"
+      ],
+      "lessonIds": [
+        "L-D1-06",
+        "L-D1-07"
+      ],
+      "prerequisiteModuleIds": [
+        "M01"
+      ],
+      "estimatedMinutes": 55
+    },
+    {
+      "id": "M04",
+      "order": 4,
+      "domainId": "D2",
+      "title": "Composition arcs",
+      "titleKo": "컴포지션 아크",
+      "objectiveIds": [
+        "2.1",
+        "2.3",
+        "2.4"
+      ],
+      "lessonIds": [
+        "L-D2-01",
+        "L-D2-03",
+        "L-D2-04"
+      ],
+      "prerequisiteModuleIds": [
+        "M01"
+      ],
+      "estimatedMinutes": 100
+    },
+    {
+      "id": "M05",
+      "order": 5,
+      "domainId": "D2",
+      "title": "Strength ordering and diagnosis",
+      "titleKo": "강도 순서와 문제 진단",
+      "objectiveIds": [
+        "2.2",
+        "2.7"
+      ],
+      "lessonIds": [
+        "L-D2-02",
+        "L-D2-07"
+      ],
+      "prerequisiteModuleIds": [
+        "M04"
+      ],
+      "estimatedMinutes": 75
+    },
+    {
+      "id": "M06",
+      "order": 6,
+      "domainId": "D2",
+      "title": "Collaboration and variation",
+      "titleKo": "협업과 배리에이션",
+      "objectiveIds": [
+        "2.5",
+        "2.6"
+      ],
+      "lessonIds": [
+        "L-D2-05",
+        "L-D2-06"
+      ],
+      "prerequisiteModuleIds": [
+        "M04"
+      ],
+      "estimatedMinutes": 55
+    },
+    {
+      "id": "M07",
+      "order": 7,
+      "domainId": "D3",
+      "title": "Designing workflows",
+      "titleKo": "워크플로 설계",
+      "objectiveIds": [
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4"
+      ],
+      "lessonIds": [
+        "L-D3-01",
+        "L-D3-02",
+        "L-D3-03",
+        "L-D3-04"
+      ],
+      "prerequisiteModuleIds": [
+        "M04"
+      ],
+      "estimatedMinutes": 105
+    },
+    {
+      "id": "M08",
+      "order": 8,
+      "domainId": "D3",
+      "title": "Pipeline contracts and performance",
+      "titleKo": "파이프라인 계약과 성능",
+      "objectiveIds": [
+        "3.5",
+        "3.6",
+        "3.7",
+        "3.8"
+      ],
+      "lessonIds": [
+        "L-D3-05",
+        "L-D3-06",
+        "L-D3-07",
+        "L-D3-08"
+      ],
+      "prerequisiteModuleIds": [
+        "M07"
+      ],
+      "estimatedMinutes": 115
+    },
+    {
+      "id": "M09",
+      "order": 9,
+      "domainId": "D4",
+      "title": "Value, Hydra and visualization",
+      "titleKo": "가치·Hydra·시각화",
+      "objectiveIds": [
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.4"
+      ],
+      "lessonIds": [
+        "L-D4-01",
+        "L-D4-02",
+        "L-D4-03",
+        "L-D4-04"
+      ],
+      "prerequisiteModuleIds": [
+        "M01"
+      ],
+      "estimatedMinutes": 110
+    },
+    {
+      "id": "M10",
+      "order": 10,
+      "domainId": "D4",
+      "title": "Interoperability, scale and community",
+      "titleKo": "상호운용성·확장성·커뮤니티",
+      "objectiveIds": [
+        "4.5",
+        "4.6",
+        "4.7",
+        "4.8"
+      ],
+      "lessonIds": [
+        "L-D4-05",
+        "L-D4-06",
+        "L-D4-07",
+        "L-D4-08"
+      ],
+      "prerequisiteModuleIds": [
+        "M05",
+        "M08"
+      ],
+      "estimatedMinutes": 105
+    }
+  ],
+  "scheduling": {
+    "mode": "user-defined-duration",
+    "noteKo": "학습 기간은 고정하지 않습니다. 앱은 사용자가 설정한 목표일까지 남은 일수와 하루 학습 가능 시간을 기준으로 modules 순서(order)와 prerequisiteModuleIds를 지키며 레슨을 배분하고, 마지막 구간을 복습·모의고사에 할당하는 것을 권장합니다.",
+    "lessonEstimatedMinutes": {
+      "L-D1-01": 35,
+      "L-D1-02": 30,
+      "L-D1-03": 25,
+      "L-D1-04": 30,
+      "L-D1-05": 30,
+      "L-D1-06": 30,
+      "L-D1-07": 25,
+      "L-D2-01": 35,
+      "L-D2-02": 40,
+      "L-D2-03": 30,
+      "L-D2-04": 35,
+      "L-D2-05": 25,
+      "L-D2-06": 30,
+      "L-D2-07": 35,
+      "L-D3-01": 30,
+      "L-D3-02": 25,
+      "L-D3-03": 25,
+      "L-D3-04": 25,
+      "L-D3-05": 30,
+      "L-D3-06": 25,
+      "L-D3-07": 30,
+      "L-D3-08": 30,
+      "L-D4-01": 25,
+      "L-D4-02": 30,
+      "L-D4-03": 25,
+      "L-D4-04": 30,
+      "L-D4-05": 30,
+      "L-D4-06": 30,
+      "L-D4-07": 25,
+      "L-D4-08": 20
+    },
+    "recommendedReviewShare": 0.2,
+    "minimumDaysRecommended": 7,
+    "practicePerLesson": "After each lesson, serve the questions whose lessonIds include that lesson (about 5-8).",
+    "spacedReview": "Re-serve incorrectly answered questions after 1, 3 and 7 days where the schedule allows."
+  },
+  "mockExam": {
+    "questionCount": 55,
+    "durationMinutes": 60,
+    "selection": "Sample questions by domain weight and mix difficulty roughly 30% Beginner / 50% Intermediate / 20% Advanced.",
+    "domainQuestionCounts": {
+      "D1": 15,
+      "D2": 14,
+      "D3": 13,
+      "D4": 13
+    }
+  },
+  "difficultyLevels": [
+    {
+      "id": "Beginner",
+      "descriptionKo": "용어와 기본 개념을 정확히 알고 있는지 확인"
+    },
+    {
+      "id": "Intermediate",
+      "descriptionKo": "개념을 비교·적용하고 간단한 코드/USDA를 해석"
+    },
+    {
+      "id": "Advanced",
+      "descriptionKo": "여러 개념을 결합한 시나리오 판단, 문제 진단, 설계 결정"
+    }
+  ]
+}
