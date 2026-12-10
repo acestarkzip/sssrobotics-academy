@@ -1,0 +1,1507 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "batch 1 produced (PM01, PM02); remaining lessons planned",
+  "course": {
+    "id": "openusd-professional",
+    "titleKo": "OpenUSD Professional 자격증 대비 과정 (설계안)",
+    "title": "OpenUSD Professional Exam Preparation (design draft)",
+    "provider": "SSS Robotics Academy (S급로봇연구소)",
+    "disclaimerKo": "본 과정은 S급로봇연구소가 자체 제작하는 학습 자료이며 NVIDIA 공식 교육 서비스가 아닙니다. 시험 합격을 보장하지 않습니다. 최신 시험 정보는 NVIDIA 공식 페이지에서 확인하세요."
+  },
+  "exam": {
+    "name": "NVIDIA-Certified Professional: OpenUSD Development",
+    "code": "NCP-OUSD",
+    "durationMinutes": 120,
+    "questionCount": "60-70",
+    "priceUsd": 200,
+    "language": "English",
+    "delivery": "Online, remotely proctored (Certiverse)",
+    "validityYears": 2,
+    "studyGuideVersion": "1.1.0 (Oct 2025)",
+    "checkedOn": "2026-12-10",
+    "sources": [
+      "https://www.nvidia.com/en-us/learn/certification/openusd-development-professional/",
+      "https://dam-cdn.nvd.orangelogic.com/AssetLink/sjrg2vjhic7285sph487x53f5e54erf7.pdf"
+    ],
+    "studyGuideRecheckedOn": "2026-12-10"
+  },
+  "idConventions": {
+    "task": "P{domain}.{n} (study guide numbering with P prefix to avoid clashing with Associate objective IDs)",
+    "lesson": "PL-M{module:02}-{n:02}",
+    "question": "PQ-D{domain}-{n:03}",
+    "example": "EX{nn}",
+    "project": "PP{n}"
+  },
+  "domains": [
+    {
+      "id": "PD1",
+      "title": "Composition",
+      "titleKo": "컴포지션",
+      "weightPercent": 23,
+      "taskIds": [
+        "P1.1",
+        "P1.2",
+        "P1.3",
+        "P1.4",
+        "P1.5",
+        "P1.6",
+        "P1.7",
+        "P1.8",
+        "P1.9",
+        "P1.10",
+        "P1.11"
+      ],
+      "targetQuestionCount": 64,
+      "mockExamQuestionsPerForm": 15,
+      "producedQuestionCount": 3
+    },
+    {
+      "id": "PD2",
+      "title": "Content Aggregation",
+      "titleKo": "콘텐츠 집계",
+      "weightPercent": 10,
+      "taskIds": [
+        "P2.1",
+        "P2.2",
+        "P2.3",
+        "P2.4",
+        "P2.5"
+      ],
+      "targetQuestionCount": 28,
+      "mockExamQuestionsPerForm": 7,
+      "producedQuestionCount": 0
+    },
+    {
+      "id": "PD3",
+      "title": "Customizing USD",
+      "titleKo": "USD 커스터마이징",
+      "weightPercent": 6,
+      "taskIds": [
+        "P3.1",
+        "P3.2",
+        "P3.3",
+        "P3.4",
+        "P3.5",
+        "P3.6",
+        "P3.7",
+        "P3.8"
+      ],
+      "targetQuestionCount": 18,
+      "mockExamQuestionsPerForm": 4,
+      "producedQuestionCount": 0
+    },
+    {
+      "id": "PD4",
+      "title": "Data Exchange",
+      "titleKo": "데이터 교환",
+      "weightPercent": 15,
+      "taskIds": [
+        "P4.1",
+        "P4.2",
+        "P4.3",
+        "P4.4",
+        "P4.5",
+        "P4.6",
+        "P4.7",
+        "P4.8"
+      ],
+      "targetQuestionCount": 42,
+      "mockExamQuestionsPerForm": 10,
+      "producedQuestionCount": 0
+    },
+    {
+      "id": "PD5",
+      "title": "Data Modeling",
+      "titleKo": "데이터 모델링",
+      "weightPercent": 13,
+      "taskIds": [
+        "P5.1",
+        "P5.2",
+        "P5.3",
+        "P5.4",
+        "P5.5",
+        "P5.6"
+      ],
+      "targetQuestionCount": 36,
+      "mockExamQuestionsPerForm": 8,
+      "producedQuestionCount": 35
+    },
+    {
+      "id": "PD6",
+      "title": "Debugging and Troubleshooting",
+      "titleKo": "디버깅과 문제 해결",
+      "weightPercent": 11,
+      "taskIds": [
+        "P6.1",
+        "P6.2",
+        "P6.3",
+        "P6.4",
+        "P6.5"
+      ],
+      "targetQuestionCount": 31,
+      "mockExamQuestionsPerForm": 7,
+      "producedQuestionCount": 3
+    },
+    {
+      "id": "PD7",
+      "title": "Pipeline Development",
+      "titleKo": "파이프라인 개발",
+      "weightPercent": 14,
+      "taskIds": [
+        "P7.1",
+        "P7.2",
+        "P7.3",
+        "P7.4",
+        "P7.5",
+        "P7.6",
+        "P7.7",
+        "P7.8"
+      ],
+      "targetQuestionCount": 39,
+      "mockExamQuestionsPerForm": 9,
+      "producedQuestionCount": 3
+    },
+    {
+      "id": "PD8",
+      "title": "Visualization",
+      "titleKo": "시각화",
+      "weightPercent": 8,
+      "taskIds": [
+        "P8.1",
+        "P8.2",
+        "P8.3",
+        "P8.4"
+      ],
+      "targetQuestionCount": 22,
+      "mockExamQuestionsPerForm": 5,
+      "producedQuestionCount": 16
+    }
+  ],
+  "tasks": [
+    {
+      "id": "P1.1",
+      "domainId": "PD1",
+      "textEn": "Change the strength of an opinion."
+    },
+    {
+      "id": "P1.2",
+      "domainId": "PD1",
+      "textEn": "Choose an appropriate instancing style for data at different scales."
+    },
+    {
+      "id": "P1.3",
+      "domainId": "PD1",
+      "textEn": "Compare between referencing, payloads, and sublayers, and identify their use cases."
+    },
+    {
+      "id": "P1.4",
+      "domainId": "PD1",
+      "textEn": "Create a scene with multiple elements referencing the same animation at different time-offset."
+    },
+    {
+      "id": "P1.5",
+      "domainId": "PD1",
+      "textEn": "Design potential scene layering strategies to facilitate multi-user workflows."
+    },
+    {
+      "id": "P1.6",
+      "domainId": "PD1",
+      "textEn": "Explain LIVERPS in simple terms."
+    },
+    {
+      "id": "P1.7",
+      "domainId": "PD1",
+      "textEn": "Identify situations where variants are/are not appropriate for structuring assets."
+    },
+    {
+      "id": "P1.8",
+      "domainId": "PD1",
+      "textEn": "Identify why opinions from one layer do not take effect in a composed stage."
+    },
+    {
+      "id": "P1.9",
+      "domainId": "PD1",
+      "textEn": "Prepare an internal asset to be delivered to external parties."
+    },
+    {
+      "id": "P1.10",
+      "domainId": "PD1",
+      "textEn": "Remove properties from instanced component prims in an assembly stage."
+    },
+    {
+      "id": "P1.11",
+      "domainId": "PD1",
+      "textEn": "Split a monolithic asset to model multiple collaborative workstreams."
+    },
+    {
+      "id": "P2.1",
+      "domainId": "PD2",
+      "textEn": "Add a new prototype to a pointInstancer."
+    },
+    {
+      "id": "P2.2",
+      "domainId": "PD2",
+      "textEn": "Edit the color of an instanceProxy mesh without changing its instancing status."
+    },
+    {
+      "id": "P2.3",
+      "domainId": "PD2",
+      "textEn": "Hide instances of a pointInstancer efficiently."
+    },
+    {
+      "id": "P2.4",
+      "domainId": "PD2",
+      "textEn": "Implement and manage USD instances for efficient asset reuse in large-scale scenes."
+    },
+    {
+      "id": "P2.5",
+      "domainId": "PD2",
+      "textEn": "Remove properties from instanced component prims in an assembly stage.",
+      "sameAs": "P1.10"
+    },
+    {
+      "id": "P3.1",
+      "domainId": "PD3",
+      "textEn": "Build a USD plug-in against a given version of USD."
+    },
+    {
+      "id": "P3.2",
+      "domainId": "PD3",
+      "textEn": "Build USD from scratch with custom dependencies."
+    },
+    {
+      "id": "P3.3",
+      "domainId": "PD3",
+      "textEn": "Create custom model kinds when appropriate."
+    },
+    {
+      "id": "P3.4",
+      "domainId": "PD3",
+      "textEn": "Create custom schemas for proprietary data models."
+    },
+    {
+      "id": "P3.5",
+      "domainId": "PD3",
+      "textEn": "Integrate a custom resolver to manage asset paths dynamically."
+    },
+    {
+      "id": "P3.6",
+      "domainId": "PD3",
+      "textEn": "Use USD schemas to support nonstandard attributes/structures during import/export."
+    },
+    {
+      "id": "P3.7",
+      "domainId": "PD3",
+      "textEn": "Write a SceneIndex plug-in to generate renderable geometry directly as Hydra prims."
+    },
+    {
+      "id": "P3.8",
+      "domainId": "PD3",
+      "textEn": "Write an AssetResolver that generates in-memory renderable primitives."
+    },
+    {
+      "id": "P4.1",
+      "domainId": "PD4",
+      "textEn": "Convert OpenUSD assets to common 3D formats (such as glTF), and ensure fidelity."
+    },
+    {
+      "id": "P4.2",
+      "domainId": "PD4",
+      "textEn": "Document conceptual mappings between USD and another data model (e.g., materialX)."
+    },
+    {
+      "id": "P4.3",
+      "domainId": "PD4",
+      "textEn": "Explain the trade-offs between USDC and USDA formats (performance, readability, archival, etc.)."
+    },
+    {
+      "id": "P4.4",
+      "domainId": "PD4",
+      "textEn": "Implement a “round-trip” pipeline in a DCC to and from USD."
+    },
+    {
+      "id": "P4.5",
+      "domainId": "PD4",
+      "textEn": "Use USD schemas to support nonstandard attributes/structures during import/export.",
+      "sameAs": "P3.6"
+    },
+    {
+      "id": "P4.6",
+      "domainId": "PD4",
+      "textEn": "Write a validator for ensuring integrity of an OpenUSD asset exported from a DCC."
+    },
+    {
+      "id": "P4.7",
+      "domainId": "PD4",
+      "textEn": "Write an exporter or converter to USD."
+    },
+    {
+      "id": "P4.8",
+      "domainId": "PD4",
+      "textEn": "Write or extend a USD importer in a DCC."
+    },
+    {
+      "id": "P5.1",
+      "domainId": "PD5",
+      "textEn": "Add a primvar to a mesh."
+    },
+    {
+      "id": "P5.2",
+      "domainId": "PD5",
+      "textEn": "Choose the appropriate value types to store attribute data."
+    },
+    {
+      "id": "P5.3",
+      "domainId": "PD5",
+      "textEn": "Represent custom metadata."
+    },
+    {
+      "id": "P5.4",
+      "domainId": "PD5",
+      "textEn": "Retrieve properties of a prim."
+    },
+    {
+      "id": "P5.5",
+      "domainId": "PD5",
+      "textEn": "Understand what causes unexpected visual results."
+    },
+    {
+      "id": "P5.6",
+      "domainId": "PD5",
+      "textEn": "Update the extent attribute of a mesh after having updated its points."
+    },
+    {
+      "id": "P6.1",
+      "domainId": "PD6",
+      "textEn": "Identify when using SdfChangeBlocks can alleviate performance bottlenecks."
+    },
+    {
+      "id": "P6.2",
+      "domainId": "PD6",
+      "textEn": "Identify why opinions from one layer do not take effect in a composed stage.",
+      "sameAs": "P1.8"
+    },
+    {
+      "id": "P6.3",
+      "domainId": "PD6",
+      "textEn": "Resolve issues related to asset management."
+    },
+    {
+      "id": "P6.4",
+      "domainId": "PD6",
+      "textEn": "Understand what causes unexpected visual results.",
+      "sameAs": "P5.5"
+    },
+    {
+      "id": "P6.5",
+      "domainId": "PD6",
+      "textEn": "Work with diagnostics for debugging and profiling (TfDebug, diagnostic delegates, Trace, TfMallocTag, ...)."
+    },
+    {
+      "id": "P7.1",
+      "domainId": "PD7",
+      "textEn": "Convert OpenUSD assets to common 3D formats (such as glTF), and ensure fidelity.",
+      "sameAs": "P4.1"
+    },
+    {
+      "id": "P7.2",
+      "domainId": "PD7",
+      "textEn": "Document asset structure guidelines."
+    },
+    {
+      "id": "P7.3",
+      "domainId": "PD7",
+      "textEn": "Explain trade-offs between USDC and USDA formats (performance, readability, archival, etc.).",
+      "sameAs": "P4.3"
+    },
+    {
+      "id": "P7.4",
+      "domainId": "PD7",
+      "textEn": "Implement “round-trip” pipelines between a DCC and USD.",
+      "sameAs": "P4.4"
+    },
+    {
+      "id": "P7.5",
+      "domainId": "PD7",
+      "textEn": "Integrate custom resolvers to manage asset paths dynamically.",
+      "sameAs": "P3.5"
+    },
+    {
+      "id": "P7.6",
+      "domainId": "PD7",
+      "textEn": "Represent custom metadata.",
+      "sameAs": "P5.3"
+    },
+    {
+      "id": "P7.7",
+      "domainId": "PD7",
+      "textEn": "Validate asset paths are formatted correctly."
+    },
+    {
+      "id": "P7.8",
+      "domainId": "PD7",
+      "textEn": "Write or extend a USD importer in a DCC.",
+      "sameAs": "P4.8"
+    },
+    {
+      "id": "P8.1",
+      "domainId": "PD8",
+      "textEn": "Add a primvar to a mesh.",
+      "sameAs": "P5.1"
+    },
+    {
+      "id": "P8.2",
+      "domainId": "PD8",
+      "textEn": "Assign UsdPreviewSurface materials for asset visualization."
+    },
+    {
+      "id": "P8.3",
+      "domainId": "PD8",
+      "textEn": "Bind materials to a mesh."
+    },
+    {
+      "id": "P8.4",
+      "domainId": "PD8",
+      "textEn": "Create a UsdPreviewSurface shading network to read diffuse colors from a primvar."
+    }
+  ],
+  "modules": [
+    {
+      "id": "PM01",
+      "order": 1,
+      "title": "OpenUSD Python API foundations",
+      "titleKo": "OpenUSD Python API 개발 기초",
+      "lessonIds": [
+        "PL-M01-01",
+        "PL-M01-02",
+        "PL-M01-03",
+        "PL-M01-04"
+      ],
+      "estimatedMinutes": 155
+    },
+    {
+      "id": "PM02",
+      "order": 2,
+      "title": "Geometry data and visualization",
+      "titleKo": "지오메트리 데이터와 시각화",
+      "lessonIds": [
+        "PL-M02-01",
+        "PL-M02-02",
+        "PL-M02-03",
+        "PL-M02-04",
+        "PL-M02-05"
+      ],
+      "estimatedMinutes": 190
+    },
+    {
+      "id": "PM03",
+      "order": 3,
+      "title": "Composition in depth I: strength and resolution",
+      "titleKo": "컴포지션 심화 I: 강도와 값 해석",
+      "lessonIds": [
+        "PL-M03-01",
+        "PL-M03-02",
+        "PL-M03-03",
+        "PL-M03-04",
+        "PL-M03-05"
+      ],
+      "estimatedMinutes": 195
+    },
+    {
+      "id": "PM04",
+      "order": 4,
+      "title": "Composition in depth II: asset structure and collaboration",
+      "titleKo": "컴포지션 심화 II: 에셋 구조와 협업",
+      "lessonIds": [
+        "PL-M04-01",
+        "PL-M04-02",
+        "PL-M04-03",
+        "PL-M04-04",
+        "PL-M04-05"
+      ],
+      "estimatedMinutes": 185
+    },
+    {
+      "id": "PM05",
+      "order": 5,
+      "title": "Content aggregation and instancing",
+      "titleKo": "콘텐츠 집계와 인스턴싱",
+      "lessonIds": [
+        "PL-M05-01",
+        "PL-M05-02",
+        "PL-M05-03",
+        "PL-M05-04"
+      ],
+      "estimatedMinutes": 145
+    },
+    {
+      "id": "PM06",
+      "order": 6,
+      "title": "Asset resolution and asset management",
+      "titleKo": "에셋 해석과 에셋 관리",
+      "lessonIds": [
+        "PL-M06-01",
+        "PL-M06-02",
+        "PL-M06-03"
+      ],
+      "estimatedMinutes": 115
+    },
+    {
+      "id": "PM07",
+      "order": 7,
+      "title": "Data exchange pipelines",
+      "titleKo": "데이터 교환 파이프라인",
+      "lessonIds": [
+        "PL-M07-01",
+        "PL-M07-02",
+        "PL-M07-03",
+        "PL-M07-04",
+        "PL-M07-05",
+        "PL-M07-06",
+        "PL-M07-07"
+      ],
+      "estimatedMinutes": 285
+    },
+    {
+      "id": "PM08",
+      "order": 8,
+      "title": "Debugging and performance",
+      "titleKo": "디버깅과 성능",
+      "lessonIds": [
+        "PL-M08-01",
+        "PL-M08-02"
+      ],
+      "estimatedMinutes": 80
+    },
+    {
+      "id": "PM09",
+      "order": 9,
+      "title": "Customizing USD",
+      "titleKo": "USD 커스터마이징",
+      "lessonIds": [
+        "PL-M09-01",
+        "PL-M09-02",
+        "PL-M09-03",
+        "PL-M09-04",
+        "PL-M09-05"
+      ],
+      "estimatedMinutes": 205
+    },
+    {
+      "id": "PM10",
+      "order": 10,
+      "title": "Review and mock exams",
+      "titleKo": "종합 복습과 모의고사",
+      "lessonIds": [
+        "PL-M10-01",
+        "PL-M10-02"
+      ],
+      "estimatedMinutes": 340
+    }
+  ],
+  "lessons": [
+    {
+      "id": "PL-M01-01",
+      "moduleId": "PM01",
+      "title": "Module map and development environment",
+      "titleKo": "모듈 지도와 개발 환경",
+      "difficulty": "Beginner",
+      "estimatedMinutes": 35,
+      "taskIds": [
+        "P5.4"
+      ],
+      "associateLessonIds": [
+        "L-D1-01",
+        "L-D1-03"
+      ],
+      "exampleIds": [
+        "EX01"
+      ],
+      "status": "produced"
+    },
+    {
+      "id": "PL-M01-02",
+      "moduleId": "PM01",
+      "title": "Stage vs layer editing: Usd and Sdf APIs, edit targets",
+      "titleKo": "스테이지 편집과 레이어 편집: Usd·Sdf API, 에디트 타깃",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 45,
+      "taskIds": [
+        "P5.4",
+        "P1.1"
+      ],
+      "associateLessonIds": [
+        "L-D1-01",
+        "L-D2-05"
+      ],
+      "exampleIds": [
+        "EX02",
+        "EX06"
+      ],
+      "status": "produced"
+    },
+    {
+      "id": "PL-M01-03",
+      "moduleId": "PM01",
+      "title": "Retrieving properties and choosing value types",
+      "titleKo": "프로퍼티 조회와 값 타입 선택",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 40,
+      "taskIds": [
+        "P5.4",
+        "P5.2"
+      ],
+      "associateLessonIds": [
+        "L-D1-02",
+        "L-D1-05",
+        "L-D1-06"
+      ],
+      "exampleIds": [
+        "EX01"
+      ],
+      "status": "produced"
+    },
+    {
+      "id": "PL-M01-04",
+      "moduleId": "PM01",
+      "title": "Representing custom metadata",
+      "titleKo": "커스텀 메타데이터 표현",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 35,
+      "taskIds": [
+        "P5.3",
+        "P7.6"
+      ],
+      "associateLessonIds": [
+        "L-D1-07",
+        "L-D3-05"
+      ],
+      "exampleIds": [
+        "EX03",
+        "EX12"
+      ],
+      "status": "produced"
+    },
+    {
+      "id": "PL-M02-01",
+      "moduleId": "PM02",
+      "title": "Mesh topology, primvars and interpolation",
+      "titleKo": "메시 토폴로지, primvar와 보간",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 45,
+      "taskIds": [
+        "P5.1",
+        "P8.1"
+      ],
+      "associateLessonIds": [
+        "L-D1-02",
+        "L-D1-05"
+      ],
+      "exampleIds": [
+        "EX03"
+      ],
+      "status": "produced"
+    },
+    {
+      "id": "PL-M02-02",
+      "moduleId": "PM02",
+      "title": "Extents and bounds after point edits",
+      "titleKo": "포인트 수정 후 extent와 바운드",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 30,
+      "taskIds": [
+        "P5.6"
+      ],
+      "associateLessonIds": [
+        "L-D1-05",
+        "L-D3-07"
+      ],
+      "exampleIds": [
+        "EX03",
+        "EX10"
+      ],
+      "status": "produced"
+    },
+    {
+      "id": "PL-M02-03",
+      "moduleId": "PM02",
+      "title": "UsdPreviewSurface materials and binding",
+      "titleKo": "UsdPreviewSurface 머티리얼과 바인딩",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 40,
+      "taskIds": [
+        "P8.2",
+        "P8.3"
+      ],
+      "associateLessonIds": [
+        "L-D4-02",
+        "L-D4-03",
+        "L-D1-05"
+      ],
+      "exampleIds": [
+        "EX04"
+      ],
+      "status": "produced"
+    },
+    {
+      "id": "PL-M02-04",
+      "moduleId": "PM02",
+      "title": "Primvar-driven shading networks",
+      "titleKo": "primvar를 읽는 셰이딩 네트워크",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 35,
+      "taskIds": [
+        "P8.4"
+      ],
+      "associateLessonIds": [
+        "L-D4-03"
+      ],
+      "exampleIds": [
+        "EX04"
+      ],
+      "status": "produced"
+    },
+    {
+      "id": "PL-M02-05",
+      "moduleId": "PM02",
+      "title": "Diagnosing unexpected visual results",
+      "titleKo": "예상과 다른 시각 결과 진단",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 40,
+      "taskIds": [
+        "P5.5",
+        "P6.4"
+      ],
+      "associateLessonIds": [
+        "L-D2-07",
+        "L-D4-03"
+      ],
+      "exampleIds": [
+        "EX03",
+        "EX04"
+      ],
+      "status": "produced"
+    },
+    {
+      "id": "PL-M03-01",
+      "moduleId": "PM03",
+      "title": "Sublayers vs references vs payloads",
+      "titleKo": "서브레이어·레퍼런스·페이로드 비교",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 40,
+      "taskIds": [
+        "P1.3"
+      ],
+      "associateLessonIds": [
+        "L-D2-01",
+        "L-D2-04"
+      ],
+      "exampleIds": [
+        "EX02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M03-02",
+      "moduleId": "PM03",
+      "title": "Explaining LIVERPS simply",
+      "titleKo": "LIVERPS를 쉽게 설명하기",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 35,
+      "taskIds": [
+        "P1.6"
+      ],
+      "associateLessonIds": [
+        "L-D2-02"
+      ],
+      "exampleIds": [
+        "EX02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M03-03",
+      "moduleId": "PM03",
+      "title": "Changing the strength of an opinion",
+      "titleKo": "오피니언 강도 바꾸기",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 40,
+      "taskIds": [
+        "P1.1"
+      ],
+      "associateLessonIds": [
+        "L-D2-02",
+        "L-D2-05"
+      ],
+      "exampleIds": [
+        "EX02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M03-04",
+      "moduleId": "PM03",
+      "title": "Layer offsets: one animation, many time offsets",
+      "titleKo": "레이어 오프셋: 하나의 애니메이션, 여러 시간 오프셋",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 35,
+      "taskIds": [
+        "P1.4"
+      ],
+      "associateLessonIds": [
+        "L-D1-06",
+        "L-D2-04"
+      ],
+      "exampleIds": [
+        "EX02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M03-05",
+      "moduleId": "PM03",
+      "title": "Why an opinion does not take effect",
+      "titleKo": "오피니언이 반영되지 않는 이유 진단",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 45,
+      "taskIds": [
+        "P1.8",
+        "P6.2"
+      ],
+      "associateLessonIds": [
+        "L-D2-07",
+        "L-D2-02"
+      ],
+      "exampleIds": [
+        "EX01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M04-01",
+      "moduleId": "PM04",
+      "title": "Layering strategies for multi-user workflows",
+      "titleKo": "멀티유저 워크플로를 위한 레이어링 전략",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 40,
+      "taskIds": [
+        "P1.5"
+      ],
+      "associateLessonIds": [
+        "L-D3-01",
+        "L-D3-02",
+        "L-D2-05"
+      ],
+      "exampleIds": [],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M04-02",
+      "moduleId": "PM04",
+      "title": "Splitting a monolithic asset into workstreams",
+      "titleKo": "모놀리식 에셋을 워크스트림으로 분할",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 40,
+      "taskIds": [
+        "P1.11"
+      ],
+      "associateLessonIds": [
+        "L-D3-01",
+        "L-D3-06"
+      ],
+      "exampleIds": [],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M04-03",
+      "moduleId": "PM04",
+      "title": "When variants are and are not appropriate",
+      "titleKo": "배리언트가 적합한 경우와 아닌 경우",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 35,
+      "taskIds": [
+        "P1.7"
+      ],
+      "associateLessonIds": [
+        "L-D2-06",
+        "L-D2-03"
+      ],
+      "exampleIds": [],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M04-04",
+      "moduleId": "PM04",
+      "title": "Preparing an internal asset for external delivery",
+      "titleKo": "내부 에셋을 외부 전달용으로 준비",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 40,
+      "taskIds": [
+        "P1.9"
+      ],
+      "associateLessonIds": [
+        "L-D3-04",
+        "L-D1-03",
+        "L-D4-05"
+      ],
+      "exampleIds": [
+        "EX09"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M04-05",
+      "moduleId": "PM04",
+      "title": "Documenting asset structure guidelines",
+      "titleKo": "에셋 구조 가이드라인 문서화",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 30,
+      "taskIds": [
+        "P7.2"
+      ],
+      "associateLessonIds": [
+        "L-D3-07",
+        "L-D3-03"
+      ],
+      "exampleIds": [
+        "EX10"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M05-01",
+      "moduleId": "PM05",
+      "title": "Choosing an instancing style by scale",
+      "titleKo": "규모에 따른 인스턴싱 방식 선택",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 35,
+      "taskIds": [
+        "P1.2",
+        "P2.4"
+      ],
+      "associateLessonIds": [
+        "L-D4-06",
+        "L-D3-08"
+      ],
+      "exampleIds": [
+        "EX05"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M05-02",
+      "moduleId": "PM05",
+      "title": "Scenegraph instances and instance proxies",
+      "titleKo": "씬그래프 인스턴스와 인스턴스 프록시",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 40,
+      "taskIds": [
+        "P2.2",
+        "P2.4"
+      ],
+      "associateLessonIds": [
+        "L-D4-06"
+      ],
+      "exampleIds": [
+        "EX05"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M05-03",
+      "moduleId": "PM05",
+      "title": "Removing properties from instanced components in an assembly",
+      "titleKo": "어셈블리의 인스턴스 컴포넌트에서 프로퍼티 제거",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 35,
+      "taskIds": [
+        "P1.10",
+        "P2.5"
+      ],
+      "associateLessonIds": [
+        "L-D4-06",
+        "L-D2-05"
+      ],
+      "exampleIds": [
+        "EX05"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M05-04",
+      "moduleId": "PM05",
+      "title": "PointInstancer: adding prototypes and hiding instances",
+      "titleKo": "PointInstancer: 프로토타입 추가와 인스턴스 숨기기",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 35,
+      "taskIds": [
+        "P2.1",
+        "P2.3"
+      ],
+      "associateLessonIds": [
+        "L-D4-06"
+      ],
+      "exampleIds": [
+        "EX05"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M06-01",
+      "moduleId": "PM06",
+      "title": "Ar concepts: identifiers, resolution and contexts",
+      "titleKo": "Ar 개념: 식별자, 해석, 리졸버 컨텍스트",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 40,
+      "taskIds": [
+        "P3.5",
+        "P7.5"
+      ],
+      "associateLessonIds": [
+        "L-D3-04"
+      ],
+      "exampleIds": [
+        "EX08"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M06-02",
+      "moduleId": "PM06",
+      "title": "Validating asset paths",
+      "titleKo": "에셋 경로 검증",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 35,
+      "taskIds": [
+        "P7.7"
+      ],
+      "associateLessonIds": [
+        "L-D3-04",
+        "L-D3-07"
+      ],
+      "exampleIds": [
+        "EX08"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M06-03",
+      "moduleId": "PM06",
+      "title": "Resolving asset management issues",
+      "titleKo": "에셋 관리 문제 해결",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 40,
+      "taskIds": [
+        "P6.3"
+      ],
+      "associateLessonIds": [
+        "L-D3-04",
+        "L-D2-07"
+      ],
+      "exampleIds": [
+        "EX07",
+        "EX08"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M07-01",
+      "moduleId": "PM07",
+      "title": "USDA vs USDC trade-offs",
+      "titleKo": "USDA와 USDC의 트레이드오프",
+      "difficulty": "Beginner",
+      "estimatedMinutes": 30,
+      "taskIds": [
+        "P4.3",
+        "P7.3"
+      ],
+      "associateLessonIds": [
+        "L-D1-03"
+      ],
+      "exampleIds": [
+        "EX09"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M07-02",
+      "moduleId": "PM07",
+      "title": "Conceptual data mapping (e.g. MaterialX)",
+      "titleKo": "개념적 데이터 매핑 (예: MaterialX)",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 40,
+      "taskIds": [
+        "P4.2"
+      ],
+      "associateLessonIds": [
+        "L-D4-05"
+      ],
+      "exampleIds": [],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M07-03",
+      "moduleId": "PM07",
+      "title": "Writing an exporter or converter",
+      "titleKo": "익스포터·컨버터 작성",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 50,
+      "taskIds": [
+        "P4.7"
+      ],
+      "associateLessonIds": [
+        "L-D4-05",
+        "L-D1-05"
+      ],
+      "exampleIds": [
+        "EX11"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M07-04",
+      "moduleId": "PM07",
+      "title": "Converting to common formats such as glTF with fidelity",
+      "titleKo": "glTF 등 일반 포맷 변환과 충실도 확보",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 40,
+      "taskIds": [
+        "P4.1",
+        "P7.1"
+      ],
+      "associateLessonIds": [
+        "L-D4-05",
+        "L-D4-04"
+      ],
+      "exampleIds": [
+        "EX11"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M07-05",
+      "moduleId": "PM07",
+      "title": "DCC round-trips and importers",
+      "titleKo": "DCC 라운드트립과 임포터",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 45,
+      "taskIds": [
+        "P4.4",
+        "P7.4",
+        "P4.8",
+        "P7.8"
+      ],
+      "associateLessonIds": [
+        "L-D4-04",
+        "L-D4-05"
+      ],
+      "exampleIds": [
+        "EX11"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M07-06",
+      "moduleId": "PM07",
+      "title": "Nonstandard data through schemas",
+      "titleKo": "스키마로 비표준 데이터 다루기",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 35,
+      "taskIds": [
+        "P3.6",
+        "P4.5"
+      ],
+      "associateLessonIds": [
+        "L-D3-05",
+        "L-D1-05",
+        "L-D1-04"
+      ],
+      "exampleIds": [
+        "EX12"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M07-07",
+      "moduleId": "PM07",
+      "title": "Writing a validator for exported assets",
+      "titleKo": "익스포트 에셋 검증기 작성",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 45,
+      "taskIds": [
+        "P4.6"
+      ],
+      "associateLessonIds": [
+        "L-D3-07",
+        "L-D4-04"
+      ],
+      "exampleIds": [
+        "EX10"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M08-01",
+      "moduleId": "PM08",
+      "title": "Diagnostics: TfDebug, diagnostic delegates, Trace, TfMallocTag",
+      "titleKo": "진단 도구: TfDebug, 진단 델리게이트, Trace, TfMallocTag",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 45,
+      "taskIds": [
+        "P6.5"
+      ],
+      "associateLessonIds": [
+        "L-D2-07"
+      ],
+      "exampleIds": [
+        "EX07"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M08-02",
+      "moduleId": "PM08",
+      "title": "SdfChangeBlock and change-processing cost",
+      "titleKo": "SdfChangeBlock과 변경 처리 비용",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 35,
+      "taskIds": [
+        "P6.1"
+      ],
+      "associateLessonIds": [
+        "L-D3-08"
+      ],
+      "exampleIds": [
+        "EX06"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M09-01",
+      "moduleId": "PM09",
+      "title": "Building USD and plug-ins from source",
+      "titleKo": "USD와 플러그인 소스 빌드",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 45,
+      "taskIds": [
+        "P3.1",
+        "P3.2"
+      ],
+      "associateLessonIds": [
+        "L-D3-05"
+      ],
+      "exampleIds": [],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M09-02",
+      "moduleId": "PM09",
+      "title": "Custom model kinds",
+      "titleKo": "커스텀 모델 kind",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 30,
+      "taskIds": [
+        "P3.3"
+      ],
+      "associateLessonIds": [
+        "L-D1-07"
+      ],
+      "exampleIds": [
+        "EX12"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M09-03",
+      "moduleId": "PM09",
+      "title": "Custom schemas, including codeless schemas",
+      "titleKo": "커스텀 스키마 (codeless 포함)",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 45,
+      "taskIds": [
+        "P3.4"
+      ],
+      "associateLessonIds": [
+        "L-D3-05",
+        "L-D1-05"
+      ],
+      "exampleIds": [
+        "EX12"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M09-04",
+      "moduleId": "PM09",
+      "title": "Integrating a custom resolver",
+      "titleKo": "커스텀 리졸버 통합",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 40,
+      "taskIds": [
+        "P3.5",
+        "P7.5"
+      ],
+      "associateLessonIds": [
+        "L-D3-04"
+      ],
+      "exampleIds": [
+        "EX08"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M09-05",
+      "moduleId": "PM09",
+      "title": "Hydra extensions: SceneIndex plug-ins and in-memory primitives",
+      "titleKo": "Hydra 확장: SceneIndex 플러그인과 인메모리 프리미티브",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 45,
+      "taskIds": [
+        "P3.7",
+        "P3.8"
+      ],
+      "associateLessonIds": [
+        "L-D4-02"
+      ],
+      "exampleIds": [],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M10-01",
+      "moduleId": "PM10",
+      "title": "Cross-domain review: duplicated tasks and traps",
+      "titleKo": "영역 교차 복습: 중복 과제와 함정",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 40,
+      "taskIds": [],
+      "associateLessonIds": [],
+      "exampleIds": [],
+      "status": "planned"
+    },
+    {
+      "id": "PL-M10-02",
+      "moduleId": "PM10",
+      "title": "Mock exams A and B (120 min each) and review",
+      "titleKo": "모의고사 A·B (각 120분)와 오답 복습",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 300,
+      "taskIds": [],
+      "associateLessonIds": [],
+      "exampleIds": [],
+      "status": "planned"
+    }
+  ],
+  "projects": [
+    {
+      "id": "PP1",
+      "titleKo": "스테이지 인스펙터 CLI",
+      "moduleIds": [
+        "PM01",
+        "PM03"
+      ],
+      "exampleIds": [
+        "EX01",
+        "EX02"
+      ],
+      "runsWith": "usd-core"
+    },
+    {
+      "id": "PP2",
+      "titleKo": "로봇 에셋 빌더 (레퍼런스/페이로드 패턴·배리언트·kind)",
+      "moduleIds": [
+        "PM04",
+        "PM09"
+      ],
+      "exampleIds": [
+        "EX02",
+        "EX03",
+        "EX12"
+      ],
+      "runsWith": "usd-core"
+    },
+    {
+      "id": "PP3",
+      "titleKo": "메시·룩 변환 파이프라인 (OBJ→USD, primvar, 머티리얼)",
+      "moduleIds": [
+        "PM02",
+        "PM07"
+      ],
+      "exampleIds": [
+        "EX03",
+        "EX04",
+        "EX11"
+      ],
+      "runsWith": "usd-core"
+    },
+    {
+      "id": "PP4",
+      "titleKo": "에셋 검증기와 경로 린터",
+      "moduleIds": [
+        "PM06",
+        "PM07"
+      ],
+      "exampleIds": [
+        "EX08",
+        "EX10"
+      ],
+      "runsWith": "usd-core"
+    },
+    {
+      "id": "PP5",
+      "titleKo": "대규모 씬 팩토리: 인스턴싱과 성능 측정",
+      "moduleIds": [
+        "PM05",
+        "PM08"
+      ],
+      "exampleIds": [
+        "EX05",
+        "EX06",
+        "EX07"
+      ],
+      "runsWith": "usd-core"
+    },
+    {
+      "id": "PP6",
+      "titleKo": "외부 전달 패키저 (flatten·의존성·USDZ)",
+      "moduleIds": [
+        "PM04",
+        "PM07"
+      ],
+      "exampleIds": [
+        "EX09"
+      ],
+      "runsWith": "usd-core"
+    },
+    {
+      "id": "PP7",
+      "titleKo": "커스터마이징 랩 (usdGenSchema, C++ 리졸버, SceneIndex) — 선택 과제",
+      "moduleIds": [
+        "PM09"
+      ],
+      "exampleIds": [],
+      "runsWith": "USD source build (C++, CMake) — 미검증"
+    }
+  ],
+  "questionBankPlan": {
+    "total": 280,
+    "note": "Domain targets follow exam weights; each question has one primary task (a duplicated task counts toward the domain it is filed under).",
+    "produced": 60
+  },
+  "mockExamPlan": {
+    "forms": [
+      "A",
+      "B"
+    ],
+    "questionsPerForm": 65,
+    "timeLimitMinutes": 120,
+    "selection": "fixed A/B forms extracted from the full 280-item bank after it is complete",
+    "rules": [
+      "no item appears in both forms",
+      "per-form domain counts = mockExamQuestionsPerForm",
+      "difficulty mix per form about 20/45/35 (Beginner/Intermediate/Advanced)",
+      "answer letters balanced within each form"
+    ],
+    "status": "design only: forms are assembled after all modules are produced"
+  },
+  "sourcesFile": "content/sources.json"
+}

@@ -90,7 +90,7 @@
 | P4.1 | Convert OpenUSD assets to common 3D formats (such as glTF), and ensure fidelity. |  |
 | P4.2 | Document conceptual mappings between USD and another data model (e.g., materialX). |  |
 | P4.3 | Explain the trade-offs between USDC and USDA formats (performance, readability, archival, etc.). |  |
-| P4.4 | Implement a "round-trip" pipeline in a DCC to and from USD. |  |
+| P4.4 | Implement a “round-trip” pipeline in a DCC to and from USD. |  |
 | P4.5 | Use USD schemas to support nonstandard attributes/structures during import/export. | = P3.6 와 동일 |
 | P4.6 | Write a validator for ensuring integrity of an OpenUSD asset exported from a DCC. |  |
 | P4.7 | Write an exporter or converter to USD. |  |
@@ -124,7 +124,7 @@
 | P7.1 | Convert OpenUSD assets to common 3D formats (such as glTF), and ensure fidelity. | = P4.1 와 동일 |
 | P7.2 | Document asset structure guidelines. |  |
 | P7.3 | Explain trade-offs between USDC and USDA formats (performance, readability, archival, etc.). | = P4.3 와 동일 |
-| P7.4 | Implement "round-trip" pipelines between a DCC and USD. | = P4.4 와 동일 |
+| P7.4 | Implement “round-trip” pipelines between a DCC and USD. | = P4.4 와 동일 |
 | P7.5 | Integrate custom resolvers to manage asset paths dynamically. | = P3.5 와 동일 |
 | P7.6 | Represent custom metadata. | = P5.3 와 동일 |
 | P7.7 | Validate asset paths are formatted correctly. |  |

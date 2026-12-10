@@ -1,0 +1,37 @@
+/Robot.sss:massKg = 13.1 (double)
+  WINS <tmp>/tuning.usda /Robot.sss:massKg
+       <tmp>/robot.usda /Robot.sss:massKg
+Base [def Mesh]
+   accelerations                vector3f[]     None
+   cornerIndices                int[]          Vt.IntArray()
+   cornerSharpnesses            float[]        Vt.FloatArray()
+   creaseIndices                int[]          Vt.IntArray()
+   creaseLengths                int[]          Vt.IntArray()
+   creaseSharpnesses            float[]        Vt.FloatArray()
+   doubleSided                  bool           False
+   extent                       float3[]       None
+   faceVaryingLinearInterpolation token          'cornersPlus1'
+ * faceVertexCounts             int[]          Vt.IntArray(1, (3,))
+ * faceVertexIndices            int[]          Vt.IntArray(3, (0, 1, 2))
+   holeIndices                  int[]          Vt.IntArray()
+   interpolateBoundary          token          'edgeAndCorner'
+   normals                      normal3f[]     None
+   orientation                  token          'rightHanded'
+ * points                       point3f[]      Vt.Vec3fArray(3, (Gf.Vec3f(0.0, 0.0, 0.0), Gf.Vec3f(1.0, 0.0, 0.0), Gf.Vec3f(1.0, 1.0, 0.0)))
+   primvars:displayColor        color3f[]      None
+   primvars:displayOpacity      float[]        None
+   proxyPrim                    rel            []
+   purpose                      token          'default'
+   subdivisionScheme            token          'catmullClark'
+   triangleSubdivisionRule      token          'catmullClark'
+   velocities                   vector3f[]     None
+   visibility                   token          'inherited'
+   xformOpOrder                 token[]        None
+(* = authored, blank = schema fallback/unauthored)
+Robot [def Xform] kind=component
+  Base [def Mesh]
+  SpareGripper [def Xform] (inactive)
+_class_Robot [class -]
+Experimental [over -]
+
+LAB01 OK
