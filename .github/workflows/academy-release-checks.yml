@@ -1,7 +1,7 @@
 name: Academy release checks
 on:
   push:
-    branches: [release/beta-integration, main]
+    branches: [release/beta-integration, release/beta-preview, main]
   pull_request:
     branches: [release/beta-integration, main]
   workflow_dispatch:
@@ -17,3 +17,4 @@ jobs:
         with:
           node-version: '22'
       - run: node tools/check-release.mjs
+      - run: node tools/check-preview.mjs
