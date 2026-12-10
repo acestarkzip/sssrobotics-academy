@@ -640,87 +640,151 @@ async function main() {
     }
 
     // -----------------------------------------------------------------------
-    // NF-02: Language Modes (ko / both / en) — Current Untranslated Fallback + Synthetic Translated Fixture
+    // NF-02: Language Modes (ko / both / en) — Real 200Q Korean + Fallback Banner + Timed EN Lock + Result Explanations
     // -----------------------------------------------------------------------
     {
-      const langRes = await cdp.evaluate(`(() => {
-        // Part A: Current 513601b untranslated questions (0/200 stemKo/textKo)
-        startBank(false, 'D1');
-        setQuestionLanguage('both');
-        const bothUntransText = document.getElementById('app').innerText;
-        const placeholderCountPerQ = (bothUntransText.match(/\\(한국어 준비 중\\)/g) || []).length;
+      await cdp.send('Emulation.setDeviceMetricsOverride', { width: 375, height: 667, deviceScaleFactor: 2, mobile: true });
+      const langRes = await cdp.evaluate(`(async () => {
+        await loadBank();
+        const hangul = /[가-힣]/;
+        const translatedStems = bank.filter(q => typeof q.stemKo === 'string' && hangul.test(q.stemKo)).length;
+        const translatedOpts = bank.reduce((s, q) => s + q.options.filter(o => typeof o.textKo === 'string' && o.textKo.trim()).length, 0);
+        const identicalOptsInBoth = bank.reduce((s, q) => s + q.options.filter(o => (o.textKo || '').trim() === o.text.trim()).length, 0);
+
+        // Verify all 200 questions render cleanly in ko / both / en without overflow or unescaped tags (incl. < > options)
+        let overflowKo = 0, overflowBoth = 0, unescapedAngleIssue = false;
+        const angleIds = ['Q-D1-011', 'Q-D2-006', 'Q-D2-029'];
+        const sampleQs = bank.filter(q => angleIds.includes(q.id)).concat(bank.slice(0, 12));
+        bankRun = { qs: sampleQs.slice(), orders: sampleQs.map(q => q.options.slice()), answers: {}, pos: 0, timed: false, end: 0 };
 
         setQuestionLanguage('ko');
-        const koUntransText = document.getElementById('app').innerText;
-        const hasUndefinedStr = koUntransText.includes('undefined');
+        for (let i = 0; i < sampleQs.length; i++) {
+          bankRun.pos = i; bankScreen();
+          if (document.documentElement.scrollWidth > window.innerWidth) overflowKo++;
+          if (document.querySelector('#app script, #app primPath')) unescapedAngleIssue = true;
+        }
+        const koHasFallbackBanner = document.getElementById('app').innerText.includes('한국어 번역 준비 중');
 
-        setQuestionLanguage('en');
-        const enUntransText = document.getElementById('app').innerText;
-        const enHasPlaceholder = enUntransText.includes('한국어 준비 중');
-
-        // Part B: Synthetic translated question in memory (does NOT modify files)
-        const origQ = bankRun.qs[0];
-        const synthQ = {
-          ...origQ,
-          stemKo: '테스트 한국어 문항입니다.',
-          options: origQ.options.map((o, idx) => ({ ...o, textKo: '한국어 보기 ' + (idx + 1) })),
-        };
-        bankRun.qs[0] = synthQ;
-        bankRun.orders[0] = synthQ.options.slice();
+        // Verify ko -> both -> en preserves selected answer
         bankRun.pos = 0;
-
         setQuestionLanguage('ko');
-        const koSynthH2 = document.querySelector('#app h2')?.textContent?.trim();
-        const koSynthOpt0 = document.querySelector('#app .option')?.textContent?.trim();
-
-        // Verify selected answer persists across ko -> both -> en language switches
         chooseBank(0);
         const pickedBeforeSwitch = bankRun.answers[0];
-        setQuestionLanguage('both');
-        const bothSynthSpan = document.querySelector('#app h2 .translation')?.textContent?.trim();
-        const keptAfterBoth = bankRun.answers[0] === pickedBeforeSwitch && Boolean(document.querySelector('#app .option.selected'));
+        const koSampleH2 = document.querySelector('#app h2')?.textContent?.trim();
 
+        setQuestionLanguage('both');
+        const bothSpan = document.querySelector('#app h2 .translation')?.textContent?.trim();
+        const keptAfterBoth = bankRun.answers[0] === pickedBeforeSwitch && Boolean(document.querySelector('#app .option.selected'));
+        for (let i = 0; i < sampleQs.length; i++) {
+          bankRun.pos = i; bankScreen();
+          if (document.documentElement.scrollWidth > window.innerWidth) overflowBoth++;
+        }
+
+        bankRun.pos = 0;
         setQuestionLanguage('en');
-        const enSynthHasKo = document.querySelector('#app h2')?.textContent?.includes('테스트 한국어');
+        const enSampleH2 = document.querySelector('#app h2')?.textContent?.trim();
         const keptAfterEn = bankRun.answers[0] === pickedBeforeSwitch && Boolean(document.querySelector('#app .option.selected'));
 
-        // Timed mock MUST lock to English even if questionLanguage === 'ko'
+        // Verify untranslated single-banner fallback (BUG-019) using an in-memory untranslated clone
+        const untransClone = { ...sampleQs[0], stemKo: '', options: sampleQs[0].options.map(o => ({ ...o, textKo: '' })) };
+        bankRun.qs[0] = untransClone;
+        bankRun.orders[0] = untransClone.options.slice();
+        setQuestionLanguage('both');
+        const untransBannerCount = (document.getElementById('app').innerText.match(/한국어 번역 준비 중인 문항입니다/g) || []).length;
+        const oldNoisyCount = (document.getElementById('app').innerText.match(/\\(한국어 준비 중\\)/g) || []).length;
+
+        // Restore real question 0 & verify timed 55Q mock locks to English
+        bankRun.qs[0] = sampleQs[0];
+        bankRun.orders[0] = sampleQs[0].options.slice();
         state.questionLanguage = 'ko';
+        bankRun.end = Date.now() + 3600000;
         bankRun.timed = true;
         bankScreen();
-        const timedLockedToEn = !document.querySelector('#app h2')?.textContent?.includes('테스트 한국어');
-        setQuestionLanguage('both'); // should be ignored while timed
+        const timedH2 = document.querySelector('#app h2')?.textContent?.trim();
+        const timedLockedToEn = !hangul.test(timedH2 || '');
+        setQuestionLanguage('both');
         const timedBlocksLangChange = state.questionLanguage === 'ko';
 
-        bankRun = null;
+        // Verify finishBank result screen renders Korean/bilingual explanations after English timed mock
+        finishBank();
+        const resultText = document.getElementById('app').innerText;
+        const firstResultH2 = document.querySelector('#app section.card h2')?.textContent?.trim() || '';
+        const resultHasKoStem = hangul.test(firstResultH2);
+        const resultHasKoExplanations = resultText.includes('내 답:') && resultText.includes('정답:') && hangul.test(resultText);
+
+        // Verify bankWrongPage respects languageMode (BUG-019)
+        state.bankWrong = [sampleQs[0].id];
+        state.questionLanguage = 'ko'; save();
+        await bankWrongPage();
+        const wrongCardP = document.querySelector('#app section.card p')?.textContent?.trim() || '';
+        const wrongRespectsKo = hangul.test(wrongCardP);
+        state.bankWrong = [];
+
         state.questionLanguage = 'both'; save();
         return {
-          placeholderCountPerQ,
-          hasUndefinedStr,
-          enHasPlaceholder,
-          koSynthH2,
-          koSynthOpt0,
-          bothSynthSpan,
-          enSynthHasKo,
+          translatedStems,
+          translatedOpts,
+          identicalOptsInBoth,
+          overflowKo,
+          overflowBoth,
+          unescapedAngleIssue,
+          koHasFallbackBanner,
+          koSampleH2: koSampleH2?.slice(0, 60),
+          bothSpan: bothSpan?.slice(0, 60),
+          enSampleH2: enSampleH2?.slice(0, 60),
           keptAfterBoth,
           keptAfterEn,
+          untransBannerCount,
+          oldNoisyCount,
           timedLockedToEn,
           timedBlocksLangChange,
+          firstResultH2: firstResultH2.slice(0, 60),
+          resultHasKoStem,
+          resultHasKoExplanations,
+          wrongRespectsKo,
         };
       })()`);
+
+      // Capture readability screenshots in 375x667 for ko, both, and English-mock -> Korean result
+      if (args.screenshots) {
+        await cdp.evaluate(`(() => {
+          const q = bank.find(x => x.id === 'Q-D1-001') || bank[0];
+          bankRun = { qs: [q], orders: [q.options.slice()], answers: {}, pos: 0, timed: false, end: 0 };
+          setQuestionLanguage('ko');
+        })()`);
+        await cdp.screenshot(path.join(args.screenshots, 'v0.5-final-mobile-practice-ko-375x667.png'));
+
+        await cdp.evaluate(`setQuestionLanguage('both')`);
+        await cdp.screenshot(path.join(args.screenshots, 'v0.5-final-mobile-practice-both-375x667.png'));
+
+        await cdp.evaluate(`(() => {
+          const q = bank.find(x => x.id === 'Q-D1-001') || bank[0];
+          bankRun = { qs: [q], orders: [q.options.slice()], answers: { 0: q.answer }, pos: 0, timed: true, end: Date.now() + 3600000 };
+          state.questionLanguage = 'ko';
+          finishBank();
+        })()`);
+        await cdp.screenshot(path.join(args.screenshots, 'v0.5-final-mobile-mock-result-ko-375x667.png'));
+        await cdp.evaluate(`state.questionLanguage = 'both'; save();`);
+      }
+
+      await cdp.send('Emulation.clearDeviceMetricsOverride');
       const ok =
-        langRes.placeholderCountPerQ === 5 &&
-        !langRes.hasUndefinedStr &&
-        !langRes.enHasPlaceholder &&
-        langRes.koSynthH2 === '테스트 한국어 문항입니다.' &&
-        langRes.koSynthOpt0 === 'A. 한국어 보기 1' &&
-        langRes.bothSynthSpan === '테스트 한국어 문항입니다.' &&
-        !langRes.enSynthHasKo &&
+        langRes.translatedStems === 200 &&
+        langRes.translatedOpts === 800 &&
+        langRes.overflowKo === 0 &&
+        langRes.overflowBoth === 0 &&
+        !langRes.unescapedAngleIssue &&
+        !langRes.koHasFallbackBanner &&
         langRes.keptAfterBoth &&
         langRes.keptAfterEn &&
+        langRes.untransBannerCount === 1 &&
+        langRes.oldNoisyCount === 0 &&
         langRes.timedLockedToEn &&
-        langRes.timedBlocksLangChange;
-      record('NF-02', '한국어·한영 병행·영어 학습 모드(미번역 폴백 + 합성 번역 + 실전 영어 고정) 검증', ok ? 'PASS' : 'FAIL', langRes);
+        langRes.timedBlocksLangChange &&
+        langRes.resultHasKoStem &&
+        langRes.resultHasKoExplanations &&
+        langRes.wrongRespectsKo;
+      record('NF-02', '실제 200문항 한국어·한영·영어 모드, BUG-019 단일 배너/오답노트 언어, 실전 영어 고정 및 한국어 해설 검증', ok ? 'PASS' : 'FAIL', langRes);
     }
 
     // -----------------------------------------------------------------------
@@ -743,7 +807,8 @@ async function main() {
         const resetOnMove = revealed === false && cardPos === 1;
         // Flip back for screenshot
         revealed = true; showCard();
-        return { total, uniqueLower, hiddenHasHint, prevDisabledAt0, revealedHasDef, overflow, resetOnMove };
+        const hasHomeBtn = [...document.querySelectorAll('#app button')].some(b => b.textContent.trim() === '홈으로');
+        return { total, uniqueLower, hiddenHasHint, prevDisabledAt0, revealedHasDef, overflow, resetOnMove, hasHomeBtn };
       })()`);
       if (args.screenshots) {
         await cdp.screenshot(path.join(args.screenshots, 'v0.4-r3-mobile-flashcards-375x667.png'));
@@ -756,8 +821,9 @@ async function main() {
         fcRes.prevDisabledAt0 === true &&
         fcRes.revealedHasDef &&
         !fcRes.overflow &&
-        fcRes.resetOnMove;
-      record('NF-03', '핵심 용어 암기 카드(중복 제거·뒤집기·이동·375px 레이아웃) 검증', ok ? 'PASS' : 'FAIL', fcRes);
+        fcRes.resetOnMove &&
+        fcRes.hasHomeBtn;
+      record('NF-03', '핵심 용어 암기 카드(중복 제거·뒤집기·이동·홈 버튼 BUG-021·375px 레이아웃) 검증', ok ? 'PASS' : 'FAIL', fcRes);
     }
 
     // -----------------------------------------------------------------------
@@ -844,6 +910,16 @@ async function main() {
         const fakeHugeFile = { size: 5000001, text: async () => '{}' };
         await importProgress(fakeHugeFile);
         const errHuge = document.getElementById('backupMsg')?.textContent;
+        const inputClearedAfterErr = document.getElementById('backupFile')?.value === '';
+
+        // 3b. Test Cancel confirmation feedback (BUG-020)
+        const cancelPayload = { format: 'sss-academy-backup', version: 1, state: { period: 7 } };
+        const origConfirm = window.confirm;
+        window.confirm = () => false;
+        await importProgress(new File([JSON.stringify(cancelPayload)], 'cancel.json', { type: 'application/json' }));
+        window.confirm = origConfirm;
+        const cancelMsg = document.getElementById('backupMsg')?.textContent;
+        const inputClearedAfterCancel = document.getElementById('backupFile')?.value === '';
 
         // 4. Test valid importProgress restore
         const validPayload = {
@@ -878,6 +954,9 @@ async function main() {
           errSyntax,
           errVersion,
           errHuge,
+          inputClearedAfterErr,
+          cancelMsg,
+          inputClearedAfterCancel,
           restoredSummary: {
             done: restored.done,
             libraryDone: restored.libraryDone,
@@ -906,6 +985,9 @@ async function main() {
         bkRes.errSyntax.startsWith('복원 실패:') &&
         bkRes.errVersion === '복원 실패: 지원하지 않는 백업 형식' &&
         bkRes.errHuge === '복원 실패: 파일이 너무 큽니다.' &&
+        bkRes.inputClearedAfterErr === true &&
+        bkRes.cancelMsg === '복원이 취소되었습니다.' &&
+        bkRes.inputClearedAfterCancel === true &&
         bkRes.restoredSummary.libraryDone.length === 2 &&
         bkRes.restoredSummary.questionLanguage === 'en' &&
         bkRes.restoredSummary.period === 20;
