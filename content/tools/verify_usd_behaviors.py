@@ -9,7 +9,10 @@ Exit code 0 = every check passed.
 """
 import sys
 
-from pxr import Sdf, Usd, UsdGeom, UsdPhysics, UsdUtils
+import os
+import tempfile
+
+from pxr import Kind, Sdf, Usd, UsdGeom, UsdPhysics, UsdUtils
 
 RESULTS = []
 
@@ -165,6 +168,46 @@ s2 = Usd.Stage.CreateInMemory()
 for n in range(3):
     s2.DefinePrim(f"/W/Rack_{n}").GetReferences().AddReference(rack.identifier)
 check("References alone do not instance", ["Q-D4-035"], len(s2.GetPrototypes()) == 0)
+
+# Relocates (Q-D2-008): remap a referenced child to a new namespace location;
+# the composition query lists arcs strongest-first, so Relocate appears before Reference.
+rl_src = layer('(\n    defaultPrim = "Robot"\n)\ndef Xform "Robot"\n{\n    def Xform "Arm"\n    {\n        double len = 1\n    }\n}\n')
+rl_root = layer('(\n    relocates = {\n        </Cell/Arm>: </Cell/Manipulator>\n    }\n)\n'
+                'def "Cell" (\n    prepend references = @' + rl_src.identifier + '@\n)\n{\n'
+                '    over "Manipulator"\n    {\n        double len = 2\n    }\n}\n')
+rl_stage = Usd.Stage.Open(rl_root)
+rl_prim = rl_stage.GetPrimAtPath("/Cell/Manipulator")
+rl_arcs = [str(a.GetArcType()) for a in Usd.PrimCompositionQuery(rl_prim).GetCompositionArcs()]
+check("Relocates remap a referenced prim and rank above references", ["Q-D2-008"],
+      rl_prim.IsValid() and rl_prim.GetAttribute("len").Get() == 2.0
+      and not rl_stage.GetPrimAtPath("/Cell/Arm").IsValid()
+      and rl_arcs.index("Pcp.ArcTypeRelocate") < rl_arcs.index("Pcp.ArcTypeReference"))
+
+# Kind: "component" is the leaf model kind; "assembly" is a group kind (Q-D3-040)
+check("component is a model kind, assembly is a group kind", ["Q-D3-040"],
+      Kind.Registry.IsA(Kind.Tokens.component, Kind.Tokens.model)
+      and Kind.Registry.IsA(Kind.Tokens.assembly, Kind.Tokens.group)
+      and not Kind.Registry.IsA(Kind.Tokens.assembly, Kind.Tokens.component))
+
+# UsdUtils.ComputeAllDependencies collects layers and assets (Q-D3-023)
+with tempfile.TemporaryDirectory() as tmp:
+    child_path = os.path.join(tmp, "gripper.usda")
+    Sdf.Layer.CreateNew(child_path).Save()
+    top_path = os.path.join(tmp, "robot.usda")
+    top = Sdf.Layer.CreateNew(top_path)
+    top.ImportFromString('#usda 1.0\ndef "Robot" (\n    prepend references = @./gripper.usda@\n)\n{\n}\n')
+    top.Save()
+    dep_layers, dep_assets, unresolved = UsdUtils.ComputeAllDependencies(top_path)
+    dep_names = sorted(os.path.basename(l.realPath) for l in dep_layers)
+check("ComputeAllDependencies finds referenced layers", ["Q-D3-023"], dep_names == ["gripper.usda", "robot.usda"])
+
+# Units are metadata only: referencing a mm asset into a m stage does not rescale (Q-D4-029)
+mm = layer('(\n    metersPerUnit = 0.001\n    defaultPrim = "Gripper"\n)\ndef Cube "Gripper"\n{\n    double size = 100\n}\n')
+m_root = layer('(\n    metersPerUnit = 1\n)\ndef "Cell" (\n    prepend references = @' + mm.identifier + '@\n)\n{\n}\n')
+m_stage = Usd.Stage.Open(m_root)
+check("No automatic unit conversion through references (100 mm reads as 100 m)", ["Q-D4-029"],
+      m_stage.GetPrimAtPath("/Cell").GetAttribute("size").Get() == 100
+      and UsdGeom.GetStageMetersPerUnit(m_stage) == 1.0)
 
 failed = [r for r in RESULTS if not r[2]]
 for name, qids, ok in RESULTS:

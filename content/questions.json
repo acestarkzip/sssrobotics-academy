@@ -1,8 +1,10 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "language": {
     "stem": "en",
     "options": "en",
+    "stemKo": "ko",
+    "optionsTextKo": "ko",
     "explanations": "ko"
   },
   "answerFormat": "options[].correct is true for exactly one option; 'answer' repeats that option id. Options are pre-shuffled.",
@@ -45,17 +47,24 @@
           "text": "The composed view of scene data produced from a root layer and every layer it brings in",
           "textKo": "루트 레이어(Root Layer)와 그 레이어가 끌어오는 모든 레이어로부터 만들어진, 씬 데이터의 합성된 뷰",
           "correct": true,
-          "explanationKo": "스테이지는 루트 레이어와 그것이 끌어오는 모든 레이어(서브레이어, 레퍼런스 등)의 의견을 합성한 결과 뷰입니다."
+          "explanationKo": "스테이지는 루트 레이어와 그것이 끌어오는 모든 레이어(서브레이어, 레퍼런스 등)의 오피니언을 합성한 결과 뷰입니다."
         }
       ],
       "answer": "D",
-      "explanationKo": "스테이지(UsdStage)는 여러 레이어의 의견을 컴포지션 규칙으로 합친 '최종 씬 뷰'입니다. 앱에서 보는 장면은 항상 스테이지입니다.",
+      "explanationKo": "스테이지(UsdStage)는 여러 레이어의 오피니언을 컴포지션 규칙으로 합친 '최종 씬 뷰'입니다. 앱에서 보는 장면은 항상 스테이지입니다.",
       "sourceIds": [
         "R01",
         "R21",
         "SRC-TR-STAGE-SETTING"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-002",
@@ -88,7 +97,7 @@
           "text": "A document that stores opinions about prims and properties, typically one USD file",
           "textKo": "프림(Prim)과 프로퍼티(Property)에 대한 오피니언(Opinion)을 저장하는 문서로, 보통 USD 파일 하나에 해당한다",
           "correct": true,
-          "explanationKo": "레이어는 의견(opinion)을 저장하는 문서 단위이며 보통 USD 파일 하나에 해당합니다(메모리상 익명 레이어도 있음)."
+          "explanationKo": "레이어는 오피니언(opinion)을 저장하는 문서 단위이며 보통 USD 파일 하나에 해당합니다(메모리상 익명 레이어도 있음)."
         },
         {
           "id": "D",
@@ -99,13 +108,20 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "레이어 = 의견 저장소, 스테이지 = 합성 결과라는 구분이 시험의 출발점입니다.",
+      "explanationKo": "레이어 = 오피니언 저장소, 스테이지 = 합성 결과라는 구분이 시험의 출발점입니다.",
       "sourceIds": [
         "R01",
         "R21",
         "SRC-TR-STAGE-SETTING"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-003",
@@ -145,7 +161,7 @@
           "text": "Layers and sublayers",
           "textKo": "레이어(Layer)와 서브레이어(Sublayer)",
           "correct": false,
-          "explanationKo": "레이어와 서브레이어는 프로퍼티가 아니라 의견 저장/합성 구조입니다."
+          "explanationKo": "레이어와 서브레이어는 프로퍼티가 아니라 오피니언 저장/합성 구조입니다."
         }
       ],
       "answer": "B",
@@ -155,7 +171,14 @@
         "R21",
         "SRC-TR-STAGE-SETTING"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-004",
@@ -167,35 +190,35 @@
       "difficulty": "Intermediate",
       "type": "single-choice",
       "stem": "A stage is opened from shot.usda, which sublayers layout.usda and lighting.usda and references robot.usda under /Cell/Robot. How many layers can contribute opinions to the prim /Cell/Robot?",
-      "stemKo": "shot.usda로 스테이지(Stage)를 열었습니다. shot.usda는 layout.usda와 lighting.usda를 서브레이어(Sublayer)로 포함하고, /Cell/Robot 아래에 robot.usda를 레퍼런스(Reference)합니다. /Cell/Robot 프림(Prim)에 오피니언(Opinion)을 제공할 수 있는 레이어는 몇 개입니까?",
+      "stemKo": "shot.usda로 스테이지(Stage)를 열었습니다. shot.usda는 layout.usda와 lighting.usda를 서브레이어(Sublayer)로 포함하고, /Cell/Robot 아래에 robot.usda를 레퍼런스(Reference)합니다. /Cell/Robot 프림(Prim)에 오피니언(Opinion)을 제공할 수 있는 레이어(Layer)는 몇 개입니까?",
       "options": [
         {
           "id": "A",
           "text": "Potentially all four layers, because composition can gather opinions for one prim from many layers",
           "textKo": "네 개 모두 가능하다. 컴포지션(Composition)은 하나의 프림에 대한 오피니언을 여러 레이어에서 모을 수 있기 때문이다",
           "correct": true,
-          "explanationKo": "/Cell/Robot에는 shot·layout·lighting(레이어 스택)과 레퍼런스된 robot.usda가 모두 의견을 줄 수 있습니다. 세션 레이어도 포함될 수 있습니다."
+          "explanationKo": "/Cell/Robot에는 shot·layout·lighting(레이어 스택)과 레퍼런스된 robot.usda가 모두 오피니언을 줄 수 있습니다. 세션 레이어도 포함될 수 있습니다."
         },
         {
           "id": "B",
           "text": "Only shot.usda, because it is the root layer",
           "textKo": "shot.usda뿐이다. 루트 레이어이기 때문이다",
           "correct": false,
-          "explanationKo": "루트 레이어 외에도 서브레이어와 레퍼런스된 레이어가 의견을 제공합니다."
+          "explanationKo": "루트 레이어 외에도 서브레이어와 레퍼런스된 레이어가 오피니언을 제공합니다."
         },
         {
           "id": "C",
           "text": "Only one, because each prim is defined in exactly one file",
           "textKo": "하나뿐이다. 각 프림은 정확히 하나의 파일에서만 정의되기 때문이다",
           "correct": false,
-          "explanationKo": "프림은 여러 레이어의 의견을 동시에 받을 수 있습니다. '파일 수=객체 수'는 흔한 오해입니다."
+          "explanationKo": "프림은 여러 레이어의 오피니언을 동시에 받을 수 있습니다. '파일 수=객체 수'는 흔한 오해입니다."
         },
         {
           "id": "D",
           "text": "Only robot.usda, because the prim is referenced",
           "textKo": "robot.usda뿐이다. 프림이 레퍼런스되었기 때문이다",
           "correct": false,
-          "explanationKo": "레퍼런스를 작성한 쪽 레이어 스택의 의견(로컬)도 같은 프림에 기여하며 더 강합니다."
+          "explanationKo": "레퍼런스를 작성한 쪽 레이어 스택의 오피니언(로컬)도 같은 프림에 기여하며 더 강합니다."
         }
       ],
       "answer": "A",
@@ -205,7 +228,14 @@
         "R21",
         "SRC-TR-STAGE-SETTING"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-005",
@@ -255,7 +285,15 @@
         "R21",
         "SRC-TR-STAGE-SETTING"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-006",
@@ -309,7 +347,15 @@
         "R21",
         "SRC-TR-STAGE-SETTING"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-007",
@@ -349,7 +395,7 @@
           "text": "File count does not equal object count: one prim can receive opinions from several layers, and one layer can describe many prims",
           "textKo": "파일 수는 객체 수와 같지 않다. 하나의 프림(Prim)이 여러 레이어(Layer)에서 오피니언(Opinion)을 받을 수 있고, 하나의 레이어가 많은 프림을 기술할 수 있다",
           "correct": true,
-          "explanationKo": "레이어 수와 프림 수는 무관합니다. 한 레이어가 수많은 프림을 기술할 수 있고, 한 프림이 여러 레이어에서 의견을 받을 수 있습니다."
+          "explanationKo": "레이어 수와 프림 수는 무관합니다. 한 레이어가 수많은 프림을 기술할 수 있고, 한 프림이 여러 레이어에서 오피니언을 받을 수 있습니다."
         }
       ],
       "answer": "D",
@@ -359,7 +405,14 @@
         "R21",
         "SRC-TR-STAGE-SETTING"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-008",
@@ -385,7 +438,7 @@
           "text": "Inspect the attribute's property stack (e.g. attr.GetPropertyStack()), which lists contributing specs strongest first",
           "textKo": "어트리뷰트의 프로퍼티 스택(Property Stack, 예: attr.GetPropertyStack())을 확인한다. 기여하는 스펙을 강한 순서대로 나열한다",
           "correct": true,
-          "explanationKo": "프로퍼티 스택은 해당 프로퍼티에 기여하는 스펙을 강한 순으로 보여주므로 첫 번째 스펙의 레이어가 승리한 의견의 출처입니다."
+          "explanationKo": "프로퍼티 스택은 해당 프로퍼티에 기여하는 스펙을 강한 순으로 보여주므로 첫 번째 스펙의 레이어가 승리한 오피니언의 출처입니다."
         },
         {
           "id": "C",
@@ -408,7 +461,14 @@
         "R01",
         "R13"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-009",
@@ -458,7 +518,14 @@
         "R03",
         "R28"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-010",
@@ -477,7 +544,7 @@
           "text": "Time-sampled numeric values",
           "textKo": "타임 샘플(Time Sample)이 있는 숫자 값",
           "correct": false,
-          "explanationKo": "시간에 따라 변하는 숫자는 어트리뷰트의 타임 샘플입니다. 릴레이션십은 시간 샘플을 가질 수 없습니다."
+          "explanationKo": "시간에 따라 변하는 숫자는 어트리뷰트의 타임 샘플입니다. 릴레이션십은 타임 샘플을 가질 수 없습니다."
         },
         {
           "id": "B",
@@ -508,7 +575,14 @@
         "R03",
         "R28"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-011",
@@ -562,7 +636,15 @@
         "R03",
         "R28"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "code-snippet-parse",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-012",
@@ -611,7 +693,15 @@
         "R03",
         "R28"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-013",
@@ -660,7 +750,14 @@
         "R03",
         "R28"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-014",
@@ -708,7 +805,14 @@
       "sourceIds": [
         "R28"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-015",
@@ -757,7 +861,14 @@
         "R27",
         "R03"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-016",
@@ -811,7 +922,15 @@
         "R28",
         "R09"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-017",
@@ -861,7 +980,14 @@
         "R33",
         "SRC-TR-STAGE-SETTING"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-018",
@@ -911,7 +1037,14 @@
         "R33",
         "SRC-TR-STAGE-SETTING"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-019",
@@ -960,7 +1093,14 @@
         "R04",
         "R33"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-020",
@@ -1008,7 +1148,14 @@
       "sourceIds": [
         "R33"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-021",
@@ -1052,11 +1199,18 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "가이드의 오해 포인트: 포맷 선택은 어떤 의견이 이기는지 결정하지 않습니다.",
+      "explanationKo": "가이드의 오해 포인트: 포맷 선택은 어떤 오피니언이 이기는지 결정하지 않습니다.",
       "sourceIds": [
         "R04"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-022",
@@ -1104,7 +1258,14 @@
       "sourceIds": [
         "R04"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-023",
@@ -1153,7 +1314,14 @@
         "R04",
         "R33"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-024",
@@ -1202,7 +1370,14 @@
         "R21",
         "R31"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-025",
@@ -1250,7 +1425,14 @@
       "sourceIds": [
         "R27"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-026",
@@ -1299,7 +1481,14 @@
         "R21",
         "R31"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-027",
@@ -1348,7 +1537,14 @@
         "R21",
         "R27"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-028",
@@ -1396,7 +1592,14 @@
       "sourceIds": [
         "R21"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-029",
@@ -1444,7 +1647,14 @@
       "sourceIds": [
         "R31"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-030",
@@ -1493,7 +1703,14 @@
         "R27",
         "R21"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-031",
@@ -1541,7 +1758,14 @@
       "sourceIds": [
         "R05"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-032",
@@ -1590,7 +1814,14 @@
         "R05",
         "R32"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-033",
@@ -1638,7 +1869,15 @@
       "sourceIds": [
         "R05"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-034",
@@ -1690,7 +1929,15 @@
       "sourceIds": [
         "R05"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-035",
@@ -1738,7 +1985,14 @@
       "sourceIds": [
         "R05"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-036",
@@ -1786,7 +2040,14 @@
       "sourceIds": [
         "R05"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-037",
@@ -1835,7 +2096,15 @@
         "R05",
         "R31"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-038",
@@ -1888,7 +2157,15 @@
         "R05",
         "R32"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-039",
@@ -1932,11 +2209,18 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "Default ≠ frame 0. 기본값과 타임 샘플은 서로 다른 의견입니다.",
+      "explanationKo": "Default ≠ frame 0. 기본값과 타임 샘플은 서로 다른 오피니언입니다.",
       "sourceIds": [
         "R06"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-040",
@@ -1984,7 +2268,15 @@
       "sourceIds": [
         "R06"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-041",
@@ -2033,7 +2325,15 @@
         "R06",
         "R13"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-042",
@@ -2082,7 +2382,15 @@
         "R06",
         "R30"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-043",
@@ -2130,7 +2438,15 @@
       "sourceIds": [
         "R30"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-044",
@@ -2179,7 +2495,15 @@
         "R06",
         "R13"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-045",
@@ -2212,23 +2536,31 @@
           "text": "The average of both opinions",
           "textKo": "두 오피니언(Opinion)의 평균",
           "correct": false,
-          "explanationKo": "USD는 의견을 평균하지 않습니다."
+          "explanationKo": "USD는 오피니언을 평균하지 않습니다."
         },
         {
           "id": "D",
           "text": "0.05, because the stronger layer's default masks the weaker layer's time samples",
           "textKo": "0.05. 강한 레이어의 기본값이 약한 레이어의 타임 샘플을 가리기 때문이다",
           "correct": true,
-          "explanationKo": "값 해석은 가장 강한 레이어의 의견을 사용합니다. 강한 레이어에 기본값만 있으면 약한 레이어의 타임 샘플은 가려집니다."
+          "explanationKo": "값 해석은 가장 강한 레이어의 오피니언을 사용합니다. 강한 레이어에 기본값만 있으면 약한 레이어의 타임 샘플은 가려집니다."
         }
       ],
       "answer": "D",
-      "explanationKo": "가이드 오해 포인트: 더 강한 의견이 약한 샘플을 가릴 수 있습니다.",
+      "explanationKo": "가이드 오해 포인트: 더 강한 오피니언이 약한 샘플을 가릴 수 있습니다.",
       "sourceIds": [
         "R13",
         "R06"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-046",
@@ -2247,7 +2579,7 @@
           "text": "Time samples must be converted to metadata first",
           "textKo": "타임 샘플을 먼저 메타데이터(Metadata)로 변환해야 한다",
           "correct": false,
-          "explanationKo": "메타데이터는 시간 샘플을 가질 수 없습니다."
+          "explanationKo": "메타데이터는 타임 샘플을 가질 수 없습니다."
         },
         {
           "id": "B",
@@ -2276,7 +2608,14 @@
       "sourceIds": [
         "R06"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-047",
@@ -2324,7 +2663,14 @@
       "sourceIds": [
         "R07"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-048",
@@ -2373,7 +2719,14 @@
         "R07",
         "R06"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-049",
@@ -2421,7 +2774,14 @@
       "sourceIds": [
         "R07"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-050",
@@ -2470,7 +2830,15 @@
         "R24",
         "R07"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-051",
@@ -2519,7 +2887,14 @@
         "R07",
         "R09"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-052",
@@ -2567,7 +2942,14 @@
       "sourceIds": [
         "R07"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-053",
@@ -2600,7 +2982,7 @@
           "text": "Changing a variant selection or setting active = false on a prim",
           "textKo": "배리언트(Variant) 선택을 바꾸거나 프림(Prim)에 active = false를 설정하는 것",
           "correct": true,
-          "explanationKo": "배리언트 선택과 active는 합성 결과(어떤 의견/프림이 존재하는지)를 바꾸는 메타데이터입니다."
+          "explanationKo": "배리언트 선택과 active는 합성 결과(어떤 오피니언/프림이 존재하는지)를 바꾸는 메타데이터입니다."
         },
         {
           "id": "D",
@@ -2615,7 +2997,15 @@
       "sourceIds": [
         "R07"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D1-054",
@@ -2664,7 +3054,14 @@
         "R07",
         "R06"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-001",
@@ -2683,7 +3080,7 @@
           "text": "The process of combining opinions from multiple layers and arcs into one stage according to defined rules",
           "textKo": "여러 레이어(Layer)와 아크(Arc)의 오피니언(Opinion)을 정해진 규칙에 따라 하나의 스테이지(Stage)로 합치는 과정",
           "correct": true,
-          "explanationKo": "컴포지션은 여러 레이어와 아크의 의견을 정해진 규칙(강도 순서 등)에 따라 하나의 스테이지로 합치는 과정입니다."
+          "explanationKo": "컴포지션은 여러 레이어와 아크의 오피니언을 정해진 규칙(강도 순서 등)에 따라 하나의 스테이지로 합치는 과정입니다."
         },
         {
           "id": "B",
@@ -2714,7 +3111,14 @@
         "R09",
         "SRC-TR-COMP-BASICS"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-002",
@@ -2740,7 +3144,7 @@
           "text": "Sublayers",
           "textKo": "서브레이어(Sublayer)",
           "correct": true,
-          "explanationKo": "서브레이어는 레이어 전체를 레이어 스택에 쌓아 같은 경로에 대한 의견을 겹칩니다."
+          "explanationKo": "서브레이어는 레이어 전체를 레이어 스택에 쌓아 같은 경로에 대한 오피니언을 겹칩니다."
         },
         {
           "id": "C",
@@ -2762,7 +3166,14 @@
       "sourceIds": [
         "R08"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-003",
@@ -2788,7 +3199,7 @@
           "text": "Inherits",
           "textKo": "인헤릿(Inherits)",
           "correct": false,
-          "explanationKo": "인헤릿은 클래스 의견 전파 아크입니다."
+          "explanationKo": "인헤릿은 클래스 오피니언 전파 아크입니다."
         },
         {
           "id": "C",
@@ -2810,7 +3221,14 @@
       "sourceIds": [
         "R10"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-004",
@@ -2860,7 +3278,14 @@
         "R10",
         "R11"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-005",
@@ -2886,7 +3311,7 @@
           "text": "Inherits",
           "textKo": "인헤릿(Inherits)",
           "correct": true,
-          "explanationKo": "인헤릿한 모든 프림이 클래스 프림의 의견을 받아, 한 곳의 수정이 모두에 전파됩니다."
+          "explanationKo": "인헤릿한 모든 프림이 클래스 프림의 오피니언을 받아, 한 곳의 수정이 모두에 전파됩니다."
         },
         {
           "id": "C",
@@ -2909,7 +3334,14 @@
         "R12",
         "SRC-TR-ARCS"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-006",
@@ -2921,7 +3353,7 @@
       "difficulty": "Intermediate",
       "type": "single-choice",
       "stem": "Which USDA snippet authors a reference to the default prim of robot.usda?",
-      "stemKo": "robot.usda의 기본 프림(defaultPrim)을 레퍼런스(Reference)하는 USDA 코드는 어느 것입니까?",
+      "stemKo": "robot.usda의 기본 프림(default prim, defaultPrim)을 레퍼런스(Reference)하는 USDA 코드는 어느 것입니까?",
       "options": [
         {
           "id": "A",
@@ -2957,7 +3389,14 @@
       "sourceIds": [
         "R09"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-007",
@@ -3007,7 +3446,14 @@
         "R10",
         "R11"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-008",
@@ -3055,7 +3501,16 @@
       "sourceIds": [
         "R12"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10",
+        "noteKo": "리로케이트(relocates)의 경로 재매핑과 레퍼런스보다 강하다는 점은 usd-core 26.11로 실행 확인. 배리언트와의 상대 순서(LIVERPS에서 V와 R 사이)는 공식 문서·스터디 가이드 기준이며 코드로는 확인하지 않음."
+      }
     },
     {
       "id": "Q-D2-009",
@@ -3103,7 +3558,14 @@
       "sourceIds": [
         "R12"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-010",
@@ -3115,7 +3577,7 @@
       "difficulty": "Beginner",
       "type": "single-choice",
       "stem": "In a root layer with subLayers = [@a.usda@, @b.usda@], both sublayers set the same attribute. Which value wins?",
-      "stemKo": "루트 레이어(Root Layer)에 subLayers = [@a.usda@, @b.usda@]가 있고, 두 서브레이어(Sublayer)가 같은 어트리뷰트를 설정합니다. 어느 값이 이깁니까?",
+      "stemKo": "루트 레이어(Root Layer)에 subLayers = [@a.usda@, @b.usda@]가 있고, 두 서브레이어(Sublayer)가 같은 어트리뷰트(Attribute)를 설정합니다. 어느 값이 이깁니까?",
       "options": [
         {
           "id": "A",
@@ -3152,7 +3614,15 @@
         "R12",
         "R08"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-011",
@@ -3192,7 +3662,7 @@
           "text": "Specializes",
           "textKo": "스페셜라이즈(Specializes)",
           "correct": true,
-          "explanationKo": "Specializes가 가장 약하며, 어디서든 덮어쓸 수 있는 기본 의견을 제공할 때 씁니다."
+          "explanationKo": "Specializes가 가장 약하며, 어디서든 덮어쓸 수 있는 기본 오피니언을 제공할 때 씁니다."
         }
       ],
       "answer": "D",
@@ -3200,7 +3670,15 @@
       "sourceIds": [
         "R12"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-012",
@@ -3248,7 +3726,15 @@
       "sourceIds": [
         "R12"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-013",
@@ -3297,7 +3783,15 @@
         "R12",
         "R10"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-014",
@@ -3345,7 +3839,14 @@
       "sourceIds": [
         "R12"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-015",
@@ -3378,7 +3879,7 @@
           "text": "7, because the variant is authored on the prim itself",
           "textKo": "7. 배리언트가 프림 자체에 작성되었기 때문이다",
           "correct": false,
-          "explanationKo": "배리언트 안의 의견은 V 단계로 취급되어 인헤릿보다 약합니다."
+          "explanationKo": "배리언트 안의 오피니언은 V 단계로 취급되어 인헤릿보다 약합니다."
         },
         {
           "id": "D",
@@ -3389,11 +3890,19 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "L > I > V: 클래스 의견이 배리언트 의견보다 강합니다.",
+      "explanationKo": "L > I > V: 클래스 오피니언이 배리언트 오피니언보다 강합니다.",
       "sourceIds": [
         "R12"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-016",
@@ -3442,7 +3951,15 @@
         "R12",
         "R13"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-017",
@@ -3475,7 +3992,7 @@
           "text": "Sublayers",
           "textKo": "서브레이어(Sublayer)",
           "correct": false,
-          "explanationKo": "서브레이어는 같은 경로에 의견을 겹칠 뿐, 한 에셋을 여러 위치에 둘 수 없습니다."
+          "explanationKo": "서브레이어는 같은 경로에 오피니언을 겹칠 뿐, 한 에셋을 여러 위치에 둘 수 없습니다."
         },
         {
           "id": "D",
@@ -3491,7 +4008,14 @@
         "R09",
         "R08"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-018",
@@ -3539,7 +4063,14 @@
       "sourceIds": [
         "R11"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-019",
@@ -3588,7 +4119,14 @@
         "R08",
         "R14"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-020",
@@ -3636,7 +4174,14 @@
       "sourceIds": [
         "R10"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-021",
@@ -3655,14 +4200,14 @@
           "text": "Inherits",
           "textKo": "인헤릿(Inherits)",
           "correct": false,
-          "explanationKo": "인헤릿은 강도가 높아 레퍼런스/배리언트 의견보다 강합니다."
+          "explanationKo": "인헤릿은 강도가 높아 레퍼런스/배리언트 오피니언보다 강합니다."
         },
         {
           "id": "B",
           "text": "Specializes",
           "textKo": "스페셜라이즈(Specializes)",
           "correct": true,
-          "explanationKo": "Specializes는 가장 약한 아크로, 기본 의견을 제공하면서 다른 모든 의견이 덮어쓸 수 있게 합니다."
+          "explanationKo": "Specializes는 가장 약한 아크로, 기본 오피니언을 제공하면서 다른 모든 오피니언이 덮어쓸 수 있게 합니다."
         },
         {
           "id": "C",
@@ -3684,7 +4229,15 @@
       "sourceIds": [
         "R12"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-022",
@@ -3703,7 +4256,7 @@
           "text": "Have each mount inherit from a class prim that holds the tilt angle; local overrides on a mount remain stronger",
           "textKo": "각 마운트가 기울기 각도를 가진 클래스 프림(Class Prim)을 인헤릿(Inherits)하게 한다. 마운트에 작성한 로컬 오버라이드는 여전히 더 강하다",
           "correct": true,
-          "explanationKo": "인헤릿으로 한 곳에서 일괄 수정하고, 필요한 마운트는 로컬 의견으로 덮어쓸 수 있습니다(L > I)."
+          "explanationKo": "인헤릿으로 한 곳에서 일괄 수정하고, 필요한 마운트는 로컬 오피니언으로 덮어쓸 수 있습니다(L > I)."
         },
         {
           "id": "B",
@@ -3733,7 +4286,14 @@
         "R12",
         "SRC-TR-ARCS"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-023",
@@ -3783,7 +4343,14 @@
         "R09",
         "R11"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-024",
@@ -3832,7 +4399,15 @@
         "R09",
         "R07"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-025",
@@ -3880,7 +4455,15 @@
       "sourceIds": [
         "R10"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-026",
@@ -3928,7 +4511,15 @@
       "sourceIds": [
         "R10"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-027",
@@ -3976,7 +4567,15 @@
       "sourceIds": [
         "R10"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-028",
@@ -4024,7 +4623,15 @@
       "sourceIds": [
         "R10"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-029",
@@ -4072,7 +4679,14 @@
       "sourceIds": [
         "R09"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-030",
@@ -4084,7 +4698,7 @@
       "difficulty": "Advanced",
       "type": "single-choice",
       "stem": "A teammate proposes converting every reference in a small 12-prim test scene into a payload \"for performance\" and believes this also fixes broken absolute texture paths. What is the best assessment?",
-      "stemKo": "팀원이 프림 12개짜리 작은 테스트 씬의 모든 레퍼런스(Reference)를 \"성능을 위해\" 페이로드(Payload)로 바꾸자고 하며, 이렇게 하면 깨진 절대 텍스처 경로도 고쳐진다고 믿습니다. 가장 적절한 평가는 무엇입니까?",
+      "stemKo": "팀원이 프림(Prim) 12개짜리 작은 테스트 씬의 모든 레퍼런스(Reference)를 \"성능을 위해\" 페이로드(Payload)로 바꾸자고 하며, 이렇게 하면 깨진 절대 텍스처 경로도 고쳐진다고 믿습니다. 가장 적절한 평가는 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -4121,7 +4735,14 @@
         "R10",
         "R09"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-031",
@@ -4133,7 +4754,7 @@
       "difficulty": "Advanced",
       "type": "single-choice",
       "stem": "A stage is opened with LoadNone. What does this code print for the payload content and the prim's kind?",
-      "stemKo": "LoadNone으로 스테이지(Stage)를 열었습니다. 이 코드는 페이로드(Payload) 내용과 프림의 kind에 대해 무엇을 출력합니까?",
+      "stemKo": "LoadNone으로 스테이지(Stage)를 열었습니다. 이 코드는 페이로드(Payload) 내용과 프림(Prim)의 kind에 대해 무엇을 출력합니까?",
       "code": {
         "language": "python",
         "source": "from pxr import Usd, Sdf\ngeo = Sdf.Layer.CreateAnonymous(\"geo.usda\")\ngeo.ImportFromString(\"\"\"#usda 1.0\n(\n    defaultPrim = \"Geo\"\n)\ndef Xform \"Geo\"\n{\n    def Cube \"Belt\"\n    {\n    }\n}\n\"\"\")\nshot = Sdf.Layer.CreateAnonymous(\"shot.usda\")\nshot.ImportFromString(\"\"\"#usda 1.0\ndef Xform \"Conveyor\" (\n    kind = \"component\"\n    payload = @%s@\n)\n{\n}\n\"\"\" % geo.identifier)\nstage = Usd.Stage.Open(shot, Usd.Stage.LoadNone)\nconveyor = stage.GetPrimAtPath(\"/Conveyor\")\nprint(stage.GetPrimAtPath(\"/Conveyor/Belt\").IsValid(),\n      Usd.ModelAPI(conveyor).GetKind() == \"component\")"
@@ -4173,7 +4794,15 @@
       "sourceIds": [
         "R10"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-032",
@@ -4199,7 +4828,7 @@
           "text": "Change results by authoring stronger opinions in your own layer instead of editing the source",
           "textKo": "원본을 편집하는 대신, 자신의 레이어(Layer)에 더 강한 오피니언(Opinion)을 작성해 결과를 바꾼다",
           "correct": true,
-          "explanationKo": "원본을 수정하지 않고 자신의 레이어에 더 강한 의견을 작성해 결과를 바꾸는 방식입니다."
+          "explanationKo": "원본을 수정하지 않고 자신의 레이어에 더 강한 오피니언을 작성해 결과를 바꾸는 방식입니다."
         },
         {
           "id": "C",
@@ -4221,7 +4850,14 @@
       "sourceIds": [
         "R14"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-033",
@@ -4254,7 +4890,7 @@
           "text": "over",
           "textKo": "over",
           "correct": true,
-          "explanationKo": "over는 프림을 정의하지 않고 다른 곳에서 정의된 프림에 의견만 추가합니다."
+          "explanationKo": "over는 프림을 정의하지 않고 다른 곳에서 정의된 프림에 오피니언만 추가합니다."
         },
         {
           "id": "D",
@@ -4269,7 +4905,14 @@
       "sourceIds": [
         "R14"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-034",
@@ -4309,15 +4952,23 @@
           "text": "Set the stage's edit target to layout.usda (stage.SetEditTarget(...)) before authoring",
           "textKo": "작성하기 전에 스테이지(Stage)의 편집 대상(Edit Target)을 layout.usda로 설정한다 (stage.SetEditTarget(...))",
           "correct": true,
-          "explanationKo": "편집 대상을 지정하면 이후 작성되는 의견이 해당 레이어에 기록됩니다. 기본 편집 대상은 루트 레이어입니다."
+          "explanationKo": "편집 대상을 지정하면 이후 작성되는 오피니언이 해당 레이어에 기록됩니다. 기본 편집 대상은 루트 레이어입니다."
         }
       ],
       "answer": "D",
-      "explanationKo": "Edit target = 내 의견이 기록될 레이어.",
+      "explanationKo": "Edit target = 내 오피니언이 기록될 레이어.",
       "sourceIds": [
         "R14"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-035",
@@ -4365,7 +5016,14 @@
       "sourceIds": [
         "R14"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-036",
@@ -4405,7 +5063,7 @@
           "text": "The position override is lost",
           "textKo": "위치 오버라이드가 사라진다",
           "correct": false,
-          "explanationKo": "레이아웃 레이어의 의견은 그대로 남습니다."
+          "explanationKo": "레이아웃 레이어의 오피니언은 그대로 남습니다."
         }
       ],
       "answer": "B",
@@ -4413,7 +5071,14 @@
       "sourceIds": [
         "R14"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-037",
@@ -4461,7 +5126,14 @@
       "sourceIds": [
         "R14"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-038",
@@ -4473,7 +5145,7 @@
       "difficulty": "Advanced",
       "type": "single-choice",
       "stem": "An edit is made after setting the edit target to the layout layer. What does this script print?",
-      "stemKo": "편집 대상(Edit Target)을 layout 레이어로 설정한 뒤 편집했습니다. 이 스크립트는 무엇을 출력합니까?",
+      "stemKo": "편집 대상(Edit Target)을 layout 레이어(Layer)로 설정한 뒤 편집했습니다. 이 스크립트는 무엇을 출력합니까?",
       "code": {
         "language": "python",
         "source": "from pxr import Usd, Sdf\nasset = Sdf.Layer.CreateAnonymous(\"asset.usda\")\nasset.ImportFromString(\"\"\"#usda 1.0\ndef Xform \"Robot_01\"\n{\n    double sss:speed = 1\n}\n\"\"\")\nlayout = Sdf.Layer.CreateAnonymous(\"layout.usda\")\nroot = Sdf.Layer.CreateAnonymous(\"shot.usda\")\nroot.subLayerPaths = [layout.identifier, asset.identifier]\nstage = Usd.Stage.Open(root)\nstage.SetEditTarget(Usd.EditTarget(layout))\nstage.GetPrimAtPath(\"/Robot_01\").GetAttribute(\"sss:speed\").Set(0.5)\nprint('over \"Robot_01\"' in layout.ExportToString(),\n      \"asset untouched:\", \"0.5\" not in asset.ExportToString())"
@@ -4513,7 +5185,15 @@
       "sourceIds": [
         "R14"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "code-snippet-parse",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-039",
@@ -4561,7 +5241,14 @@
       "sourceIds": [
         "R11"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-040",
@@ -4580,7 +5267,7 @@
           "text": "A variant selection is an opinion that a stronger layer can override",
           "textKo": "배리언트 선택은 오피니언(Opinion)이므로 더 강한 레이어(Layer)가 덮어쓸 수 있다",
           "correct": true,
-          "explanationKo": "배리언트 선택은 메타데이터 의견이므로 강도 규칙에 따라 더 강한 레이어에서 바꿀 수 있습니다."
+          "explanationKo": "배리언트 선택은 메타데이터 오피니언이므로 강도 규칙에 따라 더 강한 레이어에서 바꿀 수 있습니다."
         },
         {
           "id": "B",
@@ -4601,7 +5288,7 @@
           "text": "Selections are stored as time samples",
           "textKo": "선택은 타임 샘플(Time Sample)로 저장된다",
           "correct": false,
-          "explanationKo": "선택은 시간 샘플이 아닌 메타데이터입니다."
+          "explanationKo": "선택은 타임 샘플이 아닌 메타데이터입니다."
         }
       ],
       "answer": "A",
@@ -4609,7 +5296,14 @@
       "sourceIds": [
         "R11"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-041",
@@ -4657,7 +5351,14 @@
       "sourceIds": [
         "R11"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-042",
@@ -4690,14 +5391,14 @@
           "text": "Any opinions, including attribute values, child prims, references and payloads",
           "textKo": "어트리뷰트(Attribute) 값, 자식 프림(Prim), 레퍼런스(Reference), 페이로드(Payload)를 포함한 모든 오피니언(Opinion)",
           "correct": true,
-          "explanationKo": "배리언트 안에는 어트리뷰트 값, 자식 프림, 레퍼런스, 페이로드 등 어떤 의견이든 작성할 수 있습니다."
+          "explanationKo": "배리언트 안에는 어트리뷰트 값, 자식 프림, 레퍼런스, 페이로드 등 어떤 오피니언이든 작성할 수 있습니다."
         },
         {
           "id": "D",
           "text": "Only attribute default values",
           "textKo": "어트리뷰트 기본값만",
           "correct": false,
-          "explanationKo": "값 이외의 의견도 가능합니다."
+          "explanationKo": "값 이외의 오피니언도 가능합니다."
         }
       ],
       "answer": "C",
@@ -4705,7 +5406,14 @@
       "sourceIds": [
         "R11"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-043",
@@ -4753,7 +5461,15 @@
       "sourceIds": [
         "R11"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-044",
@@ -4765,7 +5481,7 @@
       "difficulty": "Advanced",
       "type": "single-choice",
       "stem": "After stage.Flatten() on a prim whose 'module' variant set has 'lift' selected (with 'conveyor' as the alternative), what does the flattened layer contain?",
-      "stemKo": "'module' 배리언트 세트(Variant Set)에서 'lift'가 선택된(대안은 'conveyor') 프림에 stage.Flatten()을 하면, 평탄화(Flatten)된 레이어에는 무엇이 들어 있습니까?",
+      "stemKo": "'module' 배리언트 세트(Variant Set)에서 'lift'가 선택된(대안은 'conveyor') 프림(Prim)에 stage.Flatten()을 하면, 평탄화(Flatten)된 레이어(Layer)에는 무엇이 들어 있습니까?",
       "options": [
         {
           "id": "A",
@@ -4786,7 +5502,7 @@
           "text": "Neither variant's opinions",
           "textKo": "어느 배리언트의 오피니언도 없음",
           "correct": false,
-          "explanationKo": "선택된 배리언트의 의견은 남습니다."
+          "explanationKo": "선택된 배리언트의 오피니언은 남습니다."
         },
         {
           "id": "D",
@@ -4802,7 +5518,15 @@
         "R11",
         "R29"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-045",
@@ -4850,11 +5574,19 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "GetVariantEditContext()로 각 배리언트 안에 의견을 작성합니다.",
+      "explanationKo": "GetVariantEditContext()로 각 배리언트 안에 오피니언을 작성합니다.",
       "sourceIds": [
         "R11"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "code-snippet-parse",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-046",
@@ -4887,7 +5619,7 @@
           "text": "Identify the prim path, the intended source layer and the expected value, then inspect contributing opinions",
           "textKo": "프림 경로, 의도한 원본 레이어(Layer), 기대 값을 확정한 다음 기여하는 오피니언(Opinion)들을 조사한다",
           "correct": true,
-          "explanationKo": "대상 경로·의도한 레이어·기대 값을 확정하고 기여 의견을 조사하는 것이 진단의 출발점입니다."
+          "explanationKo": "대상 경로·의도한 레이어·기대 값을 확정하고 기여 오피니언을 조사하는 것이 진단의 출발점입니다."
         },
         {
           "id": "D",
@@ -4902,7 +5634,14 @@
       "sourceIds": [
         "R13"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-047",
@@ -4914,7 +5653,7 @@
       "difficulty": "Beginner",
       "type": "single-choice",
       "stem": "Which Python method lists the specs contributing to an attribute, strongest first?",
-      "stemKo": "어트리뷰트에 기여하는 스펙을 강한 순서대로 나열하는 Python 메서드는 무엇입니까?",
+      "stemKo": "어트리뷰트(Attribute)에 기여하는 스펙(Spec)을 강한 순서대로 나열하는 Python 메서드는 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -4950,7 +5689,14 @@
       "sourceIds": [
         "R13"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-048",
@@ -4976,7 +5722,7 @@
           "text": "Whether 'wideLens' is the active variant selection",
           "textKo": "'wideLens'가 현재 활성화된 배리언트 선택인지",
           "correct": true,
-          "explanationKo": "선택되지 않은 배리언트 안의 의견은 합성되지 않습니다."
+          "explanationKo": "선택되지 않은 배리언트 안의 오피니언은 합성되지 않습니다."
         },
         {
           "id": "C",
@@ -4999,7 +5745,14 @@
         "R13",
         "R11"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-049",
@@ -5039,7 +5792,7 @@
           "text": "The edit target pointed to a different layer than intended",
           "textKo": "편집 대상(Edit Target)이 의도와 다른 레이어를 가리키고 있었다",
           "correct": true,
-          "explanationKo": "편집 대상이 다른 레이어(기본은 루트 레이어)였다면 의견이 그곳에 기록됩니다."
+          "explanationKo": "편집 대상이 다른 레이어(기본은 루트 레이어)였다면 오피니언이 그곳에 기록됩니다."
         }
       ],
       "answer": "D",
@@ -5048,7 +5801,15 @@
         "R13",
         "R14"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-050",
@@ -5097,7 +5858,15 @@
         "R13",
         "R06"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-051",
@@ -5130,7 +5899,7 @@
           "text": "A stronger layer (site_override.usda) masks your opinion; resolve ownership or change layer order intentionally",
           "textKo": "더 강한 레이어(site_override.usda)가 내 오피니언(Opinion)을 가리고 있다. 소유권을 정리하거나 레이어 순서를 의도적으로 바꿔야 한다",
           "correct": true,
-          "explanationKo": "프로퍼티 스택 최상단이 승리한 의견입니다. 더 강한 레이어가 가리고 있으므로 소유권과 순서를 의도적으로 조정해야 합니다(실행 예제로 검증)."
+          "explanationKo": "프로퍼티 스택 최상단이 승리한 오피니언입니다. 더 강한 레이어가 가리고 있으므로 소유권과 순서를 의도적으로 조정해야 합니다(실행 예제로 검증)."
         },
         {
           "id": "D",
@@ -5145,7 +5914,14 @@
       "sourceIds": [
         "R13"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D2-052",
@@ -5171,7 +5947,7 @@
           "text": "The prim's attribute values are time-sampled",
           "textKo": "프림의 어트리뷰트 값에 타임 샘플(Time Sample)이 있다",
           "correct": false,
-          "explanationKo": "시간 샘플은 순회 여부와 무관합니다."
+          "explanationKo": "타임 샘플은 순회 여부와 무관합니다."
         },
         {
           "id": "C",
@@ -5194,7 +5970,15 @@
         "R13",
         "R10"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-001",
@@ -5242,7 +6026,14 @@
       "sourceIds": [
         "R14"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-002",
@@ -5290,7 +6081,14 @@
       "sourceIds": [
         "R14"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-003",
@@ -5316,7 +6114,7 @@
           "text": "Sublayers cannot hold fixes",
           "textKo": "서브레이어는 수정 사항을 담을 수 없다",
           "correct": false,
-          "explanationKo": "서브레이어도 어떤 의견이든 담을 수 있습니다."
+          "explanationKo": "서브레이어도 어떤 오피니언이든 담을 수 있습니다."
         },
         {
           "id": "C",
@@ -5338,7 +6136,14 @@
       "sourceIds": [
         "R14"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-004",
@@ -5387,7 +6192,14 @@
         "R14",
         "R12"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-005",
@@ -5435,7 +6247,14 @@
       "sourceIds": [
         "R14"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-006",
@@ -5483,7 +6302,14 @@
       "sourceIds": [
         "R14"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-007",
@@ -5531,7 +6357,14 @@
       "sourceIds": [
         "R16"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-008",
@@ -5579,7 +6412,14 @@
       "sourceIds": [
         "R16"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-009",
@@ -5627,7 +6467,14 @@
       "sourceIds": [
         "R16"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-010",
@@ -5675,7 +6522,14 @@
       "sourceIds": [
         "R16"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-011",
@@ -5724,7 +6578,14 @@
         "R16",
         "R17"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-012",
@@ -5772,7 +6633,14 @@
       "sourceIds": [
         "R16"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-013",
@@ -5820,7 +6688,16 @@
       "sourceIds": [
         "R15"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-014",
@@ -5844,9 +6721,9 @@
         {
           "id": "B",
           "text": "Downstream layers address overrides and relationships by prim path",
-          "textKo": "하위 레이어(Layer)들이 오버라이드와 릴레이션십(Relationship)을 프림 경로로 지정하기 때문이다",
+          "textKo": "다운스트림(downstream) 레이어(Layer)들이 오버라이드와 릴레이션십(Relationship)을 프림 경로로 지정하기 때문이다",
           "correct": true,
-          "explanationKo": "하위 레이어의 오버라이드와 릴레이션십이 프림 경로를 키로 사용하므로 경로가 곧 인터페이스입니다."
+          "explanationKo": "다운스트림 레이어의 오버라이드와 릴레이션십이 프림 경로를 키로 사용하므로 경로가 곧 인터페이스입니다."
         },
         {
           "id": "C",
@@ -5868,7 +6745,14 @@
       "sourceIds": [
         "R15"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-015",
@@ -5916,7 +6800,16 @@
       "sourceIds": [
         "R15"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-016",
@@ -5964,7 +6857,14 @@
       "sourceIds": [
         "R15"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-017",
@@ -6012,7 +6912,14 @@
       "sourceIds": [
         "R15"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-018",
@@ -6060,7 +6967,14 @@
       "sourceIds": [
         "R15"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-019",
@@ -6109,7 +7023,14 @@
         "R14",
         "R15"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-020",
@@ -6157,7 +7078,14 @@
       "sourceIds": [
         "R14"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-021",
@@ -6206,7 +7134,14 @@
         "R14",
         "R15"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-022",
@@ -6239,7 +7174,7 @@
           "text": "The session layer",
           "textKo": "세션 레이어(Session Layer)",
           "correct": false,
-          "explanationKo": "세션 레이어는 임시 의견 레이어입니다."
+          "explanationKo": "세션 레이어는 임시 오피니언 레이어입니다."
         },
         {
           "id": "D",
@@ -6254,7 +7189,15 @@
       "sourceIds": [
         "R15"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-023",
@@ -6302,7 +7245,16 @@
       "sourceIds": [
         "R15"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-024",
@@ -6351,7 +7303,14 @@
         "R14",
         "R15"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-025",
@@ -6400,7 +7359,14 @@
         "R05",
         "R20"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-026",
@@ -6448,7 +7414,14 @@
       "sourceIds": [
         "R20"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-027",
@@ -6496,7 +7469,14 @@
       "sourceIds": [
         "R20"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-028",
@@ -6544,7 +7524,16 @@
       "sourceIds": [
         "R20"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-029",
@@ -6593,7 +7582,14 @@
         "R05",
         "R20"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-030",
@@ -6642,7 +7638,14 @@
         "R05",
         "R20"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-031",
@@ -6691,7 +7694,14 @@
         "R15",
         "R16"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-032",
@@ -6739,7 +7749,14 @@
       "sourceIds": [
         "R16"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-033",
@@ -6788,7 +7805,14 @@
         "R15",
         "R16"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-034",
@@ -6837,7 +7861,14 @@
         "R24",
         "R16"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-035",
@@ -6885,7 +7916,14 @@
       "sourceIds": [
         "R16"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-036",
@@ -6934,7 +7972,14 @@
         "R15",
         "R16"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-037",
@@ -6983,7 +8028,14 @@
         "R15",
         "R17"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-038",
@@ -7031,7 +8083,16 @@
       "sourceIds": [
         "R17"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10",
+        "noteKo": "usdchecker는 usd-core(PyPI)에 포함되지 않아 실행하지 않음. 공식 문서(도구 목록) 기준으로 확인."
+      }
     },
     {
       "id": "Q-D3-039",
@@ -7080,7 +8141,15 @@
         "R15",
         "R17"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10",
+        "noteKo": "도구 실행 없이 공식 문서와 스터디 가이드 과제 설명 기준으로 확인."
+      }
     },
     {
       "id": "Q-D3-040",
@@ -7129,7 +8198,16 @@
         "R15",
         "R07"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-041",
@@ -7178,7 +8256,14 @@
         "R15",
         "R17"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-042",
@@ -7228,7 +8313,14 @@
         "R17",
         "R24"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-043",
@@ -7277,7 +8369,14 @@
         "R10",
         "R19"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-044",
@@ -7326,7 +8425,14 @@
         "R19",
         "R26"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-045",
@@ -7374,7 +8480,14 @@
       "sourceIds": [
         "R10"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-046",
@@ -7422,7 +8535,14 @@
       "sourceIds": [
         "R14"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-047",
@@ -7471,7 +8591,14 @@
         "R19",
         "R26"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D3-048",
@@ -7519,7 +8646,14 @@
       "sourceIds": [
         "R10"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-001",
@@ -7567,7 +8701,14 @@
       "sourceIds": [
         "R21"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-002",
@@ -7615,7 +8756,14 @@
       "sourceIds": [
         "R21"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-003",
@@ -7663,7 +8811,14 @@
       "sourceIds": [
         "R21"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-004",
@@ -7712,7 +8867,14 @@
         "R21",
         "R14"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-005",
@@ -7760,7 +8922,14 @@
       "sourceIds": [
         "R21"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-006",
@@ -7808,7 +8977,14 @@
       "sourceIds": [
         "R21"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-007",
@@ -7856,7 +9032,15 @@
       "sourceIds": [
         "R18"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-008",
@@ -7904,7 +9088,15 @@
       "sourceIds": [
         "R18"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-009",
@@ -7952,7 +9144,16 @@
       "sourceIds": [
         "R18"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10",
+        "noteKo": "usdview는 usd-core(PyPI)에 포함되지 않아 실행하지 않음. NVIDIA Hydra 문서와 OpenUSD 문서 기준으로 확인."
+      }
     },
     {
       "id": "Q-D4-010",
@@ -8000,7 +9201,15 @@
       "sourceIds": [
         "R18"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-011",
@@ -8048,7 +9257,15 @@
       "sourceIds": [
         "R18"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-012",
@@ -8096,7 +9313,15 @@
       "sourceIds": [
         "R18"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-013",
@@ -8144,7 +9369,14 @@
       "sourceIds": [
         "R18"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-014",
@@ -8192,7 +9424,14 @@
       "sourceIds": [
         "R18"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-015",
@@ -8241,7 +9480,14 @@
         "R18",
         "R11"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-016",
@@ -8289,7 +9535,14 @@
       "sourceIds": [
         "R18"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-017",
@@ -8337,7 +9590,15 @@
       "sourceIds": [
         "R18"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-018",
@@ -8386,7 +9647,14 @@
         "R18",
         "R11"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-019",
@@ -8435,7 +9703,14 @@
         "R16",
         "R17"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-020",
@@ -8483,7 +9758,16 @@
       "sourceIds": [
         "R29"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-021",
@@ -8532,7 +9816,16 @@
         "R29",
         "R16"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-022",
@@ -8581,7 +9874,14 @@
         "R16",
         "R17"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-023",
@@ -8630,7 +9930,14 @@
         "R16",
         "R17"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-024",
@@ -8679,7 +9986,16 @@
         "R29",
         "R16"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-025",
@@ -8728,7 +10044,14 @@
         "R25",
         "R16"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-026",
@@ -8777,7 +10100,14 @@
         "R16",
         "R25"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-027",
@@ -8826,7 +10156,14 @@
         "R16",
         "R24"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-028",
@@ -8874,7 +10211,14 @@
       "sourceIds": [
         "R16"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-029",
@@ -8922,7 +10266,16 @@
       "sourceIds": [
         "R24"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-030",
@@ -8971,7 +10324,14 @@
         "R16",
         "R25"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-031",
@@ -9020,7 +10380,15 @@
         "R19",
         "R26"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-032",
@@ -9069,7 +10437,15 @@
         "R10",
         "R19"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-033",
@@ -9117,7 +10493,16 @@
       "sourceIds": [
         "R26"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-034",
@@ -9166,7 +10551,16 @@
         "R19",
         "R26"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-035",
@@ -9215,7 +10609,16 @@
         "R26",
         "R19"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-036",
@@ -9264,7 +10667,16 @@
         "R26",
         "R11"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-037",
@@ -9312,7 +10724,14 @@
       "sourceIds": [
         "R21"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-038",
@@ -9360,7 +10779,14 @@
       "sourceIds": [
         "R21"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-039",
@@ -9408,7 +10834,14 @@
       "sourceIds": [
         "R21"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-040",
@@ -9456,7 +10889,14 @@
       "sourceIds": [
         "R21"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-041",
@@ -9504,7 +10944,14 @@
       "sourceIds": [
         "R21"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     },
     {
       "id": "Q-D4-042",
@@ -9554,7 +11001,16 @@
         "R22",
         "SRC-AOUSD-PR"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10",
+        "noteKo": "역사적 사실. Pixar/OpenUSD 공식 자료 기준."
+      }
     },
     {
       "id": "Q-D4-043",
@@ -9603,7 +11059,17 @@
         "R22",
         "SRC-AOUSD-PR"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs",
+          "press-release",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10",
+        "noteKo": "Linux Foundation 보도자료(AOUSD 발표) 기준."
+      }
     },
     {
       "id": "Q-D4-044",
@@ -9627,14 +11093,14 @@
         {
           "id": "B",
           "text": "Pixar, Adobe, Apple, Autodesk and NVIDIA",
-          "textKo": "Pixar, Adobe, Apple, Autodesk, NVIDIA",
+          "textKo": "Pixar, Adobe, Apple, Autodesk 및 NVIDIA",
           "correct": true,
           "explanationKo": "2023년 Pixar, Adobe, Apple, Autodesk, NVIDIA가 창립했습니다."
         },
         {
           "id": "C",
           "text": "Microsoft, Google and Meta",
-          "textKo": "Microsoft, Google, Meta",
+          "textKo": "Microsoft, Google 및 Meta",
           "correct": false,
           "explanationKo": "창립 멤버 목록이 아닙니다."
         },
@@ -9652,7 +11118,17 @@
         "R22",
         "SRC-AOUSD-PR"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs",
+          "press-release",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10",
+        "noteKo": "Linux Foundation 보도자료(AOUSD 발표) 기준."
+      }
     },
     {
       "id": "Q-D4-045",
@@ -9701,7 +11177,17 @@
         "R22",
         "SRC-AOUSD-PR"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs",
+          "press-release",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10",
+        "noteKo": "Linux Foundation 보도자료 기준(JDF가 호스팅)."
+      }
     },
     {
       "id": "Q-D4-046",
@@ -9750,7 +11236,14 @@
         "R22",
         "SRC-AOUSD-PR"
       ],
-      "tags": []
+      "tags": [],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
     }
   ]
 }

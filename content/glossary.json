@@ -1,0 +1,2135 @@
+{
+  "schemaVersion": "1.0.0",
+  "policyKo": "핵심 시험 용어는 처음 등장할 때 '한국어(English)' 형태로 병기합니다. 시험은 영어로 출제되므로 영어 원어를 반드시 함께 익히세요. avoidKo에 있는 표기는 사용하지 않습니다.",
+  "terms": [
+    {
+      "id": "G-001",
+      "term": "Stage",
+      "ko": "스테이지",
+      "displayKo": "스테이지(Stage)",
+      "definitionKo": "여러 레이어의 오피니언을 합성한 최종 씬 뷰. UsdStage 객체.",
+      "avoidKo": [
+        "스테이즈"
+      ],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "sourceIds": [
+        "R01",
+        "R21",
+        "SRC-TR-STAGE-SETTING"
+      ]
+    },
+    {
+      "id": "G-002",
+      "term": "Layer",
+      "ko": "레이어",
+      "displayKo": "레이어(Layer)",
+      "definitionKo": "오피니언(opinion)을 저장하는 문서 단위. 보통 USD 파일 하나.",
+      "avoidKo": [],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "sourceIds": [
+        "R01",
+        "R21",
+        "SRC-TR-STAGE-SETTING"
+      ]
+    },
+    {
+      "id": "G-003",
+      "term": "Prim",
+      "ko": "프림",
+      "displayKo": "프림(Prim)",
+      "definitionKo": "씬 계층 구조의 노드. 경로로 식별되며 프로퍼티를 가짐.",
+      "avoidKo": [
+        "프리미티브"
+      ],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "sourceIds": [
+        "R01",
+        "R21",
+        "SRC-TR-STAGE-SETTING"
+      ]
+    },
+    {
+      "id": "G-004",
+      "term": "Property",
+      "ko": "프로퍼티",
+      "displayKo": "프로퍼티(Property)",
+      "definitionKo": "프림의 데이터. 어트리뷰트 또는 릴레이션십.",
+      "avoidKo": [],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "sourceIds": [
+        "R01",
+        "R21",
+        "SRC-TR-STAGE-SETTING"
+      ]
+    },
+    {
+      "id": "G-005",
+      "term": "Opinion",
+      "ko": "오피니언(의견)",
+      "displayKo": "오피니언(의견)(Opinion)",
+      "definitionKo": "레이어에 작성된 값/설정. 여러 오피니언 중 가장 강한 것이 최종 값이 됨.",
+      "avoidKo": [
+        "의견"
+      ],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "sourceIds": [
+        "R01",
+        "R21",
+        "SRC-TR-STAGE-SETTING"
+      ]
+    },
+    {
+      "id": "G-006",
+      "term": "Root layer / Session layer",
+      "ko": "루트 레이어 / 세션 레이어",
+      "displayKo": "루트 레이어 / 세션 레이어(Root layer / Session layer)",
+      "definitionKo": "스테이지를 연 시작 레이어 / 루트보다 강하며 기본적으로 저장되지 않는 임시 레이어.",
+      "avoidKo": [],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "sourceIds": [
+        "R01",
+        "R21",
+        "SRC-TR-STAGE-SETTING"
+      ]
+    },
+    {
+      "id": "G-007",
+      "term": "Attribute",
+      "ko": "어트리뷰트",
+      "displayKo": "어트리뷰트(Attribute)",
+      "definitionKo": "타입이 있는 값을 담는 프로퍼티. 기본값과 타임 샘플을 가질 수 있음.",
+      "avoidKo": [
+        "애트리뷰트",
+        "애트리븃"
+      ],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-02"
+      ],
+      "sourceIds": [
+        "R02",
+        "R03",
+        "R28"
+      ]
+    },
+    {
+      "id": "G-008",
+      "term": "Relationship",
+      "ko": "릴레이션십",
+      "displayKo": "릴레이션십(Relationship)",
+      "definitionKo": "다른 프림/프로퍼티 경로를 가리키는 프로퍼티. 시간에 따라 변하지 않음.",
+      "avoidKo": [
+        "릴레이션쉽"
+      ],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-02"
+      ],
+      "sourceIds": [
+        "R02",
+        "R03",
+        "R28"
+      ]
+    },
+    {
+      "id": "G-009",
+      "term": "Target path",
+      "ko": "타깃 경로",
+      "displayKo": "타깃 경로(Target path)",
+      "definitionKo": "릴레이션십이 가리키는 대상 경로. 컴포지션 시 리맵됨.",
+      "avoidKo": [],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-02"
+      ],
+      "sourceIds": [
+        "R02",
+        "R03",
+        "R28"
+      ]
+    },
+    {
+      "id": "G-010",
+      "term": "Variability (uniform/varying)",
+      "ko": "변형성",
+      "displayKo": "변형성(Variability (uniform/varying))",
+      "definitionKo": "uniform은 시간에 따라 변하지 않는 어트리뷰트임을 선언.",
+      "avoidKo": [],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-02"
+      ],
+      "sourceIds": [
+        "R02",
+        "R03",
+        "R28"
+      ]
+    },
+    {
+      "id": "G-011",
+      "term": "USDA",
+      "ko": "텍스트 USD",
+      "displayKo": "텍스트 USD(USDA)",
+      "definitionKo": "사람이 읽을 수 있는 ASCII 인코딩.",
+      "avoidKo": [],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-03"
+      ],
+      "sourceIds": [
+        "R04",
+        "R33",
+        "SRC-TR-STAGE-SETTING"
+      ]
+    },
+    {
+      "id": "G-012",
+      "term": "USDC (Crate)",
+      "ko": "바이너리 USD",
+      "displayKo": "바이너리 USD(USDC (Crate))",
+      "definitionKo": "압축적이고 빠른 바이너리 인코딩.",
+      "avoidKo": [],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-03"
+      ],
+      "sourceIds": [
+        "R04",
+        "R33",
+        "SRC-TR-STAGE-SETTING"
+      ]
+    },
+    {
+      "id": "G-013",
+      "term": "USDZ",
+      "ko": "USD 패키지",
+      "displayKo": "USD 패키지(USDZ)",
+      "definitionKo": "레이어와 에셋을 묶은 비압축 zip 아카이브. 전달용.",
+      "avoidKo": [],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-03"
+      ],
+      "sourceIds": [
+        "R04",
+        "R33",
+        "SRC-TR-STAGE-SETTING"
+      ]
+    },
+    {
+      "id": "G-014",
+      "term": "usdcat",
+      "ko": "usdcat 도구",
+      "displayKo": "usdcat 도구(usdcat)",
+      "definitionKo": "USD 파일을 출력하거나 다른 포맷으로 변환하는 명령줄 도구.",
+      "avoidKo": [],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-03"
+      ],
+      "sourceIds": [
+        "R04",
+        "R33",
+        "SRC-TR-STAGE-SETTING"
+      ]
+    },
+    {
+      "id": "G-015",
+      "term": "Schema domain",
+      "ko": "스키마 도메인",
+      "displayKo": "스키마 도메인(Schema domain)",
+      "definitionKo": "UsdGeom, UsdShade, UsdLux, UsdSkel, UsdPhysics처럼 영역별로 묶인 스키마 집합.",
+      "avoidKo": [],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-04"
+      ],
+      "sourceIds": [
+        "R21",
+        "R27",
+        "R31"
+      ]
+    },
+    {
+      "id": "G-016",
+      "term": "UsdPhysics",
+      "ko": "USD 물리 스키마",
+      "displayKo": "USD 물리 스키마(UsdPhysics)",
+      "definitionKo": "리지드 바디, 충돌, 질량, 조인트를 기술하는 스키마.",
+      "avoidKo": [],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-04"
+      ],
+      "sourceIds": [
+        "R21",
+        "R27",
+        "R31"
+      ]
+    },
+    {
+      "id": "G-017",
+      "term": "Runtime",
+      "ko": "런타임",
+      "displayKo": "런타임(Runtime)",
+      "definitionKo": "기술된 데이터를 읽어 시뮬레이션/렌더링을 실제로 수행하는 소프트웨어.",
+      "avoidKo": [],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-04"
+      ],
+      "sourceIds": [
+        "R21",
+        "R27",
+        "R31"
+      ]
+    },
+    {
+      "id": "G-018",
+      "term": "IsA (typed) schema",
+      "ko": "타입 스키마",
+      "displayKo": "타입 스키마(IsA (typed) schema)",
+      "definitionKo": "프림의 타입을 정의 (Mesh, Xform 등).",
+      "avoidKo": [],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "sourceIds": [
+        "R05",
+        "R31",
+        "R32"
+      ]
+    },
+    {
+      "id": "G-019",
+      "term": "API schema",
+      "ko": "API 스키마",
+      "displayKo": "API 스키마(API schema)",
+      "definitionKo": "타입을 바꾸지 않고 프로퍼티/동작을 추가하는 스키마.",
+      "avoidKo": [],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "sourceIds": [
+        "R05",
+        "R31",
+        "R32"
+      ]
+    },
+    {
+      "id": "G-020",
+      "term": "apiSchemas",
+      "ko": "apiSchemas 메타데이터",
+      "displayKo": "apiSchemas 메타데이터(apiSchemas)",
+      "definitionKo": "프림에 적용된 API 스키마 목록.",
+      "avoidKo": [],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "sourceIds": [
+        "R05",
+        "R31",
+        "R32"
+      ]
+    },
+    {
+      "id": "G-021",
+      "term": "Fallback value",
+      "ko": "폴백 값",
+      "displayKo": "폴백 값(Fallback value)",
+      "definitionKo": "값이 작성되지 않았을 때 스키마가 제공하는 기본값.",
+      "avoidKo": [],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "sourceIds": [
+        "R05",
+        "R31",
+        "R32"
+      ]
+    },
+    {
+      "id": "G-022",
+      "term": "Default value",
+      "ko": "기본값",
+      "displayKo": "기본값(Default value)",
+      "definitionKo": "시간과 무관한 값. Default 타임코드로 질의.",
+      "avoidKo": [],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-06"
+      ],
+      "sourceIds": [
+        "R06",
+        "R13",
+        "R30"
+      ]
+    },
+    {
+      "id": "G-023",
+      "term": "Time sample",
+      "ko": "타임 샘플",
+      "displayKo": "타임 샘플(Time sample)",
+      "definitionKo": "특정 타임코드에서 작성된 값.",
+      "avoidKo": [
+        "시간 샘플"
+      ],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-06"
+      ],
+      "sourceIds": [
+        "R06",
+        "R13",
+        "R30"
+      ]
+    },
+    {
+      "id": "G-024",
+      "term": "TimeCode",
+      "ko": "타임코드",
+      "displayKo": "타임코드(TimeCode)",
+      "definitionKo": "단위 없는 시간 좌표. timeCodesPerSecond로 초와 연결.",
+      "avoidKo": [],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-06"
+      ],
+      "sourceIds": [
+        "R06",
+        "R13",
+        "R30"
+      ]
+    },
+    {
+      "id": "G-025",
+      "term": "Interpolation (Linear/Held)",
+      "ko": "보간",
+      "displayKo": "보간(Interpolation (Linear/Held))",
+      "definitionKo": "샘플 사이 값을 계산하는 방식.",
+      "avoidKo": [],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-06"
+      ],
+      "sourceIds": [
+        "R06",
+        "R13",
+        "R30"
+      ]
+    },
+    {
+      "id": "G-026",
+      "term": "Metadata",
+      "ko": "메타데이터",
+      "displayKo": "메타데이터(Metadata)",
+      "definitionKo": "레이어/프림/프로퍼티를 설명하는 비시간 데이터.",
+      "avoidKo": [],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-07"
+      ],
+      "sourceIds": [
+        "R07",
+        "R24",
+        "SRC-TR-STAGE-SETTING"
+      ]
+    },
+    {
+      "id": "G-027",
+      "term": "defaultPrim",
+      "ko": "기본 프림",
+      "displayKo": "기본 프림(defaultPrim)",
+      "definitionKo": "프림 경로 없이 레퍼런스될 때 사용될 루트 프림.",
+      "avoidKo": [],
+      "domainIds": [
+        "D1",
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D1-07",
+        "L-D2-04"
+      ],
+      "sourceIds": [
+        "R07",
+        "R24",
+        "SRC-TR-STAGE-SETTING"
+      ]
+    },
+    {
+      "id": "G-028",
+      "term": "kind",
+      "ko": "카인드",
+      "displayKo": "카인드(kind)",
+      "definitionKo": "모델 계층 분류 (component, assembly, group, subcomponent).",
+      "avoidKo": [],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-07"
+      ],
+      "sourceIds": [
+        "R07",
+        "R24",
+        "SRC-TR-STAGE-SETTING"
+      ]
+    },
+    {
+      "id": "G-029",
+      "term": "customData",
+      "ko": "커스텀 데이터",
+      "displayKo": "커스텀 데이터(customData)",
+      "definitionKo": "사용자 정의 키-값 딕셔너리 메타데이터.",
+      "avoidKo": [],
+      "domainIds": [
+        "D1"
+      ],
+      "lessonIds": [
+        "L-D1-07"
+      ],
+      "sourceIds": [
+        "R07",
+        "R24",
+        "SRC-TR-STAGE-SETTING"
+      ]
+    },
+    {
+      "id": "G-030",
+      "term": "Composition arc",
+      "ko": "컴포지션 아크",
+      "displayKo": "컴포지션 아크(Composition arc)",
+      "definitionKo": "다른 소스의 오피니언을 가져오는 연결 (sublayer, reference, payload, variant, inherit, specialize, relocate).",
+      "avoidKo": [],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-01"
+      ],
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R10"
+      ]
+    },
+    {
+      "id": "G-031",
+      "term": "Sublayer",
+      "ko": "서브레이어",
+      "displayKo": "서브레이어(Sublayer)",
+      "definitionKo": "레이어 전체를 레이어 스택에 쌓는 방식.",
+      "avoidKo": [
+        "서브 레이어",
+        "하위 레이어"
+      ],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-01"
+      ],
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R10"
+      ]
+    },
+    {
+      "id": "G-032",
+      "term": "Reference",
+      "ko": "레퍼런스",
+      "displayKo": "레퍼런스(Reference)",
+      "definitionKo": "다른 레이어의 프림을 대상 프림 아래로 합성.",
+      "avoidKo": [
+        "레퍼렌스",
+        "리퍼런스"
+      ],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-01"
+      ],
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R10"
+      ]
+    },
+    {
+      "id": "G-033",
+      "term": "Payload",
+      "ko": "페이로드",
+      "displayKo": "페이로드(Payload)",
+      "definitionKo": "로드 제어가 가능한 레퍼런스.",
+      "avoidKo": [
+        "패이로드",
+        "페이 로드"
+      ],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-01"
+      ],
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R10"
+      ]
+    },
+    {
+      "id": "G-034",
+      "term": "Non-destructive editing",
+      "ko": "비파괴 편집",
+      "displayKo": "비파괴 편집(Non-destructive editing)",
+      "definitionKo": "원본을 수정하지 않고 더 강한 오피니언으로 결과를 바꾸는 방식.",
+      "avoidKo": [],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-01"
+      ],
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R10"
+      ]
+    },
+    {
+      "id": "G-035",
+      "term": "LIVRPS / LIVERPS",
+      "ko": "강도 순서 약어",
+      "displayKo": "강도 순서 약어(LIVRPS / LIVERPS)",
+      "definitionKo": "Local, Inherits, VariantSets, (Relocates), References, Payloads, Specializes.",
+      "avoidKo": [],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-02"
+      ],
+      "sourceIds": [
+        "R12",
+        "R13",
+        "SRC-TR-ARCS"
+      ]
+    },
+    {
+      "id": "G-036",
+      "term": "Layer stack",
+      "ko": "레이어 스택",
+      "displayKo": "레이어 스택(Layer stack)",
+      "definitionKo": "루트 레이어와 그 서브레이어(재귀), 세션 레이어로 구성된 순서 있는 레이어 목록.",
+      "avoidKo": [],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-02"
+      ],
+      "sourceIds": [
+        "R12",
+        "R13",
+        "SRC-TR-ARCS"
+      ]
+    },
+    {
+      "id": "G-037",
+      "term": "Local opinion",
+      "ko": "로컬 오피니언",
+      "displayKo": "로컬 오피니언(Local opinion)",
+      "definitionKo": "현재 레이어 스택에 직접 작성된 오피니언.",
+      "avoidKo": [],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-02"
+      ],
+      "sourceIds": [
+        "R12",
+        "R13",
+        "SRC-TR-ARCS"
+      ]
+    },
+    {
+      "id": "G-038",
+      "term": "Strongest opinion wins",
+      "ko": "가장 강한 오피니언 우선",
+      "displayKo": "가장 강한 오피니언 우선(Strongest opinion wins)",
+      "definitionKo": "값 해석 시 가장 강한 오피니언이 최종 값이 됨.",
+      "avoidKo": [],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-02"
+      ],
+      "sourceIds": [
+        "R12",
+        "R13",
+        "SRC-TR-ARCS"
+      ]
+    },
+    {
+      "id": "G-039",
+      "term": "Inherits",
+      "ko": "인헤릿",
+      "displayKo": "인헤릿(Inherits)",
+      "definitionKo": "클래스 프림의 오피니언을 상속받아 여러 프림에 전파하는 아크.",
+      "avoidKo": [
+        "상속"
+      ],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R10"
+      ]
+    },
+    {
+      "id": "G-040",
+      "term": "Specializes",
+      "ko": "스페셜라이즈",
+      "displayKo": "스페셜라이즈(Specializes)",
+      "definitionKo": "가장 약한 강도로 기본 오피니언을 제공하는 아크.",
+      "avoidKo": [
+        "특수화"
+      ],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R10"
+      ]
+    },
+    {
+      "id": "G-041",
+      "term": "Class prim",
+      "ko": "클래스 프림",
+      "displayKo": "클래스 프림(Class prim)",
+      "definitionKo": "class 지정자로 정의된, 직접 렌더되지 않는 공유 오피니언용 프림.",
+      "avoidKo": [],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R10"
+      ]
+    },
+    {
+      "id": "G-042",
+      "term": "Load policy",
+      "ko": "로드 정책",
+      "displayKo": "로드 정책(Load policy)",
+      "definitionKo": "스테이지를 열 때 페이로드 로드 여부 (LoadAll / LoadNone).",
+      "avoidKo": [],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "sourceIds": [
+        "R09",
+        "R10",
+        "SRC-TR-ARCS"
+      ]
+    },
+    {
+      "id": "G-043",
+      "term": "Working set",
+      "ko": "작업 집합",
+      "displayKo": "작업 집합(Working set)",
+      "definitionKo": "현재 로드되어 메모리에 있는 씬 데이터 범위.",
+      "avoidKo": [],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "sourceIds": [
+        "R09",
+        "R10",
+        "SRC-TR-ARCS"
+      ]
+    },
+    {
+      "id": "G-044",
+      "term": "Internal reference",
+      "ko": "내부 레퍼런스",
+      "displayKo": "내부 레퍼런스(Internal reference)",
+      "definitionKo": "같은 레이어 스택 안의 프림을 레퍼런스하는 것.",
+      "avoidKo": [],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "sourceIds": [
+        "R09",
+        "R10",
+        "SRC-TR-ARCS"
+      ]
+    },
+    {
+      "id": "G-045",
+      "term": "over",
+      "ko": "오버 지정자",
+      "displayKo": "오버 지정자(over)",
+      "definitionKo": "프림을 새로 정의하지 않고 기존 프림에 오피니언만 덧붙이는 지정자.",
+      "avoidKo": [],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-05"
+      ],
+      "sourceIds": [
+        "R14",
+        "SRC-TR-COMP-BASICS"
+      ]
+    },
+    {
+      "id": "G-046",
+      "term": "Edit target",
+      "ko": "편집 대상",
+      "displayKo": "편집 대상(Edit target)",
+      "definitionKo": "스테이지에서 작성한 오피니언이 기록될 레이어.",
+      "avoidKo": [],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-05"
+      ],
+      "sourceIds": [
+        "R14",
+        "SRC-TR-COMP-BASICS"
+      ]
+    },
+    {
+      "id": "G-047",
+      "term": "Sparse override",
+      "ko": "희소 오버라이드",
+      "displayKo": "희소 오버라이드(Sparse override)",
+      "definitionKo": "필요한 값만 덮어쓰는 최소한의 오피니언.",
+      "avoidKo": [],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-05"
+      ],
+      "sourceIds": [
+        "R14",
+        "SRC-TR-COMP-BASICS"
+      ]
+    },
+    {
+      "id": "G-048",
+      "term": "Ownership",
+      "ko": "소유권",
+      "displayKo": "소유권(Ownership)",
+      "definitionKo": "어떤 팀이 어떤 레이어/경로를 책임지는지에 대한 규칙.",
+      "avoidKo": [],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-05"
+      ],
+      "sourceIds": [
+        "R14",
+        "SRC-TR-COMP-BASICS"
+      ]
+    },
+    {
+      "id": "G-049",
+      "term": "Variant set",
+      "ko": "배리언트 세트",
+      "displayKo": "배리언트 세트(Variant set)",
+      "definitionKo": "프림의 이름 있는 대안 그룹.",
+      "avoidKo": [
+        "베리언트 세트",
+        "배리언트 셋",
+        "변형 세트"
+      ],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-06"
+      ],
+      "sourceIds": [
+        "R11",
+        "R29",
+        "SRC-TR-ARCS"
+      ]
+    },
+    {
+      "id": "G-050",
+      "term": "Variant",
+      "ko": "배리언트",
+      "displayKo": "배리언트(Variant)",
+      "definitionKo": "배리언트 세트 안의 대안 하나.",
+      "avoidKo": [
+        "베리언트",
+        "베리안트",
+        "바리안트"
+      ],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-06"
+      ],
+      "sourceIds": [
+        "R11",
+        "R29",
+        "SRC-TR-ARCS"
+      ]
+    },
+    {
+      "id": "G-051",
+      "term": "Variant selection",
+      "ko": "배리언트 선택",
+      "displayKo": "배리언트 선택(Variant selection)",
+      "definitionKo": "세트에서 현재 활성화된 배리언트를 지정하는 메타데이터 오피니언.",
+      "avoidKo": [],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-06"
+      ],
+      "sourceIds": [
+        "R11",
+        "R29",
+        "SRC-TR-ARCS"
+      ]
+    },
+    {
+      "id": "G-052",
+      "term": "Variant edit context",
+      "ko": "배리언트 편집 컨텍스트",
+      "displayKo": "배리언트 편집 컨텍스트(Variant edit context)",
+      "definitionKo": "Python에서 특정 배리언트 안에 오피니언을 작성하도록 하는 컨텍스트.",
+      "avoidKo": [],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-06"
+      ],
+      "sourceIds": [
+        "R11",
+        "R29",
+        "SRC-TR-ARCS"
+      ]
+    },
+    {
+      "id": "G-053",
+      "term": "Prim stack / Property stack",
+      "ko": "프림 스택 / 프로퍼티 스택",
+      "displayKo": "프림 스택 / 프로퍼티 스택(Prim stack / Property stack)",
+      "definitionKo": "해당 프림·프로퍼티에 기여하는 스펙 목록(강한 순).",
+      "avoidKo": [],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-07"
+      ],
+      "sourceIds": [
+        "R13",
+        "R12",
+        "SRC-TR-COMP-BASICS"
+      ]
+    },
+    {
+      "id": "G-054",
+      "term": "Resolve info",
+      "ko": "해석 정보",
+      "displayKo": "해석 정보(Resolve info)",
+      "definitionKo": "어트리뷰트 값이 기본값/타임 샘플/폴백 중 어디서 왔는지 알려주는 정보.",
+      "avoidKo": [],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-07"
+      ],
+      "sourceIds": [
+        "R13",
+        "R12",
+        "SRC-TR-COMP-BASICS"
+      ]
+    },
+    {
+      "id": "G-055",
+      "term": "active",
+      "ko": "활성 메타데이터",
+      "displayKo": "활성 메타데이터(active)",
+      "definitionKo": "false이면 프림과 하위 계층이 합성 결과에서 비활성화됨.",
+      "avoidKo": [],
+      "domainIds": [
+        "D2"
+      ],
+      "lessonIds": [
+        "L-D2-07"
+      ],
+      "sourceIds": [
+        "R13",
+        "R12",
+        "SRC-TR-COMP-BASICS"
+      ]
+    },
+    {
+      "id": "G-056",
+      "term": "Workstream",
+      "ko": "워크스트림",
+      "displayKo": "워크스트림(Workstream)",
+      "definitionKo": "한 팀/역할이 책임지는 작업 흐름.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-01"
+      ],
+      "sourceIds": [
+        "R14",
+        "SRC-TR-ASSET-STRUCTURE"
+      ]
+    },
+    {
+      "id": "G-057",
+      "term": "Department layer",
+      "ko": "부서 레이어",
+      "displayKo": "부서 레이어(Department layer)",
+      "definitionKo": "워크스트림별로 분리한 서브레이어.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-01"
+      ],
+      "sourceIds": [
+        "R14",
+        "SRC-TR-ASSET-STRUCTURE"
+      ]
+    },
+    {
+      "id": "G-058",
+      "term": "Publish",
+      "ko": "퍼블리시",
+      "displayKo": "퍼블리시(Publish)",
+      "definitionKo": "다른 팀이 사용하도록 결과물을 공개·확정하는 행위.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-01"
+      ],
+      "sourceIds": [
+        "R14",
+        "SRC-TR-ASSET-STRUCTURE"
+      ]
+    },
+    {
+      "id": "G-059",
+      "term": "Producer / Consumer",
+      "ko": "생산자 / 소비자",
+      "displayKo": "생산자 / 소비자(Producer / Consumer)",
+      "definitionKo": "데이터를 만들어 내보내는 쪽 / 받아서 사용하는 쪽.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-02"
+      ],
+      "sourceIds": [
+        "R16",
+        "SRC-TR-DATA-EXCHANGE"
+      ]
+    },
+    {
+      "id": "G-060",
+      "term": "Publication boundary",
+      "ko": "퍼블리시 경계",
+      "displayKo": "퍼블리시 경계(Publication boundary)",
+      "definitionKo": "산출물이 확정되어 다음 단계로 넘어가는 지점.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-02"
+      ],
+      "sourceIds": [
+        "R16",
+        "SRC-TR-DATA-EXCHANGE"
+      ]
+    },
+    {
+      "id": "G-061",
+      "term": "Data flow vs composition",
+      "ko": "데이터 흐름 vs 컴포지션",
+      "displayKo": "데이터 흐름 vs 컴포지션(Data flow vs composition)",
+      "definitionKo": "전달 관계와 레이어 합성 관계는 별개.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-02"
+      ],
+      "sourceIds": [
+        "R16",
+        "SRC-TR-DATA-EXCHANGE"
+      ]
+    },
+    {
+      "id": "G-062",
+      "term": "Asset interface",
+      "ko": "에셋 인터페이스",
+      "displayKo": "에셋 인터페이스(Asset interface)",
+      "definitionKo": "하위 사용자가 의존하는 공개 구조(루트 프림, 공개 경로, 프로퍼티).",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-03"
+      ],
+      "sourceIds": [
+        "R15",
+        "SRC-TR-ASSET-STRUCTURE"
+      ]
+    },
+    {
+      "id": "G-063",
+      "term": "Prim path",
+      "ko": "프림 경로",
+      "displayKo": "프림 경로(Prim path)",
+      "definitionKo": "/A/B/C 형식의 프림 주소. 오버라이드의 키.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-03"
+      ],
+      "sourceIds": [
+        "R15",
+        "SRC-TR-ASSET-STRUCTURE"
+      ]
+    },
+    {
+      "id": "G-064",
+      "term": "Release identifier",
+      "ko": "릴리스 식별자",
+      "displayKo": "릴리스 식별자(Release identifier)",
+      "definitionKo": "에셋의 특정 버전을 가리키는 값.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-03"
+      ],
+      "sourceIds": [
+        "R15",
+        "SRC-TR-ASSET-STRUCTURE"
+      ]
+    },
+    {
+      "id": "G-065",
+      "term": "Pinned version",
+      "ko": "고정 버전",
+      "displayKo": "고정 버전(Pinned version)",
+      "definitionKo": "특정 릴리스를 명시적으로 가리키는 참조.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-04"
+      ],
+      "sourceIds": [
+        "R14",
+        "R15",
+        "SRC-TR-ASSET-STRUCTURE"
+      ]
+    },
+    {
+      "id": "G-066",
+      "term": "Floating reference",
+      "ko": "유동 참조",
+      "displayKo": "유동 참조(Floating reference)",
+      "definitionKo": "latest처럼 시간이 지나면 다른 내용을 가리키는 참조.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-04"
+      ],
+      "sourceIds": [
+        "R14",
+        "R15",
+        "SRC-TR-ASSET-STRUCTURE"
+      ]
+    },
+    {
+      "id": "G-067",
+      "term": "Manifest",
+      "ko": "매니페스트",
+      "displayKo": "매니페스트(Manifest)",
+      "definitionKo": "결과물에 사용된 의존성과 버전 목록.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-04"
+      ],
+      "sourceIds": [
+        "R14",
+        "R15",
+        "SRC-TR-ASSET-STRUCTURE"
+      ]
+    },
+    {
+      "id": "G-068",
+      "term": "Asset resolver (Ar)",
+      "ko": "에셋 해석기",
+      "displayKo": "에셋 해석기(Asset resolver (Ar))",
+      "definitionKo": "에셋 경로를 실제 리소스 위치로 변환하는 OpenUSD 플러그인 계층.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-04"
+      ],
+      "sourceIds": [
+        "R14",
+        "R15",
+        "SRC-TR-ASSET-STRUCTURE"
+      ]
+    },
+    {
+      "id": "G-069",
+      "term": "Custom property",
+      "ko": "커스텀 프로퍼티",
+      "displayKo": "커스텀 프로퍼티(Custom property)",
+      "definitionKo": "스키마에 정의되지 않은 사용자 프로퍼티. USDA에서 custom 키워드로 표시됨.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-05"
+      ],
+      "sourceIds": [
+        "R05",
+        "R20",
+        "SRC-TR-BLUEPRINTS"
+      ]
+    },
+    {
+      "id": "G-070",
+      "term": "Namespace",
+      "ko": "네임스페이스",
+      "displayKo": "네임스페이스(Namespace)",
+      "definitionKo": "sss:maxPayloadKg처럼 콜론으로 구분한 접두사. 이름 충돌 방지.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-05"
+      ],
+      "sourceIds": [
+        "R05",
+        "R20",
+        "SRC-TR-BLUEPRINTS"
+      ]
+    },
+    {
+      "id": "G-071",
+      "term": "Custom schema",
+      "ko": "커스텀 스키마",
+      "displayKo": "커스텀 스키마(Custom schema)",
+      "definitionKo": "사용자가 정의한 타입/API 스키마.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-05"
+      ],
+      "sourceIds": [
+        "R05",
+        "R20",
+        "SRC-TR-BLUEPRINTS"
+      ]
+    },
+    {
+      "id": "G-072",
+      "term": "Codeless schema",
+      "ko": "코드리스 스키마",
+      "displayKo": "코드리스 스키마(Codeless schema)",
+      "definitionKo": "컴파일된 C++ 클래스 없이 정의 데이터만으로 등록되는 스키마.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-05"
+      ],
+      "sourceIds": [
+        "R05",
+        "R20",
+        "SRC-TR-BLUEPRINTS"
+      ]
+    },
+    {
+      "id": "G-073",
+      "term": "Handoff",
+      "ko": "핸드오프",
+      "displayKo": "핸드오프(Handoff)",
+      "definitionKo": "결과물이 다음 단계/팀으로 넘어가는 지점.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-06"
+      ],
+      "sourceIds": [
+        "R15",
+        "R16",
+        "SRC-TR-DATA-EXCHANGE"
+      ]
+    },
+    {
+      "id": "G-074",
+      "term": "Dependency",
+      "ko": "의존성",
+      "displayKo": "의존성(Dependency)",
+      "definitionKo": "작업 결과가 올바르기 위해 필요한 입력과 가정.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-06"
+      ],
+      "sourceIds": [
+        "R15",
+        "R16",
+        "SRC-TR-DATA-EXCHANGE"
+      ]
+    },
+    {
+      "id": "G-075",
+      "term": "Topology change",
+      "ko": "토폴로지 변경",
+      "displayKo": "토폴로지 변경(Topology change)",
+      "definitionKo": "메시의 정점/면 구조 변경. 하위 작업 무효화 가능.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-06"
+      ],
+      "sourceIds": [
+        "R15",
+        "R16",
+        "SRC-TR-DATA-EXCHANGE"
+      ]
+    },
+    {
+      "id": "G-076",
+      "term": "Asset guideline",
+      "ko": "에셋 가이드라인",
+      "displayKo": "에셋 가이드라인(Asset guideline)",
+      "definitionKo": "에셋 제작·납품 규칙을 정의한 계약.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-07"
+      ],
+      "sourceIds": [
+        "R15",
+        "R17",
+        "R24"
+      ]
+    },
+    {
+      "id": "G-077",
+      "term": "metersPerUnit / upAxis",
+      "ko": "단위 / 업 축",
+      "displayKo": "단위 / 업 축(metersPerUnit / upAxis)",
+      "definitionKo": "장면 단위와 위쪽 축을 정의하는 레이어 메타데이터.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-07"
+      ],
+      "sourceIds": [
+        "R15",
+        "R17",
+        "R24"
+      ]
+    },
+    {
+      "id": "G-078",
+      "term": "usdchecker",
+      "ko": "usdchecker",
+      "displayKo": "usdchecker",
+      "definitionKo": "USD 에셋 규칙 준수를 검사하는 명령줄 도구.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-07"
+      ],
+      "sourceIds": [
+        "R15",
+        "R17",
+        "R24"
+      ]
+    },
+    {
+      "id": "G-079",
+      "term": "Clean environment",
+      "ko": "깨끗한 환경",
+      "displayKo": "깨끗한 환경(Clean environment)",
+      "definitionKo": "작성자 고유 경로·설정이 없는 테스트 환경.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-07"
+      ],
+      "sourceIds": [
+        "R15",
+        "R17",
+        "R24"
+      ]
+    },
+    {
+      "id": "G-080",
+      "term": "Bottleneck",
+      "ko": "병목",
+      "displayKo": "병목(Bottleneck)",
+      "definitionKo": "전체 성능/일정을 제한하는 가장 느린 지점.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-08"
+      ],
+      "sourceIds": [
+        "R10",
+        "R19",
+        "R26"
+      ]
+    },
+    {
+      "id": "G-081",
+      "term": "Population mask",
+      "ko": "포퓰레이션 마스크",
+      "displayKo": "포퓰레이션 마스크(Population mask)",
+      "definitionKo": "스테이지에 구성할 프림 경로 범위를 제한하는 기능.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-08"
+      ],
+      "sourceIds": [
+        "R10",
+        "R19",
+        "R26"
+      ]
+    },
+    {
+      "id": "G-082",
+      "term": "Point instancing",
+      "ko": "포인트 인스턴싱",
+      "displayKo": "포인트 인스턴싱(Point instancing)",
+      "definitionKo": "UsdGeomPointInstancer로 대량의 복제를 배열 데이터로 표현.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-08"
+      ],
+      "sourceIds": [
+        "R10",
+        "R19",
+        "R26"
+      ]
+    },
+    {
+      "id": "G-083",
+      "term": "Representative scene",
+      "ko": "대표 씬",
+      "displayKo": "대표 씬(Representative scene)",
+      "definitionKo": "실제 사용 규모와 특성을 반영한 측정용 씬.",
+      "avoidKo": [],
+      "domainIds": [
+        "D3"
+      ],
+      "lessonIds": [
+        "L-D3-08"
+      ],
+      "sourceIds": [
+        "R10",
+        "R19",
+        "R26"
+      ]
+    },
+    {
+      "id": "G-084",
+      "term": "Stakeholder",
+      "ko": "이해관계자",
+      "displayKo": "이해관계자(Stakeholder)",
+      "definitionKo": "도입에 영향을 받거나 결정하는 사람/조직.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-01"
+      ],
+      "sourceIds": [
+        "R21",
+        "SRC-TR-WHAT-OPENUSD"
+      ]
+    },
+    {
+      "id": "G-085",
+      "term": "Outcome vs activity",
+      "ko": "결과 vs 활동",
+      "displayKo": "결과 vs 활동(Outcome vs activity)",
+      "definitionKo": "개선된 지표(결과)와 수행한 작업량(활동)의 구분.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-01"
+      ],
+      "sourceIds": [
+        "R21",
+        "SRC-TR-WHAT-OPENUSD"
+      ]
+    },
+    {
+      "id": "G-086",
+      "term": "Pilot",
+      "ko": "파일럿",
+      "displayKo": "파일럿(Pilot)",
+      "definitionKo": "작은 범위에서 가설을 검증하는 시범 프로젝트.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-01"
+      ],
+      "sourceIds": [
+        "R21",
+        "SRC-TR-WHAT-OPENUSD"
+      ]
+    },
+    {
+      "id": "G-087",
+      "term": "Hydra",
+      "ko": "하이드라",
+      "displayKo": "하이드라(Hydra)",
+      "definitionKo": "씬 데이터와 렌더러를 분리하는 OpenUSD 렌더링 프레임워크.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-02"
+      ],
+      "sourceIds": [
+        "R18"
+      ]
+    },
+    {
+      "id": "G-088",
+      "term": "Render delegate",
+      "ko": "렌더 델리게이트",
+      "displayKo": "렌더 델리게이트(Render delegate)",
+      "definitionKo": "Hydra의 렌더러 측 구현.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-02"
+      ],
+      "sourceIds": [
+        "R18"
+      ]
+    },
+    {
+      "id": "G-089",
+      "term": "HdStorm (Storm)",
+      "ko": "스톰",
+      "displayKo": "스톰(HdStorm (Storm))",
+      "definitionKo": "OpenUSD에 포함된 실시간 OpenGL/Metal/Vulkan 렌더 델리게이트.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-02"
+      ],
+      "sourceIds": [
+        "R18"
+      ]
+    },
+    {
+      "id": "G-090",
+      "term": "Scene delegate / Render index",
+      "ko": "씬 델리게이트 / 렌더 인덱스",
+      "displayKo": "씬 델리게이트 / 렌더 인덱스(Scene delegate / Render index)",
+      "definitionKo": "씬 정보를 제공하는 쪽 / 변경을 추적하고 씬을 관리하는 Hydra 내부 구조.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-02"
+      ],
+      "sourceIds": [
+        "R18"
+      ]
+    },
+    {
+      "id": "G-091",
+      "term": "UsdImaging",
+      "ko": "UsdImaging",
+      "displayKo": "UsdImaging",
+      "definitionKo": "USD 스테이지를 Hydra에 공급하는 계층.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-02"
+      ],
+      "sourceIds": [
+        "R18"
+      ]
+    },
+    {
+      "id": "G-092",
+      "term": "Color management",
+      "ko": "컬러 매니지먼트",
+      "displayKo": "컬러 매니지먼트(Color management)",
+      "definitionKo": "색 공간과 디스플레이 변환을 일관되게 관리하는 것.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-03"
+      ],
+      "sourceIds": [
+        "R18"
+      ]
+    },
+    {
+      "id": "G-093",
+      "term": "Review layer",
+      "ko": "리뷰 레이어",
+      "displayKo": "리뷰 레이어(Review layer)",
+      "definitionKo": "리뷰용 카메라·조명·선택 상태를 담은 레이어.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-03"
+      ],
+      "sourceIds": [
+        "R18"
+      ]
+    },
+    {
+      "id": "G-094",
+      "term": "Rendering contract",
+      "ko": "렌더링 계약",
+      "displayKo": "렌더링 계약(Rendering contract)",
+      "definitionKo": "비교 가능한 이미지를 위해 합의된 렌더링 조건 전체.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-03"
+      ],
+      "sourceIds": [
+        "R18"
+      ]
+    },
+    {
+      "id": "G-095",
+      "term": "Acceptance plan",
+      "ko": "수용 계획",
+      "displayKo": "수용 계획(Acceptance plan)",
+      "definitionKo": "기능별 테스트와 통과 기준을 정의한 검증 계획.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-04"
+      ],
+      "sourceIds": [
+        "R16",
+        "R17",
+        "R29"
+      ]
+    },
+    {
+      "id": "G-096",
+      "term": "Flatten",
+      "ko": "평탄화",
+      "displayKo": "평탄화(Flatten)",
+      "definitionKo": "합성 결과를 아크 없는 단일 레이어로 굽는 것.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-04"
+      ],
+      "sourceIds": [
+        "R16",
+        "R17",
+        "R29"
+      ]
+    },
+    {
+      "id": "G-097",
+      "term": "Round trip",
+      "ko": "왕복 변환",
+      "displayKo": "왕복 변환(Round trip)",
+      "definitionKo": "가져온 뒤 다시 내보낼 때 데이터가 보존되는지 여부.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-04"
+      ],
+      "sourceIds": [
+        "R16",
+        "R17",
+        "R29"
+      ]
+    },
+    {
+      "id": "G-098",
+      "term": "Pass-through",
+      "ko": "통과 보존",
+      "displayKo": "통과 보존(Pass-through)",
+      "definitionKo": "툴이 해석하지 않는 데이터를 손대지 않고 유지하는 것.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-04"
+      ],
+      "sourceIds": [
+        "R16",
+        "R17",
+        "R29"
+      ]
+    },
+    {
+      "id": "G-099",
+      "term": "Conceptual data mapping",
+      "ko": "개념 데이터 매핑",
+      "displayKo": "개념 데이터 매핑(Conceptual data mapping)",
+      "definitionKo": "원본 툴 개념을 USD 개념에 대응시키는 설계.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-05"
+      ],
+      "sourceIds": [
+        "R16",
+        "R24",
+        "R25"
+      ]
+    },
+    {
+      "id": "G-100",
+      "term": "Two-phase exchange",
+      "ko": "2단계 교환",
+      "displayKo": "2단계 교환(Two-phase exchange)",
+      "definitionKo": "충실한 추출 후 소비자별 변환을 적용하는 패턴.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-05"
+      ],
+      "sourceIds": [
+        "R16",
+        "R24",
+        "R25"
+      ]
+    },
+    {
+      "id": "G-101",
+      "term": "File format plugin",
+      "ko": "파일 포맷 플러그인",
+      "displayKo": "파일 포맷 플러그인(File format plugin)",
+      "definitionKo": "다른 포맷을 USD 레이어로 읽고 쓸 수 있게 하는 Sdf 플러그인.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-05"
+      ],
+      "sourceIds": [
+        "R16",
+        "R24",
+        "R25"
+      ]
+    },
+    {
+      "id": "G-102",
+      "term": "Acceptance criteria",
+      "ko": "수용 기준",
+      "displayKo": "수용 기준(Acceptance criteria)",
+      "definitionKo": "소비자별로 반드시 보존되어야 할 데이터와 허용 오차.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-05"
+      ],
+      "sourceIds": [
+        "R16",
+        "R24",
+        "R25"
+      ]
+    },
+    {
+      "id": "G-103",
+      "term": "Scenegraph instancing",
+      "ko": "씬그래프 인스턴싱",
+      "displayKo": "씬그래프 인스턴싱(Scenegraph instancing)",
+      "definitionKo": "instanceable 프림들이 프로토타입을 공유하는 방식.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-06"
+      ],
+      "sourceIds": [
+        "R10",
+        "R19",
+        "R26"
+      ]
+    },
+    {
+      "id": "G-104",
+      "term": "Prototype",
+      "ko": "프로토타입",
+      "displayKo": "프로토타입(Prototype)",
+      "definitionKo": "인스턴스들이 공유하는 합성된 하위 구조.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-06"
+      ],
+      "sourceIds": [
+        "R10",
+        "R19",
+        "R26"
+      ]
+    },
+    {
+      "id": "G-105",
+      "term": "Instance proxy",
+      "ko": "인스턴스 프록시",
+      "displayKo": "인스턴스 프록시(Instance proxy)",
+      "definitionKo": "인스턴스 아래 자식 프림의 읽기 전용 표현.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-06"
+      ],
+      "sourceIds": [
+        "R10",
+        "R19",
+        "R26"
+      ]
+    },
+    {
+      "id": "G-106",
+      "term": "PointInstancer",
+      "ko": "포인트 인스턴서",
+      "displayKo": "포인트 인스턴서(PointInstancer)",
+      "definitionKo": "배열 데이터로 대량 복제를 표현하는 UsdGeom 스키마.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-06"
+      ],
+      "sourceIds": [
+        "R10",
+        "R19",
+        "R26"
+      ]
+    },
+    {
+      "id": "G-107",
+      "term": "Adoption case",
+      "ko": "도입 사례",
+      "displayKo": "도입 사례(Adoption case)",
+      "definitionKo": "문제·변경·기대 결과·비용·증거·대안을 담은 제안.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-07"
+      ],
+      "sourceIds": [
+        "R21",
+        "SRC-TR-WHAT-OPENUSD"
+      ]
+    },
+    {
+      "id": "G-108",
+      "term": "Baseline",
+      "ko": "기준값",
+      "displayKo": "기준값(Baseline)",
+      "definitionKo": "변경 전 측정한 현재 수준.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-07"
+      ],
+      "sourceIds": [
+        "R21",
+        "SRC-TR-WHAT-OPENUSD"
+      ]
+    },
+    {
+      "id": "G-109",
+      "term": "Fallback plan",
+      "ko": "대안 계획",
+      "displayKo": "대안 계획(Fallback plan)",
+      "definitionKo": "실패 시 되돌리거나 축소하는 계획.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-07"
+      ],
+      "sourceIds": [
+        "R21",
+        "SRC-TR-WHAT-OPENUSD"
+      ]
+    },
+    {
+      "id": "G-110",
+      "term": "AOUSD",
+      "ko": "OpenUSD 얼라이언스",
+      "displayKo": "OpenUSD 얼라이언스(AOUSD)",
+      "definitionKo": "OpenUSD 표준화와 상호운용성을 추진하는 산업 단체 (2023년 설립).",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-08"
+      ],
+      "sourceIds": [
+        "R22",
+        "SRC-AOUSD-PR",
+        "R21"
+      ]
+    },
+    {
+      "id": "G-111",
+      "term": "Joint Development Foundation",
+      "ko": "공동 개발 재단",
+      "displayKo": "공동 개발 재단(Joint Development Foundation)",
+      "definitionKo": "AOUSD가 속한 리눅스 재단 계열 조직.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-08"
+      ],
+      "sourceIds": [
+        "R22",
+        "SRC-AOUSD-PR",
+        "R21"
+      ]
+    },
+    {
+      "id": "G-112",
+      "term": "Specification",
+      "ko": "사양",
+      "displayKo": "사양(Specification)",
+      "definitionKo": "구현과 무관하게 동작을 정의하는 표준 문서.",
+      "avoidKo": [],
+      "domainIds": [
+        "D4"
+      ],
+      "lessonIds": [
+        "L-D4-08"
+      ],
+      "sourceIds": [
+        "R22",
+        "SRC-AOUSD-PR",
+        "R21"
+      ]
+    }
+  ]
+}

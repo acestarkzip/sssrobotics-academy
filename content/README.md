@@ -7,10 +7,14 @@ Course content for the first Academy track: preparation for the **NVIDIA-Certifi
 | File | Contents |
 |---|---|
 | `curriculum.json` | Exam facts, 4 domains with weights, 30 objectives, 10 modules (learning order + prerequisites), scheduling hints, mock-exam config |
-| `lessons.json` | 30 lessons (one per official objective): English concepts, Korean explanations, key terms, 53 code examples, robotics use cases, common mistakes |
-| `questions.json` | 200 original multiple-choice questions (English) with a Korean explanation for the answer **and for every option** |
+| `lessons.json` | 30 lessons (one per official objective): English concepts, Korean explanations, key terms, 53 code examples, robotics use cases, common mistakes, Korean key-point summaries, confusing-term comparisons, exam phrases |
+| `questions.json` | 200 original multiple-choice questions (English + Korean translation `stemKo` / `options[].textKo`) with a Korean explanation for the answer **and for every option**, plus a per-question `review` record |
 | `sources.json` | 49 official reference URLs (NVIDIA exam page, Learn OpenUSD, openusd.org, AOUSD) |
-| `tools/validate_content.py` | Validation script (standard library only) |
+| `glossary.json` | 112 exam terms: English term, standard Korean form, definition, spellings to avoid, linked lessons/sources |
+| `CONTENT_REVIEW.md` | Quality review report (round 2): changed questions with before/after, verification methods, limitations |
+| `tools/validate_content.py` | Data integrity + Korean coverage validator (standard library only) |
+| `tools/run_code_examples.py` | Runs every Python example and parses every USDA example (needs `usd-core`) |
+| `tools/verify_usd_behaviors.py` | Reproduces the USD behaviours that 49 answers depend on (needs `usd-core`) |
 
 ## Exam scope used (verified 2026-12-10)
 
@@ -31,7 +35,9 @@ Course content for the first Academy track: preparation for the **NVIDIA-Certifi
 
 Correct answers are spread evenly over A–D (50/51/50/49).
 
-## Schema (v1.0.0)
+## Schema (lessons/questions v1.1.0, others v1.0.0)
+
+v1.1.0 only **adds** fields (`summaryKo`, `confusingTermsKo`, `examPhrasesKo` on lessons; `stemKo`, `options[].textKo`, `review` on questions). Every v1.0.0 field and ID is unchanged, so an app that reads v1.0.0 keeps working.
 
 All files have a top-level `schemaVersion`. IDs are stable; the app should store progress by ID.
 
@@ -61,6 +67,9 @@ All files have a top-level `schemaVersion`. IDs are stable; the app should store
   "codeExamples": [{ "id": "CX-D2-04-a", "language": "python|usda|shell|text", "title": "...", "code": "...", "explanationKo": "..." }],
   "roboticsUseCaseKo": { "title": "...", "description": "..." },
   "commonMistakesKo": ["..."],
+  "summaryKo": ["한국어 핵심 요약 (4개 내외)"],
+  "confusingTermsKo": [{ "terms": ["Reference", "Payload"], "differenceKo": "..." }],
+  "examPhrasesKo": [{ "en": "strongest opinion wins", "ko": "가장 강한 오피니언이 이긴다" }],
   "sourceIds": ["R09", "R10"],
   "questionIds": ["Q-D2-022", "..."]
 }
@@ -73,16 +82,18 @@ All files have a top-level `schemaVersion`. IDs are stable; the app should store
   "id": "Q-D2-031", "domainId": "D2", "objectiveId": "2.4", "lessonIds": ["L-D2-04"],
   "difficulty": "Advanced", "type": "single-choice",
   "stem": "English question",
+  "stemKo": "한국어 문제 (핵심 용어는 '레이어(Layer)'처럼 영어 병기)",
   "code": { "language": "python", "source": "..." },      // optional
   "options": [
-    { "id": "A", "text": "...", "correct": false, "explanationKo": "why this option is wrong" },
+    { "id": "A", "text": "...", "textKo": "한국어 선택지 (코드만 있는 선택지는 원문 그대로)", "correct": false, "explanationKo": "why this option is wrong" },
     { "id": "B", "text": "...", "correct": true,  "explanationKo": "why this option is right" }
     // always exactly 4 options A-D, exactly one correct
   ],
   "answer": "B",
   "explanationKo": "overall takeaway",
   "sourceIds": ["R10"],
-  "tags": []
+  "tags": [],
+  "review": { "status": "code-verified | doc-verified | guide-aligned", "methods": ["usd-core-26.11-execution", "official-docs"], "reviewedOn": "2026-12-10", "noteKo": "optional limitation note" }
 }
 ```
 
@@ -91,6 +102,10 @@ Options are already shuffled (answer letters are balanced). If the app shuffles 
 ### `curriculum.json`
 
 `exam` (facts + `verifiedAt`), `domains[].objectives[]` (with `lessonIds` and `targetQuestionCount`), `modules[]` (`order`, `lessonIds`, `prerequisiteModuleIds`, `estimatedMinutes`), `supplementalTopics` (S1–S3 from the study guide), `scheduling` (per-lesson minutes; no fixed duration), `mockExam` (55 questions / 60 min, per-domain counts), `difficultyLevels`.
+
+### `glossary.json`
+
+`{ policyKo, terms: [{ id: "G-001", term, ko, displayKo, definitionKo, avoidKo[], domainIds, lessonIds, sourceIds }] }`. `displayKo` is the "한국어(English)" form used on first mention. `avoidKo` lists spellings the validator rejects in Korean text.
 
 ### `sources.json`
 
@@ -122,15 +137,19 @@ const legacy = lessons.map(l => {
 ## Quality checks
 
 ```bash
-python3 content/tools/validate_content.py content
+python3 content/tools/validate_content.py content   # standard library only
+pip install usd-core
+python3 content/tools/run_code_examples.py           # 61 examples, 0 failures expected
+python3 content/tools/verify_usd_behaviors.py        # 39 behaviour checks
 ```
 
-Checks IDs and cross-references, exactly one correct option per question, per-objective counts against `curriculum.json`, exact and near-duplicate stems, and disallowed claims.
+`validate_content.py` checks IDs and cross-references, exactly one correct option per question, per-objective counts against `curriculum.json`, exact and near-duplicate stems, disallowed claims, missing Korean text (questions, options, lesson Korean fields), code identifiers preserved verbatim in Korean text, core exam terms present in `stemKo`, glossary integrity, forbidden Korean spellings, and the `review` record.
 
-In addition, while writing this pack every `python` code example (lessons and questions) was executed and every `usda` example was parsed with `usd-core` 26.11 (PyPI). Questions marked "실행 검증됨" in their explanation have answers confirmed by running the code. Shell examples (usdcat, usdzip, usdchecker, usdview, usdtree, usdresolve) were not executed; flags may vary by USD version.
+Questions whose `review.status` is `code-verified` have answers confirmed by running `verify_usd_behaviors.py`. See `CONTENT_REVIEW.md` for the full review. Shell examples (usdcat, usdzip, usdchecker, usdview, usdtree, usdresolve) were not executed; flags may vary by USD version.
 
 ## Known limitations
 
 - The NVIDIA study guide is labelled provisional; re-check the official exam page before each cohort.
 - Some docs.nvidia.com pages could not be fetched directly from the build environment; their URLs come from the official exam page's reading list.
 - Hydra scene-index internals are intentionally covered only at a high level, matching the study guide's stated depth.
+- In 148 of 200 questions the correct option is the longest one (see `CONTENT_REVIEW.md` §7). A distractor-length rebalancing pass is recommended as a follow-up.
