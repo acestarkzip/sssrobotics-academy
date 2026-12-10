@@ -369,12 +369,23 @@ async function main() {
     await cdp.eval(`(async () => { await academyHome(); })()`);
     const a11y = await cdp.eval(`(() => {
       const htmlLang = document.documentElement.getAttribute('lang');
+      const metaDesc = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
       const hasMain = Boolean(document.querySelector('main'));
       const hasNav = Boolean(document.querySelector('nav'));
       const hasHeader = Boolean(document.querySelector('header'));
       const hasSkipLink = Boolean(document.querySelector('a[href^="#"]'));
-      const navHasAriaLabel = Boolean(document.querySelector('nav')?.getAttribute('aria-label'));
-      const navHasAriaCurrent = [...document.querySelectorAll('nav button')].some(b => b.hasAttribute('aria-current'));
+      const navAriaLabel = document.querySelector('nav')?.getAttribute('aria-label') || '';
+      const navHasAriaLabel = Boolean(navAriaLabel);
+      const navHasAriaCurrent = [...document.querySelectorAll('nav button')].some(b => b.getAttribute('aria-current') === 'page');
+      const keepAllH2 = getComputedStyle(document.querySelector('h2') || document.body).wordBreak;
+      // Test activeTab switching across all 5 bottom nav tabs
+      const tabSwitches = {};
+      for (const [fnName, tabKey] of [['home','home'], ['road','road'], ['bankMenu','bankMenu'], ['wrong','wrong'], ['report','report']]) {
+        window[fnName]();
+        const cur = [...document.querySelectorAll('nav button[aria-current="page"]')].map(b => b.dataset.tab);
+        tabSwitches[tabKey] = cur;
+      }
+      home();
       const h1Count = document.querySelectorAll('h1').length;
       const focusVisibleRule = [...document.styleSheets].some(ss => {
         try { return [...ss.cssRules].some(r => r.cssText.includes('focus-visible')); } catch { return false; }
@@ -390,7 +401,8 @@ async function main() {
       // Check SPA focus management after navigation
       const activeTagAfterNav = document.activeElement?.tagName;
       return {
-        htmlLang, hasMain, hasNav, hasHeader, hasSkipLink, navHasAriaLabel, navHasAriaCurrent,
+        htmlLang, metaDesc, hasMain, hasNav, hasHeader, hasSkipLink, navAriaLabel, navHasAriaLabel, navHasAriaCurrent,
+        keepAllH2, tabSwitches,
         h1Count, focusVisibleRule, focusableCount, inputsWithoutLabel, errHasAlertRole,
         headingLevels, activeTagAfterNav,
       };
