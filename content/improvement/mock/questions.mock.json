@@ -19947,6 +19947,3342 @@
         ],
         "reviewedOn": "2026-12-11"
       }
+    },
+    {
+      "id": "QM-07-001",
+      "domainId": "D1",
+      "objectiveId": "1.1",
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "By default, which prims does stage.Traverse() visit, and in what order?",
+      "stemKo": "기본 설정에서 stage.Traverse()는 어떤 프림을 어떤 순서로 방문합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Every prim spec in every layer, in file order",
+          "textKo": "모든 레이어의 모든 프림 스펙을 파일에 적힌 순서대로",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 순회 = 레이어 읽기] Traverse()는 레이어가 아니라 합성된 스테이지의 프림을 방문합니다."
+        },
+        {
+          "id": "B",
+          "text": "Defined, active prims, parent before child",
+          "textKo": "정의된 활성 프림을 부모에서 자식 순서로",
+          "correct": true,
+          "explanationKo": "[정답] Traverse()는 부모에서 자식 순서(깊이 우선)로 정의된 활성 프림을 방문합니다."
+        },
+        {
+          "id": "C",
+          "text": "Only prims that were saved to a file on disk",
+          "textKo": "디스크 파일에 저장된 프림만",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 저장해야 보인다] 저장하지 않은 메모리 스테이지에서도 만든 즉시 프림이 보입니다."
+        },
+        {
+          "id": "D",
+          "text": "Only leaf prims that have no children at all",
+          "textKo": "자식이 하나도 없는 말단 프림만",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 끝만 센다] 순회는 부모 프림도 방문합니다. 부모를 먼저, 그다음 자식을 방문합니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. Traverse()는 정의된 활성 프림을 깊이 우선(부모 → 자식)으로 방문합니다.\n\n왜 그런가요?\n스테이지의 프림을 처음부터 끝까지 차례로 보려면 stage.Traverse()를 씁니다. 부모에서 자식 순서로 정의된 활성 프림을 모두 방문하며, 파일로 저장하지 않은 메모리 스테이지에서도 만든 즉시 프림이 보입니다.\n\n기억 팁: 순회 = 부모 먼저, 활성·정의된 것만.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 3단계 '프림: 장면 속 물체와 그 주소'",
+      "sourceIds": [
+        "R01",
+        "R21"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-002",
+      "domainId": "D1",
+      "objectiveId": "1.1",
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "robot.usda gives /Cell/Robot its shape, layout.usda gives it a position, and look.usda gives it a color. How many prims exist at /Cell/Robot on the composed stage?",
+      "stemKo": "robot.usda가 /Cell/Robot의 모양을, layout.usda가 위치를, look.usda가 색을 정합니다. 합성된 스테이지의 /Cell/Robot에는 프림이 몇 개 있습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Three, one contributed by each layer",
+          "textKo": "세 개. 레이어마다 하나씩",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어 수 = 프림 수] 같은 경로의 오피니언은 한 프림으로 합쳐집니다."
+        },
+        {
+          "id": "B",
+          "text": "One for the strongest layer; the others are discarded",
+          "textKo": "가장 강한 레이어의 것 하나. 나머지는 버려진다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 강한 쪽만 남는다] 강도는 같은 프로퍼티의 값이 충돌할 때만 하나를 고릅니다. 서로 다른 프로퍼티는 모두 남습니다."
+        },
+        {
+          "id": "C",
+          "text": "Zero until the three files are merged into one",
+          "textKo": "세 파일을 하나로 합치기 전까지 0개",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 파일을 합쳐야 생긴다] 스테이지는 파일을 합치지 않고도 오피니언을 합성해 보여 줍니다."
+        },
+        {
+          "id": "D",
+          "text": "One prim that combines shape, position and color",
+          "textKo": "모양·위치·색을 모두 가진 프림 하나",
+          "correct": true,
+          "explanationKo": "[정답] 한 프림의 최종 모습은 여러 레이어가 나눠서 정할 수 있습니다. 결과는 모든 오피니언이 합쳐진 프림 하나입니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 같은 경로의 오피니언은 한 프림으로 합쳐집니다.\n\n왜 그런가요?\n한 프림의 최종 모습은 여러 레이어가 나눠서 정할 수 있습니다. 로봇의 모양은 제조사 파일이, 위치는 배치 담당 파일이, 색은 디자인 파일이 정하는 식입니다. 그래서 '파일 수 = 물체 수'는 틀린 생각입니다.\n\n기억 팁: 레이어 여럿, 프림 하나.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 6단계 '시험 포인트: 파일 수와 물체 수는 다르다'",
+      "sourceIds": [
+        "R01",
+        "R21"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-003",
+      "domainId": "D1",
+      "objectiveId": "1.2",
+      "lessonIds": [
+        "L-D1-02"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Which USDA line declares an attribute rather than a relationship?",
+      "stemKo": "다음 USDA 줄 중 릴레이션십이 아니라 어트리뷰트를 선언하는 것은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "double sss:maxSpeed = 1.5",
+          "textKo": "double sss:maxSpeed = 1.5",
+          "correct": true,
+          "explanationKo": "[정답] 어트리뷰트는 double, float3 같은 값 타입 이름으로 선언합니다."
+        },
+        {
+          "id": "B",
+          "text": "rel physics:body0 = </Arm/Link1>",
+          "textKo": "rel physics:body0 = </Arm/Link1>",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 물리 데이터 = 어트리뷰트] rel로 시작하므로 릴레이션십입니다. 조인트가 연결할 바디를 가리킵니다."
+        },
+        {
+          "id": "C",
+          "text": "rel material:binding = </Looks/Steel>",
+          "textKo": "rel material:binding = </Looks/Steel>",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 재질 = 값] 재질 바인딩은 재질 프림을 가리키는 릴레이션십입니다."
+        },
+        {
+          "id": "D",
+          "text": "rel sensors = [</Rig/CamL>, </Rig/CamR>]",
+          "textKo": "rel sensors = [</Rig/CamL>, </Rig/CamR>]",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 목록 = 배열 어트리뷰트] 대괄호 목록이라도 rel로 시작하면 여러 타깃을 가진 릴레이션십입니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. rel로 시작하면 릴레이션십, 값 타입 이름으로 시작하면 어트리뷰트입니다.\n\n왜 그런가요?\nUSDA에서 릴레이션십은 rel 키워드로 선언하고, 어트리뷰트는 rel이 아니라 double, float3 같은 값 타입 이름으로 선언합니다. 줄 맨 앞의 단어만 보면 둘을 바로 구분할 수 있습니다.\n\n기억 팁: 맨 앞 단어: rel이면 연결, 타입이면 값.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 6단계 'USDA에서 알아보기'",
+      "sourceIds": [
+        "R03",
+        "R28"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-004",
+      "domainId": "D1",
+      "objectiveId": "1.2",
+      "lessonIds": [
+        "L-D1-02"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A revolute joint must connect /Arm/Link1 and /Arm/Link2. How is this represented in OpenUSD?",
+      "stemKo": "회전 조인트가 /Arm/Link1과 /Arm/Link2를 연결해야 합니다. OpenUSD에서는 이를 어떻게 표현합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A string attribute on Link1 that stores \"/Arm/Link2\"",
+          "textKo": "Link1에 \"/Arm/Link2\" 경로를 적어 둔 문자열 어트리뷰트",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 경로를 글자로 저장] 문자열은 레퍼런스할 때 리맵되지 않고, 물리 엔진이 이해하는 연결도 아닙니다."
+        },
+        {
+          "id": "B",
+          "text": "A child prim of Link1 named Link2_Joint with no properties",
+          "textKo": "속성이 없는 Link1의 자식 프림 Link2_Joint",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 계층 = 연결] 부모·자식 계층만으로는 조인트가 어떤 두 바디를 잇는지 표현되지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "A separate joint prim with physics:body0 and physics:body1",
+          "textKo": "physics:body0과 physics:body1을 갖는 조인트 프림",
+          "correct": true,
+          "explanationKo": "[정답] 조인트는 별도의 프림이며, body0/body1 릴레이션십으로 두 링크를 연결합니다."
+        },
+        {
+          "id": "D",
+          "text": "A metadata field on the mesh that lists both links",
+          "textKo": "두 링크를 나열한 메시의 메타데이터 필드",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 조인트 = 메시 속성] 조인트는 메시에 붙은 속성이 아니라 별도 프림입니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 조인트는 별도 프림이고, body0/body1 릴레이션십으로 두 링크를 잇습니다.\n\n왜 그런가요?\n로보틱스에서 조인트는 메시의 속성이 아니라 별도의 프림이며 physics:body0, physics:body1 릴레이션십으로 두 링크를 연결합니다. 회전 한계 같은 숫자는 어트리뷰트에 담습니다.\n\n기억 팁: 조인트 = 프림 + 두 개의 rel.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 7단계 '로보틱스 예: 조인트'",
+      "sourceIds": [
+        "R03",
+        "R28"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-005",
+      "domainId": "D1",
+      "objectiveId": "1.3",
+      "lessonIds": [
+        "L-D1-03"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Which statement about a .usdz file is correct?",
+      "stemKo": ".usdz 파일에 대한 설명으로 맞는 것은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It is a compressed form of .usdc that loads faster",
+          "textKo": "더 빨리 열리도록 .usdc를 압축한 형태다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: USDZ = 압축 USDC] USDZ는 압축하지 않은 묶음 패키지입니다."
+        },
+        {
+          "id": "B",
+          "text": "It is the best format for daily team editing",
+          "textKo": "팀이 매일 편집하기에 가장 좋은 형식이다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 가장 효율적인 작업 파일] 패키지 안을 직접 고쳐 쓰는 형식이 아니므로 작업용 레이어로 쓰지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "It encrypts layers so only licensed tools can read them",
+          "textKo": "허가된 툴만 읽도록 레이어를 암호화한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 패키지 = 보안] USDZ는 압축하지 않은 아카이브이며 암호화하지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "It bundles layers and textures in an uncompressed archive",
+          "textKo": "레이어와 텍스처를 비압축 아카이브로 묶는다",
+          "correct": true,
+          "explanationKo": "[정답] USDZ는 레이어와 텍스처 같은 의존 파일을 압축하지 않은(zip stored) 아카이브로 묶은 전달용 패키지입니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. USDZ는 압축하지 않은 전달용 패키지입니다.\n\n왜 그런가요?\n.usdz는 여러 레이어와 텍스처 같은 의존 파일을 하나로 묶는 패키지입니다. 압축하지 않은(zip stored) 아카이브로, 데이터를 바로 읽을 수 있도록 정렬되어 있습니다. 'USDC를 더 작게 압축한 것'이 아니며, 배포·전달용으로 읽기 전용처럼 다룹니다.\n\n기억 팁: USDZ = 배달 상자, 압축 아님.\n\n다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 4단계 '.usdz: 배달 상자, 작업 파일이 아니다'",
+      "sourceIds": [
+        "R04",
+        "R33"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-006",
+      "domainId": "D1",
+      "objectiveId": "1.3",
+      "lessonIds": [
+        "L-D1-03"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A reviewer wants to diff a binary robot.usdc in a pull request. Which command produces a text copy?",
+      "stemKo": "리뷰어가 바이너리 robot.usdc를 풀 리퀘스트에서 diff로 비교하려 합니다. 텍스트 사본을 만드는 명령은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "usdzip robot.usdc robot.usdz",
+          "textKo": "usdzip robot.usdc robot.usdz",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 패키지 = 텍스트] usdzip은 USDZ 패키지를 만듭니다. 텍스트로 바꾸지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "usdcat robot.usdc -o robot.usda",
+          "textKo": "usdcat robot.usdc -o robot.usda",
+          "correct": true,
+          "explanationKo": "[정답] 포맷 간 변환은 usdcat으로 합니다. 출력 확장자를 .usda로 주면 사람이 읽는 텍스트가 됩니다."
+        },
+        {
+          "id": "C",
+          "text": "Rename robot.usdc to robot.usda",
+          "textKo": "robot.usdc의 이름을 robot.usda로 바꾼다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 확장자만 바꾸면 된다] 이름만 바꾸면 내용은 그대로 바이너리입니다. .usda는 텍스트 전용 확장자라 열 때 문제가 생깁니다."
+        },
+        {
+          "id": "D",
+          "text": "usdview robot.usdc --save-as-text",
+          "textKo": "usdview robot.usdc --save-as-text",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 뷰어가 변환한다] usdview는 스테이지를 보는 뷰어입니다. 포맷 변환 도구는 usdcat입니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 포맷 변환은 usdcat입니다: usdcat robot.usdc -o robot.usda.\n\n왜 그런가요?\n.usda는 사람이 읽을 수 있는 텍스트라 코드 리뷰(diff)에 적합하고, .usdc는 사람이 읽기 어렵습니다. 포맷 간 변환은 usdcat 도구로 합니다(예: usdcat robot.usdc -o robot.usda).\n\n기억 팁: 바꾸려면 usdcat.\n\n다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 1단계 '.usda: 사람이 읽는 텍스트', 5단계 '파이프라인에서는 레이어, 마지막에 USDZ'",
+      "sourceIds": [
+        "R04",
+        "R33"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-007",
+      "domainId": "D1",
+      "objectiveId": "1.4",
+      "lessonIds": [
+        "L-D1-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Which schema domain describes materials, shaders and material bindings?",
+      "stemKo": "재질, 셰이더, 재질 바인딩을 기술하는 스키마 도메인은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "UsdShade",
+          "textKo": "UsdShade",
+          "correct": true,
+          "explanationKo": "[정답] UsdShade는 재질(Material), 셰이더(Shader), 재질 바인딩을 다룹니다."
+        },
+        {
+          "id": "B",
+          "text": "UsdGeom",
+          "textKo": "UsdGeom",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 모양 = 재질] UsdGeom은 메시, 변환, 기본 도형, 카메라 같은 형상을 다룹니다."
+        },
+        {
+          "id": "C",
+          "text": "UsdLux",
+          "textKo": "UsdLux",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 빛 = 표면] UsdLux는 조명을 다룹니다. 표면 재질은 다루지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "UsdPhysics",
+          "textKo": "UsdPhysics",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 물리 재질 = 셰이딩 재질] UsdPhysics는 질량, 충돌 같은 물리를 다룹니다. 셰이딩 재질과 바인딩은 UsdShade입니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 재질·셰이더·바인딩은 UsdShade입니다.\n\n왜 그런가요?\nUsdGeom은 메시, 변환, 기본 도형, 카메라를, UsdShade는 재질, 셰이더, 재질 바인딩을, UsdLux는 조명을, UsdSkel은 스켈레톤을, UsdPhysics는 물리를 다룹니다.\n\n기억 팁: Shade = 표면 색과 재질.\n\n다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 1단계 '스키마 도메인: USD가 표현하는 영역'",
+      "sourceIds": [
+        "R21",
+        "R31"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-008",
+      "domainId": "D1",
+      "objectiveId": "1.4",
+      "lessonIds": [
+        "L-D1-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A robot file behaves correctly in Isaac Sim. Tool B can open UsdPhysics data but has no physics engine. What does tool B still need for the same behavior?",
+      "stemKo": "로봇 파일이 Isaac Sim에서는 올바르게 동작합니다. 툴 B는 UsdPhysics 데이터를 열 수 있지만 물리 엔진이 없습니다. 같은 동작을 얻으려면 툴 B에 무엇이 더 필요합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Nothing; opening the file is enough for the same behavior",
+          "textKo": "없다. 파일이 열리면 동작도 같다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 열리면 같다] 파일이 열린다고 동작이 같지는 않습니다. 실행할 런타임이 필요합니다."
+        },
+        {
+          "id": "B",
+          "text": "A copy of the file saved in the .usdc format",
+          "textKo": ".usdc 형식으로 저장한 파일 사본",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 포맷이 동작을 만든다] 인코딩을 바꿔도 담긴 내용은 같습니다. 실행 엔진이 생기지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "A runtime that can execute the physics it understands",
+          "textKo": "이해한 물리 데이터를 실행할 런타임",
+          "correct": true,
+          "explanationKo": "[정답] 같은 결과를 얻으려면 그 스키마를 이해하고, 그 동작을 실행할 런타임이 있어야 합니다. 툴 B에는 두 번째가 빠져 있습니다."
+        },
+        {
+          "id": "D",
+          "text": "The joints rewritten as attributes on each mesh",
+          "textKo": "각 메시의 어트리뷰트로 다시 쓴 조인트",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 조인트 = 메시 속성] 조인트는 별도 프림입니다. 위치를 바꿔도 실행할 엔진이 없으면 움직이지 않습니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 같은 동작에는 '스키마 이해'와 '실행 런타임'이 모두 필요합니다.\n\n왜 그런가요?\n다른 애플리케이션에서 같은 결과를 얻으려면 (1) 해당 스키마를 이해하고 (2) 그 동작을 실행할 런타임이 있어야 합니다. 툴 B는 데이터를 읽을 수 있지만 물리 엔진이 없으므로 형상만 보이고 시뮬레이션은 되지 않습니다.\n\n기억 팁: 읽기(스키마) + 실행(런타임).\n\n다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 4단계 '다른 앱에서 같은 결과를 얻으려면'",
+      "sourceIds": [
+        "R21",
+        "R31"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-009",
+      "domainId": "D1",
+      "objectiveId": "1.5",
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "How many typed schemas and how many API schemas can one prim have?",
+      "stemKo": "프림 하나가 가질 수 있는 타입 스키마와 API 스키마의 개수는 몇 개입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Any number of each, applied in order",
+          "textKo": "둘 다 몇 개든 가능하고 순서대로 적용된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 타입도 여러 개] 타입 스키마는 프림이 무엇인지 정하므로 하나뿐입니다."
+        },
+        {
+          "id": "B",
+          "text": "One of each, and no more",
+          "textKo": "둘 다 정확히 하나씩",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: API도 하나] API 스키마는 여러 개를 함께 적용할 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "Several typed schemas but only one API schema",
+          "textKo": "타입 스키마 여러 개, API 스키마 하나",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 거꾸로 기억] 반대입니다. 타입은 하나, API는 여러 개입니다."
+        },
+        {
+          "id": "D",
+          "text": "One typed schema; several API schemas",
+          "textKo": "타입 스키마 하나, API 스키마 여러 개",
+          "correct": true,
+          "explanationKo": "[정답] 프림은 하나의 타입만 가지며, API 스키마는 타입을 바꾸지 않고 여러 개 적용할 수 있습니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 타입은 하나, API 스키마는 여러 개입니다.\n\n왜 그런가요?\n타입 스키마는 프림이 '무엇인지'를 정하므로 프림마다 하나뿐입니다. API 스키마는 타입을 바꾸지 않고 기능을 덧붙이며 여러 개를 함께 적용할 수 있습니다. 메시이면서 리지드 바디이자 충돌체가 될 수 있는 이유입니다.\n\n기억 팁: 직업 하나, 자격증 여러 개.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 2단계 '타입 스키마(Typed / IsA): 프림이 무엇인지', 4단계 'API 스키마: 타입을 바꾸지 않고 기능 추가'",
+      "sourceIds": [
+        "R05",
+        "R32"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-010",
+      "domainId": "D1",
+      "objectiveId": "1.5",
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "What does this code print?",
+      "stemKo": "다음 코드는 무엇을 출력합니까?",
+      "code": {
+        "language": "python",
+        "source": "from pxr import Usd\nstage = Usd.Stage.CreateInMemory()\nrig = stage.DefinePrim(\"/Rig\")\nUsd.CollectionAPI.Apply(rig, \"camera\")\nprint(rig.HasAPI(Usd.CollectionAPI, \"camera\"),\n      rig.HasAPI(Usd.CollectionAPI, \"lidar\"))"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "True True",
+          "textKo": "True True",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 한 번 적용하면 모든 이름에 적용] 다중 적용 API는 인스턴스 이름별로 따로 적용됩니다. lidar라는 이름으로는 적용한 적이 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "True False",
+          "textKo": "True False",
+          "correct": true,
+          "explanationKo": "[정답] CollectionAPI를 'camera'라는 인스턴스 이름으로만 적용했습니다. 그래서 camera 확인은 True, lidar 확인은 False입니다."
+        },
+        {
+          "id": "C",
+          "text": "False False",
+          "textKo": "False False",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름을 붙이면 확인되지 않는다] 인스턴스 이름을 넘겨 HasAPI로 확인할 수 있고, 적용한 이름이면 True가 나옵니다."
+        },
+        {
+          "id": "D",
+          "text": "False True",
+          "textKo": "False True",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름이 뒤바뀜] 적용한 이름은 camera입니다. 적용하지 않은 lidar가 True일 이유가 없습니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 다중 적용 API는 인스턴스 이름별로 적용되고, 적용한 이름만 True로 확인됩니다.\n\n왜 그런가요?\n단일 적용 API(PhysicsRigidBodyAPI 등)는 한 번만 적용하지만, 다중 적용 API(CollectionAPI 등)는 인스턴스 이름을 붙여 여러 번 적용합니다. 이름마다 따로 적용되므로 camera로 적용했다고 lidar까지 적용되지는 않습니다. 적용 목록은 prim.GetAppliedSchemas()에서 'CollectionAPI:camera'처럼 이름과 함께 보입니다.\n\n기억 팁: 다중 적용 = 이름표마다 따로.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 5단계 '단일 적용과 다중 적용', 6단계 '코드로 확인하기'",
+      "sourceIds": [
+        "R05",
+        "R32"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "scope:advanced",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-011",
+      "domainId": "D1",
+      "objectiveId": "1.6",
+      "lessonIds": [
+        "L-D1-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "An attribute has only a default value of 0.75 and no time samples. The stage's endTimeCode is 100. What happens when you query time 250?",
+      "stemKo": "어떤 어트리뷰트에 기본값 0.75만 있고 타임 샘플은 없습니다. 스테이지의 endTimeCode는 100입니다. 시간 250으로 질의하면 어떻게 됩니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "An error is raised because 250 is outside the range",
+          "textKo": "250은 범위 밖이므로 오류가 난다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 재생 범위 = 허용 범위] start/endTimeCode는 재생 범위를 설명할 뿐입니다. 범위 밖 질의도 오류가 아닙니다."
+        },
+        {
+          "id": "B",
+          "text": "None, because no sample exists at time 250",
+          "textKo": "시간 250에 샘플이 없으므로 None",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 샘플이 없으면 값도 없다] 타임 샘플이 없으면 기본값이 모든 시간의 값입니다."
+        },
+        {
+          "id": "C",
+          "text": "0.75, the default value applies at every time",
+          "textKo": "0.75. 기본값이 모든 시간에 적용된다",
+          "correct": true,
+          "explanationKo": "[정답] 기본값만 있고 타임 샘플이 없으면 어느 시간으로 질의하든 그 기본값이 나옵니다. 재생 범위 밖이어도 마찬가지입니다."
+        },
+        {
+          "id": "D",
+          "text": "0.0, the value for times after the end",
+          "textKo": "끝 시간 이후의 값인 0.0",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 범위 밖은 0] 범위 밖이라고 0이 되지 않습니다. 작성된 기본값이 그대로 나옵니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 샘플이 없으면 기본값이 모든 시간의 값이고, 재생 범위 밖이어도 오류가 없습니다.\n\n왜 그런가요?\n어트리뷰트에 기본값만 있고 타임 샘플이 없으면 attr.Get(), attr.Get(0), attr.Get(250)이 모두 같은 기본값입니다. startTimeCode/endTimeCode는 재생 범위를 설명하는 메타데이터일 뿐이라 범위 밖 시간을 질의해도 오류가 나지 않습니다.\n\n기억 팁: 샘플 없음 = 언제나 기본값.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 3단계 '타임 샘플이 없으면 기본값이 모든 시간의 값'",
+      "sourceIds": [
+        "R06",
+        "R13"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-012",
+      "domainId": "D1",
+      "objectiveId": "1.6",
+      "lessonIds": [
+        "L-D1-06"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "What does this code print?",
+      "stemKo": "다음 코드는 무엇을 출력합니까?",
+      "code": {
+        "language": "python",
+        "source": "from pxr import Usd, Sdf\nstage = Usd.Stage.CreateInMemory()\nbelt = stage.DefinePrim(\"/Belt\")\nspeed = belt.CreateAttribute(\"sss:speed\", Sdf.ValueTypeNames.Double)\nspeed.Set(1.0, 10)\nspeed.Set(3.0, 30)\nprint(speed.Get(20), speed.Get(40))"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "2.0 3.0",
+          "textKo": "2.0 3.0",
+          "correct": true,
+          "explanationKo": "[정답] double은 샘플 사이를 선형 보간하므로 시간 20은 1.0과 3.0의 중간인 2.0이고, 마지막 샘플 이후인 40에서는 경계 값 3.0이 유지됩니다."
+        },
+        {
+          "id": "B",
+          "text": "1.0 3.0",
+          "textKo": "1.0 3.0",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 실수도 계단식] 기본 보간은 선형입니다. Held로 바꾸지 않았다면 중간값이 나옵니다."
+        },
+        {
+          "id": "C",
+          "text": "2.0 5.0",
+          "textKo": "2.0 5.0",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 범위 밖은 이어서 계산] 마지막 샘플 이후에는 기울기를 이어 가지 않고 경계 값이 유지됩니다."
+        },
+        {
+          "id": "D",
+          "text": "2.0 None",
+          "textKo": "2.0 None",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 범위 밖은 값이 없다] 마지막 샘플 이후에도 값이 있습니다. 마지막 샘플 값이 유지됩니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 샘플 사이는 선형 보간(2.0), 마지막 샘플 뒤는 경계 값 유지(3.0)입니다.\n\n왜 그런가요?\ndouble/float 계열은 기본적으로 샘플 사이를 선형 보간합니다. 첫 샘플 이전과 마지막 샘플 이후에는 경계 값이 유지되므로, 범위 밖으로 값을 늘려 계산하지 않습니다.\n\n기억 팁: 사이는 직선, 밖은 끝값.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 4단계 '샘플 사이의 값: 보간'",
+      "sourceIds": [
+        "R06",
+        "R13"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "scope:advanced",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-013",
+      "domainId": "D1",
+      "objectiveId": "1.6",
+      "lessonIds": [
+        "L-D1-06"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "The stronger layer fix.usda authors height time samples {0: 5}; the weaker anim.usda authors {0: 1, 10: 9}. What does this code print?",
+      "stemKo": "더 강한 레이어 fix.usda는 height 타임 샘플 {0: 5}를, 더 약한 레이어 anim.usda는 {0: 1, 10: 9}를 작성했습니다. 다음 코드는 무엇을 출력합니까?",
+      "code": {
+        "language": "python",
+        "source": "from pxr import Usd, Sdf\nweak = Sdf.Layer.CreateAnonymous(\"anim.usda\")\nweak.ImportFromString('#usda 1.0\\ndef \"Lift\"\\n{\\n    double height.timeSamples = {\\n        0: 1,\\n        10: 9,\\n    }\\n}\\n')\nstrong = Sdf.Layer.CreateAnonymous(\"fix.usda\")\nstrong.ImportFromString('#usda 1.0\\nover \"Lift\"\\n{\\n    double height.timeSamples = {\\n        0: 5,\\n    }\\n}\\n')\nroot = Sdf.Layer.CreateAnonymous(\"shot.usda\")\nroot.subLayerPaths = [strong.identifier, weak.identifier]\nstage = Usd.Stage.Open(root)\nh = stage.GetAttributeAtPath(\"/Lift.height\")\nprint(h.Get(0), h.Get(10))"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "5.0 9.0",
+          "textKo": "5.0 9.0",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 샘플을 시간별로 섞는다] 강한 레이어에 타임 샘플이 있으면 그 샘플만 씁니다. 약한 쪽의 10: 9를 섞지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "1.0 9.0",
+          "textKo": "1.0 9.0",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 샘플이 많은 쪽이 이긴다] 이기는 쪽은 샘플 수가 아니라 레이어 강도로 정해집니다."
+        },
+        {
+          "id": "C",
+          "text": "5.0 7.0",
+          "textKo": "5.0 7.0",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 두 레이어 값을 보간] 서로 다른 레이어의 샘플을 이어서 보간하지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "5.0 5.0",
+          "textKo": "5.0 5.0",
+          "correct": true,
+          "explanationKo": "[정답] 강한 레이어의 샘플 {0: 5}만 쓰고, 그 마지막 샘플 이후에는 경계 값 5.0이 유지됩니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 강한 레이어에 샘플이 있으면 그 샘플만 쓰고, 약한 쪽 샘플과 섞지 않습니다.\n\n왜 그런가요?\n더 강한 레이어에 기본값만 있으면 약한 레이어의 타임 샘플은 가려집니다. 강한 쪽에 타임 샘플이 있으면 그 샘플만 쓰고 약한 쪽 샘플과 섞지 않습니다. 강한 쪽 샘플이 하나뿐이면 모든 시간에 그 값이 경계 값으로 유지됩니다.\n\n기억 팁: 강한 쪽 샘플만, 섞지 않는다.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 6단계 '강도와의 관계, 그리고 시뮬레이션과의 차이'",
+      "sourceIds": [
+        "R06",
+        "R13"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "scope:advanced",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-014",
+      "domainId": "D1",
+      "objectiveId": "1.7",
+      "lessonIds": [
+        "L-D1-07"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A team writes customData approved = true on finished assets and believes unapproved assets can no longer be loaded by anyone. Which statement is correct?",
+      "stemKo": "한 팀이 완성된 에셋에 customData approved = true를 적고, 승인되지 않은 에셋은 이제 아무도 로드할 수 없다고 믿습니다. 맞는 설명은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Correct; USD refuses to load any asset that lacks that key",
+          "textKo": "맞다. USD는 로드할 때 그 키가 없는 에셋을 막는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 메타데이터가 권한을 건다] USD는 customData 값으로 로드를 막지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "The note records information but enforces no approval or access",
+          "textKo": "기록은 남지만 승인 절차나 접근 제어를 강제하지 않는다",
+          "correct": true,
+          "explanationKo": "[정답] customData는 팀이 합의한 키로 정보를 기록할 뿐, 실제 승인 절차나 접근 제어를 강제하지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "It works only if the key is also time-sampled",
+          "textKo": "그 키에 타임 샘플도 있어야만 동작한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 시간 정보를 붙이면 강제된다] 메타데이터는 타임 샘플을 가질 수 없고, 있어도 접근 제어가 되지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "It works only after the asset is packaged as USDZ",
+          "textKo": "에셋을 USDZ로 묶은 뒤에만 동작한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 패키지 = 보호] USDZ는 전달용 묶음일 뿐, 승인 여부로 읽기를 막지 않습니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. customData는 기록용이며 승인이나 접근 제어를 강제하지 않습니다.\n\n왜 그런가요?\n프로젝트 고유 주석은 customData에 팀이 합의한 키로 기록합니다. 시간에 따라 변하지 않고 어떤 툴도 계산에 쓰지 않는 정보에 알맞습니다. 단, customData에 approved: true를 적는다고 실제 승인 절차나 접근 제어가 강제되지는 않습니다.\n\n기억 팁: 메모는 메모일 뿐, 자물쇠가 아니다.\n\n다시 볼 곳: 레슨 「메타데이터」 5단계 '프로젝트 고유 기록은 customData'",
+      "sourceIds": [
+        "R07",
+        "R06"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-015",
+      "domainId": "D1",
+      "objectiveId": "1.7",
+      "lessonIds": [
+        "L-D1-07"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A script tries to switch a prim's kind from component to assembly at time code 50, the way an animated value would change. Why does this not work, and what should hold time-varying data instead?",
+      "stemKo": "스크립트가 애니메이션 값처럼 타임코드 50에서 프림의 kind를 component에서 assembly로 바꾸려 합니다. 왜 안 되며, 시간에 따라 변하는 데이터는 어디에 두어야 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "kind needs a USDZ package; time samples then work",
+          "textKo": "kind는 USDZ 패키지가 필요하고, 그러면 타임 샘플이 된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 포맷이 기능을 정한다] 어떤 포맷으로 저장해도 메타데이터는 타임 샘플을 가질 수 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "kind is read-only; set it once in a stronger layer instead",
+          "textKo": "kind는 읽기 전용이라 더 강한 레이어에 한 번만 적어야 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 강한 레이어면 된다] kind도 더 강한 레이어에서 바꿀 수 있지만 시간에 따라 바꿀 수는 없습니다."
+        },
+        {
+          "id": "C",
+          "text": "Metadata cannot be time-sampled; use an attribute instead",
+          "textKo": "메타데이터는 타임 샘플을 가질 수 없다. 어트리뷰트를 쓴다",
+          "correct": true,
+          "explanationKo": "[정답] kind 같은 메타데이터는 타임 샘플을 가질 수 없습니다. 시간에 따라 변하는 값은 타임 샘플이 있는 어트리뷰트로 작성합니다."
+        },
+        {
+          "id": "D",
+          "text": "It works, but only when the time code is a whole number",
+          "textKo": "동작하지만 타임코드가 정수일 때만 된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 시간 형식 문제] 타임코드 형식과 관계없이 메타데이터에는 시간별 값을 둘 수 없습니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 메타데이터는 타임 샘플을 가질 수 없으므로 시간 변화는 어트리뷰트로 표현합니다.\n\n왜 그런가요?\nkind는 모델 계층을 나타내는 프림 메타데이터입니다. 메타데이터는 타임 샘플을 가질 수 없으므로, 공압 실린더 압력처럼 시간에 따라 변하는 값은 메타데이터가 아니라 타임 샘플이 있는 어트리뷰트로 작성해야 합니다.\n\n기억 팁: 시간이 들어가면 어트리뷰트.\n\n다시 볼 곳: 레슨 「메타데이터」 4단계 '메타데이터는 타임 샘플을 가질 수 없다'",
+      "sourceIds": [
+        "R07",
+        "R06"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-016",
+      "domainId": "D2",
+      "objectiveId": "2.1",
+      "lessonIds": [
+        "L-D2-01"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Which composition arc makes a composed prim appear at a different namespace location, and was added to strength ordering in recent USD?",
+      "stemKo": "합성된 프림을 다른 네임스페이스 위치에 있는 것처럼 보이게 하며, 최신 USD에서 강도 순서에 추가된 컴포지션 아크는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Relocates",
+          "textKo": "리로케이트(Relocates)",
+          "correct": true,
+          "explanationKo": "[정답] 리로케이트는 컴포지션된 프림의 경로를 다른 위치로 옮겨 보이게 하며, LIVERPS의 E에 해당합니다."
+        },
+        {
+          "id": "B",
+          "text": "Specializes",
+          "textKo": "스페셜라이즈(Specializes)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름이 생소한 아크] 스페셜라이즈는 덮어쓸 수 있는 약한 기본값을 전파합니다. 경로를 옮기지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "Inherits",
+          "textKo": "인헤릿(Inherits)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 클래스 = 위치 이동] 인헤릿은 클래스 프림의 오피니언을 여러 프림에 전파합니다."
+        },
+        {
+          "id": "D",
+          "text": "Payloads",
+          "textKo": "페이로드(Payloads)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 로드 = 이동] 페이로드는 데이터를 로드할지 정합니다. 프림 위치를 바꾸지 않습니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 프림의 경로를 다른 위치로 옮겨 보이게 하는 아크는 리로케이트입니다.\n\n왜 그런가요?\n인헤릿과 스페셜라이즈는 클래스 역할의 프림에 작성한 오피니언을 여러 프림에 전파하고, 리로케이트는 컴포지션된 프림의 경로를 다른 위치로 옮겨 보이게 합니다. 리로케이트는 최신 USD에서 강도 순서에 추가되어 LIVRPS가 LIVERPS가 되었습니다.\n\n기억 팁: E = Relocates = 경로 옮기기.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 5단계 '인헤릿·스페셜라이즈·리로케이트'",
+      "sourceIds": [
+        "R09",
+        "R10"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-017",
+      "domainId": "D2",
+      "objectiveId": "2.1",
+      "lessonIds": [
+        "L-D2-01"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "The same layer defines a bolt at /Library/Bolt. How do you bring it into /Rig/Bolt_01 with a reference written in USDA?",
+      "stemKo": "같은 레이어의 /Library/Bolt에 볼트가 정의되어 있습니다. USDA 레퍼런스로 이 볼트를 /Rig/Bolt_01에 가져오려면 어떻게 적습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "references = @./Library/Bolt@",
+          "textKo": "references = @./Library/Bolt@",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 프림 경로를 파일처럼] @...@ 안에는 파일 경로가 들어갑니다. 프림 경로를 파일처럼 적으면 해석되지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "rel source = </Library/Bolt>",
+          "textKo": "rel source = </Library/Bolt>",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 가리키면 가져온다] 릴레이션십은 대상을 가리킬 뿐 그 프림의 내용을 합성하지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "references = </Library/Bolt>",
+          "textKo": "references = </Library/Bolt>",
+          "correct": true,
+          "explanationKo": "[정답] 같은 파일 안의 프림을 가져올 때는 파일 경로 없이 </Library/Bolt>만 적습니다."
+        },
+        {
+          "id": "D",
+          "text": "subLayers = [</Library/Bolt>]",
+          "textKo": "subLayers = [</Library/Bolt>]",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 서브레이어로 프림을] subLayers는 레이어 파일을 겹치는 레이어 메타데이터입니다. 프림 경로를 받지 않습니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 같은 파일의 프림은 파일 경로 없이 </경로>로 레퍼런스합니다.\n\n왜 그런가요?\nUSDA에서 레퍼런스는 프림 메타데이터 괄호 안에 적습니다. 다른 파일이면 @./robot.usda@처럼 파일 경로를, 같은 파일 안의 프림이면 파일 경로 없이 </Library/Bolt>만 씁니다.\n\n기억 팁: 같은 파일 = </...>만.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 6단계 'USDA에서 레퍼런스를 적는 법'",
+      "sourceIds": [
+        "R09",
+        "R10"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-018",
+      "domainId": "D2",
+      "objectiveId": "2.2",
+      "lessonIds": [
+        "L-D2-02"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "shot.usda authors sss:maxSpeed = 0.8 directly in its own layer. Its first sublayer, safety.usda, authors sss:maxSpeed = 0.3. No session-layer opinion exists. Which value wins?",
+      "stemKo": "shot.usda가 자기 레이어에 sss:maxSpeed = 0.8을 직접 적었습니다. 첫 번째 서브레이어 safety.usda는 sss:maxSpeed = 0.3을 적었습니다. 세션 레이어 오피니언은 없습니다. 어느 값이 이깁니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "0.3, because the first sublayer is the strongest layer",
+          "textKo": "첫 번째 서브레이어가 스택에서 가장 강하므로 0.3",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 첫 서브레이어 = 최강] 첫 서브레이어는 다른 서브레이어보다 강할 뿐, 자신을 포함한 루트 레이어보다는 약합니다."
+        },
+        {
+          "id": "B",
+          "text": "0.8, because the root layer is stronger than its sublayers",
+          "textKo": "루트 레이어가 자신의 서브레이어보다 강하므로 0.8",
+          "correct": true,
+          "explanationKo": "[정답] 레이어 스택 순서는 세션 > 루트 > 앞쪽 서브레이어 > 뒤쪽 서브레이어입니다. 루트에 직접 적은 0.8이 이깁니다."
+        },
+        {
+          "id": "C",
+          "text": "0.3, because safety values always override layout",
+          "textKo": "안전 값은 항상 다른 값을 덮어쓰므로 0.3",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 내용이 강도를 정한다] 강도는 값의 의미가 아니라 위치로 정해집니다. 파일 이름이 safety라도 마찬가지입니다."
+        },
+        {
+          "id": "D",
+          "text": "0.55, the mean of the two opinions",
+          "textKo": "두 오피니언의 평균인 0.55",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 값을 섞는다] 가장 강한 하나만 최종 값이 됩니다. 평균내지 않습니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 루트 레이어는 자신의 서브레이어보다 강하므로 0.8입니다.\n\n왜 그런가요?\n레이어 스택의 강한 순서는 세션 레이어 > 루트 레이어 > subLayers 목록의 앞쪽 > 뒤쪽입니다. 안전 값이 이겨야 한다면 루트에 값을 적지 말거나 소유권을 정해야 합니다. 강도는 저장 시각이나 파일 이름과 무관합니다.\n\n기억 팁: 세션 > 루트 > 앞 서브레이어 > 뒤 서브레이어.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 핵심 먼저: 3줄 요약",
+      "sourceIds": [
+        "R12",
+        "R08"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-019",
+      "domainId": "D2",
+      "objectiveId": "2.2",
+      "lessonIds": [
+        "L-D2-02"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "On one prim, a loaded payload sets gripForce = 7 and the selected variant 'soft' sets gripForce = 3. There is no local opinion. What is gripForce?",
+      "stemKo": "한 프림에서 로드된 페이로드는 gripForce = 7을, 선택된 배리언트 'soft'는 gripForce = 3을 적었습니다. 로컬 오피니언은 없습니다. gripForce는 얼마입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "7, because a loaded payload replaces other arcs",
+          "textKo": "로드된 페이로드는 다른 아크를 대체하므로 7",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 로드되면 최강] 로드는 합성 참여 여부만 정합니다. 강도 순서는 그대로 P가 V보다 약합니다."
+        },
+        {
+          "id": "B",
+          "text": "10, the sum of both opinions",
+          "textKo": "두 오피니언의 합인 10",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 값을 더한다] 오피니언은 더해지지 않습니다. 가장 강한 하나만 남습니다."
+        },
+        {
+          "id": "C",
+          "text": "It depends on which arc was authored first",
+          "textKo": "어느 아크를 먼저 작성했는지에 따라 다르다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 작성 순서 = 강도] 강도는 작성 순서가 아니라 아크 종류로 정해집니다."
+        },
+        {
+          "id": "D",
+          "text": "3, because variant sets are stronger than payloads",
+          "textKo": "배리언트 세트가 페이로드보다 강하므로 3",
+          "correct": true,
+          "explanationKo": "[정답] LIVRPS에서 V(배리언트 세트)는 P(페이로드)보다 강합니다. 로컬 값이 없으니 3이 이깁니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. V가 P보다 강하므로 3입니다.\n\n왜 그런가요?\n아크끼리는 LIVRPS 순서로 비교합니다. 로컬(L)이 없으니 다음으로 강한 배리언트 세트(V)의 3이 이기고, 페이로드(P)의 7은 가려집니다.\n\n기억 팁: L > I > V > R > P > S.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS'",
+      "sourceIds": [
+        "R12",
+        "R08"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-020",
+      "domainId": "D2",
+      "objectiveId": "2.2",
+      "lessonIds": [
+        "L-D2-02"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "axis.usda references motor.usda (torque = 10) and also authors torque = 12 itself. The shot prim references axis.usda and selects variant 'eco', which sets torque = 8. What does this code print?",
+      "stemKo": "axis.usda는 motor.usda(torque = 10)를 레퍼런스하면서 자기도 torque = 12를 적었습니다. 샷의 프림은 axis.usda를 레퍼런스하고 torque = 8을 적은 배리언트 'eco'를 선택합니다. 다음 코드는 무엇을 출력합니까?",
+      "code": {
+        "language": "python",
+        "source": "from pxr import Usd, Sdf\npart = Sdf.Layer.CreateAnonymous(\"motor.usda\")\npart.ImportFromString('#usda 1.0\\n(defaultPrim = \"Motor\")\\ndef \"Motor\"\\n{\\n    double torque = 10\\n}\\n')\nasset = Sdf.Layer.CreateAnonymous(\"axis.usda\")\nasset.ImportFromString('#usda 1.0\\n(defaultPrim = \"Axis\")\\ndef \"Axis\" (\\n    references = @' + part.identifier + '@\\n)\\n{\\n    double torque = 12\\n}\\n')\nstage = Usd.Stage.CreateInMemory()\nprim = stage.DefinePrim(\"/Cell/Axis_01\")\nprim.GetReferences().AddReference(asset.identifier)\nvset = prim.GetVariantSets().AddVariantSet(\"mode\")\nvset.AddVariant(\"eco\")\nvset.SetVariantSelection(\"eco\")\nwith vset.GetVariantEditContext():\n    prim.CreateAttribute(\"torque\", Sdf.ValueTypeNames.Double).Set(8.0)\na = prim.GetAttribute(\"torque\").Get()\nvset.ClearVariantSelection()\nprint(a, prim.GetAttribute(\"torque\").Get())"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "8.0 12.0",
+          "textKo": "8.0 12.0",
+          "correct": true,
+          "explanationKo": "[정답] 바깥에서는 V가 R보다 강해 8.0입니다. 선택을 지우면 레퍼런스 한 칸만 남고, 그 에셋 안에서는 로컬 12가 안쪽 레퍼런스 10을 이겨 12.0입니다."
+        },
+        {
+          "id": "B",
+          "text": "8.0 10.0",
+          "textKo": "8.0 10.0",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 가장 안쪽 원본이 이긴다] 에셋 안에서도 강도 규칙이 적용됩니다. axis.usda의 로컬 12가 motor.usda의 10보다 강합니다."
+        },
+        {
+          "id": "C",
+          "text": "12.0 12.0",
+          "textKo": "12.0 12.0",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 에셋의 로컬 = 샷의 로컬] 에셋 안의 로컬은 바깥에서 보면 레퍼런스(R) 한 칸입니다. 샷의 배리언트(V)보다 약합니다."
+        },
+        {
+          "id": "D",
+          "text": "10.0 10.0",
+          "textKo": "10.0 10.0",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 원본 부품 값이 최종] 가장 안쪽 레퍼런스의 값은 에셋 안에서 이미 12에 가려졌습니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 안쪽부터 승자를 정하면 에셋 = 12, 바깥에서 V(8) > R(12)입니다.\n\n왜 그런가요?\n레퍼런스로 가져온 에셋 안에도 자기만의 레이어 스택과 아크가 있습니다. 안쪽부터 판단합니다. 에셋 안에서는 로컬 12가 레퍼런스 10을 이기고, 바깥에서 보면 그 에셋 전체가 R 한 칸이 됩니다. 샷의 배리언트(V)는 R보다 강하므로 선택이 있으면 8, 없으면 12입니다.\n\n기억 팁: 안쪽 먼저, 바깥에서는 에셋 전체가 R.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 5단계 '고급: 아크 안에 또 아크가 있을 때'",
+      "sourceIds": [
+        "R12",
+        "R08"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "scope:advanced",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-021",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "One forklift asset file must appear at 12 different locations in a warehouse scene. Which arc fits this requirement?",
+      "stemKo": "지게차 에셋 파일 하나가 창고 씬의 서로 다른 위치 12곳에 나타나야 합니다. 이 요구에 맞는 아크는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A variant set with 12 position variants",
+          "textKo": "위치 배리언트 12개를 가진 배리언트 세트",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 위치 목록 = 배리언트] 배리언트는 한 번에 하나만 선택됩니다. 12곳에 동시에 놓을 수 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "Twelve sublayers of the forklift file",
+          "textKo": "지게차 파일을 서브레이어로 12번 넣기",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어를 반복하면 배치된다] 서브레이어는 같은 경로에 오피니언을 겹칠 뿐, 서로 다른 경로에 에셋을 놓지 못합니다."
+        },
+        {
+          "id": "C",
+          "text": "A reference on each of 12 forklift prims",
+          "textKo": "지게차 프림 12개 각각에 레퍼런스",
+          "correct": true,
+          "explanationKo": "[정답] 같은 에셋을 여러 위치에 배치하라는 요구는 레퍼런스입니다. 반복이 많으면 instanceable 레퍼런스도 고려합니다."
+        },
+        {
+          "id": "D",
+          "text": "A specializes arc to one forklift class prim",
+          "textKo": "지게차 클래스 프림 하나로의 스페셜라이즈",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 클래스 = 배치] 스페셜라이즈는 약한 기본값을 전파합니다. 에셋 내용을 각 위치로 가져오는 아크는 레퍼런스입니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 같은 에셋을 여러 위치에 배치하는 것은 레퍼런스입니다.\n\n왜 그런가요?\n'같은 에셋을 여러 위치에 배치'하라는 요구는 레퍼런스입니다. 서브레이어는 같은 경로에 오피니언을 겹칠 뿐 한 에셋을 /A, /B 두 경로에 놓을 수 없습니다. 반복이 많다면 instanceable 레퍼런스를 고려합니다.\n\n기억 팁: 여러 곳에 놓기 = 레퍼런스.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 1단계 '같은 에셋을 여러 위치에 배치 → 레퍼런스'",
+      "sourceIds": [
+        "R08",
+        "R09"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-022",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A teammate proposes adding the forklift file as a sublayer twice to get forklifts at /Dock/Lift_A and /Dock/Lift_B. Why does this fail?",
+      "stemKo": "동료가 /Dock/Lift_A와 /Dock/Lift_B에 지게차를 두려고 지게차 파일을 서브레이어로 두 번 넣자고 합니다. 왜 실패합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Sublayers only load when the file is packaged as USDZ",
+          "textKo": "서브레이어는 파일을 USDZ로 묶어야만 로드된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 패키지 조건] 서브레이어는 패키지 여부와 관계없이 동작합니다. 문제는 경로입니다."
+        },
+        {
+          "id": "B",
+          "text": "Sublayers stack opinions on the same paths; they cannot place it at two paths",
+          "textKo": "서브레이어는 같은 경로에 오피니언을 겹칠 뿐, 두 경로에 놓지 못한다",
+          "correct": true,
+          "explanationKo": "[정답] 서브레이어는 레이어 전체를 같은 네임스페이스에 겹칩니다. 에셋을 서로 다른 경로에 두려면 레퍼런스를 써야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "A layer may be sublayered only once per stack, so the second entry is silently ignored",
+          "textKo": "레이어는 한 번만 서브레이어로 넣을 수 있어 두 번째는 무시된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 횟수 제한이 원인] 핵심은 횟수가 아니라, 서브레이어가 경로를 바꾸지 않는다는 점입니다."
+        },
+        {
+          "id": "D",
+          "text": "Sublayers are weaker than references, so both are hidden",
+          "textKo": "서브레이어는 레퍼런스보다 약해서 둘 다 가려진다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 강도 문제] 강도와 관계없이 서브레이어는 에셋을 다른 경로로 옮기지 않습니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 서브레이어는 같은 경로에 겹치기만 하므로 두 위치 배치는 레퍼런스로 합니다.\n\n왜 그런가요?\n서브레이어는 같은 경로에 오피니언을 겹칠 뿐, 한 에셋을 /A, /B 두 경로에 놓을 수 없습니다. 같은 에셋을 여러 위치에 배치하라는 요구는 레퍼런스입니다.\n\n기억 팁: 겹치기 = 서브레이어, 옮겨 놓기 = 레퍼런스.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 1단계 '같은 에셋을 여러 위치에 배치 → 레퍼런스'",
+      "sourceIds": [
+        "R08",
+        "R09"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-023",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "robot.usda has defaultPrim = \"Robot\". A prim authors references = @./robot.usda@ with no prim path. What is brought in?",
+      "stemKo": "robot.usda에 defaultPrim = \"Robot\"이 있습니다. 한 프림이 프림 경로 없이 references = @./robot.usda@를 적었습니다. 무엇을 가져옵니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Every root prim in robot.usda, side by side",
+          "textKo": "robot.usda의 모든 루트 프림을 나란히",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 경로가 없으면 전부] 레퍼런스는 프림 하나를 가져옵니다. 경로가 없으면 defaultPrim을 씁니다."
+        },
+        {
+          "id": "B",
+          "text": "Nothing, because a prim path is always required",
+          "textKo": "프림 경로가 항상 필요하므로 아무것도",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 경로 필수] 프림 경로를 생략하면 대상 레이어의 defaultPrim이 사용됩니다."
+        },
+        {
+          "id": "C",
+          "text": "The first prim written in robot.usda",
+          "textKo": "robot.usda에 처음 적힌 프림",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 첫 번째가 기본] 파일에 적힌 순서가 아니라 defaultPrim 메타데이터가 기준입니다."
+        },
+        {
+          "id": "D",
+          "text": "The prim named by defaultPrim, /Robot",
+          "textKo": "defaultPrim이 가리키는 프림 /Robot",
+          "correct": true,
+          "explanationKo": "[정답] 프림 경로를 생략하면 대상 레이어의 defaultPrim이 사용됩니다. 그래서 에셋 파일에는 defaultPrim을 지정하는 것이 좋습니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 프림 경로를 생략하면 defaultPrim을 가져옵니다.\n\n왜 그런가요?\nreferences = @./robot.usda@</Robot>처럼 파일과 프림 경로를 지정하며, 프림 경로를 생략하면 대상 레이어의 defaultPrim이 사용됩니다. defaultPrim이 없으면 어느 프림을 가져올지 정할 수 없어 레퍼런스가 해석되지 않습니다.\n\n기억 팁: 경로 생략 = defaultPrim.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 1단계 '레퍼런스: 프림을 지정한 위치로 가져오기'",
+      "sourceIds": [
+        "R10",
+        "R09"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-024",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "/Cell/Press_01 has a payload whose prim contains a child named Frame. What does this code print?",
+      "stemKo": "/Cell/Press_01에는 Frame이라는 자식을 가진 프림을 가져오는 페이로드가 있습니다. 다음 코드는 무엇을 출력합니까?",
+      "code": {
+        "language": "python",
+        "source": "from pxr import Usd, Sdf\nheavy = Sdf.Layer.CreateAnonymous(\"press.usda\")\nheavy.ImportFromString('#usda 1.0\\n(defaultPrim = \"Press\")\\ndef \"Press\"\\n{\\n    def \"Frame\"\\n    {\\n    }\\n}\\n')\nstage = Usd.Stage.CreateInMemory()\nm = stage.DefinePrim(\"/Cell/Press_01\")\nm.GetPayloads().AddPayload(heavy.identifier)\nstage.Unload(\"/Cell/Press_01\")\nprint(stage.GetPrimAtPath(\"/Cell/Press_01\").IsValid(), stage.GetPrimAtPath(\"/Cell/Press_01/Frame\").IsValid())"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "False False",
+          "textKo": "False False",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 언로드 = 프림 삭제] 언로드해도 페이로드를 가진 프림 자체는 남습니다."
+        },
+        {
+          "id": "B",
+          "text": "True False",
+          "textKo": "True False",
+          "correct": true,
+          "explanationKo": "[정답] Unload는 페이로드가 가져온 자식 프림만 내립니다. Press_01은 남고 Frame은 사라집니다."
+        },
+        {
+          "id": "C",
+          "text": "True True",
+          "textKo": "True True",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 언로드는 표시만 바꾼다] 언로드하면 페이로드 내용이 합성에서 빠지므로 Frame은 스테이지에 없습니다."
+        },
+        {
+          "id": "D",
+          "text": "False True",
+          "textKo": "False True",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 부모만 사라진다] 자식은 부모 없이 남을 수 없습니다. 사라지는 것은 페이로드가 가져온 자식입니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 언로드하면 페이로드가 가져온 자식만 사라지고 페이로드를 가진 프림은 남습니다.\n\n왜 그런가요?\nstage.Unload(경로)로 페이로드를 내리면 페이로드가 가져온 자식 프림만 사라지며, 페이로드를 가진 프림 자체는 남습니다. 그래서 식별 정보를 페이로드 바깥에 두면 언로드 상태에서도 무엇인지 알 수 있습니다.\n\n기억 팁: 언로드 = 짐만 내리고 상자 이름표는 남는다.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 4단계 '코드로 로드 제어하기'",
+      "sourceIds": [
+        "R10",
+        "R09"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "scope:advanced",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-025",
+      "domainId": "D2",
+      "objectiveId": "2.5",
+      "lessonIds": [
+        "L-D2-05"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A layout artist's script accidentally had the robot asset layer as its edit target while moving Robot_02. What is the main problem?",
+      "stemKo": "레이아웃 아티스트의 스크립트가 Robot_02를 옮기는 동안 실수로 로봇 에셋 레이어를 편집 대상으로 잡고 있었습니다. 가장 큰 문제는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The asset team's file changed, affecting every scene using it",
+          "textKo": "에셋 팀 파일이 바뀌어 그 에셋을 쓰는 모든 씬에 영향이 간다",
+          "correct": true,
+          "explanationKo": "[정답] 편집 대상을 잘못 지정하면 남의 레이어를 수정하게 됩니다. 비파괴 협업이 깨지고 다른 씬까지 바뀝니다."
+        },
+        {
+          "id": "B",
+          "text": "Nothing; edits always go to the session layer anyway",
+          "textKo": "문제없다. 수정은 어차피 항상 세션 레이어로 간다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 항상 세션에 쓴다] 수정은 편집 대상으로 지정된 레이어에 기록됩니다."
+        },
+        {
+          "id": "C",
+          "text": "The move is lost, because asset layers are read-only",
+          "textKo": "에셋 레이어는 읽기 전용이라 이동이 사라진다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 남의 파일은 못 고친다] 편집 대상으로 지정하면 그 레이어에 실제로 기록됩니다. 그래서 위험합니다."
+        },
+        {
+          "id": "D",
+          "text": "Only the viewer cache is wrong until the stage is reloaded from disk",
+          "textKo": "스테이지를 디스크에서 다시 열 때까지 뷰어 캐시만 잘못 보인다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 화면 문제] 캐시 문제가 아니라 다른 팀 파일에 데이터가 적힌 문제입니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 편집 대상이 잘못되면 남의 레이어(에셋 파일)를 고치게 됩니다.\n\n왜 그런가요?\nPython API에서는 stage.SetEditTarget(layer)로 오피니언이 기록될 레이어를 정합니다. 편집 대상을 잘못 지정하면 남의 레이어를 수정하거나, 약한 레이어에 써서 결과가 보이지 않는 문제가 생깁니다. 레이아웃 변경은 layout.usda에 희소 오버라이드로 적어야 합니다.\n\n기억 팁: 쓰기 전에 편집 대상부터 확인.\n\n다시 볼 곳: 레슨 「비파괴 협업」 3단계 '편집 대상(Edit Target) 정하기'",
+      "sourceIds": [
+        "R14"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-026",
+      "domainId": "D2",
+      "objectiveId": "2.6",
+      "lessonIds": [
+        "L-D2-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "You are building a gripper variant set (twoFinger, suction, magnetic) for a robot asset. What should go inside each variant?",
+      "stemKo": "로봇 에셋에 그리퍼 배리언트 세트(twoFinger, suction, magnetic)를 만들고 있습니다. 각 배리언트 안에는 무엇을 넣어야 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A full copy of the whole robot, so each variant is complete",
+          "textKo": "각 배리언트가 완전하도록 로봇 전체 사본",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 통째로 넣어야 안전] 전체를 복사하면 공통 부분을 고칠 때 모든 배리언트를 고쳐야 합니다."
+        },
+        {
+          "id": "B",
+          "text": "Only the robot body, with grippers kept outside",
+          "textKo": "로봇 본체만 넣고 그리퍼는 밖에 둔다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 안팎을 거꾸로] 모든 배리언트에 공통인 본체가 밖에, 달라지는 그리퍼가 안에 있어야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "Nothing; variants only hold a name for the selection",
+          "textKo": "아무것도 넣지 않는다. 배리언트는 선택 이름만 가진다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 배리언트 = 라벨] 배리언트 안에는 값, 자식 프림, 레퍼런스 등 어떤 오피니언이든 넣을 수 있습니다."
+        },
+        {
+          "id": "D",
+          "text": "Only what differs: each gripper's own geometry and settings",
+          "textKo": "달라지는 것만: 그리퍼별 형상과 설정",
+          "correct": true,
+          "explanationKo": "[정답] 공통 부분(본체, 장착 플랜지)은 배리언트 밖에 두고, 달라지는 그리퍼 형상만 안에 둡니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 공통은 밖, 차이만 안에 둡니다.\n\n왜 그런가요?\n모든 배리언트에 공통인 내용(로봇 본체, 장착 플랜지)은 배리언트 밖에 두고, 다른 부분(그리퍼 형상)만 안에 둡니다. 각 배리언트에 전체 로봇을 복사해 넣으면 중복이 생기고 공통 부분 수정 시 모든 배리언트를 고쳐야 합니다.\n\n기억 팁: 공통은 밖, 차이는 안.\n\n다시 볼 곳: 레슨 「배리언트 세트」 6단계 '설계 원칙: 공통은 밖, 차이만 안'",
+      "sourceIds": [
+        "R11",
+        "R29"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-027",
+      "domainId": "D2",
+      "objectiveId": "2.6",
+      "lessonIds": [
+        "L-D2-06"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "The 'suction' variant contains a payload to a heavy vacuum-cup mesh. The selection is 'twoFinger', and the stage is opened with all payloads loaded. Is the cup mesh on the stage?",
+      "stemKo": "'suction' 배리언트 안에 무거운 진공 컵 메시를 가리키는 페이로드가 있습니다. 선택은 'twoFinger'이고, 스테이지는 모든 페이로드를 로드해서 열었습니다. 컵 메시가 스테이지에 있습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Yes, because LoadAll loads every payload anywhere in the file",
+          "textKo": "있다. LoadAll은 파일의 모든 페이로드를 로드한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 모두 로드 = 파일 전체] LoadAll은 합성에 참여하는 페이로드를 로드합니다. 선택되지 않은 배리언트 안은 합성되지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "Yes, but it is hidden until the variant changes",
+          "textKo": "있지만 배리언트가 바뀔 때까지 숨겨져 있다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 숨김 상태로 존재] 선택되지 않은 배리언트의 프림은 숨겨진 것이 아니라 스테이지에 아예 없습니다."
+        },
+        {
+          "id": "C",
+          "text": "No; unselected variant contents, payloads too, are not composed",
+          "textKo": "없다. 선택 안 된 배리언트는 페이로드도 합성 안 된다",
+          "correct": true,
+          "explanationKo": "[정답] 배리언트 안에는 페이로드도 넣을 수 있지만, 선택되지 않은 배리언트의 내용은 스테이지에 나타나지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "No, because payloads cannot be placed inside variants",
+          "textKo": "없다. 페이로드는 배리언트 안에는 둘 수 없기 때문이다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 배리언트 안 제약] 배리언트 안에는 레퍼런스, 페이로드를 포함해 어떤 오피니언이든 넣을 수 있습니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 선택되지 않은 배리언트 안의 페이로드는 합성되지 않으므로 로드되지 않습니다.\n\n왜 그런가요?\n배리언트 안에는 어트리뷰트 값뿐 아니라 자식 프림, 레퍼런스, 페이로드 등 어떤 오피니언이든 넣을 수 있습니다. 하지만 선택되지 않은 배리언트의 내용은 보이지 않습니다. 그래서 suction 배리언트 안에서만 진공 컵 메시를 가져오는 설계가 가능합니다.\n\n기억 팁: 선택 안 됨 = 없음(페이로드 포함).\n\n다시 볼 곳: 레슨 「배리언트 세트」 4단계 '배리언트 안에는 무엇이든 넣을 수 있다', 5단계 '선택을 바꾸면 자식 프림 구성도 바뀐다'",
+      "sourceIds": [
+        "R11",
+        "R29"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-028",
+      "domainId": "D2",
+      "objectiveId": "2.7",
+      "lessonIds": [
+        "L-D2-07"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "During a review you must report, for one attribute, what kind of source produced its value: a default or time samples. Which Python call gives this?",
+      "stemKo": "검토 중에 어트리뷰트 하나의 값이 어떤 종류의 출처(기본값 또는 타임 샘플)에서 나왔는지 보고해야 합니다. 이를 알려 주는 Python 호출은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "attr.GetResolveInfo()",
+          "textKo": "attr.GetResolveInfo()",
+          "correct": true,
+          "explanationKo": "[정답] GetResolveInfo()는 값이 기본값에서 왔는지, 타임 샘플에서 왔는지 같은 출처 종류를 알려 줍니다."
+        },
+        {
+          "id": "B",
+          "text": "stage.GetRootLayer()",
+          "textKo": "stage.GetRootLayer()",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 루트 = 값의 출처] 루트 레이어 객체를 돌려줄 뿐, 특정 값의 출처 종류를 알려 주지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "prim.GetTypeName()",
+          "textKo": "prim.GetTypeName()",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 타입 = 값 정보] 프림의 타입 이름을 돌려줍니다. 어트리뷰트 값의 출처와는 관계없습니다."
+        },
+        {
+          "id": "D",
+          "text": "stage.Traverse()",
+          "textKo": "stage.Traverse()",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 순회 = 진단] 프림을 차례로 방문할 뿐입니다. 값의 출처 종류는 알려 주지 않습니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 출처 종류(기본값/타임 샘플)는 GetResolveInfo()로 확인합니다.\n\n왜 그런가요?\n진단 도구에는 usdview의 Layer Stack / Composition 패널과 Python의 GetPrimStack(), GetPropertyStack(), GetResolveInfo()가 있습니다. GetResolveInfo()는 값이 기본값에서 왔는지, 타임 샘플에서 왔는지 같은 출처 종류도 알려 줍니다.\n\n기억 팁: 어디서 왔나(레이어) = PropertyStack, 어떤 종류 = ResolveInfo.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 6단계 '진단 도구'",
+      "sourceIds": [
+        "R13",
+        "R11"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-029",
+      "domainId": "D2",
+      "objectiveId": "2.7",
+      "lessonIds": [
+        "L-D2-07"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Robot_09's joint limits are authored inside its payload. A script opens the stage with Usd.Stage.LoadNone and cannot find the limit attributes. What should you check first?",
+      "stemKo": "Robot_09의 조인트 한계 값은 페이로드 안에 작성되어 있습니다. 스크립트가 Usd.Stage.LoadNone으로 스테이지를 열었더니 한계 어트리뷰트를 찾지 못합니다. 무엇부터 확인해야 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Whether a stronger layer deleted the limits",
+          "textKo": "더 강한 레이어가 한계 값을 지웠는지",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 항상 더 강한 값 탓] 페이로드를 로드하지 않았다면 그 안의 오피니언은 처음부터 합성되지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "Whether the limits should be stored as metadata instead",
+          "textKo": "한계 값을 메타데이터로 옮겨 저장해야 하는지 여부",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 저장 위치를 바꾼다] 어트리뷰트에 둔 것은 맞습니다. 문제는 그 데이터가 로드되었는지입니다."
+        },
+        {
+          "id": "C",
+          "text": "Whether the payload is loaded, e.g. stage.Load()",
+          "textKo": "페이로드 로드 여부(stage.Load())",
+          "correct": true,
+          "explanationKo": "[정답] 진단 순서의 '로드 상태' 단계입니다. LoadNone으로 열면 페이로드 안의 오피니언이 보이지 않으므로 필요한 경로를 Load합니다."
+        },
+        {
+          "id": "D",
+          "text": "Whether the file was saved as .usda",
+          "textKo": "파일이 .usda로 저장되었는지",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 포맷 문제] 인코딩은 내용과 로드 여부에 영향을 주지 않습니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 오피니언이 언로드된 페이로드 안에 있지 않은지 확인합니다.\n\n왜 그런가요?\n보이지 않는 오피니언을 진단할 때 로드 상태 단계에서는 '오피니언이 언로드된 페이로드 안에 있지 않은가?'를 확인합니다. LoadNone으로 열었다면 stage.Load('/Cell/Robot_09')처럼 필요한 것만 로드합니다.\n\n기억 팁: 안 보이면: 로드됐나?\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 3단계 '로드 상태와 배리언트'",
+      "sourceIds": [
+        "R13",
+        "R11"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-030",
+      "domainId": "D3",
+      "objectiveId": "3.1",
+      "lessonIds": [
+        "L-D3-01"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Each workstream (layout, lighting, simulation setup) gets its own sublayer in shot.usda. Why does this let the teams work in parallel?",
+      "stemKo": "shot.usda에서 각 워크스트림(레이아웃, 조명, 시뮬레이션 설정)이 자기 서브레이어를 하나씩 가집니다. 이것이 팀들의 병렬 작업을 가능하게 하는 이유는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Sublayers lock the stage so that only one team can edit at any time",
+          "textKo": "서브레이어가 스테이지를 잠가 한 번에 한 팀만 편집하게 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 잠금으로 순서 정하기] 잠금은 병렬 작업이 아니라 순차 작업입니다. 서브레이어에는 그런 잠금이 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "USD automatically merges conflicting edits made inside one shared file",
+          "textKo": "USD가 공유 파일 하나 안의 충돌하는 수정을 자동으로 병합한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: USD가 병합해 준다] USD는 한 파일 안의 동시 수정을 병합하지 않습니다. 파일을 나누는 것이 핵심입니다."
+        },
+        {
+          "id": "C",
+          "text": "Each team writes only its own layer, so no one overwrites another team's file",
+          "textKo": "각 팀이 자기 레이어에만 쓰므로 다른 팀의 파일을 덮어쓰지 않는다",
+          "correct": true,
+          "explanationKo": "[정답] 여러 팀이 각자 레이어에 작성하므로 서로의 파일을 덮어쓰지 않고 병렬로 작업할 수 있습니다."
+        },
+        {
+          "id": "D",
+          "text": "Each sublayer holds a private copy of the whole scene for its own team",
+          "textKo": "각 서브레이어가 팀 전용으로 씬 전체의 사본을 가진다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어 = 사본] 서브레이어는 자기 팀이 바꾸는 오피니언만 담습니다. 씬 전체를 복사하지 않습니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 팀마다 자기 서브레이어에만 쓰므로 서로의 파일을 덮어쓰지 않고 병렬 작업이 가능합니다.\n\n왜 그런가요?\n워크스트림마다 서브레이어를 하나씩 둡니다. 예: shot.usda의 subLayers = [sim_setup.usda, lighting.usda, layout.usda]. 각 팀은 자기 레이어에만 작성하므로 서로의 파일을 덮어쓰지 않고 병렬로 작업할 수 있습니다. 충돌하는 값은 레이어 순서(앞이 강함)로 정해집니다.\n\n기억 팁: 팀마다 파일 하나 = 동시에 작업.\n\n다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 3단계 '레이어 배치와 강도 순서'",
+      "sourceIds": [
+        "R14",
+        "R12"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-031",
+      "domainId": "D3",
+      "objectiveId": "3.1",
+      "lessonIds": [
+        "L-D3-01"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "When the simulation setup team and the layout team author the same property, the simulation values must win. shot.usda lists both as sublayers. Where should sim_setup.usda go?",
+      "stemKo": "시뮬레이션 설정팀과 레이아웃팀이 같은 프로퍼티를 작성하면 시뮬레이션 값이 이겨야 합니다. shot.usda는 두 파일을 서브레이어로 나열합니다. sim_setup.usda는 어디에 두어야 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Before layout.usda in subLayers, the stronger position",
+          "textKo": "subLayers에서 layout.usda보다 앞, 더 강한 위치",
+          "correct": true,
+          "explanationKo": "[정답] 서브레이어 목록은 앞쪽이 더 강합니다. 충돌 시 이겨야 할 작업을 앞에 둡니다."
+        },
+        {
+          "id": "B",
+          "text": "After layout.usda in subLayers, since later entries are stronger",
+          "textKo": "subLayers에서 layout.usda 뒤. 뒤에 있는 항목이 더 강하기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 나중 = 강함] 서브레이어 목록은 앞(위)에 있는 레이어가 더 강합니다. 뒤에 두면 레이아웃 값이 이깁니다."
+        },
+        {
+          "id": "C",
+          "text": "Anywhere in subLayers, since the order has no effect on values",
+          "textKo": "subLayers 어디든 상관없다. 순서는 값에 영향을 주지 않는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 순서 무관] 같은 프로퍼티에 오피니언이 겹치면 서브레이어 순서가 어떤 값이 이길지 정합니다."
+        },
+        {
+          "id": "D",
+          "text": "Inside a variant set, so the simulation team can select it",
+          "textKo": "시뮬레이션팀이 선택할 수 있게 배리언트 세트 안에 넣는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 팀 = 배리언트] 배리언트는 대안 중 하나를 고르는 장치입니다. 두 팀의 작업은 동시에 필요하므로 레이어로 나눕니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 충돌 시 이겨야 할 워크스트림의 서브레이어를 목록 앞(더 강한 위치)에 둡니다.\n\n왜 그런가요?\n워크스트림마다 서브레이어를 하나씩 두고, 충돌할 때 이겨야 할 작업을 앞에 둡니다. 예를 들어 subLayers = [sim_setup.usda, lighting.usda, layout.usda]이면 sim_setup.usda가 가장 강합니다. 각 팀이 자기 레이어에만 쓰므로 병렬 작업도 가능합니다.\n\n기억 팁: 서브레이어는 앞이 강하다.\n\n다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 3단계 '레이어 배치와 강도 순서'",
+      "sourceIds": [
+        "R14",
+        "R12"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-032",
+      "domainId": "D3",
+      "objectiveId": "3.2",
+      "lessonIds": [
+        "L-D3-02"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "In one workflow diagram, a teammate draws both 'who hands what to whom' and 'which layer references which layer' with the same kind of arrow. What is the better practice?",
+      "stemKo": "한 워크플로 다이어그램에서 동료가 '누가 누구에게 무엇을 넘기는가'와 '어떤 레이어가 어떤 레이어를 레퍼런스하는가'를 같은 종류의 화살표로 그렸습니다. 더 좋은 방법은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Keep only data flow arrows, since composition happens automatically",
+          "textKo": "컴포지션은 자동으로 일어나므로 데이터 흐름 화살표만 남긴다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 컴포지션은 몰라도 된다] 어떤 레이어가 어떤 레이어를 레퍼런스하는지도 중요한 설계 정보입니다. 따로 그려 둡니다."
+        },
+        {
+          "id": "B",
+          "text": "Keep them merged, since both describe exactly the same relationship",
+          "textKo": "둘은 완전히 같은 관계를 나타내므로 합친 그대로 둔다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 둘은 같은 관계] 데이터 흐름은 사람과 툴 사이의 전달이고, 컴포지션은 레이어 사이의 구성입니다. 같은 관계가 아닙니다."
+        },
+        {
+          "id": "C",
+          "text": "Keep only composition arrows, since data flow is implied by them",
+          "textKo": "데이터 흐름은 저절로 드러나므로 컴포지션 화살표만 남긴다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 컴포지션에서 흐름이 보인다] 레이어 구성만으로는 누가 내보내고 누가 검토하는지 알 수 없습니다."
+        },
+        {
+          "id": "D",
+          "text": "Draw data flow and composition relations separately",
+          "textKo": "데이터 흐름과 컴포지션 관계를 분리해서 그린다",
+          "correct": true,
+          "explanationKo": "[정답] 두 관계는 서로 다른 관계입니다. 한 그림에 섞으면 혼란스러우므로 분리해서 그립니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 데이터 흐름과 컴포지션 관계는 다른 관계이므로 분리해서 그립니다.\n\n왜 그런가요?\n데이터 흐름은 누가 무엇을 넘기는가이고, 컴포지션 관계는 어떤 레이어가 어떤 레이어를 레퍼런스하는가입니다. 서로 다른 관계를 한 그림에 섞으면 혼란스러우므로 분리해서 그리는 것이 좋습니다.\n\n기억 팁: 넘기는 흐름 ≠ 합치는 구조.\n\n다시 볼 곳: 레슨 「워크플로 다이어그램」 5단계 '데이터 흐름과 컴포지션 관계는 분리'",
+      "sourceIds": [
+        "R16",
+        "R17"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-033",
+      "domainId": "D3",
+      "objectiveId": "3.2",
+      "lessonIds": [
+        "L-D3-02"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "The CAD export step will change how joints are written. Following good workflow-diagram practice, who should be notified and re-checked first?",
+      "stemKo": "CAD 내보내기 단계가 조인트를 기록하는 방식을 바꿀 예정입니다. 좋은 워크플로 다이어그램 방식에 따르면 누구에게 먼저 알리고 다시 검사해야 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The final customer, since they see the delivered result at the end",
+          "textKo": "최종 결과를 마지막에 보는 고객",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 끝이 먼저] 고객은 여러 단계 뒤에 있습니다. 바로 다음 단계에서 먼저 문제가 드러납니다."
+        },
+        {
+          "id": "B",
+          "text": "The immediate downstream consumer along the arrow",
+          "textKo": "화살표를 따라 바로 다음에 있는 소비자",
+          "correct": true,
+          "explanationKo": "[정답] 상위 단계가 바뀌면 화살표를 따라 바로 다음 소비자가 가장 먼저 영향을 받습니다. 그 소비자에게 먼저 알리고 다시 검사합니다."
+        },
+        {
+          "id": "C",
+          "text": "Nobody until the next quarterly pipeline review meeting",
+          "textKo": "다음 분기 파이프라인 검토 회의 전까지는 아무에게도 알리지 않는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 나중에 모아서] 알리지 않으면 하위 단계가 조용히 깨집니다. 바뀌는 즉시 다음 소비자에게 알립니다."
+        },
+        {
+          "id": "D",
+          "text": "Only the CAD team itself, since it owns the export change",
+          "textKo": "변경을 맡은 CAD 팀 자신에게만 알린다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 바꾼 팀만 알면 된다] 영향을 받는 쪽은 산출물을 받는 소비자입니다. 생산자만 알아서는 소용이 없습니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 상위 단계가 바뀌면 화살표를 따라 바로 다음 소비자에게 먼저 알리고 다시 검사합니다.\n\n왜 그런가요?\n워크플로 다이어그램에는 생산자, 산출물, 소비자, 검사, 소유자를 표시합니다. 상위 단계가 바뀌면 화살표를 따라 바로 다음 소비자가 가장 먼저 영향을 받으므로, 그 소비자에게 먼저 알리고 검사를 다시 실행합니다.\n\n기억 팁: 변경은 화살표 한 칸 아래부터.\n\n다시 볼 곳: 레슨 「워크플로 다이어그램」 3단계 '퍼블리시 경계와 소유자'",
+      "sourceIds": [
+        "R16",
+        "R17"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-034",
+      "domainId": "D3",
+      "objectiveId": "3.3",
+      "lessonIds": [
+        "L-D3-03"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "An asset has three kinds of names. Which one tells you which release you have, such as v1.4.0?",
+      "stemKo": "에셋에는 세 종류의 이름이 있습니다. v1.4.0처럼 어떤 릴리스인지 알려 주는 것은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The asset identity name, such as GripperTwoFinger in the library",
+          "textKo": "라이브러리의 GripperTwoFinger 같은 에셋 정체성 이름",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 정체성 = 버전] 정체성은 이것이 무엇인가를 나타냅니다. 같은 에셋의 여러 버전이 같은 정체성을 가집니다."
+        },
+        {
+          "id": "B",
+          "text": "The prim name, written as Robot_v1_4_0 in the scene hierarchy",
+          "textKo": "씬 계층에 Robot_v1_4_0처럼 적은 프림 이름",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름에 버전] 프림 이름에 버전을 넣으면 버전업마다 경로가 바뀌어 오버라이드가 깨집니다."
+        },
+        {
+          "id": "C",
+          "text": "The scene placement path, such as /Cell/Robot_03/Gripper",
+          "textKo": "/Cell/Robot_03/Gripper 같은 씬 배치 경로",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 경로 = 버전] 씬 배치는 씬 어디에 놓였는가를 나타낼 뿐입니다. 버전 정보가 아닙니다."
+        },
+        {
+          "id": "D",
+          "text": "The release identifier, kept in assetInfo or version control",
+          "textKo": "assetInfo나 버전 관리 시스템에 기록하는 릴리스 식별자",
+          "correct": true,
+          "explanationKo": "[정답] 릴리스 식별자는 어떤 버전인가를 나타내며, assetInfo나 버전 관리 시스템에 기록합니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 버전은 릴리스 식별자로, assetInfo나 버전 관리 시스템에 기록합니다.\n\n왜 그런가요?\n에셋 이름은 세 가지로 구분합니다. 정체성(identity)은 이것이 무엇인가(GripperTwoFinger), 씬 배치(placement)는 어디에 놓였는가(/Cell/Robot_03/Gripper), 릴리스 식별자(release)는 어떤 버전인가(v1.4.0)입니다. 버전 번호는 프림 이름에 넣지 않습니다.\n\n기억 팁: 무엇·어디·몇 번째 = 정체성·배치·릴리스.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 2단계 '세 가지 이름을 구분하기'",
+      "sourceIds": [
+        "R15"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-035",
+      "domainId": "D3",
+      "objectiveId": "3.3",
+      "lessonIds": [
+        "L-D3-03"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "The asset team renames the child prim Gripper to EndEffector. The layout layer still has over \"Robot\" { over \"Gripper\" { ... } }. The shot opens without any error. What actually happened to the layout overrides?",
+      "stemKo": "에셋팀이 자식 프림 Gripper의 이름을 EndEffector로 바꿨습니다. 레이아웃 레이어에는 여전히 over \"Robot\" { over \"Gripper\" { ... } }가 있습니다. 샷은 오류 없이 열립니다. 레이아웃 오버라이드는 실제로 어떻게 되었습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "USD followed the rename and moved them onto EndEffector automatically",
+          "textKo": "USD가 이름 변경을 따라가 EndEffector로 자동으로 옮겼다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름 변경 추적] USD는 이름 변경을 추적하지 않습니다. 오버라이드는 적힌 경로 그대로 남습니다."
+        },
+        {
+          "id": "B",
+          "text": "They no longer apply to any real prim and are silently ignored",
+          "textKo": "더 이상 실제 프림에 적용되지 않고 조용히 무시된다",
+          "correct": true,
+          "explanationKo": "[정답] 프림 경로는 인터페이스입니다. 이름이 바뀌면 경로 기반 오버라이드가 갈 곳을 잃고, 오류 없이 무시되는 경우가 많습니다."
+        },
+        {
+          "id": "C",
+          "text": "They created a new, fully defined Gripper prim next to EndEffector",
+          "textKo": "EndEffector 옆에 완전히 정의된 새 Gripper 프림을 만들었다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: over = def] over는 프림을 정의하지 않습니다. 형상도 타입도 없는 빈 껍데기일 뿐입니다."
+        },
+        {
+          "id": "D",
+          "text": "The stage refused to compose until the paths matched once again",
+          "textKo": "경로가 다시 맞을 때까지 스테이지가 합성을 거부했다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 오류로 알려 준다] 문제는 오류가 나지 않는다는 점입니다. 그래서 더 찾기 어렵습니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 프림 이름을 바꾸면 경로 기반 오버라이드가 조용히 적용되지 않게 됩니다.\n\n왜 그런가요?\n에셋의 프림 경로는 다른 팀이 의존하는 인터페이스입니다. Gripper를 EndEffector로 이름만 바꿔도 over \"Gripper\" 오버라이드는 더 이상 아무 프림에도 적용되지 않고, 오류 없이 조용히 무시되는 경우가 많습니다. 공개 경로는 안정적으로 유지해야 합니다.\n\n기억 팁: 경로 = 약속, 바꾸면 조용히 깨진다.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 1단계 '프림 경로는 인터페이스다'",
+      "sourceIds": [
+        "R15"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-036",
+      "domainId": "D3",
+      "objectiveId": "3.4",
+      "lessonIds": [
+        "L-D3-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "A reviewer wants to reopen exactly the scene shown at last week's customer review. Which asset path style supports this?",
+      "stemKo": "리뷰 담당자가 지난주 고객 리뷰에서 보여 준 장면을 그대로 다시 열고 싶어 합니다. 이를 가능하게 하는 에셋 경로 방식은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Relative paths only, since they never change meaning",
+          "textKo": "의미가 바뀌지 않는 상대 경로만 쓰는 방식",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 상대 경로 = 재현] 상대 경로는 이식성에 좋지만, 가리키는 파일 내용이 바뀌면 재현할 수 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "Floating paths, such as robot/latest/robot.usd",
+          "textKo": "robot/latest/robot.usd 같은 유동 경로",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 최신이 정답] 유동 경로는 시간이 지나면 다른 내용을 가리킵니다. 지난주 장면이 아니라 오늘의 최신본이 열립니다."
+        },
+        {
+          "id": "C",
+          "text": "Pinned paths, such as robot/v1.4.0/robot.usd",
+          "textKo": "robot/v1.4.0/robot.usd 같은 고정 경로",
+          "correct": true,
+          "explanationKo": "[정답] 고정(pinned) 경로는 시간이 지나도 같은 내용을 가리키므로 과거 장면을 재현할 수 있습니다."
+        },
+        {
+          "id": "D",
+          "text": "Absolute paths on the reviewer's own workstation disk",
+          "textKo": "리뷰 담당자 PC 디스크의 절대 경로",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 내 PC면 그대로] 절대 경로는 다른 환경에서 깨지고, 파일 내용이 바뀌는 것도 막지 못합니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 과거 장면 재현에는 고정(pinned) 경로나 식별자를 씁니다.\n\n왜 그런가요?\nrobot/latest/robot.usd 같은 유동(floating) 경로는 편하지만 시간이 지나면 같은 경로가 다른 내용을 가리킵니다. 지난주 리뷰 장면을 그대로 다시 열려면 robot/v1.4.0/robot.usd처럼 고정된 경로나 식별자를 써야 합니다.\n\n기억 팁: 편의 = latest, 재현 = 버전 고정.\n\n다시 볼 곳: 레슨 「버전 관리와 재현성」 2단계 '재현: 고정(pinned) 경로'",
+      "sourceIds": [
+        "R15",
+        "R14"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-037",
+      "domainId": "D3",
+      "objectiveId": "3.4",
+      "lessonIds": [
+        "L-D3-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A team renames finished files to robot_approved.usd and calls this their approval record. What is still missing?",
+      "stemKo": "한 팀이 완성된 파일 이름을 robot_approved.usd로 바꾸고 이것을 승인 기록이라고 부릅니다. 무엇이 여전히 빠져 있습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A record of who approved which version, and when",
+          "textKo": "누가, 언제, 어떤 버전을 승인했는지에 대한 기록",
+          "correct": true,
+          "explanationKo": "[정답] 파일 이름에 _approved를 붙이는 것은 승인 기록이 아닙니다. 누가, 언제, 어떤 버전을 승인했는지가 남아야 합니다."
+        },
+        {
+          "id": "B",
+          "text": "A second copy named robot_approved_final.usd for safety",
+          "textKo": "안전을 위해 robot_approved_final.usd라는 두 번째 사본",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름을 더 붙인다] 이름을 늘려도 누가 언제 승인했는지는 여전히 알 수 없습니다."
+        },
+        {
+          "id": "C",
+          "text": "A USDZ package that wraps the approved file for delivery",
+          "textKo": "승인된 파일을 전달용으로 감싸는 USDZ 패키지",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 패키지 = 승인] USDZ는 전달용 묶음일 뿐, 승인 정보를 담지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "A custom metadata key whose name is spelled exactly approved",
+          "textKo": "이름이 정확히 approved인 커스텀 메타데이터 키",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 키 이름이 핵심] 키 이름보다 승인한 사람, 시점, 버전이 기록되는지가 중요합니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. _approved라는 이름은 승인 기록이 아니며, 누가·언제·어떤 버전을 승인했는지 기록해야 합니다.\n\n왜 그런가요?\n파일 이름에 _approved를 붙이면 승인된 것처럼 보이지만, 누가 언제 어떤 버전을 승인했는지는 알 수 없습니다. 재현과 추적을 위해서는 승인한 사람, 시점, 정확한 버전이 기록되어야 합니다.\n\n기억 팁: 이름표 ≠ 승인 기록.\n\n다시 볼 곳: 레슨 「버전 관리와 재현성」 5단계 '에셋 해석기와 승인 기록'",
+      "sourceIds": [
+        "R15",
+        "R14"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-038",
+      "domainId": "D3",
+      "objectiveId": "3.5",
+      "lessonIds": [
+        "L-D3-05"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Your simulator, validator and review tool must all read sss:reachLimitM with the same meaning, so a teammate writes a custom schema. They expect every application to understand it right away. What is still needed?",
+      "stemKo": "시뮬레이터, 검증 툴, 리뷰 툴이 모두 sss:reachLimitM을 같은 의미로 읽어야 해서 동료가 커스텀 스키마를 만들었습니다. 동료는 모든 애플리케이션이 바로 그 의미를 이해할 것으로 기대합니다. 무엇이 여전히 필요합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Adding the schema name to the display name of every prim",
+          "textKo": "모든 프림의 표시 이름에 스키마 이름을 붙인다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름에 적으면 된다] 표시 이름은 사람을 위한 라벨입니다. 앱이 스키마를 이해하게 만들지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "Nothing; defining a schema makes every application understand it",
+          "textKo": "필요 없다. 스키마를 정의하면 모든 애플리케이션이 이해한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 스키마 = 자동 이해] 스키마는 이름, 타입, 폴백 값을 정의할 뿐입니다. 소비자 쪽 구현은 따로 필요합니다."
+        },
+        {
+          "id": "C",
+          "text": "Converting the schema into metadata so that all apps can read it",
+          "textKo": "모든 앱이 읽을 수 있도록 스키마를 메타데이터로 바꾼다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 메타데이터면 다 읽는다] 메타데이터로 바꿔도 의미를 해석하는 로직이 없으면 같은 결과입니다."
+        },
+        {
+          "id": "D",
+          "text": "Each consumer installs the schema plugin and adds reading logic",
+          "textKo": "각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현한다",
+          "correct": true,
+          "explanationKo": "[정답] 스키마를 만들었다고 다른 앱이 저절로 의미를 이해하지는 않습니다. 각 소비자가 플러그인을 설치하고 해석 로직을 구현해야 합니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 커스텀 스키마를 만들어도 각 소비자가 플러그인을 설치하고 해석 로직을 구현해야 합니다.\n\n왜 그런가요?\n여러 소비자가 같은 의미로 데이터를 읽어야 하면 커스텀 스키마를 고려합니다. 하지만 스키마를 만들었다고 다른 애플리케이션이 자동으로 그 의미를 이해하지는 않습니다. 각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현해야 하며, 배포·버전 관리·문서화 책임도 생깁니다.\n\n기억 팁: 스키마 = 약속, 읽는 쪽도 준비해야.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 4단계 '스키마에는 책임이 따른다'",
+      "sourceIds": [
+        "R20",
+        "R05"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-039",
+      "domainId": "D3",
+      "objectiveId": "3.6",
+      "lessonIds": [
+        "L-D3-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A shot opens correctly on the author's machine but appears tilted and 100 times too small at a partner studio. No files are missing. Which kind of dependency was most likely left undocumented?",
+      "stemKo": "어떤 샷이 작성자 PC에서는 제대로 열리지만, 협력 스튜디오에서는 기울어지고 100배 작게 보입니다. 빠진 파일은 없습니다. 기록되지 않은 의존성은 어떤 종류일 가능성이 가장 큽니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Asset dependencies, because a texture path must be broken",
+          "textKo": "에셋 의존성. 텍스처 경로가 깨졌기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 텍스처가 원인] 텍스처가 깨지면 색이나 무늬가 틀립니다. 크기와 기울기는 바뀌지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "Layer dependencies, because a sublayer file must be missing",
+          "textKo": "레이어 의존성. 서브레이어 파일이 빠졌기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 모양이 틀리면 파일 누락] 빠진 파일이 없다고 했습니다. 크기와 기울기 문제는 단위·축 가정에서 옵니다."
+        },
+        {
+          "id": "C",
+          "text": "Application assumptions such as metersPerUnit and upAxis",
+          "textKo": "metersPerUnit·upAxis 같은 애플리케이션 가정",
+          "correct": true,
+          "explanationKo": "[정답] 단위와 축은 애플리케이션 가정에 속하는 의존성입니다. 파일이 모두 있어도 이 가정이 다르면 크기와 방향이 어긋납니다."
+        },
+        {
+          "id": "D",
+          "text": "Version dependencies, because the partner has an older release",
+          "textKo": "버전 의존성. 협력사가 예전 릴리스를 갖고 있기 때문이다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 버전 차이] 버전이 달라도 보통 크기가 정확히 100배 바뀌지는 않습니다. 단위 가정을 먼저 봅니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 단위(metersPerUnit)와 축(upAxis)은 애플리케이션 가정 의존성이며 핸드오프 때 명시해야 합니다.\n\n왜 그런가요?\n의존성은 네 종류입니다. 레이어 의존성(서브레이어, 레퍼런스, 페이로드), 에셋 의존성(텍스처, 셰이더 파일), 버전 의존성(어떤 릴리스 기준인가), 애플리케이션 가정(단위, 축, 필요한 스키마·플러그인, 렌더러)입니다. 크기와 방향이 어긋나면 애플리케이션 가정을 먼저 의심합니다.\n\n기억 팁: 크기·방향이 틀리면 단위·축 가정.\n\n다시 볼 곳: 레슨 「의존성과 핸드오프」 2단계 '의존성의 네 종류'",
+      "sourceIds": [
+        "R16",
+        "R15"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-040",
+      "domainId": "D3",
+      "objectiveId": "3.6",
+      "lessonIds": [
+        "L-D3-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "In v1.4 the robot mesh topology changed. The sensor-mount offset check passed on v1.3. A teammate says the v1.3 approval still applies because the work ran in parallel. What is right?",
+      "stemKo": "v1.4에서 로봇 메시의 토폴로지가 바뀌었습니다. 센서 마운트 오프셋 검사는 v1.3에서 통과했습니다. 동료는 작업을 병렬로 했으니 v1.3 승인이 그대로 유효하다고 말합니다. 무엇이 맞습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Keep the approval, because parallel work keeps old checks valid",
+          "textKo": "승인을 유지한다. 병렬 작업이면 예전 검사도 유효하다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 병렬 = 승인 유지] 병렬 작업을 했다고 해서 예전 승인이 새 입력에도 적용되는 것은 아닙니다."
+        },
+        {
+          "id": "B",
+          "text": "Rerun the checks that depend on that mesh, like sensor mounts",
+          "textKo": "센서 마운트처럼 그 메시에 기대는 검사를 다시 실행한다",
+          "correct": true,
+          "explanationKo": "[정답] 토폴로지가 바뀌면 그 메시에 맞춰 작성된 UV, 스키닝, 충돌체, 센서 마운트 검사가 다시 필요할 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "Keep the approval, because topology never affects any checks",
+          "textKo": "승인을 유지한다. 토폴로지는 어떤 검사에도 영향을 주지 않는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 토폴로지는 무관] 정점 구조가 바뀌면 그 위에 만든 데이터와 검사 결과가 달라질 수 있습니다."
+        },
+        {
+          "id": "D",
+          "text": "Delete v1.4 and forbid any topology change from now on",
+          "textKo": "v1.4를 지우고 앞으로 토폴로지 변경을 금지한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 변경 금지] 변경을 영원히 막는 것은 좋은 방법이 아닙니다. 입력이 바뀌면 관련 검사를 다시 실행합니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 상위 에셋이 바뀌면 그 변경에 기대는 검사를 다시 실행해야 합니다.\n\n왜 그런가요?\n상위 에셋이 바뀌었는데 하위 승인이 그대로 유효하다고 착각하는 것이 가장 흔한 함정입니다. 로봇 메시의 토폴로지(정점 구조)가 바뀌면 그 메시에 맞춘 UV, 스키닝, 충돌체, 센서 마운트 오프셋 검사가 다시 필요할 수 있습니다. 입력이 바뀌면 관련 검사를 다시 실행하는 것이 원칙입니다.\n\n기억 팁: 입력이 바뀌면 승인도 다시.\n\n다시 볼 곳: 레슨 「의존성과 핸드오프」 3단계 '가장 흔한 함정: 예전 승인이 그대로 유효하다는 착각'",
+      "sourceIds": [
+        "R16",
+        "R15"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-041",
+      "domainId": "D3",
+      "objectiveId": "3.7",
+      "lessonIds": [
+        "L-D3-07"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "What does this code print?",
+      "stemKo": "다음 코드는 무엇을 출력합니까?",
+      "code": {
+        "language": "python",
+        "source": "from pxr import Usd, UsdGeom\nstage = Usd.Stage.CreateInMemory()\nprint(UsdGeom.GetStageMetersPerUnit(stage),\n      UsdGeom.GetStageUpAxis(stage))"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "0.01 Z",
+          "textKo": "0.01 Z",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 축 기본은 Z] 축의 폴백은 Y입니다. Z-up이 필요하면 직접 작성해야 합니다."
+        },
+        {
+          "id": "B",
+          "text": "1.0 Z",
+          "textKo": "1.0 Z",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 미터·Z-up이 기본] 많은 로봇 파이프라인이 미터·Z-up을 쓰지만, 작성하지 않았을 때의 폴백은 0.01과 Y입니다."
+        },
+        {
+          "id": "C",
+          "text": "1.0 Y",
+          "textKo": "1.0 Y",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 단위 기본은 미터] 단위의 폴백은 1.0(미터)이 아니라 0.01(센티미터)입니다."
+        },
+        {
+          "id": "D",
+          "text": "0.01 Y",
+          "textKo": "0.01 Y",
+          "correct": true,
+          "explanationKo": "[정답] metersPerUnit와 upAxis를 작성하지 않으면 폴백 값인 0.01(센티미터)과 Y가 쓰입니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 작성하지 않은 metersPerUnit와 upAxis는 각각 0.01과 Y로 해석됩니다.\n\n왜 그런가요?\n에셋 가이드라인은 metersPerUnit와 upAxis를 명시하도록 요구합니다. 작성하지 않으면 각각 0.01, Y가 폴백으로 쓰이므로, 미터·Z-up을 기대하는 파이프라인에서는 크기와 방향이 어긋납니다. 그래서 계약에 단위와 축을 적고 자동 검사로 확인합니다.\n\n기억 팁: 안 적으면 0.01·Y.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 1단계 '계약 항목 1: 단위·축과 공개 구조'",
+      "sourceIds": [
+        "R15",
+        "R17"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "scope:advanced",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-042",
+      "domainId": "D3",
+      "objectiveId": "3.8",
+      "lessonIds": [
+        "L-D3-08"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "After switching heavy parts to payloads, a team's 10-prim test scene opens five times faster. They plan to promise the same gain for the 40,000-prim factory scene. What should they do first?",
+      "stemKo": "무거운 부품을 페이로드로 바꾼 뒤, 한 팀의 프림 10개짜리 테스트 씬이 다섯 배 빨리 열립니다. 팀은 프림 40,000개짜리 공장 씬에서도 같은 효과를 약속하려 합니다. 먼저 무엇을 해야 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Promise the gain, because payload speedups scale linearly",
+          "textKo": "약속한다. 페이로드의 속도 향상은 규모에 비례하기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 효과는 그대로 커진다] 실제 씬은 구조와 병목이 다를 수 있습니다. 측정 없이 약속하면 과장이 됩니다."
+        },
+        {
+          "id": "B",
+          "text": "Measure again on a representative scene close to real scale",
+          "textKo": "실제 규모에 가까운 대표 씬에서 다시 측정한다",
+          "correct": true,
+          "explanationKo": "[정답] 작은 테스트 씬에서의 개선이 실제 씬에서도 나타난다는 보장은 없습니다. 대표성 있는 씬에서 다시 측정합니다."
+        },
+        {
+          "id": "C",
+          "text": "Switch every reference in the factory to a payload right away",
+          "textKo": "공장 씬의 모든 레퍼런스를 즉시 페이로드로 바꾼다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 많이 바꿀수록 좋다] 병목을 확인하지 않고 일괄 변경하면 효과를 알 수 없고 불필요한 작업이 생길 수 있습니다."
+        },
+        {
+          "id": "D",
+          "text": "Report the test-scene number, since it was measured honestly",
+          "textKo": "정직하게 측정했으니 테스트 씬 수치를 그대로 보고한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 측정했으니 충분] 정직한 수치라도 대표성이 없으면 공장 씬의 효과를 말해 주지 않습니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 변경 효과는 실제 규모에 가까운 대표 씬에서 다시 측정해 확인합니다.\n\n왜 그런가요?\n먼저 병목을 측정하고 맞는 기능을 고른 뒤, 변경 후에는 대표성 있는 씬(실제 규모와 비슷한 씬)에서 다시 측정해 효과를 확인합니다. 작은 테스트 씬에서의 개선이 실제 씬에서도 나타난다는 보장은 없습니다.\n\n기억 팁: 작은 씬의 숫자는 약속이 아니다.\n\n다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 6단계 '대표 씬에서 다시 측정'",
+      "sourceIds": [
+        "R10",
+        "R19"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-043",
+      "domainId": "D4",
+      "objectiveId": "4.1",
+      "lessonIds": [
+        "L-D4-01"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "You are explaining OpenUSD's value to a business manager. Which outcome is best matched to that stakeholder?",
+      "stemKo": "경영 관리자에게 OpenUSD의 가치를 설명하고 있습니다. 이 이해관계자에게 가장 잘 맞는 결과는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Less lock-in to one vendor through standard-based data",
+          "textKo": "표준 기반 데이터로 특정 벤더 종속이 줄어든다",
+          "correct": true,
+          "explanationKo": "[정답] 표준 기반 데이터가 특정 벤더 종속을 줄인다는 결과는 관리자가 관심을 갖는 결과입니다."
+        },
+        {
+          "id": "B",
+          "text": "Fewer overwrite conflicts when several engineers edit at once",
+          "textKo": "여러 엔지니어가 동시에 편집할 때 덮어쓰기 충돌이 줄어든다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 모든 결과는 모두에게 같다] 이 결과는 엔지니어에게 가장 와닿는 결과입니다. 관리자에게는 벤더 종속 감소가 맞습니다."
+        },
+        {
+          "id": "C",
+          "text": "Memory savings when the same fixture is placed many times",
+          "textKo": "같은 설비를 여러 번 배치할 때 메모리가 절약된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 기술 효과 = 경영 가치] 메모리 절감은 시뮬레이션 담당에게 맞는 결과입니다."
+        },
+        {
+          "id": "D",
+          "text": "Fewer conversion steps between the tools in the pipeline",
+          "textKo": "파이프라인 툴 사이의 변환 단계가 줄어든다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 파이프라인 결과 = 경영 결과] 변환 단계 감소는 파이프라인 담당에게 가장 잘 맞습니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 관리자에게는 표준 기반 데이터로 인한 벤더 종속 감소로 설명합니다.\n\n왜 그런가요?\nOpenUSD의 가치는 기능 목록이 아니라 누구에게 어떤 관찰 가능한 결과가 생기는가로 설명합니다. 엔지니어는 덮어쓰기 충돌 감소, 시뮬레이션 담당은 메모리 절감과 일괄 업데이트, 파이프라인 담당은 변환 단계 감소, 관리자는 특정 벤더 종속 감소에 관심이 있습니다.\n\n기억 팁: 듣는 사람마다 결과가 다르다.\n\n다시 볼 곳: 레슨 「이해관계자 가치」 1단계 '기능이 아니라 결과로', 3단계 '파이프라인 담당과 관리자'",
+      "sourceIds": [
+        "R21",
+        "R14"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-044",
+      "domainId": "D4",
+      "objectiveId": "4.1",
+      "lessonIds": [
+        "L-D4-01"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A proposal says, 'OpenUSD will cut our handoff time by 40%.' It says nothing about whether each tool supports the needed features, whether training is needed, or what converters remain to be built. What is the main weakness?",
+      "stemKo": "어떤 제안서에 'OpenUSD로 핸드오프 시간을 40% 줄인다'고 적혀 있습니다. 각 툴이 필요한 기능을 지원하는지, 교육이 필요한지, 어떤 변환기를 더 만들어야 하는지는 없습니다. 가장 큰 약점은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It should report converted files instead of handoff time",
+          "textKo": "핸드오프 시간 대신 변환한 파일 수를 보고해야 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 활동 지표가 안전] 변환한 파일 수는 활동 지표이지 결과가 아닙니다."
+        },
+        {
+          "id": "B",
+          "text": "40% is too small; the proposal should claim a bigger gain",
+          "textKo": "40%는 너무 작다. 더 큰 효과를 주장해야 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 숫자가 클수록 설득력] 숫자를 키우면 과장이 더 커질 뿐입니다. 빠진 전제를 채우는 것이 먼저입니다."
+        },
+        {
+          "id": "C",
+          "text": "It should list OpenUSD features instead of an outcome number",
+          "textKo": "결과 수치 대신 OpenUSD 기능 목록을 적어야 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 기능 목록이 정답] 가치는 기능이 아니라 결과로 설명합니다. 문제는 결과 문장에 전제가 없다는 점입니다."
+        },
+        {
+          "id": "D",
+          "text": "It omits premises and remaining work, so it overpromises",
+          "textKo": "전제와 남은 작업이 빠져 과장된 약속이 된다",
+          "correct": true,
+          "explanationKo": "[정답] 전제(툴 지원, 교육)와 남은 통합 작업(변환기, 검증 스크립트)을 빼면 과장된 약속이 됩니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 효과를 약속할 때는 전제와 남은 통합 작업을 함께 적어야 과장되지 않습니다.\n\n왜 그런가요?\n가치 제안에는 결과와 함께 전제(각 툴이 필요한 기능을 지원하는가, 교육이 필요한가)와 남은 통합 작업(변환기, 검증 스크립트 등)을 적어야 합니다. 이것을 빼면 과장된 약속이 됩니다. 효과는 증명된 사실이 아니라 검증할 가설입니다.\n\n기억 팁: 결과 + 전제 + 남은 일.\n\n다시 볼 곳: 레슨 「이해관계자 가치」 4단계 '전제와 남은 작업도 함께'",
+      "sourceIds": [
+        "R21",
+        "R14"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-045",
+      "domainId": "D4",
+      "objectiveId": "4.2",
+      "lessonIds": [
+        "L-D4-02"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "In Hydra, which component hands USD stage data to Hydra?",
+      "stemKo": "Hydra에서 USD 스테이지 데이터를 Hydra에 넘겨주는 구성 요소는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "HdEmbree, acting as the scene delegate here",
+          "textKo": "여기서 씬 델리게이트 역할을 하는 HdEmbree",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 렌더러가 데이터를 넘긴다] HdEmbree는 OpenUSD에 들어 있는 렌더 델리게이트 예제입니다."
+        },
+        {
+          "id": "B",
+          "text": "Storm, acting as the render index of Hydra",
+          "textKo": "Hydra의 렌더 인덱스 역할을 하는 Storm",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: Storm = Hydra 전체] Storm은 렌더 델리게이트 하나입니다. 렌더 인덱스도, 씬 델리게이트도 아닙니다."
+        },
+        {
+          "id": "C",
+          "text": "UsdImaging, acting as the scene delegate",
+          "textKo": "씬 델리게이트 역할을 하는 UsdImaging",
+          "correct": true,
+          "explanationKo": "[정답] 씬 델리게이트는 장면 정보를 Hydra가 이해하는 형태로 넘겨주며, USD 스테이지는 UsdImaging이 이 역할을 합니다."
+        },
+        {
+          "id": "D",
+          "text": "The render delegate, reading layers directly",
+          "textKo": "레이어를 직접 읽는 렌더 델리게이트",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 렌더러가 레이어를 읽는다] 렌더 델리게이트는 렌더 인덱스와 씬 델리게이트에서 정보를 받아 이미지를 만듭니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. USD 스테이지의 씬 델리게이트는 UsdImaging입니다.\n\n왜 그런가요?\nHydra는 씬 델리게이트, 렌더 인덱스, 렌더 델리게이트로 이루어집니다. 씬 델리게이트는 장면 정보를 Hydra가 이해하는 형태로 넘겨주고, USD 스테이지는 UsdImaging이 이 역할을 합니다. 렌더 인덱스는 변경 사항과 그릴 대상을 관리하고, 렌더 델리게이트가 실제 이미지를 만듭니다.\n\n기억 팁: USD → UsdImaging(씬 델리게이트) → 렌더 인덱스 → 렌더 델리게이트.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'",
+      "sourceIds": [
+        "R18"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-046",
+      "domainId": "D4",
+      "objectiveId": "4.2",
+      "lessonIds": [
+        "L-D4-02"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Besides Storm, which render delegates ship with OpenUSD as implementation examples?",
+      "stemKo": "Storm 외에 OpenUSD에 구현 예제로 들어 있는 렌더 델리게이트는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "UsdImaging and UsdShade",
+          "textKo": "UsdImaging과 UsdShade",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: Usd 이름이면 렌더러] UsdImaging은 씬 델리게이트, UsdShade는 재질 스키마 영역입니다."
+        },
+        {
+          "id": "B",
+          "text": "HdEmbree and HdTiny",
+          "textKo": "HdEmbree와 HdTiny",
+          "correct": true,
+          "explanationKo": "[정답] OpenUSD에는 실시간 렌더 델리게이트 Storm(HdStorm) 외에 구현 예제인 HdEmbree, HdTiny가 들어 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "usdview and usdchecker",
+          "textKo": "usdview와 usdchecker",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 도구 = 렌더 델리게이트] usdview는 뷰어, usdchecker는 검사 도구입니다. usdview는 Storm을 사용합니다."
+        },
+        {
+          "id": "D",
+          "text": "Sdf and Pcp libraries",
+          "textKo": "Sdf와 Pcp 라이브러리",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 핵심 라이브러리 = 렌더러] Sdf는 레이어 데이터, Pcp는 컴포지션 계산 라이브러리입니다. 렌더 델리게이트가 아닙니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. OpenUSD에는 Storm 외에 예제 렌더 델리게이트 HdEmbree, HdTiny가 들어 있습니다.\n\n왜 그런가요?\nOpenUSD에는 실시간 렌더 델리게이트인 Storm(HdStorm)이 포함되어 있고 usdview가 이를 사용합니다. 구현 예제로 HdEmbree, HdTiny도 들어 있습니다. 여러 상용·오픈소스 렌더러도 자체 Hydra 렌더 델리게이트를 제공하므로 델리게이트만 바꿔 같은 장면을 다른 렌더러로 볼 수 있습니다.\n\n기억 팁: 기본 = Storm, 예제 = Embree·Tiny.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계 'OpenUSD에 들어 있는 렌더 델리게이트'",
+      "sourceIds": [
+        "R18"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-047",
+      "domainId": "D4",
+      "objectiveId": "4.3",
+      "lessonIds": [
+        "L-D4-03"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Review teams at two sites keep producing images that cannot be compared. Which approach does good visualization strategy recommend?",
+      "stemKo": "두 사이트의 리뷰 팀이 계속 서로 비교할 수 없는 이미지를 만듭니다. 좋은 시각화 전략이 권하는 방법은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A shared review layer plus documented renderer settings",
+          "textKo": "공유 리뷰 레이어와 문서화한 렌더러 설정",
+          "correct": true,
+          "explanationKo": "[정답] 리뷰용 카메라·조명·배리언트 선택을 별도의 리뷰 레이어로 만들고 렌더러 설정을 문서화해 공유하면 재현성이 높아집니다. 이것이 렌더링 계약입니다."
+        },
+        {
+          "id": "B",
+          "text": "Let each site keep its own favorite renderer settings and cameras",
+          "textKo": "사이트마다 선호하는 렌더러 설정과 카메라를 그대로 쓰게 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 각자 최적이면 된다] 조건이 다르면 이미지 차이가 데이터 때문인지 설정 때문인지 알 수 없습니다."
+        },
+        {
+          "id": "C",
+          "text": "Flatten the stage so that both sites look at exactly one file on disk",
+          "textKo": "두 사이트가 디스크의 파일 하나만 보도록 스테이지를 평탄화한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 파일이 같으면 이미지도 같다] 렌더러, 카메라, 색 관리, 타임코드가 다르면 같은 파일이라도 이미지가 달라집니다."
+        },
+        {
+          "id": "D",
+          "text": "Rely on Hydra compatibility to make every renderer produce the same image",
+          "textKo": "Hydra 호환성에 기대어 모든 렌더러가 같은 이미지를 내게 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: Hydra 호환 = 같은 이미지] Hydra 호환은 데이터를 주고받는다는 뜻일 뿐, 렌더러마다 재질 해석과 조명 계산이 다를 수 있습니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 리뷰 레이어와 문서화한 렌더러 설정으로 렌더링 계약을 만들면 이미지를 비교할 수 있습니다.\n\n왜 그런가요?\n이미지를 비교하려면 렌더러와 설정, 색 관리, 카메라와 조명, 씬 상태를 맞춰야 합니다. 리뷰용 카메라·조명·배리언트 선택을 별도의 리뷰 레이어로 만들고 렌더러 설정을 문서화해 함께 공유하면 재현성이 높아집니다. 이렇게 합의된 조건 전체를 렌더링 계약이라고 부를 수 있습니다.\n\n기억 팁: 같은 조건을 레이어와 문서로 공유.\n\n다시 볼 곳: 레슨 「시각화 전략」 5단계 '렌더링 계약 만들기'",
+      "sourceIds": [
+        "R18",
+        "R11"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-048",
+      "domainId": "D4",
+      "objectiveId": "4.4",
+      "lessonIds": [
+        "L-D4-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A design tool reads USD files well, but it can save only in its own format and FBX. How should your team plan around it?",
+      "stemKo": "어떤 디자인 툴은 USD 파일을 잘 읽지만, 저장은 자체 포맷과 FBX로만 할 수 있습니다. 팀은 이 툴을 어떻게 계획에 넣어야 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Export through FBX, since FBX keeps USD layers and variants",
+          "textKo": "FBX는 USD 레이어와 배리언트를 유지하므로 FBX로 내보낸다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: FBX = USD 구조 보존] FBX에는 USD의 레이어와 배리언트 구조가 없습니다. 컴포지션 정보가 사라집니다."
+        },
+        {
+          "id": "B",
+          "text": "Treat it as full USD support, since reading is the hard part",
+          "textKo": "읽기가 어려운 부분이므로 완전한 USD 지원으로 본다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 읽으면 다 된다] 'USD 지원'은 방향별로 확인합니다. 저장하지 못하면 다음 단계로 USD를 넘길 수 없습니다."
+        },
+        {
+          "id": "C",
+          "text": "Treat it as import-only, with no USD export or round trip",
+          "textKo": "가져오기 전용. USD 내보내기·왕복은 없다고 본다",
+          "correct": true,
+          "explanationKo": "[정답] USD를 읽지만 USD로 저장하지 못하면 가져오기만 지원하는 것입니다. 내보내기와 왕복은 없다고 보고 계획합니다."
+        },
+        {
+          "id": "D",
+          "text": "Assume round trips work once the tool is updated next year",
+          "textKo": "내년에 툴이 업데이트되면 왕복이 될 것으로 가정한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 언젠가 될 것] 확인되지 않은 기능을 계획의 전제로 두면 일정이 무너집니다. 지금 되는 것으로 계획합니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. USD를 읽기만 하고 저장하지 못하는 툴은 가져오기 전용으로 계획합니다.\n\n왜 그런가요?\n도구 호환성은 데이터 방향부터 확인합니다. 가져오기만 되는지, 내보내기도 되는지, 왕복 시 무엇이 남는지 봅니다. USD를 잘 읽지만 자기 포맷과 FBX로만 저장한다면 가져오기만 지원하는 것이므로, USD 내보내기와 왕복은 없다고 보고 계획합니다.\n\n기억 팁: 읽기 ≠ 쓰기 ≠ 왕복.\n\n다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 1단계 '데이터 방향'",
+      "sourceIds": [
+        "R16",
+        "R17"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-049",
+      "domainId": "D4",
+      "objectiveId": "4.4",
+      "lessonIds": [
+        "L-D4-04"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "Your pipeline stores sss:* custom properties that downstream validators depend on. A vendor tool is advertised as supporting USD. Which test matters most before you adopt it?",
+      "stemKo": "우리 파이프라인은 하위 검증 툴이 기대는 sss:* 커스텀 프로퍼티를 저장합니다. 어떤 벤더 툴이 USD를 지원한다고 광고합니다. 도입 전에 가장 중요한 테스트는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Open one file in the tool and confirm it appears on the screen",
+          "textKo": "툴에서 파일 하나를 열어 화면에 보이는지 확인한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 열린다 = 호환] 한 번 열려 보이는 것은 관찰 하나일 뿐입니다. 커스텀 데이터 보존은 알려 주지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "Round-trip a file through the tool and confirm sss:* survives",
+          "textKo": "툴로 파일을 왕복시켜 sss:*가 남는지 확인한다",
+          "correct": true,
+          "explanationKo": "[정답] 이해하지 못하는 커스텀 프로퍼티를 그대로 보존하는지는 우리 하위 파이프라인이 실제로 기대는 기능입니다. 이것을 테스트 케이스로 확인합니다."
+        },
+        {
+          "id": "C",
+          "text": "Check that the vendor is listed as an AOUSD member company",
+          "textKo": "벤더가 AOUSD 회원사 목록에 있는지 확인한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 회원사 = 기능 보장] 회원사라고 해서 제품의 특정 버전이 우리 기능을 지원한다는 보장은 없습니다."
+        },
+        {
+          "id": "D",
+          "text": "Confirm that the tool's viewport draws with a Hydra renderer",
+          "textKo": "툴의 뷰포트가 Hydra 렌더러로 그리는지 확인한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: Hydra = 데이터 보존] Hydra는 화면 표시 구조입니다. 저장할 때 커스텀 프로퍼티가 남는지는 알려 주지 않습니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 하위 파이프라인이 기대는 커스텀 데이터가 왕복 후에도 남는지 테스트합니다.\n\n왜 그런가요?\n호환성 점검 항목은 우리 하위 파이프라인이 실제로 기대는 데이터와 기능에서 고릅니다. 이해하지 못하는 커스텀 프로퍼티·메타데이터를 그대로 보존하는지 확인하는 것이 그중 하나입니다. 파일이 한 번 열려 보였다는 것은 관찰 하나일 뿐이므로, 테스트 케이스와 통과 기준으로 확인해야 합니다.\n\n기억 팁: 우리가 기대는 것부터 시험한다.\n\n다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 4단계 '커스텀 데이터와 버전', 6단계 '열린다 ≠ 호환된다'",
+      "sourceIds": [
+        "R16",
+        "R17"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-050",
+      "domainId": "D4",
+      "objectiveId": "4.5",
+      "lessonIds": [
+        "L-D4-05"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "In a conceptual data mapping from CAD to USD, what does a CAD assembly usually map to?",
+      "stemKo": "CAD에서 USD로의 개념 데이터 매핑에서 CAD 어셈블리는 보통 무엇에 대응합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A sublayer stack",
+          "textKo": "서브레이어 스택",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 조립 = 레이어 합치기] 서브레이어는 팀 작업을 겹치는 구조입니다. 부품의 계층 구조는 프림 계층으로 나타냅니다."
+        },
+        {
+          "id": "B",
+          "text": "A single Mesh prim",
+          "textKo": "Mesh 프림 하나",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 어셈블리 = 하나의 형상] Mesh에 대응하는 것은 개별 파트입니다. 어셈블리는 여러 파트를 묶는 계층입니다."
+        },
+        {
+          "id": "C",
+          "text": "A variant set entry",
+          "textKo": "배리언트 세트 항목",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 조립 = 대안] 배리언트는 대안 중 하나를 고르는 장치입니다. 어셈블리의 부모·자식 구조와 다릅니다."
+        },
+        {
+          "id": "D",
+          "text": "An Xform hierarchy",
+          "textKo": "Xform 계층",
+          "correct": true,
+          "explanationKo": "[정답] 개념 데이터 매핑 예시에서 어셈블리는 Xform 계층, 파트는 Mesh, 조인트는 UsdPhysics 조인트 프림에 대응합니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. CAD 어셈블리는 Xform 계층, 파트는 Mesh, 조인트는 UsdPhysics 조인트 프림에 대응합니다.\n\n왜 그런가요?\n개념 데이터 매핑은 원본 툴의 개념(CAD의 파트·어셈블리·조인트·재질)을 USD 개념(프림 계층, 스키마, 프로퍼티)에 대응시키는 작업입니다. 대표적인 예는 어셈블리 → Xform 계층, 파트 → Mesh, 조인트 → UsdPhysics 조인트 프림입니다.\n\n기억 팁: 어셈블리 = 묶음 = Xform.\n\n다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 2단계 '개념 데이터 매핑'",
+      "sourceIds": [
+        "R16",
+        "R25"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-051",
+      "domainId": "D4",
+      "objectiveId": "4.5",
+      "lessonIds": [
+        "L-D4-05"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A lead insists that every converter, even a tiny export used only by a viewer, must follow the two-step extract-then-convert pattern. What is the most accurate view?",
+      "stemKo": "한 리드가 모든 변환기는, 뷰어에서만 쓰는 아주 작은 내보내기까지도, 추출 후 변환의 2단계 패턴을 반드시 따라야 한다고 주장합니다. 가장 정확한 관점은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It is a useful pattern, not a rule every tool must follow",
+          "textKo": "유용한 패턴이지, 모든 툴이 따라야 하는 규칙은 아니다",
+          "correct": true,
+          "explanationKo": "[정답] 2단계 패턴은 유용한 패턴이지 모든 툴에 필수인 규칙은 아닙니다. 소비자마다 수용 기준도 다릅니다."
+        },
+        {
+          "id": "B",
+          "text": "Correct; USD rejects files that skipped the extract step",
+          "textKo": "맞다. USD는 추출 단계를 건너뛴 파일을 거부한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: USD가 패턴을 강제] USD 파일 자체는 어떤 절차로 만들어졌는지 검사하지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "Wrong; the pattern only applies to converting textures",
+          "textKo": "틀렸다. 이 패턴은 텍스처 변환에만 적용된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 텍스처 전용] 2단계 패턴은 형상, 단위, 구조 등 데이터 교환 전반에 쓰는 방식입니다."
+        },
+        {
+          "id": "D",
+          "text": "Correct; skipping it makes USD convert the units wrongly",
+          "textKo": "맞다. 건너뛰면 USD가 단위를 잘못 변환한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: USD가 단위를 변환한다] USD는 단위를 자동으로 변환하지 않습니다. 패턴을 건너뛰어서 생기는 문제가 아닙니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 2단계 교환은 유용한 패턴이지 모든 툴에 필수인 규칙은 아닙니다.\n\n왜 그런가요?\n1단계(추출)에서 원본을 충실하게 옮기고, 2단계(변환)에서 소비자별로 맞추면 다른 소비자용 변환을 다시 만들 수 있습니다. 하지만 이것은 유용한 패턴이지 모든 툴에 필수인 규칙은 아닙니다. 소비자마다 수용 기준이 다르므로 각 경계에서 무엇이 살아남아야 하는지 정하는 것이 출발점입니다.\n\n기억 팁: 패턴 ≠ 규칙.\n\n다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 4단계 '패턴이지 규칙은 아니다, 소비자마다 기준이 다르다'",
+      "sourceIds": [
+        "R16",
+        "R25"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-052",
+      "domainId": "D4",
+      "objectiveId": "4.6",
+      "lessonIds": [
+        "L-D4-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "What does this code print?",
+      "stemKo": "다음 코드는 무엇을 출력합니까?",
+      "code": {
+        "language": "python",
+        "source": "from pxr import Usd\nstage = Usd.Stage.CreateInMemory()\nstage.DefinePrim(\"/Proto\")\nstage.DefinePrim(\"/Proto/Bolt\")\nfor name in [\"A\", \"B\"]:\n    p = stage.DefinePrim(\"/Rack_\" + name)\n    p.GetReferences().AddInternalReference(\"/Proto\")\n    p.SetInstanceable(True)\nn1 = len(list(stage.Traverse()))\nn2 = len(list(stage.Traverse(Usd.TraverseInstanceProxies())))\nprint(n1, n2)"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "4 4",
+          "textKo": "4 4",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 프록시는 순회할 방법이 없다] Usd.TraverseInstanceProxies()를 넘기면 인스턴스 프록시까지 방문합니다."
+        },
+        {
+          "id": "B",
+          "text": "6 6",
+          "textKo": "6 6",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 기본 순회도 인스턴스 안을 본다] 기본 Traverse()는 인스턴스 프록시를 따라 내려가지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "4 6",
+          "textKo": "4 6",
+          "correct": true,
+          "explanationKo": "[정답] 기본 Traverse()는 /Proto, /Proto/Bolt, /Rack_A, /Rack_B만 방문해 4입니다. TraverseInstanceProxies()를 쓰면 두 인스턴스 아래의 Bolt 프록시 2개가 더해져 6입니다."
+        },
+        {
+          "id": "D",
+          "text": "2 6",
+          "textKo": "2 6",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 프로토타입 원본은 빠진다] /Proto와 /Proto/Bolt는 일반 프림이라 기본 순회에 포함됩니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 기본 Traverse()는 인스턴스 프록시를 따라 내려가지 않습니다.\n\n왜 그런가요?\ninstanceable 프림 아래의 자식은 인스턴스 프록시입니다. 기본 Traverse()는 인스턴스 프록시를 따라 내려가지 않으므로 스크립트가 인스턴스 내부를 찾지 못할 수 있습니다. 인스턴스 내부까지 보려면 Usd.TraverseInstanceProxies() 조건을 넘깁니다. 프록시는 볼 수 있어도 개별 편집은 불가능합니다.\n\n기억 팁: 기본 순회 = 인스턴스 루트까지.\n\n다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 4단계 '인스턴스 프록시는 편집할 수 없다'",
+      "sourceIds": [
+        "R26",
+        "R19"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "scope:advanced",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-053",
+      "domainId": "D4",
+      "objectiveId": "4.6",
+      "lessonIds": [
+        "L-D4-06"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "500 warehouse shelves reference the same asset, are instanceable and share one prototype. Ten of them now select the 'damaged' variant on their own instance roots. What happens?",
+      "stemKo": "창고 선반 500개가 같은 에셋을 레퍼런스하고 instanceable로 지정되어 프로토타입 하나를 공유합니다. 이제 그중 10개가 각자의 인스턴스 루트에서 'damaged' 배리언트를 선택합니다. 어떻게 됩니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Instancing is turned off for the whole scene to keep it consistent",
+          "textKo": "일관성을 위해 씬 전체의 인스턴싱이 꺼진다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 하나가 다르면 전부 해제] 컴포지션이 같은 프림끼리 계속 프로토타입을 공유합니다. 씬 전체 설정은 바뀌지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "The selection is ignored, because instance roots hold no opinions",
+          "textKo": "인스턴스 루트는 오피니언을 가질 수 없어 선택이 무시된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 인스턴스 루트도 편집 불가] 편집할 수 없는 것은 루트 아래의 인스턴스 프록시입니다. 루트에는 위치와 배리언트 선택을 쓸 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "All 500 shelves switch to damaged, because they share a prototype",
+          "textKo": "프로토타입을 공유하므로 선반 500개 모두 damaged로 바뀐다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 공유 = 함께 바뀜] 각 인스턴스 루트의 선택은 그 프림에만 적용됩니다. 나머지 490개는 그대로입니다."
+        },
+        {
+          "id": "D",
+          "text": "Those ten get their own prototype; the rest still share one",
+          "textKo": "그 10개는 별도 프로토타입을 갖고, 나머지는 계속 하나를 공유한다",
+          "correct": true,
+          "explanationKo": "[정답] 인스턴스 루트에는 배리언트 선택 같은 오피니언을 작성할 수 있습니다. 선택이 다르면 컴포지션이 달라져 별도 프로토타입이 생깁니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 인스턴스 루트의 배리언트 선택이 다르면 별도 프로토타입이 생깁니다.\n\n왜 그런가요?\ninstanceable = true인 프림 중 컴포지션이 같은 것끼리 프로토타입 하나를 공유합니다. 인스턴스 루트는 각자의 위치를 가지며 배리언트 선택 같은 오피니언도 작성할 수 있습니다. 배리언트 선택이 다르면 컴포지션이 달라지므로 별도 프로토타입이 생기고, 나머지는 계속 공유합니다.\n\n기억 팁: 컴포지션이 같으면 공유, 다르면 따로.\n\n다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 3단계 '인스턴스 루트는 각자 다를 수 있다'",
+      "sourceIds": [
+        "R26",
+        "R19"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-054",
+      "domainId": "D4",
+      "objectiveId": "4.7",
+      "lessonIds": [
+        "L-D4-07"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which item counts as real evidence in an OpenUSD adoption case?",
+      "stemKo": "OpenUSD 도입 사례에서 실제 증거로 인정되는 것은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Handoff time measured before and after the pilot",
+          "textKo": "파일럿 전후로 측정한 핸드오프 시간",
+          "correct": true,
+          "explanationKo": "[정답] 핸드오프 시간이나 회피 가능한 재작업 건수처럼 결과를 측정한 값이 증거입니다."
+        },
+        {
+          "id": "B",
+          "text": "A striking render image of the new factory scene",
+          "textKo": "새 공장 씬을 멋지게 렌더링한 이미지 한 장",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 멋진 이미지 = 사례] 렌더 이미지 한 장은 지연이 줄었다는 증거가 아닙니다."
+        },
+        {
+          "id": "C",
+          "text": "The number of files converted to USD during the pilot",
+          "textKo": "파일럿 동안 USD로 변환한 파일 수",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 활동 = 결과] 변환한 파일 수는 활동 수치입니다. 목표한 문제가 줄었는지 보여 주지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "The number of staff who completed the USD training course",
+          "textKo": "USD 교육 과정을 마친 직원 수",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 교육 인원 = 효과] 교육 이수 인원도 활동 수치입니다. 결과 지표가 아닙니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 도입 사례의 증거는 핸드오프 시간 같은 결과 측정값입니다.\n\n왜 그런가요?\n멋진 렌더 이미지 한 장은 사례가 아닙니다. 변환된 파일 수, 교육 이수 인원 같은 활동 수치도 목표로 한 지연이 줄었다는 증거가 아닙니다. 핸드오프 시간, 회피 가능한 재작업 건수처럼 결과를 기준값과 비교해 측정해야 합니다.\n\n기억 팁: 증거 = 전후 결과 비교.\n\n다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 4단계 '이미지와 활동 수치는 증거가 아니다'",
+      "sourceIds": [
+        "R21"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-07-055",
+      "domainId": "D4",
+      "objectiveId": "4.8",
+      "lessonIds": [
+        "L-D4-08"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Who originally developed USD, and when was it released as open source?",
+      "stemKo": "USD를 처음 개발한 곳은 어디이며, 언제 오픈소스로 공개되었습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "NVIDIA, released as open source in 2019",
+          "textKo": "NVIDIA, 2019년에 오픈소스로 공개",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: Omniverse 회사가 만들었다] NVIDIA는 USD를 적극 활용하고 AOUSD 창립 멤버이지만 USD를 처음 만든 곳은 아닙니다."
+        },
+        {
+          "id": "B",
+          "text": "Pixar, released as open source in 2016",
+          "textKo": "Pixar, 2016년에 오픈소스로 공개",
+          "correct": true,
+          "explanationKo": "[정답] USD는 Pixar가 영화 제작 파이프라인을 위해 개발했고 2016년에 오픈소스로 공개했습니다."
+        },
+        {
+          "id": "C",
+          "text": "Apple, released together with USDZ in 2018",
+          "textKo": "Apple, 2018년 USDZ와 함께 공개",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: USDZ = USD의 시작] Apple은 USDZ 보급에 기여했지만 USD 자체는 Pixar가 개발했습니다."
+        },
+        {
+          "id": "D",
+          "text": "AOUSD, founded and released in the year 2023",
+          "textKo": "AOUSD, 2023년 설립과 함께 공개",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 표준 단체 = 개발자] AOUSD는 2023년에 설립되어 사양을 표준화하는 단체입니다. USD는 그보다 앞서 공개되었습니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. USD는 Pixar가 개발했고 2016년에 오픈소스로 공개되었습니다.\n\n왜 그런가요?\nUSD는 Pixar에서 영화 제작 파이프라인을 위해 개발되었고 2016년에 오픈소스로 공개되었습니다. NVIDIA나 Apple이 만든 독점 포맷이 아니므로 누구나 도입할 수 있습니다. AOUSD는 2023년 Pixar, Adobe, Apple, Autodesk, NVIDIA가 설립한 표준화 단체입니다.\n\n기억 팁: Pixar → 2016 공개 → 2023 AOUSD.\n\n다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 1단계 'USD의 출발'",
+      "sourceIds": [
+        "R22",
+        "SRC-AOUSD-PR"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
     }
   ]
 }
