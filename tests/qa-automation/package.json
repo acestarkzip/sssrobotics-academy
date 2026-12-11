@@ -1,0 +1,19 @@
+{
+  "name": "sss-academy-qa-automation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Playwright + Lighthouse CI automated quality verification system for SSS Robotics Academy",
+  "scripts": {
+    "test:e2e": "playwright test specs/01-e2e-user-journey.spec.mjs --project=desktop-chromium",
+    "test:mobile": "playwright test specs/02-mobile-compatibility.spec.mjs",
+    "test:faults": "playwright test specs/03-fault-resilience.spec.mjs --project=desktop-chromium",
+    "test:security": "playwright test specs/04-security-privacy.spec.mjs --project=desktop-chromium",
+    "test:perf": "node runners/run-performance-lhci.mjs",
+    "test:all": "node runners/run-all-qa.mjs"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.15.1",
+    "@playwright/test": "^1.52.0"
+  }
+}

@@ -1,0 +1,339 @@
+[1] E2E-05 (High) | project=desktop-chromium | [E2E-05][High] 새로고침 상태 유지, 브라우저 뒤로가기 및 완전 재실행 복원(REC-001)
+ERROR: Error: REC-001: 앱 완전 종료 후 재실행 시 마지막 학습 화면이 복원되어야 합니다.
+
+expect(received).toBe(expected) // Object.is equality
+
+Expected: "lesson"
+Received: "home"
+SCREENSHOTS: qa/automation-evidence/e2e-05-desktop-chromium-1.png
+
+[2] E2E-07 (Critical) | project=desktop-chromium | [E2E-07][Critical] 코드 스니펫 포함 문항(Q-D1-006) 코드 블록 렌더링 검증(STAB-001)
+ERROR: Error: STAB-001: q.code.source가 존재하는 11개 문항의 코드 스니펫이 DOM에 렌더링되어야 합니다.
+
+expect(locator).toBeVisible() failed
+
+Locator: locator('figure.question-code pre code, #app pre code').first()
+Expected: visible
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - STAB-001: q.code.source가 존재하는 11개 문항의 코드 스니펫이 DOM에 렌더링되어야 합니다. locator('figure.question-code pre code, #app pre code').first() with timeout 10000ms
+  - waiting for locator('figure.question-code pre code, #app pre code').first()
+SCREENSHOTS: qa/automation-evidence/e2e-07-desktop-chromium-1.png
+
+[3] MOB-03 (Medium) | project=desktop-chromium | [MOB-03][Medium] 터치 영역 최소 44px 준수 검증(UI-001)
+ERROR: Error: UI-001: 44px 미만 인터랙티브 요소 발견: [{"tag":"SUMMARY","text":"학습 관리","height":25},{"tag":"A","text":"공식 학습 가이드","height":16}]
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 12
+
+- Array []
++ Array [
++   Object {
++     "height": 25,
++     "tag": "SUMMARY",
++     "text": "학습 관리",
++   },
++   Object {
++     "height": 16,
++     "tag": "A",
++     "text": "공식 학습 가이드",
++   },
++ ]
+SCREENSHOTS: qa/automation-evidence/mob-03-desktop-chromium-1.png
+
+[4] MOB-03 (Medium) | project=desktop-webkit | [MOB-03][Medium] 터치 영역 최소 44px 준수 검증(UI-001)
+ERROR: Error: UI-001: 44px 미만 인터랙티브 요소 발견: [{"tag":"SUMMARY","text":"학습 관리","height":25},{"tag":"A","text":"공식 학습 가이드","height":16}]
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 12
+
+- Array []
++ Array [
++   Object {
++     "height": 25,
++     "tag": "SUMMARY",
++     "text": "학습 관리",
++   },
++   Object {
++     "height": 16,
++     "tag": "A",
++     "text": "공식 학습 가이드",
++   },
++ ]
+SCREENSHOTS: qa/automation-evidence/mob-03-desktop-webkit-1.png
+
+[5] MOB-03 (Medium) | project=desktop-firefox | [MOB-03][Medium] 터치 영역 최소 44px 준수 검증(UI-001)
+ERROR: Error: UI-001: 44px 미만 인터랙티브 요소 발견: [{"tag":"SUMMARY","text":"학습 관리","height":25},{"tag":"A","text":"공식 학습 가이드","height":16}]
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 12
+
+- Array []
++ Array [
++   Object {
++     "height": 25,
++     "tag": "SUMMARY",
++     "text": "학습 관리",
++   },
++   Object {
++     "height": 16,
++     "tag": "A",
++     "text": "공식 학습 가이드",
++   },
++ ]
+SCREENSHOTS: qa/automation-evidence/mob-03-desktop-firefox-1.png
+
+[6] MOB-03 (Medium) | project=mobile-android-chromium | [MOB-03][Medium] 터치 영역 최소 44px 준수 검증(UI-001)
+ERROR: Error: UI-001: 44px 미만 인터랙티브 요소 발견: [{"tag":"SUMMARY","text":"학습 관리","height":25},{"tag":"A","text":"공식 학습 가이드","height":16}]
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 12
+
+- Array []
++ Array [
++   Object {
++     "height": 25,
++     "tag": "SUMMARY",
++     "text": "학습 관리",
++   },
++   Object {
++     "height": 16,
++     "tag": "A",
++     "text": "공식 학습 가이드",
++   },
++ ]
+SCREENSHOTS: qa/automation-evidence/mob-03-mobile-android-chromium-1.png
+
+[7] MOB-03 (Medium) | project=mobile-ios-webkit | [MOB-03][Medium] 터치 영역 최소 44px 준수 검증(UI-001)
+ERROR: Error: UI-001: 44px 미만 인터랙티브 요소 발견: [{"tag":"SUMMARY","text":"학습 관리","height":25},{"tag":"A","text":"공식 학습 가이드","height":37}]
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 12
+
+- Array []
++ Array [
++   Object {
++     "height": 25,
++     "tag": "SUMMARY",
++     "text": "학습 관리",
++   },
++   Object {
++     "height": 37,
++     "tag": "A",
++     "text": "공식 학습 가이드",
++   },
++ ]
+SCREENSHOTS: qa/automation-evidence/mob-03-mobile-ios-webkit-1.png
+
+[8] MOB-03 (Medium) | project=mobile-firefox | [MOB-03][Medium] 터치 영역 최소 44px 준수 검증(UI-001)
+ERROR: Error: UI-001: 44px 미만 인터랙티브 요소 발견: [{"tag":"SUMMARY","text":"학습 관리","height":25},{"tag":"A","text":"공식 학습 가이드","height":37}]
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 12
+
+- Array []
++ Array [
++   Object {
++     "height": 25,
++     "tag": "SUMMARY",
++     "text": "학습 관리",
++   },
++   Object {
++     "height": 37,
++     "tag": "A",
++     "text": "공식 학습 가이드",
++   },
++ ]
+SCREENSHOTS: qa/automation-evidence/mob-03-mobile-firefox-1.png
+
+[9] MOB-04 (Low) | project=desktop-chromium | [MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)
+ERROR: Error: A11Y-001: 가시 텍스트와 aria-label 불일치: [{"visible":"S급로봇연구소 아카데미SSS ROBOTICS ACADE","ariaLabel":"아카데미 홈"},{"visible":"시험까지 D-242027-01-05","ariaLabel":"시험 예정일 확인 및 변경"},{"visible":"평균 정답률 —누적 제출 기준","ariaLabel":"누적 제출 문항 정답률 및 학습 분석"},{"visible":"남은 레슨 30읽기 미완료","ariaLabel":"미완료 레슨 목록"}]
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 18
+
+- Array []
++ Array [
++   Object {
++     "ariaLabel": "아카데미 홈",
++     "visible": "S급로봇연구소 아카데미SSS ROBOTICS ACADE",
++   },
++   Object {
++     "ariaLabel": "시험 예정일 확인 및 변경",
++     "visible": "시험까지 D-242027-01-05",
++   },
++   Object {
++     "ariaLabel": "누적 제출 문항 정답률 및 학습 분석",
++     "visible": "평균 정답률 —누적 제출 기준",
++   },
++   Object {
++     "ariaLabel": "미완료 레슨 목록",
++     "visible": "남은 레슨 30읽기 미완료",
++   },
++ ]
+SCREENSHOTS: qa/automation-evidence/mob-04-desktop-chromium-1.png
+
+[10] MOB-04 (Low) | project=desktop-webkit | [MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)
+ERROR: Error: A11Y-001: 가시 텍스트와 aria-label 불일치: [{"visible":"S급로봇연구소 아카데미SSS ROBOTICS ACADE","ariaLabel":"아카데미 홈"},{"visible":"시험까지 D-242027-01-05","ariaLabel":"시험 예정일 확인 및 변경"},{"visible":"평균 정답률 —누적 제출 기준","ariaLabel":"누적 제출 문항 정답률 및 학습 분석"},{"visible":"남은 레슨 30읽기 미완료","ariaLabel":"미완료 레슨 목록"}]
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 18
+
+- Array []
++ Array [
++   Object {
++     "ariaLabel": "아카데미 홈",
++     "visible": "S급로봇연구소 아카데미SSS ROBOTICS ACADE",
++   },
++   Object {
++     "ariaLabel": "시험 예정일 확인 및 변경",
++     "visible": "시험까지 D-242027-01-05",
++   },
++   Object {
++     "ariaLabel": "누적 제출 문항 정답률 및 학습 분석",
++     "visible": "평균 정답률 —누적 제출 기준",
++   },
++   Object {
++     "ariaLabel": "미완료 레슨 목록",
++     "visible": "남은 레슨 30읽기 미완료",
++   },
++ ]
+SCREENSHOTS: qa/automation-evidence/mob-04-desktop-webkit-1.png
+
+[11] MOB-04 (Low) | project=desktop-firefox | [MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)
+ERROR: Error: A11Y-001: 가시 텍스트와 aria-label 불일치: [{"visible":"S급로봇연구소 아카데미SSS ROBOTICS ACADE","ariaLabel":"아카데미 홈"},{"visible":"시험까지 D-242027-01-05","ariaLabel":"시험 예정일 확인 및 변경"},{"visible":"평균 정답률 —누적 제출 기준","ariaLabel":"누적 제출 문항 정답률 및 학습 분석"},{"visible":"남은 레슨 30읽기 미완료","ariaLabel":"미완료 레슨 목록"}]
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 18
+
+- Array []
++ Array [
++   Object {
++     "ariaLabel": "아카데미 홈",
++     "visible": "S급로봇연구소 아카데미SSS ROBOTICS ACADE",
++   },
++   Object {
++     "ariaLabel": "시험 예정일 확인 및 변경",
++     "visible": "시험까지 D-242027-01-05",
++   },
++   Object {
++     "ariaLabel": "누적 제출 문항 정답률 및 학습 분석",
++     "visible": "평균 정답률 —누적 제출 기준",
++   },
++   Object {
++     "ariaLabel": "미완료 레슨 목록",
++     "visible": "남은 레슨 30읽기 미완료",
++   },
++ ]
+SCREENSHOTS: qa/automation-evidence/mob-04-desktop-firefox-1.png
+
+[12] MOB-04 (Low) | project=mobile-android-chromium | [MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)
+ERROR: Error: A11Y-001: 가시 텍스트와 aria-label 불일치: [{"visible":"S급로봇연구소 아카데미SSS ROBOTICS ACADE","ariaLabel":"아카데미 홈"},{"visible":"시험까지 D-242027-01-05","ariaLabel":"시험 예정일 확인 및 변경"},{"visible":"평균 정답률 —누적 제출 기준","ariaLabel":"누적 제출 문항 정답률 및 학습 분석"},{"visible":"남은 레슨 30읽기 미완료","ariaLabel":"미완료 레슨 목록"}]
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 18
+
+- Array []
++ Array [
++   Object {
++     "ariaLabel": "아카데미 홈",
++     "visible": "S급로봇연구소 아카데미SSS ROBOTICS ACADE",
++   },
++   Object {
++     "ariaLabel": "시험 예정일 확인 및 변경",
++     "visible": "시험까지 D-242027-01-05",
++   },
++   Object {
++     "ariaLabel": "누적 제출 문항 정답률 및 학습 분석",
++     "visible": "평균 정답률 —누적 제출 기준",
++   },
++   Object {
++     "ariaLabel": "미완료 레슨 목록",
++     "visible": "남은 레슨 30읽기 미완료",
++   },
++ ]
+SCREENSHOTS: qa/automation-evidence/mob-04-mobile-android-chromium-1.png
+
+[13] MOB-04 (Low) | project=mobile-ios-webkit | [MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)
+ERROR: Error: A11Y-001: 가시 텍스트와 aria-label 불일치: [{"visible":"S급로봇연구소 아카데미SSS ROBOTICS ACADE","ariaLabel":"아카데미 홈"},{"visible":"시험까지 D-242027-01-05","ariaLabel":"시험 예정일 확인 및 변경"},{"visible":"평균 정답률 —누적 제출 기준","ariaLabel":"누적 제출 문항 정답률 및 학습 분석"},{"visible":"남은 레슨 30읽기 미완료","ariaLabel":"미완료 레슨 목록"}]
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 18
+
+- Array []
++ Array [
++   Object {
++     "ariaLabel": "아카데미 홈",
++     "visible": "S급로봇연구소 아카데미SSS ROBOTICS ACADE",
++   },
++   Object {
++     "ariaLabel": "시험 예정일 확인 및 변경",
++     "visible": "시험까지 D-242027-01-05",
++   },
++   Object {
++     "ariaLabel": "누적 제출 문항 정답률 및 학습 분석",
++     "visible": "평균 정답률 —누적 제출 기준",
++   },
++   Object {
++     "ariaLabel": "미완료 레슨 목록",
++     "visible": "남은 레슨 30읽기 미완료",
++   },
++ ]
+SCREENSHOTS: qa/automation-evidence/mob-04-mobile-ios-webkit-1.png
+
+[14] MOB-04 (Low) | project=mobile-firefox | [MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)
+ERROR: Error: A11Y-001: 가시 텍스트와 aria-label 불일치: [{"visible":"S급로봇연구소 아카데미SSS ROBOTICS ACADE","ariaLabel":"아카데미 홈"},{"visible":"시험까지 D-242027-01-05","ariaLabel":"시험 예정일 확인 및 변경"},{"visible":"평균 정답률 —누적 제출 기준","ariaLabel":"누적 제출 문항 정답률 및 학습 분석"},{"visible":"남은 레슨 30읽기 미완료","ariaLabel":"미완료 레슨 목록"}]
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 18
+
+- Array []
++ Array [
++   Object {
++     "ariaLabel": "아카데미 홈",
++     "visible": "S급로봇연구소 아카데미SSS ROBOTICS ACADE",
++   },
++   Object {
++     "ariaLabel": "시험 예정일 확인 및 변경",
++     "visible": "시험까지 D-242027-01-05",
++   },
++   Object {
++     "ariaLabel": "누적 제출 문항 정답률 및 학습 분석",
++     "visible": "평균 정답률 —누적 제출 기준",
++   },
++   Object {
++     "ariaLabel": "미완료 레슨 목록",
++     "visible": "남은 레슨 30읽기 미완료",
++   },
++ ]
+SCREENSHOTS: qa/automation-evidence/mob-04-mobile-firefox-1.png
+
+[15] LHCI-DESKTOP (High) | project=lighthouse-desktop | [LHCI-DESKTOP][High] Lighthouse CI 데스크톱 기준 충족 (Perf 77, CLS 0.73)
+ERROR: expected: >=0.9 | expected: <=0.1 | Assertion failed. Exiting with status code 1.
+SCREENSHOTS: none

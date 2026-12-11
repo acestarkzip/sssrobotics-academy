@@ -1,0 +1,262 @@
+{
+  "generatedAt": "2026-12-11T23:52:48.953Z",
+  "targetCommit": "969239f",
+  "release": {
+    "build": "beta-2026.12.12.2",
+    "version": "beta-v0.9.13-2026.12.12"
+  },
+  "totals": {
+    "executed": 43,
+    "passed": 28,
+    "failed": 15,
+    "notVerified": 6,
+    "uniqueDefects": 5
+  },
+  "severityCounts": {
+    "Critical": 1,
+    "High": 2,
+    "Medium": 6,
+    "Low": 6
+  },
+  "performance": {
+    "targetUrl": "http://127.0.0.1:55730/",
+    "measuredAt": "2026-12-11T23:52:48.933Z",
+    "lighthouseCI": {
+      "mobile": {
+        "preset": "mobile",
+        "assertPassed": true,
+        "assertSummary": [],
+        "scores": {
+          "performance": 99,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "fcp": "0.9 s",
+          "lcp": "2.0 s",
+          "tbt": "0 ms",
+          "cls": "0.024",
+          "speedIndex": "0.9 s",
+          "totalBytes": "Total size was 217 KiB"
+        }
+      },
+      "desktop": {
+        "preset": "desktop",
+        "assertPassed": false,
+        "assertSummary": [
+          "expected: >=0.9",
+          "expected: <=0.1",
+          "Assertion failed. Exiting with status code 1."
+        ],
+        "scores": {
+          "performance": 77,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "fcp": "0.3 s",
+          "lcp": "0.5 s",
+          "tbt": "0 ms",
+          "cls": "0.73",
+          "speedIndex": "0.3 s",
+          "totalBytes": "Total size was 217 KiB"
+        }
+      }
+    },
+    "runtime": {
+      "initialLoad": {
+        "dclMs": 33,
+        "loadMs": 43,
+        "fcpMs": 32
+      },
+      "transitionsMs": {
+        "home_to_road": 90,
+        "road_to_lesson": 262,
+        "lesson_to_bank": 61,
+        "bank_to_wrong": 41,
+        "wrong_to_report": 33,
+        "report_to_settings": 40
+      },
+      "networkAudit": {
+        "totalRequests": 31,
+        "failedRequests": [],
+        "duplicateRequests": []
+      },
+      "slow3gReloadMs": 54,
+      "offlineReloadMs": 27,
+      "offlineContent": {
+        "lessons": 30,
+        "bank": 200
+      }
+    }
+  },
+  "failedCases": [
+    {
+      "id": "E2E-05",
+      "severity": "High",
+      "project": "desktop-chromium",
+      "title": "[E2E-05][High] 새로고침 상태 유지, 브라우저 뒤로가기 및 완전 재실행 복원(REC-001)",
+      "screenshots": [
+        "qa/automation-evidence/e2e-05-desktop-chromium-1.png"
+      ]
+    },
+    {
+      "id": "E2E-07",
+      "severity": "Critical",
+      "project": "desktop-chromium",
+      "title": "[E2E-07][Critical] 코드 스니펫 포함 문항(Q-D1-006) 코드 블록 렌더링 검증(STAB-001)",
+      "screenshots": [
+        "qa/automation-evidence/e2e-07-desktop-chromium-1.png"
+      ]
+    },
+    {
+      "id": "MOB-03",
+      "severity": "Medium",
+      "project": "desktop-chromium",
+      "title": "[MOB-03][Medium] 터치 영역 최소 44px 준수 검증(UI-001)",
+      "screenshots": [
+        "qa/automation-evidence/mob-03-desktop-chromium-1.png"
+      ]
+    },
+    {
+      "id": "MOB-03",
+      "severity": "Medium",
+      "project": "desktop-webkit",
+      "title": "[MOB-03][Medium] 터치 영역 최소 44px 준수 검증(UI-001)",
+      "screenshots": [
+        "qa/automation-evidence/mob-03-desktop-webkit-1.png"
+      ]
+    },
+    {
+      "id": "MOB-03",
+      "severity": "Medium",
+      "project": "desktop-firefox",
+      "title": "[MOB-03][Medium] 터치 영역 최소 44px 준수 검증(UI-001)",
+      "screenshots": [
+        "qa/automation-evidence/mob-03-desktop-firefox-1.png"
+      ]
+    },
+    {
+      "id": "MOB-03",
+      "severity": "Medium",
+      "project": "mobile-android-chromium",
+      "title": "[MOB-03][Medium] 터치 영역 최소 44px 준수 검증(UI-001)",
+      "screenshots": [
+        "qa/automation-evidence/mob-03-mobile-android-chromium-1.png"
+      ]
+    },
+    {
+      "id": "MOB-03",
+      "severity": "Medium",
+      "project": "mobile-ios-webkit",
+      "title": "[MOB-03][Medium] 터치 영역 최소 44px 준수 검증(UI-001)",
+      "screenshots": [
+        "qa/automation-evidence/mob-03-mobile-ios-webkit-1.png"
+      ]
+    },
+    {
+      "id": "MOB-03",
+      "severity": "Medium",
+      "project": "mobile-firefox",
+      "title": "[MOB-03][Medium] 터치 영역 최소 44px 준수 검증(UI-001)",
+      "screenshots": [
+        "qa/automation-evidence/mob-03-mobile-firefox-1.png"
+      ]
+    },
+    {
+      "id": "MOB-04",
+      "severity": "Low",
+      "project": "desktop-chromium",
+      "title": "[MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)",
+      "screenshots": [
+        "qa/automation-evidence/mob-04-desktop-chromium-1.png"
+      ]
+    },
+    {
+      "id": "MOB-04",
+      "severity": "Low",
+      "project": "desktop-webkit",
+      "title": "[MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)",
+      "screenshots": [
+        "qa/automation-evidence/mob-04-desktop-webkit-1.png"
+      ]
+    },
+    {
+      "id": "MOB-04",
+      "severity": "Low",
+      "project": "desktop-firefox",
+      "title": "[MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)",
+      "screenshots": [
+        "qa/automation-evidence/mob-04-desktop-firefox-1.png"
+      ]
+    },
+    {
+      "id": "MOB-04",
+      "severity": "Low",
+      "project": "mobile-android-chromium",
+      "title": "[MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)",
+      "screenshots": [
+        "qa/automation-evidence/mob-04-mobile-android-chromium-1.png"
+      ]
+    },
+    {
+      "id": "MOB-04",
+      "severity": "Low",
+      "project": "mobile-ios-webkit",
+      "title": "[MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)",
+      "screenshots": [
+        "qa/automation-evidence/mob-04-mobile-ios-webkit-1.png"
+      ]
+    },
+    {
+      "id": "MOB-04",
+      "severity": "Low",
+      "project": "mobile-firefox",
+      "title": "[MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)",
+      "screenshots": [
+        "qa/automation-evidence/mob-04-mobile-firefox-1.png"
+      ]
+    },
+    {
+      "id": "LHCI-DESKTOP",
+      "severity": "High",
+      "project": "lighthouse-desktop",
+      "title": "[LHCI-DESKTOP][High] Lighthouse CI 데스크톱 기준 충족 (Perf 77, CLS 0.73)",
+      "screenshots": []
+    }
+  ],
+  "notVerified": [
+    {
+      "id": "NV-01",
+      "item": "실제 Android 스마트폰(Chrome) PWA 설치, 터치 드래그 및 OS 선택 팝업",
+      "reason": "실단말 미보유 (Playwright Pixel 7 Chromium 에뮬레이션으로 대체 검증)"
+    },
+    {
+      "id": "NV-02",
+      "item": "실제 iPhone/iPad(Safari) 홈 화면 추가 및 Standalone 모드",
+      "reason": "실단말 미보유 (Playwright iPhone 14 Pro WebKit 엔진으로 대체 검증)"
+    },
+    {
+      "id": "NV-03",
+      "item": "Samsung Internet 브라우저 실기기 호환성",
+      "reason": "Playwright 미지원 브라우저 및 실기기 미보유"
+    },
+    {
+      "id": "NV-04",
+      "item": "Windows PC(Chrome/Edge) 실기기 렌더링 및 설치 흐름",
+      "reason": "macOS 실행 환경"
+    },
+    {
+      "id": "NV-05",
+      "item": "실운영 클라우드 계정 OTP 로그인 및 멀티 기기 동기화",
+      "reason": "cloud-config.js enabled: false (백엔드 미활성)"
+    },
+    {
+      "id": "NV-06",
+      "item": "실운영 피드백 메일의 관리자 Gmail 수신함 도착 확인",
+      "reason": "관리자 수신함 직접 확인 필요 (Worker 200 응답·장애 대응은 검증 완료)"
+    }
+  ]
+}
