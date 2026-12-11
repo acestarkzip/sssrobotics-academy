@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const html=readFileSync('index.html','utf8');
+const ctx=vm.createContext({});
+vm.runInContext(html.slice(html.indexOf('function productDailyAccuracy('),html.indexOf('function productAccuracyChart(')),ctx);
+const rows=ctx.productDailyAccuracy([{date:'2026-12-12',total:10,correct:8},{date:'2026-12-12',total:30,correct:12},{date:'2026-12-12',total:1,correct:2}],'2026-12-12');
+assert.equal(rows.length,7);
+assert.equal(rows[6].pct,50);
+assert.equal(rows[6].total,40);
+assert.equal(rows[0].pct,null);
+assert.equal(ctx.productDailyAccuracy([],'invalid').length,0);
+assert.ok(html.includes('recentAccuracy(h)+productAccuracyChart(h)'));
+assert.ok(html.includes('savedBankCard()+productHomeActivity()'));
+assert.ok(html.includes('+productWorkspaceTiles()+'));
+console.log('PASS: actual-record weighted accuracy and product integrations');
