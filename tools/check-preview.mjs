@@ -19,7 +19,7 @@ assert(render('\x60\x60\x60python\nx=1\n\x60\x60\x60').includes('<pre>'));
 assert.equal(paths.length,5);
 const sw=fs.readFileSync('sw.js','utf8');new Function(sw);for(const path of paths){assert(fs.existsSync(path));assert(sw.includes("'./"+path+"'"));assert(render(fs.readFileSync(path,'utf8')).length>100)}
 assert(html.includes("localStorage.getItem('sss-academy-v1')"));
-assert(sw.includes("sss-academy-v15"));
+assert(sw.includes("sss-academy-v16"));
 console.log('PASS: syntax, legacy state, invalid input, resource HTML escaping, five documents and cache paths');
 
 const rendered=paths.map(p=>render(fs.readFileSync(p,'utf8')));
@@ -49,13 +49,13 @@ assert(links('L-D1-01 (35)').includes('onclick="libraryLesson('));
 assert(!links('<img onerror=x>').includes('<img'));
 const forms=JSON.parse(script.match(/const fixedMockForms=(\{[^;]+\});/)[1]);
 const allQuestions=JSON.parse(fs.readFileSync('content/questions.json','utf8')).questions;
-assert.equal(Object.keys(forms).length,3);assert.equal(new Set(Object.values(forms).flat()).size,165);
+assert.equal(Object.keys(forms).length,5);assert.equal(new Set(['A','B','C'].flatMap(k=>forms[k])).size,165);assert.equal(new Set(Object.values(forms).flat()).size,200);assert.equal(new Set(Object.values(forms).map(a=>a.slice().sort().join(','))).size,5);
 for(const ids of Object.values(forms)){assert.equal(ids.length,55);const selected=ids.map(id=>allQuestions.find(q=>q.id===id));assert(selected.every(Boolean));for(const [d,n] of Object.entries({D1:15,D2:14,D3:13,D4:13}))assert.equal(selected.filter(q=>q.domainId===d).length,n)}
 const cleanH=new Function(extract('function cleanHighlights(raw)','function highlightedText')+'return cleanHighlights')();
 let highlight={lesson:'L-D1-01',start:0,end:3,quote:'abc'};assert.deepEqual(cleanH([highlight,{...highlight,lesson:'bad'},{...highlight,end:9}]),[highlight]);assert.deepEqual(clean({...legacy,highlights:[highlight]}).highlights,[highlight]);
 const renderedHighlight=new Function('esc','state',extract('function cleanHighlights(raw)','function trackHighlight')+'return highlightedText')(esc,{highlights:[{lesson:'L-D1-01',start:0,end:3,quote:'<x>'}]});
 assert.equal(renderedHighlight({id:'L-D1-01',explanationKo:'<x> test'}),'<mark>&lt;x&gt;</mark> test');
-assert(html.includes('class="settings-trigger"'));assert(html.includes('flash-controls'));assert(html.includes('function glossaryPage()'));assert(html.includes('function filterResults(all)'));console.log('PASS: 3 nonoverlapping mock forms, highlights sanitation/escaping, new UI hooks');
+assert(html.includes('class="settings-trigger"'));assert(html.includes('flash-controls'));assert(html.includes('function glossaryPage()'));assert(html.includes('function filterResults(all)'));console.log('PASS: 5 distinct mock forms (A/B/C nonoverlapping, D/E reused), highlights sanitation/escaping, new UI hooks');
 
 assert(extract('function bankScreen()','function bankBackLabel').includes('정답입니다'));assert(!extract('function mockScreen()','function pickMock').includes('q.explanationKo'));console.log('PASS: feedback placed in bank practice, legacy mock unchanged');
 
@@ -71,7 +71,7 @@ console.log('PASS: timed session round trip, ordering, deadline, flags, content 
 
 const navCode=extract('let backReady=false','function scrollTopView');
 let entries=[{outside:true}],pos=0,handler,clock=10000,views=[];const hist={get state(){return entries[pos]},replaceState(v){entries[pos]=v},pushState(v){entries=entries.slice(0,pos+1);entries.push(v);pos++},go(n){if(pos+n>=0&&pos+n<entries.length){pos+=n;handler({state:entries[pos]})}},back(){this.go(-1)}};const toast={hidden:true,textContent:''};
-const navModel=new Function('history','location','window','document','Date','setTimeout','clearTimeout','confirm',navCode+';let bankRun=null,mock=null,bankTimer=null,bankView=0,libraryView=0,selectedPlan=14;function stopMock(){};function home(){if(routeHome())return;window.render("home")};function settings(){routeSub("settings");window.render("settings")};function pwaInstallPage(){routeSub("install");window.render("install")};function activeTab(){};function resourceLibrary(){routeSub("resources");window.render("resources")};async function openResource(i,a){routeSub("resource",[i,a]);window.render("resource")};async function loadLibrary(){};function libraryLesson(i){routeSub("lesson",[i]);window.render("lesson")};return {initBackNavigation,routeSub,routeHome,routeBack,home,settings,pwaInstallPage,resourceLibrary,openResource,libraryLesson}')(hist,{href:'https://academy.test/'},{addEventListener(n,fn){handler=fn},render(v){views.push(v)},scrollY:0,scrollTo(){}},{getElementById(){return toast}},{now:()=>clock},()=>1,()=>{},()=>true);
+const navModel=new Function('history','location','window','document','Date','setTimeout','clearTimeout','confirm',navCode+';let bankRun=null,mock=null,bankTimer=null,bankView=0,libraryView=0,selectedPlan=14;function stopMock(){};function home(){if(routeHome())return;window.render("home")};function settings(section=''){routeSub("settings",[section]);window.render("settings")};function pwaInstallPage(){routeSub("install");window.render("install")};function activeTab(){};function resourceLibrary(){routeSub("resources");window.render("resources")};async function openResource(i,a){routeSub("resource",[i,a]);window.render("resource")};async function loadLibrary(){};function libraryLesson(i){routeSub("lesson",[i]);window.render("lesson")};return {initBackNavigation,routeSub,routeHome,routeBack,home,settings,pwaInstallPage,resourceLibrary,openResource,libraryLesson}')(hist,{href:'https://academy.test/'},{addEventListener(n,fn){handler=fn},render(v){views.push(v)},scrollY:0,scrollTo(){}},{getElementById(){return toast}},{now:()=>clock},()=>1,()=>{},()=>true);
 navModel.initBackNavigation();navModel.resourceLibrary();await navModel.openResource(1,'');navModel.libraryLesson(3);assert.equal(hist.state.depth,3);hist.back();await Promise.resolve();assert.equal(hist.state.view,'resource');hist.back();assert.equal(hist.state.view,'resources');hist.back();assert.equal(hist.state.view,'home');navModel.settings();navModel.pwaInstallPage();assert.equal(hist.state.depth,2);hist.back();assert.equal(hist.state.view,'settings');navModel.home();assert.equal(hist.state.view,'home');hist.back();assert.equal(hist.state.view,'home');assert.match(toast.textContent,/한 번 더/);clock+=1000;hist.back();assert.equal(hist.state.academyRoute,'exit');
 console.log('PASS: nested route history, home reset and two-back exit simulation');
 
@@ -86,3 +86,5 @@ assert.equal(esc(study.noteFor(parsed,'L-D1-01')),'&lt;script&gt;alert(1)&lt;/sc
 assert.deepEqual(clean(JSON.parse(JSON.stringify(parsed))).notes,parsed.notes);
 assert(html.includes('function highlightsPage()'));assert(html.includes('function saveLessonNote(i,value)'));assert(html.includes('function mockComparison(hist)'));assert(html.includes('function markTerm(value)'));assert(html.includes('function workspacePage()'));
 console.log('PASS: study notes, escaped text, term status, daily goal, dated lesson completion, streak, backup round trip, 112 unique terms');
+
+for(const ids of Object.values(forms))assert.equal(new Set(ids).size,55);assert(html.includes('function openExamDate()'));assert(html.includes('function settingsAccountIntro()'));assert(html.includes('function settingsInstallIntro()'));assert(html.includes('brand-logo-192.webp'));assert(html.includes('function releaseNotice()'));assert(html.includes('D/E형'));console.log('PASS: brand, 5 forms, date/settings/update hooks');
