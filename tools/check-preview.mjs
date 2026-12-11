@@ -132,3 +132,23 @@ assert(!studyMarkup.studyBilingual('Stage','SECRET_KO','en','Q-D1-001',true).inc
 assert(!studyMarkup.wordTools(true).includes('showSelectedWord'));assert(studyMarkup.wordTools(false).includes('showSelectedWord'));assert(html.includes('class="answer-pick"'));assert(html.includes('class="answer-copy"'));console.log('PASS: timed mode does not render translation, separate selectable option text and answer buttons');
 
 assert(html.includes('onclick="toggleSettings()"'));assert(html.includes('aria-expanded="false"'));assert(html.includes('설정 닫기 및 이전 화면 복귀'));assert(html.includes('class="home-tools"'));assert(html.includes('academy-apple-touch.png'));console.log('PASS: settings toggle and previous-view history, branded icon reference and home section spacing');
+
+const lessonExpr={...expr,question:'L-D1-01'};
+assert.deepEqual(clean({...legacy,expressions:[lessonExpr]}).expressions,[lessonExpr]);
+assert.equal(langHelpers.cleanExpressions([{...lessonExpr,question:'L-D9-01'}]).length,0);
+assert(html.includes('data-lesson-word onclick="showSelectedWord(false)"'));
+assert(html.includes('data-lesson-word onclick="saveSelectedWord()"'));
+assert(html.includes('문제 원문 및 한국어 번역'));
+const renderOption=new Function('bilingual',extract('function optionResult(o)','function finishBank()')+'return optionResult')((en,ko,mode)=>[en,ko,mode]);
+assert.deepEqual(renderOption({text:'Stage',textKo:'스테이지'}),['Stage','스테이지','both']);
+let scrollCalls=[],renderCount=0,menuCount=0,group={outerHTML:''},nav={open:true},local={questionLanguage:'en'};
+let setLang=new Function('state','bankRun','app','window','save','notifyAcademy','languagePicker','bankScreen','bankMenu',extract('function setQuestionLanguage(v,context)','function bilingual(en,ko,mode)')+'return setQuestionLanguage');
+const fakeApp={querySelector:s=>s==='.language-segment'?group:nav};
+const fakeWindow={scrollY:640,scrollTo:o=>scrollCalls.push(o.top)};
+setLang(local,null,fakeApp,fakeWindow,()=>true,()=>{},()=>'<picker>',()=>{renderCount++},()=>{menuCount++})('both','quiz');
+assert.equal(group.outerHTML,'<picker>');assert.equal(menuCount,0);assert.equal(scrollCalls.length,0);
+setLang(local,{timed:false},fakeApp,fakeWindow,()=>true,()=>{},()=>'<picker>',()=>{renderCount++;nav={open:false}},()=>{menuCount++})('ko','quiz');
+assert.equal(renderCount,1);assert.equal(nav.open,true);assert.deepEqual(scrollCalls,[640]);
+setLang(local,{timed:true},fakeApp,fakeWindow,()=>true,()=>{},()=>'<picker>',()=>{renderCount++},()=>{menuCount++})('en','quiz');
+assert.equal(local.questionLanguage,'ko');assert.equal(renderCount,1);
+console.log('PASS: practice language toggle keeps scroll and navigator, bilingual review, lesson expression storage, timed mode remains English');
