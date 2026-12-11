@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const html=readFileSync('index.html','utf8');
+assert.ok(html.includes('scrollbar-gutter:stable'));
+const src=html.slice(html.indexOf('function placeSelectionToolbar(')).split('\n')[0];
+const ctx=vm.createContext({window:{innerWidth:390,innerHeight:844,visualViewport:{width:390,height:844,offsetLeft:0,offsetTop:0}}});
+vm.runInContext(src,ctx);
+const t={hidden:true,offsetWidth:220,offsetHeight:48,style:{}};
+ctx.placeSelectionToolbar(t,{getBoundingClientRect:()=>({left:340,top:710,bottom:740})});
+assert.ok(parseFloat(t.style.top)+48<=710);
+assert.ok(parseFloat(t.style.left)+220<=390);
+ctx.placeSelectionToolbar(t,{getBoundingClientRect:()=>({left:20,top:100,bottom:130})});
+assert.ok(parseFloat(t.style.top)>=130);
+console.log('PASS: layout guard and toolbar placement');
