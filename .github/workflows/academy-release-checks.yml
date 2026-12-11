@@ -16,6 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node tools/check-product-layout.mjs
       - run: node tools/check-question-code.mjs
       - run: node tools/check-release.mjs
       - run: node tools/check-preview.mjs
