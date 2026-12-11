@@ -2361,51 +2361,54 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "Which layer metadata maps time codes to seconds?",
-      "stemKo": "타임코드(Time Code)를 초 단위와 연결하는 레이어(Layer) 메타데이터(Metadata)는 무엇입니까?",
+      "stem": "A joint animation is authored at time codes 0 to 48. Which layer metadata tells you how many time codes make one second?",
+      "stemKo": "조인트 애니메이션이 타임코드(Time Code) 0~48에 작성되어 있습니다. 몇 타임코드가 1초인지 알려 주는 레이어(Layer) 메타데이터(Metadata)는 무엇입니까?",
       "options": [
         {
           "id": "A",
           "text": "framesPerSecond",
           "textKo": "framesPerSecond",
           "correct": false,
-          "explanationKo": "framesPerSecond는 재생 속도 힌트입니다. 타임코드를 초로 변환하는 기준은 timeCodesPerSecond입니다."
+          "explanationKo": "[오답 · 함정: 이름이 비슷하면 같은 역할] framesPerSecond는 재생할 때의 속도 힌트입니다. 타임코드를 초로 바꾸는 기준은 아닙니다."
         },
         {
           "id": "B",
-          "text": "timeCodesPerSecond",
-          "textKo": "timeCodesPerSecond",
-          "correct": true,
-          "explanationKo": "timeCodesPerSecond가 타임코드와 실제 시간(초)의 관계를 정의합니다. 작성하지 않으면 24입니다."
-        },
-        {
-          "id": "C",
           "text": "metersPerUnit",
           "textKo": "metersPerUnit",
           "correct": false,
-          "explanationKo": "길이 단위입니다."
+          "explanationKo": "[오답 · 함정: '단위' 메타데이터 혼동] metersPerUnit은 길이 단위(1단위가 몇 미터인지)입니다. 시간과는 관계가 없습니다."
+        },
+        {
+          "id": "C",
+          "text": "timeCodesPerSecond",
+          "textKo": "timeCodesPerSecond",
+          "correct": true,
+          "explanationKo": "[정답] 이름 그대로 '1초당 타임코드 수'입니다. 작성하지 않으면 24이므로, 0~48은 2초 분량이 됩니다."
         },
         {
           "id": "D",
-          "text": "defaultPrim",
-          "textKo": "defaultPrim",
+          "text": "colorConfiguration",
+          "textKo": "colorConfiguration",
           "correct": false,
-          "explanationKo": "기본 레퍼런스 대상 프림입니다."
+          "explanationKo": "[오답 · 함정: 레이어 메타데이터면 다 시간 관련] colorConfiguration은 색 관리 설정을 가리키는 레이어 메타데이터입니다. 시간과는 관계가 없습니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "타임코드는 단위 없는 숫자이며 timeCodesPerSecond로 초와 연결됩니다.",
+      "answer": "C",
+      "explanationKo": "정답: C. timeCodesPerSecond가 타임코드와 초를 연결합니다.\n\n왜 그런가요?\n타임코드는 단위가 없는 숫자입니다. 이 숫자가 실제 몇 초인지는 레이어의 timeCodesPerSecond가 정하며, 작성하지 않으면 24입니다.\n\n기억 팁: timeCodes 'Per Second' = 1초에 몇 칸.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 5번째 문단",
       "sourceIds": [
         "R06"
       ],
-      "tags": [],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
           "usd-core-26.11-execution",
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -2417,52 +2420,55 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "An attribute has time samples {0: 0.0, 24: 0.08} and no default value. What does attr.Get() (Default time) return?",
+      "stem": "An attribute has time samples {0: 0.0, 24: 0.08} and no default value. What does attr.Get() (the Default time) return?",
       "stemKo": "어떤 어트리뷰트(Attribute)에 타임 샘플(Time Sample) {0: 0.0, 24: 0.08}이 있고 기본값(Default Value)은 없습니다. attr.Get()(Default 시간)은 무엇을 반환합니까?",
       "options": [
         {
           "id": "A",
-          "text": "None, since no default value is authored",
-          "textKo": "None. 기본값이 작성되지 않았기 때문",
-          "correct": true,
-          "explanationKo": "Default 시간 질의는 타임 샘플을 사용하지 않으므로 기본값이 없으면 값이 없습니다(실행 검증됨)."
+          "text": "0.0, because the first time sample acts as the default",
+          "textKo": "0.0. 첫 번째 타임 샘플이 기본값 역할을 하기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 첫 샘플 = 기본값] Default 시간 질의는 타임 샘플을 보지 않습니다. 첫 샘플이 기본값으로 바뀌지도 않습니다."
         },
         {
           "id": "B",
-          "text": "0.08, the last sample",
-          "textKo": "0.08, 마지막 샘플",
-          "correct": false,
-          "explanationKo": "마지막 샘플도 반환되지 않습니다."
+          "text": "None, because no default value is authored",
+          "textKo": "None. 기본값이 작성되지 않았기 때문",
+          "correct": true,
+          "explanationKo": "[정답] 시간 인자 없이 Get()을 부르면 Default 시간으로 질의합니다. 이때는 기본값만 보므로, 기본값이 없으면 None입니다."
         },
         {
           "id": "C",
-          "text": "0.04, the midpoint",
-          "textKo": "0.04, 중간값",
+          "text": "0.04, the value halfway between the samples",
+          "textKo": "0.04. 두 샘플의 중간값",
           "correct": false,
-          "explanationKo": "보간은 숫자 시간 질의에서만 일어납니다."
+          "explanationKo": "[오답 · 함정: 시간 없이도 보간한다] 보간은 숫자 시간으로 질의할 때만 일어납니다. Default 시간에는 보간할 기준이 없습니다."
         },
         {
           "id": "D",
-          "text": "0.0, because the first time sample is used as the default",
-          "textKo": "0.0. 첫 번째 타임 샘플이 기본값으로 쓰이기 때문",
+          "text": "0.08, because the last sample is kept",
+          "textKo": "0.08. 마지막 샘플 값이 유지되기 때문",
           "correct": false,
-          "explanationKo": "Default 시간 질의는 타임 샘플을 보지 않습니다. 기본값이 없으면 None입니다."
+          "explanationKo": "[오답 · 함정: 마지막 값이 남는다] 마지막 샘플이 유지되는 것은 숫자 시간이 샘플 범위를 넘어설 때의 규칙입니다. Default 질의와는 관계가 없습니다."
         }
       ],
-      "answer": "A",
-      "explanationKo": "Default 질의와 숫자 시간 질의는 서로 다른 데이터를 읽습니다.",
+      "answer": "B",
+      "explanationKo": "정답: B. 기본값이 없으므로 None입니다.\n\n왜 그런가요?\nGet()은 시간 인자가 없으면 Default 시간으로 질의합니다. Default 질의는 기본값을, 숫자 시간 질의는 타임 샘플을 봅니다. 이 어트리뷰트에는 타임 샘플만 있어서 Default 질의 결과는 비어 있습니다.\n\n기억 팁: Get() = 기본값 칸, Get(12) = 타임 샘플 칸.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 3번째 문단과 【보충】 문단",
       "sourceIds": [
         "R06",
         "R13"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
           "usd-core-26.11-execution",
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -2474,52 +2480,55 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A double attribute has time samples {0: 0.0, 24: 0.08}, no default value, and the stage uses its default interpolation settings. What does attr.Get(12) return?",
+      "stem": "A double attribute has time samples {0: 0.0, 24: 0.08}, no default value, and the stage uses its default interpolation. What does attr.Get(12) return?",
       "stemKo": "double 어트리뷰트(Attribute)에 타임 샘플(Time Sample) {0: 0.0, 24: 0.08}이 있고 기본값(Default Value)은 없으며, 스테이지(Stage)는 기본 보간 설정을 사용합니다. attr.Get(12)는 무엇을 반환합니까?",
       "options": [
         {
           "id": "A",
-          "text": "None",
-          "textKo": "None",
-          "correct": false,
-          "explanationKo": "숫자 시간에는 샘플이 있으므로 값이 존재합니다."
-        },
-        {
-          "id": "B",
-          "text": "0.08",
-          "textKo": "0.08",
-          "correct": false,
-          "explanationKo": "다음 샘플 값이 아닙니다."
-        },
-        {
-          "id": "C",
-          "text": "0.0",
-          "textKo": "0.0",
-          "correct": false,
-          "explanationKo": "Held 보간일 때의 값입니다. 기본은 Linear입니다."
-        },
-        {
-          "id": "D",
           "text": "0.04",
           "textKo": "0.04",
           "correct": true,
-          "explanationKo": "double 타입은 기본적으로 선형 보간되므로 0과 24의 중간인 12에서 0.04입니다."
+          "explanationKo": "[정답] double은 기본적으로 선형 보간됩니다. 12는 0과 24의 한가운데이므로 0.0과 0.08의 중간인 0.04가 나옵니다."
+        },
+        {
+          "id": "B",
+          "text": "0.0",
+          "textKo": "0.0",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 기본이 Held] 이전 샘플 값을 유지하는 것은 Held 보간일 때입니다. 실수 타입의 기본 보간은 Linear입니다."
+        },
+        {
+          "id": "C",
+          "text": "0.08",
+          "textKo": "0.08",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 다음 샘플 값을 미리 쓴다] USD는 다음 샘플 값으로 건너뛰지 않습니다. 두 샘플 사이를 보간합니다."
+        },
+        {
+          "id": "D",
+          "text": "None",
+          "textKo": "None",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 기본값이 없으면 항상 None] 숫자 시간으로 질의하면 타임 샘플을 봅니다. 샘플이 있으니 값이 나옵니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "실수형은 Linear 보간이 기본, stage.SetInterpolationType(Held)로 바꿀 수 있습니다.",
+      "answer": "A",
+      "explanationKo": "정답: A. 선형 보간으로 0.04가 나옵니다.\n\n왜 그런가요?\n샘플 사이의 값은 보간됩니다. double/float 계열은 기본이 선형(Linear) 보간이고, 스테이지 보간을 Held로 바꾸면 이전 값이 유지됩니다.\n\n기억 팁: 실수는 선을 긋고(Linear), 정수·문자는 계단(Held).\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 4번째 문단",
       "sourceIds": [
         "R06",
         "R30"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
           "usd-core-26.11-execution",
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -2531,51 +2540,54 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "An int attribute has samples {0: 0, 10: 10}. What value is returned at time 5?",
-      "stemKo": "int 어트리뷰트(Attribute)에 샘플 {0: 0, 10: 10}이 있습니다. 시간 5에서 반환되는 값은 무엇입니까?",
+      "stem": "An int attribute has time samples {0: 0, 10: 10}. What value is returned at time 5?",
+      "stemKo": "int 어트리뷰트(Attribute)에 타임 샘플(Time Sample) {0: 0, 10: 10}이 있습니다. 시간 5에서 반환되는 값은 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "5, because all numbers interpolate linearly",
-          "textKo": "5. 모든 숫자 값은 선형으로 보간되기 때문이다",
+          "text": "5, because every number interpolates linearly",
+          "textKo": "5. 숫자 타입은 모두 두 샘플 사이를 선형 보간하기 때문",
           "correct": false,
-          "explanationKo": "정수형은 선형 보간되지 않습니다."
+          "explanationKo": "[오답 · 함정: 숫자면 다 보간] 선형 보간은 float/double 같은 실수 타입의 규칙입니다. int는 보간하지 않습니다."
         },
         {
           "id": "B",
-          "text": "None, because 5 has no sample",
-          "textKo": "None. 5에는 샘플이 없기 때문이다",
+          "text": "None, because time 5 has no sample",
+          "textKo": "None. 시간 5에는 샘플이 없기 때문",
           "correct": false,
-          "explanationKo": "샘플 사이에도 값은 존재합니다."
+          "explanationKo": "[오답 · 함정: 샘플 시간에만 값이 있다] 샘플 사이의 시간에도 값은 있습니다. 보간하거나 이전 값을 유지해 답합니다."
         },
         {
           "id": "C",
-          "text": "0, because int values are held, not interpolated",
-          "textKo": "0. int는 보간 없이 유지(held)되기 때문",
-          "correct": true,
-          "explanationKo": "int 같은 비보간 타입은 이전 샘플 값이 유지(held)됩니다(실행 검증됨)."
+          "text": "10, because the next sample is used",
+          "textKo": "10. 다음 샘플 값이 쓰이기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 다음 값으로 건너뛴다] 유지(held)되는 것은 다음 값이 아니라 이전 샘플의 값입니다."
         },
         {
           "id": "D",
-          "text": "10, the next sample",
-          "textKo": "10, 다음 샘플",
-          "correct": false,
-          "explanationKo": "다음 샘플이 아니라 이전 샘플이 유지됩니다."
+          "text": "0, because int values are held, not blended",
+          "textKo": "0. int는 보간 없이 유지(held)되기 때문",
+          "correct": true,
+          "explanationKo": "[정답] int, string, token, bool처럼 보간할 수 없는 타입은 이전 샘플 값을 다음 샘플 전까지 그대로 유지합니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "보간 여부는 값 타입에 따라 다릅니다: float/double 계열은 보간, int/string/token/bool은 held.",
+      "answer": "D",
+      "explanationKo": "정답: D. 이전 샘플 값 0이 유지됩니다.\n\n왜 그런가요?\n보간 여부는 값의 타입에 따라 다릅니다. 실수 타입은 선형 보간되지만, int처럼 중간값이 의미 없는 타입은 계단처럼 이전 값을 유지합니다.\n\n기억 팁: 정수·문자·불리언 = 계단(Held).\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 4번째 문단",
       "sourceIds": [
         "R30"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
           "usd-core-26.11-execution",
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -2592,47 +2604,50 @@
       "options": [
         {
           "id": "A",
-          "text": "0.0",
-          "textKo": "0.0",
-          "correct": false,
-          "explanationKo": "작성되지 않은 0이 반환되지 않습니다."
-        },
-        {
-          "id": "B",
-          "text": "2.0",
-          "textKo": "2.0",
-          "correct": true,
-          "explanationKo": "숫자 시간에 타임 샘플이 없으면 기본값이 반환됩니다."
-        },
-        {
-          "id": "C",
-          "text": "An error, because time 100 is outside the stage range",
-          "textKo": "오류. 시간 100이 스테이지 범위를 벗어나기 때문이다",
-          "correct": false,
-          "explanationKo": "타임코드 범위 밖이라도 기본값이 반환됩니다."
-        },
-        {
-          "id": "D",
           "text": "None",
           "textKo": "None",
           "correct": false,
-          "explanationKo": "기본값이 있으므로 None이 아닙니다."
+          "explanationKo": "[오답 · 함정: 숫자 시간은 샘플만 본다] 숫자 시간으로 질의했는데 샘플이 없으면 USD는 기본값으로 돌아갑니다. 그래서 None이 아닙니다."
+        },
+        {
+          "id": "B",
+          "text": "0.0",
+          "textKo": "0.0",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 값이 없으면 0] 작성하지 않은 0이 갑자기 나오지 않습니다. 작성된 기본값이 있으니 그 값을 씁니다."
+        },
+        {
+          "id": "C",
+          "text": "2.0",
+          "textKo": "2.0",
+          "correct": true,
+          "explanationKo": "[정답] 타임 샘플이 하나도 없으면 기본값이 모든 시간의 값입니다. 그래서 시간 100에서도 2.0입니다."
+        },
+        {
+          "id": "D",
+          "text": "An error, because 100 is outside the stage's time range",
+          "textKo": "오류. 100이 스테이지 시간 범위를 벗어나기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 재생 범위 밖은 오류] start/endTimeCode는 재생 범위 안내일 뿐 질의를 막지 않습니다. 범위 밖 시간도 정상적으로 질의됩니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "숫자 시간 질의: 샘플이 있으면 샘플, 없으면 기본값.",
+      "answer": "C",
+      "explanationKo": "정답: C. 기본값 2.0이 반환됩니다.\n\n왜 그런가요?\n숫자 시간 질의는 먼저 타임 샘플을 보고, 샘플이 없으면 기본값을 돌려줍니다. 기본값만 있는 어트리뷰트는 어떤 시간으로 물어도 같은 값입니다.\n\n기억 팁: 샘플이 없으면 기본값이 늘 답.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 【보충: 타임 샘플이 없으면 기본값이 모든 시간의 값】 문단",
       "sourceIds": [
         "R06",
         "R13"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
           "usd-core-26.11-execution",
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -2649,47 +2664,50 @@
       "options": [
         {
           "id": "A",
-          "text": "The interpolated value from the weaker samples, because samples always beat defaults",
-          "textKo": "약한 쪽 샘플을 보간한 값. 타임 샘플은 항상 기본값을 이기기 때문이다",
+          "text": "The weaker layer's interpolated value, since samples always beat defaults",
+          "textKo": "약한 레이어 샘플을 보간한 값. 샘플은 항상 기본값을 이기기 때문",
           "correct": false,
-          "explanationKo": "샘플이 기본값을 이기는 것은 '같은 레이어 안'에서의 규칙입니다."
+          "explanationKo": "[오답 · 함정: 샘플이 기본값보다 우선] '샘플 먼저'는 같은 레이어 안에서의 규칙입니다. 레이어끼리는 강도 순서가 먼저 적용됩니다."
         },
         {
           "id": "B",
-          "text": "None, because the layers conflict",
-          "textKo": "None. 레이어끼리 충돌하기 때문이다",
-          "correct": false,
-          "explanationKo": "충돌 시 강도 규칙으로 하나가 선택됩니다."
+          "text": "0.05, because the stronger default hides the weaker samples",
+          "textKo": "0.05. 강한 레이어의 기본값이 약한 샘플을 가리기 때문",
+          "correct": true,
+          "explanationKo": "[정답] USD는 가장 강한 레이어의 오피니언을 씁니다. 강한 레이어에 기본값만 있으면 약한 레이어의 타임 샘플은 보이지 않습니다."
         },
         {
           "id": "C",
-          "text": "The average of both opinions",
-          "textKo": "두 오피니언의 평균",
+          "text": "None, because the two layers conflict with each other",
+          "textKo": "None. 두 레이어가 서로 충돌하기 때문",
           "correct": false,
-          "explanationKo": "USD는 오피니언을 평균하지 않습니다."
+          "explanationKo": "[오답 · 함정: 충돌하면 값이 없다] 오피니언이 여러 개면 강도 규칙으로 하나를 고릅니다. 충돌 때문에 값이 사라지지 않습니다."
         },
         {
           "id": "D",
-          "text": "0.05, because the stronger layer's default masks the weaker layer's time samples",
-          "textKo": "0.05. 강한 레이어의 기본값이 약한 레이어의 타임 샘플을 가리기 때문이다",
-          "correct": true,
-          "explanationKo": "값 해석은 가장 강한 레이어의 오피니언을 사용합니다. 강한 레이어에 기본값만 있으면 약한 레이어의 타임 샘플은 가려집니다."
+          "text": "The average of the stronger default and the weaker samples",
+          "textKo": "강한 기본값과 약한 샘플 값의 평균",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: USD가 값을 섞는다] USD는 오피니언을 평균하지 않습니다. 가장 강한 하나가 이깁니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "가이드 오해 포인트: 더 강한 오피니언이 약한 샘플을 가릴 수 있습니다.",
+      "answer": "B",
+      "explanationKo": "정답: B. 강한 레이어의 기본값 0.05가 나옵니다.\n\n왜 그런가요?\n값을 고를 때 USD는 먼저 '어느 레이어가 가장 강한가'를 봅니다. 가장 강한 레이어에 기본값만 있으면 그 값이 모든 시간에 쓰이고, 약한 레이어의 애니메이션은 가려집니다. 애니메이션이 갑자기 멈춘 것처럼 보이는 흔한 원인입니다.\n\n기억 팁: 강도가 먼저, 샘플·기본값 구분은 그다음.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 6번째 문단",
       "sourceIds": [
         "R13",
         "R06"
       ],
-      "tags": [],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
           "usd-core-26.11-execution",
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -2706,45 +2724,48 @@
       "options": [
         {
           "id": "A",
-          "text": "Samples must first be converted to metadata so the simulator can read them",
-          "textKo": "시뮬레이터가 읽으려면 샘플을 먼저 메타데이터로 변환해야 한다",
+          "text": "The samples must first be converted to metadata for the simulator",
+          "textKo": "시뮬레이터가 읽으려면 샘플을 먼저 메타데이터로 바꿔야 한다",
           "correct": false,
-          "explanationKo": "메타데이터는 시간에 따라 변할 수 없고, 변환해도 물리 동작이 생기지 않습니다."
+          "explanationKo": "[오답 · 함정: 메타데이터가 더 강력하다] 메타데이터는 시간에 따라 변할 수 없습니다. 바꿔도 물리 동작이 생기지 않습니다."
         },
         {
           "id": "B",
-          "text": "Samples record values over time; physics behavior must come from a runtime",
-          "textKo": "샘플은 시간에 따른 값의 기록일 뿐이며, 물리 동작은 런타임이 만든다",
-          "correct": true,
-          "explanationKo": "타임 샘플은 기록된 값입니다. 물리 동작(힘, 접촉)은 시뮬레이터가 계산해야 합니다."
+          "text": "Time samples are only valid at frame 0 of the stage",
+          "textKo": "타임 샘플은 스테이지의 0프레임에서만 유효하다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 샘플은 시작 값] 타임 샘플은 어느 타임코드에든 작성할 수 있습니다. 0프레임에 묶이지 않습니다."
         },
         {
           "id": "C",
-          "text": "Time samples are only valid at frame 0",
-          "textKo": "타임 샘플은 0프레임에서만 유효하다",
+          "text": "The samples automatically drive the physics solver during playback",
+          "textKo": "재생하면 샘플이 물리 솔버를 자동으로 구동한다",
           "correct": false,
-          "explanationKo": "샘플은 모든 타임코드에서 작성할 수 있습니다."
+          "explanationKo": "[오답 · 함정: 기록 = 명령] 타임 샘플은 솔버에 주는 명령이 아닙니다. 재생하면 기록된 값이 그대로 보일 뿐입니다."
         },
         {
           "id": "D",
-          "text": "Time samples automatically drive the physics solver when the stage is played",
-          "textKo": "스테이지를 재생하면 타임 샘플이 물리 솔버를 자동으로 구동하게 된다",
-          "correct": false,
-          "explanationKo": "타임 샘플은 기록된 값일 뿐 솔버에 주는 명령이 아닙니다."
+          "text": "Samples record values over time; physics must come from a runtime",
+          "textKo": "샘플은 시간별 값 기록이고, 물리 동작은 런타임이 만든다",
+          "correct": true,
+          "explanationKo": "[정답] 타임 샘플은 녹화 영상처럼 '그때의 값'을 보여 줄 뿐입니다. 힘과 접촉을 다시 계산하려면 시뮬레이터가 필요합니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "가이드 오해 포인트: 타임 샘플은 시뮬레이션 명령이 아닙니다.",
+      "answer": "D",
+      "explanationKo": "정답: D. 타임 샘플은 값의 기록이지 물리 명령이 아닙니다.\n\n왜 그런가요?\n타임 샘플은 '이 시간에 이 값이었다'는 기록입니다. 재생하면 그리퍼가 기록대로 열리고 닫히는 모습은 볼 수 있지만, 물체를 잡는 힘이나 미끄러짐 같은 물리 결과는 런타임이 계산해야 나옵니다.\n\n기억 팁: 타임 샘플 = 녹화, 시뮬레이션 = 생방송.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 6번째 문단",
       "sourceIds": [
         "R06"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -2764,42 +2785,45 @@
           "text": "upAxis",
           "textKo": "upAxis",
           "correct": true,
-          "explanationKo": "upAxis는 레이어(스테이지) 메타데이터로 위쪽 축을 지정합니다."
+          "explanationKo": "[정답] upAxis는 레이어 전체에 대해 '어느 축이 위쪽인가(Y 또는 Z)'를 알려 주는 레이어 메타데이터입니다."
         },
         {
           "id": "B",
           "text": "material:binding",
           "textKo": "material:binding",
           "correct": false,
-          "explanationKo": "재질 바인딩 릴레이션십입니다."
+          "explanationKo": "[오답 · 함정: 콜론 이름은 메타데이터] material:binding은 프림에 재질을 연결하는 릴레이션십입니다. 프로퍼티이지 메타데이터가 아닙니다."
         },
         {
           "id": "C",
           "text": "points",
           "textKo": "points",
           "correct": false,
-          "explanationKo": "메시 정점 어트리뷰트입니다."
+          "explanationKo": "[오답 · 함정: 형상 정보 = 메타데이터] points는 메시 꼭짓점 위치를 담는 어트리뷰트입니다."
         },
         {
           "id": "D",
           "text": "xformOp:translate",
           "textKo": "xformOp:translate",
           "correct": false,
-          "explanationKo": "변환 어트리뷰트입니다."
+          "explanationKo": "[오답 · 함정: 위치 정보 = 장면 설정] xformOp:translate는 프림의 이동 값을 담는 어트리뷰트입니다. 레이어 설정이 아닙니다."
         }
       ],
       "answer": "A",
-      "explanationKo": "레이어 메타데이터: defaultPrim, upAxis, metersPerUnit, timeCodesPerSecond 등.",
+      "explanationKo": "정답: A. upAxis가 레이어 메타데이터입니다.\n\n왜 그런가요?\n메타데이터는 '데이터에 대한 데이터'입니다. 레이어 메타데이터로는 defaultPrim, upAxis, metersPerUnit, timeCodesPerSecond 등이 있습니다. 나머지 보기는 프림이 가진 프로퍼티입니다.\n\n기억 팁: 레이어 메타데이터 = 파일 전체의 설정(축, 단위, 시간).\n\n다시 볼 곳: 레슨 「메타데이터」 본문 2번째 문단",
       "sourceIds": [
         "R07"
       ],
-      "tags": [],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -2819,43 +2843,46 @@
           "text": "timeCodesPerSecond and framesPerSecond",
           "textKo": "timeCodesPerSecond와 framesPerSecond",
           "correct": false,
-          "explanationKo": "둘 다 시간 비율(초당 타임코드 수, 재생 프레임 속도)이며 재생 범위를 나타내지 않습니다."
+          "explanationKo": "[오답 · 함정: 시간 관련이면 다 범위] 둘 다 '속도(초당 몇 칸)'를 나타냅니다. 어디서 시작해 어디서 끝나는지는 알려 주지 않습니다."
         },
         {
           "id": "B",
-          "text": "upAxis and metersPerUnit",
-          "textKo": "upAxis와 metersPerUnit",
-          "correct": false,
-          "explanationKo": "좌표축과 길이 단위를 설명하는 메타데이터입니다."
-        },
-        {
-          "id": "C",
           "text": "startTimeCode and endTimeCode",
           "textKo": "startTimeCode와 endTimeCode",
           "correct": true,
-          "explanationKo": "startTimeCode/endTimeCode는 레이어의 재생(타임코드) 범위를 설명하는 레이어 메타데이터입니다."
+          "explanationKo": "[정답] 이름 그대로 재생 범위의 시작과 끝 타임코드입니다. 안내용 정보라서 범위 밖 시간의 질의를 막지는 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "upAxis and metersPerUnit",
+          "textKo": "upAxis와 metersPerUnit",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어 메타데이터 쌍이면 정답] 이 둘은 좌표축과 길이 단위를 나타냅니다. 시간과는 관계가 없습니다."
         },
         {
           "id": "D",
           "text": "customData and assetInfo",
           "textKo": "customData와 assetInfo",
           "correct": false,
-          "explanationKo": "사용자 주석과 에셋 식별 정보를 담는 딕셔너리입니다."
+          "explanationKo": "[오답 · 함정: 딕셔너리에 다 들어 있다] 둘은 사용자 주석과 에셋 식별 정보를 담는 딕셔너리입니다. 재생 범위 전용 필드가 아닙니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "시간 관련 레이어 메타데이터: timeCodesPerSecond, startTimeCode, endTimeCode.",
+      "answer": "B",
+      "explanationKo": "정답: B. startTimeCode와 endTimeCode입니다.\n\n왜 그런가요?\n시간 관련 레이어 메타데이터는 두 가지로 나눠 기억하면 쉽습니다. 속도는 timeCodesPerSecond, 범위는 startTimeCode/endTimeCode입니다.\n\n기억 팁: PerSecond = 속도, start/end = 범위.\n\n다시 볼 곳: 레슨 「메타데이터」 본문 2번째 문단",
       "sourceIds": [
         "R07",
         "R06"
       ],
-      "tags": [],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -2867,50 +2894,53 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "Where should a project-specific annotation such as the owning team's name be stored, using agreed keys?",
-      "stemKo": "소유 팀 이름 같은 프로젝트 고유 주석을 합의된 키로 저장하려면 어디에 두어야 합니까?",
+      "stem": "Your team wants to record the owning team's name on each asset prim, using keys everyone agreed on. Where should it go?",
+      "stemKo": "팀은 각 에셋 프림(Prim)에 담당 팀 이름을 모두가 합의한 키로 기록하려 합니다. 어디에 두어야 합니까?",
       "options": [
         {
           "id": "A",
-          "text": "In a relationship target",
-          "textKo": "릴레이션십 타깃",
+          "text": "In a relationship target on the prim",
+          "textKo": "프림의 릴레이션십 타깃",
           "correct": false,
-          "explanationKo": "릴레이션십은 경로 타깃을 저장합니다."
+          "explanationKo": "[오답 · 함정: 연결 정보 = 소유 정보] 릴레이션십은 다른 프림이나 프로퍼티의 경로를 가리킵니다. 팀 이름 같은 글자를 담는 곳이 아닙니다."
         },
         {
           "id": "B",
           "text": "In the stage's upAxis metadata",
           "textKo": "스테이지의 upAxis 메타데이터",
           "correct": false,
-          "explanationKo": "upAxis는 좌표축 정보 전용입니다."
+          "explanationKo": "[오답 · 함정: 메타데이터면 어디든] upAxis는 위쪽 축(Y/Z)만 담는 전용 필드입니다. 다른 정보를 넣으면 해석이 깨집니다."
         },
         {
           "id": "C",
-          "text": "In the prim's typeName",
-          "textKo": "프림의 typeName",
-          "correct": false,
-          "explanationKo": "typeName은 스키마 타입입니다."
-        },
-        {
-          "id": "D",
           "text": "In the prim's customData dictionary",
           "textKo": "프림의 customData 딕셔너리",
           "correct": true,
-          "explanationKo": "customData는 프로젝트 고유 키-값 주석을 위한 메타데이터 딕셔너리입니다."
+          "explanationKo": "[정답] customData는 프로젝트 고유 정보를 키-값으로 적어 두는 메타데이터 딕셔너리입니다. 팀이 합의한 키를 쓰면 도구들이 같은 뜻으로 읽습니다."
+        },
+        {
+          "id": "D",
+          "text": "In the prim's type name",
+          "textKo": "프림의 타입 이름",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름 칸에 정보 넣기] 타입 이름은 Mesh, Xform 같은 스키마 타입입니다. 바꾸면 프림의 정체성이 바뀝니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "팀이 합의한 키로 customData에 주석을 기록합니다.",
+      "answer": "C",
+      "explanationKo": "정답: C. 프로젝트 고유 주석은 customData에 둡니다.\n\n왜 그런가요?\ncustomData는 팀 전용 메모 칸입니다. 다만 키 이름은 팀이 미리 합의해야 모든 도구가 같은 뜻으로 읽을 수 있습니다.\n\n기억 팁: 팀 메모 = customData.\n\n다시 볼 곳: 레슨 「메타데이터」 본문 5번째 문단",
       "sourceIds": [
         "R07"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -2927,47 +2957,50 @@
       "options": [
         {
           "id": "A",
-          "text": "0.01 (centimeters)",
-          "textKo": "0.01 (센티미터)",
-          "correct": true,
-          "explanationKo": "UsdGeom의 metersPerUnit 폴백은 0.01, 즉 1단위=1cm입니다(실행 검증됨)."
-        },
-        {
-          "id": "B",
           "text": "1.0 (meters)",
           "textKo": "1.0 (미터)",
           "correct": false,
-          "explanationKo": "미터 단위로 쓰려면 metersPerUnit = 1을 명시해야 합니다."
+          "explanationKo": "[오답 · 함정: SI 단위가 기본] 미터를 쓰려면 metersPerUnit = 1을 직접 적어야 합니다. 적지 않으면 미터가 아닙니다."
         },
         {
-          "id": "C",
+          "id": "B",
           "text": "0.001 (millimeters)",
           "textKo": "0.001 (밀리미터)",
           "correct": false,
-          "explanationKo": "폴백은 mm가 아닙니다."
+          "explanationKo": "[오답 · 함정: CAD 단위가 기본] CAD에서 흔한 밀리미터는 USD의 폴백이 아닙니다. 필요하면 0.001을 직접 적어야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "None; the stage fails to open",
+          "textKo": "없음. 스테이지가 열리지 않는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 필수 값이 없으면 오류] 폴백 값이 있으므로 스테이지는 정상적으로 열립니다. 그래서 오히려 단위 실수를 놓치기 쉽습니다."
         },
         {
           "id": "D",
-          "text": "There is no fallback; the stage fails to open",
-          "textKo": "폴백이 없어 스테이지가 열리지 않는다",
-          "correct": false,
-          "explanationKo": "폴백이 있으므로 정상적으로 열립니다."
+          "text": "0.01 (centimeters)",
+          "textKo": "0.01 (센티미터)",
+          "correct": true,
+          "explanationKo": "[정답] UsdGeom의 metersPerUnit 폴백은 0.01, 즉 1단위 = 1cm입니다. 미터 단위로 만든 로봇이 100배 작게 해석될 수 있습니다."
         }
       ],
-      "answer": "A",
-      "explanationKo": "단위를 명시하지 않으면 cm로 해석되므로 로봇 에셋은 단위를 반드시 작성해야 합니다.",
+      "answer": "D",
+      "explanationKo": "정답: D. 폴백은 0.01(센티미터)입니다.\n\n왜 그런가요?\n단위를 적지 않아도 파일은 열리지만 센티미터로 해석됩니다. 미터 단위로 작업하는 로봇 팀은 metersPerUnit = 1을 꼭 작성해야 크기 오류를 막을 수 있습니다.\n\n기억 팁: 안 적으면 cm.\n\n다시 볼 곳: 레슨 「메타데이터」 본문 3번째 문단",
       "sourceIds": [
         "R24",
         "R07"
       ],
-      "tags": [],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
           "usd-core-26.11-execution",
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -2979,51 +3012,54 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "Which metadata field identifies the prim used when another layer references this layer without specifying a prim path?",
-      "stemKo": "다른 레이어(Layer)가 프림 경로 없이 이 레이어를 레퍼런스(Reference)할 때 사용될 프림(Prim)을 지정하는 메타데이터(Metadata) 필드는 무엇입니까?",
+      "stem": "Which metadata field chooses the prim that is used when another layer references this layer without giving a prim path?",
+      "stemKo": "다른 레이어(Layer)가 프림 경로 없이 이 레이어를 레퍼런스(Reference)할 때 쓰일 프림(Prim)을 정하는 메타데이터(Metadata) 필드는 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "doc",
-          "textKo": "doc",
-          "correct": false,
-          "explanationKo": "doc은 설명 문자열입니다."
-        },
-        {
-          "id": "B",
           "text": "defaultPrim",
           "textKo": "defaultPrim",
           "correct": true,
-          "explanationKo": "defaultPrim은 프림 경로 없이 레퍼런스할 때의 대상 프림을 지정합니다."
+          "explanationKo": "[정답] defaultPrim은 '이 파일을 통째로 가져가면 이 프림을 주겠다'는 표시입니다. 에셋 레이어에는 지정해 두는 것이 좋은 관행입니다."
+        },
+        {
+          "id": "B",
+          "text": "kind",
+          "textKo": "kind",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 에셋 관련이면 kind] kind는 component, assembly 같은 모델 계층 분류입니다. 레퍼런스 대상을 고르지 않습니다."
         },
         {
           "id": "C",
           "text": "startTimeCode",
           "textKo": "startTimeCode",
           "correct": false,
-          "explanationKo": "재생 시작 시간입니다."
+          "explanationKo": "[오답 · 함정: 시작 = 기본 대상] startTimeCode는 재생 범위의 시작 시간입니다. 프림과는 관계가 없습니다."
         },
         {
           "id": "D",
-          "text": "kind",
-          "textKo": "kind",
+          "text": "doc",
+          "textKo": "doc",
           "correct": false,
-          "explanationKo": "kind는 모델 계층 분류입니다."
+          "explanationKo": "[오답 · 함정: 설명이 대상을 정한다] doc은 사람이 읽는 설명 문자열입니다. 컴포지션에 영향을 주지 않습니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "에셋 레이어에는 defaultPrim을 지정하는 것이 좋은 관행입니다.",
+      "answer": "A",
+      "explanationKo": "정답: A. defaultPrim이 기본 레퍼런스 대상을 정합니다.\n\n왜 그런가요?\n레퍼런스는 보통 '파일 + 프림 경로'를 지정합니다. 경로를 생략하면 그 파일의 defaultPrim이 대상이 됩니다. defaultPrim이 없으면 경로 없는 레퍼런스는 실패하고 경고가 납니다.\n\n기억 팁: default + Prim = 경로를 안 주면 이 프림.\n\n다시 볼 곳: 레슨 「메타데이터」 본문 2번째 문단",
       "sourceIds": [
         "R07",
         "R09"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -3035,50 +3071,53 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A pipeline sets customData = { bool approved = 1 } on an asset. What does this guarantee?",
-      "stemKo": "파이프라인이 에셋에 customData = { bool approved = 1 }을 설정합니다. 이것이 보장하는 것은 무엇입니까?",
+      "stem": "A pipeline sets customData = { bool approved = 1 } on an asset. What does this guarantee by itself?",
+      "stemKo": "파이프라인이 에셋에 customData = { bool approved = 1 }을 설정합니다. 이것만으로 보장되는 것은 무엇입니까?",
       "options": [
         {
           "id": "A",
           "text": "Composition skips layers whose approved flag is missing or false",
-          "textKo": "approved 플래그가 없거나 false인 레이어를 컴포지션이 건너뛴다",
+          "textKo": "approved 플래그가 없거나 false인 레이어는 컴포지션이 건너뛴다",
           "correct": false,
-          "explanationKo": "컴포지션은 customData를 해석하지 않습니다."
+          "explanationKo": "[오답 · 함정: USD가 주석을 해석한다] 컴포지션은 customData 내용을 해석하지 않습니다. 승인 여부와 상관없이 레이어를 합칩니다."
         },
         {
           "id": "B",
-          "text": "Only approved users can open the stage",
-          "textKo": "승인된 사용자만 스테이지를 열 수 있다",
-          "correct": false,
-          "explanationKo": "접근 제어 기능이 아닙니다."
+          "text": "Nothing; it is an annotation, not an enforcement mechanism",
+          "textKo": "아무것도 없다. 주석일 뿐 강제 장치가 아니다",
+          "correct": true,
+          "explanationKo": "[정답] customData는 메모입니다. 실제 승인 절차나 권한 관리는 파이프라인 도구나 버전 관리 시스템이 따로 맡아야 합니다."
         },
         {
           "id": "C",
-          "text": "Nothing by itself; it is an annotation, not enforcement",
-          "textKo": "그 자체로는 아무것도 보장하지 않는다. 주석일 뿐 강제 장치가 아니다",
-          "correct": true,
-          "explanationKo": "customData는 주석일 뿐 승인 절차나 접근 제어를 강제하지 않습니다."
+          "text": "Only approved users are able to open the stage",
+          "textKo": "승인된 사용자만 스테이지를 열 수 있다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 메타데이터 = 권한 설정] USD에는 customData로 접근을 막는 기능이 없습니다. 누구나 파일을 열 수 있습니다."
         },
         {
           "id": "D",
-          "text": "The asset becomes read-only for every team except the approver",
-          "textKo": "승인자를 제외한 모든 팀에게 에셋이 읽기 전용이 된다",
+          "text": "The asset becomes read-only for everyone except the approver",
+          "textKo": "승인자 외에는 모두에게 에셋이 읽기 전용이 된다",
           "correct": false,
-          "explanationKo": "customData는 권한을 강제하지 않는 주석입니다."
+          "explanationKo": "[오답 · 함정: 승인 표시 = 잠금] 파일 쓰기 권한은 운영체제나 저장소가 정합니다. customData는 권한을 바꾸지 않습니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "가이드 오해 포인트: Annotations do not enforce access control or approval.",
+      "answer": "B",
+      "explanationKo": "정답: B. 그 자체로는 아무것도 보장하지 않습니다.\n\n왜 그런가요?\ncustomData는 사람과 도구가 읽는 메모일 뿐, USD가 그 뜻을 강제하지 않습니다. '승인됨'이라는 스티커를 붙여도 자물쇠가 생기지 않는 것과 같습니다.\n\n기억 팁: 주석 ≠ 강제.\n\n다시 볼 곳: 레슨 「메타데이터」 본문 5번째 문단",
       "sourceIds": [
         "R07"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -3095,46 +3134,49 @@
       "options": [
         {
           "id": "A",
-          "text": "Changing the layer's file name in a text editor title bar",
+          "text": "Renaming the file shown in a text editor's title bar",
           "textKo": "텍스트 편집기 제목 표시줄의 파일 이름을 바꾸는 것",
           "correct": false,
-          "explanationKo": "파일 표시 이름은 메타데이터가 아닙니다."
+          "explanationKo": "[오답 · 함정: 보이는 이름 = 메타데이터] 편집기 창 제목은 USD 메타데이터가 아닙니다. 스테이지 내용과 관계가 없습니다."
         },
         {
           "id": "B",
-          "text": "Editing the doc string",
-          "textKo": "doc 문자열을 편집하는 것",
+          "text": "Editing the prim's doc description string",
+          "textKo": "프림의 doc 설명 문자열을 고치는 것",
           "correct": false,
-          "explanationKo": "설명 문자열은 합성 결과를 바꾸지 않습니다."
+          "explanationKo": "[오답 · 함정: 메타데이터는 다 영향을 준다] doc은 사람이 읽는 설명입니다. 합성 결과를 바꾸지 않습니다."
         },
         {
           "id": "C",
-          "text": "Changing a variant selection or setting active = false",
-          "textKo": "배리언트 선택을 바꾸거나 active = false로 설정하는 것",
-          "correct": true,
-          "explanationKo": "배리언트 선택과 active는 합성 결과(어떤 오피니언/프림이 존재하는지)를 바꾸는 메타데이터입니다."
+          "text": "Adding a note entry to the prim's customData dictionary",
+          "textKo": "프림의 customData 딕셔너리에 메모 항목을 추가하는 것",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: customData도 컴포지션에 쓰인다] customData는 설명용 메모입니다. 컴포지션은 그 내용을 해석하지 않습니다."
         },
         {
           "id": "D",
-          "text": "Adding a comment entry to the prim's customData dictionary",
-          "textKo": "프림의 customData 딕셔너리에 주석 항목을 추가하는 것",
-          "correct": false,
-          "explanationKo": "customData는 설명용이며 컴포지션 결과를 바꾸지 않습니다."
+          "text": "Changing a variant selection or setting active = false",
+          "textKo": "배리언트 선택을 바꾸거나 active = false로 설정하는 것",
+          "correct": true,
+          "explanationKo": "[정답] 배리언트 선택은 어떤 오피니언 묶음을 쓸지 정하고, active = false는 프림을 합성 결과에서 빼 버립니다. 둘 다 스테이지 내용을 바꿉니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "메타데이터는 단순 주석이 아닙니다. 일부 필드는 컴포지션이나 해석에 영향을 줍니다.",
+      "answer": "D",
+      "explanationKo": "정답: D. 배리언트 선택과 active는 합성 결과를 바꿉니다.\n\n왜 그런가요?\n메타데이터가 모두 단순 메모는 아닙니다. 레퍼런스, 배리언트 선택, instanceable, active처럼 컴포지션이나 해석에 직접 영향을 주는 필드가 있습니다. doc이나 customData는 설명용입니다.\n\n기억 팁: 메모형 메타데이터와 동작형 메타데이터를 구분하세요.\n\n다시 볼 곳: 레슨 「메타데이터」 본문 3번째 문단",
       "sourceIds": [
         "R07"
       ],
-      "tags": [],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
           "usd-core-26.11-execution",
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -3146,51 +3188,54 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A pneumatic gripper's air pressure changes during a cycle. A developer stores it as prim metadata. What is the best correction?",
-      "stemKo": "공압 그리퍼의 공기 압력이 사이클 동안 변합니다. 개발자가 이를 프림(Prim) 메타데이터(Metadata)로 저장했습니다. 가장 적절한 수정은 무엇입니까?",
+      "stem": "A pneumatic gripper's air pressure changes during each cycle. A developer stored it as prim metadata. What is the best correction?",
+      "stemKo": "공압 그리퍼의 공기 압력이 사이클마다 변합니다. 개발자가 이를 프림(Prim) 메타데이터(Metadata)로 저장했습니다. 가장 적절한 수정은 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Store it in the layer's customLayerData so it can change per frame",
-          "textKo": "프레임마다 바뀔 수 있도록 레이어의 customLayerData에 저장한다",
-          "correct": false,
-          "explanationKo": "customLayerData도 메타데이터라서 시간에 따라 변하지 않습니다."
+          "text": "Store it as a time-sampled attribute; metadata cannot vary over time",
+          "textKo": "타임 샘플 어트리뷰트로 저장한다. 메타데이터는 시간에 따라 변할 수 없다",
+          "correct": true,
+          "explanationKo": "[정답] 메타데이터는 타임 샘플을 가질 수 없습니다. 시간에 따라 변하는 압력 같은 값은 타임 샘플이 있는 어트리뷰트에 적어야 합니다."
         },
         {
           "id": "B",
-          "text": "Store it as a time-sampled attribute; metadata is not time-varying",
-          "textKo": "타임 샘플 어트리뷰트로 저장한다. 메타데이터는 시간에 따라 변하지 않는다",
-          "correct": true,
-          "explanationKo": "압력처럼 시간에 따라 변하는 값은 타임 샘플 어트리뷰트로 작성해야 합니다."
+          "text": "Store it in the layer's customLayerData so it can change per frame",
+          "textKo": "프레임마다 바뀔 수 있도록 레이어의 customLayerData에 저장한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어 메타데이터는 시간 변화 가능] customLayerData도 메타데이터라서 시간에 따라 변하지 않습니다. 같은 문제가 반복됩니다."
         },
         {
           "id": "C",
-          "text": "Keep it in metadata, but write one sublayer per frame",
+          "text": "Keep it in metadata, but write one separate sublayer for each frame",
           "textKo": "메타데이터에 두되, 프레임마다 서브레이어를 하나씩 만든다",
           "correct": false,
-          "explanationKo": "프레임별 레이어는 비효율적이고 메타데이터 오용을 고치지 못합니다. 시간에 따라 변하는 값은 타임 샘플로 저장합니다."
+          "explanationKo": "[오답 · 함정: 파일을 늘려 시간 표현] 프레임마다 레이어를 만들면 관리가 매우 어렵고, 메타데이터를 잘못 쓴 문제도 그대로입니다."
         },
         {
           "id": "D",
-          "text": "Store it as a relationship whose targets change per frame",
+          "text": "Store it as a relationship whose targets change every frame",
           "textKo": "프레임마다 타깃이 바뀌는 릴레이션십으로 저장한다",
           "correct": false,
-          "explanationKo": "릴레이션십은 타임 샘플을 가질 수 없고 수치를 담지도 않습니다."
+          "explanationKo": "[오답 · 함정: 연결로 값 표현] 릴레이션십은 타임 샘플을 가질 수 없고 숫자 값을 담지도 않습니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "가이드 예시 그대로: 변화하는 압력 값은 타임 샘플 어트리뷰트에 속합니다.",
+      "answer": "A",
+      "explanationKo": "정답: A. 타임 샘플 어트리뷰트로 옮깁니다.\n\n왜 그런가요?\n메타데이터는 시간 축이 없는 정보(단위, 분류, 메모)를 위한 것입니다. 압력처럼 시간에 따라 변하는 값은 어트리뷰트에 타임 샘플로 기록해야 도구들이 시간별로 읽을 수 있습니다.\n\n기억 팁: 변하는 값 = 타임 샘플 어트리뷰트.\n\n다시 볼 곳: 레슨 「메타데이터」 본문 4번째 문단",
       "sourceIds": [
         "R07",
         "R06"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
