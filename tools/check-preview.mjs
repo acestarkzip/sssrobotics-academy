@@ -5,7 +5,7 @@ const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 new Function(script);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const extract=(a,b)=>{let start=script.indexOf(a),end=script.indexOf(b,start);assert(start>=0&&end>start);return script.slice(start,end)};
-const clean=new Function('lessons','dayNum','cleanHighlights','cleanBankDraft',extract('function cleanState(s)','async function importProgress')+'return cleanState')(Array(12).fill({}),s=>Date.parse(s+'T00:00:00Z')/86400000,new Function(extract('function cleanHighlights(raw)','function highlightedText')+'return cleanHighlights')(),new Function(extract('function cleanBankDraft(d)','function serializeBank')+'return cleanBankDraft')());
+const clean=new Function('lessons','dayNum','cleanHighlights','cleanBankDraft',extract('function termKey(term)','async function importProgress')+'return cleanState')(Array(12).fill({}),s=>Date.parse(s+'T00:00:00Z')/86400000,new Function(extract('function cleanHighlights(raw)','function highlightedText')+'return cleanHighlights')(),new Function(extract('function cleanBankDraft(d)','function serializeBank')+'return cleanBankDraft')());
 const legacy={done:[0,11],wrong:[3],total:12,right:9,target:'2026-12-31',period:21,libraryDone:['L-D1-01'],bankWrong:['Q-D1-001'],bookmarks:['Q-D1-002'],bankHistory:[{date:'2026-12-10',time:'12:00',correct:4,total:5,scores:{D1:{correct:4,total:5}}}],questionLanguage:'ko',onboarded:true};
 const state=clean(legacy);for(const k of Object.keys(legacy)){if(k==='bankHistory')assert.equal(state[k][0].correct,4);else assert.deepEqual(state[k],legacy[k])}
 assert.deepEqual(clean({...legacy,bookmarks:['<img onerror=alert(1)>','Q-D1-002']}).bookmarks,['Q-D1-002']);
@@ -19,7 +19,7 @@ assert(render('\x60\x60\x60python\nx=1\n\x60\x60\x60').includes('<pre>'));
 assert.equal(paths.length,5);
 const sw=fs.readFileSync('sw.js','utf8');new Function(sw);for(const path of paths){assert(fs.existsSync(path));assert(sw.includes("'./"+path+"'"));assert(render(fs.readFileSync(path,'utf8')).length>100)}
 assert(html.includes("localStorage.getItem('sss-academy-v1')"));
-assert(sw.includes("sss-academy-v14"));
+assert(sw.includes("sss-academy-v15"));
 console.log('PASS: syntax, legacy state, invalid input, resource HTML escaping, five documents and cache paths');
 
 const rendered=paths.map(p=>render(fs.readFileSync(p,'utf8')));
@@ -74,3 +74,15 @@ let entries=[{outside:true}],pos=0,handler,clock=10000,views=[];const hist={get 
 const navModel=new Function('history','location','window','document','Date','setTimeout','clearTimeout','confirm',navCode+';let bankRun=null,mock=null,bankTimer=null,bankView=0,libraryView=0,selectedPlan=14;function stopMock(){};function home(){if(routeHome())return;window.render("home")};function settings(){routeSub("settings");window.render("settings")};function pwaInstallPage(){routeSub("install");window.render("install")};function activeTab(){};function resourceLibrary(){routeSub("resources");window.render("resources")};async function openResource(i,a){routeSub("resource",[i,a]);window.render("resource")};async function loadLibrary(){};function libraryLesson(i){routeSub("lesson",[i]);window.render("lesson")};return {initBackNavigation,routeSub,routeHome,routeBack,home,settings,pwaInstallPage,resourceLibrary,openResource,libraryLesson}')(hist,{href:'https://academy.test/'},{addEventListener(n,fn){handler=fn},render(v){views.push(v)},scrollY:0,scrollTo(){}},{getElementById(){return toast}},{now:()=>clock},()=>1,()=>{},()=>true);
 navModel.initBackNavigation();navModel.resourceLibrary();await navModel.openResource(1,'');navModel.libraryLesson(3);assert.equal(hist.state.depth,3);hist.back();await Promise.resolve();assert.equal(hist.state.view,'resource');hist.back();assert.equal(hist.state.view,'resources');hist.back();assert.equal(hist.state.view,'home');navModel.settings();navModel.pwaInstallPage();assert.equal(hist.state.depth,2);hist.back();assert.equal(hist.state.view,'settings');navModel.home();assert.equal(hist.state.view,'home');hist.back();assert.equal(hist.state.view,'home');assert.match(toast.textContent,/한 번 더/);clock+=1000;hist.back();assert.equal(hist.state.academyRoute,'exit');
 console.log('PASS: nested route history, home reset and two-back exit simulation');
+
+const study=new Function(extract('function termKey(term)','function cleanState(s)')+'return {cleanStudyExtras,studyStats,noteFor,statusFor,uniqueTerms}')();
+const oldExtras=study.cleanStudyExtras(legacy);assert.equal(oldExtras.dailyGoal,2);assert.equal(Object.keys(oldExtras.notes).length,0);
+const extras={notes:{'L-D1-01':'<script>alert(1)</script>','bad':'bad','L-D1-02':'a'.repeat(3100)},termStatus:{stage:'known',layer:'review',bad:'bad',constructor:'known'},studyDays:{'2026-12-10':['L-D1-01','L-D1-01','invalid'],'2026-12-11':['L-D1-02'],'2026-02-31':['L-D1-01']},dailyGoal:3};
+const parsed=clean({...legacy,...extras});assert.equal(parsed.notes['L-D1-02'].length,3000);assert.equal(parsed.notes.bad,undefined);assert.equal(parsed.termStatus.constructor,undefined);assert.equal(parsed.studyDays['2026-02-31'],undefined);assert.equal(parsed.studyDays['2026-12-10'].length,1);assert.equal(parsed.dailyGoal,3);
+assert.equal(study.statusFor(parsed,' Stage '),'known');assert.equal(study.statusFor(parsed,'unknown'),'new');
+assert.equal(study.studyStats(parsed,'2026-12-11').streak,2);assert.equal(study.studyStats(parsed,'2026-12-11').completed,1);assert.equal(study.studyStats(parsed,'2026-12-12').streak,2);assert.equal(study.studyStats(parsed,'2026-12-13').streak,0);
+assert.equal(study.uniqueTerms(lessonData).length,112);
+assert.equal(esc(study.noteFor(parsed,'L-D1-01')),'&lt;script&gt;alert(1)&lt;/script&gt;');
+assert.deepEqual(clean(JSON.parse(JSON.stringify(parsed))).notes,parsed.notes);
+assert(html.includes('function highlightsPage()'));assert(html.includes('function saveLessonNote(i,value)'));assert(html.includes('function mockComparison(hist)'));assert(html.includes('function markTerm(value)'));assert(html.includes('function workspacePage()'));
+console.log('PASS: study notes, escaped text, term status, daily goal, dated lesson completion, streak, backup round trip, 112 unique terms');
