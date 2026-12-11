@@ -12,14 +12,14 @@ assert.deepEqual(clean({...legacy,bookmarks:['<img onerror=alert(1)>','Q-D1-002'
 assert.equal(clean({...legacy,target:'2026-02-31'}).target,undefined);
 assert.equal(clean({...legacy,right:999}).right,12);
 let paths=JSON.parse(script.match(/const resourceDocs=(\[[^;]+\]);/)[1]);
-const render=new Function('esc','resourceDocs',extract('function resourceMarkup(md)','async function openResource')+'return resourceMarkup')(esc,paths);
+const render=new Function('esc','resourceDocs',extract('function resourceMarkup(md)','let planMarkdown')+'return resourceMarkup')(esc,paths);
 for(const malicious of ['<script>alert(1)</script>','<img src=x onerror=alert(1)>','[click](javascript:alert(1))','**<svg onload=alert(1)>**'])assert(!/<(?:script|img|svg|a)\b/i.test(render(malicious)));
 assert(render('| A | B |\n|---|---|\n| C | D |').includes('<table>'));
 assert(render('\x60\x60\x60python\nx=1\n\x60\x60\x60').includes('<pre>'));
 assert.equal(paths.length,5);
 const sw=fs.readFileSync('sw.js','utf8');new Function(sw);for(const path of paths){assert(fs.existsSync(path));assert(sw.includes("'./"+path+"'"));assert(render(fs.readFileSync(path,'utf8')).length>100)}
 assert(html.includes("localStorage.getItem('sss-academy-v1')"));
-assert(sw.includes("sss-academy-v9"));
+assert(sw.includes("sss-academy-v11"));
 console.log('PASS: syntax, legacy state, invalid input, resource HTML escaping, five documents and cache paths');
 
 const rendered=paths.map(p=>render(fs.readFileSync(p,'utf8')));
@@ -35,3 +35,9 @@ assert(render('[x](https://example.com/)').includes('rel="noopener noreferrer"')
 for(let i=0;i<rendered.length;i++)for(const m of rendered[i].matchAll(/<a href="[^"]*" data-resource="(-?\d+)" data-anchor="([^"]*)">/g)){const idx=Number(m[1]);if(m[2])assert(rendered[idx<0?i:idx].includes('id="'+m[2]+'"'),m[2])}
 assert(html.includes('.toolsgrid .resource-feature{grid-column:1/-1'));
 console.log('PASS: 55 links, 23 separators, list and inline syntax, internal anchors, unsafe link rejection and grid layout rule');
+
+const md=fs.readFileSync('resources/openusd/02-study-plans.md','utf8');
+const parse=new Function(extract('function parseStudyPlan(md,days)','function studyPlanCards')+'return parseStudyPlan')();
+for(const n of [7,14,30]){let rows=parse(md,n);assert.equal(rows.length,n);assert(rows.every(row=>row.length===5))}
+assert(html.includes('DEFAULT_EXAM_DATE="2027-01-05"'));assert(html.includes('class="brand-home"'));assert(!html.includes('class="wide pwa-footer"'));assert(html.includes('뒤로가기를 한 번 더 누르면 종료됩니다.'));
+console.log('PASS: default date, brand home, install banner removal, study plan day counts and navigation notice');
