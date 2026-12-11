@@ -6344,36 +6344,39 @@
           "text": "The renderer and settings used for the final images",
           "textKo": "최종 이미지에 쓸 렌더러와 설정",
           "correct": false,
-          "explanationKo": "렌더러 선택은 워크스트림 모델링과 무관합니다."
+          "explanationKo": "[오답 · 함정: 결과물부터 정한다] 렌더러 선택은 팀 작업을 나누는 문제와 관계가 없습니다. 레이어 구조를 정해 주지 않습니다."
         },
         {
           "id": "B",
-          "text": "The file encoding (USDA or USDC) that every layer must use",
-          "textKo": "모든 레이어가 써야 할 파일 인코딩(USDA 또는 USDC)",
-          "correct": false,
-          "explanationKo": "인코딩은 나중 문제입니다. 먼저 누가 무엇을 책임지는지 정해야 레이어 구조가 나옵니다."
-        },
-        {
-          "id": "C",
-          "text": "The maximum number of sublayers each shot is allowed to contain",
-          "textKo": "샷마다 허용할 서브레이어의 최대 개수",
-          "correct": false,
-          "explanationKo": "개수 제한은 책임 구분에서 따라오는 결과일 뿐 출발점이 아닙니다."
-        },
-        {
-          "id": "D",
           "text": "Each team's responsibilities: what it authors, uses and delivers",
           "textKo": "각 팀의 책임: 무엇을 작성하고, 무엇을 받고, 무엇을 넘기는지",
           "correct": true,
-          "explanationKo": "레이어를 나누기 전에 팀별 책임(작성 경로, 입력, 출력)을 먼저 정의해야 합니다."
+          "explanationKo": "[정답] 누가 어떤 경로와 프로퍼티를 쓰고, 무엇을 받아 무엇을 넘기는지 정해야 레이어를 어떻게 나눌지가 나옵니다."
+        },
+        {
+          "id": "C",
+          "text": "The file encoding (USDA or USDC) that every layer must use",
+          "textKo": "모든 레이어가 써야 할 파일 인코딩(USDA 또는 USDC)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 형식부터 통일] 인코딩은 나중에 정해도 되는 세부 사항입니다. 책임을 나누는 데 도움이 되지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "The maximum number of sublayers each shot is allowed to hold",
+          "textKo": "샷마다 허용할 서브레이어의 최대 개수",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 규칙부터 정한다] 레이어 개수는 책임을 나눈 결과로 따라옵니다. 출발점이 아닙니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "책임 → 레이어 구조 순서로 설계합니다.",
+      "answer": "B",
+      "explanationKo": "정답: B. 팀별 책임을 먼저 정의합니다.\n\n왜 그런가요?\n워크스트림은 '한 팀이 책임지는 작업 흐름'입니다. 레이어는 그 책임을 담는 그릇이므로, 그릇 모양(레이어 구조)보다 담을 내용(누가 무엇을 책임지는가)을 먼저 정해야 합니다.\n\n기억 팁: 책임 먼저, 레이어는 그다음.\n\n다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 본문 1~2번째 문단",
       "sourceIds": [
         "R14"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -6391,44 +6394,47 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "What does a sublayer typically represent in a well-organized shot?",
+      "stem": "In a well-organized shot, what does a sublayer typically represent?",
       "stemKo": "잘 구성된 샷에서 서브레이어(Sublayer)는 보통 무엇을 나타냅니까?",
       "options": [
         {
           "id": "A",
-          "text": "One historical edit, such as the fix made last Tuesday",
+          "text": "One past edit, such as the fix made last Tuesday",
           "textKo": "지난 화요일의 수정처럼 과거 편집 하나",
           "correct": false,
-          "explanationKo": "버전 이력은 버전 관리가 담당합니다. 편집마다 서브레이어를 만들면 소유권이 흐려집니다."
+          "explanationKo": "[오답 · 함정: 레이어 = 수정 이력] 편집마다 레이어를 만들면 이력과 책임이 뒤섞입니다. 이력은 버전 관리 도구가 맡습니다."
         },
         {
           "id": "B",
-          "text": "A workstream owned by one team or role, such as layout",
-          "textKo": "레이아웃처럼 한 팀이나 역할이 소유하는 워크스트림",
-          "correct": true,
-          "explanationKo": "서브레이어는 보통 한 팀/역할의 워크스트림을 나타냅니다."
+          "text": "A single prim together with all of its children",
+          "textKo": "프림 하나와 그 모든 자식",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어 = 물체 단위] 레이어는 물체가 아니라 작업(워크스트림) 단위로 나누는 것이 좋습니다."
         },
         {
           "id": "C",
-          "text": "A single prim and all of its children",
-          "textKo": "프림 하나와 그 모든 자식",
-          "correct": false,
-          "explanationKo": "레이어는 프림 단위가 아니라 작업(워크스트림) 단위로 나누는 것이 좋습니다."
+          "text": "A workstream owned by one team or role, such as layout",
+          "textKo": "레이아웃처럼 한 팀이나 역할이 소유하는 워크스트림",
+          "correct": true,
+          "explanationKo": "[정답] 서브레이어 하나가 한 팀의 작업 영역입니다. 레이아웃, 조명, 시뮬레이션 세팅처럼 책임별로 나눕니다."
         },
         {
           "id": "D",
-          "text": "One render pass, such as beauty or depth",
+          "text": "One render pass, such as the beauty pass or the depth pass",
           "textKo": "beauty나 depth 같은 렌더 패스 하나",
           "correct": false,
-          "explanationKo": "렌더 패스는 렌더러 출력 개념이며 서브레이어 구성 기준이 아닙니다."
+          "explanationKo": "[오답 · 함정: 렌더 출력 = 레이어] 렌더 패스는 렌더러 출력 개념입니다. 장면 데이터를 나누는 기준이 아닙니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "워크스트림 = 동시 진행되는 책임 영역.",
+      "answer": "C",
+      "explanationKo": "정답: C. 서브레이어는 보통 한 팀의 워크스트림입니다.\n\n왜 그런가요?\n샷의 subLayers 목록을 보면 '어떤 팀들이 이 장면에 기여하는가'가 보여야 합니다. 예: [sim_setup.usda, lighting.usda, layout.usda]. 이렇게 나누면 동시에 작업해도 서로의 파일을 덮어쓰지 않습니다.\n\n기억 팁: 서브레이어 하나 = 팀 하나의 책임.\n\n다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 본문 2번째 문단(레이어 배치)",
       "sourceIds": [
         "R14"
       ],
-      "tags": [],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -6446,7 +6452,7 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A team adds a new sublayer every time someone makes a fix, reaching 40 sublayers. What is the main problem?",
+      "stem": "A team adds a new sublayer every time someone makes a fix, and now has 40 sublayers. What is the main problem?",
       "stemKo": "한 팀이 누군가 수정할 때마다 서브레이어(Sublayer)를 새로 추가해 40개가 되었습니다. 주된 문제는 무엇입니까?",
       "options": [
         {
@@ -6454,36 +6460,39 @@
           "text": "Each extra sublayer doubles the time it takes to render the shot",
           "textKo": "서브레이어가 하나 늘 때마다 샷 렌더 시간이 두 배가 된다",
           "correct": false,
-          "explanationKo": "레이어 수와 렌더 시간은 그런 관계가 아닙니다."
+          "explanationKo": "[오답 · 함정: 레이어 수 = 성능 폭발] 레이어 수와 렌더 시간은 그런 관계가 아닙니다. 핵심 문제는 구조입니다."
         },
         {
           "id": "B",
           "text": "Sublayers cannot hold fixes; fixes must go into the asset file",
           "textKo": "서브레이어는 수정을 담을 수 없고, 수정은 에셋 파일에 해야 한다",
           "correct": false,
-          "explanationKo": "서브레이어에도 수정 오피니언을 작성할 수 있습니다. 문제는 수정마다 레이어를 만드는 방식입니다."
+          "explanationKo": "[오답 · 함정: 수정은 원본에만] 서브레이어에도 수정 오피니언을 적을 수 있습니다. 문제는 수정마다 레이어를 새로 만드는 방식입니다."
         },
         {
           "id": "C",
-          "text": "It mixes version history into workstream layers, blurring ownership",
-          "textKo": "버전 이력을 워크스트림 레이어에 섞어 소유권을 흐린다",
-          "correct": true,
-          "explanationKo": "가이드 오해 포인트: 편집마다 서브레이어를 만드는 것은 워크스트림과 버전 이력을 혼동한 것입니다."
-        },
-        {
-          "id": "D",
           "text": "USD refuses to open a stage once it has more than 32 sublayers",
           "textKo": "USD는 서브레이어가 32개를 넘는 스테이지를 열지 않는다",
           "correct": false,
-          "explanationKo": "그런 제한은 없습니다. 문제는 구조와 소유권입니다."
+          "explanationKo": "[오답 · 함정: 숨은 개수 제한] 그런 제한은 없습니다. 열리기는 하지만 관리가 불가능해집니다."
+        },
+        {
+          "id": "D",
+          "text": "It mixes version history into workstream layers, blurring ownership",
+          "textKo": "버전 이력을 워크스트림 레이어에 섞어 소유권을 흐린다",
+          "correct": true,
+          "explanationKo": "[정답] 레이어는 '누가 책임지는가'를 나타내야 하는데, 수정 이력이 섞이면 어느 레이어가 누구 것인지 알 수 없게 됩니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "이력은 Git/에셋 관리 시스템으로, 구조는 책임 기준으로.",
+      "answer": "D",
+      "explanationKo": "정답: D. 워크스트림 구조와 버전 이력을 혼동한 것이 문제입니다.\n\n왜 그런가요?\n레이어 스택은 책임 구조이고, 수정 이력은 Git이나 에셋 관리 시스템이 다룰 일입니다. 수정마다 레이어를 쌓으면 충돌이 생겼을 때 누구에게 물어야 할지 알 수 없습니다.\n\n기억 팁: 구조는 레이어로, 이력은 버전 관리로.\n\n다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 본문 4번째 문단",
       "sourceIds": [
         "R14"
       ],
-      "tags": [],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -6506,40 +6515,43 @@
       "options": [
         {
           "id": "A",
-          "text": "List safety_review.usda before (stronger than) layout.usda in subLayers",
-          "textKo": "subLayers에서 safety_review.usda를 layout.usda보다 앞(더 강한 쪽)에 둔다",
+          "text": "List safety_review.usda before (stronger than) layout.usda",
+          "textKo": "safety_review.usda를 layout.usda보다 앞(더 강한 쪽)에 둔다",
           "correct": true,
-          "explanationKo": "서브레이어 목록 앞쪽이 더 강하므로 이겨야 할 레이어를 앞에 둡니다."
+          "explanationKo": "[정답] subLayers 목록은 앞쪽이 더 강합니다. 이겨야 할 안전 검토 레이어를 앞에 둡니다."
         },
         {
           "id": "B",
-          "text": "Put both teams' values in one layer",
-          "textKo": "두 팀의 값을 한 레이어에 넣는다",
+          "text": "Put both teams' values together in one shared layer",
+          "textKo": "두 팀의 값을 공유 레이어 하나에 함께 넣는다",
           "correct": false,
-          "explanationKo": "소유권 분리가 깨집니다."
+          "explanationKo": "[오답 · 함정: 합치면 충돌이 없다] 한 레이어에 넣으면 소유권 분리가 깨지고, 누가 어떤 값을 바꿨는지 추적하기 어렵습니다."
         },
         {
           "id": "C",
-          "text": "Order does not matter, because USD merges values from both layers",
+          "text": "Order does not matter, because USD merges both layers' values",
           "textKo": "USD가 두 레이어의 값을 병합하므로 순서는 상관없다",
           "correct": false,
-          "explanationKo": "USD는 값을 병합하지 않고 강한 쪽 하나를 고릅니다."
+          "explanationKo": "[오답 · 함정: 값이 합쳐진다] USD는 값을 섞지 않고 가장 강한 하나를 고릅니다. 순서가 결과를 정합니다."
         },
         {
           "id": "D",
-          "text": "List safety_review.usda last in subLayers so it is applied last",
-          "textKo": "subLayers 목록 맨 끝에 safety_review.usda를 둬서 마지막에 적용되게 한다",
+          "text": "List safety_review.usda last so it is applied last",
+          "textKo": "safety_review.usda를 목록 맨 끝에 둬서 마지막에 적용되게 한다",
           "correct": false,
-          "explanationKo": "서브레이어 목록은 앞쪽이 더 강합니다. 마지막에 두면 가장 약해집니다."
+          "explanationKo": "[오답 · 함정: 마지막 = 최종] 서브레이어 목록에서 맨 끝은 가장 약한 자리입니다. 안전 값이 오히려 집니다."
         }
       ],
       "answer": "A",
-      "explanationKo": "충돌 시 이겨야 할 워크스트림을 더 강한 위치에 둡니다.",
+      "explanationKo": "정답: A. safety_review.usda를 목록 앞쪽에 둡니다.\n\n왜 그런가요?\n레이어 스택에서는 '먼저 적힌 레이어가 더 강하다'고 기억하면 됩니다. 충돌할 때 이겨야 하는 워크스트림을 더 강한 위치에 두는 것이 강도 설계입니다.\n\n기억 팁: subLayers는 앞이 강하다.\n\n다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 본문 2번째 문단(강도 순서)",
       "sourceIds": [
         "R14",
         "R12"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -6565,36 +6577,39 @@
           "text": "It guarantees faster rendering because layers load in parallel",
           "textKo": "레이어가 병렬로 로드되므로 렌더링이 빨라지는 것을 보장한다",
           "correct": false,
-          "explanationKo": "레이어 분리는 협업 구조이지 렌더 속도를 보장하지 않습니다."
+          "explanationKo": "[오답 · 함정: 분리 = 성능] 레이어 분리는 협업 구조입니다. 렌더 속도를 보장하지 않습니다."
         },
         {
           "id": "B",
-          "text": "Teams work in parallel without overwriting each other's files",
-          "textKo": "팀들이 서로의 파일을 덮어쓰지 않고 병렬로 작업한다",
-          "correct": true,
-          "explanationKo": "각자 레이어에 작성하므로 서로의 파일을 덮어쓰지 않고 병렬 작업이 가능합니다."
-        },
-        {
-          "id": "C",
           "text": "It automatically validates every asset that a team publishes",
           "textKo": "팀이 퍼블리시하는 모든 에셋을 자동으로 검증한다",
           "correct": false,
-          "explanationKo": "레이어 분리는 검증을 대신하지 않습니다."
+          "explanationKo": "[오답 · 함정: 구조가 검사를 대신한다] 레이어를 나눠도 검증은 따로 해야 합니다. 검사는 파이프라인 단계로 넣어야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "It removes the need for communication or review between teams",
+          "textKo": "팀 간 소통이나 리뷰가 필요 없어진다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 분리하면 협의 불필요] 같은 값을 두 팀이 적으면 여전히 합의가 필요합니다. 리뷰도 계속해야 합니다."
         },
         {
           "id": "D",
-          "text": "It removes the need for any communication or review between teams",
-          "textKo": "팀 간 소통이나 리뷰가 전혀 필요 없어진다",
-          "correct": false,
-          "explanationKo": "레이어를 나눠도 소유권 합의와 리뷰는 여전히 필요합니다."
+          "text": "Teams work in parallel without overwriting each other's files",
+          "textKo": "팀들이 서로의 파일을 덮어쓰지 않고 병렬로 작업한다",
+          "correct": true,
+          "explanationKo": "[정답] 각 팀이 자기 파일에만 쓰므로 동시에 작업해도 남의 작업을 지우지 않습니다. 비파괴 협업의 기본 이점입니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "레이어 분리는 덮어쓰기 충돌을 줄입니다.",
+      "answer": "D",
+      "explanationKo": "정답: D. 서로 덮어쓰지 않고 병렬로 작업할 수 있습니다.\n\n왜 그런가요?\n한 문서를 여러 사람이 동시에 고치면 충돌이 나지만, 각자 자기 메모장에 쓰고 마지막에 겹쳐 보면 충돌이 줄어듭니다. 레이어 분리가 바로 그 역할입니다.\n\n기억 팁: 팀마다 자기 파일 = 덮어쓰기 없음.\n\n다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 본문 3번째 문단",
       "sourceIds": [
         "R14"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -6617,39 +6632,42 @@
       "options": [
         {
           "id": "A",
-          "text": "Each team keeps its own copy of the robot asset and edits that",
-          "textKo": "각 팀이 로봇 에셋 복사본을 따로 두고 편집한다",
-          "correct": false,
-          "explanationKo": "복사본은 서로의 작업과 원본 업데이트를 단절합니다."
-        },
-        {
-          "id": "B",
-          "text": "Both teams edit the robot asset file directly and merge by hand",
-          "textKo": "두 팀 모두 로봇 에셋 파일을 직접 편집하고 수작업으로 병합한다",
-          "correct": false,
-          "explanationKo": "원본을 함께 편집하면 덮어쓰기와 충돌이 생깁니다."
-        },
-        {
-          "id": "C",
           "text": "A sublayer per team, with agreed property namespaces",
           "textKo": "팀별 서브레이어와 합의된 프로퍼티 네임스페이스",
           "correct": true,
-          "explanationKo": "같은 프림이라도 팀별 레이어와 프로퍼티 소유권을 합의하면 충돌 없이 병렬 작업이 가능합니다."
+          "explanationKo": "[정답] 팀마다 레이어를 두고 physics:..., sensor:...처럼 쓸 프로퍼티 이름 영역을 나눠 두면, 같은 프림에서도 충돌 없이 작업하고 책임이 분명합니다."
+        },
+        {
+          "id": "B",
+          "text": "Each team keeps its own copy of the robot asset and edits it",
+          "textKo": "각 팀이 로봇 에셋 복사본을 따로 두고 편집한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 사본이면 안전] 사본은 서로의 작업과 원본 업데이트가 끊깁니다. 나중에 합치기가 매우 어렵습니다."
+        },
+        {
+          "id": "C",
+          "text": "Both teams edit the robot asset file directly and merge by hand",
+          "textKo": "두 팀이 로봇 에셋 파일을 직접 고치고 손으로 병합한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 원본을 함께 고친다] 한 파일을 함께 고치면 덮어쓰기와 병합 충돌이 생깁니다."
         },
         {
           "id": "D",
-          "text": "Put the sensor team's work in a variant so only one team's work is visible at a time",
-          "textKo": "한 번에 한 팀의 작업만 보이도록 센서 팀 작업을 배리언트에 넣는다",
+          "text": "Put the sensor work in a variant so one team shows at a time",
+          "textKo": "한 번에 한 팀 작업만 보이도록 센서 작업을 배리언트에 넣는다",
           "correct": false,
-          "explanationKo": "배리언트는 한 번에 하나만 선택되어 두 팀의 결과를 동시에 합칠 수 없습니다."
+          "explanationKo": "[오답 · 함정: 배리언트로 분리] 배리언트는 하나만 선택되므로 두 팀의 결과를 동시에 볼 수 없습니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "레이어 분리 + 소유 범위 합의 = 워크스트림 모델링.",
+      "answer": "A",
+      "explanationKo": "정답: A. 팀별 서브레이어와 프로퍼티 네임스페이스 합의가 맞습니다.\n\n왜 그런가요?\n같은 프림을 두 팀이 쓸 때도 원칙은 같습니다. 파일(레이어)을 나누고, 프로퍼티 이름 앞에 팀 영역을 붙여 미리 합의하면 충돌이 생겨도 누구 책임인지 바로 알 수 있습니다.\n\n기억 팁: 파일은 팀별로, 이름은 네임스페이스로.\n\n다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 【보충: 같은 프림을 두 팀이 함께 쓸 때】 문단",
       "sourceIds": [
         "R14"
       ],
-      "tags": [],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -6668,43 +6686,46 @@
       "difficulty": "Beginner",
       "type": "single-choice",
       "stem": "Which elements should a useful workflow diagram show?",
-      "stemKo": "유용한 워크플로 다이어그램이 보여줘야 하는 요소는 무엇입니까?",
+      "stemKo": "유용한 워크플로 다이어그램이 보여 줘야 하는 요소는 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Producers, artifacts, consumers and checks, with labeled flows",
-          "textKo": "생산자, 산출물, 소비자, 검사와 이름 붙은 흐름",
-          "correct": true,
-          "explanationKo": "생산자·산출물·소비자·검사와 화살표별 이동 데이터를 표시해야 합니다."
-        },
-        {
-          "id": "B",
           "text": "Only the final rendered image with a caption",
           "textKo": "설명이 달린 최종 렌더 이미지만",
           "correct": false,
-          "explanationKo": "결과 이미지는 흐름과 책임을 보여 주지 않습니다."
+          "explanationKo": "[오답 · 함정: 결과만 보이면 된다] 결과 이미지는 누가 무엇을 넘기는지, 어디서 검사하는지를 보여 주지 않습니다."
         },
         {
-          "id": "C",
+          "id": "B",
           "text": "Only the file format names, drawn as boxes connected in one row",
           "textKo": "파일 포맷 이름만 상자로 그려 한 줄로 이은 것",
           "correct": false,
-          "explanationKo": "포맷 이름만으로는 누가 무엇을 넘기는지 알 수 없습니다."
+          "explanationKo": "[오답 · 함정: 포맷 = 흐름] 포맷 이름만으로는 생산자, 소비자, 검사 단계를 알 수 없습니다."
+        },
+        {
+          "id": "C",
+          "text": "Producers, artifacts, consumers and checks, with labeled flows",
+          "textKo": "생산자, 산출물, 소비자, 검사와 이름 붙은 흐름",
+          "correct": true,
+          "explanationKo": "[정답] 누가 만들고(생산자), 무엇이 이동하고(산출물), 누가 받고(소비자), 어디서 확인하는지(검사)를 화살표 라벨과 함께 보여 줍니다."
         },
         {
           "id": "D",
-          "text": "Only the software licenses each team has purchased",
+          "text": "Only the software licenses that each team has purchased",
           "textKo": "각 팀이 구매한 소프트웨어 라이선스 목록만",
           "correct": false,
-          "explanationKo": "라이선스는 데이터 흐름을 설명하지 않습니다."
+          "explanationKo": "[오답 · 함정: 도구 목록 = 워크플로] 라이선스 목록은 데이터 흐름을 설명하지 않습니다."
         }
       ],
-      "answer": "A",
-      "explanationKo": "가이드: Show producers, artifacts, consumers, and checks.",
+      "answer": "C",
+      "explanationKo": "정답: C. 생산자·산출물·소비자·검사와 라벨 붙은 흐름입니다.\n\n왜 그런가요?\n워크플로 다이어그램은 택배 추적표와 같습니다. 보내는 사람, 물건, 받는 사람, 중간 검수 지점이 모두 적혀 있어야 문제가 생겼을 때 어디서 잘못됐는지 찾을 수 있습니다.\n\n기억 팁: 누가 → 무엇을 → 누구에게, 어디서 검사.\n\n다시 볼 곳: 레슨 「워크플로 다이어그램」 본문 2번째 문단",
       "sourceIds": [
         "R16"
       ],
-      "tags": [],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -6730,36 +6751,39 @@
           "text": "The color and thickness of each arrow",
           "textKo": "각 화살표의 색과 두께",
           "correct": false,
-          "explanationKo": "시각 스타일은 정보가 아닙니다."
+          "explanationKo": "[오답 · 함정: 보기 좋은 그림 = 좋은 다이어그램] 시각 스타일은 정보가 아닙니다. 경계에서 필요한 것은 책임과 데이터입니다."
         },
         {
           "id": "B",
-          "text": "The renderer's sample count used for preview images",
-          "textKo": "미리보기 이미지에 쓰는 렌더러 샘플 수",
-          "correct": false,
-          "explanationKo": "렌더 설정은 경계의 소유권과 데이터를 설명하지 않습니다."
-        },
-        {
-          "id": "C",
-          "text": "The file size of every layer that crosses it",
-          "textKo": "경계를 넘는 모든 레이어의 파일 크기",
-          "correct": false,
-          "explanationKo": "파일 크기는 소유권과 데이터 내용을 알려 주지 않습니다."
-        },
-        {
-          "id": "D",
           "text": "Who owns the publication and what data crosses it",
           "textKo": "퍼블리시 소유자와 경계를 넘는 데이터",
           "correct": true,
-          "explanationKo": "퍼블리시 경계마다 소유자와 넘어가는 데이터를 표시합니다."
+          "explanationKo": "[정답] 누가 이 산출물을 확정하고 책임지는지, 그리고 무엇(형상, 재질, 조인트, 단위)이 넘어가는지 적습니다."
+        },
+        {
+          "id": "C",
+          "text": "The renderer sample count used for preview images",
+          "textKo": "미리보기 이미지에 쓰는 렌더러 샘플 수",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 기술 설정을 적는다] 렌더 설정은 경계의 책임과 전달 데이터를 설명하지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "The file size of every layer that crosses it",
+          "textKo": "경계를 넘는 모든 레이어의 파일 크기",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 숫자가 많을수록 정확] 파일 크기는 무엇이 들어 있는지, 누가 책임지는지 알려 주지 않습니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "소유권이 명확해야 핸드오프 문제를 추적할 수 있습니다.",
+      "answer": "B",
+      "explanationKo": "정답: B. 소유자와 넘어가는 데이터를 표시합니다.\n\n왜 그런가요?\n퍼블리시 경계는 '이제 다른 팀이 이 결과를 믿고 쓴다'는 지점입니다. 소유자가 적혀 있어야 문제가 생겼을 때 누구에게 물어볼지 알 수 있습니다.\n\n기억 팁: 경계마다 '누구 것, 무엇이 넘어감'.\n\n다시 볼 곳: 레슨 「워크플로 다이어그램」 본문 2번째 문단(마지막 항목)",
       "sourceIds": [
         "R16"
       ],
-      "tags": [],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -6777,44 +6801,47 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A diagram shows 'CAD → [USD] → Simulator'. What key information is missing?",
+      "stem": "A diagram shows only 'CAD → [USD] → Simulator'. What key information is missing?",
       "stemKo": "다이어그램이 'CAD → [USD] → Simulator'로만 되어 있습니다. 빠진 핵심 정보는 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "The simulator's logo and the CAD vendor's name",
-          "textKo": "시뮬레이터 로고와 CAD 벤더 이름",
-          "correct": false,
-          "explanationKo": "브랜드 정보는 데이터 흐름과 무관합니다."
+          "text": "Who exports and reviews, which data survives, and which checks run",
+          "textKo": "내보낸 사람과 검토자, 유지되는 데이터, 검사 단계",
+          "correct": true,
+          "explanationKo": "[정답] 'USD' 상자 하나로는 내보내는 사람, 검토자, 재질·조인트가 살아남는지, 어떤 검사를 거치는지 알 수 없습니다."
         },
         {
           "id": "B",
-          "text": "Only the USD version number, which decides the rest",
-          "textKo": "USD 버전 번호만. 나머지는 버전 번호로 정해진다",
+          "text": "The simulator's logo and the CAD vendor's company name",
+          "textKo": "시뮬레이터 로고와 CAD 벤더의 회사 이름, 담당 영업 연락처",
           "correct": false,
-          "explanationKo": "버전 번호만으로는 전달 데이터와 책임을 알 수 없습니다."
+          "explanationKo": "[오답 · 함정: 도구 이름이 부족하다] 브랜드 정보를 더해도 데이터 흐름과 책임은 여전히 보이지 않습니다."
         },
         {
           "id": "C",
-          "text": "Nothing; the arrows already show everything needed",
-          "textKo": "없다. 필요한 것은 화살표가 이미 다 보여 준다",
+          "text": "Only the USD version number, which decides everything else",
+          "textKo": "USD 버전 번호만. 나머지는 버전 번호로 정해진다",
           "correct": false,
-          "explanationKo": "화살표만으로는 책임자, 전달 데이터, 검사를 알 수 없습니다."
+          "explanationKo": "[오답 · 함정: 버전이 모든 것을 정한다] 버전 번호만으로는 무엇이 전달되고 누가 책임지는지 알 수 없습니다."
         },
         {
           "id": "D",
-          "text": "Who exports and reviews, which data survives, and which checks run",
-          "textKo": "내보내고 검토하는 사람, 유지되는 데이터, 실행하는 검사",
-          "correct": true,
-          "explanationKo": "포맷 상자 하나로는 내보내는 사람, 검토자, 보존 데이터, 검사 단계를 알 수 없습니다."
+          "text": "Nothing; the arrows already show everything that anyone would need",
+          "textKo": "없다. 필요한 것은 화살표가 이미 다 보여 준다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 흐름 방향이면 충분] 방향만으로는 책임자, 전달 데이터, 검사를 알 수 없습니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "가이드: A box labeled with a format name does not show who exports, reviews, or what data survives.",
+      "answer": "A",
+      "explanationKo": "정답: A. 책임자, 유지되는 데이터, 검사 단계가 빠졌습니다.\n\n왜 그런가요?\n포맷 이름이 적힌 상자 하나는 '무언가가 USD로 넘어간다'는 것만 알려 줍니다. 실제 문제는 대부분 '누가 내보냈고, 무엇이 빠졌고, 왜 아무도 몰랐는가'에서 생깁니다.\n\n기억 팁: 포맷 상자 하나 = 정보 없음.\n\n다시 볼 곳: 레슨 「워크플로 다이어그램」 본문 3번째 문단",
       "sourceIds": [
         "R16"
       ],
-      "tags": [],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -6837,39 +6864,42 @@
       "options": [
         {
           "id": "A",
-          "text": "Because style guides forbid composition diagrams in documentation",
+          "text": "Style guides forbid composition diagrams in documentation",
           "textKo": "문서 스타일 가이드가 컴포지션 다이어그램을 금지하기 때문",
           "correct": false,
-          "explanationKo": "그런 규칙은 없습니다."
+          "explanationKo": "[오답 · 함정: 규칙 때문] 그런 금지 규칙은 없습니다. 이유는 두 그림이 서로 다른 관계를 나타내기 때문입니다."
         },
         {
           "id": "B",
-          "text": "Team-to-team handoff is a different relationship from a layer reference",
-          "textKo": "팀 간 데이터 전달은 레이어 레퍼런스와 다른 관계다",
-          "correct": true,
-          "explanationKo": "데이터 전달(누가 무엇을 넘기나)과 컴포지션(어떤 레이어가 무엇을 레퍼런스하나)은 다른 관계입니다."
+          "text": "Data flow always matches composition exactly, so one is redundant",
+          "textKo": "데이터 흐름은 항상 컴포지션과 같아서 하나는 중복이기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 둘은 같은 그림] 둘은 자주 다릅니다. 같다면 나눌 이유도 없습니다."
         },
         {
           "id": "C",
-          "text": "Because data flow always matches composition exactly, so one is redundant",
-          "textKo": "데이터 흐름은 항상 컴포지션과 정확히 같아서 하나는 중복이기 때문",
+          "text": "Composition exists only at render time, not in any files",
+          "textKo": "컴포지션은 파일이 아니라 렌더링할 때만 존재하기 때문",
           "correct": false,
-          "explanationKo": "둘은 자주 다릅니다. 그래서 분리해야 합니다."
+          "explanationKo": "[오답 · 함정: 컴포지션 = 렌더링] 컴포지션은 스테이지를 열 때 일어나고, 아크는 레이어 파일에 기록됩니다."
         },
         {
           "id": "D",
-          "text": "Because composition only exists at render time, not in files",
-          "textKo": "컴포지션은 파일이 아니라 렌더링할 때만 존재하기 때문",
-          "correct": false,
-          "explanationKo": "컴포지션은 스테이지를 열 때 일어나며, 레이어 파일에 아크로 기록됩니다."
+          "text": "A team handoff is a different relationship from a layer reference",
+          "textKo": "팀 간 데이터 전달은 레이어 레퍼런스와 다른 관계다",
+          "correct": true,
+          "explanationKo": "[정답] 데이터 흐름은 '누가 무엇을 누구에게 넘기는가', 컴포지션은 '어떤 레이어가 어떤 레이어를 가져오는가'입니다. 섞으면 둘 다 읽기 어렵습니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "두 관계를 섞으면 혼란을 일으킵니다.",
+      "answer": "D",
+      "explanationKo": "정답: D. 두 그림은 서로 다른 관계를 나타내기 때문입니다.\n\n왜 그런가요?\n회사 조직도와 업무 흐름도를 한 장에 그리면 헷갈리는 것과 같습니다. 데이터 전달과 레이어 레퍼런스는 방향과 의미가 다를 수 있으므로 따로 그립니다.\n\n기억 팁: 흐름도 ≠ 조립도.\n\n다시 볼 곳: 레슨 「워크플로 다이어그램」 본문 4번째 문단",
       "sourceIds": [
         "R16"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -6892,40 +6922,43 @@
       "options": [
         {
           "id": "A",
-          "text": "Where CAD geometry is published downstream, with a named owner",
-          "textKo": "CAD 지오메트리를 다운스트림에 퍼블리시하는 경계, 담당자 지정",
-          "correct": true,
-          "explanationKo": "변환 결과가 하위 팀에 퍼블리시되는 경계에서 검사하고 소유자를 표시합니다."
+          "text": "Inside the renderer settings, where the scale gets applied",
+          "textKo": "스케일이 적용되는 렌더러 설정 안에",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 보이는 단계에서 고친다] 렌더러 설정은 데이터 자체의 단위 오류를 고치지 않습니다. 시뮬레이터는 여전히 틀린 값을 받습니다."
         },
         {
           "id": "B",
-          "text": "Inside the renderer settings, where the scale is applied",
-          "textKo": "스케일이 적용되는 렌더러 설정 안에",
+          "text": "Nowhere, because units never change between tools",
+          "textKo": "도구 간에 단위가 바뀌지 않으므로 필요 없다",
           "correct": false,
-          "explanationKo": "렌더러 설정은 데이터 자체의 단위 오류를 고치지 않습니다."
+          "explanationKo": "[오답 · 함정: 단위는 자동으로 맞는다] 도구마다 단위와 축 가정이 다릅니다. 그래서 경계에서 확인이 필요합니다."
         },
         {
           "id": "C",
-          "text": "Nowhere, because units never change when data moves between tools",
-          "textKo": "도구 간에 데이터가 이동해도 단위는 바뀌지 않으므로 필요 없다",
-          "correct": false,
-          "explanationKo": "도구마다 단위와 축 가정이 달라 경계에서 검증이 필요합니다."
+          "text": "Where CAD geometry is published downstream, with a named owner",
+          "textKo": "CAD 지오메트리를 하위 팀에 퍼블리시하는 경계, 담당자 지정",
+          "correct": true,
+          "explanationKo": "[정답] 변환 결과가 다른 팀에 넘어가는 순간에 확인해야 오류가 퍼지지 않습니다. 검사 담당자도 함께 적습니다."
         },
         {
           "id": "D",
-          "text": "After the final customer review, as a last sign-off before delivery",
-          "textKo": "고객 최종 리뷰 이후, 납품 직전의 마지막 승인 단계",
+          "text": "After the final customer review, as a last sign-off step",
+          "textKo": "고객 최종 리뷰가 끝난 뒤, 납품 직전에 하는 마지막 승인 단계",
           "correct": false,
-          "explanationKo": "너무 늦습니다. 오류가 이미 여러 팀으로 퍼진 뒤입니다."
+          "explanationKo": "[오답 · 함정: 마지막에 한 번] 너무 늦습니다. 그때는 이미 여러 팀이 틀린 크기로 작업한 뒤입니다."
         }
       ],
-      "answer": "A",
-      "explanationKo": "검사는 산출물이 경계를 넘는 시점에 둡니다.",
+      "answer": "C",
+      "explanationKo": "정답: C. CAD 결과를 퍼블리시하는 경계에 둡니다.\n\n왜 그런가요?\n검사는 산출물이 경계를 넘는 시점에 두는 것이 원칙입니다. 단위와 축 오류는 처음 넘어갈 때 잡으면 한 번만 고치면 되지만, 늦게 발견하면 모든 하위 작업을 다시 해야 합니다.\n\n기억 팁: 검사는 경계에서, 일찍.\n\n다시 볼 곳: 레슨 「워크플로 다이어그램」 본문 2번째 문단(검사 항목)",
       "sourceIds": [
         "R16",
         "R17"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -6948,39 +6981,42 @@
       "options": [
         {
           "id": "A",
-          "text": "A list of every USD file extension used anywhere in the pipeline",
-          "textKo": "파이프라인 어디서든 쓰인 USD 파일 확장자 목록",
+          "text": "A list of every USD file extension used in the pipeline",
+          "textKo": "파이프라인에서 쓰인 모든 USD 파일 확장자 목록",
           "correct": false,
-          "explanationKo": "확장자는 무엇이 깨졌는지 알려 주지 않습니다."
+          "explanationKo": "[오답 · 함정: 형식 목록] 확장자는 무엇이 깨졌는지 알려 주지 않습니다. 같은 .usd라도 담긴 내용은 전혀 다를 수 있습니다."
         },
         {
           "id": "B",
-          "text": "Only the composition strength order of every layer in the shot",
-          "textKo": "샷에 있는 모든 레이어의 컴포지션 강도 순서만",
-          "correct": false,
-          "explanationKo": "강도 순서는 데이터 전달 내용과 검사 결과를 보여 주지 않습니다."
+          "text": "Edge labels for what each handoff carries and which checks passed",
+          "textKo": "전달 내용과 통과한 검사를 적은 화살표 라벨",
+          "correct": true,
+          "explanationKo": "[정답] 전달마다 '무엇이 넘어갔고 어떤 검사를 통과했는지' 적혀 있으면, 어느 지점에서 데이터가 빠졌는지 바로 찾을 수 있습니다."
         },
         {
           "id": "C",
-          "text": "Edge labels for what each handoff carries and which checks passed",
-          "textKo": "각 전달의 데이터와 통과한 검사를 적은 화살표 라벨",
-          "correct": true,
-          "explanationKo": "각 핸드오프가 어떤 데이터를 운반하고 어떤 검사를 통과했는지 알면 누락 지점을 빠르게 찾을 수 있습니다."
+          "text": "Only the composition strength order of every layer in the shot",
+          "textKo": "샷에 있는 모든 레이어의 컴포지션 강도 순서만",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 강도가 원인] 강도 순서는 어떤 데이터가 전달되었는지, 검사를 통과했는지 보여 주지 않습니다."
         },
         {
           "id": "D",
-          "text": "The total number of prims in the scene",
-          "textKo": "씬의 전체 프림 수",
+          "text": "The total number of prims in the delivered scene",
+          "textKo": "납품된 장면의 전체 프림 수",
           "correct": false,
-          "explanationKo": "프림 수만으로는 무엇이 깨졌는지 알 수 없습니다."
+          "explanationKo": "[오답 · 함정: 개수로 판단] 프림 수만으로는 무엇이 빠지거나 깨졌는지 알 수 없습니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "좋은 다이어그램은 문제 추적 도구가 됩니다.",
+      "answer": "B",
+      "explanationKo": "정답: B. 전달 내용과 검사 결과를 적은 화살표 라벨입니다.\n\n왜 그런가요?\n좋은 다이어그램은 문제 추적 도구가 됩니다. 각 화살표에 '조인트 포함, 단위 검사 통과'처럼 적혀 있으면, 그 정보가 없는 화살표가 의심 지점입니다.\n\n기억 팁: 화살표 라벨 = 추적 단서.\n\n다시 볼 곳: 레슨 「워크플로 다이어그램」 본문 2번째 문단(화살표 라벨)",
       "sourceIds": [
         "R16"
       ],
-      "tags": [],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -7003,39 +7039,42 @@
       "options": [
         {
           "id": "A",
-          "text": "Gripper_L",
-          "textKo": "Gripper_L",
-          "correct": true,
-          "explanationKo": "영문자, 숫자, 밑줄로 구성되어 유효합니다(Sdf.Path.IsValidIdentifier로 검증)."
-        },
-        {
-          "id": "B",
           "text": "gripper-left",
           "textKo": "gripper-left",
           "correct": false,
-          "explanationKo": "하이픈은 프림 이름에 쓸 수 없습니다."
+          "explanationKo": "[오답 · 함정: 파일 이름처럼 하이픈 사용] 하이픈(-)은 프림 이름에 쓸 수 없습니다. 밑줄(_)로 바꿔야 합니다."
         },
         {
-          "id": "C",
+          "id": "B",
           "text": "2ndArm",
           "textKo": "2ndArm",
           "correct": false,
-          "explanationKo": "숫자로 시작할 수 없습니다."
+          "explanationKo": "[오답 · 함정: 숫자는 어디든 가능] 숫자는 쓸 수 있지만 맨 앞에 올 수 없습니다. Arm2nd처럼 바꿔야 합니다."
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "Arm 2",
           "textKo": "Arm 2",
           "correct": false,
-          "explanationKo": "공백은 쓸 수 없습니다."
+          "explanationKo": "[오답 · 함정: 사람이 읽기 좋은 이름] 공백은 프림 이름에 쓸 수 없습니다. Arm_2처럼 밑줄로 바꿔야 합니다."
+        },
+        {
+          "id": "D",
+          "text": "Gripper_L",
+          "textKo": "Gripper_L",
+          "correct": true,
+          "explanationKo": "[정답] 영문자, 숫자, 밑줄로만 이루어지고 문자로 시작하므로 유효합니다. 왼쪽(L)처럼 의미도 분명합니다."
         }
       ],
-      "answer": "A",
-      "explanationKo": "명명 규칙을 가이드라인에 포함하고 자동 검사하세요.",
+      "answer": "D",
+      "explanationKo": "정답: D. Gripper_L이 유효한 이름입니다.\n\n왜 그런가요?\n프림 이름은 영문자·숫자·밑줄만 쓰고, 숫자로 시작하지 않습니다. 공백과 하이픈은 쓸 수 없습니다. 이 규칙은 에셋 가이드라인에 넣고 자동으로 검사하는 것이 좋습니다.\n\n기억 팁: 문자로 시작, 문자·숫자·밑줄만.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 본문 4번째 문단",
       "sourceIds": [
         "R15"
       ],
-      "tags": [],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
@@ -7055,44 +7094,47 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "Why should public prim paths of an asset be treated as an interface?",
+      "stem": "Why should an asset's public prim paths be treated as an interface?",
       "stemKo": "에셋의 공개 프림(Prim) 경로를 인터페이스로 취급해야 하는 이유는 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Because prim paths determine the file size of the layer",
-          "textKo": "프림 경로가 레이어 파일 크기를 결정하기 때문",
-          "correct": false,
-          "explanationKo": "경로는 파일 크기와 무관합니다."
+          "text": "Downstream overrides and relationships rely on those paths",
+          "textKo": "하위 팀의 오버라이드와 릴레이션십이 그 경로에 의존하기 때문",
+          "correct": true,
+          "explanationKo": "[정답] 다른 팀의 over와 릴레이션십 타깃은 프림 경로를 주소로 씁니다. 경로가 바뀌면 그 작업이 엉뚱한 곳을 가리킵니다."
         },
         {
           "id": "B",
-          "text": "Downstream overrides and relationships use those paths",
-          "textKo": "다운스트림 오버라이드와 릴레이션십이 그 경로를 쓰기 때문",
-          "correct": true,
-          "explanationKo": "다운스트림 레이어의 오버라이드와 릴레이션십이 프림 경로를 키로 사용하므로 경로가 곧 인터페이스입니다."
+          "text": "Prim paths determine the file size of the layer",
+          "textKo": "프림 경로가 레이어 파일 크기를 결정하기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 경로 = 저장 공간] 경로 길이는 파일 크기와 사실상 관계가 없습니다."
         },
         {
           "id": "C",
-          "text": "Because paths are encrypted",
-          "textKo": "경로가 암호화되어 있기 때문이다",
+          "text": "Prim paths are encrypted for security",
+          "textKo": "프림 경로는 보안을 위해 암호화되기 때문",
           "correct": false,
-          "explanationKo": "경로는 암호화되지 않습니다."
+          "explanationKo": "[오답 · 함정: 인터페이스 = 보안] 프림 경로는 암호화되지 않습니다. 텍스트 파일에서 그대로 보입니다."
         },
         {
           "id": "D",
-          "text": "Because renderers require prim paths to be sorted alphabetically",
+          "text": "Renderers require prim paths to be sorted alphabetically",
           "textKo": "렌더러가 프림 경로를 알파벳순으로 정렬하도록 요구하기 때문",
           "correct": false,
-          "explanationKo": "그런 요구는 없습니다."
+          "explanationKo": "[오답 · 함정: 렌더러 규칙] 그런 요구는 없습니다. 이유는 하위 작업의 의존성입니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "가이드: Treat public prim paths as interface.",
+      "answer": "A",
+      "explanationKo": "정답: A. 하위 작업이 그 경로를 주소로 쓰기 때문입니다.\n\n왜 그런가요?\n공개 프림 경로는 집 주소와 같습니다. 주소를 바꾸면 그 주소로 보내던 우편물(오버라이드, 릴레이션십)이 전달되지 않습니다. 그래서 바꿀 때는 미리 알리고 계획해야 합니다.\n\n기억 팁: 공개 경로 = 집 주소.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 본문 1번째 문단",
       "sourceIds": [
         "R15"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -7110,7 +7152,7 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "An asset renames its child prim Gripper to EndEffector in v2. A shot has 'over \"Gripper\"' setting a grip force. What happens?",
+      "stem": "In v2, an asset renames its child prim Gripper to EndEffector. A shot has 'over \"Gripper\"' that sets a grip force. What happens?",
       "stemKo": "에셋 v2에서 자식 프림(Prim) Gripper의 이름을 EndEffector로 바꿨습니다. 샷에는 그립 힘을 설정하는 'over \"Gripper\"'가 있습니다. 어떻게 됩니까?",
       "options": [
         {
@@ -7118,36 +7160,39 @@
           "text": "The stage refuses to open until the override is removed",
           "textKo": "오버라이드를 지울 때까지 스테이지가 열리지 않는다",
           "correct": false,
-          "explanationKo": "스테이지는 열립니다. 고아 over가 남을 뿐입니다."
+          "explanationKo": "[오답 · 함정: 경로 불일치 = 오류] 스테이지는 정상적으로 열립니다. 문제는 아무 경고 없이 값이 빠진다는 점입니다."
         },
         {
           "id": "B",
           "text": "The grip force value moves up to the asset's root prim",
-          "textKo": "grip force 값이 에셋 루트 프림으로 올라간다",
+          "textKo": "그립 힘 값이 에셋 루트 프림으로 옮겨 간다",
           "correct": false,
-          "explanationKo": "값이 다른 프림으로 옮겨가지 않습니다."
+          "explanationKo": "[오답 · 함정: 갈 곳 없는 값은 위로 간다] 값이 다른 프림으로 옮겨 가지 않습니다. 원래 적힌 경로에 그대로 남습니다."
         },
         {
           "id": "C",
-          "text": "USD automatically remaps the override from Gripper onto EndEffector",
-          "textKo": "USD가 오버라이드를 Gripper에서 EndEffector로 자동 재매핑한다",
-          "correct": false,
-          "explanationKo": "프림 이름 변경은 추적되지 않습니다. 경로 기반 오버라이드는 고아가 됩니다."
+          "text": "The override misses the renamed prim and sits on an undefined over",
+          "textKo": "오버라이드가 바뀐 프림에 닿지 않고, 정의 없는 over로 남는다",
+          "correct": true,
+          "explanationKo": "[정답] /…/Gripper는 이제 정의된 프림이 없는 경로입니다. over만 덩그러니 남고, 실제 EndEffector에는 그립 힘이 적용되지 않습니다."
         },
         {
           "id": "D",
-          "text": "The override misses the renamed prim; it sits on an undefined over",
-          "textKo": "오버라이드가 이름이 바뀐 프림에 닿지 않고, 정의되지 않은 over 위에 남는다",
-          "correct": true,
-          "explanationKo": "경로가 바뀌어 오버라이드가 정의 없는 over 프림에 남고 실제 프림에는 적용되지 않습니다(실행 검증됨)."
+          "text": "USD automatically remaps the override onto the renamed EndEffector",
+          "textKo": "USD가 오버라이드를 EndEffector로 자동 재연결한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: USD가 이름 변경을 추적] 프림 이름 변경은 추적되지 않습니다. 경로가 다르면 다른 프림입니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "공개 경로 변경은 하위 작업을 조용히 깨뜨립니다.",
+      "answer": "C",
+      "explanationKo": "정답: C. 오버라이드가 바뀐 프림에 적용되지 않고 남습니다.\n\n왜 그런가요?\nover는 경로로 대상을 찾습니다. 이름이 바뀌면 같은 경로에 정의된 프림이 없으므로, 오버라이드는 '아무 것도 아닌 over'로 남고 오류도 나지 않습니다. 조용히 깨지기 때문에 더 위험합니다.\n\n기억 팁: 이름 변경 = 주소 변경, 오류 없이 조용히 깨진다.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 본문 1번째 문단",
       "sourceIds": [
         "R15"
       ],
-      "tags": [],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
@@ -7167,44 +7212,47 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "Which pair correctly contrasts a file rename and a prim rename?",
+      "stem": "Which statement correctly contrasts a file rename and a prim rename?",
       "stemKo": "파일 이름 변경과 프림(Prim) 이름 변경을 올바르게 비교한 것은 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "A file rename is always safe; a prim rename is always safe as well",
+          "text": "A file rename is always safe, and so is a prim rename",
           "textKo": "파일 이름 변경도, 프림 이름 변경도 항상 안전하다",
           "correct": false,
-          "explanationKo": "둘 다 다운스트림을 깨뜨릴 수 있습니다."
+          "explanationKo": "[오답 · 함정: 이름은 겉모습일 뿐] 둘 다 하위 작업을 깨뜨릴 수 있습니다. 깨지는 대상이 다를 뿐입니다."
         },
         {
           "id": "B",
-          "text": "Both have identical downstream effects, so either is equally safe",
-          "textKo": "둘 다 다운스트림 영향이 같아서 똑같이 안전하다",
-          "correct": false,
-          "explanationKo": "파일 이름은 아크 경로에, 프림 이름은 경로 기반 오버라이드에 영향을 줍니다."
-        },
-        {
-          "id": "C",
           "text": "File renames break asset paths; prim renames break overrides",
           "textKo": "파일 이름 변경은 에셋 경로를, 프림 이름 변경은 오버라이드를 깨뜨린다",
           "correct": true,
-          "explanationKo": "파일 이름 변경은 레퍼런스/서브레이어 에셋 경로에, 프림 이름 변경은 경로 기반 오버라이드와 타깃에 영향을 줍니다."
+          "explanationKo": "[정답] 파일 이름이 바뀌면 그 파일을 가리키는 레퍼런스·서브레이어 경로가, 프림 이름이 바뀌면 경로 기반 오버라이드와 릴레이션십 타깃이 깨집니다."
+        },
+        {
+          "id": "C",
+          "text": "Both have identical downstream effects, so either is equally safe",
+          "textKo": "둘 다 하위 영향이 같아서 똑같이 안전하다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 같은 종류의 변경] 영향을 받는 대상이 서로 다릅니다. 그래서 확인할 항목도 다릅니다."
         },
         {
           "id": "D",
-          "text": "Only prim renames affect references, since file renames are tracked by USD",
-          "textKo": "레퍼런스에 영향을 주는 것은 프림 이름 변경뿐이며, 파일 이름 변경은 USD가 추적한다",
+          "text": "Only prim renames affect references; USD tracks file renames",
+          "textKo": "레퍼런스에 영향을 주는 건 프림 이름뿐이다. 파일 이름 변경은 USD가 추적한다",
           "correct": false,
-          "explanationKo": "USD는 파일 이름 변경을 추적하지 않습니다. 아크의 에셋 경로가 깨집니다."
+          "explanationKo": "[오답 · 함정: USD가 파일 이동을 안다] USD는 파일 이름 변경을 추적하지 않습니다. 레퍼런스의 에셋 경로가 바로 깨집니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "두 변경의 영향 범위를 구분하세요.",
+      "answer": "B",
+      "explanationKo": "정답: B. 파일 이름은 에셋 경로를, 프림 이름은 오버라이드를 깨뜨립니다.\n\n왜 그런가요?\n두 이름은 서로 다른 주소입니다. 파일 이름은 '어느 파일인가'(@...@), 프림 이름은 '파일 안 어느 물체인가'(</...>)를 가리킵니다. 바꾸기 전에 어느 쪽 주소를 쓰는 작업이 있는지 확인합니다.\n\n기억 팁: 파일 이름 → @경로@, 프림 이름 → </경로>.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 본문 3번째 문단",
       "sourceIds": [
         "R15"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -7230,36 +7278,39 @@
           "text": "Encode the version in the prim's type name, e.g. RobotV140",
           "textKo": "프림 타입 이름에 버전을 넣는다(예: RobotV140)",
           "correct": false,
-          "explanationKo": "타입 이름은 스키마를 나타냅니다."
+          "explanationKo": "[오답 · 함정: 타입에 정보 추가] 타입 이름은 스키마를 나타냅니다. 버전을 넣으면 그런 스키마가 없어 해석이 깨집니다."
         },
         {
           "id": "B",
-          "text": "Keep the prim name stable; record versions in assetInfo",
-          "textKo": "프림 이름은 고정하고 버전은 assetInfo에 기록한다",
-          "correct": true,
-          "explanationKo": "프림 이름은 안정적으로 유지하고 버전은 assetInfo나 버전 관리 시스템에 기록합니다."
+          "text": "Put the version number in the stage's upAxis metadata",
+          "textKo": "스테이지 upAxis 메타데이터에 버전 번호를 넣는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 남는 칸 활용] upAxis는 좌표축 전용 필드입니다. 다른 값을 넣으면 축 해석이 깨집니다."
         },
         {
           "id": "C",
-          "text": "Put the version number in the stage's upAxis metadata field",
-          "textKo": "스테이지 upAxis 메타데이터 필드에 버전 번호를 넣는다",
+          "text": "Name the root Robot_v1_4_0 and rename it for every release",
+          "textKo": "루트 프림을 Robot_v1_4_0으로 하고 릴리스마다 이름을 바꾼다",
           "correct": false,
-          "explanationKo": "upAxis는 좌표축 정보입니다."
+          "explanationKo": "[오답 · 함정: 이름에 버전이 보이면 편하다] 릴리스마다 프림 경로가 바뀌어 하위 오버라이드가 모두 깨집니다."
         },
         {
           "id": "D",
-          "text": "Name the root prim Robot_v1_4_0 and rename the prim to match every new release",
-          "textKo": "루트 프림 이름을 Robot_v1_4_0으로 하고 새 릴리스마다 이름을 바꾼다",
-          "correct": false,
-          "explanationKo": "릴리스마다 프림 이름을 바꾸면 경로 기반 오버라이드가 모두 깨집니다."
+          "text": "Keep the prim name stable and record versions in assetInfo",
+          "textKo": "프림 이름은 고정하고 버전은 assetInfo에 기록한다",
+          "correct": true,
+          "explanationKo": "[정답] 프림 이름(정체성)은 그대로 두고, 버전(릴리스)은 assetInfo나 버전 관리 시스템에 적습니다. 경로가 바뀌지 않아 하위 작업이 안전합니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "정체성(identity), 배치(placement), 릴리스(release)를 구분합니다.",
+      "answer": "D",
+      "explanationKo": "정답: D. 프림 이름은 고정하고 버전은 assetInfo에 적습니다.\n\n왜 그런가요?\n세 가지 이름을 구분하면 됩니다. 정체성(무엇인가, GripperTwoFinger), 배치(어디에 있나, /Cell/Robot_03/Gripper), 릴리스(어느 버전인가, v1.4.0)입니다. 버전은 경로 밖에 기록해야 합니다.\n\n기억 팁: 이름은 고정, 버전은 따로.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 본문 2번째 문단",
       "sourceIds": [
         "R15"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -7282,39 +7333,42 @@
       "options": [
         {
           "id": "A",
-          "text": "Treat paths as a contract: announce it, map old to new, validate shots",
-          "textKo": "경로를 계약으로 다룬다. 사전 공지, 이전·이후 경로 매핑, 의존 샷 검증",
+          "text": "Treat paths as a contract: announce, map old to new, validate shots",
+          "textKo": "경로를 계약으로 다룬다: 공지, 경로 매핑, 의존 샷 검증",
           "correct": true,
-          "explanationKo": "공개 경로를 계약으로 취급하고 변경 공지·매핑·하위 씬 검증을 함께 진행해야 합니다."
+          "explanationKo": "[정답] 공개 경로는 하위 팀과의 약속입니다. 바꿀 때는 미리 알리고, 어느 경로가 어디로 갔는지 표를 주고, 그 경로를 쓰는 샷을 확인합니다."
         },
         {
           "id": "B",
           "text": "Flatten all downstream shots first so they no longer depend on paths",
-          "textKo": "먼저 모든 다운스트림 샷을 평탄화해 경로 의존을 없앤다",
+          "textKo": "먼저 모든 하위 샷을 평탄화해 경로 의존을 없앤다",
           "correct": false,
-          "explanationKo": "평탄화하면 레이어 구조와 이후 업데이트 경로를 잃습니다."
+          "explanationKo": "[오답 · 함정: 평탄화로 의존성 제거] 평탄화하면 레이어 구조를 잃고 에셋 업데이트도 더는 받을 수 없습니다."
         },
         {
           "id": "C",
-          "text": "Rename freely, because composition adapts overrides to the new paths",
-          "textKo": "컴포지션이 오버라이드를 새 경로에 맞춰 주므로 자유롭게 이름을 바꾼다",
+          "text": "Rename freely, because composition adapts overrides to new paths",
+          "textKo": "컴포지션이 오버라이드를 새 경로에 맞춰 주므로 자유롭게 바꾼다",
           "correct": false,
-          "explanationKo": "컴포지션은 경로 변경을 추적하지 않습니다."
+          "explanationKo": "[오답 · 함정: USD가 알아서 맞춘다] 컴포지션은 경로 변경을 추적하지 않습니다. 오버라이드가 조용히 빠집니다."
         },
         {
           "id": "D",
           "text": "Keep the same file name, since only file names form the contract",
           "textKo": "계약 대상은 파일 이름뿐이므로 파일 이름만 유지한다",
           "correct": false,
-          "explanationKo": "프림 경로도 다운스트림이 의존하는 인터페이스입니다."
+          "explanationKo": "[오답 · 함정: 파일 이름만 지키면 된다] 프림 경로도 하위 작업이 의존하는 인터페이스입니다."
         }
       ],
       "answer": "A",
-      "explanationKo": "보조 주제 S2: 하위 작업을 잃지 않는 상위 에셋 업데이트.",
+      "explanationKo": "정답: A. 경로를 계약으로 다뤄 공지·매핑·검증을 함께 합니다.\n\n왜 그런가요?\n계층을 바꾸는 것 자체는 막을 수 없지만, 하위 작업을 잃지 않게 바꿀 수는 있습니다. 공지, 이전·이후 경로 표, 영향받는 샷 검증을 한 묶음으로 진행합니다.\n\n기억 팁: 경로 변경 = 계약 변경, 공지와 매핑이 필수.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 본문 1번째, 3번째 문단",
       "sourceIds": [
         "R15"
       ],
-      "tags": [],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
