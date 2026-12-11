@@ -176,7 +176,7 @@ assert.equal(clean({...legacy,expressions:[{...expr,translation:'x'.repeat(3000)
 assert(!html.includes('translate.google.com'));assert(html.includes('onclick="installTranslationModel()"'));assert(html.includes('onclick="translateSelectedWord()"'));assert(html.includes('data-lesson-word onclick="showSelectedWord(true)"'));assert(html.includes('if(!x||x.timed||bankRun?.timed||!panel||!out)return'));assert(html.includes('function openSavedExpression(i)'));
 console.log('PASS: in-app translator capability, simulated download and translation, curriculum context, saved translation and exam isolation');
 
-assert(html.indexOf('+feedbackSettings()+settingsAccountIntro()')>=0);
+const settingsCode=extract("function settings(section='')",'function preset(');assert(settingsCode.indexOf('+feedbackSettings()')>=0);assert(settingsCode.indexOf('+feedbackSettings()')<settingsCode.indexOf('+translationSettings()'));assert(settingsCode.indexOf('+translationSettings()')<settingsCode.indexOf('+settingsAccountIntro()'));
 assert(html.includes('id="adminFeedbackForm"'));assert(html.includes('아직 앱 내 발송은 불가능합니다.'));
 const worker=(await import('../backend/feedback/worker.mjs')).default;
 const goodOrigin='https://academy.sssrobotics.com', endpoint='https://test.example/feedback';
@@ -201,9 +201,9 @@ assert(html.includes('initBackNavigation();restoreInitialView();'));assert(html.
 const panelCode=extract('async function translateSelectedWord()','async function showSelectedWord(explain)');
 const nodes={wordPanel:{isConnected:true,hidden:false},wordMachineResult:{textContent:''},wordTranslateButton:{disabled:false,textContent:''},wordMachineLabel:{textContent:''}};
 const held={text:'a test sentence',timed:false};let called=0;
-const panelTest=new Function('document','panelWordSelection','prepareLocalTranslator','translationDeadline','translationError','wordPanelToken','bankRun',panelCode+'return translateSelectedWord')({getElementById:k=>nodes[k]},held,async()=>({translate:async t=>{called++;assert.equal(t,held.text);return '번역 성공'}}),p=>p,e=>String(e),1,null);
+const panelTest=new Function('document','panelWordSelection','prepareLocalTranslator','translationDeadline','translationError','wordPanelToken','bankRun','sessionTranslationCache',panelCode+'return translateSelectedWord')({getElementById:k=>nodes[k]},held,async()=>({translate:async t=>{called++;assert.equal(t,held.text);return '번역 성공'}}),p=>p,e=>String(e),1,null,new Map());
 await panelTest();assert.equal(called,1);assert.equal(held.translation,'번역 성공');assert.equal(nodes.wordMachineResult.textContent,'번역 성공');assert.equal(nodes.wordTranslateButton.disabled,false);
-const blocked=new Function('document','panelWordSelection','prepareLocalTranslator','translationDeadline','translationError','wordPanelToken','bankRun',panelCode+'return translateSelectedWord')({getElementById:k=>nodes[k]},held,()=>{throw Error('must not run')},p=>p,e=>String(e),1,{timed:true});
+const blocked=new Function('document','panelWordSelection','prepareLocalTranslator','translationDeadline','translationError','wordPanelToken','bankRun','sessionTranslationCache',panelCode+'return translateSelectedWord')({getElementById:k=>nodes[k]},held,()=>{throw Error('must not run')},p=>p,e=>String(e),1,{timed:true},new Map());
 await blocked();assert.equal(called,1);
 assert.match(translatorHelpers.translationError({name:'NotAllowedError'}),/다시 눌러/);assert.match(translatorHelpers.translationError({message:'timeout'}),/초과/);
 const installIntro=new Function('window','navigator',extract('function settingsInstallIntro()','function feedbackEndpoint()')+'return settingsInstallIntro')({AcademyPWA:{isInstalled:()=>true}},{});
