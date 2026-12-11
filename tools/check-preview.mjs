@@ -41,3 +41,14 @@ const parse=new Function(extract('function parseStudyPlan(md,days)','function st
 for(const n of [7,14,30]){let rows=parse(md,n);assert.equal(rows.length,n);assert(rows.every(row=>row.length===5))}
 assert(html.includes('DEFAULT_EXAM_DATE="2027-01-05"'));assert(html.includes('class="brand-home"'));assert(!html.includes('class="wide pwa-footer"'));assert(html.includes('뒤로가기를 한 번 더 누르면 종료됩니다.'));
 console.log('PASS: default date, brand home, install banner removal, study plan day counts and navigation notice');
+
+const lessonData=JSON.parse(fs.readFileSync('content/lessons.json','utf8')).lessons.sort((a,b)=>a.order-b.order);
+const links=new Function('esc','library',extract('function planLessonLinks(value)','function studyPlanCards')+'return planLessonLinks')(esc,lessonData);
+assert(links('L-D1-01 (35)').includes(lessonData.find(l=>l.id==='L-D1-01').titleKo));
+assert(links('L-D1-01 (35)').includes('onclick="libraryLesson('));
+assert(!links('<img onerror=x>').includes('<img'));
+const navCode=extract('let backReady=false','function scrollTopView');
+let entries=[{outside:true}],pos=0,handler,clock=10000,goHome=0;const history={get state(){return entries[pos]},replaceState(v){entries[pos]=v},pushState(v){entries=entries.slice(0,pos+1);entries.push(v);pos++},back(){if(pos>0){pos--;handler({state:entries[pos]})}}};const toast={hidden:true,textContent:''};
+const model=new Function('history','location','window','document','Date','setTimeout','clearTimeout','confirm',navCode+';let bankRun=null,mock=null,bankTimer=null,bankView=0,libraryView=0;function stopMock(){};function home(){if(routeHome())return;return window.onHome()};return {initBackNavigation,routeSub,routeHome}')(history,{href:'https://academy.test/'},{addEventListener(n,fn){handler=fn},onHome(){goHome++}},{getElementById(){return toast}},{now:()=>clock},()=>1,()=>{},()=>true);
+model.initBackNavigation();assert.equal(history.state.academyRoute,'home');model.routeSub();model.routeSub();assert.equal(history.state.academyRoute,'sub');history.back();assert.equal(history.state.academyRoute,'home');assert.equal(goHome,1);history.back();assert.equal(history.state.academyRoute,'home');assert.equal(toast.hidden,false);assert.match(toast.textContent,/한 번 더/);clock+=1000;history.back();assert.equal(history.state.academyRoute,'exit');
+console.log('PASS: study plan lesson titles/links and simulated history transitions; real browser and physical exit still require QA');
