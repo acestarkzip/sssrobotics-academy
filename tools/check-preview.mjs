@@ -19,7 +19,7 @@ assert(render('\x60\x60\x60python\nx=1\n\x60\x60\x60').includes('<pre>'));
 assert.equal(paths.length,5);
 const sw=fs.readFileSync('sw.js','utf8');new Function(sw);for(const path of paths){assert(fs.existsSync(path));assert(sw.includes("'./"+path+"'"));assert(render(fs.readFileSync(path,'utf8')).length>100)}
 assert(html.includes("localStorage.getItem('sss-academy-v1')"));
-assert(sw.includes("sss-academy-v17"));
+assert(sw.includes("sss-academy-v18"));
 console.log('PASS: syntax, legacy state, invalid input, resource HTML escaping, five documents and cache paths');
 
 const rendered=paths.map(p=>render(fs.readFileSync(p,'utf8')));
@@ -92,4 +92,10 @@ for(const ids of Object.values(forms))assert.equal(new Set(ids).size,55);assert(
 let compact=render('| 항목 | 내용 |\n|---|---|\n| 제목 | **설명** |',true);assert(compact.includes('resource-row-card'));assert(compact.includes('<strong>설명</strong>'));assert(!compact.includes('<table>'));for(const path of paths){let content=render(fs.readFileSync(path,'utf8'),true);assert(!content.includes('class="resource-table"'));assert(content.length>100)}
 assert(html.includes('function progressPanel()'));assert(html.includes('function showStudyDay(day)'));assert(html.includes('selection-toolbar'));assert(html.includes('관리자에게 전송되지 않습니다.'));assert(html.includes("currentRoute?.view==='settings'"));
 assert(!extract('function lessonPractice(i)','function markLibrary').includes('state.libraryDone.push'));
-assert.equal(JSON.parse(fs.readFileSync('release.json','utf8')).build,'beta-2026.12.11.3');console.log('PASS: compact reader cards, learning state, study day controls, selection toolbar, update version');
+assert.equal(JSON.parse(fs.readFileSync('release.json','utf8')).build,'beta-2026.12.11.4');console.log('PASS: compact reader cards, learning state, study day controls, selection toolbar, update version');
+
+const matchLesson=new Function(extract('function lessonMatches(l,query)','function relatedLessonButton')+'return lessonMatches')();
+assert(matchLesson(lessonData[0],'Stage 레이어'));assert(!matchLesson(lessonData[0],'zzzznotfound'));assert(matchLesson(lessonData[0],''));
+assert.equal(clean({...legacy,readingSize:'large'}).readingSize,'large');assert.equal(clean({...legacy,readingSize:'bad'}).readingSize,'normal');
+assert(html.includes("section('핵심 요약'"));assert(html.includes("section('시험 영어 표현'"));assert(html.includes('function openQuestionLessons(id)'));assert(html.includes('function searchLessonList()'));assert.equal(JSON.parse(fs.readFileSync('release.json','utf8')).version,'beta-v0.9.1-2026.12.11');
+console.log('PASS: searchable lesson text, saved reading preference, related lesson routes and public version label');
