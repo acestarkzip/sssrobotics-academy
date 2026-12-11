@@ -19,7 +19,7 @@ assert(render('\x60\x60\x60python\nx=1\n\x60\x60\x60').includes('<pre>'));
 assert.equal(paths.length,5);
 const sw=fs.readFileSync('sw.js','utf8');new Function(sw);for(const path of paths){assert(fs.existsSync(path));assert(sw.includes("'./"+path+"'"));assert(render(fs.readFileSync(path,'utf8')).length>100)}
 assert(html.includes("localStorage.getItem('sss-academy-v1')"));
-assert(sw.includes("sss-academy-v27"));
+assert(sw.includes("sss-academy-v28"));
 console.log('PASS: syntax, legacy state, invalid input, resource HTML escaping, five documents and cache paths');
 
 const rendered=paths.map(p=>render(fs.readFileSync(p,'utf8')));
@@ -92,12 +92,12 @@ for(const ids of Object.values(forms))assert.equal(new Set(ids).size,55);assert(
 let compact=render('| 항목 | 내용 |\n|---|---|\n| 제목 | **설명** |',true);assert(compact.includes('resource-row-card'));assert(compact.includes('<strong>설명</strong>'));assert(!compact.includes('<table>'));for(const path of paths){let content=render(fs.readFileSync(path,'utf8'),true);assert(!content.includes('class="resource-table"'));assert(content.length>100)}
 assert(html.includes('function progressPanel()'));assert(html.includes('function showStudyDay(day)'));assert(html.includes('selection-toolbar'));assert(html.includes('관리자에게 전달되지 않습니다.'));assert(!html.includes("currentRoute?.view==='settings'&&target.depth>0"));
 assert(!extract('function lessonPractice(i)','function markLibrary').includes('state.libraryDone.push'));
-assert.equal(JSON.parse(fs.readFileSync('release.json','utf8')).build,'beta-2026.12.11.13');console.log('PASS: compact reader cards, learning state, study day controls, selection toolbar, update version');
+assert.equal(JSON.parse(fs.readFileSync('release.json','utf8')).build,'beta-2026.12.11.14');console.log('PASS: compact reader cards, learning state, study day controls, selection toolbar, update version');
 
 const matchLesson=new Function(extract('function lessonMatches(l,query)','function relatedLessonButton')+'return lessonMatches')();
 assert(matchLesson(lessonData[0],'Stage 레이어'));assert(!matchLesson(lessonData[0],'zzzznotfound'));assert(matchLesson(lessonData[0],''));
 assert.equal(clean({...legacy,readingSize:'large'}).readingSize,'large');assert.equal(clean({...legacy,readingSize:'bad'}).readingSize,'normal');
-assert(html.includes("section('핵심 요약'"));assert(html.includes("section('시험 영어 표현'"));assert(html.includes('function openQuestionLessons(id)'));assert(html.includes('function searchLessonList()'));assert.equal(JSON.parse(fs.readFileSync('release.json','utf8')).version,'beta-v0.9.10-2026.12.11');
+assert(html.includes("section('핵심 요약'"));assert(html.includes("section('시험 영어 표현'"));assert(html.includes('function openQuestionLessons(id)'));assert(html.includes('function searchLessonList()'));assert.equal(JSON.parse(fs.readFileSync('release.json','utf8')).version,'beta-v0.9.11-2026.12.11');
 console.log('PASS: searchable lesson text, saved reading preference, related lesson routes and public version label');
 
 const v2=JSON.parse(fs.readFileSync('content/associate-v2/questions.json','utf8')).questions,v2l=JSON.parse(fs.readFileSync('content/associate-v2/lessons.json','utf8')).lessons,exams=JSON.parse(fs.readFileSync('content/associate-v2/questions.mock.json','utf8')).questions,examSets=JSON.parse(fs.readFileSync('content/associate-v2/mock-sets.json','utf8')).sets;
@@ -209,3 +209,12 @@ assert.match(translatorHelpers.translationError({name:'NotAllowedError'}),/다�
 const installIntro=new Function('window','navigator',extract('function settingsInstallIntro()','function feedbackEndpoint()')+'return settingsInstallIntro')({AcademyPWA:{isInstalled:()=>true}},{});
 assert.equal(installIntro(),'');
 console.log('PASS: refresh restores saved route, stable word panel selection, timed guard, visible errors and installed settings suppression');
+
+const reviewState={bankWrong:['Q-D1-001','Q-D2-001'],wrong:[0,1],bookmarks:['Q-D1-001'],bankHistory:[{correct:1,total:2}],total:10,right:6,bankDraft:{id:'test'}};
+let reviewSaveOk=true,reviewNotices=[];
+const reviewRemove=new Function('state','save','notifyAcademy',extract('function removeReviewEntry(key','let wrongDomain=')+'return removeReviewEntry')(reviewState,()=>reviewSaveOk,m=>reviewNotices.push(m));
+assert.equal(reviewRemove('bankWrong','Q-D1-001'),true);assert.deepEqual(reviewState.bankWrong,['Q-D2-001']);assert.deepEqual(reviewState.bookmarks,['Q-D1-001']);assert.deepEqual(reviewState.bankHistory,[{correct:1,total:2}]);
+reviewSaveOk=false;assert.equal(reviewRemove('bankWrong'),false);assert.deepEqual(reviewState.bankWrong,['Q-D2-001']);assert.match(reviewNotices.at(-1),/유지/);
+reviewSaveOk=true;assert.equal(reviewRemove('bankWrong'),true);assert.deepEqual(reviewState.bankWrong,[]);assert.equal(reviewRemove('wrong',0),true);assert.deepEqual(reviewState.wrong,[1]);assert.equal(reviewState.total,10);assert.equal(reviewState.right,6);assert.equal(reviewRemove('bankHistory'),false);assert.deepEqual(reviewState.bankDraft,{id:'test'});
+assert(html.includes('onclick="clearBankWrong()"'));assert(html.includes('deleteBankWrong('));assert(html.includes('onclick="clearBasicWrong()"'));assert(html.includes('deleteBasicWrong('));assert(html.includes('shuffle(wrongQuestions()).slice(0,200)'));assert(html.includes('저장된 오답은 유지됩니다.'));
+console.log('PASS: individual and full wrong-note deletion, save-failure rollback, historical score preservation, bounded retries and load error handling');
