@@ -19,7 +19,7 @@ assert(render('\x60\x60\x60python\nx=1\n\x60\x60\x60').includes('<pre>'));
 assert.equal(paths.length,5);
 const sw=fs.readFileSync('sw.js','utf8');new Function(sw);for(const path of paths){assert(fs.existsSync(path));assert(sw.includes("'./"+path+"'"));assert(render(fs.readFileSync(path,'utf8')).length>100)}
 assert(html.includes("localStorage.getItem('sss-academy-v1')"));
-assert(sw.includes("sss-academy-v21"));
+assert(sw.includes("sss-academy-v22"));
 console.log('PASS: syntax, legacy state, invalid input, resource HTML escaping, five documents and cache paths');
 
 const rendered=paths.map(p=>render(fs.readFileSync(p,'utf8')));
@@ -92,12 +92,12 @@ for(const ids of Object.values(forms))assert.equal(new Set(ids).size,55);assert(
 let compact=render('| 항목 | 내용 |\n|---|---|\n| 제목 | **설명** |',true);assert(compact.includes('resource-row-card'));assert(compact.includes('<strong>설명</strong>'));assert(!compact.includes('<table>'));for(const path of paths){let content=render(fs.readFileSync(path,'utf8'),true);assert(!content.includes('class="resource-table"'));assert(content.length>100)}
 assert(html.includes('function progressPanel()'));assert(html.includes('function showStudyDay(day)'));assert(html.includes('selection-toolbar'));assert(html.includes('관리자에게 전달되지 않습니다.'));assert(html.includes("currentRoute?.view==='settings'"));
 assert(!extract('function lessonPractice(i)','function markLibrary').includes('state.libraryDone.push'));
-assert.equal(JSON.parse(fs.readFileSync('release.json','utf8')).build,'beta-2026.12.11.7');console.log('PASS: compact reader cards, learning state, study day controls, selection toolbar, update version');
+assert.equal(JSON.parse(fs.readFileSync('release.json','utf8')).build,'beta-2026.12.11.8');console.log('PASS: compact reader cards, learning state, study day controls, selection toolbar, update version');
 
 const matchLesson=new Function(extract('function lessonMatches(l,query)','function relatedLessonButton')+'return lessonMatches')();
 assert(matchLesson(lessonData[0],'Stage 레이어'));assert(!matchLesson(lessonData[0],'zzzznotfound'));assert(matchLesson(lessonData[0],''));
 assert.equal(clean({...legacy,readingSize:'large'}).readingSize,'large');assert.equal(clean({...legacy,readingSize:'bad'}).readingSize,'normal');
-assert(html.includes("section('핵심 요약'"));assert(html.includes("section('시험 영어 표현'"));assert(html.includes('function openQuestionLessons(id)'));assert(html.includes('function searchLessonList()'));assert.equal(JSON.parse(fs.readFileSync('release.json','utf8')).version,'beta-v0.9.4-2026.12.11');
+assert(html.includes("section('핵심 요약'"));assert(html.includes("section('시험 영어 표현'"));assert(html.includes('function openQuestionLessons(id)'));assert(html.includes('function searchLessonList()'));assert.equal(JSON.parse(fs.readFileSync('release.json','utf8')).version,'beta-v0.9.5-2026.12.11');
 console.log('PASS: searchable lesson text, saved reading preference, related lesson routes and public version label');
 
 const v2=JSON.parse(fs.readFileSync('content/associate-v2/questions.json','utf8')).questions,v2l=JSON.parse(fs.readFileSync('content/associate-v2/lessons.json','utf8')).lessons,exams=JSON.parse(fs.readFileSync('content/associate-v2/questions.mock.json','utf8')).questions,examSets=JSON.parse(fs.readFileSync('content/associate-v2/mock-sets.json','utf8')).sets;
@@ -119,3 +119,10 @@ let savedReader=clean({...legacy,theme:'light',readerPosition:positions});
 assert.equal(savedReader.theme,'light');assert.equal(clean({...legacy,theme:'bad'}).theme,'dark');assert.equal(Object.keys(savedReader.readerPosition).length,2);assert.equal(reader.latestReaderPosition({...savedReader,libraryDone:['L-D1-02']},lessonData).id,'L-D1-01');assert.equal(reader.latestReaderPosition(savedReader,lessonData).id,'L-D1-02');assert.deepEqual(clean(JSON.parse(JSON.stringify(savedReader))).readerPosition,savedReader.readerPosition);
 let week=reader.weeklyStudy({studyDays:{'2026-12-11':['L-D1-01','L-D1-01','L-D1-02']},bankHistory:[{date:'2026-12-11',total:55}]},'2026-12-11');assert.equal(week.length,7);assert.equal(week[0].date,'2026-12-05');assert.equal(week[6].completed,2);assert.equal(week[6].submitted,55);assert.equal(week[0].completed,0);
 assert(html.includes("html[data-theme=light]"));assert(html.includes('data-reader-section="diagram"'));assert(html.includes('data-reader-section="notes"'));assert(html.includes('function captureReaderPosition()'));assert(html.includes('function weeklyPanel()'));console.log('PASS: appearance preference, section checkpoint, legacy backup, seven-day study stats');
+
+const langHelpers=new Function(extract('function termKey(term)','function cleanState(s)')+'return {cleanExpressions,expressionLookup,personalRecommendation}')();
+const expr={text:'Stage',question:'Q-D1-001',created:Date.now(),source:'A stage is composed.',ko:'스테이지는 합성된다.',note:'내 메모'};
+assert.equal(langHelpers.cleanExpressions([expr,{...expr,text:' stage '},{...expr,question:'bad'}]).length,1);assert.deepEqual(clean({...legacy,expressions:[expr]}).expressions,[expr]);assert(langHelpers.expressionLookup('stage',lessonData)?.ko);assert.equal(langHelpers.expressionLookup('not in glossary',lessonData),null);
+assert.equal(langHelpers.personalRecommendation({bankHistory:[{scores:{D1:{correct:2,total:5},D2:{correct:5,total:5}}}]}).domain,'D1');assert.equal(langHelpers.personalRecommendation({bankHistory:[{scores:{D1:{correct:0,total:1}}}]}),null);
+let high=new Function('esc','state',extract('function cleanHighlights(raw)','function trackHighlight')+'return highlightedText')(esc,{highlights:[{lesson:'L-D1-01',field:'summaryEn',start:0,end:5,quote:'Stage'},{lesson:'L-D1-01',start:0,end:3,quote:'abc'}]});assert.equal(high({id:'L-D1-01',summaryEn:'Stage exists',explanationKo:'abc'},'summaryEn'),'<mark>Stage</mark> exists');assert.equal(high({id:'L-D1-01',summaryEn:'Stage exists',explanationKo:'abc'}),'<mark>abc</mark>');
+assert(html.includes('wordTools(m.timed)'));assert(html.includes('if(!x||x.timed||bankRun?.timed)return'));assert(html.includes('function expressionsPage()'));assert(html.includes('function openRemainingLessons()'));console.log('PASS: bilingual highlight compatibility, saved expressions, exact dictionary lookup and recommendation thresholds');
