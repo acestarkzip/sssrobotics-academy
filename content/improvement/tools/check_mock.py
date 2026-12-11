@@ -128,6 +128,20 @@ def main():
     worst.sort(reverse=True)
     print("closest pairs: " + ", ".join(f"{a}~{b} {r:.2f}" for r, a, b in worst[:5]))
 
+    # teaching evidence: every mock question's concept must be taught in the v2 lesson it links to (3차 업무 6)
+    spec = os.path.join(mdir, "coverage", "mock-coverage-spec.json")
+    if set(json.load(open(spec, encoding="utf-8"))) != {q["id"] for q in mock}:
+        errors.append("mock-coverage-spec.json does not list exactly the mock questions")
+    with tempfile.TemporaryDirectory() as tmp:
+        shutil.copy(os.path.join(vdir, "lessons.json"), os.path.join(tmp, "lessons.json"))
+        with open(os.path.join(tmp, "questions.json"), "w", encoding="utf-8") as f:
+            json.dump({"questions": mock}, f, ensure_ascii=False)
+        r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "coverage_check.py"),
+                            tmp, f"--spec={spec}"], capture_output=True, text=True)
+    print(r.stdout.strip().splitlines()[0] if r.stdout.strip() else r.stderr[-300:])
+    if r.returncode != 0:
+        errors.append("mock teaching coverage is not 100 % 충분:\n" + r.stdout[-2000:] + r.stderr[-1000:])
+
     if errors:
         print("\n".join("ERROR " + e for e in errors))
         sys.exit(1)
