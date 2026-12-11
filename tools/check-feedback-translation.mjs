@@ -22,3 +22,16 @@ await assert.rejects(ctx.serverTranslate('Stage'),/rate_limited/);
 ctx.window.ACADEMY_CLOUD_CONFIG.translateEndpoint='http://example.invalid';
 await assert.rejects(ctx.serverTranslate('Stage'),/endpoint_unconfigured/);
 console.log('Feedback and translation regression checks passed');
+
+const submit=html.slice(html.indexOf('function submitBank()'),html.indexOf('function optionResult('));
+let message='',finished=0;
+const exam=vm.createContext({bankRun:{qs:[[],[],[]],answers:{0:'A'},flags:[1]},confirm:s=>{message=s;return false},finishBank:()=>finished++});
+vm.runInContext(submit,exam);
+exam.submitBank();
+assert.match(message,/미응답 2개/);
+assert.match(message,/검토 표시 1개/);
+assert.equal(finished,0);
+exam.confirm=()=>true;
+exam.submitBank();
+assert.equal(finished,1);
+console.log('Exam submission regression checks passed');
