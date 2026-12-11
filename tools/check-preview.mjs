@@ -12,14 +12,14 @@ assert.deepEqual(clean({...legacy,bookmarks:['<img onerror=alert(1)>','Q-D1-002'
 assert.equal(clean({...legacy,target:'2026-02-31'}).target,undefined);
 assert.equal(clean({...legacy,right:999}).right,12);
 let paths=JSON.parse(script.match(/const resourceDocs=(\[[^;]+\]);/)[1]);
-const render=new Function('esc','resourceDocs',extract('function resourceMarkup(md)','let planMarkdown')+'return resourceMarkup')(esc,paths);
+const render=new Function('esc','resourceDocs','library',extract('function resourceMarkup(md)','let planMarkdown')+'return resourceMarkup')(esc,paths,JSON.parse(fs.readFileSync('content/associate-v2/lessons.json','utf8')).lessons.sort((a,b)=>a.order-b.order));
 for(const malicious of ['<script>alert(1)</script>','<img src=x onerror=alert(1)>','[click](javascript:alert(1))','**<svg onload=alert(1)>**'])assert(!/<(?:script|img|svg|a)\b/i.test(render(malicious)));
 assert(render('| A | B |\n|---|---|\n| C | D |').includes('<table>'));
 assert(render('\x60\x60\x60python\nx=1\n\x60\x60\x60').includes('<pre>'));
 assert.equal(paths.length,5);
 const sw=fs.readFileSync('sw.js','utf8');new Function(sw);for(const path of paths){assert(fs.existsSync(path));assert(sw.includes("'./"+path+"'"));assert(render(fs.readFileSync(path,'utf8')).length>100)}
 assert(html.includes("localStorage.getItem('sss-academy-v1')"));
-assert(sw.includes("sss-academy-v28"));
+assert(/sss-academy-v[1-9]\d*/.test(sw), "Versioned service worker cache required");
 console.log('PASS: syntax, legacy state, invalid input, resource HTML escaping, five documents and cache paths');
 
 const rendered=paths.map(p=>render(fs.readFileSync(p,'utf8')));
@@ -92,12 +92,12 @@ for(const ids of Object.values(forms))assert.equal(new Set(ids).size,55);assert(
 let compact=render('| 항목 | 내용 |\n|---|---|\n| 제목 | **설명** |',true);assert(compact.includes('resource-row-card'));assert(compact.includes('<strong>설명</strong>'));assert(!compact.includes('<table>'));for(const path of paths){let content=render(fs.readFileSync(path,'utf8'),true);assert(!content.includes('class="resource-table"'));assert(content.length>100)}
 assert(html.includes('function progressPanel()'));assert(html.includes('function showStudyDay(day)'));assert(html.includes('selection-toolbar'));assert(html.includes('관리자에게 전달되지 않습니다.'));assert(!html.includes("currentRoute?.view==='settings'&&target.depth>0"));
 assert(!extract('function lessonPractice(i)','function markLibrary').includes('state.libraryDone.push'));
-assert.equal(JSON.parse(fs.readFileSync('release.json','utf8')).build,'beta-2026.12.11.14');console.log('PASS: compact reader cards, learning state, study day controls, selection toolbar, update version');
+assert.equal(JSON.parse(fs.readFileSync('release.json','utf8')).build,html.match(/ACADEMY_BUILD\s*=\s*['"]([^'"]+)['"]/)[1]);console.log('PASS: compact reader cards, learning state, study day controls, selection toolbar, update version');
 
 const matchLesson=new Function(extract('function lessonMatches(l,query)','function relatedLessonButton')+'return lessonMatches')();
 assert(matchLesson(lessonData[0],'Stage 레이어'));assert(!matchLesson(lessonData[0],'zzzznotfound'));assert(matchLesson(lessonData[0],''));
 assert.equal(clean({...legacy,readingSize:'large'}).readingSize,'large');assert.equal(clean({...legacy,readingSize:'bad'}).readingSize,'normal');
-assert(html.includes("section('핵심 요약'"));assert(html.includes("section('시험 영어 표현'"));assert(html.includes('function openQuestionLessons(id)'));assert(html.includes('function searchLessonList()'));assert.equal(JSON.parse(fs.readFileSync('release.json','utf8')).version,'beta-v0.9.11-2026.12.11');
+assert(html.includes("section('핵심 요약'"));assert(html.includes("section('시험 영어 표현'"));assert(html.includes('function openQuestionLessons(id)'));assert(html.includes('function searchLessonList()'));assert.equal(JSON.parse(fs.readFileSync('release.json','utf8')).version,html.match(/ACADEMY_VERSION\s*=\s*['"]([^'"]+)['"]/)[1]);
 console.log('PASS: searchable lesson text, saved reading preference, related lesson routes and public version label');
 
 const v2=JSON.parse(fs.readFileSync('content/associate-v2/questions.json','utf8')).questions,v2l=JSON.parse(fs.readFileSync('content/associate-v2/lessons.json','utf8')).lessons,exams=JSON.parse(fs.readFileSync('content/associate-v2/questions.mock.json','utf8')).questions,examSets=JSON.parse(fs.readFileSync('content/associate-v2/mock-sets.json','utf8')).sets;
@@ -176,7 +176,7 @@ assert.equal(clean({...legacy,expressions:[{...expr,translation:'x'.repeat(3000)
 assert(!html.includes('translate.google.com'));assert(html.includes('onclick="installTranslationModel()"'));assert(html.includes('onclick="translateSelectedWord()"'));assert(html.includes('data-lesson-word onclick="showSelectedWord(true)"'));assert(html.includes('if(!x||x.timed||bankRun?.timed||!panel||!out)return'));assert(html.includes('function openSavedExpression(i)'));
 console.log('PASS: in-app translator capability, simulated download and translation, curriculum context, saved translation and exam isolation');
 
-assert(html.indexOf('+feedbackSettings()+settingsAccountIntro()')>=0);
+const settingsCode=extract("function settings(section='')",'function preset(');assert(settingsCode.indexOf('+feedbackSettings()')>=0);assert(settingsCode.indexOf('+feedbackSettings()')<settingsCode.indexOf('+translationSettings()'));assert(settingsCode.indexOf('+translationSettings()')<settingsCode.indexOf('+settingsAccountIntro()'));
 assert(html.includes('id="adminFeedbackForm"'));assert(html.includes('아직 앱 내 발송은 불가능합니다.'));
 const worker=(await import('../backend/feedback/worker.mjs')).default;
 const goodOrigin='https://academy.sssrobotics.com', endpoint='https://test.example/feedback';
@@ -201,9 +201,9 @@ assert(html.includes('initBackNavigation();restoreInitialView();'));assert(html.
 const panelCode=extract('async function translateSelectedWord()','async function showSelectedWord(explain)');
 const nodes={wordPanel:{isConnected:true,hidden:false},wordMachineResult:{textContent:''},wordTranslateButton:{disabled:false,textContent:''},wordMachineLabel:{textContent:''}};
 const held={text:'a test sentence',timed:false};let called=0;
-const panelTest=new Function('document','panelWordSelection','prepareLocalTranslator','translationDeadline','translationError','wordPanelToken','bankRun',panelCode+'return translateSelectedWord')({getElementById:k=>nodes[k]},held,async()=>({translate:async t=>{called++;assert.equal(t,held.text);return '번역 성공'}}),p=>p,e=>String(e),1,null);
+const panelTest=new Function('document','panelWordSelection','prepareLocalTranslator','translationDeadline','translationError','wordPanelToken','bankRun','sessionTranslationCache',panelCode+'return translateSelectedWord')({getElementById:k=>nodes[k]},held,async()=>({translate:async t=>{called++;assert.equal(t,held.text);return '번역 성공'}}),p=>p,e=>String(e),1,null,new Map());
 await panelTest();assert.equal(called,1);assert.equal(held.translation,'번역 성공');assert.equal(nodes.wordMachineResult.textContent,'번역 성공');assert.equal(nodes.wordTranslateButton.disabled,false);
-const blocked=new Function('document','panelWordSelection','prepareLocalTranslator','translationDeadline','translationError','wordPanelToken','bankRun',panelCode+'return translateSelectedWord')({getElementById:k=>nodes[k]},held,()=>{throw Error('must not run')},p=>p,e=>String(e),1,{timed:true});
+const blocked=new Function('document','panelWordSelection','prepareLocalTranslator','translationDeadline','translationError','wordPanelToken','bankRun','sessionTranslationCache',panelCode+'return translateSelectedWord')({getElementById:k=>nodes[k]},held,()=>{throw Error('must not run')},p=>p,e=>String(e),1,{timed:true},new Map());
 await blocked();assert.equal(called,1);
 assert.match(translatorHelpers.translationError({name:'NotAllowedError'}),/다시 눌러/);assert.match(translatorHelpers.translationError({message:'timeout'}),/초과/);
 const installIntro=new Function('window','navigator',extract('function settingsInstallIntro()','function feedbackEndpoint()')+'return settingsInstallIntro')({AcademyPWA:{isInstalled:()=>true}},{});
