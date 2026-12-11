@@ -1,0 +1,71 @@
+name: Academy Gated Pages Deploy
+# Blocks GitHub Pages deployment whenever any automated quality, security, or content gate fails.
+# Activation steps (Admin):
+#   1. Repository Settings -> Pages -> Build and deployment -> Source: "GitHub Actions"
+#   2. Repository Settings -> Branches -> Protect "main" (require status checks)
+#   3. Uncomment the `push: branches: [main]` trigger below after switching Pages Source.
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: academy-pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Quality, Security & Content Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Release & content schema checks
+        run: node tools/check-release.mjs
+      - name: Preview & learning engine regression checks
+        run: node tools/check-preview.mjs
+      - name: Feedback & translation regression checks
+        run: node tools/check-feedback-translation.mjs
+      - name: PWA install & offline update checks
+        run: node tools/check-pwa.mjs
+      - name: Account sync & conflict checks
+        run: node tools/check-account-sync.mjs
+      - name: Security & data integrity gate
+        run: node tools/check-security-integrity.mjs
+      - name: Educational content quality gate
+        run: node tools/check-content-quality.mjs
+      - name: Verify release.json matches index.html runtime build
+        run: |
+          node -e "
+            const fs = require('fs');
+            const rel = JSON.parse(fs.readFileSync('release.json', 'utf8'));
+            const html = fs.readFileSync('index.html', 'utf8');
+            if (!html.includes(\"ACADEMY_BUILD='\" + rel.build + \"'\") || !html.includes(\"ACADEMY_VERSION='\" + rel.version + \"'\")) {
+              console.error('FAIL: release.json does not match index.html ACADEMY_BUILD/ACADEMY_VERSION');
+              process.exit(1);
+            }
+            console.log('PASS: release.json synced with index.html (' + rel.version + ' / ' + rel.build + ')');
+          "
+      - name: Upload static site artifact (only on full PASS)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: verify
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
