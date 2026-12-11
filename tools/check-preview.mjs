@@ -62,3 +62,5 @@ let highlight={lesson:'L-D1-01',start:0,end:3,quote:'abc'};assert.deepEqual(clea
 const renderedHighlight=new Function('esc','state',extract('function cleanHighlights(raw)','function trackHighlight')+'return highlightedText')(esc,{highlights:[{lesson:'L-D1-01',start:0,end:3,quote:'<x>'}]});
 assert.equal(renderedHighlight({id:'L-D1-01',explanationKo:'<x> test'}),'<mark>&lt;x&gt;</mark> test');
 assert(html.includes('class="settings-trigger"'));assert(html.includes('flash-controls'));assert(html.includes('function glossaryPage()'));assert(html.includes('function filterResults(all)'));console.log('PASS: 3 nonoverlapping mock forms, highlights sanitation/escaping, new UI hooks');
+
+assert(extract('function bankScreen()','function bankBackLabel').includes('정답입니다'));assert(!extract('function mockScreen()','function pickMock').includes('q.explanationKo'));console.log('PASS: feedback placed in bank practice, legacy mock unchanged');
