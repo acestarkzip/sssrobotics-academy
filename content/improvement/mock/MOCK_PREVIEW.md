@@ -1,6 +1,8 @@
-# 실전 모의고사 시범 2회분 미리보기
+# 실전 모의고사 10회분 미리보기 (550문항)
 
 > 자동 생성 문서입니다(`build_mock.py`). 직접 수정하지 마세요. 설계 기준은 [MOCK_DESIGN.md](MOCK_DESIGN.md)에 있습니다.
+
+> 모든 문항은 공식 스터디 가이드의 과제를 바탕으로 자체 제작한 예상문제입니다. 실제 시험 기출문제나 NVIDIA 공식 문항이 아닙니다.
 
 ## 실전 모의고사 1회 (55문항 · 60분)
 
@@ -14447,6 +14449,1562 @@ AOUSD(Alliance for OpenUSD)는 2023년 Pixar, Adobe, Apple, Autodesk, NVIDIA가 
 기억 팁: AOUSD = 사양 표준화.  
   
 다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 2단계 'AOUSD'
+
+</details>
+
+## 실전 모의고사 10회 (55문항 · 60분)
+
+영역 {'D1': 15, 'D2': 14, 'D3': 13, 'D4': 13} · 난이도 {'Beginner': 17, 'Intermediate': 27, 'Advanced': 11} · 정답 글자 {'A': 14, 'B': 14, 'C': 14, 'D': 13}
+
+### 1. QM-10-001 · D1 1.1 · Beginner · 이해 · doc-verified
+
+A layout layer says a robot's height is 0.4, and a safety layer says it is 0.3. In OpenUSD terms, what are these two authored values?
+
+> 레이아웃 레이어는 로봇 높이를 0.4로, 안전 레이어는 0.3으로 적었습니다. OpenUSD 용어로 이 두 작성 값은 무엇입니까?
+
+- **A.** Two composition arcs that link the layers together / 레이어를 연결하는 컴포지션 아크 두 개
+  - [오답 · 함정: 값 = 아크] 아크는 레이어나 프림을 연결하는 방법입니다. 작성된 값 자체는 오피니언입니다.
+- **B.** Two reviewer comments attached to the files / 파일에 붙은 리뷰어 코멘트 두 개
+  - [오답 · 함정: 오피니언 = 사람의 코멘트] 오피니언은 사람의 코멘트가 아니라 레이어에 작성된 데이터 값입니다.
+- **C.** Two final values that the stage keeps side by side / 스테이지가 나란히 보관하는 최종 값 두 개
+  - [오답 · 함정: 둘 다 결과] 최종 값은 강도 규칙으로 고른 하나뿐입니다. 두 값은 그 재료입니다.
+- **D.** Two opinions on the same attribute / 같은 어트리뷰트에 대한 두 오피니언 ✅
+  - [정답] 레이어에 적힌 값 하나하나를 오피니언이라고 부릅니다. 여러 레이어가 같은 값에 대해 서로 다른 오피니언을 낼 수 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 레이어에 작성된 값 하나하나가 오피니언이며, 스테이지는 이를 강도 규칙으로 합칩니다.  
+  
+왜 그런가요?  
+레이어에는 '이 물체의 크기는 0.4다' 같은 내용이 적혀 있습니다. OpenUSD에서는 레이어에 적힌 이런 값 하나하나를 오피니언(Opinion)이라고 부릅니다. 여러 레이어가 같은 값에 대해 서로 다른 오피니언을 낼 수 있고, 스테이지가 규칙에 따라 합칩니다.  
+  
+기억 팁: 오피니언 = 레이어에 적힌 값.  
+  
+다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 1단계 '레이어: 내용을 적어 두는 문서'
+
+</details>
+
+### 2. QM-10-002 · D1 1.1 · Intermediate · 이해 · doc-verified
+
+You open shot.usda, which links layout.usda and lighting.usda as sublayers. What is shot.usda called in this stage?
+
+> layout.usda와 lighting.usda를 서브레이어로 연결한 shot.usda를 엽니다. 이 스테이지에서 shot.usda는 무엇이라고 부릅니까?
+
+- **A.** The root layer / 루트 레이어 ✅
+  - [정답] 처음 연 파일을 루트 레이어라고 합니다. 루트 레이어가 연결한 다른 레이어까지 합쳐져 하나의 스테이지가 됩니다.
+- **B.** The session layer / 세션 레이어
+  - [오답 · 함정: 연 파일 = 세션] 세션 레이어는 스테이지를 열면 함께 생기는 임시 레이어입니다. 처음 연 파일이 아닙니다.
+- **C.** The weakest sublayer / 가장 약한 서브레이어
+  - [오답 · 함정: 포함하는 쪽 = 약함] shot.usda는 서브레이어를 포함하는 쪽이며, 서브레이어보다 강합니다.
+- **D.** A payload layer / 페이로드 레이어
+  - [오답 · 함정: 열기 = 페이로드] 페이로드는 로드를 제어하는 아크입니다. 처음 연 파일의 이름이 아닙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 스테이지를 열 때 시작점이 된 파일이 루트 레이어입니다.  
+  
+왜 그런가요?  
+파일 하나를 열면, 그 파일이 연결해 둔 다른 레이어까지 모두 합쳐져 하나의 스테이지가 됩니다. 이때 처음 연 파일을 루트 레이어(Root Layer)라고 합니다. 연결 방법에는 서브레이어와 레퍼런스 등이 있습니다.  
+  
+기억 팁: 처음 연 파일 = 루트.  
+  
+다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 2단계 '스테이지: 레이어를 합친 최종 장면'
+
+</details>
+
+### 3. QM-10-003 · D1 1.1 · Advanced · 적용 · 심화 · code-verified
+
+What does this code print?
+
+> 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+stage = Usd.Stage.CreateInMemory()
+attr = stage.DefinePrim("/Lift").CreateAttribute("speed", Sdf.ValueTypeNames.Double)
+attr.Set(1.0)
+stage.SetEditTarget(Usd.EditTarget(stage.GetSessionLayer()))
+attr.Set(9.0)
+stage.SetEditTarget(Usd.EditTarget(stage.GetRootLayer()))
+attr.Set(2.0)
+print(attr.Get(), stage.GetRootLayer().GetAttributeAtPath("/Lift.speed").default)
+```
+
+- **A.** 2.0 2.0
+  - [오답 · 함정: 마지막 수정이 이긴다] 작성 순서가 아니라 레이어 강도가 결과를 정합니다. 세션 레이어가 루트보다 강합니다.
+- **B.** 9.0 2.0 ✅
+  - [정답] 세션 레이어의 9.0이 루트 레이어보다 강해 최종 값은 9.0입니다. 루트 레이어에는 마지막으로 쓴 2.0이 그대로 들어 있습니다.
+- **C.** 9.0 9.0
+  - [오답 · 함정: 세션 값이 루트에 저장된다] 세션 레이어의 값은 세션 레이어에만 있습니다. 루트 레이어에는 2.0이 기록됩니다.
+- **D.** 1.0 1.0
+  - [오답 · 함정: 처음 값이 유지된다] 루트 레이어의 1.0은 나중에 2.0으로 바뀌었고, 최종 값은 세션 레이어가 정합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 세션 레이어는 루트 레이어보다 강하고, 그 값은 루트 레이어 파일에 들어가지 않습니다.  
+  
+왜 그런가요?  
+세션 레이어(Session Layer)는 스테이지를 열면 함께 생기는 임시 레이어입니다. 루트 레이어보다 강해서 여기에 적은 값이 우선하고, 기본적으로 파일과 함께 저장되지 않습니다. 그래서 최종 값은 9.0이지만 루트 레이어에는 2.0이 남습니다.  
+  
+기억 팁: 세션 = 가장 강한 임시 메모.  
+  
+다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 5단계 '알아 둘 레이어 두 가지: 루트 레이어와 세션 레이어'
+
+</details>
+
+### 4. QM-10-004 · D1 1.2 · Beginner · 기억 · doc-verified
+
+A prim stores its actual data in properties. How many kinds of property are there, and what are they?
+
+> 프림은 실제 데이터를 프로퍼티에 담습니다. 프로퍼티는 몇 종류이며 무엇입니까?
+
+- **A.** Two: attributes and relationships / 두 종류: 어트리뷰트와 릴레이션십 ✅
+  - [정답] 프로퍼티는 어트리뷰트(값을 담음)와 릴레이션십(다른 대상을 가리킴) 두 종류뿐입니다.
+- **B.** Three: attributes, metadata, layers / 세 종류: 어트리뷰트, 메타데이터, 레이어
+  - [오답 · 함정: 메타데이터·레이어도 프로퍼티] 메타데이터는 프로퍼티가 아니고, 레이어는 내용을 담는 문서입니다.
+- **C.** One: attributes, which hold everything / 한 종류: 모든 것을 담는 어트리뷰트
+  - [오답 · 함정: 모두 어트리뷰트] 다른 대상을 가리키는 것은 릴레이션십이라는 별도 프로퍼티입니다.
+- **D.** Two: prims and stages working together / 두 종류: 함께 동작하는 프림과 스테이지
+  - [오답 · 함정: 프림 = 프로퍼티] 프림은 프로퍼티를 담는 그릇이고, 스테이지는 합친 장면입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 프로퍼티는 어트리뷰트와 릴레이션십 두 종류뿐입니다.  
+  
+왜 그런가요?  
+프림은 그릇이고, 실제 데이터는 프로퍼티에 담깁니다. 프로퍼티는 두 종류뿐입니다. 어트리뷰트는 크기, 질량, 위치처럼 값을 담고, 릴레이션십은 다른 대상을 가리킵니다.  
+  
+기억 팁: 값 = 어트리뷰트, 가리키기 = 릴레이션십.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 1단계 '어트리뷰트: 타입이 정해진 값', 3단계 '릴레이션십: 다른 대상을 가리키는 경로'
+
+</details>
+
+### 5. QM-10-005 · D1 1.2 · Intermediate · 적용 · doc-verified
+
+A material input must store the path to a texture file. Which attribute value type is intended for file paths?
+
+> 재질 입력에 텍스처 파일 경로를 저장해야 합니다. 파일 경로용으로 만들어진 어트리뷰트 값 타입은 무엇입니까?
+
+- **A.** float3
+  - [오답 · 함정: 벡터 타입] float3는 세 개의 실수(예: 색, 위치)를 담습니다. 경로와 관계없습니다.
+- **B.** token
+  - [오답 · 함정: 짧은 이름 = 경로] token은 정해진 이름 값에 알맞습니다. 파일 경로 전용 타입은 asset입니다.
+- **C.** double
+  - [오답 · 함정: 숫자 타입] double은 실수 값을 담습니다. 경로를 담는 타입이 아닙니다.
+- **D.** asset ✅
+  - [정답] asset 타입은 파일 경로를 담는 타입입니다. 텍스처처럼 다른 파일을 가리킬 때 씁니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 파일 경로는 asset 타입 어트리뷰트에 담습니다.  
+  
+왜 그런가요?  
+어트리뷰트는 타입이 정해진 값을 담습니다. double, float3, color3f, token, string, asset(파일 경로) 같은 스칼라 타입과 point3f[] 같은 배열 타입이 있습니다.  
+  
+기억 팁: 파일 경로 = asset.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 1단계 '어트리뷰트: 타입이 정해진 값'
+
+</details>
+
+### 6. QM-10-006 · D1 1.3 · Intermediate · 적용 · doc-verified
+
+A 2 GB point cache for a conveyor simulation will be loaded often and never edited by hand. Which format suits it?
+
+> 컨베이어 시뮬레이션용 2GB 포인트 캐시는 자주 로드되고 손으로 편집하지 않습니다. 어떤 포맷이 알맞습니까?
+
+- **A.** .usdz, since packages load data fastest / .usdz. 패키지가 데이터를 가장 빨리 읽기 때문
+  - [오답 · 함정: 패키지 = 속도] USDZ는 전달용 묶음입니다. 큰 작업 데이터의 기본 형식이 아닙니다.
+- **B.** .usda, so reviewers can read each point / .usda. 리뷰어가 점 하나하나를 읽을 수 있도록
+  - [오답 · 함정: 텍스트가 항상 좋다] .usda는 대용량 메시에서 크고 느립니다. 큰 캐시에는 바이너리가 맞습니다.
+- **C.** .usdc, the compact and fast Crate binary / .usdc. 작고 빠른 Crate 바이너리 ✅
+  - [정답] .usdc는 용량이 작고 로딩이 빨라 대용량 지오메트리나 캐시에 적합합니다.
+- **D.** Any format, since speed is identical / 속도가 같으므로 어떤 포맷이든
+  - [오답 · 함정: 포맷 무관] 텍스트와 바이너리는 크기와 로딩 속도가 다릅니다. 큰 캐시에서는 그 차이가 큽니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 대용량 지오메트리나 캐시는 .usdc가 알맞습니다.  
+  
+왜 그런가요?  
+.usdc는 'Crate'라 불리는 바이너리 포맷입니다. 용량이 작고 로딩이 빨라 대용량 지오메트리나 캐시에 적합합니다. 사람이 직접 읽기는 어렵습니다.  
+  
+기억 팁: 큰 데이터 = .usdc.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 2단계 '.usdc: 빠르고 작은 바이너리'
+
+</details>
+
+### 7. QM-10-007 · D1 1.3 · Beginner · 이해 · doc-verified
+
+In a layered team pipeline, at which point should a .usdz package be produced?
+
+> 레이어로 협업하는 팀 파이프라인에서 .usdz 패키지는 어느 시점에 만들어야 합니까?
+
+- **A.** At the start, as the file every team edits / 처음에, 모든 팀이 편집할 파일로
+  - [오답 · 함정: USDZ = 작업 파일] USDZ는 안을 직접 고쳐 쓰는 형식이 아닙니다. 편집에는 레이어를 씁니다.
+- **B.** At the end, to send to reviewers or customers / 마지막에, 리뷰어나 고객에게 보낼 때 ✅
+  - [정답] 팀 편집에는 .usd/.usdc/.usda 레이어를 쓰고, USDZ는 리뷰어나 고객에게 보내는 마지막 단계에 씁니다.
+- **C.** Whenever speed matters, as the fastest format / 속도가 중요할 때마다, 가장 빠른 형식으로
+  - [오답 · 함정: USDZ = 최고 효율] USDZ는 가장 효율적인 형식이라서 쓰는 것이 아닙니다. 전달용입니다.
+- **D.** Never, because USDZ cannot hold any textures / 만들지 않는다. USDZ에는 텍스처를 담을 수 없다
+  - [오답 · 함정: 텍스처 불가] USDZ는 레이어와 텍스처 같은 의존 파일을 함께 묶습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. USDZ는 파이프라인 마지막의 전달 단계에서 만듭니다.  
+  
+왜 그런가요?  
+여러 팀이 레이어로 나눠 편집하는 파이프라인에는 .usd/.usdc(또는 .usda) 레이어를 받아야 합니다. USDZ는 리뷰어나 고객에게 보내는 마지막 단계에 씁니다. '가장 효율적인 형식'이라서 쓰는 것이 아닙니다.  
+  
+기억 팁: 작업은 레이어, 배송은 USDZ.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 5단계 '파이프라인에서는 레이어, 마지막에 USDZ'
+
+</details>
+
+### 8. QM-10-008 · D1 1.4 · Intermediate · 적용 · doc-verified
+
+A gripper link needs mass, a collider and a physics scene described in USD. Which schema domain covers these?
+
+> 그리퍼 링크의 질량, 충돌체, 물리 씬을 USD로 기술해야 합니다. 이것을 다루는 스키마 도메인은 무엇입니까?
+
+- **A.** UsdSkel (skinning) / UsdSkel(스키닝)
+  - [오답 · 함정: 관절 = 스켈레톤] UsdSkel은 스켈레톤과 스키닝입니다. 질량과 충돌체는 다루지 않습니다.
+- **B.** UsdGeom (geometry) / UsdGeom(형상)
+  - [오답 · 함정: 형상 = 물리] UsdGeom은 메시, 변환, 기본 도형, 카메라를 다룹니다. 질량과 충돌은 UsdPhysics입니다.
+- **C.** UsdShade (materials) / UsdShade(재질)
+  - [오답 · 함정: 물리 재질 = 셰이딩] UsdShade는 재질, 셰이더, 재질 바인딩을 다룹니다. 물리 속성 도메인이 아닙니다.
+- **D.** UsdPhysics ✅
+  - [정답] UsdPhysics는 리지드 바디, 충돌체, 질량, 조인트, 물리 씬을 다룹니다. 실제 시뮬레이션은 런타임이 합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 질량, 충돌체, 조인트, 물리 씬은 UsdPhysics가 기술합니다.  
+  
+왜 그런가요?  
+UsdPhysics는 리지드 바디, 충돌체, 질량, 조인트, 물리 씬을 다룹니다. USD 파일은 이 데이터를 기술할 뿐이고, 시뮬레이션은 Isaac Sim 같은 런타임이 수행합니다.  
+  
+기억 팁: 물리 데이터 = UsdPhysics.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 2단계 '조명, 스켈레톤, 물리'
+
+</details>
+
+### 9. QM-10-009 · D1 1.4 · Advanced · 분석 · doc-verified
+
+Tool B opens your robot file and shows every mesh correctly, but the links ignore their physics settings. A teammate concludes the file is broken. What is the better conclusion?
+
+> 툴 B가 로봇 파일을 열어 모든 메시를 제대로 보여 주지만, 링크가 물리 설정을 무시합니다. 동료는 파일이 망가졌다고 결론 내립니다. 더 나은 결론은 무엇입니까?
+
+- **A.** The file is broken, because opened files must behave the same / 열리는 파일은 같게 동작해야 하므로 파일이 망가졌다
+  - [오답 · 함정: 열린다 = 같은 동작] 파일이 열린다고 동작이 같은 것은 아닙니다. 툴의 지원 범위를 먼저 확인합니다.
+- **B.** The file may be fine; Tool B may lack the schema or runtime / 파일은 정상일 수 있다. 툴 B의 지원 부족일 수 있다 ✅
+  - [정답] 같은 결과를 얻으려면 스키마를 이해하고 실행할 런타임이 있어야 합니다. 형상은 보이지만 물리 속성은 무시될 수 있습니다.
+- **C.** The physics must be moved into metadata so Tool B reads it / 툴 B가 읽도록 물리 값을 메타데이터로 옮겨야 한다
+  - [오답 · 함정: 메타데이터면 읽힌다] 옮겨도 툴 B가 그 의미를 이해하고 실행하지 못하면 결과는 같습니다.
+- **D.** The meshes should be saved as .usdz so physics is preserved / 물리가 보존되도록 메시를 .usdz로 저장해야 한다
+  - [오답 · 함정: 패키지 = 동작 보존] 패키지 형식은 툴의 물리 실행 능력과 관계없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 파일이 열려도 동작이 같지는 않으며, 툴이 스키마를 이해하고 실행할 런타임을 갖췄는지 확인합니다.  
+  
+왜 그런가요?  
+다른 애플리케이션에서 같은 결과를 얻으려면 (1) 해당 스키마를 이해하고 (2) 그 동작을 실행할 런타임이 있어야 합니다. '파일이 열린다 = 동작이 동일하다'가 아닙니다. 형상은 보이지만 물리 속성은 무시될 수도 있습니다.  
+  
+기억 팁: 보인다 ≠ 동작한다.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 4단계 '다른 앱에서 같은 결과를 얻으려면'
+
+</details>
+
+### 10. QM-10-010 · D1 1.5 · Beginner · 기억 · doc-verified
+
+In the USDA line def Camera "Cam" { }, what role does the word Camera play?
+
+> USDA의 def Camera "Cam" { }에서 Camera라는 단어는 어떤 역할을 합니까?
+
+- **A.** It is a comment that tools are free to ignore / 툴이 무시해도 되는 주석이다
+  - [오답 · 함정: 타입 = 주석] 타입 이름은 프림의 의미와 프로퍼티, 폴백 값을 정합니다.
+- **B.** It is an API schema added on top of the prim / 프림 위에 추가된 API 스키마다
+  - [오답 · 함정: def 뒤 = API] API 스키마는 apiSchemas 메타데이터로 적용합니다. def 뒤의 이름은 타입입니다.
+- **C.** It is the prim's name used in its path / 경로에 쓰이는 프림 이름이다
+  - [오답 · 함정: 타입 = 이름] 경로에 쓰이는 이름은 "Cam"입니다. Camera는 타입입니다.
+- **D.** It is the prim's typed schema, its type name / 프림의 타입 스키마(타입 이름) ✅
+  - [정답] 타입 스키마는 프림이 무엇인지 정의하며, def Mesh, def Xform, def Camera처럼 프림의 타입 이름이 됩니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. def 뒤의 단어는 프림의 타입 스키마(타입 이름)입니다.  
+  
+왜 그런가요?  
+타입 스키마는 프림이 '무엇인지'를 정의합니다. def Mesh, def Xform, def Camera처럼 프림의 타입 이름이 됩니다. 프림은 하나의 타입만 가집니다.  
+  
+기억 팁: def 타입 "이름".  
+  
+다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 2단계 '타입 스키마(Typed / IsA): 프림이 무엇인지'
+
+</details>
+
+### 11. QM-10-011 · D1 1.5 · Intermediate · 적용 · doc-verified
+
+A Cube prim named /Crate has only UsdPhysics.RigidBodyAPI applied. What do HasAPI(RigidBodyAPI), HasAPI(CollisionAPI) and GetTypeName() return, in that order?
+
+> /Crate라는 Cube 프림에 UsdPhysics.RigidBodyAPI만 적용했습니다. HasAPI(RigidBodyAPI), HasAPI(CollisionAPI), GetTypeName()은 순서대로 무엇을 돌려줍니까?
+
+- **A.** True False RigidBody
+  - [오답 · 함정: API가 타입을 바꾼다] API 스키마를 적용해도 타입 이름은 바뀌지 않습니다.
+- **B.** True True Cube
+  - [오답 · 함정: 강체면 충돌체도 자동] API 스키마는 각각 따로 적용합니다. 충돌체 API는 적용하지 않았습니다.
+- **C.** True False Cube ✅
+  - [정답] RigidBodyAPI만 적용했으므로 HasAPI는 RigidBodyAPI에 True, CollisionAPI에 False입니다. 타입 이름은 Cube 그대로입니다.
+- **D.** False False Cube
+  - [오답 · 함정: Apply는 기록되지 않는다] Apply()는 apiSchemas에 이름을 기록하므로 HasAPI가 True를 돌려줍니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. API 스키마는 하나씩 적용되며, 적용해도 타입 이름은 바뀌지 않습니다.  
+  
+왜 그런가요?  
+API 스키마는 프림의 타입을 바꾸지 않고 기능을 추가합니다. PhysicsRigidBodyAPI, PhysicsCollisionAPI는 각각 따로 적용하는 단일 적용 API입니다. API 스키마를 적용해도 타입 이름은 바뀌지 않습니다.  
+  
+기억 팁: API는 하나씩, 타입은 그대로.  
+  
+다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 4단계 'API 스키마: 타입을 바꾸지 않고 기능 추가', 6단계 '코드로 확인하기'
+
+</details>
+
+### 12. QM-10-012 · D1 1.6 · Intermediate · 분석 · doc-verified
+
+The weaker anim.usda authors time samples for a lift's height. The stronger fix.usda authors only a default height of 1.2. What value does a query at time 30 return?
+
+> 더 약한 anim.usda는 리프트 height의 타임 샘플을 작성했습니다. 더 강한 fix.usda는 기본값 1.2만 작성했습니다. 시간 30으로 질의하면 어떤 값이 나옵니까?
+
+- **A.** A blend of 1.2 and the sample at time 30 / 1.2와 시간 30 샘플의 혼합값
+  - [오답 · 함정: 값을 섞는다] 컴포지션은 값을 섞지 않습니다. 가장 강한 오피니언 하나를 씁니다.
+- **B.** The weaker layer's time sample at time 30 / 약한 레이어의 시간 30 샘플 값
+  - [오답 · 함정: 샘플이 기본값보다 우선] 샘플이 있어도 더 강한 레이어의 오피니언이 이깁니다.
+- **C.** 1.2; the stronger default hides weaker samples / 1.2. 강한 기본값이 샘플을 가림 ✅
+  - [정답] 더 강한 레이어에 기본값만 있으면 약한 레이어의 타임 샘플은 가려집니다.
+- **D.** None, because the default and samples conflict / 기본값과 샘플이 충돌하므로 None
+  - [오답 · 함정: 충돌 = 값 없음] 충돌은 강도 규칙으로 해결됩니다. 값이 사라지지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 더 강한 레이어에 기본값만 있으면 약한 레이어의 타임 샘플은 가려집니다.  
+  
+왜 그런가요?  
+더 강한 레이어에 기본값만 있으면, 약한 레이어의 타임 샘플은 가려집니다. 강한 쪽에 타임 샘플이 있으면 그 샘플만 쓰고 약한 쪽 샘플과 섞지 않습니다.  
+  
+기억 팁: 강한 쪽이 무엇이든 강한 쪽.  
+  
+다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 6단계 '강도와의 관계, 그리고 시뮬레이션과의 차이'
+
+</details>
+
+### 13. QM-10-013 · D1 1.6 · Advanced · 적용 · doc-verified
+
+A conveyor belt's speed has time samples {10: 1.0, 20: 3.0} and no default. What values do queries at time 0 and at time 15 return?
+
+> 컨베이어 벨트 speed에 타임 샘플 {10: 1.0, 20: 3.0}이 있고 기본값은 없습니다. 시간 0과 시간 15로 질의하면 어떤 값이 나옵니까?
+
+- **A.** 1.0 1.0
+  - [오답 · 함정: 실수도 계단식] double은 기본적으로 선형 보간되므로 시간 15는 중간값 2.0입니다.
+- **B.** None 2.0
+  - [오답 · 함정: 첫 샘플 전은 값 없음] 첫 샘플 이전에도 값이 있습니다. 경계 값이 유지됩니다.
+- **C.** 0.0 2.0
+  - [오답 · 함정: 샘플 전은 0] 샘플 이전 값이 0이 되지 않습니다. 첫 샘플 값이 쓰입니다.
+- **D.** 1.0 2.0 ✅
+  - [정답] 첫 샘플(시간 10) 이전인 시간 0에서는 경계 값 1.0이 유지되고, 시간 15는 1.0과 3.0 사이를 선형 보간한 2.0입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 첫 샘플 이전과 마지막 샘플 이후에는 경계 값이 유지되고, 그 사이는 선형 보간됩니다.  
+  
+왜 그런가요?  
+샘플 사이의 값은 보간됩니다. double/float 계열은 기본적으로 선형 보간되고, 보간할 수 없는 타입은 이전 값을 유지합니다. 첫 샘플 이전과 마지막 샘플 이후에는 경계 값이 유지됩니다.  
+  
+기억 팁: 앞뒤 바깥은 경계 값, 사이는 보간.  
+  
+다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 4단계 '샘플 사이의 값: 보간'
+
+</details>
+
+### 14. QM-10-014 · D1 1.7 · Beginner · 기억 · doc-verified
+
+What does the layer metadata field defaultPrim specify?
+
+> 레이어 메타데이터 defaultPrim은 무엇을 지정합니까?
+
+- **A.** The prim that every other prim in the layer inherits from / 레이어의 다른 모든 프림이 인헤릿하는 프림
+  - [오답 · 함정: 기본 = 상위 클래스] defaultPrim은 인헤릿과 관계없습니다.
+- **B.** The prim that the viewer selects first when the file opens / 파일을 열 때 뷰어가 처음 선택하는 프림
+  - [오답 · 함정: 뷰어 설정] defaultPrim은 화면 선택이 아니라 레퍼런스 대상입니다.
+- **C.** The prim brought in when the layer is referenced without a path / 경로 없는 레퍼런스의 기본 대상 프림 ✅
+  - [정답] defaultPrim은 레퍼런스 시 기본 대상 프림입니다. 프림 경로를 생략한 레퍼런스가 이 프림을 가져옵니다.
+- **D.** The prim whose values are used when a property is missing / 프로퍼티가 없을 때 값을 대신 쓰는 프림
+  - [오답 · 함정: 기본 = 폴백] 값이 없을 때의 폴백은 스키마가 정합니다. defaultPrim과 관계없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. defaultPrim은 레퍼런스 시 기본으로 가져올 프림입니다.  
+  
+왜 그런가요?  
+레이어 메타데이터에는 defaultPrim(레퍼런스 시 기본 대상 프림), upAxis, metersPerUnit, timeCodesPerSecond, startTimeCode/endTimeCode 등이 있습니다.  
+  
+기억 팁: 경로 없는 레퍼런스 = defaultPrim.  
+  
+다시 볼 곳: 레슨 「메타데이터」 1단계 '레이어 메타데이터'
+
+</details>
+
+### 15. QM-10-015 · D1 1.7 · Intermediate · 이해 · doc-verified
+
+A pipeline script must touch only prim-level metadata, never layer-level metadata. Which group lists prim metadata only?
+
+> 파이프라인 스크립트가 레이어 수준이 아닌 프림 수준 메타데이터만 다뤄야 합니다. 프림 메타데이터만 나열한 묶음은 무엇입니까?
+
+- **A.** kind, active, instanceable ✅
+  - [정답] kind, active, instanceable은 프림 메타데이터입니다. upAxis, metersPerUnit, defaultPrim 등은 레이어 메타데이터입니다.
+- **B.** upAxis, metersPerUnit, kind
+  - [오답 · 함정: 섞인 목록] upAxis와 metersPerUnit은 레이어 메타데이터입니다. kind만 프림 메타데이터입니다.
+- **C.** defaultPrim, timeCodesPerSecond
+  - [오답 · 함정: 레이어 필드 혼동] 두 필드 모두 레이어 메타데이터입니다. 프림 하나가 아니라 레이어 전체에 적용됩니다.
+- **D.** startTimeCode, endTimeCode, active
+  - [오답 · 함정: 재생 범위 = 프림 정보] startTimeCode와 endTimeCode는 레이어 메타데이터입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. kind, active, instanceable 같은 필드는 프림 메타데이터입니다.  
+  
+왜 그런가요?  
+레이어 메타데이터에는 defaultPrim, upAxis, metersPerUnit, timeCodesPerSecond, startTimeCode/endTimeCode 등이 있습니다. 프림 메타데이터에는 kind, active, instanceable, apiSchemas, 배리언트 선택, assetInfo, customData, documentation 등이 있습니다.  
+  
+기억 팁: 레이어 설정 vs 프림 설정.  
+  
+다시 볼 곳: 레슨 「메타데이터」 1단계 '레이어 메타데이터', 2단계 '프림과 프로퍼티 메타데이터'
+
+</details>
+
+### 16. QM-10-016 · D2 2.1 · Beginner · 기억 · doc-verified
+
+Which composition arc works like a reference but lets you choose whether to load its contents?
+
+> 레퍼런스처럼 동작하지만 그 내용을 로드할지 고를 수 있는 컴포지션 아크는 무엇입니까?
+
+- **A.** Inherits / 인헤릿
+  - [오답 · 함정: 전파 = 로드] 인헤릿은 클래스 프림의 오피니언을 전파합니다. 로드 제어와 관계없습니다.
+- **B.** Sublayer / 서브레이어
+  - [오답 · 함정: 겹치기 = 로드 제어] 서브레이어는 레이어를 통째로 겹쳐 쌓습니다. 로드 여부를 고르는 기능이 없습니다.
+- **C.** Payload / 페이로드 ✅
+  - [정답] 페이로드는 레퍼런스와 비슷하지만 로드/언로드를 제어할 수 있어 무거운 지오메트리를 필요할 때만 불러옵니다.
+- **D.** Specializes / 스페셜라이즈
+  - [오답 · 함정: 약한 기본값 = 로드] 스페셜라이즈는 덮어쓸 수 있는 기본값을 줄 뿐입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 로드 제어가 가능한 레퍼런스가 페이로드입니다.  
+  
+왜 그런가요?  
+레퍼런스(Reference)는 다른 파일의 프림을 지정한 위치로 가져옵니다. 페이로드(Payload)는 레퍼런스와 비슷하지만 '로드/언로드'를 제어할 수 있어, 무거운 지오메트리를 필요할 때만 불러오는 데 씁니다.  
+  
+기억 팁: 로드 스위치 달린 레퍼런스 = 페이로드.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 3단계 '레퍼런스와 페이로드: 가져오기'
+
+</details>
+
+### 17. QM-10-017 · D2 2.1 · Intermediate · 적용 · doc-verified
+
+robot.usda contains two root prims, Robot and Stand, and its defaultPrim is Robot. You want to bring in Stand at /Cell/Stand_01. What should the reference be?
+
+> robot.usda에는 루트 프림 Robot과 Stand가 있고 defaultPrim은 Robot입니다. Stand를 /Cell/Stand_01에 가져오고 싶습니다. 레퍼런스를 어떻게 적어야 합니까?
+
+- **A.** prepend references = </Stand>
+  - [오답 · 함정: 파일 없이 경로만] 파일 경로 없이 </Stand>만 쓰면 같은 파일 안의 프림을 찾습니다.
+- **B.** prepend references = @./robot.usda@
+  - [오답 · 함정: 경로 없이도 원하는 프림] 프림 경로를 생략하면 defaultPrim인 Robot을 가져옵니다.
+- **C.** references = @./robot.usda@</Stand> ✅
+  - [정답] 프림 경로를 붙이면 그 프림을 가져옵니다. 붙이지 않으면 defaultPrim인 Robot이 들어옵니다.
+- **D.** subLayers = [@./robot.usda@]
+  - [오답 · 함정: 서브레이어로 가져오기] 서브레이어는 레이어를 통째로 겹칠 뿐, 프림을 원하는 위치에 놓지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. defaultPrim이 아닌 프림을 가져오려면 레퍼런스에 프림 경로를 붙입니다.  
+  
+왜 그런가요?  
+텍스트 파일(.usda)에서는 prepend references = @./robot.usda@ 처럼 적습니다. @...@ 사이가 파일 경로이고, 뒤에 </Robot> 같은 프림 경로를 붙이지 않으면 그 파일의 defaultPrim을 가져옵니다. 같은 파일 안의 프림은 파일 경로 없이 </Library/Bolt>만 씁니다.  
+  
+기억 팁: 원하는 프림 = @파일@</경로>.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 6단계 'USDA에서 레퍼런스를 적는 법'
+
+</details>
+
+### 18. QM-10-018 · D2 2.2 · Beginner · 이해 · doc-verified
+
+The robot asset sets sss:maxSpeed = 1.5 and the cell's safety layer sets 0.25 for the same attribute. What does 'strength ordering' decide here?
+
+> 로봇 에셋은 sss:maxSpeed = 1.5를, 셀의 안전 레이어는 같은 어트리뷰트에 0.25를 지정합니다. 여기서 '강도 순서'는 무엇을 정합니까?
+
+- **A.** Which of the two opinions wins / 두 오피니언 중 어느 쪽이 이기는지 ✅
+  - [정답] 두 오피니언이 같은 어트리뷰트를 가리키면 결과는 하나여야 합니다. 어느 쪽이 이길지를 정하는 규칙이 강도 순서입니다.
+- **B.** How the two values are averaged into one result / 두 값을 어떻게 평균해 하나로 만드는지
+  - [오답 · 함정: 강도 = 평균 방식] 컴포지션은 평균을 내지 않습니다. 하나가 이깁니다.
+- **C.** Which file is loaded first from disk at startup / 시작할 때 디스크에서 어느 파일을 먼저 읽는지
+  - [오답 · 함정: 강도 = 로딩 순서] 강도는 파일을 읽는 순서가 아니라 승자를 정하는 규칙입니다.
+- **D.** Which team is allowed to edit the robot asset file / 어느 팀이 로봇 에셋 파일을 편집할 수 있는지
+  - [오답 · 함정: 강도 = 권한] 강도 순서는 편집 권한과 관계없습니다. 소유권은 팀이 합의합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 강도 순서는 같은 프로퍼티에 대한 여러 오피니언 중 어느 쪽이 이길지 정하는 규칙입니다.  
+  
+왜 그런가요?  
+로봇 에셋 파일에는 최대 속도 sss:maxSpeed = 1.5가 적혀 있고, 셀의 안전 담당은 같은 값을 0.25로 낮추고 싶습니다. 두 오피니언이 같은 어트리뷰트를 가리키므로 결과는 하나여야 합니다. 이때 어느 쪽이 이길지를 정하는 규칙이 강도 순서(Strength Ordering)입니다.  
+  
+기억 팁: 강도 순서 = 승자 결정 규칙.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 1단계 '왜 강도 규칙이 필요한가'
+
+</details>
+
+### 19. QM-10-019 · D2 2.2 · Intermediate · 적용 · doc-verified
+
+A robot prim inherits a class prim that sets safetyColor to orange. The robot's selected variant 'demo' sets safetyColor to green. No local opinion exists. What is the result?
+
+> 로봇 프림이 safetyColor를 orange로 지정한 클래스 프림을 인헤릿합니다. 로봇의 선택된 배리언트 'demo'는 safetyColor를 green으로 지정합니다. 로컬 오피니언은 없습니다. 결과는 무엇입니까?
+
+- **A.** green, because a selected variant always wins / green. 선택된 배리언트가 항상 이긴다
+  - [오답 · 함정: 선택 = 최강] 배리언트는 로컬과 인헤릿보다 약합니다. 선택되었다고 가장 강해지지 않습니다.
+- **B.** orange, because inherits (I) beats variants (V) / orange. 인헤릿(I)이 V보다 강하다 ✅
+  - [정답] LIVRPS에서 I(인헤릿)는 V(배리언트)보다 앞에 있어 더 강합니다.
+- **C.** green, because the variant is closer to the prim / green. 배리언트가 프림에 더 가깝다
+  - [오답 · 함정: 가까울수록 강함] 거리가 아니라 아크 종류가 강도를 정합니다. LIVRPS 순서를 따릅니다.
+- **D.** Both colors, shown as a striped pattern / 두 색을 줄무늬로 함께 보여 준다
+  - [오답 · 함정: 값을 섞는다] 컴포지션은 하나를 고를 뿐 섞지 않습니다. 줄무늬 같은 혼합 결과는 없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. LIVRPS에서 인헤릿(I)은 배리언트(V)보다 강합니다.  
+  
+왜 그런가요?  
+아크끼리는 L 로컬, I 인헤릿, V 배리언트 세트, R 레퍼런스, P 페이로드, S 스페셜라이즈 순으로 강합니다. 인헤릿은 공통 클래스에서 물려받은 값('회사 표준')이라 선택된 배리언트보다 강합니다.  
+  
+기억 팁: 회사 표준(I) > 고른 옵션(V).  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS'
+
+</details>
+
+### 20. QM-10-020 · D2 2.2 · Advanced · 분석 · doc-verified
+
+Inside asset.usda, the robot's local maxSpeed is 1.5. A shot references asset.usda on /Cell/Robot_01 and, on that same prim, selects a shot-level variant that sets maxSpeed = 0.3. No other opinions exist. What is the result?
+
+> asset.usda 안에서 로봇의 로컬 maxSpeed는 1.5입니다. 샷은 /Cell/Robot_01에 asset.usda를 레퍼런스하고, 같은 프림에서 maxSpeed = 0.3을 지정하는 샷 수준 배리언트를 선택합니다. 다른 오피니언은 없습니다. 결과는 무엇입니까?
+
+- **A.** 1.5, because the asset's value is local inside the asset / 1.5. 에셋 안에서는 로컬 값이기 때문
+  - [오답 · 함정: 안쪽 로컬 = 바깥 로컬] 에셋 안의 로컬은 바깥 스테이지에서 R 한 칸일 뿐입니다.
+- **B.** 0.3, because from outside the whole asset counts as R / 0.3. 바깥에서 보면 에셋 전체가 R 한 칸이다 ✅
+  - [정답] 에셋 안의 로컬 값도 바깥에서는 레퍼런스(R) 한 칸으로 취급됩니다. 샷의 배리언트(V)가 R보다 강해 0.3이 이깁니다.
+- **C.** 0.9, the average of the asset and variant opinions / 0.9. 에셋과 배리언트 오피니언의 평균
+  - [오답 · 함정: 값을 섞는다] 컴포지션은 평균을 내지 않습니다. 가장 강한 하나를 고릅니다.
+- **D.** 1.5, because references are applied after variants / 1.5. 레퍼런스가 배리언트 뒤에 적용되기 때문
+  - [오답 · 함정: 나중 적용 = 승리] 적용 순서가 아니라 LIVRPS 강도가 승자를 정합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 에셋 안의 승자는 바깥에서 R 한 칸이 되므로, 바깥의 V가 이깁니다.  
+  
+왜 그런가요?  
+레퍼런스로 가져온 에셋 안에도 자기만의 레이어 스택과 아크가 있습니다. 이때는 안쪽부터 판단합니다. 에셋 안에서 먼저 승자를 정하고, 바깥에서 보면 그 에셋 전체가 'R' 한 칸이 됩니다. 그래서 바깥 프림의 배리언트(V)가 이깁니다.  
+  
+기억 팁: 안쪽 결과는 밖에서 R 한 칸.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 5단계 '고급: 아크 안에 또 아크가 있을 때'
+
+</details>
+
+### 21. QM-10-021 · D2 2.3 · Beginner · 적용 · doc-verified
+
+Requirement: high-resolution lidar point data for each robot should be loaded only when someone needs it. Which arc fits?
+
+> 요구사항: 각 로봇의 고해상도 라이다 포인트 데이터를 누군가 필요할 때만 로드해야 합니다. 어떤 아크가 맞습니까?
+
+- **A.** Sublayer / 서브레이어
+  - [오답 · 함정: 레이어 = 선택적 로드] 서브레이어는 항상 함께 합성됩니다. 필요할 때만 로드하는 기능이 없습니다.
+- **B.** Inherits / 인헤릿
+  - [오답 · 함정: 전파 = 로드] 인헤릿은 클래스 오피니언을 전파합니다. 로드 여부를 고르지 못합니다.
+- **C.** Payload / 페이로드 ✅
+  - [정답] 무거운 디테일을 선택적으로 로드하라는 요구는 페이로드입니다. 스테이지를 열 때 로드 여부를 정할 수 있습니다.
+- **D.** Variant set / 배리언트 세트
+  - [오답 · 함정: 선택 = 로드] 배리언트는 대안 중 하나를 고르는 장치입니다. 로드 제어는 페이로드입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 무거운 디테일을 선택적으로 로드하는 요구에는 페이로드를 씁니다.  
+  
+왜 그런가요?  
+'무거운 디테일을 선택적으로 로드'하라는 요구는 페이로드입니다. 스테이지를 열 때 로드 여부를 정할 수 있습니다.  
+  
+기억 팁: 무겁고 가끔 = 페이로드.  
+  
+다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 2단계 '무거운 디테일을 선택적으로 로드 → 페이로드'
+
+</details>
+
+### 22. QM-10-022 · D2 2.3 · Intermediate · 적용 · doc-verified
+
+All 120 robots of one model must get a new safety color with a single edit, while each robot can still differ elsewhere. Which arc fits best?
+
+> 한 모델의 로봇 120대 모두에 한 번의 수정으로 새 안전 색을 적용해야 하고, 각 로봇은 다른 부분에서 여전히 다를 수 있어야 합니다. 어떤 아크가 가장 알맞습니까?
+
+- **A.** Editing each robot's color one by one / 로봇마다 색을 하나씩 수정
+  - [오답 · 함정: 개별 수정] 120번 고치면 빠뜨리기 쉽습니다. 클래스 프림 하나를 고치는 것이 요구에 맞습니다.
+- **B.** Specializes, as the strongest way to broadcast / 가장 강하게 전파하는 스페셜라이즈
+  - [오답 · 함정: 스페셜라이즈 = 강함] 스페셜라이즈는 가장 약한 아크입니다. 덮어쓸 수 있는 기본값용입니다.
+- **C.** A payload holding the color for each robot / 로봇마다 색을 담은 페이로드
+  - [오답 · 함정: 로드 = 전파] 페이로드는 로드 제어용입니다. 120대에 한 번에 전파하지 않습니다.
+- **D.** Inherits from a shared class prim / 공유 클래스 프림을 인헤릿 ✅
+  - [정답] 모든 같은 종류 프림에 한 번에 수정 사항을 전파하는 요구는 인헤릿(클래스 프림)입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 같은 종류 프림 전체에 한 번에 전파하려면 클래스 프림을 인헤릿합니다.  
+  
+왜 그런가요?  
+'모든 같은 종류 프림에 한 번에 수정 사항 전파'는 인헤릿(클래스 프림)입니다. '기본값은 제공하되 어디서든 덮어쓸 수 있게'는 스페셜라이즈입니다.  
+  
+기억 팁: 한 번에 전파 = 인헤릿.  
+  
+다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 5단계 '일괄 전파는 인헤릿, 덮어쓸 수 있는 기본값은 스페셜라이즈'
+
+</details>
+
+### 23. QM-10-023 · D2 2.4 · Intermediate · 이해 · doc-verified
+
+Why is it a good habit to set defaultPrim in every asset file?
+
+> 모든 에셋 파일에 defaultPrim을 지정하는 것이 좋은 습관인 이유는 무엇입니까?
+
+- **A.** It locks the asset so no one can override it later / 에셋을 잠가 나중에 아무도 덮어쓰지 못한다
+  - [오답 · 함정: defaultPrim = 잠금] defaultPrim은 덮어쓰기를 막지 않습니다.
+- **B.** It makes the asset file load faster on every machine / 모든 PC에서 에셋 파일이 더 빨리 열린다
+  - [오답 · 함정: defaultPrim = 속도] defaultPrim은 레퍼런스 대상을 정할 뿐, 로딩 속도와 관계없습니다.
+- **C.** References can then omit the prim path safely / 레퍼런스가 프림 경로를 생략해도 안전하다 ✅
+  - [정답] 프림 경로를 생략한 레퍼런스는 대상 레이어의 defaultPrim을 씁니다. 지정해 두면 그런 레퍼런스가 실패하지 않습니다.
+- **D.** It is required before the file can be saved at all / 파일을 저장하려면 반드시 있어야 한다
+  - [오답 · 함정: 저장 조건] defaultPrim 없이도 저장할 수 있습니다. 문제는 경로 없는 레퍼런스입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. defaultPrim을 지정하면 프림 경로 없는 레퍼런스도 대상 프림을 찾습니다.  
+  
+왜 그런가요?  
+references = @./robot.usda@</Robot> 처럼 파일과 프림 경로를 지정하며, 프림 경로를 생략하면 대상 레이어의 defaultPrim이 사용됩니다. 그래서 에셋 파일에는 defaultPrim을 지정하는 것이 좋은 습관입니다.  
+  
+기억 팁: 에셋엔 defaultPrim.  
+  
+다시 볼 곳: 레슨 「레퍼런스와 페이로드」 1단계 '레퍼런스: 프림을 지정한 위치로 가져오기'
+
+</details>
+
+### 24. QM-10-024 · D2 2.4 · Intermediate · 분석 · doc-verified
+
+A new policy says every reference must become a payload, including the tiny bolt asset used 3,000 times. What is the issue with this policy?
+
+> 새 정책은 3,000번 쓰이는 작은 볼트 에셋까지 포함해 모든 레퍼런스를 페이로드로 바꾸라고 합니다. 이 정책의 문제는 무엇입니까?
+
+- **A.** Small assets are fine as references; payloads aren't needed / 작은 에셋은 레퍼런스로 충분하다 ✅
+  - [정답] 모든 레퍼런스를 페이로드로 바꿀 필요는 없습니다. 작은 에셋은 레퍼런스로 충분합니다.
+- **B.** None; payloads make every asset lighter in memory / 문제없다. 페이로드는 모든 에셋을 가볍게 한다
+  - [오답 · 함정: 페이로드 = 항상 이득] 로드된 페이로드의 메모리 사용은 레퍼런스와 같습니다. 작은 에셋에는 이득이 없습니다.
+- **C.** Payloads cannot be used more than 1,000 times / 페이로드는 1,000번 넘게 쓸 수 없다
+  - [오답 · 함정: 개수 제한] 그런 개수 제한은 없습니다. 문제는 작은 에셋에 페이로드가 필요한가입니다.
+- **D.** Payloads are stronger than references, so bolts change / 페이로드가 레퍼런스보다 강해 볼트가 바뀐다
+  - [오답 · 함정: P > R] 강도 순서에서 페이로드(P)는 레퍼런스(R)보다 약합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 페이로드는 만능이 아니며, 작은 에셋은 레퍼런스로 충분합니다.  
+  
+왜 그런가요?  
+모든 레퍼런스를 페이로드로 바꿀 필요는 없습니다. 작은 에셋은 레퍼런스로 충분합니다. 또 페이로드는 로딩 제어 수단일 뿐, 이식성 문제나 로드 정책 결정을 대신해 주지 않습니다.  
+  
+기억 팁: 작은 것은 레퍼런스로.  
+  
+다시 볼 곳: 레슨 「레퍼런스와 페이로드」 6단계 '주의: 페이로드는 만능이 아니다'
+
+</details>
+
+### 25. QM-10-025 · D2 2.5 · Beginner · 기억 · doc-verified
+
+Which Python call chooses the layer that receives the opinions you author next?
+
+> 다음에 작성하는 오피니언이 기록될 레이어를 정하는 Python 호출은 무엇입니까?
+
+- **A.** stage.SetDefaultPrim(prim)
+  - [오답 · 함정: 기본 프림 = 편집 대상] defaultPrim은 레퍼런스 시 기본 대상 프림입니다. 편집 대상과 다릅니다.
+- **B.** stage.GetSessionLayer(layer)
+  - [오답 · 함정: Get = 설정] GetSessionLayer()는 세션 레이어를 돌려줄 뿐, 편집 대상을 정하지 않습니다.
+- **C.** layer.SetPermissionToEdit()
+  - [오답 · 함정: 권한 = 편집 대상] 레이어 편집 권한 설정은 어느 레이어에 쓸지를 정하는 것이 아닙니다.
+- **D.** stage.SetEditTarget(layer) ✅
+  - [정답] stage.SetEditTarget(layer)로 내가 쓰는 오피니언이 어느 레이어에 기록될지 정합니다. 잘못 정하면 남의 레이어를 고치게 됩니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 편집 대상(Edit Target)은 stage.SetEditTarget(layer)로 정합니다.  
+  
+왜 그런가요?  
+Python API에서는 stage.SetEditTarget(layer)로 내가 쓰는 오피니언이 어느 레이어에 기록될지 정합니다. 편집 대상을 잘못 지정하면 남의 레이어를 수정하거나, 약한 레이어에 써서 결과가 보이지 않는 문제가 생깁니다.  
+  
+기억 팁: 어디에 쓸지 = SetEditTarget.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 3단계 '편집 대상(Edit Target) 정하기'
+
+</details>
+
+### 26. QM-10-026 · D2 2.5 · Intermediate · 적용 · doc-verified
+
+A layout artist needs to move Robot_01 and plans to open robot_asset.usda, owned by the asset team, to change its position. What should they do instead?
+
+> 레이아웃 아티스트가 Robot_01을 옮기려고 에셋팀 소유의 robot_asset.usda를 열어 위치를 바꾸려 합니다. 대신 무엇을 해야 합니까?
+
+- **A.** Edit robot_asset.usda carefully and notify the asset team / robot_asset.usda를 조심해서 고치고 에셋팀에 알린다
+  - [오답 · 함정: 알리면 괜찮다] 알려도 남의 원본을 직접 고치는 것은 그대로입니다. 모든 씬에 영향이 갑니다.
+- **B.** Write over "Robot_01" with the new position in layout.usda / layout.usda에 새 위치의 over "Robot_01"을 쓴다 ✅
+  - [정답] 남의 원본을 고치지 않고 자기 레이어에 필요한 부분만 작성하는 것이 비파괴 협업입니다.
+- **C.** Copy robot_asset.usda, move the robot, and use the copy / robot_asset.usda를 복사해 로봇을 옮기고 사본을 쓴다
+  - [오답 · 함정: 사본이 안전] 사본은 원본 업데이트를 따라가지 못합니다. 에셋팀의 개선이 반영되지 않습니다.
+- **D.** Ask the asset team to add a position variant for each shot / 에셋팀에 샷마다 위치 배리언트를 추가해 달라고 한다
+  - [오답 · 함정: 위치 = 배리언트] 샷마다 다른 위치는 레이아웃 레이어의 오버라이드로 충분합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 에셋 파일을 고치는 대신 자기 레이어에 희소 오버라이드를 작성합니다.  
+  
+왜 그런가요?  
+레이아웃 팀이 로봇 위치를 바꿀 때 에셋 파일을 열어 수정하는 대신, layout.usda에 over "Robot_01" { 위치 } 처럼 필요한 부분만 작성합니다. 이것이 남의 원본을 고치지 않는 비파괴 협업입니다.  
+  
+기억 팁: 남의 파일 대신 내 레이어.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 2단계 '희소(sparse) 오버라이드'
+
+</details>
+
+### 27. QM-10-027 · D2 2.6 · Intermediate · 적용 · doc-verified
+
+In the gripper set, the 'suction' variant defines /Robot/Cup and the 'finger' variant defines /Robot/FingerL. After SetVariantSelection('finger'), which prims does Traverse() return?
+
+> gripper 세트에서 'suction' 배리언트는 /Robot/Cup을, 'finger' 배리언트는 /Robot/FingerL을 정의합니다. SetVariantSelection('finger') 뒤에 Traverse()는 어떤 프림을 돌려줍니까?
+
+- **A.** /Robot and /Robot/FingerL / /Robot과 /Robot/FingerL ✅
+  - [정답] 선택을 바꾸면 자식 프림 구성도 바뀝니다. 선택되지 않은 배리언트의 프림은 보이지 않습니다.
+- **B.** /Robot, /Robot/Cup and /Robot/FingerL / /Robot, /Robot/Cup, /Robot/FingerL 모두
+  - [오답 · 함정: 모든 배리언트가 보인다] 선택되지 않은 suction 배리언트의 Cup은 합성되지 않습니다.
+- **C.** /Robot and /Robot/Cup / /Robot과 /Robot/Cup
+  - [오답 · 함정: 처음 선택이 남는다] 선택을 finger로 바꿨으므로 Cup 대신 FingerL이 나타납니다.
+- **D.** Only /Robot, since variant prims are hidden / /Robot만. 배리언트 프림은 숨겨지기 때문
+  - [오답 · 함정: 배리언트 프림은 순회 안 됨] 선택된 배리언트의 프림은 일반 프림처럼 Traverse()에 나옵니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 배리언트 선택을 바꾸면 선택된 배리언트의 자식 프림만 나타납니다.  
+  
+왜 그런가요?  
+gripper 세트의 'suction' 배리언트에 /Robot/Cup이, 'finger' 배리언트에 /Robot/FingerL이 있다면, 'finger'로 바꾼 뒤에는 /Robot과 /Robot/FingerL이 Traverse()에 나타납니다. 선택되지 않은 배리언트의 프림은 보이지 않습니다.  
+  
+기억 팁: 선택한 것만 존재.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 5단계 '선택을 바꾸면 자식 프림 구성도 바뀐다'
+
+</details>
+
+### 28. QM-10-028 · D2 2.6 · Advanced · 분석 · doc-verified
+
+An asset ships a 'battery' variant set with no default selection. Several shots forget to select one, and their robots appear without any battery. What is the best fix at the source?
+
+> 어떤 에셋이 기본 선택 없이 'battery' 배리언트 세트를 배포했습니다. 여러 샷이 선택을 빠뜨려 로봇이 배터리 없이 나타납니다. 원천에서 할 수 있는 가장 좋은 해결책은 무엇입니까?
+
+- **A.** Flatten the asset so the variant set disappears / 배리언트 세트가 사라지도록 에셋을 평탄화한다
+  - [오답 · 함정: 평탄화로 해결] 평탄화하면 대안을 고를 수 없게 됩니다. 기본 선택이 올바른 해결입니다.
+- **B.** Rely on USD to apply the first variant automatically / USD가 첫 번째 배리언트를 자동 적용하도록 둔다
+  - [오답 · 함정: 첫 배리언트 자동 선택] 첫 번째 배리언트가 자동으로 골라지는 일은 없습니다.
+- **C.** Copy the battery into every variant and outside too / 배터리를 모든 배리언트와 바깥에도 복사한다
+  - [오답 · 함정: 중복으로 해결] 중복은 공통 부분 수정 시 모든 곳을 고쳐야 하는 문제를 만듭니다.
+- **D.** Author a default selection in the asset file / 에셋 파일에 기본 선택을 작성한다 ✅
+  - [정답] 선택이 없으면 어떤 배리언트도 적용되지 않습니다. 에셋에서 기본 선택을 정해 두면 샷이 빠뜨려도 안전합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 에셋 파일에 기본 배리언트 선택을 정해 두는 것이 안전합니다.  
+  
+왜 그런가요?  
+배리언트 세트를 만들어 두기만 하고 어느 레이어에도 선택을 적지 않으면, 그 세트의 어떤 배리언트도 적용되지 않습니다. 첫 번째 배리언트가 자동으로 고르는 일도 없습니다. 그래서 에셋 파일에서 기본 선택을 정해 두는 것이 안전합니다.  
+  
+기억 팁: 기본 선택은 에셋에서.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 3단계 '선택이 없으면 아무 배리언트도 적용되지 않는다'
+
+</details>
+
+### 29. QM-10-029 · D2 2.7 · Advanced · 분석 · doc-verified
+
+You animated a door by authoring time samples on its angle. A validation script reads the angle at Usd.TimeCode.Default() and reports that nothing was authored. What is the likely cause?
+
+> 문의 각도에 타임 샘플을 작성해 애니메이션을 만들었습니다. 검증 스크립트가 Usd.TimeCode.Default()로 각도를 읽고 아무것도 작성되지 않았다고 보고합니다. 원인은 무엇일 가능성이 큽니까?
+
+- **A.** A stronger layer must have deleted all of the samples / 더 강한 레이어가 샘플을 모두 지웠을 것이다
+  - [오답 · 함정: 강한 레이어가 지움] 강한 레이어는 값을 가릴 수는 있지만, 여기서는 질의 시간부터 확인하는 것이 먼저입니다.
+- **B.** Time samples are lost whenever a layer is saved to disk / 레이어를 저장할 때마다 타임 샘플이 사라진다
+  - [오답 · 함정: 저장 시 손실] 타임 샘플은 저장해도 남습니다. 저장 여부가 아니라 질의 시간을 확인합니다.
+- **C.** Door angles must be stored as metadata to be validated / 검증하려면 문 각도를 메타데이터로 저장해야 한다
+  - [오답 · 함정: 메타데이터로 이동] 메타데이터는 타임 샘플을 가질 수 없습니다. 어트리뷰트가 맞습니다.
+- **D.** Samples exist, but the script queries Default time / 샘플로 썼는데 Default 시간으로 조회한다 ✅
+  - [정답] 질의 시간을 확인해야 합니다. 타임 샘플로 썼는데 Default 시간으로 조회하면 기본값이 없어 값이 없게 나옵니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 타임 샘플로 작성한 값을 Default 시간으로 조회하고 있지 않은지 확인합니다.  
+  
+왜 그런가요?  
+보이지 않는 오피니언 진단에서는 질의 시간도 봅니다. 타임 샘플로 썼는데 Default 시간으로 조회하거나, 더 강한 기본값이 가리고 있지 않은지 확인합니다.  
+  
+기억 팁: 언제를 묻는지 확인.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 5단계 '질의 시간과 경로/활성 상태'
+
+</details>
+
+### 30. QM-10-030 · D3 3.1 · Intermediate · 적용 · doc-verified
+
+The calibration team and the motion team both author properties on /Cell/Arm_02 in their own sublayers. How should they avoid clashing property names?
+
+> 보정팀과 모션팀이 각자 서브레이어에서 /Cell/Arm_02의 프로퍼티를 작성합니다. 프로퍼티 이름이 겹치지 않게 하려면 어떻게 해야 합니까?
+
+- **A.** Let the stronger layer silently win every clash later on / 나중에 생기는 충돌은 강한 레이어가 조용히 이기게 둔다
+  - [오답 · 함정: 강도로 해결] 강도 규칙은 하나를 고를 뿐 의도를 지키지 않습니다. 이름 충돌을 미리 막아야 합니다.
+- **B.** Agree on name prefixes such as calib: and motion: / calib:, motion: 같은 이름 접두사를 합의한다 ✅
+  - [정답] 같은 프림을 두 팀이 쓸 때는 팀별 서브레이어를 두고, 어느 팀이 어떤 프로퍼티를 쓰는지 네임스페이스를 붙여 미리 합의합니다.
+- **C.** Give each team its own private copy of the arm asset file / 팀마다 팔 에셋 파일의 개인 사본을 준다
+  - [오답 · 함정: 사본으로 분리] 사본은 원본 업데이트를 따라가지 못합니다. 레이어와 네임스페이스가 해결책입니다.
+- **D.** Merge both sublayers into one file before every review / 리뷰 전마다 두 서브레이어를 파일 하나로 합친다
+  - [오답 · 함정: 합치면 해결] 합쳐도 같은 이름의 프로퍼티 충돌은 그대로 남고 책임 구분만 사라집니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 같은 프림을 여러 팀이 쓰면 팀별 서브레이어와 프로퍼티 네임스페이스를 합의합니다.  
+  
+왜 그런가요?  
+물리 설정팀과 센서팀처럼 두 팀이 같은 프림에 값을 적어야 할 때도 원칙은 같습니다. 팀마다 서브레이어를 하나씩 두고, 어느 팀이 어떤 프로퍼티를 쓰는지 이름 앞에 네임스페이스(예: physics:..., sensor:...)를 붙여 미리 합의합니다.  
+  
+기억 팁: 팀 = 레이어, 이름 = 접두사.  
+  
+다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 4단계 '같은 프림을 두 팀이 함께 쓸 때'
+
+</details>
+
+### 31. QM-10-031 · D3 3.2 · Beginner · 기억 · doc-verified
+
+On a workflow diagram, what belongs on the label of an arrow between two steps?
+
+> 워크플로 다이어그램에서 두 단계 사이 화살표의 라벨에는 무엇을 적습니까?
+
+- **A.** What moves: geometry, materials, joints, units / 이동하는 것: 형상, 재질, 조인트, 단위 ✅
+  - [정답] 화살표 라벨에는 무엇이 이동하는가(형상, 재질, 조인트, 단위)를 적습니다.
+- **B.** The name of the person who drew the diagram / 이 다이어그램을 직접 그린 사람의 이름
+  - [오답 · 함정: 작성자 표시] 작성자 이름은 단계 사이에 무엇이 넘어가는지 알려 주지 않습니다.
+- **C.** The total file size of the whole project so far / 지금까지 쌓인 프로젝트 전체의 파일 크기 합계
+  - [오답 · 함정: 용량 표시] 파일 크기는 어떤 데이터가 살아남아야 하는지 알려 주지 않습니다.
+- **D.** The renderer each team personally likes to use / 각 팀이 개인적으로 즐겨 쓰는 렌더러 이름
+  - [오답 · 함정: 취향 표시] 렌더러 취향은 데이터 흐름 정보가 아닙니다. 다이어그램에는 어떤 단계가 무엇을 주고받는지가 들어가야 합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 화살표 라벨에는 단계 사이에 이동하는 데이터 종류를 적습니다.  
+  
+왜 그런가요?  
+검사(Check)는 에셋 검증, 단위·축 확인, 리뷰 승인입니다. 화살표 라벨에는 무엇이 이동하는가(형상, 재질, 조인트, 단위)를 적습니다.  
+  
+기억 팁: 화살표 = 넘어가는 것.  
+  
+다시 볼 곳: 레슨 「워크플로 다이어그램」 2단계 '검사와 화살표 라벨'
+
+</details>
+
+### 32. QM-10-032 · D3 3.3 · Beginner · 이해 · doc-verified
+
+Why are an asset's prim paths described as its 'interface'?
+
+> 에셋의 프림 경로를 '인터페이스'라고 부르는 이유는 무엇입니까?
+
+- **A.** They define how fast the asset loads in each tool / 각 툴에서 에셋이 얼마나 빨리 열리는지 정하기 때문
+  - [오답 · 함정: 경로 = 속도] 프림 경로는 로딩 속도와 관계없습니다. 경로는 다른 레이어와 툴이 같은 프림을 찾아가는 주소 역할을 합니다.
+- **B.** Other teams' overrides and targets depend on them / 다른 팀의 오버라이드와 타깃이 그 경로에 기대기 때문 ✅
+  - [정답] 에셋의 프림 경로는 다른 팀이 의존하는 인터페이스입니다. 경로가 바뀌면 그 경로에 작성된 오버라이드가 갈 곳을 잃습니다.
+- **C.** They are shown to users as buttons in every viewer / 모든 뷰어에서 사용자에게 버튼으로 보이기 때문
+  - [오답 · 함정: 인터페이스 = 화면] 여기서 인터페이스는 화면이 아니라 팀 간 약속을 뜻합니다.
+- **D.** They are encrypted so only the asset team can read them / 에셋팀만 읽을 수 있도록 암호화되어 있기 때문
+  - [오답 · 함정: 경로 = 보안] 프림 경로는 암호화되지 않습니다. 누구나 그 경로로 오버라이드를 작성합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 프림 경로는 다른 팀이 의존하는 인터페이스이므로 안정적으로 유지해야 합니다.  
+  
+왜 그런가요?  
+에셋의 프림 경로는 다른 팀이 의존하는 '인터페이스'입니다. 레이아웃 팀이 over "Robot" { over "Gripper" {...} } 처럼 오버라이드를 작성했다면, 에셋에서 Gripper의 이름만 바꿔도 그 오버라이드는 더 이상 아무 프림에도 적용되지 않습니다.  
+  
+기억 팁: 경로 = 팀 간 약속.  
+  
+다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 1단계 '프림 경로는 인터페이스다'
+
+</details>
+
+### 33. QM-10-033 · D3 3.3 · Intermediate · 적용 · doc-verified
+
+A gripper asset gets a new release every month. Which naming choice keeps its scene path stable across releases?
+
+> 그리퍼 에셋이 매달 새 릴리스를 냅니다. 릴리스가 바뀌어도 씬 경로를 안정적으로 유지하는 이름 선택은 무엇입니까?
+
+- **A.** Name the prim Gripper_v2_0 so the release is visible / 릴리스가 보이도록 프림 이름을 Gripper_v2_0으로 짓는다
+  - [오답 · 함정: 이름에 버전] 버전업마다 경로가 바뀌어 다른 팀의 오버라이드가 깨집니다.
+- **B.** Name the prim Gripper; record v2.0 in assetInfo / 프림 이름은 Gripper로, v2.0은 assetInfo에 기록 ✅
+  - [정답] 버전 번호를 프림 이름에 넣으면 버전업마다 경로가 바뀝니다. 버전은 릴리스 식별자로 따로 기록합니다.
+- **C.** Rename the prim each month to match the new file name / 매달 새 파일 이름에 맞춰 프림 이름을 바꾼다
+  - [오답 · 함정: 파일명 = 프림명] 프림 이름을 계속 바꾸면 경로 기반 오버라이드와 타깃이 깨집니다.
+- **D.** Put the release date in the prim name, like Gripper_1203 / Gripper_1203처럼 프림 이름에 릴리스 날짜를 넣는다
+  - [오답 · 함정: 날짜로 구분] 날짜도 버전 정보라 매번 경로가 바뀌는 같은 문제가 생깁니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 프림 이름은 고정하고 버전은 assetInfo 같은 릴리스 식별자로 기록합니다.  
+  
+왜 그런가요?  
+버전 번호를 프림 이름에 넣으면(Robot_v3) 버전업마다 경로가 바뀌므로 피해야 합니다. 버전은 릴리스 식별자로 따로 기록합니다. 릴리스 식별자는 assetInfo나 버전 관리 시스템에 둡니다.  
+  
+기억 팁: 이름은 고정, 버전은 assetInfo.  
+  
+다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 5단계 '버전 번호는 이름에 넣지 않는다'
+
+</details>
+
+### 34. QM-10-034 · D3 3.4 · Advanced · 분석 · doc-verified
+
+A shot referenced robot/latest/robot.usd during last month's customer review. Today the team must reproduce exactly what the customer saw. What is the problem, and what practice would have prevented it?
+
+> 지난달 고객 리뷰 때 샷이 robot/latest/robot.usd를 레퍼런스했습니다. 오늘 팀은 고객이 본 장면을 그대로 재현해야 합니다. 무엇이 문제이며, 어떤 습관이 이를 막았을까요?
+
+- **A.** latest now points elsewhere; pin versions at review time / latest가 바뀌었다. 버전을 고정했어야 한다 ✅
+  - [정답] 유동 경로만 쓰면 시간이 지나 내용이 바뀌므로 과거 장면을 재현할 수 없습니다. 리뷰나 납품 시점에는 고정 경로와 버전 목록을 남깁니다.
+- **B.** No problem; latest always keeps last month's content / 문제없다. latest는 지난달 내용을 언제나 그대로 유지한다
+  - [오답 · 함정: latest = 고정] latest는 새 승인본이 나오면 다른 내용을 가리킵니다.
+- **C.** Re-export the robot today and call it last month's version / 오늘 로봇을 다시 내보내고 지난달 버전이라고 부른다
+  - [오답 · 함정: 다시 만들면 같다] 오늘 내보낸 것은 오늘 내용입니다. 지난달 장면이 아닙니다.
+- **D.** Open the shot in another viewer to get the old robot back / 다른 뷰어에서 샷을 열면 예전 로봇이 다시 돌아온다
+  - [오답 · 함정: 뷰어 탓] 뷰어를 바꿔도 같은 경로의 같은 최신 파일이 열립니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 과거 장면을 재현하려면 리뷰 시점에 고정 경로와 정확한 버전을 기록해야 합니다.  
+  
+왜 그런가요?  
+'지난주 고객 리뷰 때 본 장면을 그대로 다시 열고 싶다'면 robot/v1.4.0/robot.usd 처럼 고정(pinned)된 경로나 식별자를 씁니다. 유동 경로만 쓰면 시간이 지나 내용이 바뀌므로 과거 장면을 재현할 수 없습니다.  
+  
+기억 팁: 리뷰 날 = 버전 고정의 날.  
+  
+다시 볼 곳: 레슨 「버전 관리와 재현성」 2단계 '재현: 고정(pinned) 경로'
+
+</details>
+
+### 35. QM-10-035 · D3 3.5 · Beginner · 기억 · doc-verified
+
+Besides defining a new prim type, how else can a custom schema be used on existing prims?
+
+> 새 프림 타입을 정의하는 것 말고, 커스텀 스키마를 기존 프림에 어떻게 쓸 수 있습니까?
+
+- **A.** Applied as an API schema / API 스키마로 적용한다 ✅
+  - [정답] 커스텀 스키마는 프로퍼티 이름·타입·폴백 값을 정의하며, API 스키마 형태로 기존 프림에 적용할 수도 있습니다.
+- **B.** Copied into each prim's customData / 각 프림의 customData에 복사한다
+  - [오답 · 함정: customData = 스키마] customData에 복사하면 타입과 폴백이 정의되지 않습니다.
+- **C.** Stored as a sublayer of the prim / 프림의 서브레이어로 저장한다
+  - [오답 · 함정: 프림에 서브레이어] 서브레이어는 레이어에 붙습니다. 스키마 적용 방법이 아닙니다.
+- **D.** Written as the prim's file name / 프림의 파일 이름으로 적는다
+  - [오답 · 함정: 이름 = 스키마] 파일 이름은 스키마를 적용하지 않습니다. 스키마는 프림의 타입 이름이나 apiSchemas 메타데이터로 지정됩니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 커스텀 스키마는 API 스키마 형태로 기존 프림에 적용할 수 있습니다.  
+  
+왜 그런가요?  
+여러 소비자가 같은 의미로 데이터를 읽어야 한다면 커스텀 스키마를 고려합니다. 프로퍼티 이름·타입·폴백 값이 정의되고, API 스키마 형태로 기존 프림에 적용할 수도 있습니다.  
+  
+기억 팁: 새 타입 또는 API로 붙이기.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 3단계 '커스텀 스키마: 여러 소비자가 같은 의미로'
+
+</details>
+
+### 36. QM-10-036 · D3 3.5 · Intermediate · 적용 · doc-verified
+
+One in-house planner needs a value for a robot's maximum reach. Which property name follows the advice for a tool-specific custom property?
+
+> 사내 계획 툴 하나가 로봇 최대 도달 거리 값을 필요로 합니다. 툴 전용 커스텀 프로퍼티 권장 방식에 맞는 프로퍼티 이름은 무엇입니까?
+
+- **A.** physics:maxReach
+  - [오답 · 함정: 표준 접두사 빌리기] physics:는 UsdPhysics가 쓰는 네임스페이스입니다. 자체 데이터에는 자체 접두사를 씁니다.
+- **B.** maxReach
+  - [오답 · 함정: 접두사 불필요] 네임스페이스가 없으면 다른 툴이나 표준 프로퍼티와 이름이 겹칠 수 있습니다.
+- **C.** sss:maxReachM ✅
+  - [정답] 툴 한 곳에서만 쓰는 데이터는 네임스페이스를 붙인 커스텀 프로퍼티와 문서화로 충분할 수 있습니다.
+- **D.** sss max reach
+  - [오답 · 함정: 공백 허용] 프로퍼티 이름에는 공백을 쓸 수 없습니다. 이름 공간은 콜론(:)으로 구분하고 단어는 밑줄이나 대소문자로 잇습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 툴 전용 데이터는 자체 네임스페이스를 붙인 커스텀 프로퍼티로 작성합니다.  
+  
+왜 그런가요?  
+특정 툴 한 곳에서만 쓰는 데이터라면, 네임스페이스를 붙인 커스텀 프로퍼티(예: sss:maxPayloadKg)와 문서화로 충분할 수 있습니다. 빠르고 가볍지만, 타입·기본값·검증 규칙이 강제되지 않습니다.  
+  
+기억 팁: 자체 데이터 = 자체 접두사.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 2단계 '커스텀 프로퍼티: 빠르고 가볍다'
+
+</details>
+
+### 37. QM-10-037 · D3 3.6 · Beginner · 이해 · doc-verified
+
+In a multi-team USD pipeline, where do most problems tend to appear?
+
+> 여러 팀이 일하는 USD 파이프라인에서 문제는 주로 어디서 생깁니까?
+
+- **A.** At handoffs, when work passes between teams / 작업이 팀 사이로 넘어가는 핸드오프 ✅
+  - [정답] 핸드오프는 한 팀의 결과물이 다음 팀으로 넘어가는 순간이며, 여기서 문제가 가장 많이 생깁니다.
+- **B.** Inside a single artist's private scratch files / 한 아티스트가 혼자 쓰는 개인 연습 파일 안
+  - [오답 · 함정: 개인 파일이 원인] 개인 파일은 다른 팀에 영향을 주지 않습니다. 문제는 넘겨줄 때 생깁니다.
+- **C.** Only when the final USDZ is opened by a customer / 최종 USDZ 파일을 고객이 처음 열 때만
+  - [오답 · 함정: 마지막에만 문제] 문제는 마지막이 아니라 각 핸드오프에서 이미 생깁니다.
+- **D.** In the operating system's file explorer window / 운영체제에 딸린 파일 탐색기 창 안
+  - [오답 · 함정: OS 문제] 파일 탐색기는 USD 데이터의 문제와 관계없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 문제는 결과물이 팀 사이로 넘어가는 핸드오프에서 가장 많이 생깁니다.  
+  
+왜 그런가요?  
+핸드오프(handoff)는 한 팀의 결과물이 다음 팀으로 넘어가는 순간입니다. 여기서 문제가 가장 많이 생깁니다. 좋은 핸드오프에는 무엇을 넘기는지, 무엇을 보장하는지, 어떤 검사를 통과했는지가 명시되어야 합니다.  
+  
+기억 팁: 넘겨줄 때가 위험하다.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 1단계 '핸드오프란'
+
+</details>
+
+### 38. QM-10-038 · D3 3.6 · Intermediate · 분석 · doc-verified
+
+A shot relies on a custom schema plugin and a specific renderer. The receiving studio has neither installed. Which kind of dependency was missing from the handoff notes?
+
+> 어떤 샷이 커스텀 스키마 플러그인과 특정 렌더러에 기댑니다. 받는 스튜디오에는 둘 다 설치되어 있지 않습니다. 핸드오프 기록에서 빠진 의존성은 어떤 종류입니까?
+
+- **A.** Application assumptions / 애플리케이션 가정 ✅
+  - [정답] 애플리케이션 가정은 단위, 축, 필요한 스키마/플러그인, 렌더러입니다. 받는 쪽 환경에 필요한 것을 명시해야 합니다.
+- **B.** Layer dependencies only / 레이어 의존성 항목만
+  - [오답 · 함정: 모든 의존성은 파일] 레이어 의존성은 서브레이어, 레퍼런스, 페이로드로 연결된 파일입니다. 플러그인과 렌더러는 아닙니다.
+- **C.** Asset dependencies only / 에셋 의존성 항목만
+  - [오답 · 함정: 플러그인 = 에셋 파일] 에셋 의존성은 텍스처, 셰이더 파일입니다. 설치해야 하는 플러그인은 애플리케이션 가정입니다.
+- **D.** Version dependencies only / 버전 의존성 항목만
+  - [오답 · 함정: 모두 버전 문제] 버전 의존성은 어떤 릴리스를 기준으로 했는가입니다. 설치 환경과 다릅니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 필요한 스키마·플러그인·렌더러는 애플리케이션 가정 의존성입니다.  
+  
+왜 그런가요?  
+의존성은 네 종류입니다. 레이어 의존성, 에셋 의존성, 버전 의존성, 그리고 애플리케이션 가정은 단위(metersPerUnit), 축(upAxis), 필요한 스키마/플러그인, 렌더러입니다.  
+  
+기억 팁: 설치해야 하는 것 = 애플리케이션 가정.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 2단계 '의존성의 네 종류'
+
+</details>
+
+### 39. QM-10-039 · D3 3.7 · Intermediate · 이해 · doc-verified
+
+Which items belong to the 'public structure' section of an asset guideline?
+
+> 에셋 가이드라인의 '공개 구조' 항목에 속하는 것은 무엇입니까?
+
+- **A.** Polygon limits and allowed size ranges for the asset / 에셋마다 정한 폴리곤 한도와 허용 크기 범위
+  - [오답 · 함정: 허용 오차 = 공개 구조] 폴리곤 수와 크기 범위는 허용 오차(tolerance) 항목입니다.
+- **B.** defaultPrim, root kind, stable public paths / defaultPrim, 루트 kind, 공개 경로 ✅
+  - [정답] 공개 구조는 defaultPrim, 루트 프림의 kind, 안정적인 공개 경로, 명명 규칙입니다.
+- **C.** Relative paths and how textures are bundled in / 상대 경로 규칙과 텍스처를 함께 동봉하는 방식
+  - [오답 · 함정: 의존성 = 공개 구조] 이것은 의존성 항목입니다. 공개 구조와는 별개로 계약서의 다른 칸에 적어 두는 내용입니다.
+- **D.** The renderer each artist prefers during reviews / 리뷰 때마다 각 아티스트가 선호하는 렌더러
+  - [오답 · 함정: 취향 = 구조] 개인 취향은 계약 항목이 아닙니다. 계약에는 사용하는 쪽이 의존해도 되는 구조와 규칙만 적습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 공개 구조는 다른 팀이 기대는 defaultPrim, kind, 공개 경로, 명명 규칙입니다.  
+  
+왜 그런가요?  
+단위와 축은 metersPerUnit, upAxis를 명시합니다. 공개 구조는 defaultPrim, 루트 프림의 kind(component 등), 안정적인 공개 경로, 명명 규칙입니다.  
+  
+기억 팁: 공개 구조 = 밖에서 보는 모양.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 1단계 '계약 항목 1: 단위·축과 공개 구조'
+
+</details>
+
+### 40. QM-10-040 · D3 3.7 · Intermediate · 적용 · doc-verified
+
+A studio wants every incoming asset checked against its guideline, not just the ones someone remembers to inspect. What should the intake process use?
+
+> 한 스튜디오가 누군가 기억해서 확인하는 에셋만이 아니라, 들어오는 모든 에셋을 가이드라인에 맞춰 검사하고 싶어 합니다. 접수 절차에는 무엇을 써야 합니까?
+
+- **A.** A visual check on the author's own workstation only / 작성자 PC에서만 눈으로 한 번 확인한다
+  - [오답 · 함정: 작성자 PC면 충분] 작성자 PC에서 잘 열리는 것은 이식성의 증거가 아닙니다.
+- **B.** Automated checks like usdchecker, run in a clean setup / 깨끗한 환경에서 usdchecker 등 자동 검사 ✅
+  - [정답] 계약은 검증되어야 의미가 있습니다. usdchecker나 UsdValidation 같은 자동 검사로 위반을 찾고, 깨끗한 환경에서 열어 봅니다.
+- **C.** Trust from suppliers who have delivered before / 이전에 납품한 적 있는 협력사라면 믿고 받는다
+  - [오답 · 함정: 신뢰 = 검증] 이전 실적이 이번 납품의 규칙 준수를 보장하지 않습니다.
+- **D.** Converting every file to .usdz before anyone opens it / 누가 열기 전에 모든 파일을 먼저 .usdz로 바꾼다
+  - [오답 · 함정: 패키징 = 검증] 패키징은 검사가 아닙니다. 규칙 위반은 그대로 남습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 가이드라인은 usdchecker 같은 자동 검사와 깨끗한 환경 확인으로 지켜집니다.  
+  
+왜 그런가요?  
+계약은 검증되어야 의미가 있습니다. usdchecker(또는 최신 UsdValidation 프레임워크) 같은 자동 검사로 규칙 위반을 찾고, 반드시 깨끗한 환경에서 열어 봐야 합니다.  
+  
+기억 팁: 계약 = 자동 검사로 지킨다.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 4단계 '계약은 검증되어야 의미가 있다'
+
+</details>
+
+### 41. QM-10-041 · D3 3.8 · Intermediate · 분석 · doc-verified
+
+Teams keep overwriting each other's work and redoing it, but scene loading is fast. Which kind of fix matches this measured bottleneck?
+
+> 팀들이 서로의 작업을 계속 덮어써 다시 하고 있지만, 씬 로딩은 빠릅니다. 측정된 이 병목에 맞는 해결책은 무엇입니까?
+
+- **A.** Instancing for every shelf to save scene memory / 씬 메모리를 아끼도록 모든 선반에 인스턴싱
+  - [오답 · 함정: 메모리 기능으로 해결] 메모리 문제가 아니라 협업 방식의 문제입니다.
+- **B.** Payloads with LoadNone for every robot in the scene / 씬의 모든 로봇에 페이로드와 LoadNone 적용
+  - [오답 · 함정: 로딩 기능으로 해결] 로딩은 이미 빠르다고 했습니다. 덮어쓰기는 로딩 기능으로 풀리지 않습니다.
+- **C.** Ownership, layer separation and edit-target rules / 소유권 정의, 레이어 분리, 편집 대상 규칙 ✅
+  - [정답] 여러 팀이 서로의 작업을 덮어써서 재작업이 생기면 소유권 정의, 레이어 분리, 편집 대상 규칙으로 풉니다.
+- **D.** A faster renderer so artists can preview sooner / 아티스트가 더 빨리 미리보도록 더 빠른 렌더러
+  - [오답 · 함정: 렌더 속도로 해결] 렌더 속도는 서로 덮어쓰는 문제와 관계없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 덮어쓰기와 재작업에는 소유권, 레이어 분리, 편집 대상 규칙이 맞습니다.  
+  
+왜 그런가요?  
+먼저 병목을 측정하고 맞는 기능을 고릅니다. 여러 팀이 서로의 작업을 덮어써서 재작업이 생기면 소유권 정의, 레이어 분리, 편집 대상 규칙으로 풉니다.  
+  
+기억 팁: 덮어쓰기 = 소유권과 레이어 문제.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 4단계 '덮어쓰기와 승인 지연 → 사람과 절차'
+
+</details>
+
+### 42. QM-10-042 · D3 3.8 · Advanced · 분석 · doc-verified
+
+A scene needs two million simple bolts scattered across conveyor frames. Memory is the measured bottleneck. Which feature fits best?
+
+> 씬에 컨베이어 프레임 곳곳에 흩어진 단순한 볼트 200만 개가 필요합니다. 측정된 병목은 메모리입니다. 어떤 기능이 가장 알맞습니까?
+
+- **A.** Two million separate references, one per bolt / 볼트마다 하나씩, 별도 레퍼런스 200만 개
+  - [오답 · 함정: 레퍼런스 = 공유] 레퍼런스를 200만 개 두면 프림 수가 그대로 남아 메모리가 줄지 않습니다.
+- **B.** A PointInstancer storing positions in arrays / 위치를 배열로 저장하는 PointInstancer ✅
+  - [정답] 같은 물체가 수천 개면 인스턴싱을 쓰고, 매우 많은 단순 복제는 PointInstancer가 알맞습니다.
+- **C.** A variant set with two million bolt variants / 볼트 배리언트 200만 개를 가진 배리언트 세트
+  - [오답 · 함정: 배리언트 = 복제] 배리언트는 대안 중 하나를 고르는 장치입니다.
+- **D.** A new review process for approving bolt layouts / 볼트 배치를 승인하는 새 리뷰 절차
+  - [오답 · 함정: 프로세스로 해결] 측정된 병목은 메모리입니다. 승인 절차와 관계없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 매우 많은 단순 복제에는 PointInstancer가 알맞습니다.  
+  
+왜 그런가요?  
+같은 물체가 수천 개 반복되어 메모리·씬 그래프가 비대하면 인스턴싱(instanceable 레퍼런스)을 씁니다. 매우 많은 단순 복제는 PointInstancer가 알맞습니다.  
+  
+기억 팁: 아주 많고 단순 = PointInstancer.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 3단계 '같은 물체 수천 개 → 인스턴싱'
+
+</details>
+
+### 43. QM-10-043 · D4 4.1 · Beginner · 이해 · doc-verified
+
+Several engineers edit the same robot cell at the same time. Which OpenUSD outcome speaks most directly to them?
+
+> 엔지니어 여러 명이 같은 로봇 셀을 동시에 편집합니다. 이들에게 가장 직접적인 OpenUSD 결과는 무엇입니까?
+
+- **A.** A longer list of USD features for the next proposal / 다음 제안서에 넣을 더 긴 USD 기능 목록
+  - [오답 · 함정: 기능 = 가치] 가치는 기능 목록이 아니라 결과로 설명합니다. 기능이 길어져도 의사 결정자가 얻는 효과는 드러나지 않습니다.
+- **B.** Less dependence on one vendor across the company / 회사 전체에서 특정 벤더 의존 감소
+  - [오답 · 함정: 모든 결과는 같다] 벤더 종속 감소는 관리자에게 맞는 결과입니다.
+- **C.** Memory savings for repeated equipment in simulation / 시뮬레이션 속 반복 설비의 메모리 절감
+  - [오답 · 함정: 시뮬레이션 결과] 반복 설비의 메모리 절감은 시뮬레이션 담당에게 맞는 결과입니다.
+- **D.** Fewer overwrite conflicts during parallel work / 동시 작업 시 덮어쓰기 충돌 감소 ✅
+  - [정답] 레이어 기반 비파괴 편집은 여러 엔지니어가 동시에 작업해도 덮어쓰기 충돌이 줄어드는 결과로 엔지니어에게 설명합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 동시에 편집하는 엔지니어에게는 덮어쓰기 충돌 감소로 설명합니다.  
+  
+왜 그런가요?  
+레이어 기반 비파괴 편집은 여러 엔지니어가 동시에 작업해도 덮어쓰기 충돌이 줄어드는 결과(엔지니어)로 말합니다.  
+  
+기억 팁: 엔지니어 = 충돌 감소.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 2단계 '엔지니어와 시뮬레이션 담당'
+
+</details>
+
+### 44. QM-10-044 · D4 4.1 · Intermediate · 적용 · doc-verified
+
+A pipeline lead spends weeks maintaining converters between five tools. How should OpenUSD's value be framed for this person?
+
+> 파이프라인 리드가 툴 다섯 개 사이의 변환기를 관리하느라 몇 주를 씁니다. 이 사람에게 OpenUSD의 가치를 어떻게 설명해야 합니까?
+
+- **A.** Fewer conversion steps and less rework between tools / 툴 사이 변환 단계와 재작업 감소 ✅
+  - [정답] 공통 씬 기술은 툴 간 변환 단계와 재작업 감소라는 결과로 파이프라인 담당에게 설명합니다.
+- **B.** Better-looking renders for the marketing team's videos / 마케팅 영상용 더 보기 좋은 렌더
+  - [오답 · 함정: 이미지 = 가치] 렌더 품질은 변환 부담과 관계없습니다. 이 질문의 핵심은 툴 사이에서 파일을 옮길 때 드는 비용입니다.
+- **C.** A guarantee that every tool will support every feature / 모든 툴이 모든 기능을 지원한다는 보장
+  - [오답 · 함정: 보장 약속] 그런 보장은 없습니다. 전제와 남은 통합 작업을 함께 말해야 합니다.
+- **D.** A count of how many files the team converted last year / 작년에 팀이 변환한 파일 수
+  - [오답 · 함정: 활동 = 결과] 변환 파일 수는 활동 지표입니다. 얼마나 일했는지가 아니라 무엇이 줄었는지를 보여 줘야 가치가 됩니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 파이프라인 담당에게는 변환 단계와 재작업 감소로 설명합니다.  
+  
+왜 그런가요?  
+공통 씬 기술은 툴 간 변환 단계와 재작업 감소(파이프라인 담당)로 말합니다. 표준 기반 데이터는 특정 벤더 종속 감소(관리자)로 말합니다.  
+  
+기억 팁: 파이프라인 = 변환 감소.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 3단계 '파이프라인 담당과 관리자'
+
+</details>
+
+### 45. QM-10-045 · D4 4.2 · Beginner · 기억 · doc-verified
+
+In the context of Hydra, what is a 'renderer'?
+
+> Hydra 맥락에서 '렌더러'란 무엇입니까?
+
+- **A.** A tool that converts USDA files into USDC files / USDA 파일을 USDC 파일로 바꾸는 도구
+  - [오답 · 함정: 렌더러 = 변환기] 포맷 변환은 usdcat이 합니다. Hydra 렌더 델리게이트는 씬 데이터를 받아 이미지를 그리는 역할입니다.
+- **B.** A layer that stores the final colors of every prim / 모든 프림의 최종 색을 저장하는 레이어
+  - [오답 · 함정: 렌더러 = 레이어] 레이어는 데이터를 담을 뿐 이미지를 만들지 않습니다.
+- **C.** A schema that defines lights and cameras in USD / USD에서 조명과 카메라를 정의하는 스키마
+  - [오답 · 함정: 렌더러 = 스키마] 조명과 카메라는 UsdLux, UsdGeom 스키마가 기술합니다.
+- **D.** A program that turns 3D scene data into an image / 3D 장면 데이터를 이미지로 만드는 프로그램 ✅
+  - [정답] 렌더러는 3D 장면 데이터를 받아 화면에 보이는 이미지로 만드는 프로그램입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 렌더러는 장면 데이터를 이미지로 만드는 프로그램입니다.  
+  
+왜 그런가요?  
+렌더러(Renderer)는 3D 장면 데이터를 받아 화면에 보이는 이미지로 만드는 프로그램입니다. 빠르게 미리 보는 실시간 렌더러도 있고, 시간이 걸려도 사진처럼 만드는 고품질 렌더러도 있습니다.  
+  
+기억 팁: 렌더러 = 장면 → 이미지.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 1단계 '렌더러란 무엇이고, 왜 Hydra가 필요한가'
+
+</details>
+
+### 46. QM-10-046 · D4 4.2 · Advanced · 분석 · doc-verified
+
+After switching a viewport from Storm to a path-tracing render delegate, a teammate searches the layers to find which opinions changed. What should you tell them?
+
+> 뷰포트를 Storm에서 패스 트레이싱 렌더 델리게이트로 바꾼 뒤, 동료가 어떤 오피니언이 바뀌었는지 레이어를 뒤집니다. 무엇이라고 알려 줘야 합니까?
+
+- **A.** Check the root layer, which the new renderer rewrote / 새 렌더러가 다시 쓴 루트 레이어를 확인하라
+  - [오답 · 함정: 렌더러가 루트를 고친다] 데이터 흐름은 한 방향입니다. 렌더 델리게이트는 스테이지 쪽으로 쓰지 않습니다.
+- **B.** Check the session layer, where delegates store settings / 델리게이트가 설정을 저장하는 세션 레이어를 확인하라
+  - [오답 · 함정: 델리게이트가 세션에 쓴다] 렌더러 교체는 레이어에 기록되지 않습니다.
+- **C.** Nothing changed; delegates write no opinions / 바뀐 것은 없다. 델리게이트는 오피니언을 쓰지 않는다 ✅
+  - [정답] 렌더 델리게이트는 레이어에 오피니언을 쓰지 않습니다. 렌더러 교체는 USD 데이터 변경이 아닙니다.
+- **D.** Check every material, since delegates convert them / 델리게이트가 변환한 모든 재질을 확인하라
+  - [오답 · 함정: 델리게이트가 재질 수정] 렌더러마다 해석은 다를 수 있지만, 재질 데이터 자체를 고치지는 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 렌더 델리게이트는 레이어에 오피니언을 쓰지 않으므로 렌더러 교체는 데이터 변경이 아닙니다.  
+  
+왜 그런가요?  
+Hydra의 데이터 흐름은 한 방향입니다. 렌더 델리게이트에서 스테이지 쪽으로 무언가를 다시 써 넣지 않습니다. 시험 포인트: 렌더 델리게이트는 레이어에 오피니언을 쓰지 않습니다. 렌더러 교체는 USD 데이터 변경이 아닙니다.  
+  
+기억 팁: 렌더러는 읽기만 한다.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 5단계 '시험 포인트 세 가지'
+
+</details>
+
+### 47. QM-10-047 · D4 4.3 · Intermediate · 분석 · doc-verified
+
+Two sites use the same renderer, camera, lights and scene state, yet one site's images are noisy and lower in resolution. What should they align?
+
+> 두 사이트가 같은 렌더러, 카메라, 조명, 씬 상태를 쓰는데, 한 사이트의 이미지만 노이즈가 많고 해상도가 낮습니다. 무엇을 맞춰야 합니까?
+
+- **A.** Renderer settings such as samples and resolution / 샘플 수, 해상도 같은 렌더러 설정 ✅
+  - [정답] 렌더 델리게이트와 버전을 맞추고, 렌더러 설정(샘플 수, 해상도 등)도 맞춥니다.
+- **B.** The USD file format used for the layout layer / 레이아웃 레이어의 USD 파일 포맷
+  - [오답 · 함정: 포맷 = 화질] 포맷은 같은 데이터를 다르게 인코딩할 뿐 렌더 품질과 관계없습니다.
+- **C.** The AOUSD membership status of each studio / 각 스튜디오의 AOUSD 회원 여부
+  - [오답 · 함정: 회원 = 품질] 회원 여부는 렌더 결과와 관계없습니다. 결과 차이는 같은 씬을 해석하는 렌더러 설정과 기능에서 생깁니다.
+- **D.** The number of sublayers that each site loads / 각 사이트가 로드하는 서브레이어 수
+  - [오답 · 함정: 레이어 수 = 화질] 씬 상태가 같다고 했으므로 렌더러 설정부터 맞춥니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 노이즈와 해상도 차이는 렌더러 설정을 맞춰 해결합니다.  
+  
+왜 그런가요?  
+렌더 델리게이트와 버전(Storm vs 패스 트레이서)을 맞춥니다. 렌더러 설정(샘플 수, 해상도 등)도 맞춥니다.  
+  
+기억 팁: 같은 렌더러라도 설정까지.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 1단계 '렌더러와 렌더러 설정'
+
+</details>
+
+### 48. QM-10-048 · D4 4.3 · Beginner · 이해 · doc-verified
+
+Two reviewers see the robot framed differently: one wide, one close-up. Renderer and lights match. Which item should they align?
+
+> 두 리뷰어가 로봇을 다르게 봅니다. 한 명은 넓게, 한 명은 가까이 봅니다. 렌더러와 조명은 같습니다. 무엇을 맞춰야 합니까?
+
+- **A.** The color space used by their display monitors / 각자 디스플레이 모니터의 색 공간
+  - [오답 · 함정: 색 = 구도] 색 관리는 색감을 바꿀 뿐 화면 구도를 바꾸지 않습니다.
+- **B.** Which camera prim and focal length they use / 쓰는 카메라 프림과 초점 거리 ✅
+  - [정답] 카메라(어떤 카메라 프림, 초점 거리)를 맞춰야 같은 구도로 비교할 수 있습니다.
+- **C.** The time code per second setting of the stage / 스테이지에 정한 초당 타임코드 설정
+  - [오답 · 함정: 시간 = 구도] timeCodesPerSecond는 시간 해석입니다. 구도와 관계없습니다.
+- **D.** The file extension of the robot asset layer / 로봇 에셋 레이어의 파일 확장자
+  - [오답 · 함정: 확장자 = 구도] 확장자는 화면 구도와 아무 관계가 없습니다. 구도는 카메라 프림의 위치와 렌즈 어트리뷰트가 정합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 구도 차이는 카메라 프림과 초점 거리를 맞춰 해결합니다.  
+  
+왜 그런가요?  
+컬러 매니지먼트(색 공간, 디스플레이 변환)를 맞춥니다. 카메라(어떤 카메라 프림, 초점 거리)와 조명(어떤 조명 레이어 사용)도 맞춥니다.  
+  
+기억 팁: 구도 = 카메라.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 2단계 '색 관리, 카메라, 조명'
+
+</details>
+
+### 49. QM-10-049 · D4 4.4 · Intermediate · 적용 · doc-verified
+
+A downstream team must keep switching variants, but you need to merge your team's sublayers into one layer for delivery. Which function fits?
+
+> 하위 팀은 배리언트를 계속 바꿔야 하지만, 납품을 위해 우리 팀의 서브레이어를 한 레이어로 합쳐야 합니다. 어떤 함수가 맞습니까?
+
+- **A.** usdzip on the root layer of the shot / 샷 루트 레이어에 usdzip
+  - [오답 · 함정: 묶기 = 합치기] usdzip은 패키지를 만들 뿐 레이어를 합치지 않습니다.
+- **B.** stage.Flatten() on the whole stage / 스테이지 전체에 stage.Flatten()
+  - [오답 · 함정: 모든 평탄화는 같다] Stage.Flatten()은 모든 아크를 풀어 선택된 배리언트만 남깁니다.
+- **C.** UsdUtils.FlattenLayerStack() ✅
+  - [정답] FlattenLayerStack()은 서브레이어만 한 레이어로 합치고, 레퍼런스·페이로드·배리언트 세트는 그대로 둡니다.
+- **D.** stage.Traverse() and copy each prim / stage.Traverse()로 프림을 하나씩 복사
+  - [오답 · 함정: 순회 = 병합] 손으로 복사하면 컴포지션 구조가 사라질 수 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 배리언트를 살리면서 서브레이어만 합치려면 UsdUtils.FlattenLayerStack()을 씁니다.  
+  
+왜 그런가요?  
+Stage.Flatten()은 모든 아크를 풀어 합성 결과를 한 레이어로 굽습니다. 반면 UsdUtils.FlattenLayerStack()은 서브레이어(레이어 스택)만 한 레이어로 합치고, 레퍼런스·페이로드·배리언트 세트 같은 다른 아크는 그대로 둡니다.  
+  
+기억 팁: 레이어만 합치기 = FlattenLayerStack.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 5단계 '두 가지 평탄화'
+
+</details>
+
+### 50. QM-10-050 · D4 4.4 · Advanced · 분석 · doc-verified
+
+A vendor tool built on an old OpenUSD release must read assets that use newer schema features. It opened your simplest test file. What else should the compatibility review confirm?
+
+> 오래된 OpenUSD 릴리스로 만든 벤더 툴이 새 스키마 기능을 쓰는 에셋을 읽어야 합니다. 가장 단순한 테스트 파일은 열렸습니다. 호환성 검토에서 무엇을 더 확인해야 합니까?
+
+- **A.** Nothing more, since the simplest file opened fine / 가장 단순한 파일이 열렸으니 더 확인할 것은 없다
+  - [오답 · 함정: 열린다 = 호환] 단순한 파일 하나는 새 스키마 기능 지원을 알려 주지 않습니다.
+- **B.** Which USD and schema versions the tool targets / 툴이 기준으로 삼는 USD·스키마 버전 ✅
+  - [정답] 어떤 USD 버전/스키마 버전 기준인지도 확인합니다. 단순한 파일이 열렸다는 것은 관찰 하나일 뿐입니다.
+- **C.** Only whether its installer is digitally signed / 설치 파일에 디지털 서명이 있는지만
+  - [오답 · 함정: 서명 = 호환] 서명은 보안 정보일 뿐 데이터 호환성과 관계없습니다.
+- **D.** Only whether its viewport is drawn with Hydra / 뷰포트를 Hydra로 그리는지만
+  - [오답 · 함정: Hydra = 버전 호환] Hydra를 써도 기준 USD 버전이 오래되었을 수 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 툴이 기준으로 삼는 USD·스키마 버전을 확인해야 호환성을 말할 수 있습니다.  
+  
+왜 그런가요?  
+이해하지 못하는 커스텀 프로퍼티·메타데이터를 그대로 보존하는지 확인합니다. 어떤 USD 버전/스키마 버전 기준인지도 확인합니다. 파일을 한 번 열어 화면에 보였다는 것은 관찰 하나일 뿐입니다.  
+  
+기억 팁: 버전 기준도 호환성.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 4단계 '커스텀 데이터와 버전'
+
+</details>
+
+### 51. QM-10-051 · D4 4.5 · Beginner · 기억 · doc-verified
+
+A revolute hinge links the upper arm and forearm parts in a robot CAD assembly. Planning the conversion, which USD element should carry that hinge?
+
+> 로봇 CAD 어셈블리에서 회전 힌지가 위팔과 아래팔 파트를 잇습니다. 변환을 계획할 때 이 힌지는 USD의 어떤 요소가 담아야 합니까?
+
+- **A.** Its own UsdPhysics joint prim / UsdPhysics 조인트 프림 ✅
+  - [정답] 개념 데이터 매핑 예시에서 어셈블리는 Xform 계층, 파트는 Mesh, 조인트는 UsdPhysics 조인트 프림에 대응합니다.
+- **B.** A custom attribute on the forearm mesh / 아래팔 메시의 커스텀 어트리뷰트
+  - [오답 · 함정: 조인트 = 메시 속성] 조인트는 메시의 속성이 아니라 별도의 프림입니다.
+- **C.** A variant set placed on the arm prim / 팔 프림 위에 붙인 배리언트 세트
+  - [오답 · 함정: 조인트 = 대안] 배리언트는 대안 선택입니다. 조인트 표현이 아닙니다.
+- **D.** A separate sublayer for each arm part / 팔 파트마다 따로 둔 서브레이어 파일
+  - [오답 · 함정: 조인트 = 레이어] 서브레이어는 팀 작업을 겹치는 구조입니다. 링크 같은 부품 계층은 프림 계층으로 표현하는 것이 맞습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. CAD 조인트는 UsdPhysics 조인트 프림에 대응합니다.  
+  
+왜 그런가요?  
+개념 데이터 매핑(Conceptual Data Mapping)은 원본 툴의 개념(CAD의 파트·어셈블리·조인트·재질)을 USD 개념(프림 계층, 스키마, 프로퍼티)에 대응시키는 작업입니다. 예: 어셈블리 → Xform 계층, 파트 → Mesh, 조인트 → UsdPhysics 조인트 프림.  
+  
+기억 팁: 조인트 = 물리 조인트 프림.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 2단계 '개념 데이터 매핑'
+
+</details>
+
+### 52. QM-10-052 · D4 4.5 · Intermediate · 이해 · doc-verified
+
+Why does the two-step exchange pattern keep the faithful step-1 extraction instead of only the converted output?
+
+> 2단계 교환 패턴에서 변환된 결과만이 아니라 1단계의 충실한 추출본을 남기는 이유는 무엇입니까?
+
+- **A.** Because step-1 files are always smaller than converted / 1단계 파일이 변환본보다 항상 작기 때문
+  - [오답 · 함정: 추출본이 더 작다] 크기는 이유가 아닙니다. 충실한 원본을 남기는 것이 핵심입니다.
+- **B.** Because USD refuses to open files that were converted / USD가 변환된 파일을 열지 않기 때문
+  - [오답 · 함정: 변환본은 못 연다] 변환된 파일도 열 수 있습니다. 목적은 다른 변환을 다시 만드는 것입니다.
+- **C.** So conversions for other consumers can be rebuilt / 다른 소비자용 변환을 다시 만들 수 있도록 ✅
+  - [정답] 추출과 변환을 나누면 원본 충실 데이터가 남아 있어 다른 소비자용 변환을 다시 만들 수 있습니다.
+- **D.** Because AOUSD requires a copy of every extraction / AOUSD가 모든 추출본 사본을 요구하기 때문
+  - [오답 · 함정: AOUSD 규정] AOUSD는 사양 표준화 단체입니다. 이런 규정을 두지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 원본 충실 데이터를 남겨 두면 다른 소비자용 변환을 다시 만들 수 있습니다.  
+  
+왜 그런가요?  
+1단계(추출)는 원본 데이터를 최대한 충실하게 USD로 옮기고, 2단계(변환)는 소비자별 요구에 맞게 바꿉니다. 이렇게 나누면 원본 충실 데이터가 남아 있어 다른 소비자용 변환을 다시 만들 수 있습니다.  
+  
+기억 팁: 원본을 남겨야 다시 만든다.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 3단계 '2단계 교환 패턴'
+
+</details>
+
+### 53. QM-10-053 · D4 4.6 · Intermediate · 이해 · doc-verified
+
+500 instanceable conveyor modules share one prototype. Can each module still be placed at its own position in the factory?
+
+> instanceable 컨베이어 모듈 500개가 프로토타입 하나를 공유합니다. 각 모듈을 공장 안 자기 위치에 따로 놓을 수 있습니까?
+
+- **A.** Only by editing positions through instance proxies / 인스턴스 프록시를 통해 위치를 고쳐야만
+  - [오답 · 함정: 프록시 편집] 인스턴스 프록시는 편집할 수 없습니다. 위치는 인스턴스 루트에 씁니다.
+- **B.** No; all instances must sit at the prototype's position / 없다. 모든 인스턴스가 프로토타입 위치에 있어야 한다
+  - [오답 · 함정: 공유 = 같은 위치] 공유되는 것은 내부 구조입니다. 루트의 위치는 각자 다릅니다.
+- **C.** Only if instancing is turned off for every module / 모든 모듈의 인스턴싱을 끈 경우에만
+  - [오답 · 함정: 위치 = 해제] 위치를 바꾸려고 인스턴싱을 끌 필요는 없습니다.
+- **D.** Yes; each instance root has its own transform / 있다. 인스턴스 루트마다 자기 위치를 가진다 ✅
+  - [정답] 인스턴스 루트는 각자의 위치(transform)를 가지며, 배리언트 선택 같은 오피니언도 작성할 수 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 인스턴스 루트는 각자 위치를 가지므로 공유해도 서로 다른 곳에 놓을 수 있습니다.  
+  
+왜 그런가요?  
+인스턴스 루트(instanceable 프림 자체)는 각자의 위치(transform)를 가지며, 배리언트 선택 같은 오피니언도 작성할 수 있습니다. 배리언트 선택이 다르면 별도 프로토타입이 생깁니다.  
+  
+기억 팁: 속은 공유, 위치는 각자.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 3단계 '인스턴스 루트는 각자 다를 수 있다'
+
+</details>
+
+### 54. QM-10-054 · D4 4.7 · Advanced · 분석 · doc-verified
+
+A pilot aimed to cut layout change time from 3 days to 1 day but reached 2.2 days. What should the team do?
+
+> 파일럿은 레이아웃 변경 반영 시간을 3일에서 1일로 줄이는 것이 목표였지만 2.2일에 그쳤습니다. 팀은 무엇을 해야 합니까?
+
+- **A.** Hide the result until a later pilot reaches the target / 다음 파일럿이 목표에 닿을 때까지 결과를 숨긴다
+  - [오답 · 함정: 결과 숨기기] 결과를 숨기는 것은 사례의 신뢰를 무너뜨립니다. 목표에 못 미친 수치도 원인과 함께 보고해야 다음 결정에 쓸 수 있습니다.
+- **B.** Change the baseline to 4 days so the gain looks bigger / 효과가 커 보이도록 기준값을 4일로 슬쩍 바꾼다
+  - [오답 · 함정: 기준값 조정] 나중에 기준값을 바꾸는 것은 사례의 신뢰를 무너뜨립니다.
+- **C.** Report the number of files converted as the success metric / 변환한 파일 수를 성공 지표로 바꿔서 보고한다
+  - [오답 · 함정: 활동으로 성공 주장] 활동 수치로 성공을 주장하면 신뢰를 잃습니다.
+- **D.** Report 2.2 honestly; follow the agreed fallback plan / 2.2일을 그대로 보고하고 합의한 대안을 따른다 ✅
+  - [정답] 결과가 목표에 못 미쳐도 미리 정한 기준과 대안 계획에 따라 결정하고, 측정값을 있는 그대로 정직하게 보고합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 목표에 못 미쳐도 측정값을 정직하게 보고하고 미리 정한 대안 계획에 따릅니다.  
+  
+왜 그런가요?  
+결과가 목표에 못 미쳐도 당황할 필요가 없습니다. 미리 정한 기준과 대안 계획(되돌리기, 범위 축소, 다른 방법 시험)에 따라 결정하고, 측정값을 있는 그대로 정직하게 보고합니다.  
+  
+기억 팁: 못 미쳐도 정직하게.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 5단계 '파일럿이 목표에 못 미쳤을 때'
+
+</details>
+
+### 55. QM-10-055 · D4 4.8 · Intermediate · 적용 · doc-verified
+
+A new team member needs the OpenUSD API reference and the specification. Where should they look first?
+
+> 새 팀원이 OpenUSD API 레퍼런스와 사양을 찾아야 합니다. 어디부터 봐야 합니까?
+
+- **A.** The AOUSD member list, which documents each API call / API 호출을 하나씩 설명하는 AOUSD 회원 목록
+  - [오답 · 함정: 회원 목록 = 문서] 회원 목록은 API 문서가 아닙니다. API 동작은 공식 API 레퍼런스와 사양 문서에서 확인해야 합니다.
+- **B.** A vendor's marketing brochure about its USD support / 어느 벤더의 USD 지원 홍보 책자
+  - [오답 · 함정: 홍보 = 문서] 홍보 자료는 API와 사양의 공식 출처가 아닙니다.
+- **C.** openusd.org docs and the open-source repository / openusd.org 공식 문서와 오픈소스 저장소 ✅
+  - [정답] 커뮤니티 자원으로 오픈소스 저장소와 openusd.org 공식 문서(API, 스펙, 툴셋), NVIDIA Learn OpenUSD 커리큘럼, 포럼이 있습니다.
+- **D.** Comments left inside random USDA files on the internet / 인터넷의 아무 USDA 파일 속 주석
+  - [오답 · 함정: 아무 파일이나] 임의 파일의 주석은 검증된 사양이 아닙니다. 누가 언제 썼는지 알 수 없어 근거로 삼기 어렵습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. API와 사양은 openusd.org 공식 문서와 오픈소스 저장소에서 찾습니다.  
+  
+왜 그런가요?  
+커뮤니티 자원에는 오픈소스 저장소와 openusd.org 공식 문서(API, 스펙, 툴셋), NVIDIA Learn OpenUSD 커리큘럼, 포럼과 커뮤니티 토론이 있습니다.  
+  
+기억 팁: 공식 문서부터.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 3단계 '커뮤니티 자원'
 
 </details>
 
