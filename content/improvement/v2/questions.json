@@ -9166,36 +9166,39 @@
           "text": "Promise that delivery will become faster for every team and project",
           "textKo": "모든 팀과 프로젝트의 납기가 빨라진다고 약속한다",
           "correct": false,
-          "explanationKo": "측정 근거 없는 일괄 약속은 신뢰를 잃게 합니다."
+          "explanationKo": "[오답 · 함정: 크게 약속할수록 설득력] 측정 근거 없는 일괄 약속은 결과가 안 나오면 신뢰를 잃게 합니다."
         },
         {
           "id": "B",
-          "text": "Tie each capability to an outcome a given stakeholder can observe",
-          "textKo": "각 기능을 해당 이해관계자가 관찰할 수 있는 결과와 연결한다",
-          "correct": true,
-          "explanationKo": "기능을 특정 이해관계자의 관찰 가능한 결과와 연결해야 설득력이 생깁니다."
+          "text": "List every OpenUSD feature alphabetically so that nothing is missed",
+          "textKo": "빠짐없이 보이도록 OpenUSD 기능을 알파벳순으로 모두 나열한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 기능이 많으면 가치도 크다] 기능 목록은 '그래서 나에게 무엇이 좋아지나'에 답하지 않습니다."
         },
         {
           "id": "C",
-          "text": "List every OpenUSD feature alphabetically so nothing is missed",
-          "textKo": "빠짐없이 보이도록 OpenUSD 기능을 알파벳순으로 모두 나열한다",
-          "correct": false,
-          "explanationKo": "기능 나열은 이해관계자가 얻는 결과를 보여 주지 않습니다."
+          "text": "Tie each capability to an outcome a given stakeholder can observe",
+          "textKo": "각 기능을 해당 이해관계자가 관찰할 수 있는 결과와 연결한다",
+          "correct": true,
+          "explanationKo": "[정답] '레이어 분리 → 엔지니어의 덮어쓰기 재작업 감소'처럼 기능, 결과, 그 결과를 보는 사람을 한 줄로 잇습니다."
         },
         {
           "id": "D",
           "text": "Show only the number of files converted so far as proof of value",
           "textKo": "가치의 증거로 지금까지 변환한 파일 수만 보여 준다",
           "correct": false,
-          "explanationKo": "파일 수는 활동 지표일 뿐 결과가 아닙니다."
+          "explanationKo": "[오답 · 함정: 많이 했으면 효과도 있다] 파일 수는 활동 지표입니다. 시간이나 품질이 나아졌는지는 보여 주지 않습니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "Capability → Outcome → Stakeholder.",
+      "answer": "C",
+      "explanationKo": "정답: C. 기능을 이해관계자가 관찰할 결과와 연결합니다.\n\n왜 그런가요?\n같은 기능도 듣는 사람에 따라 가치가 다릅니다. 엔지니어에게는 덮어쓰기 감소, 시뮬레이션 담당에게는 메모리 절감, 관리자에게는 벤더 종속 감소처럼 '누가 무엇을 보게 되는지'로 말합니다.\n\n기억 팁: 기능 → 결과 → 그 결과를 보는 사람.\n\n다시 볼 곳: 레슨 「이해관계자 가치」 본문 1~2번째 문단",
       "sourceIds": [
         "R21"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -9218,39 +9221,42 @@
       "options": [
         {
           "id": "A",
-          "text": "Number of USD files exported by the design team per week",
-          "textKo": "설계팀이 주당 내보낸 USD 파일 수",
+          "text": "Number of USD files exported by the design team each week",
+          "textKo": "설계팀이 매주 내보낸 USD 파일 수",
           "correct": false,
-          "explanationKo": "파일 수는 활동 지표입니다. 결과(시간, 품질)를 보여 주지 않습니다."
+          "explanationKo": "[오답 · 함정: 많이 만들면 성과] 파일 수는 '얼마나 했나'를 보여 줄 뿐, 일이 더 빨라졌는지는 보여 주지 않습니다."
         },
         {
           "id": "B",
           "text": "Number of meetings held about the USD rollout",
           "textKo": "USD 도입에 관해 열린 회의 수",
           "correct": false,
-          "explanationKo": "회의 수는 활동 지표입니다."
+          "explanationKo": "[오답 · 함정: 논의가 많으면 진척] 회의 수는 활동입니다. 결과와는 관계가 없을 수 있습니다."
         },
         {
           "id": "C",
-          "text": "Average handoff time between design and simulation",
-          "textKo": "설계와 시뮬레이션 사이의 평균 핸드오프 시간",
-          "correct": true,
-          "explanationKo": "핸드오프 시간은 개선 여부를 보여주는 결과 지표입니다."
-        },
-        {
-          "id": "D",
           "text": "Number of staff trained on USD tools this quarter",
           "textKo": "이번 분기에 USD 도구 교육을 받은 직원 수",
           "correct": false,
-          "explanationKo": "교육 인원은 활동 지표이며 결과가 아닙니다."
+          "explanationKo": "[오답 · 함정: 교육 = 성과] 교육 인원은 준비 활동입니다. 그 덕분에 무엇이 좋아졌는지가 결과입니다."
+        },
+        {
+          "id": "D",
+          "text": "Average handoff time between design and simulation",
+          "textKo": "설계와 시뮬레이션 사이의 평균 핸드오프 시간",
+          "correct": true,
+          "explanationKo": "[정답] 핸드오프 시간은 도입 전후로 비교할 수 있는 결과입니다. 줄었다면 실제로 일이 나아진 것입니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "가이드: Counts of exported files or trained staff measure activity, not outcomes.",
+      "answer": "D",
+      "explanationKo": "정답: D. 평균 핸드오프 시간이 결과 지표입니다.\n\n왜 그런가요?\n활동 지표는 '무엇을 얼마나 했나'(파일 수, 교육 인원), 결과 지표는 '그래서 무엇이 달라졌나'(시간, 오류 수, 재작업)입니다. 도입 효과는 결과 지표로 말해야 합니다.\n\n기억 팁: 한 일의 양 ≠ 달라진 결과.\n\n다시 볼 곳: 레슨 「이해관계자 가치」 본문 4번째 문단",
       "sourceIds": [
         "R21"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -9273,39 +9279,42 @@
       "options": [
         {
           "id": "A",
-          "text": "\"Per-team layers should cut overwrite rework from 14 to 5 tickets per sprint on one pilot line; assumes our sim tool reads layered USD\"",
-          "textKo": "\"팀별 레이어로 파일럿 라인 1곳의 덮어쓰기 재작업을 스프린트당 14→5건으로 줄인다. 가정: 시뮬레이터가 레이어 USD를 읽음\"",
-          "correct": true,
-          "explanationKo": "결과 지표, 기준값·목표값, 범위, 전제가 명시된 검증 가능한 주장입니다."
+          "text": "\"We converted 1,000 files to USD in one sprint, so the pilot has already succeeded.\"",
+          "textKo": "\"한 스프린트에 1,000개 파일을 USD로 변환했으니 파일럿은 이미 성공했다.\"",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 활동량 = 성공] 변환 수는 활동 지표입니다. 목표로 한 결과가 나왔는지는 보여 주지 않습니다."
         },
         {
           "id": "B",
-          "text": "\"We converted 1,000 files to USD in one sprint, so the pilot has already succeeded\"",
-          "textKo": "\"한 스프린트에 1,000개 파일을 USD로 변환했으니 파일럿은 이미 성공했다\"",
-          "correct": false,
-          "explanationKo": "변환 수는 활동 지표이며 목표 결과를 보여 주지 않습니다."
+          "text": "\"Per-team layers should cut rework from 14 to 5 tickets a sprint on one line, if our sim reads layers.\"",
+          "textKo": "\"팀별 레이어로 한 라인의 재작업을 스프린트당 14→5건 줄인다(가정: 시뮬레이터가 레이어를 읽음).\"",
+          "correct": true,
+          "explanationKo": "[정답] 측정 가능한 목표(14→5건), 범위(한 라인), 가정(시뮬레이터 지원)이 모두 있어 검증할 수 있는 주장입니다."
         },
         {
           "id": "C",
-          "text": "\"Per-team layers will eliminate all rework on every line within a month, because USD is the industry standard used by large companies\"",
-          "textKo": "\"업계 표준이라 대기업들이 쓰는 USD이므로, 팀별 레이어가 한 달 안에 모든 라인의 재작업을 완전히 없애 줄 것이다\"",
+          "text": "\"Big companies use USD, so per-team layers will remove all rework on every production line within one month.\"",
+          "textKo": "\"대기업들이 쓰는 USD이므로, 팀별 레이어가 한 달 안에 모든 생산 라인의 재작업을 완전히 없앤다.\"",
           "correct": false,
-          "explanationKo": "범위가 과장되었고(모든 라인, 전부 제거), 측정 기준과 근거 있는 가정이 없습니다. 남의 사례는 우리 환경의 기준값을 대신하지 못합니다."
+          "explanationKo": "[오답 · 함정: 남들이 쓰면 우리도 된다] 범위가 과장되었고(모든 라인, 전부 제거), 우리 환경의 기준값과 가정이 없습니다."
         },
         {
           "id": "D",
-          "text": "\"USD will make every team faster across all projects starting next quarter\"",
-          "textKo": "\"USD는 다음 분기부터 모든 프로젝트에서 모든 팀을 더 빠르게 만들 것이다\"",
+          "text": "\"USD will make every team faster across all projects starting next quarter.\"",
+          "textKo": "\"USD는 다음 분기부터 모든 프로젝트에서 모든 팀을 더 빠르게 만든다.\"",
           "correct": false,
-          "explanationKo": "측정 기준, 범위, 가정이 없는 막연한 약속입니다."
+          "explanationKo": "[오답 · 함정: 막연한 기대] 측정 기준, 범위, 가정이 모두 없어 맞는지 틀린지 확인할 방법이 없습니다."
         }
       ],
-      "answer": "A",
-      "explanationKo": "가이드: Frame adoption as a testable pilot claim.",
+      "answer": "B",
+      "explanationKo": "정답: B. 목표·범위·가정이 모두 있는 B가 가장 좋습니다.\n\n왜 그런가요?\n좋은 효과 문장에는 세 요소가 있습니다. ① 측정 가능한 목표, ② 범위, ③ 가정입니다. 가정을 함께 밝히면 결과가 다르게 나와도 왜 그런지 설명할 수 있어 신뢰가 쌓입니다.\n\n기억 팁: 목표 + 범위 + 가정.\n\n다시 볼 곳: 레슨 「이해관계자 가치」 【보충: 좋은 효과 문장의 세 요소】 문단",
       "sourceIds": [
         "R21"
       ],
-      "tags": [],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -9328,40 +9337,43 @@
       "options": [
         {
           "id": "A",
-          "text": "Variant sets → guaranteed real-time physics performance for every robot",
-          "textKo": "배리언트 세트 → 모든 로봇의 실시간 물리 성능 보장",
-          "correct": false,
-          "explanationKo": "배리언트는 대안 전환 기능이며 물리 성능을 보장하지 않습니다."
+          "text": "Non-destructive layering → fewer overwrites between teams",
+          "textKo": "비파괴 레이어링 → 팀 간 덮어쓰기 감소",
+          "correct": true,
+          "explanationKo": "[정답] 팀마다 자기 레이어에 쓰므로 동시에 작업해도 서로의 파일을 덮어쓰는 일이 줄어듭니다."
         },
         {
           "id": "B",
-          "text": "Payloads → more accurate materials in every renderer",
-          "textKo": "페이로드 → 모든 렌더러에서 더 정확한 머티리얼",
+          "text": "Variant sets → guaranteed real-time physics for every robot",
+          "textKo": "배리언트 세트 → 모든 로봇의 실시간 물리 성능 보장",
           "correct": false,
-          "explanationKo": "페이로드는 로딩 제어이며 머티리얼 정확도와 무관합니다."
+          "explanationKo": "[오답 · 함정: 아무 기능이나 성능과 연결] 배리언트는 대안을 고르는 기능입니다. 물리 성능과는 관계가 없습니다."
         },
         {
           "id": "C",
-          "text": "USDA text format → smaller files than binary USDC",
-          "textKo": "USDA 텍스트 포맷 → 바이너리 USDC보다 작은 파일",
+          "text": "Payloads → more accurate materials in every renderer",
+          "textKo": "페이로드 → 모든 렌더러에서 더 정확한 재질",
           "correct": false,
-          "explanationKo": "텍스트는 보통 바이너리보다 큽니다."
+          "explanationKo": "[오답 · 함정: 로딩 기능 = 품질 기능] 페이로드는 로딩을 제어합니다. 재질 정확도와는 관계가 없습니다."
         },
         {
           "id": "D",
-          "text": "Non-destructive layering → fewer overwrites",
-          "textKo": "비파괴 레이어링 → 덮어쓰기 감소",
-          "correct": true,
-          "explanationKo": "레이어 기반 비파괴 편집은 병렬 작업 시 덮어쓰기 충돌을 줄이는 결과로 이어질 수 있습니다."
+          "text": "USDA text format → smaller files than binary USDC",
+          "textKo": "USDA 텍스트 포맷 → 바이너리 USDC보다 작은 파일",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 텍스트가 가볍다] 큰 데이터에서는 보통 텍스트가 바이너리보다 큽니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "각 기능이 실제로 해결하는 문제를 정확히 연결해야 합니다.",
+      "answer": "A",
+      "explanationKo": "정답: A. 비파괴 레이어링 → 덮어쓰기 감소가 정확합니다.\n\n왜 그런가요?\n효과를 말할 때는 각 기능이 실제로 해결하는 문제와 짝지어야 합니다. 레이어는 협업, 레퍼런스·인스턴싱은 반복과 메모리, 페이로드는 로딩, 공통 장면 기술은 도구 간 변환 문제를 줄입니다.\n\n기억 팁: 기능은 자기가 푸는 문제와만 짝짓는다.\n\n다시 볼 곳: 레슨 「이해관계자 가치」 본문 2번째 문단",
       "sourceIds": [
         "R21",
         "R14"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -9384,39 +9396,42 @@
       "options": [
         {
           "id": "A",
-          "text": "Assumptions and remaining integration work",
-          "textKo": "전제 조건과 남은 통합 작업",
-          "correct": true,
-          "explanationKo": "전제(툴 지원, 교육)와 남은 통합 작업을 함께 밝혀야 신뢰할 수 있습니다."
+          "text": "Nothing else; a clear outcome speaks for itself",
+          "textKo": "없다. 분명한 결과는 그 자체로 충분하다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 결과만 말하면 된다] 전제를 숨기면 결과가 나오지 않았을 때 이유를 설명할 수 없습니다."
         },
         {
           "id": "B",
-          "text": "Nothing else; outcomes speak for themselves",
-          "textKo": "없다. 결과가 모든 것을 말해 준다",
+          "text": "Only the vendor's marketing claims about USD",
+          "textKo": "USD에 관한 벤더의 마케팅 주장만",
           "correct": false,
-          "explanationKo": "전제 없이 결과만 제시하면 신뢰하기 어렵습니다."
+          "explanationKo": "[오답 · 함정: 공급사 자료가 근거] 마케팅 주장은 우리 환경에서 검증된 것이 아닙니다."
         },
         {
           "id": "C",
-          "text": "Only the vendor's marketing claims",
-          "textKo": "벤더의 마케팅 주장만",
-          "correct": false,
-          "explanationKo": "검증되지 않은 주장입니다."
+          "text": "Its assumptions and the remaining integration work",
+          "textKo": "전제 조건과 남은 통합 작업",
+          "correct": true,
+          "explanationKo": "[정답] 도구가 필요한 기능을 지원하는지, 교육이 필요한지(전제), 변환기·검증 스크립트처럼 아직 해야 할 일(통합 작업)을 함께 적습니다."
         },
         {
           "id": "D",
-          "text": "A guarantee that the exam will be passed",
-          "textKo": "시험 합격 보장",
+          "text": "A list of every OpenUSD feature the team might use someday",
+          "textKo": "팀이 언젠가 쓸지도 모르는 OpenUSD 기능 목록 전체",
           "correct": false,
-          "explanationKo": "무관하며 과장입니다."
+          "explanationKo": "[오답 · 함정: 많이 보여 줄수록 좋다] 쓰지 않을 기능 목록은 판단을 흐립니다. 이번 결과와 관련된 전제가 중요합니다."
         }
       ],
-      "answer": "A",
-      "explanationKo": "가이드: state its assumptions and remaining integration work.",
+      "answer": "C",
+      "explanationKo": "정답: C. 전제 조건과 남은 통합 작업을 함께 적습니다.\n\n왜 그런가요?\n이점 설명은 '이 조건이 맞으면, 이 일을 더 하면, 이런 결과가 기대된다'는 형태여야 합니다. 전제와 남은 일을 밝혀야 의사결정자가 비용과 위험을 함께 판단할 수 있습니다.\n\n기억 팁: 결과 + 전제 + 남은 일.\n\n다시 볼 곳: 레슨 「이해관계자 가치」 본문 3번째 문단",
       "sourceIds": [
         "R21"
       ],
-      "tags": [],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -9439,39 +9454,42 @@
       "options": [
         {
           "id": "A",
-          "text": "No, because OpenUSD only works for film and animation pipelines",
+          "text": "No, because OpenUSD works only for film and animation pipelines",
           "textKo": "아니다. OpenUSD는 영화·애니메이션 파이프라인에서만 쓸 수 있다",
           "correct": false,
-          "explanationKo": "로보틱스, 디지털 트윈 등 여러 분야에서 쓰입니다."
+          "explanationKo": "[오답 · 함정: 출신 분야에만 쓰인다] OpenUSD는 로보틱스, 디지털 트윈, 제조 등 여러 분야에서 쓰입니다."
         },
         {
           "id": "B",
           "text": "Yes, guaranteed, because it is the industry standard for 3D data",
-          "textKo": "그렇다. 3D 데이터의 업계 표준이므로 보장된다",
+          "textKo": "그렇다. 3D 데이터 업계 표준이므로 보장된다",
           "correct": false,
-          "explanationKo": "표준이라는 사실이 납기 단축을 보장하지 않습니다."
+          "explanationKo": "[오답 · 함정: 표준 = 효과 보장] 표준이라는 사실이 우리 프로젝트의 납기 단축을 보장하지 않습니다."
         },
         {
           "id": "C",
-          "text": "Possibly, for specific bottlenecks; propose a measured pilot first",
-          "textKo": "특정 병목에는 그럴 수 있다. 먼저 측정 가능한 파일럿을 제안한다",
-          "correct": true,
-          "explanationKo": "도입은 증명된 사실이 아니라 검증할 가설입니다. 특정 병목에 대해 측정 가능한 파일럿을 제안하는 것이 정확합니다."
+          "text": "Yes, as soon as every staff member finishes the training course",
+          "textKo": "그렇다. 전 직원이 교육 과정을 마치는 즉시",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 교육 = 성과] 교육은 활동입니다. 납기에 영향을 주는 병목이 해결되는지는 별개입니다."
         },
         {
           "id": "D",
-          "text": "Yes, as soon as all staff complete the OpenUSD training course",
-          "textKo": "그렇다. 전 직원이 OpenUSD 교육을 마치면 바로",
-          "correct": false,
-          "explanationKo": "교육은 활동일 뿐 결과를 보장하지 않습니다."
+          "text": "Possibly, for specific bottlenecks; propose a measured pilot first",
+          "textKo": "특정 병목에는 그럴 수 있다. 먼저 측정 가능한 파일럿을 제안한다",
+          "correct": true,
+          "explanationKo": "[정답] 도입 효과는 증명된 사실이 아니라 검증할 가설입니다. 어떤 병목에 효과가 있을지 정하고 파일럿으로 재 보자고 답합니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "가이드 오해 포인트: Adoption is a proposal to test, not proof that delivery gets faster.",
+      "answer": "D",
+      "explanationKo": "정답: D. 특정 병목에 대해 측정 가능한 파일럿을 제안합니다.\n\n왜 그런가요?\n정직하고 정확한 답은 '어디에, 얼마나'를 재 보자는 것입니다. 무조건 된다거나 안 된다고 답하면 나중에 신뢰를 잃습니다.\n\n기억 팁: 도입 효과 = 검증할 가설.\n\n다시 볼 곳: 레슨 「이해관계자 가치」 본문 4번째 문단",
       "sourceIds": [
         "R21"
       ],
-      "tags": [],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -9849,44 +9867,47 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "Two reviewers open the same USD file but see different images. Which is a likely reason?",
+      "stem": "Two reviewers open the same USD file but see different images. What is a likely reason?",
       "stemKo": "두 리뷰어가 같은 USD 파일을 열었는데 서로 다른 이미지를 봅니다. 가능성 높은 이유는 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "USD files randomly change their content on each open",
-          "textKo": "USD 파일 내용이 열 때마다 무작위로 바뀐다",
-          "correct": false,
-          "explanationKo": "USD 파일은 열 때마다 바뀌지 않습니다."
+          "text": "They use different render delegates or renderer settings",
+          "textKo": "서로 다른 렌더 델리게이트나 렌더러 설정을 쓴다",
+          "correct": true,
+          "explanationKo": "[정답] Storm과 패스 트레이서처럼 델리게이트가 다르거나 샘플 수·색 관리 설정이 다르면 같은 파일도 다르게 보입니다."
         },
         {
           "id": "B",
-          "text": "USD forbids two people from opening one file",
-          "textKo": "USD는 두 사람이 한 파일을 여는 것을 금지한다",
+          "text": "USD files randomly change their content each time they open",
+          "textKo": "USD 파일 내용은 열 때마다 무작위로 바뀐다",
           "correct": false,
-          "explanationKo": "그런 제한은 없습니다."
+          "explanationKo": "[오답 · 함정: 파일이 불안정] USD 파일은 열 때마다 바뀌지 않습니다. 같은 입력이면 같은 합성 결과입니다."
         },
         {
           "id": "C",
-          "text": "One reviewer's file is in a different time zone",
-          "textKo": "한 리뷰어의 파일이 다른 시간대에 있다",
+          "text": "USD forbids two people from opening the same file at once",
+          "textKo": "USD는 두 사람이 같은 파일을 동시에 여는 것을 금지한다",
           "correct": false,
-          "explanationKo": "시간대는 무관합니다."
+          "explanationKo": "[오답 · 함정: 동시 열기 제한] 그런 제한은 없습니다. 여러 사람이 같은 파일을 열 수 있습니다."
         },
         {
           "id": "D",
-          "text": "They use different render delegates or settings",
-          "textKo": "서로 다른 렌더 델리게이트나 설정을 쓴다",
-          "correct": true,
-          "explanationKo": "델리게이트나 렌더러 설정이 다르면 같은 파일도 다르게 보일 수 있습니다."
+          "text": "One reviewer's copy of the file is stored in another time zone",
+          "textKo": "한 리뷰어의 파일 사본이 다른 시간대에 저장되어 있다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 지역 설정이 영향] 시간대는 장면 내용이나 렌더 결과와 관계가 없습니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "같은 입력 파일 ≠ 같은 렌더링 조건.",
+      "answer": "A",
+      "explanationKo": "정답: A. 렌더 델리게이트나 설정이 다르기 때문입니다.\n\n왜 그런가요?\n같은 파일은 같은 '재료'일 뿐입니다. 어떤 렌더러로, 어떤 설정과 카메라·조명으로 그리느냐에 따라 결과 이미지가 달라집니다.\n\n기억 팁: 같은 파일 ≠ 같은 렌더 조건.\n\n다시 볼 곳: 레슨 「시각화 전략」 본문 1~2번째 문단",
       "sourceIds": [
         "R18"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -9909,39 +9930,42 @@
       "options": [
         {
           "id": "A",
-          "text": "Delegate, renderer and color settings, camera, lighting, scene state",
-          "textKo": "델리게이트, 렌더러·컬러 설정, 카메라, 조명, 씬 상태",
-          "correct": true,
-          "explanationKo": "가이드가 제시하는 정렬 항목 전체입니다."
+          "text": "Only the file name and the folder where the file is stored",
+          "textKo": "파일 이름과 파일이 저장된 폴더만",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 같은 파일이면 충분] 같은 파일이라도 렌더 조건이 다르면 이미지가 다릅니다."
         },
         {
           "id": "B",
-          "text": "Only the file name and the folder the file is stored in",
-          "textKo": "파일 이름과 파일이 저장된 폴더만",
-          "correct": false,
-          "explanationKo": "같은 파일이라도 렌더 조건이 다르면 결과가 다릅니다."
+          "text": "Delegate, renderer and color settings, camera, lighting, scene state",
+          "textKo": "델리게이트·설정·카메라·조명·장면 상태",
+          "correct": true,
+          "explanationKo": "[정답] 렌더 환경 전체를 맞춰야 같은 그림을 볼 수 있습니다. 하나라도 다르면 비교가 어긋납니다."
         },
         {
           "id": "C",
           "text": "Only the number of prims, which must match on both machines",
-          "textKo": "양쪽 장비에서 일치해야 하는 프림 개수만",
+          "textKo": "양쪽 장비에서 같아야 하는 프림 개수만",
           "correct": false,
-          "explanationKo": "프림 수가 같아도 렌더 조건이 다르면 이미지가 다릅니다."
+          "explanationKo": "[오답 · 함정: 개수가 같으면 같은 장면] 프림 수가 같아도 렌더러, 카메라, 조명이 다르면 이미지가 다릅니다."
         },
         {
           "id": "D",
-          "text": "Only the monitor brightness and the room lighting around each reviewer",
+          "text": "Only the monitor brightness and the room lighting of each reviewer",
           "textKo": "각 리뷰어의 모니터 밝기와 리뷰어가 앉은 방의 조명만",
           "correct": false,
-          "explanationKo": "표시 환경도 영향이 있지만, 렌더 조건을 맞추지 않으면 비교할 수 없습니다."
+          "explanationKo": "[오답 · 함정: 보는 환경만 맞추면 된다] 표시 환경도 영향이 있지만, 렌더 조건을 맞추지 않으면 비교할 수 없습니다."
         }
       ],
-      "answer": "A",
-      "explanationKo": "가이드: a shared input filename is not a full rendering contract.",
+      "answer": "B",
+      "explanationKo": "정답: B. 델리게이트, 설정, 카메라, 조명, 장면 상태를 모두 맞춥니다.\n\n왜 그런가요?\n체크리스트로 기억합니다. 렌더 델리게이트와 버전, 렌더러 설정, 색 관리, 카메라, 조명, 장면 상태(배리언트 선택, 페이로드 로드, 타임코드, 세션 레이어)입니다.\n\n기억 팁: 파일 이름 공유 ≠ 렌더링 계약.\n\n다시 볼 곳: 레슨 「시각화 전략」 본문 2번째 문단",
       "sourceIds": [
         "R18"
       ],
-      "tags": [],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -9959,45 +9983,48 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "Which 'scene state' differences can change what reviewers see even with the same renderer?",
-      "stemKo": "같은 렌더러를 쓰더라도 리뷰어가 보는 내용을 바꿀 수 있는 '씬 상태' 차이는 무엇입니까?",
+      "stem": "Even with the same renderer, which 'scene state' differences can change what reviewers see?",
+      "stemKo": "같은 렌더러를 쓰더라도 리뷰어가 보는 내용을 바꿀 수 있는 '장면 상태' 차이는 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "The layer's file permissions",
-          "textKo": "레이어의 파일 권한",
+          "text": "The file permissions set on each layer",
+          "textKo": "각 레이어에 설정된 파일 권한",
           "correct": false,
-          "explanationKo": "권한은 내용에 영향을 주지 않습니다."
+          "explanationKo": "[오답 · 함정: 권한이 내용을 바꾼다] 파일 권한은 열 수 있는지만 정합니다. 합성 결과는 바꾸지 않습니다."
         },
         {
           "id": "B",
-          "text": "The order of entries in the operating system's file browser",
-          "textKo": "운영체제 파일 탐색기에 보이는 항목의 정렬 순서",
+          "text": "The sort order shown in the operating system's file browser",
+          "textKo": "운영체제 파일 탐색기 화면에 보이는 파일 정렬 순서",
           "correct": false,
-          "explanationKo": "무관합니다."
+          "explanationKo": "[오답 · 함정: 보이는 순서가 의미] 탐색기 정렬은 USD 내용과 관계가 없습니다."
         },
         {
           "id": "C",
-          "text": "Variant selections, payload load state and the time code",
-          "textKo": "배리언트 선택, 페이로드 로드 상태, 타임코드",
-          "correct": true,
-          "explanationKo": "배리언트 선택, 페이로드 로드 상태, 타임코드가 다르면 합성 결과 자체가 달라집니다."
+          "text": "The username of the person who authored the layer",
+          "textKo": "레이어를 작성한 사람의 사용자 이름",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 작성자가 결과에 영향] 작성자 이름은 렌더 결과에 영향을 주지 않습니다."
         },
         {
           "id": "D",
-          "text": "The author's username",
-          "textKo": "작성자의 사용자 이름",
-          "correct": false,
-          "explanationKo": "무관합니다."
+          "text": "Variant selections, payload load state and the time code",
+          "textKo": "배리언트 선택, 페이로드 로드 상태, 타임코드",
+          "correct": true,
+          "explanationKo": "[정답] 이 셋이 다르면 합성 결과 자체가 달라집니다. 다른 그리퍼, 빠진 부품, 다른 순간의 자세가 보일 수 있습니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "씬 상태도 렌더링 계약에 포함됩니다.",
+      "answer": "D",
+      "explanationKo": "정답: D. 배리언트 선택, 페이로드 로드 상태, 타임코드입니다.\n\n왜 그런가요?\n렌더러가 같아도 렌더러에 들어가는 장면이 다르면 결과가 다릅니다. 그래서 장면 상태도 렌더링 계약에 포함해 함께 맞춥니다.\n\n기억 팁: 같은 렌더러 + 다른 장면 상태 = 다른 그림.\n\n다시 볼 곳: 레슨 「시각화 전략」 본문 2번째 문단(장면 상태)",
       "sourceIds": [
         "R18",
         "R11"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -10020,39 +10047,42 @@
       "options": [
         {
           "id": "A",
-          "text": "Flattening the scene and deleting all cameras so views cannot differ",
-          "textKo": "시점이 달라지지 않도록 씬을 평탄화하고 카메라를 모두 지운다",
+          "text": "Flatten the scene and delete all of its cameras so that views cannot differ",
+          "textKo": "시점이 달라지지 않도록 장면을 평탄화하고 카메라를 모두 지운다",
           "correct": false,
-          "explanationKo": "카메라를 지우면 오히려 시점을 고정할 수 없습니다."
+          "explanationKo": "[오답 · 함정: 없애면 같아진다] 카메라를 지우면 각자 다른 시점으로 보게 되어 오히려 맞추기 어렵습니다."
         },
         {
           "id": "B",
-          "text": "A review layer pinning camera, lights and variants, plus written settings",
-          "textKo": "카메라·조명·배리언트를 고정한 리뷰 레이어와 문서화된 설정",
-          "correct": true,
-          "explanationKo": "리뷰 레이어와 렌더러·색 관리 설정 문서를 함께 공유하면 재현성이 높아집니다."
+          "text": "Ask everyone to use the default settings of their own tool",
+          "textKo": "각자 자기 도구의 기본 설정을 쓰라고 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 기본값은 다 같다] 기본 설정은 도구와 버전마다 다릅니다. 같은 조건이라는 보장이 없습니다."
         },
         {
           "id": "C",
-          "text": "Asking everyone to use the default settings of their own tool",
-          "textKo": "각자 자기 툴의 기본 설정을 쓰라고 한다",
-          "correct": false,
-          "explanationKo": "기본값은 툴마다 다를 수 있습니다."
+          "text": "A review layer that pins camera, lights, variants, with written settings",
+          "textKo": "카메라·조명·배리언트를 고정한 리뷰 레이어와 문서화된 설정",
+          "correct": true,
+          "explanationKo": "[정답] 리뷰 레이어로 장면 상태를 고정하고, 렌더러·색 관리 설정을 문서로 함께 보내면 누구나 같은 조건으로 볼 수 있습니다."
         },
         {
           "id": "D",
-          "text": "Sending a screenshot so others can match it by eye",
-          "textKo": "다른 사람이 눈으로 맞출 수 있도록 스크린샷을 보낸다",
+          "text": "Send a screenshot so that others can match it by eye",
+          "textKo": "다른 사람이 눈으로 맞출 수 있게 스크린샷을 보낸다",
           "correct": false,
-          "explanationKo": "스크린샷은 설정을 재현하지 못합니다."
+          "explanationKo": "[오답 · 함정: 그림을 보여 주면 된다] 스크린샷은 설정을 재현하게 해 주지 않습니다. 눈으로 맞추기도 어렵습니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "레슨 예제: 리뷰 레이어로 장면 상태 고정.",
+      "answer": "C",
+      "explanationKo": "정답: C. 리뷰 레이어와 문서화된 렌더 설정을 함께 공유합니다.\n\n왜 그런가요?\n리뷰 레이어는 '이 카메라로, 이 조명으로, 이 배리언트로 보세요'라는 약속을 파일로 만든 것입니다. 렌더러 설정까지 적어 두면 재현성이 크게 높아집니다.\n\n기억 팁: 리뷰 조건도 레이어로 고정.\n\n다시 볼 곳: 레슨 「시각화 전략」 본문 4번째 문단",
       "sourceIds": [
         "R18"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -10075,39 +10105,42 @@
       "options": [
         {
           "id": "A",
-          "text": "Yes, because Hydra enforces pixel-identical output",
-          "textKo": "그렇다. Hydra가 픽셀 단위로 동일한 출력을 강제하기 때문",
-          "correct": false,
-          "explanationKo": "Hydra는 인터페이스를 통일할 뿐 결과를 동일하게 만들지 않습니다."
+          "text": "No; renderers may interpret the same materials and lights differently",
+          "textKo": "아니다. 렌더러마다 같은 재질과 조명을 다르게 해석할 수 있다",
+          "correct": true,
+          "explanationKo": "[정답] Hydra는 데이터를 넘기는 길을 통일할 뿐입니다. 재질 해석과 조명 계산은 렌더러마다 다를 수 있습니다."
         },
         {
           "id": "B",
-          "text": "Yes, as long as the scene is saved in the binary .usdc format",
-          "textKo": "그렇다. 씬을 바이너리 .usdc 포맷으로 저장하기만 하면",
+          "text": "Yes, because Hydra enforces pixel-identical output for every delegate",
+          "textKo": "그렇다. Hydra가 모든 델리게이트에 픽셀 단위로 같은 출력을 강제하기 때문",
           "correct": false,
-          "explanationKo": "인코딩은 렌더 결과에 영향을 주지 않습니다."
+          "explanationKo": "[오답 · 함정: 공통 구조 = 같은 결과] Hydra는 인터페이스를 맞출 뿐 결과 이미지를 같게 만들지 않습니다."
         },
         {
           "id": "C",
-          "text": "Yes, if all renderers run on the same GPU model and driver",
-          "textKo": "그렇다. 모든 렌더러가 같은 GPU 모델과 드라이버에서 실행된다면",
+          "text": "Yes, as long as the scene is saved in the binary .usdc format",
+          "textKo": "그렇다. 장면을 바이너리 .usdc로 저장하기만 하면",
           "correct": false,
-          "explanationKo": "하드웨어가 같아도 렌더러 알고리즘이 다르면 결과가 다릅니다."
+          "explanationKo": "[오답 · 함정: 포맷이 결과를 정한다] 저장 포맷은 렌더 결과에 영향을 주지 않습니다."
         },
         {
           "id": "D",
-          "text": "No; renderers may interpret the same materials and lights differently",
-          "textKo": "아니다. 렌더러마다 같은 머티리얼과 조명을 다르게 해석할 수 있다",
-          "correct": true,
-          "explanationKo": "같은 데이터를 받아도 렌더러마다 재질·조명 해석이 다를 수 있습니다."
+          "text": "Yes, if every renderer runs on the same GPU model and driver",
+          "textKo": "그렇다. 모든 렌더러가 같은 GPU 모델과 드라이버에서 돈다면",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 하드웨어가 같으면 결과도 같다] 하드웨어가 같아도 렌더러 알고리즘이 다르면 결과가 다릅니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "가이드: architectural compatibility does not guarantee identical images.",
+      "answer": "A",
+      "explanationKo": "정답: A. 보장하지 않습니다.\n\n왜 그런가요?\nHydra 덕분에 여러 렌더러가 같은 장면 데이터를 받을 수 있지만, '아키텍처 호환 = 같은 이미지'는 아닙니다. 같은 악보를 받아도 연주자마다 소리가 다른 것과 같습니다.\n\n기억 팁: 같은 입력 경로 ≠ 같은 그림.\n\n다시 볼 곳: 레슨 「시각화 전략」 본문 3번째 문단",
       "sourceIds": [
         "R18"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
@@ -10126,45 +10159,48 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "A customer and your team review a robot cell remotely. They see a different gripper and darker lighting. What is the most systematic fix?",
+      "stem": "A customer and your team review a robot cell remotely. The customer sees a different gripper and darker lighting. What is the most systematic fix?",
       "stemKo": "고객과 우리 팀이 원격으로 로봇 셀을 리뷰하는데, 고객 쪽에는 다른 그리퍼가 보이고 조명도 더 어둡습니다. 가장 체계적인 해결책은 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Ask the customer to raise monitor brightness and pick the right gripper by hand",
-          "textKo": "고객에게 모니터 밝기를 올리고 그리퍼를 수동으로 고르라고 요청한다",
+          "text": "Ask the customer to raise brightness and pick the gripper by hand",
+          "textKo": "고객에게 화면 밝기를 올리고 그리퍼를 직접 고르라고 한다",
           "correct": false,
-          "explanationKo": "개인 조정은 재현되지 않고 원인(설정 불일치)을 고치지 못합니다."
+          "explanationKo": "[오답 · 함정: 각자 맞추면 된다] 개인 조정은 다음 리뷰에서 재현되지 않고, 설정 불일치라는 원인도 고치지 못합니다."
         },
         {
           "id": "B",
-          "text": "Convert the scene to USDZ, which locks variants and lighting for every viewer",
-          "textKo": "모든 뷰어에서 배리언트와 조명이 고정되도록 씬을 USDZ로 변환한다",
-          "correct": false,
-          "explanationKo": "USDZ로 묶어도 렌더러와 컬러 설정 차이는 남습니다."
+          "text": "Agree on a rendering contract: shared review layer, same delegate and settings",
+          "textKo": "렌더링 계약 합의: 공유 리뷰 레이어, 같은 델리게이트와 설정",
+          "correct": true,
+          "explanationKo": "[정답] 다른 그리퍼는 배리언트 선택 차이, 어두운 조명은 조명·색 설정 차이일 가능성이 큽니다. 장면 상태와 렌더 조건을 함께 맞춥니다."
         },
         {
           "id": "C",
-          "text": "Agree on a rendering contract: shared review layer, same delegate and settings",
-          "textKo": "렌더링 계약을 합의한다: 공유 리뷰 레이어, 같은 델리게이트와 설정",
-          "correct": true,
-          "explanationKo": "장면 상태와 렌더링 조건 전체를 계약으로 맞추는 것이 체계적인 해결책입니다."
+          "text": "Convert the scene to USDZ, which locks variants and lighting for all viewers",
+          "textKo": "모든 뷰어에서 배리언트와 조명이 고정되도록 장면을 USDZ로 바꾼다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 묶으면 고정된다] USDZ로 묶어도 렌더러와 색 설정 차이는 그대로 남습니다."
         },
         {
           "id": "D",
           "text": "Send the same file again under a new name so caches are refreshed",
           "textKo": "캐시가 갱신되도록 같은 파일을 새 이름으로 다시 보낸다",
           "correct": false,
-          "explanationKo": "파일 이름은 렌더 조건과 배리언트 선택을 바꾸지 않습니다."
+          "explanationKo": "[오답 · 함정: 캐시 문제] 파일 이름은 렌더 조건과 배리언트 선택을 바꾸지 않습니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "다른 그리퍼 = 배리언트 선택 차이, 어두운 조명 = 조명/색 관리 차이일 가능성이 큽니다.",
+      "answer": "B",
+      "explanationKo": "정답: B. 공유 리뷰 레이어와 같은 렌더 조건으로 렌더링 계약을 맞춥니다.\n\n왜 그런가요?\n증상을 원인으로 번역하면 됩니다. 다른 그리퍼 → 배리언트 선택, 어두운 조명 → 조명 레이어나 색 관리. 둘 다 렌더링 계약(장면 상태 + 렌더 설정)을 맞추면 해결됩니다.\n\n기억 팁: 증상 → 원인 항목 → 계약으로 고정.\n\n다시 볼 곳: 레슨 「시각화 전략」 본문 2번째, 4번째 문단",
       "sourceIds": [
         "R18",
         "R11"
       ],
-      "tags": [],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -10183,44 +10219,47 @@
       "difficulty": "Beginner",
       "type": "single-choice",
       "stem": "Why is \"this tool supports USD\" an insufficient compatibility claim?",
-      "stemKo": "\"이 툴은 USD를 지원합니다\"라는 호환성 주장이 불충분한 이유는 무엇입니까?",
+      "stemKo": "\"이 도구는 USD를 지원합니다\"라는 호환성 주장이 불충분한 이유는 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Because no tool fully supports the USD file format yet",
+          "text": "No tool fully supports the USD file format yet",
           "textKo": "아직 USD 포맷을 완전히 지원하는 도구가 없기 때문",
           "correct": false,
-          "explanationKo": "많은 도구가 USD를 지원합니다. 문제는 지원 범위가 다르다는 점입니다."
+          "explanationKo": "[오답 · 함정: 지원 도구가 없다] 많은 도구가 USD를 지원합니다. 문제는 지원 범위가 서로 다르다는 점입니다."
         },
         {
           "id": "B",
-          "text": "Support varies by feature and direction",
-          "textKo": "지원 범위는 기능과 방향에 따라 다르다",
-          "correct": true,
-          "explanationKo": "USD 지원 범위는 기능과 방향별로 다르므로 기능별 수용 계획이 필요합니다."
+          "text": "Vendors are not legally allowed to claim USD support",
+          "textKo": "벤더는 법적으로 USD 지원을 주장할 수 없기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 법적 제한] 그런 규정은 없습니다. 문제는 주장이 너무 넓어 무엇이 되는지 알 수 없다는 점입니다."
         },
         {
           "id": "C",
-          "text": "Because vendors are legally not allowed to make USD support claims",
-          "textKo": "벤더는 법적으로 USD 지원을 주장할 수 없기 때문",
-          "correct": false,
-          "explanationKo": "그런 규정은 없습니다."
+          "text": "Support varies by feature and by data direction",
+          "textKo": "지원 범위가 기능과 데이터 방향에 따라 다르기 때문",
+          "correct": true,
+          "explanationKo": "[정답] 가져오기만 되는지, 내보내기도 되는지, 배리언트·물리·재질 중 무엇을 이해하는지가 도구마다 다릅니다."
         },
         {
           "id": "D",
-          "text": "Because USD has only one feature, so the claim says nothing",
+          "text": "USD has only one feature, so the claim says nothing",
           "textKo": "USD에는 기능이 하나뿐이라 그 주장이 아무 의미가 없기 때문",
           "correct": false,
-          "explanationKo": "USD는 컴포지션, 스키마 등 많은 기능을 가집니다."
+          "explanationKo": "[오답 · 함정: USD는 단순하다] USD는 컴포지션, 스키마, 타임 샘플 등 많은 기능을 가집니다. 그래서 오히려 범위를 따져야 합니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "가이드: Replace \"supports USD\" with a feature-based acceptance plan.",
+      "answer": "C",
+      "explanationKo": "정답: C. 지원 범위가 기능과 방향마다 다르기 때문입니다.\n\n왜 그런가요?\n'USD 지원'은 '자동차 운전 가능'처럼 너무 넓은 말입니다. 우리에게 필요한 기능(컴포지션 보존, 재질, 물리)과 방향(가져오기, 내보내기, 왕복)별로 확인해야 합니다.\n\n기억 팁: '지원한다' 대신 기능별 수용 기준.\n\n다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 본문 1~2번째 문단",
       "sourceIds": [
         "R16",
         "R17"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -10243,39 +10282,42 @@
       "options": [
         {
           "id": "A",
-          "text": "One layer with the arcs resolved into plain opinions",
-          "textKo": "아크가 일반 오피니언으로 해소된 단일 레이어",
-          "correct": true,
-          "explanationKo": "Flatten은 합성 결과를 아크가 없는 단일 레이어로 굽습니다."
-        },
-        {
-          "id": "B",
           "text": "A new sublayer stack that keeps the same composition arcs",
           "textKo": "같은 컴포지션 아크를 유지한 새 서브레이어 스택",
           "correct": false,
-          "explanationKo": "Flatten은 아크를 해소해 레이어 하나로 만듭니다."
+          "explanationKo": "[오답 · 함정: 평탄화는 구조 정리] Flatten은 아크를 남기지 않습니다. 결과는 레이어 하나입니다."
+        },
+        {
+          "id": "B",
+          "text": "A rendered preview image of the current stage",
+          "textKo": "현재 스테이지를 렌더링한 미리보기 이미지",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: Flatten = 렌더] Flatten은 이미지가 아니라 USD 레이어를 만듭니다."
         },
         {
           "id": "C",
-          "text": "A rendered image",
-          "textKo": "렌더된 이미지",
+          "text": "A USDZ package that keeps every variant and sublayer",
+          "textKo": "모든 배리언트와 서브레이어를 유지한 USDZ 패키지",
           "correct": false,
-          "explanationKo": "이미지를 만들지 않습니다."
+          "explanationKo": "[오답 · 함정: 평탄화 = 패키징] Flatten은 USDZ를 만들지 않고, 선택되지 않은 배리언트는 사라집니다."
         },
         {
           "id": "D",
-          "text": "A USDZ package that keeps every variant and sublayer intact",
-          "textKo": "모든 배리언트와 서브레이어를 그대로 유지한 USDZ 패키지",
-          "correct": false,
-          "explanationKo": "Flatten은 USDZ를 만들지 않으며, 선택되지 않은 배리언트는 사라집니다."
+          "text": "One layer with the arcs resolved into plain opinions",
+          "textKo": "아크가 일반 오피니언으로 풀린 레이어 하나",
+          "correct": true,
+          "explanationKo": "[정답] 합성 결과를 레이어 하나로 굽습니다. 레퍼런스·서브레이어 같은 아크는 사라지고 그 결과 값만 남습니다."
         }
       ],
-      "answer": "A",
-      "explanationKo": "Flatten ≠ 단순 레이어 병합.",
+      "answer": "D",
+      "explanationKo": "정답: D. 아크가 풀린 레이어 하나를 만듭니다.\n\n왜 그런가요?\nFlatten은 '지금 보이는 합성 결과를 사진처럼 굽기'입니다. 아크와 출처 정보가 사라지고, 배리언트는 선택된 것만 남습니다. 단순히 레이어 파일을 이어 붙이는 것과는 다릅니다.\n\n기억 팁: Flatten = 합성 결과를 한 장으로 굽기.\n\n다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 본문 3번째 문단",
       "sourceIds": [
         "R29"
       ],
-      "tags": [],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
