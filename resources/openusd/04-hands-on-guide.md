@@ -1279,8 +1279,6 @@ usdzip --list gripper.usdz       # 패키지 안 파일 목록
 usdtree shot.usda                # 합성된 프림 계층 보기
 ```
 
----
-
 ## 9. 검증 결과와 실행하지 못한 항목
 
 검증 환경: Linux, Python 3, `usd-core` 26.11 (PyPI), 2026-12-10 (8절은 2026-12-11). 검증 명령:
