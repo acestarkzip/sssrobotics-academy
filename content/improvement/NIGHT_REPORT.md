@@ -110,7 +110,7 @@
 - `content/improvement/mock/questions.mock.json`, `MOCK_PREVIEW.md` (해설 275개, 선택지 2개)
 - `content/improvement/mock/MOCK_FINAL_QA.md` (새 파일)
 - `content/improvement/glossary/GLOSSARY_PREVIEW.md` (새 파일)
-- `content/improvement/tools/` 새 검사 도구 6개: `verify_lesson_claims.py`, `review_all.py`, `verify_glossary_claims.py`, `mock_final_qa.py`, `check_compat.py`
+- `content/improvement/tools/` 새 검사 도구 5개: `verify_lesson_claims.py`, `review_all.py`, `verify_glossary_claims.py`, `mock_final_qa.py`, `check_compat.py`
 - `resources/openusd/03-exam-english-guide.md`, `04-hands-on-guide.md`
 - `content/improvement/NIGHT_REPORT.md` (이 문서)
 
