@@ -1,0 +1,3 @@
+# beta-v0.9.4-2026.12.11
+
+Unified existing color literals into theme variables; shared card/button radii and spacing; dark default, light and system preferences persisted in active study state. System media-query change supported. Existing official assets unchanged. Lesson TOC uses stable section names; scroll checkpoint is section-level, not exact character/pixel. Home resume chooses newest saved unfinished lesson; existing completed lessons retained. Seven-day panel derives only from actual dated completion/submitted records; no historical guesses. Existing auth disabled, no new network reporting, no Professional changes. Browser visual contrast, layout, touch and PWA QA still required; automatic tests are data/logic checks. Cache v21.
