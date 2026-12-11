@@ -5,9 +5,9 @@
 
 ## 이 가이드의 코드 검증 방식
 
-- 아래의 모든 ```python 블록과 ```usda 블록은 `usd-core` 26.11 (PyPI 패키지, Python 3)에서 **직접 실행 또는 파싱해 통과**했습니다. 검증 명령은 `python3 resources/openusd/tools/check_resources.py`입니다.
+- 아래의 모든 `python` 코드 블록과 `usda` 코드 블록은 `usd-core` 26.11 (PyPI 패키지, Python 3)에서 **직접 실행 또는 파싱해 통과**했습니다. 검증 명령은 `python3 resources/openusd/tools/check_resources.py`입니다.
 - 각 Python 블록은 **독립 실행형**입니다. 빈 임시 폴더에서 처음부터 끝까지 실행되며, 앞 블록의 결과에 의존하지 않습니다. 블록 안의 `assert` 문이 설명과 실제 동작이 같은지 확인합니다. 설명과 다르게 동작하면 검증 스크립트가 실패합니다.
-- ```shell 블록(예: `usdview`, `usdcat`)은 **실행하지 않았습니다**. PyPI의 `usd-core` 패키지에는 명령줄 도구와 usdview가 포함되어 있지 않기 때문입니다. 실행하지 못한 항목은 [8. 검증 결과와 실행하지 못한 항목](#8-검증-결과와-실행하지-못한-항목)에 모아 두었습니다.
+- `shell` 명령 블록(예: `usdview`, `usdcat`)은 **실행하지 않았습니다**. PyPI의 `usd-core` 패키지에는 명령줄 도구와 usdview가 포함되어 있지 않기 때문입니다. 실행하지 못한 항목은 [8. 검증 결과와 실행하지 못한 항목](#8-검증-결과와-실행하지-못한-항목)에 모아 두었습니다.
 
 | 절 | 주제 | 관련 레슨 | 함께 풀 문제 (예) |
 |---|---|---|---|
@@ -259,8 +259,9 @@ UsdGeom.Xform.Define(stage, "/Cell/Robot_01")          # 루트 레이어에 def
 attr = stage.GetPrimAtPath("/Cell/Robot_01").GetAttribute("sss:speedScale")
 assert attr.Get() == 2.0                               # sim이 목록 앞쪽 -> 승리
 
+import os
 # 어떤 레이어가 기여하는지 강한 순서로 확인 (진단의 기본 도구)
-stack = [spec.layer.identifier.split("/")[-1] for spec in attr.GetPropertyStack()]
+stack = [os.path.basename(spec.layer.identifier) for spec in attr.GetPropertyStack()]
 print(stack)
 assert stack == ["sim.usda", "layout.usda"]
 
@@ -701,7 +702,7 @@ print(stage.GetRootLayer().ExportToString())
 
 class "_class_SensorMount"
 {
-    double sss:tiltDeg = 15
+    custom double sss:tiltDeg = 15
 }
 
 def Xform "Cell" (
@@ -722,7 +723,7 @@ def Xform "Cell" (
             prepend inherits = </_class_SensorMount>
         )
         {
-            rel sss:targetConveyor = </Cell/Conveyor>
+            custom rel sss:targetConveyor = </Cell/Conveyor>
         }
     }
 
@@ -730,7 +731,7 @@ def Xform "Cell" (
         prepend payload = @./conveyor_highres.usda@
     )
     {
-        double sss:speedMps.timeSamples = {
+        custom double sss:speedMps.timeSamples = {
             0: 0,
             24: 0.5,
         }
@@ -847,8 +848,9 @@ def check_asset(path):
     if dp and not Usd.ModelAPI(dp).GetKind():
         problems.append("루트 프림 kind 없음")
     for p in st.Traverse():
-        if " " in p.GetName():
-            problems.append(f"공백이 있는 이름: {p.GetPath()}")
+        name = p.GetName()
+        if any(tok in name.lower() for tok in ("_v1", "_v2", "_final")):
+            problems.append(f"버전·상태가 포함된 이름: {p.GetPath()}")
     return problems
 
 good = Usd.Stage.CreateNew("good_gripper.usda")
@@ -895,8 +897,8 @@ python3 resources/openusd/tools/check_resources.py
 
 | 항목 | 결과 |
 |---|---|
-| 이 문서의 ```python 블록 | 전부 실행 통과 (블록 안 `assert`로 설명한 동작 확인) |
-| 이 문서의 ```usda 블록 | 전부 Sdf 파서로 구문 파싱 통과 |
+| 이 문서의 `python` 코드 블록 | 전부 실행 통과 (블록 안 `assert`로 설명한 동작 확인) |
+| 이 문서의 `usda` 코드 블록 | 전부 Sdf 파서로 구문 파싱 통과 |
 | 6-4절 USDA의 외부 파일 합성 | 구문만 확인. 참조 파일이 없으므로 합성 결과는 확인하지 않음 |
 
 **실행하지 못한 항목** (직접 확인 필요)

@@ -325,7 +325,7 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "What does the following Python print when it traverses the stage?",
+      "stem": "What does the following Python code print when it traverses the stage?",
       "stemKo": "다음 Python 코드로 스테이지(Stage)를 순회(Traverse)하면 무엇이 출력됩니까?",
       "code": {
         "language": "python",
@@ -637,7 +637,7 @@
       "stemKo": "아래 USDA에서 릴레이션십(Relationship)을 선언한 줄은 어느 것입니까?",
       "code": {
         "language": "usda",
-        "source": "def Cube \"Bracket\"\n{\n    double size = 0.5\n    token visibility = \"inherited\"\n    string label = \"/Looks/Steel\"\n    rel material:binding = </Looks/Steel>\n}"
+        "source": "def Cube \"Bracket\"\n{\n    double size = 0.5\n    token visibility = \"inherited\"\n    string materialPath = \"/Looks/Steel\"\n    rel material:binding = </Looks/Steel>\n}"
       },
       "options": [
         {
@@ -758,7 +758,7 @@
       "difficulty": "Intermediate",
       "type": "single-choice",
       "stem": "After an asset is referenced into a new scene, one of its relationship targets no longer resolves. What is the most likely reason?",
-      "stemKo": "에셋을 새 씬에 레퍼런스(Reference)한 뒤, 그 에셋의 릴레이션십(Relationship) 타깃 하나가 더 이상 해석되지 않습니다. 가장 가능성 높은 이유는 무엇입니까?",
+      "stemKo": "에셋을 새 장면에 레퍼런스(Reference)한 뒤, 그 에셋의 릴레이션십(Relationship) 타깃 하나가 더 이상 해석되지 않습니다. 가장 가능성 높은 이유는 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -779,7 +779,7 @@
           "text": "The target points to a prim outside the referenced subtree",
           "textKo": "타깃이 레퍼런스된 범위(서브트리) 밖의 프림을 가리킨다",
           "correct": true,
-          "explanationKo": "[정답] 레퍼런스는 에셋의 한 서브트리만 가져옵니다. 그 안을 가리키는 타깃은 리맵되지만, 밖을 가리키던 타깃은 새 씬에 그 경로가 없어 깨질 수 있습니다."
+          "explanationKo": "[정답] 레퍼런스는 에셋의 한 서브트리만 가져옵니다. 그 안을 가리키는 타깃은 리맵되지만, 밖을 가리키던 타깃은 새 장면에 그 경로가 없어 깨질 수 있습니다."
         },
         {
           "id": "D",
@@ -790,7 +790,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 레퍼런스된 범위 밖을 가리키는 타깃이기 때문입니다.\n\n왜 그런가요?\n에셋을 만들 때 릴레이션십이 에셋 내부(예: /Robot/Looks/...)만 가리키게 하면 어디에 레퍼런스하든 안전하게 리맵됩니다. 에셋 밖(예: /World/Looks)을 가리키면 새 씬에서 그 경로가 없을 수 있습니다.\n\n기억 팁: 에셋 안을 가리키면 따라 옮겨지고, 밖을 가리키면 끊길 수 있다.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 본문 4번째 문단",
+      "explanationKo": "정답: C. 레퍼런스된 범위 밖을 가리키는 타깃이기 때문입니다.\n\n왜 그런가요?\n에셋을 만들 때 릴레이션십이 에셋 내부(예: /Robot/Looks/...)만 가리키게 하면 어디에 레퍼런스하든 안전하게 리맵됩니다. 에셋 밖(예: /World/Looks)을 가리키면 새 장면에서 그 경로가 없을 수 있습니다.\n\n기억 팁: 에셋 안을 가리키면 따라 옮겨지고, 밖을 가리키면 끊길 수 있다.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 본문 4번째 문단",
       "sourceIds": [
         "R03",
         "R28"
@@ -842,8 +842,8 @@
         },
         {
           "id": "D",
-          "text": "It can hold several targets but cannot be time-sampled",
-          "textKo": "여러 타깃을 가질 수 있지만 타임 샘플은 가질 수 없다",
+          "text": "A relationship can hold several targets but cannot be time-sampled",
+          "textKo": "릴레이션십은 여러 타깃을 가질 수 있지만 타임 샘플은 가질 수 없다",
           "correct": true,
           "explanationKo": "[정답] 컬렉션처럼 여러 프림을 한꺼번에 가리킬 수 있지만, 시간에 따라 바뀌는 값(타임 샘플)은 가질 수 없습니다."
         }
@@ -874,7 +874,7 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A physics engineer must connect a revolute joint to the two robot links it constrains. Which modeling is consistent with UsdPhysics?",
+      "stem": "A physics engineer must connect a revolute joint to the two robot links it constrains. Which modeling approach is consistent with UsdPhysics?",
       "stemKo": "물리 엔지니어가 회전(revolute) 조인트를 그 조인트가 묶는 두 로봇 링크에 연결해야 합니다. UsdPhysics와 맞는 모델링은 무엇입니까?",
       "options": [
         {
@@ -2420,8 +2420,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "An attribute has time samples {0: 0.0, 24: 0.08} and no default value. What does attr.Get() (the Default time) return?",
-      "stemKo": "어떤 어트리뷰트(Attribute)에 타임 샘플(Time Sample) {0: 0.0, 24: 0.08}이 있고 기본값(Default Value)은 없습니다. attr.Get()(Default 시간)은 무엇을 반환합니까?",
+      "stem": "A custom attribute has time samples {0: 0.0, 24: 0.08} and no default value. What does attr.Get() (the Default time) return?",
+      "stemKo": "어떤 커스텀 어트리뷰트(Attribute)에 타임 샘플(Time Sample) {0: 0.0, 24: 0.08}이 있고 기본값(Default Value)은 없습니다. attr.Get()(Default 시간)은 무엇을 반환합니까?",
       "options": [
         {
           "id": "A",
@@ -2453,7 +2453,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 기본값이 없으므로 None입니다.\n\n왜 그런가요?\nGet()은 시간 인자가 없으면 Default 시간으로 질의합니다. Default 질의는 기본값을, 숫자 시간 질의는 타임 샘플을 봅니다. 이 어트리뷰트에는 타임 샘플만 있어서 Default 질의 결과는 비어 있습니다.\n\n기억 팁: Get() = 기본값 칸, Get(12) = 타임 샘플 칸.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 3번째 문단과 【보충】 문단",
+      "explanationKo": "정답: B. 기본값이 없으므로 None입니다.\n\n왜 그런가요?\nGet()은 시간 인자가 없으면 Default 시간으로 질의합니다. Default 질의는 기본값을, 숫자 시간 질의는 타임 샘플을 봅니다. 이 어트리뷰트에는 타임 샘플만 있어서 Default 질의 결과는 비어 있습니다.\n\n(스키마 폴백이 정의된 어트리뷰트라면 폴백 값을 반환하지만, 커스텀 어트리뷰트는 폴백이 없어 None입니다.)\n\n기억 팁: Get() = 기본값 칸, Get(12) = 타임 샘플 칸.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 3번째 문단과 【보충】 문단",
       "sourceIds": [
         "R06",
         "R13"
@@ -3158,7 +3158,7 @@
           "text": "Changing a variant selection or setting active = false",
           "textKo": "배리언트 선택을 바꾸거나 active = false로 설정하는 것",
           "correct": true,
-          "explanationKo": "[정답] 배리언트 선택은 어떤 오피니언 묶음을 쓸지 정하고, active = false는 프림을 합성 결과에서 빼 버립니다. 둘 다 스테이지 내용을 바꿉니다."
+          "explanationKo": "[정답] 배리언트 선택은 어떤 오피니언 묶음을 쓸지 정하고, active = false는 프림을 비활성화해 하위 계층 합성과 기본 순회(Traverse)에서 제외합니다. 둘 다 스테이지 내용을 바꿉니다."
         }
       ],
       "answer": "D",
@@ -3656,7 +3656,8 @@
       "domainId": "D2",
       "objectiveId": "2.1",
       "lessonIds": [
-        "L-D2-01"
+        "L-D2-01",
+        "L-D2-02"
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
@@ -4907,12 +4908,13 @@
       "domainId": "D2",
       "objectiveId": "2.4",
       "lessonIds": [
-        "L-D2-04"
+        "L-D2-04",
+        "L-D2-01"
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "Which USDA authors an internal reference to a prim in the same layer?",
-      "stemKo": "같은 레이어(Layer) 안의 프림(Prim)을 가리키는 내부 레퍼런스(Internal Reference)를 작성하는 USDA는 어느 것입니까?",
+      "stem": "Which USDA snippet authors an internal reference to a prim in the same layer stack (or layer)?",
+      "stemKo": "같은 레이어 스택(또는 레이어) 안의 프림(Prim)을 가리키는 내부 레퍼런스(Internal Reference)를 작성하는 USDA 코드는 어느 것입니까?",
       "options": [
         {
           "id": "A",
@@ -5589,8 +5591,8 @@
         },
         {
           "id": "D",
-          "text": "It is an opinion, so a stronger layer can override it",
-          "textKo": "오피니언이므로 더 강한 레이어가 덮어쓸 수 있다",
+          "text": "A selection is an opinion, so a stronger layer can override it",
+          "textKo": "선택은 오피니언이므로 더 강한 레이어가 덮어쓸 수 있다",
           "correct": true,
           "explanationKo": "[정답] 배리언트 선택도 메타데이터 오피니언입니다. 그래서 강도 규칙을 따르고, 더 강한 레이어가 적은 선택이 이깁니다."
         }
@@ -5978,7 +5980,7 @@
       "lessonIds": [
         "L-D2-07"
       ],
-      "difficulty": "Beginner",
+      "difficulty": "Intermediate",
       "type": "single-choice",
       "stem": "Which Python method lists the specs that contribute to an attribute, strongest first?",
       "stemKo": "어트리뷰트(Attribute)에 기여하는 스펙(Spec)을 강한 순서대로 나열하는 Python 메서드는 무엇입니까?",
@@ -6131,7 +6133,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 편집 대상이 다른 레이어였을 가능성이 가장 큽니다.\n\n왜 그런가요?\nSet()은 항상 현재 편집 대상 레이어에 씁니다. 기대한 파일에 값이 없다면, 먼저 stage.GetEditTarget()으로 어느 레이어에 쓰고 있었는지 확인합니다.\n\n기억 팁: 값이 엉뚱한 파일에 있으면 Edit Target부터.\n\n다시 볼 곳: 레슨 「비파괴 협업」 본문 3번째 문단",
+      "explanationKo": "정답: A. 편집 대상이 다른 레이어였을 가능성이 가장 큽니다.\n\n왜 그런가요?\nSet()은 항상 현재 편집 대상 레이어에 씁니다. 기대한 파일에 값이 없다면, 먼저 stage.GetEditTarget()으로 어느 레이어에 쓰고 있었는지 확인합니다.\n\n기억 팁: 값이 엉뚱한 파일에 있으면 Edit Target부터.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 본문 2번째 문단(6번 항목) 및 「비파괴 협업」 본문 3번째 문단",
       "sourceIds": [
         "R13",
         "R14"
@@ -6191,7 +6193,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. Default 시간으로 질의했는지 확인합니다.\n\n왜 그런가요?\n기본값과 타임 샘플은 서로 다른 칸입니다. Get()은 기본값 칸을, Get(시간)은 타임 샘플 칸을 봅니다. 진단 체크리스트에서 '어느 시간으로 물었는가'도 꼭 확인할 항목입니다.\n\n기억 팁: Get() = 기본값 칸, Get(t) = 타임 샘플 칸.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 3번째 문단",
+      "explanationKo": "정답: D. Default 시간으로 질의했는지 확인합니다.\n\n왜 그런가요?\n기본값과 타임 샘플은 서로 다른 칸입니다. Get()은 기본값 칸을, Get(시간)은 타임 샘플 칸을 봅니다. 진단 체크리스트에서 '어느 시간으로 물었는가'도 꼭 확인할 항목입니다.\n\n기억 팁: Get() = 기본값 칸, Get(t) = 타임 샘플 칸.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 본문 2번째 문단(7번 항목) 및 「기본값, 타임코드, 타임 샘플」 본문 3번째 문단",
       "sourceIds": [
         "R13",
         "R06"
@@ -6309,7 +6311,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 비활성 상태와 로드 상태를 확인합니다.\n\n왜 그런가요?\n오피니언이 맞게 적혀 있어도 프림 자체가 합성 결과에 없으면 보이지 않습니다. 진단 체크리스트의 '레이어 참여'와 '로드 상태' 단계, 그리고 active 메타데이터를 확인합니다.\n\n기억 팁: 프림이 통째로 안 보이면 active와 로드 상태부터.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 본문 2번째 문단(2~3번 항목)",
+      "explanationKo": "정답: C. 비활성 상태와 로드 상태를 확인합니다.\n\n왜 그런가요?\n오피니언이 맞게 적혀 있어도 프림 자체가 합성 결과에 없으면 보이지 않습니다. 진단 체크리스트의 '로드 상태'(3번)와 '경로/활성 상태'(8번) 단계를 확인합니다.\n\n기억 팁: 프림이 통째로 안 보이면 active와 로드 상태부터.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 본문 2번째 문단(3번·8번 항목)",
       "sourceIds": [
         "R13",
         "R10"
@@ -6814,7 +6816,7 @@
         {
           "id": "B",
           "text": "The simulator's logo and the CAD vendor's company name",
-          "textKo": "시뮬레이터 로고와 CAD 벤더의 회사 이름, 담당 영업 연락처",
+          "textKo": "시뮬레이터 로고와 CAD 벤더의 회사 이름",
           "correct": false,
           "explanationKo": "[오답 · 함정: 도구 이름이 부족하다] 브랜드 정보를 더해도 데이터 흐름과 책임은 여전히 보이지 않습니다."
         },
@@ -6944,7 +6946,7 @@
         {
           "id": "D",
           "text": "After the final customer review, as a last sign-off step",
-          "textKo": "고객 최종 리뷰가 끝난 뒤, 납품 직전에 하는 마지막 승인 단계",
+          "textKo": "고객 최종 리뷰가 끝난 뒤의 마지막 승인 단계",
           "correct": false,
           "explanationKo": "[오답 · 함정: 마지막에 한 번] 너무 늦습니다. 그때는 이미 여러 팀이 틀린 크기로 작업한 뒤입니다."
         }
@@ -7067,7 +7069,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. Gripper_L이 유효한 이름입니다.\n\n왜 그런가요?\n프림 이름은 영문자·숫자·밑줄만 쓰고, 숫자로 시작하지 않습니다. 공백과 하이픈은 쓸 수 없습니다. 이 규칙은 에셋 가이드라인에 넣고 자동으로 검사하는 것이 좋습니다.\n\n기억 팁: 문자로 시작, 문자·숫자·밑줄만.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 본문 4번째 문단",
+      "explanationKo": "정답: D. Gripper_L이 유효한 이름입니다.\n\n왜 그런가요?\n프림 이름은 영문자·숫자·밑줄만 쓰고, 숫자로 시작하지 않습니다. 공백과 하이픈은 쓸 수 없습니다. 이 규칙은 에셋 가이드라인에 넣고 자동으로 검사하는 것이 좋습니다.\n\n기억 팁: 영문자나 밑줄(_)로 시작, 영문자·숫자·밑줄만(숫자 시작 불가).\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 본문 4번째 문단",
       "sourceIds": [
         "R15"
       ],
@@ -9287,7 +9289,7 @@
         {
           "id": "B",
           "text": "\"Per-team layers should cut rework from 14 to 5 tickets a sprint on one line, if our sim reads layers.\"",
-          "textKo": "\"팀별 레이어로 한 라인의 재작업을 스프린트당 14→5건 줄인다(가정: 시뮬레이터가 레이어를 읽음).\"",
+          "textKo": "\"팀별 레이어로 한 라인의 재작업을 스프린트당 14→5건으로 줄인다(가정: 시뮬레이터가 레이어를 읽음).\"",
           "correct": true,
           "explanationKo": "[정답] 측정 가능한 목표(14→5건), 범위(한 라인), 가정(시뮬레이터 지원)이 모두 있어 검증할 수 있는 주장입니다."
         },
@@ -9759,7 +9761,7 @@
         {
           "id": "B",
           "text": "Nothing; it reads scene data and authors no opinions",
-          "textKo": "없다. 장면 데이터를 읽기만 하고 오피니언을 쓰지 않는다",
+          "textKo": "아무것도 하지 않는다. 장면 데이터를 읽기만 하고 오피니언을 쓰지 않는다",
           "correct": true,
           "explanationKo": "[정답] 렌더 델리게이트는 데이터를 읽어(consume) 이미지를 만들 뿐, 레이어 스택을 바꾸지 않습니다. 인쇄를 해도 원본 문서가 바뀌지 않는 것과 같습니다."
         },
@@ -9938,7 +9940,7 @@
         {
           "id": "B",
           "text": "Delegate, renderer and color settings, camera, lighting, scene state",
-          "textKo": "델리게이트·설정·카메라·조명·장면 상태",
+          "textKo": "델리게이트·렌더러 및 색 설정·카메라·조명·장면 상태",
           "correct": true,
           "explanationKo": "[정답] 렌더 환경 전체를 맞춰야 같은 그림을 볼 수 있습니다. 하나라도 다르면 비교가 어긋납니다."
         },
@@ -10813,8 +10815,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A CAD model in millimeters is brought into a stage authored in meters without any conversion. What is the likely symptom?",
-      "stemKo": "밀리미터 단위 CAD 모델을 변환 없이 미터 단위로 작성된 스테이지(Stage)에 가져왔습니다. 예상되는 증상은 무엇입니까?",
+      "stem": "A robot CAD model in millimeters is brought into a stage authored in meters without any conversion. What is the likely symptom?",
+      "stemKo": "밀리미터 단위 로봇 CAD 모델을 변환 없이 미터 단위로 작성된 스테이지(Stage)에 가져왔습니다. 예상되는 증상은 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -11126,7 +11128,7 @@
         {
           "id": "B",
           "text": "Changing the transform of the instance root",
-          "textKo": "인스턴스 루트의 위치(transform)를 바꾸는 것",
+          "textKo": "인스턴스 루트의 변환(transform)를 바꾸는 것",
           "correct": true,
           "explanationKo": "[정답] 인스턴스 루트(instanceable 프림 자체)는 각자 위치를 가질 수 있습니다. 그래서 같은 랙을 여러 곳에 놓을 수 있습니다."
         },
@@ -11146,7 +11148,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 인스턴스 루트의 위치는 바꿀 수 있습니다.\n\n왜 그런가요?\n인스턴싱의 규칙은 '루트는 개별, 내부는 공유'입니다. 루트의 위치와 배리언트 선택 같은 오피니언은 각자 적을 수 있지만, 그 아래 자식들은 함께 쓰는 구조라서 하나만 바꿀 수 없습니다.\n\n기억 팁: 루트는 내 것, 안쪽은 공용.\n\n다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 본문 4번째 문단",
+      "explanationKo": "정답: B. 인스턴스 루트의 변환(transform: 위치·회전·크기)은 바꿀 수 있습니다.\n\n왜 그런가요?\n인스턴싱의 규칙은 '루트는 개별, 내부는 공유'입니다. 루트의 위치와 배리언트 선택 같은 오피니언은 각자 적을 수 있지만, 그 아래 자식들은 함께 쓰는 구조라서 하나만 바꿀 수 없습니다.\n\n기억 팁: 루트는 내 것, 안쪽은 공용.\n\n다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 본문 4번째 문단",
       "sourceIds": [
         "R19",
         "R26"

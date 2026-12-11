@@ -12,10 +12,10 @@
 | 영어 패턴 | 뜻 | 무엇을 고르나 | 연습 문제 예 |
 |---|---|---|---|
 | Which statement best describes X? | X를 가장 잘 설명하는 것은? | 정의. 부분적으로 맞는 선택지가 여럿일 수 있으니 **가장 정확한** 것 | Q-D1-002 |
-| Which X best supports / fits Y? | Y를 가장 잘 지원하는(맞는) X는? | 요구사항에 맞는 기능·구조 | Q-D2-019, Q-D2-020 |
-| What happens when ...? / What happens to ...? | ~하면 어떻게 되나? | 동작 결과 | Q-D1-012, Q-D2-024 |
+| Which X best supports / fits Y? | Y를 가장 잘 지원하는(맞는) X는? | 요구사항에 맞는 기능·구조 | Q-D2-018, Q-D2-022 |
+| What happens when ...? / What happens to ...? | ~하면 어떻게 되나? | 동작 결과 | Q-D2-024 |
 | What does this script print? | 이 스크립트는 무엇을 출력하나? | 코드 실행 결과. 코드 한 줄씩 추적 | Q-D1-016 |
-| What is X? / Which value wins? | X는 얼마인가? / 어떤 값이 이기나? | 값 해석(Value Resolution) | Q-D2-010, Q-D2-013 |
+| What is X? / Which value wins? | X는 얼마인가? / 어떤 값이 이기나? | 값 해석(Value Resolution) | Q-D2-012, Q-D2-013 |
 | What is the recommended first step? / What should you check first? | 권장되는 첫 단계는? / 무엇을 먼저 확인해야 하나? | **순서**가 핵심. 맞는 행동이라도 첫 단계가 아니면 오답 | Q-D2-046, Q-D3-025 |
 | What is the most appropriate first conclusion? | 가장 적절한 첫 결론은? | 증거가 허락하는 범위의 결론 | Q-D1-030 |
 | What is the most likely cause? | 가장 가능성 높은 원인은? | 증상과 가장 직접 연결된 원인 | Q-D2-049 |
@@ -47,7 +47,7 @@
 
 ### 1-3. 콘텐츠 팩 레슨의 시험 표현 모음
 
-콘텐츠 팩의 레슨마다 `examPhrasesKo`(영어 표현과 한국어 뜻)가 있습니다. 영역별 대표 표현만 뽑았습니다. 전체 120개는 앱 레슨 화면이나 `content/lessons.json`에서 볼 수 있습니다.
+콘텐츠 팩의 레슨마다 `examPhrasesKo`(영어 표현과 한국어 뜻)가 있습니다. 영역별 대표 표현만 뽑았습니다. 전체 120개는 앱 레슨 화면이나 `content/associate-v2/lessons.json`에서 볼 수 있습니다.
 
 | 영역 | 영어 표현 | 뜻 |
 |---|---|---|
@@ -125,9 +125,9 @@
 
 | 연습 문제 | 영어 원문 일부 | 해석 포인트 |
 |---|---|---|
-| Q-D1-005 | Which layer ... is stronger than the root layer and, by default, is **not saved** with the root layer? | 부정어는 조건. 두 조건을 **모두** 만족하는 레이어(세션 레이어)를 고름 |
+| Q-D1-005 | Which layer ... is stronger than the root layer and, by default, is **not saved** along with it? | 부정어는 조건. 두 조건을 **모두** 만족하는 레이어(세션 레이어)를 고름 |
 | Q-D1-050 | **If** metersPerUnit is **not authored** on a stage, what fallback does UsdGeom use? | "작성되지 않았을 때" = 폴백 값을 묻는 조건형 |
-| Q-D2-020 | ... a dense forest that most users do **not need** ... Which arc best supports opening the scene **without** it? | "필요 없다", "없이 연다" → 로드 제어(페이로드) |
+| Q-D2-020 | ... a dense forest that most users do **not need** ... Which arc best lets them open the scene **without** it? | "필요 없다", "없이 연다" → 로드 제어(페이로드) |
 | Q-D3-039 | Why is this **not proof** of portability? | "왜 증거가 아닌가" → 오해를 바로잡는 이유 고르기 |
 | Q-D4-035 | ... instanceable is **not set**. Do they share scenegraph structure? | 조건 하나(instanceable 없음)가 정답을 결정 |
 | Q-D2-052 | ... authored correctly ..., but the prim does **not appear** in stage.Traverse() **at all**. | "전혀 안 보임" → 프림 자체가 빠지는 원인(active=false 등) |
@@ -152,7 +152,7 @@
 
 ### 3-3. 시나리오형 문제 예시 풀이
 
-> *All 40 sensor mounts across many robots must share a tilt angle that engineers can change in one place, **while** individual robots may still override it locally. Which design fits best?* (Q-D2-022)
+> *Forty sensor mounts across many robots must share a tilt angle that engineers can change in one place, **while** individual robots may still override it locally. Which design fits best?* (Q-D2-022)
 
 1. 질문: Which design fits best? → 요구사항에 맞는 구조.
 2. 요구사항 ①: share a tilt angle, change in one place (한 곳에서 바꿔 모두 반영)

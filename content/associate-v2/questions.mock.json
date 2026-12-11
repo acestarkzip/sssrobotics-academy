@@ -159,7 +159,7 @@
           "text": "As a token attribute, since tokens are remapped like paths",
           "textKo": "토큰은 경로처럼 리맵되므로 토큰 어트리뷰트",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 토큰은 특별하다] 토큰도 문자열 계열의 값입니다. 경로 리맵은 릴레이션십(과 경로 값 타입)에만 적용됩니다."
+          "explanationKo": "[오답 · 함정: 토큰은 특별하다] 토큰도 문자열 계열의 값입니다. 경로 리맵은 릴레이션십(과 어트리뷰트 연결)에 적용됩니다."
         }
       ],
       "answer": "A",
@@ -269,7 +269,7 @@
         },
         {
           "id": "C",
-          "text": ".usdc, because binary layers win over text layers in reviews",
+          "text": ".usdc, because binary layers are stronger than text layers in composition",
           "textKo": "바이너리 레이어가 텍스트 레이어보다 강하므로 .usdc",
           "correct": false,
           "explanationKo": "[오답 · 함정: 바이너리가 더 강하다] 포맷은 강도와 관계가 없습니다. 또 바이너리는 diff로 읽기 어려워 리뷰에 불리합니다."
@@ -556,8 +556,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A Sphere prim is defined but its radius is never authored. What do GetRadiusAttr().Get() and HasAuthoredValue() return?",
-      "stemKo": "Sphere 프림을 정의했지만 radius는 한 번도 작성하지 않았습니다. GetRadiusAttr().Get()과 HasAuthoredValue()는 각각 무엇을 돌려줍니까?",
+      "stem": "A Sphere prim is defined but its radius is never authored. What do GetRadiusAttr().Get() and GetRadiusAttr().HasAuthoredValue() return?",
+      "stemKo": "Sphere 프림을 정의했지만 radius는 한 번도 작성하지 않았습니다. GetRadiusAttr().Get()과 GetRadiusAttr().HasAuthoredValue()는 각각 무엇을 돌려줍니까?",
       "options": [
         {
           "id": "A",
@@ -696,8 +696,8 @@
         },
         {
           "id": "C",
-          "text": "0.5 seconds, because 24 time codes are divided by the 48 samples",
-          "textKo": "0.5초. 24를 샘플 48개로 나누기 때문",
+          "text": "0.5 seconds, because 24 is divided by 48 time codes",
+          "textKo": "0.5초. 24를 48 타임코드로 나누기 때문",
           "correct": false,
           "explanationKo": "[오답 · 함정: 나눗셈 방향 혼동] 초는 타임코드 수를 초당 타임코드 수로 나눠 구합니다. 48 ÷ 24 = 2입니다."
         },
@@ -1043,8 +1043,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A robot asset selects color = \"red\" as its default. In the shot layer, Robot_03 references that asset and selects color = \"blue\". Which color does Robot_03 show?",
-      "stemKo": "로봇 에셋은 color = \"red\"를 기본 선택으로 가집니다. 샷 레이어의 Robot_03은 그 에셋을 레퍼런스하면서 color = \"blue\"를 선택합니다. Robot_03은 어떤 색입니까?",
+      "stem": "A robot asset has a \"color\" variant set selecting \"red\" as its default. In the shot layer, Robot_03 references that asset and selects color = \"blue\". Which color does Robot_03 show?",
+      "stemKo": "로봇 에셋은 color 배리언트 세트의 기본 선택으로 \"red\"를 가집니다. 샷 레이어의 Robot_03은 그 에셋을 레퍼런스하면서 color = \"blue\"를 선택합니다. Robot_03은 어떤 색입니까?",
       "options": [
         {
           "id": "A",
@@ -1466,40 +1466,40 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A robot asset's 'color' variant set defaults to red. In one scene, only Robot_03 must be blue. What should you author?",
-      "stemKo": "로봇 에셋의 'color' 배리언트 세트는 기본이 red입니다. 한 장면에서 Robot_03만 파란색이어야 합니다. 무엇을 작성해야 합니까?",
+      "stem": "A robot arm asset's 'gripper' variant set defaults to 'twoFinger'. In one scene, only Arm_05 must use 'suction'. What should you author?",
+      "stemKo": "로봇 팔 에셋의 'gripper' 배리언트 세트는 기본이 twoFinger입니다. 한 장면에서 Arm_05만 suction이어야 합니다. 무엇을 작성해야 합니까?",
       "options": [
         {
           "id": "A",
-          "text": "Change the asset's default selection to blue and save the asset",
-          "textKo": "에셋의 기본 선택을 blue로 바꾸고 에셋을 저장한다",
+          "text": "Change the asset's default selection to suction and save the asset",
+          "textKo": "에셋의 기본 선택을 suction으로 바꾸고 에셋을 저장한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 원본 기본값을 바꾼다] 그러면 이 에셋을 쓰는 모든 로봇과 장면이 파란색이 됩니다. 요구는 Robot_03 하나입니다."
+          "explanationKo": "[오답 · 함정: 원본 기본값을 바꾼다] 그러면 이 에셋을 쓰는 모든 로봇과 장면이 suction이 됩니다. 요구는 Arm_05 하나입니다."
         },
         {
           "id": "B",
-          "text": "Add a new 'blue' variant set beside the existing 'color' set",
-          "textKo": "기존 'color' 세트 옆에 'blue'라는 새 배리언트 세트를 만든다",
+          "text": "Add a new 'suction' variant set beside the existing 'gripper' set",
+          "textKo": "기존 'gripper' 세트 옆에 'suction'이라는 새 배리언트 세트를 만든다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 새 세트를 만든다] 이미 있는 color 세트의 선택만 바꾸면 됩니다. 새 세트는 구조만 복잡하게 합니다."
+          "explanationKo": "[오답 · 함정: 새 세트를 만든다] 이미 있는 gripper 세트의 선택만 바꾸면 됩니다. 새 세트는 구조만 복잡하게 합니다."
         },
         {
           "id": "C",
-          "text": "Author a blue color attribute in the asset's variant for red",
-          "textKo": "에셋의 red 배리언트 안에 파란 색 어트리뷰트를 작성한다",
+          "text": "Author a suction gripper attribute inside the asset's twoFinger variant",
+          "textKo": "에셋의 twoFinger 배리언트 안에 suction 그리퍼 어트리뷰트를 작성한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 배리언트 내용을 고친다] red 배리언트를 고치면 red를 쓰는 모든 로봇의 색이 바뀝니다."
+          "explanationKo": "[오답 · 함정: 배리언트 내용을 고친다] twoFinger 배리언트를 고치면 twoFinger를 쓰는 모든 로봇의 색이 바뀝니다."
         },
         {
           "id": "D",
-          "text": "A variant selection color = \"blue\" on Robot_03 in the scene layer",
-          "textKo": "장면 레이어에서 Robot_03에 color = \"blue\" 선택을 작성",
+          "text": "A variant selection gripper = \"suction\" on Arm_05 in the scene layer",
+          "textKo": "장면 레이어에서 Arm_05에 gripper = \"suction\" 선택을 작성",
           "correct": true,
-          "explanationKo": "[정답] 선택도 오피니언이므로, 장면 레이어에 Robot_03의 선택만 적으면 그 로봇만 파란색이 되고 나머지는 기본(red)을 따릅니다."
+          "explanationKo": "[정답] 선택도 오피니언이므로, 장면 레이어에 Arm_05의 선택만 적으면 그 로봇만 suction이 되고 나머지는 기본(twoFinger)을 따릅니다."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 장면 레이어에서 Robot_03의 선택만 바꿉니다.\n\n왜 그런가요?\n배리언트 선택은 메타데이터 오피니언입니다. 에셋은 기본 선택을 제공하고, 각 장면은 필요한 프림에만 더 강한 선택을 적습니다.\n\n기억 팁: 기본은 에셋에서, 예외는 장면에서.\n\n다시 볼 곳: 레슨 「배리언트 세트」 본문 2번째 문단",
+      "explanationKo": "정답: D. 장면 레이어에서 Arm_05의 선택만 바꿉니다.\n\n왜 그런가요?\n배리언트 선택은 메타데이터 오피니언입니다. 에셋은 기본 선택을 제공하고, 각 장면은 필요한 프림에만 더 강한 선택을 적습니다.\n\n기억 팁: 기본은 에셋에서, 예외는 장면에서.\n\n다시 볼 곳: 레슨 「배리언트 세트」 본문 2번째 문단",
       "sourceIds": [
         "R11",
         "R29"
@@ -2506,14 +2506,14 @@
         {
           "id": "C",
           "text": "Decline; payloads control loading, not shader compile time",
-          "textKo": "거절한다. 페이로드는 로딩 제어이므로 셰이더 컴파일 시간을 겨냥한다",
+          "textKo": "거절한다. 페이로드는 로딩 제어 기능이지 셰이더 컴파일 시간을 줄이는 기능이 아니다",
           "correct": true,
           "explanationKo": "[정답] 측정된 병목(셰이더 컴파일)과 제안한 기능(로드 제어)이 맞지 않습니다. 셰이더 캐시나 렌더러 설정처럼 병목에 맞는 해결책을 찾습니다."
         },
         {
           "id": "D",
-          "text": "Decline, and instead merge all layers with Stage.Flatten",
-          "textKo": "거절하고, 대신 Stage.Flatten으로 모든 레이어를 합친다",
+          "text": "Decline, and instead merge all layers with stage.Flatten()",
+          "textKo": "거절하고, 대신 stage.Flatten()으로 모든 레이어를 합친다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 평탄화 = 성능 개선] 평탄화도 셰이더 컴파일과 관계가 없고, 레이어 구조와 배리언트만 잃습니다."
         }
@@ -3163,8 +3163,8 @@
         },
         {
           "id": "C",
-          "text": "Payloads only, because they solve both the loading and memory",
-          "textKo": "로딩과 메모리를 모두 풀므로 페이로드만 쓴다",
+          "text": "Payloads only, because they solve both loading time and memory issues",
+          "textKo": "로딩과 메모리 문제를 모두 해결하므로 페이로드만 쓴다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 페이로드 하나로 충분] 모든 로봇이 필요할 때는 다 로드해야 하므로 페이로드만으로는 메모리가 줄지 않습니다."
         },
@@ -3941,8 +3941,8 @@
         },
         {
           "id": "B",
-          "text": "double sss:angle = 90  # value at time code 24",
-          "textKo": "double sss:angle = 90  # value at time code 24",
+          "text": "double sss:angle = 90 # value at time code 24",
+          "textKo": "double sss:angle = 90 # value at time code 24",
           "correct": false,
           "explanationKo": "[오답 · 함정: 주석에 시간을 적으면 된다] # 뒤는 주석일 뿐입니다. 이 줄은 시간과 무관한 기본값 90을 작성합니다."
         },
@@ -3951,7 +3951,7 @@
           "text": "custom double sss:angle = 90 (timeCode = 24)",
           "textKo": "custom double sss:angle = 90 (timeCode = 24)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 괄호 안에 시간을 적는다] 괄호는 메타데이터 자리입니다. time이라는 메타데이터로 샘플을 만들 수 없습니다."
+          "explanationKo": "[오답 · 함정: 괄호 안에 시간을 적는다] 괄호는 메타데이터 자리입니다. timeCode라는 메타데이터로 타임 샘플을 만들 수 없습니다."
         },
         {
           "id": "D",
@@ -4082,7 +4082,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 시간 5는 강한 샘플 보간값 2.0, Default는 약한 레이어의 기본값 9.0입니다.\n\n왜 그런가요?\n기본값과 타임 샘플은 별개의 값입니다. Default 시간 질의는 기본값 오피니언만 보고, 숫자 시간 질의는 가장 강한 타임 샘플을 씁니다. 그래서 두 질의의 답이 다른 레이어에서 나올 수 있습니다.\n\n기억 팁: Default 질의 = 기본값만 본다.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 3번째와 6번째 문단",
+      "explanationKo": "정답: B. 시간 5는 강한 샘플 보간값 2.0, Default는 약한 레이어의 기본값 9.0입니다.\n\n왜 그런가요?\n기본값과 타임 샘플은 별개의 값입니다. Default 시간 질의는 기본값 오피니언만 보고, 숫자 시간 질의는 가장 강한 레이어의 값(여기서는 강한 서브레이어의 타임 샘플)을 씁니다. 그래서 두 질의의 답이 다른 레이어에서 나올 수 있습니다.\n\n기억 팁: Default 질의 = 기본값만 본다.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 3번째와 6번째 문단",
       "sourceIds": [
         "R06",
         "R13"
@@ -5011,8 +5011,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "You try to author a damage flag on /Rack_07/Shelf_3 from Python, and USD raises an error. /Rack_07 is marked instanceable. What is the cause and the fix?",
-      "stemKo": "Python으로 /Rack_07/Shelf_3에 파손 표시를 작성하려는데 USD가 오류를 냅니다. /Rack_07은 instanceable로 지정되어 있습니다. 원인과 해결책은 무엇입니까?",
+      "stem": "You try to author a damage flag on /Rack_07/Shelf_3 from Python, and USD raises an error. /Rack_07 references a rack asset and is marked instanceable. What is the cause and the fix?",
+      "stemKo": "Python으로 /Rack_07/Shelf_3에 파손 표시를 작성하려는데 USD가 오류를 냅니다. /Rack_07은 랙 에셋을 레퍼런스하며 instanceable로 지정되어 있습니다. 원인과 해결책은 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -5204,7 +5204,7 @@
         },
         {
           "id": "B",
-          "text": "A validation data must pass before going downstream",
+          "text": "A validation step that data must pass before going downstream",
           "textKo": "데이터가 다음 단계로 가기 전에 통과해야 하는 검증",
           "correct": true,
           "explanationKo": "[정답] 검사는 단위·축 확인, 명명 규칙 검사처럼 데이터가 다음 소비자에게 넘어가기 전에 통과해야 하는 관문입니다."
@@ -5316,7 +5316,7 @@
       "options": [
         {
           "id": "A",
-          "text": "Exact versions of all assets and dependencies, incl. textures",
+          "text": "Exact versions of all assets and dependencies, including textures",
           "textKo": "텍스처를 포함한 모든 에셋과 의존성의 정확한 버전",
           "correct": true,
           "explanationKo": "[정답] 매니페스트는 결과물을 만든 모든 레이어, 에셋, 텍스처의 정확한 버전 목록입니다. 이것이 있어야 나중에 같은 장면을 재현할 수 있습니다."

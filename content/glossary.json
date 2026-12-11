@@ -85,8 +85,8 @@
     {
       "id": "G-005",
       "term": "Opinion",
-      "ko": "오피니언(의견)",
-      "displayKo": "오피니언(의견)(Opinion)",
+      "ko": "오피니언",
+      "displayKo": "오피니언(Opinion)",
       "definitionKo": "레이어에 작성된 값/설정. 여러 오피니언 중 가장 강한 것이 최종 값이 됨.",
       "avoidKo": [
         "의견"
@@ -187,9 +187,9 @@
     {
       "id": "G-010",
       "term": "Variability (uniform/varying)",
-      "ko": "변형성",
-      "displayKo": "변형성(Variability (uniform/varying))",
-      "definitionKo": "uniform은 시간에 따라 변하지 않는 어트리뷰트임을 선언.",
+      "ko": "가변성",
+      "displayKo": "가변성(Variability (uniform/varying))",
+      "definitionKo": "어트리뷰트가 시간에 따라 변할 수 있는지 여부. varying(기본값)은 타임 샘플 작성 가능, uniform은 시간에 따라 변하지 않음을 선언.",
       "avoidKo": [],
       "domainIds": [
         "D1"
@@ -535,7 +535,7 @@
       "term": "kind",
       "ko": "카인드",
       "displayKo": "카인드(kind)",
-      "definitionKo": "모델 계층 분류 (component, assembly, group, subcomponent).",
+      "definitionKo": "프림의 모델 계층 및 역할 분류 (모델: group, assembly, component / 컴포넌트 내부 요소: subcomponent).",
       "avoidKo": [],
       "domainIds": [
         "D1"
@@ -614,7 +614,7 @@
       "term": "Reference",
       "ko": "레퍼런스",
       "displayKo": "레퍼런스(Reference)",
-      "definitionKo": "다른 레이어의 프림을 대상 프림 아래로 합성.",
+      "definitionKo": "다른 레이어(또는 같은 레이어 스택)의 프림과 그 하위 구조를 현재 프림에 합성하는 컴포지션 아크.",
       "avoidKo": [
         "레퍼렌스",
         "리퍼런스"
@@ -696,7 +696,7 @@
       "term": "Layer stack",
       "ko": "레이어 스택",
       "displayKo": "레이어 스택(Layer stack)",
-      "definitionKo": "루트 레이어와 그 서브레이어(재귀), 세션 레이어로 구성된 순서 있는 레이어 목록.",
+      "definitionKo": "기준 레이어와 그 서브레이어(재귀)로 구성된 순서 있는 레이어 목록(스테이지의 루트 레이어 스택은 최상단에 세션 레이어 포함).",
       "avoidKo": [],
       "domainIds": [
         "D2"
@@ -753,7 +753,7 @@
       "term": "Inherits",
       "ko": "인헤릿",
       "displayKo": "인헤릿(Inherits)",
-      "definitionKo": "클래스 프림의 오피니언을 상속받아 여러 프림에 전파하는 아크.",
+      "definitionKo": "공유 프림(주로 클래스 프림)의 오피니언을 이어받아 여러 프림에 전파하는 아크.",
       "avoidKo": [
         "상속"
       ],
@@ -814,7 +814,7 @@
       "term": "Load policy",
       "ko": "로드 정책",
       "displayKo": "로드 정책(Load policy)",
-      "definitionKo": "스테이지를 열 때 페이로드 로드 여부 (LoadAll / LoadNone).",
+      "definitionKo": "스테이지를 열 때의 초기 로드 설정(InitialLoadSet: LoadAll / LoadNone)과 Load() 호출 시 하위 프림 포함 여부(UsdLoadPolicy: LoadWithDescendants / LoadWithoutDescendants) 등 페이로드 로드 제어 규칙.",
       "avoidKo": [],
       "domainIds": [
         "D2"
@@ -1008,7 +1008,7 @@
       "term": "Variant edit context",
       "ko": "배리언트 편집 컨텍스트",
       "displayKo": "배리언트 편집 컨텍스트(Variant edit context)",
-      "definitionKo": "Python에서 특정 배리언트 안에 오피니언을 작성하도록 하는 컨텍스트.",
+      "definitionKo": "특정 배리언트 내부를 편집 대상으로 지정해 오피니언을 작성하도록 하는 컨텍스트(C++/Python의 GetVariantEditContext).",
       "avoidKo": [],
       "domainIds": [
         "D2"
