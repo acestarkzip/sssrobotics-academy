@@ -7387,44 +7387,47 @@
       "difficulty": "Beginner",
       "type": "single-choice",
       "stem": "What is required to reproduce exactly the scene that was reviewed last week?",
-      "stemKo": "지난주에 리뷰한 씬을 정확히 재현하려면 무엇이 필요합니까?",
+      "stemKo": "지난주에 리뷰한 장면을 정확히 재현하려면 무엇이 필요합니까?",
       "options": [
         {
           "id": "A",
-          "text": "A screenshot of the review",
-          "textKo": "리뷰 화면 스크린샷",
-          "correct": false,
-          "explanationKo": "이미지는 씬을 재현하지 못합니다."
+          "text": "A record of the exact asset revisions and dependencies used",
+          "textKo": "사용된 정확한 에셋 리비전과 의존성 기록",
+          "correct": true,
+          "explanationKo": "[정답] 그때 쓴 모든 에셋과 텍스처의 정확한 버전을 알아야 같은 장면을 다시 열 수 있습니다."
         },
         {
           "id": "B",
-          "text": "Only the shot's layer stack structure and file names",
-          "textKo": "샷의 레이어 스택 구조와 파일 이름만",
+          "text": "A high-resolution screenshot of the review session",
+          "textKo": "리뷰 화면의 고해상도 스크린샷",
           "correct": false,
-          "explanationKo": "구조만으로는 각 에셋이 어느 버전이었는지 알 수 없습니다."
+          "explanationKo": "[오답 · 함정: 보이는 것을 남기면 된다] 이미지는 장면을 다시 열거나 수정하게 해 주지 않습니다. 기록일 뿐 재현 수단이 아닙니다."
         },
         {
           "id": "C",
-          "text": "A record of the exact asset revisions and dependencies used",
-          "textKo": "사용된 정확한 에셋 리비전과 의존성의 기록",
-          "correct": true,
-          "explanationKo": "리뷰 당시 사용한 정확한 에셋 버전과 의존성 기록이 있어야 재현할 수 있습니다."
+          "text": "Only the shot's layer stack structure and file names",
+          "textKo": "샷의 레이어 스택 구조와 파일 이름만",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 구조만 같으면 같은 장면] 파일 이름이 같아도 내용은 그동안 바뀌었을 수 있습니다. 각 파일의 버전이 필요합니다."
         },
         {
           "id": "D",
-          "text": "The current 'latest' version of every asset referenced in the shot",
-          "textKo": "샷이 레퍼런스하는 모든 에셋의 현재 'latest' 버전",
+          "text": "The current 'latest' version of every asset in the shot",
+          "textKo": "샷이 쓰는 모든 에셋의 현재 'latest' 버전",
           "correct": false,
-          "explanationKo": "latest는 그동안 바뀌었을 수 있어 재현을 보장하지 못합니다."
+          "explanationKo": "[오답 · 함정: 최신이 곧 그때 것] latest는 지난주 이후 업데이트된 내용을 가리킬 수 있습니다. 재현을 보장하지 못합니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "가이드: Record which asset revisions and dependencies produced a deliverable.",
+      "answer": "A",
+      "explanationKo": "정답: A. 정확한 에셋 버전과 의존성 기록이 필요합니다.\n\n왜 그런가요?\n재현은 '그때 그 재료'를 다시 모으는 일입니다. 레이어 구조만 저장해도, 그 안의 파일이 어떤 버전이었는지 모르면 다른 장면이 열립니다.\n\n기억 팁: 재현 = 구조 + 정확한 버전 목록.\n\n다시 볼 곳: 레슨 「버전 관리와 재현성」 본문 2~4번째 문단",
       "sourceIds": [
         "R14",
         "R15"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -7450,36 +7453,39 @@
           "text": "It loads more slowly than pinned paths because it is resolved twice",
           "textKo": "두 번 해석되므로 고정 경로보다 로드가 느리다",
           "correct": false,
-          "explanationKo": "속도 차이가 핵심이 아닙니다. 내용이 바뀐다는 점이 문제입니다."
+          "explanationKo": "[오답 · 함정: 문제는 속도] 핵심은 속도가 아닙니다. 가리키는 내용이 시간이 지나며 바뀐다는 점입니다."
         },
         {
           "id": "B",
-          "text": "It locks the asset so that nobody else can publish an update",
-          "textKo": "에셋을 잠가 아무도 업데이트를 퍼블리시할 수 없게 한다",
-          "correct": false,
-          "explanationKo": "오히려 반대로 내용이 계속 바뀝니다."
+          "text": "Convenient, but its content changes over time, so it is not reproducible",
+          "textKo": "편리하지만 내용이 시간에 따라 바뀌어 재현할 수 없다",
+          "correct": true,
+          "explanationKo": "[정답] latest는 항상 최신 승인본을 따라가서 편리합니다. 대신 과거 장면을 똑같이 다시 열 수는 없습니다."
         },
         {
           "id": "C",
-          "text": "It cannot be referenced, because USD rejects folder names like latest",
-          "textKo": "USD가 latest 같은 폴더 이름을 거부하므로 레퍼런스할 수 없다",
+          "text": "It locks the asset so that nobody else can publish an update",
+          "textKo": "에셋을 잠가 아무도 업데이트를 퍼블리시할 수 없게 한다",
           "correct": false,
-          "explanationKo": "경로 이름에는 그런 제한이 없습니다."
+          "explanationKo": "[오답 · 함정: latest = 고정] 반대입니다. latest는 업데이트를 계속 따라가므로 내용이 바뀝니다."
         },
         {
           "id": "D",
-          "text": "Handy, but its content changes over time, so it is not reproducible",
-          "textKo": "편리하지만 내용이 시간에 따라 바뀌어 재현할 수 없다",
-          "correct": true,
-          "explanationKo": "유동 경로는 편리하지만 시간이 지나면 내용이 바뀌어 재현성이 없습니다."
+          "text": "It cannot be referenced, since USD rejects folder names like latest",
+          "textKo": "USD가 latest 같은 폴더 이름을 거부하므로 레퍼런스할 수 없다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 특수 이름 제한] 경로의 폴더 이름에는 그런 제한이 없습니다. 정상적으로 레퍼런스됩니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "편의(latest)와 재현(pinned)을 구분합니다.",
+      "answer": "B",
+      "explanationKo": "정답: B. 편리하지만 재현할 수 없습니다.\n\n왜 그런가요?\n버전 관리에는 두 목적이 있습니다. '항상 최신을 쓰고 싶다'(편의, latest 같은 유동 경로)와 '그때 장면을 그대로 열고 싶다'(재현, v1.4.0 같은 고정 경로)입니다. 상황에 따라 골라 씁니다.\n\n기억 팁: latest = 편의, v1.4.0 = 재현.\n\n다시 볼 곳: 레슨 「버전 관리와 재현성」 본문 2~3번째 문단",
       "sourceIds": [
         "R14"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -7505,37 +7511,40 @@
           "text": "Move the file into a folder named final as soon as it is approved",
           "textKo": "승인되자마자 파일을 final 폴더로 옮긴다",
           "correct": false,
-          "explanationKo": "폴더 위치는 승인 기록이 아니며 쉽게 바뀝니다."
+          "explanationKo": "[오답 · 함정: 위치가 상태를 말해 준다] 폴더 위치는 쉽게 바뀌고, 누가 언제 승인했는지 알려 주지 않습니다."
         },
         {
           "id": "B",
           "text": "Rename the file to robot_approved.usd so everyone knows it passed",
-          "textKo": "모두가 통과 사실을 알도록 파일 이름을 robot_approved.usd로 바꾼다",
+          "textKo": "모두가 알 수 있게 파일 이름을 robot_approved.usd로 바꾼다",
           "correct": false,
-          "explanationKo": "파일 이름은 누가 언제 어느 버전을 승인했는지 기록하지 않습니다."
+          "explanationKo": "[오답 · 함정: 이름표 = 승인 기록] 파일 이름은 승인자, 시점, 버전을 담지 못합니다. 이름을 바꾸면 경로도 깨집니다."
         },
         {
           "id": "C",
-          "text": "Log who approved which exact version and when, in the review system",
-          "textKo": "누가 어느 정확한 버전을 언제 승인했는지 리뷰 시스템에 기록한다",
-          "correct": true,
-          "explanationKo": "승인은 누가·언제·어떤 버전을 승인했는지 기록되는 절차입니다."
-        },
-        {
-          "id": "D",
           "text": "Set customData approved = true on the asset and nothing else",
           "textKo": "에셋에 customData approved = true만 설정한다",
           "correct": false,
-          "explanationKo": "플래그만으로는 승인자, 시점, 버전을 알 수 없습니다."
+          "explanationKo": "[오답 · 함정: 플래그 하나면 충분] 플래그만으로는 누가, 언제, 어느 버전을 승인했는지 알 수 없습니다."
+        },
+        {
+          "id": "D",
+          "text": "Log who approved which exact version, and when, in a review system",
+          "textKo": "누가 어느 버전을 언제 승인했는지 리뷰 시스템에 기록한다",
+          "correct": true,
+          "explanationKo": "[정답] 승인 기록에는 승인자, 시점, 정확한 버전이 있어야 합니다. 나중에 '무엇이 승인되었나'를 증명할 수 있습니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "가이드 오해 포인트: A floating filename alone does not establish an approval record.",
+      "answer": "D",
+      "explanationKo": "정답: D. 누가·언제·어느 버전을 승인했는지 기록합니다.\n\n왜 그런가요?\n승인은 이름표가 아니라 기록입니다. _approved를 붙인 파일은 나중에 내용이 바뀌어도 이름이 그대로라서 오히려 잘못된 믿음을 줍니다.\n\n기억 팁: 승인 = 누가 + 언제 + 어느 버전.\n\n다시 볼 곳: 레슨 「버전 관리와 재현성」 본문 5번째 문단",
       "sourceIds": [
         "R14",
         "R15"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -7561,36 +7570,40 @@
           "text": "UsdSkel",
           "textKo": "UsdSkel",
           "correct": false,
-          "explanationKo": "스켈레톤 스키마입니다."
+          "explanationKo": "[오답 · 함정: 'Us'로 시작하면 핵심 모듈] UsdSkel은 스켈레톤과 스키닝 스키마입니다. 경로 해석과는 관계가 없습니다."
         },
         {
           "id": "B",
           "text": "Hydra",
           "textKo": "Hydra",
           "correct": false,
-          "explanationKo": "Hydra는 렌더링 프레임워크입니다."
+          "explanationKo": "[오답 · 함정: 핵심 엔진 = 모든 일] Hydra는 장면을 렌더러에 전달하는 렌더링 프레임워크입니다. 파일 경로를 해석하지 않습니다."
         },
         {
           "id": "C",
-          "text": "The session layer of the stage",
-          "textKo": "스테이지의 세션 레이어(Session Layer)",
-          "correct": false,
-          "explanationKo": "세션 레이어는 임시 편집용 가장 강한 레이어이며 식별자 해석과 무관합니다."
-        },
-        {
-          "id": "D",
           "text": "The asset resolver (Ar)",
           "textKo": "에셋 해석기(Ar)",
           "correct": true,
-          "explanationKo": "에셋 해석기(Ar)는 에셋 경로를 실제 리소스로 해석하며, 커스텀 리졸버로 버전 매핑을 구현할 수 있습니다."
+          "explanationKo": "[정답] Ar은 에셋 경로를 실제 파일이나 리소스로 바꿔 주는 부분입니다. 커스텀 리졸버를 만들면 논리적 이름을 특정 버전으로 연결할 수 있습니다."
+        },
+        {
+          "id": "D",
+          "text": "The stage's session layer",
+          "textKo": "스테이지의 세션 레이어(Session Layer)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 가장 강한 레이어가 경로도 정한다] 세션 레이어는 임시 편집용 가장 강한 레이어일 뿐, 경로 해석과는 관계가 없습니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "Ar 플러그인으로 스튜디오/회사별 에셋 관리 시스템과 연동합니다.",
+      "answer": "C",
+      "explanationKo": "정답: C. 에셋 해석기(Ar)입니다.\n\n왜 그런가요?\n레이어에 적힌 경로(@robot@)를 실제 파일 위치로 바꾸는 것이 Ar의 일입니다. 회사의 에셋 관리 시스템과 연결한 커스텀 리졸버를 쓰면 '로봇 v1.4'처럼 버전 단위로 파일을 찾을 수 있습니다.\n\n기억 팁: Ar = Asset resolution, 경로를 실제 파일로.\n\n다시 볼 곳: 레슨 「버전 관리와 재현성」 본문 4번째 문단",
       "sourceIds": [
         "R15"
       ],
-      "tags": [],
+      "tags": [
+        "scope:advanced",
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
@@ -7609,44 +7622,48 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "Which Python utility helps collect the layers and assets a deliverable depends on, for a version manifest?",
+      "stem": "Which Python utility helps collect the layers and assets that a deliverable depends on, for a version manifest?",
       "stemKo": "버전 매니페스트를 만들기 위해 결과물이 의존하는 레이어(Layer)와 에셋을 수집하는 데 도움이 되는 Python 유틸리티는 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "UsdUtils.ComputeAllDependencies",
-          "textKo": "UsdUtils.ComputeAllDependencies",
-          "correct": true,
-          "explanationKo": "레이어·에셋·미해결 경로 목록을 계산해 매니페스트 작성에 활용할 수 있습니다(레슨 예제로 실행 검증)."
-        },
-        {
-          "id": "B",
           "text": "UsdUtils.FlattenLayerStack",
           "textKo": "UsdUtils.FlattenLayerStack",
           "correct": false,
-          "explanationKo": "레이어 스택을 한 레이어로 합칠 뿐 의존 파일 목록을 수집하지 않습니다."
+          "explanationKo": "[오답 · 함정: 모으기 = 합치기] FlattenLayerStack은 레이어 스택을 레이어 하나로 합칩니다. 의존 파일 목록을 만들지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "UsdUtils.ComputeAllDependencies",
+          "textKo": "UsdUtils.ComputeAllDependencies",
+          "correct": true,
+          "explanationKo": "[정답] 연결된 레이어, 텍스처 같은 에셋, 찾지 못한 경로를 한 번에 돌려줍니다. 여기에 버전 정보를 붙이면 매니페스트가 됩니다."
         },
         {
           "id": "C",
-          "text": "UsdGeom.GetStageUpAxis",
-          "textKo": "UsdGeom.GetStageUpAxis",
+          "text": "UsdUtils.ComputeUsdStageStats",
+          "textKo": "UsdUtils.ComputeUsdStageStats",
           "correct": false,
-          "explanationKo": "축 정보를 읽는 함수입니다."
+          "explanationKo": "[오답 · 함정: Compute로 시작하면 다 같다] 이 함수는 프림 수 같은 스테이지 통계를 계산합니다. 의존 파일 목록은 만들지 않습니다."
         },
         {
           "id": "D",
           "text": "Sdf.Path.IsValidIdentifier",
           "textKo": "Sdf.Path.IsValidIdentifier",
           "correct": false,
-          "explanationKo": "이름 유효성 검사 함수입니다."
+          "explanationKo": "[오답 · 함정: 검사 함수면 된다] 이 함수는 이름이 프림 이름 규칙에 맞는지만 확인합니다."
         }
       ],
-      "answer": "A",
-      "explanationKo": "재현성 기록 자동화에 활용할 수 있습니다.",
+      "answer": "B",
+      "explanationKo": "정답: B. UsdUtils.ComputeAllDependencies입니다.\n\n왜 그런가요?\n매니페스트를 손으로 만들면 텍스처 같은 파일을 빠뜨리기 쉽습니다. ComputeAllDependencies로 의존 파일을 자동으로 모은 뒤 각 파일의 정확한 버전을 함께 기록하면 재현 가능한 목록이 됩니다.\n\n기억 팁: 의존성 모으기 = ComputeAllDependencies.\n\n다시 볼 곳: 레슨 「버전 관리와 재현성」 【보충: 의존성 목록을 자동으로 모으는 도구】 문단",
       "sourceIds": [
         "R15"
       ],
-      "tags": [],
+      "tags": [
+        "scope:advanced",
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
@@ -7666,45 +7683,48 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "A certification body asks you to re-run a safety simulation submitted six months ago. Your shot references latest/ paths only. What is the core problem and fix for the future?",
-      "stemKo": "인증 기관이 6개월 전에 제출한 안전 시뮬레이션을 다시 실행해 달라고 요청합니다. 샷은 latest/ 경로만 레퍼런스(Reference)합니다. 핵심 문제와 향후 해결책은 무엇입니까?",
+      "stem": "A certification body asks you to re-run a safety simulation submitted six months ago. Your shot references only latest/ paths. What is the core problem and the fix for the future?",
+      "stemKo": "인증 기관이 6개월 전에 제출한 안전 시뮬레이션을 다시 실행해 달라고 요청합니다. 샷은 latest/ 경로만 레퍼런스(Reference)합니다. 핵심 문제와 앞으로의 해결책은 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Nothing is wrong, because latest always points to exactly what was submitted",
-          "textKo": "latest는 항상 제출했던 것을 정확히 가리키므로 아무 문제가 없다",
+          "text": "Nothing is wrong, because latest always points to what was submitted",
+          "textKo": "latest는 항상 제출한 것을 가리키므로 아무 문제가 없다",
           "correct": false,
-          "explanationKo": "latest는 이후 업데이트를 따라가므로 6개월 전 내용과 다를 수 있습니다."
+          "explanationKo": "[오답 · 함정: latest = 제출본] latest는 이후 업데이트를 따라가므로 6개월 전 내용과 다를 가능성이 큽니다."
         },
         {
           "id": "B",
-          "text": "Floating paths are not reproducible; pin versions and keep a manifest",
-          "textKo": "유동 경로는 재현이 안 된다. 버전을 고정하고 매니페스트를 남긴다",
-          "correct": true,
-          "explanationKo": "유동 참조는 과거 상태를 재현하지 못합니다. 제출물마다 고정 버전과 의존성 매니페스트를 보관해야 합니다."
+          "text": "Save the shot as .usdc in the future so that its contents are frozen",
+          "textKo": "앞으로는 샷을 .usdc로 저장해 내용을 고정한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 바이너리 = 동결] 인코딩을 바꿔도 latest 경로는 여전히 바뀌는 내용을 가리킵니다."
         },
         {
           "id": "C",
-          "text": "The fix is to save the shot as .usdc so its contents are frozen",
-          "textKo": "샷을 .usdc로 저장해 내용을 고정하면 해결된다",
+          "text": "Add a sublayer that records the submission date for each shot",
+          "textKo": "제출 날짜를 기록하는 서브레이어를 샷마다 추가한다",
           "correct": false,
-          "explanationKo": "인코딩을 바꿔도 latest 경로는 여전히 바뀌는 내용을 가리킵니다."
+          "explanationKo": "[오답 · 함정: 날짜를 알면 복원 가능] 날짜만 알아서는 그때 어떤 버전이었는지 복원할 수 없습니다."
         },
         {
           "id": "D",
-          "text": "The fix is to add a sublayer that records the submission date",
-          "textKo": "제출 날짜를 기록하는 서브레이어를 추가하면 해결된다",
-          "correct": false,
-          "explanationKo": "날짜 기록만으로는 당시 버전을 복원할 수 없습니다."
+          "text": "Floating paths are not reproducible; pin versions and keep a manifest",
+          "textKo": "유동 경로는 재현되지 않는다. 버전을 고정하고 매니페스트를 남긴다",
+          "correct": true,
+          "explanationKo": "[정답] 제출물마다 고정된 버전 경로와 전체 의존성 목록을 보관해야 몇 달 뒤에도 같은 시뮬레이션을 다시 돌릴 수 있습니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "가이드: Separate 'latest approved' convenience from exact reproduction of a reviewed scene.",
+      "answer": "D",
+      "explanationKo": "정답: D. 유동 경로가 원인이며, 버전 고정과 매니페스트가 해결책입니다.\n\n왜 그런가요?\n일상 작업에서는 latest가 편리하지만, 제출·납품·인증처럼 나중에 증명해야 하는 결과물은 반드시 버전을 고정하고 의존성 목록을 함께 보관합니다.\n\n기억 팁: 제출물 = 버전 고정 + 매니페스트.\n\n다시 볼 곳: 레슨 「버전 관리와 재현성」 본문 3~4번째 문단",
       "sourceIds": [
         "R14",
         "R15"
       ],
-      "tags": [],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -7722,45 +7742,48 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "Before adding new data to an asset, what should you check first?",
-      "stemKo": "에셋에 새 데이터를 추가하기 전에 가장 먼저 확인해야 할 것은 무엇입니까?",
+      "stem": "Before adding new kinds of data to an asset, what should you check first?",
+      "stemKo": "에셋에 새로운 종류의 데이터를 추가하기 전에 가장 먼저 확인해야 할 것은 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Whether the file is text or binary",
-          "textKo": "파일이 텍스트인지 바이너리인지",
-          "correct": false,
-          "explanationKo": "포맷은 확장 결정과 무관합니다."
-        },
-        {
-          "id": "B",
-          "text": "Whether you can create a custom schema immediately",
-          "textKo": "커스텀 스키마를 지금 바로 만들 수 있는지 여부",
-          "correct": false,
-          "explanationKo": "스키마 생성은 마지막 선택지입니다."
-        },
-        {
-          "id": "C",
-          "text": "Whether the renderer supports the color",
-          "textKo": "렌더러가 그 색상을 지원하는지",
-          "correct": false,
-          "explanationKo": "렌더러 기능은 별개 문제입니다."
-        },
-        {
-          "id": "D",
           "text": "Whether an existing schema already covers the need",
           "textKo": "기존 스키마가 이미 그 요구를 다루고 있는지",
           "correct": true,
-          "explanationKo": "기존 스키마(UsdPhysics, UsdGeom 등)에 이미 있는지 먼저 확인하는 것이 호환성에 가장 좋습니다."
+          "explanationKo": "[정답] UsdPhysics, UsdGeom, UsdShade 등에 이미 그 개념이 있다면 표준을 쓰는 것이 다른 도구와의 호환성에 가장 좋습니다."
+        },
+        {
+          "id": "B",
+          "text": "Whether the file is stored as text or as binary",
+          "textKo": "파일이 텍스트로 저장되는지 바이너리로 저장되는지",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 포맷이 확장 방식을 정한다] 저장 포맷은 데이터를 어떻게 확장할지와 관계가 없습니다."
+        },
+        {
+          "id": "C",
+          "text": "Whether you can create a custom schema right away",
+          "textKo": "커스텀 스키마를 지금 바로 만들 수 있는지",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 새로 만드는 게 정석] 커스텀 스키마는 마지막 선택지입니다. 유지보수 부담이 가장 큽니다."
+        },
+        {
+          "id": "D",
+          "text": "Whether the renderer supports the new color values",
+          "textKo": "렌더러가 새 색상 값을 지원하는지",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 렌더러가 기준] 렌더러 기능은 데이터 모델 확장 결정과 별개의 문제입니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "가이드: Check existing schemas first.",
+      "answer": "A",
+      "explanationKo": "정답: A. 기존 스키마에 이미 있는지 먼저 확인합니다.\n\n왜 그런가요?\n확장 판단 순서는 '기존 스키마 → 커스텀 프로퍼티 → 커스텀 스키마'입니다. 이미 있는 표준을 쓰면 다른 팀과 도구가 추가 작업 없이 같은 뜻으로 읽을 수 있습니다.\n\n기억 팁: 있는 것부터 찾고, 없으면 작게, 그래도 부족하면 스키마.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 본문 2번째 문단(1단계)",
       "sourceIds": [
         "R05",
         "R20"
       ],
-      "tags": [],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -7783,39 +7806,42 @@
       "options": [
         {
           "id": "A",
-          "text": "With spaces, like max payload",
-          "textKo": "max payload처럼 이름 중간에 공백을 넣어서",
+          "text": "With spaces between words, like max payload",
+          "textKo": "max payload처럼 단어 사이에 공백을 넣어서",
           "correct": false,
-          "explanationKo": "공백은 유효하지 않습니다."
+          "explanationKo": "[오답 · 함정: 읽기 쉬운 이름] 공백은 프로퍼티 이름에 쓸 수 없습니다. 단어는 maxPayload처럼 붙여 씁니다."
         },
         {
           "id": "B",
-          "text": "With a namespace prefix, e.g. sss:maxPayloadKg",
-          "textKo": "sss:maxPayloadKg처럼 네임스페이스를 붙여",
-          "correct": true,
-          "explanationKo": "네임스페이스 접두사는 표준 프로퍼티나 다른 팀과의 이름 충돌을 막아줍니다."
+          "text": "With a short generic name such as mass",
+          "textKo": "mass처럼 짧고 일반적인 이름으로",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 짧을수록 좋다] 일반적인 이름은 표준 스키마나 다른 팀 프로퍼티와 겹칠 수 있습니다."
         },
         {
           "id": "C",
-          "text": "With a short generic name like mass",
-          "textKo": "mass처럼 짧고 일반적인 이름을 써서",
-          "correct": false,
-          "explanationKo": "일반 이름은 스키마나 다른 팀 프로퍼티와 충돌할 수 있습니다."
+          "text": "With a namespace prefix, e.g. sss:maxPayloadKg",
+          "textKo": "sss:maxPayloadKg처럼 네임스페이스를 붙여서",
+          "correct": true,
+          "explanationKo": "[정답] sss: 같은 접두사가 '우리 팀 것'임을 표시하고, 표준 프로퍼티나 다른 팀 이름과 겹치지 않게 막아 줍니다."
         },
         {
           "id": "D",
-          "text": "With the version number appended, like mass_v3",
+          "text": "With a version number appended, such as mass_v3",
           "textKo": "mass_v3처럼 버전 번호를 붙여서",
           "correct": false,
-          "explanationKo": "버전은 이름이 아니라 버전 관리에 둡니다. 네임스페이스가 없어 충돌 위험도 남습니다."
+          "explanationKo": "[오답 · 함정: 버전을 이름에 표시] 버전은 이름이 아니라 버전 관리에 둡니다. 네임스페이스가 없어 겹칠 위험도 남습니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "네임스페이스 + 문서화가 커스텀 프로퍼티의 기본입니다.",
+      "answer": "C",
+      "explanationKo": "정답: C. 네임스페이스 접두사를 붙입니다.\n\n왜 그런가요?\n커스텀 프로퍼티의 기본은 '네임스페이스 + 문서화'입니다. sss:maxPayloadKg처럼 팀 접두사와 단위를 담은 이름을 쓰고, 무슨 뜻인지 문서로 남깁니다.\n\n기억 팁: 팀 접두사: 이름.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 본문 3번째 문단(2단계)",
       "sourceIds": [
         "R20"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -7834,43 +7860,46 @@
       "difficulty": "Intermediate",
       "type": "single-choice",
       "stem": "Only your internal cell planner reads a rated-payload value. What is the most proportionate way to store it?",
-      "stemKo": "정격 가반하중 값을 우리 내부 셀 플래너만 읽습니다. 가장 적절한(과하지 않은) 저장 방법은 무엇입니까?",
+      "stemKo": "정격 가반하중 값을 우리 내부 셀 플래너만 읽습니다. 과하지 않으면서 가장 적절한 저장 방법은 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "A new compiled C++ schema distributed to all partners",
+          "text": "A new compiled C++ schema distributed to every partner",
           "textKo": "모든 협력사에 배포하는 새 C++ 컴파일 스키마",
           "correct": false,
-          "explanationKo": "과도한 유지보수 부담입니다."
+          "explanationKo": "[오답 · 함정: 정식일수록 좋다] 도구 하나만 쓰는 값에 스키마는 과합니다. 배포와 버전 관리 부담만 커집니다."
         },
         {
           "id": "B",
-          "text": "A metadata comment in the doc string",
-          "textKo": "doc 문자열에 적은 메타데이터 코멘트",
+          "text": "A comment written inside the prim's doc string",
+          "textKo": "프림의 doc 문자열 안에 적은 설명",
           "correct": false,
-          "explanationKo": "doc 문자열은 구조화된 데이터 저장에 부적합합니다."
+          "explanationKo": "[오답 · 함정: 메모로 저장] doc은 사람이 읽는 설명입니다. 도구가 타입 있는 값으로 읽기 어렵습니다."
         },
         {
           "id": "C",
-          "text": "A documented, namespaced custom property",
-          "textKo": "문서화되고 네임스페이스가 붙은 커스텀 프로퍼티",
-          "correct": true,
-          "explanationKo": "한 툴만 쓰는 데이터라면 문서화된 네임스페이스 커스텀 프로퍼티로 충분할 수 있습니다."
+          "text": "A new file format plugin for the planner tool",
+          "textKo": "플래너 도구용 새 파일 포맷 플러그인",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 플러그인이면 해결] 파일 포맷 플러그인은 다른 형식의 파일을 USD로 읽기 위한 것입니다. 값 하나를 담는 수단이 아닙니다."
         },
         {
           "id": "D",
-          "text": "A new file format plugin",
-          "textKo": "새 파일 포맷 플러그인",
-          "correct": false,
-          "explanationKo": "포맷 플러그인은 다른 포맷을 읽기 위한 것입니다."
+          "text": "A documented, namespaced custom property",
+          "textKo": "문서화된, 네임스페이스가 붙은 커스텀 프로퍼티",
+          "correct": true,
+          "explanationKo": "[정답] 소비자가 하나뿐이면 sss:ratedPayloadKg 같은 커스텀 프로퍼티와 문서로 충분합니다. 빠르고 가볍습니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "가이드: A documented custom property may suffice for one tool.",
+      "answer": "D",
+      "explanationKo": "정답: D. 문서화된 네임스페이스 커스텀 프로퍼티로 충분합니다.\n\n왜 그런가요?\n확장 수준은 '누가 읽는가'에 맞춥니다. 도구 하나만 읽으면 커스텀 프로퍼티, 여러 도구가 같은 뜻으로 읽어야 하면 커스텀 스키마를 고려합니다.\n\n기억 팁: 읽는 쪽이 하나면 프로퍼티로 가볍게.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 본문 3번째 문단(2단계)",
       "sourceIds": [
         "R20"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -7888,44 +7917,48 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A script calls prim.CreateAttribute(\"sss:maxPayloadKg\", Sdf.ValueTypeNames.Float) with default arguments for a property no schema defines, sets 5.0, and exports the layer to USDA. How is the property written?",
+      "stem": "A script calls prim.CreateAttribute(\"sss:maxPayloadKg\", Sdf.ValueTypeNames.Float) with default arguments for a property that no schema defines, sets 5.0, and exports the layer to USDA. How is the property written?",
       "stemKo": "스크립트가 어떤 스키마(Schema)에도 정의되지 않은 프로퍼티에 대해 기본 인자로 prim.CreateAttribute(\"sss:maxPayloadKg\", Sdf.ValueTypeNames.Float)를 호출하고 5.0을 설정한 뒤, 레이어(Layer)를 USDA로 내보냅니다. 이 프로퍼티는 어떻게 기록됩니까?",
       "options": [
         {
           "id": "A",
-          "text": "As custom float sss:maxPayloadKg = 5",
-          "textKo": "custom float sss:maxPayloadKg = 5 로 기록된다",
-          "correct": true,
-          "explanationKo": "CreateAttribute의 custom 인자 기본값은 True이므로 USDA에 custom 키워드가 붙습니다(실행 검증됨)."
+          "text": "As a customData entry: customData = { float sss:maxPayloadKg = 5 }",
+          "textKo": "customData 항목으로: customData = { float sss:maxPayloadKg = 5 }",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 커스텀 = customData] CreateAttribute는 메타데이터가 아니라 어트리뷰트를 만듭니다. customData와는 다른 곳입니다."
         },
         {
           "id": "B",
-          "text": "As a customData entry: customData = { float sss:maxPayloadKg = 5 }",
-          "textKo": "customData 항목으로 기록된다: customData = { float sss:maxPayloadKg = 5 }",
-          "correct": false,
-          "explanationKo": "CreateAttribute는 메타데이터가 아니라 프로퍼티(어트리뷰트)를 만듭니다."
+          "text": "As custom float sss:maxPayloadKg = 5",
+          "textKo": "custom float sss:maxPayloadKg = 5 로 기록된다",
+          "correct": true,
+          "explanationKo": "[정답] CreateAttribute의 custom 인자는 기본값이 True입니다. 그래서 USDA에 '스키마에 없는 프로퍼티'라는 표시인 custom이 붙습니다."
         },
         {
           "id": "C",
           "text": "It is not written, because only schema-defined properties are saved",
-          "textKo": "기록되지 않는다. 스키마에 정의된 프로퍼티만 저장되기 때문이다",
+          "textKo": "기록되지 않는다. 스키마에 정의된 프로퍼티만 저장되기 때문",
           "correct": false,
-          "explanationKo": "스키마에 없는 프로퍼티도 정상적으로 저장됩니다."
+          "explanationKo": "[오답 · 함정: 스키마 밖 값은 버려진다] 스키마에 없는 프로퍼티도 정상적으로 저장됩니다."
         },
         {
           "id": "D",
           "text": "As float sss:maxPayloadKg = 5, with no custom keyword",
-          "textKo": "custom 키워드 없이 float sss:maxPayloadKg = 5 로 기록된다",
+          "textKo": "custom 키워드 없이 float sss:maxPayloadKg = 5",
           "correct": false,
-          "explanationKo": "CreateAttribute의 custom 기본값이 True이므로 custom 키워드가 붙습니다."
+          "explanationKo": "[오답 · 함정: custom은 직접 켜야 한다] custom 인자의 기본값이 True라서 따로 지정하지 않아도 custom이 붙습니다."
         }
       ],
-      "answer": "A",
-      "explanationKo": "custom 플래그는 스키마 정의가 없는 프로퍼티임을 나타냅니다.",
+      "answer": "B",
+      "explanationKo": "정답: B. custom float sss:maxPayloadKg = 5로 기록됩니다.\n\n왜 그런가요?\nUSDA의 custom 키워드는 '이 프로퍼티는 스키마가 정의한 것이 아니다'라는 표시입니다. 이름의 sss: 네임스페이스와 함께 보면 팀 전용 커스텀 프로퍼티임을 한눈에 알 수 있습니다.\n\n기억 팁: 스키마 밖 프로퍼티 = custom 표시.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 핵심 용어(Custom Property)와 본문 3번째 문단",
       "sourceIds": [
         "R20"
       ],
-      "tags": [],
+      "tags": [
+        "scope:advanced",
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
@@ -7953,37 +7986,40 @@
           "text": "When you want every application to understand the data automatically",
           "textKo": "모든 애플리케이션이 데이터를 자동으로 이해하기를 원할 때",
           "correct": false,
-          "explanationKo": "스키마도 각 소비자의 지원이 필요합니다."
+          "explanationKo": "[오답 · 함정: 스키마 = 자동 호환] 스키마를 만들어도 각 도구가 설치하고 지원해야 이해합니다. 자동으로 되지 않습니다."
         },
         {
           "id": "B",
-          "text": "When you want the data to render faster",
-          "textKo": "데이터를 더 빨리 렌더링하고 싶을 때",
+          "text": "When you want the data to render faster in the viewport",
+          "textKo": "뷰포트에서 데이터를 더 빨리 렌더링하고 싶을 때",
           "correct": false,
-          "explanationKo": "렌더 성능과 무관합니다."
+          "explanationKo": "[오답 · 함정: 스키마 = 성능] 스키마는 데이터의 의미를 정합니다. 렌더 성능과는 관계가 없습니다."
         },
         {
           "id": "C",
-          "text": "Whenever any new property is added to an asset, however small",
-          "textKo": "에셋에 새 프로퍼티를 추가할 때마다(아무리 작아도)",
-          "correct": false,
-          "explanationKo": "소비자가 하나뿐인 값은 커스텀 프로퍼티로 충분합니다."
+          "text": "When several consumers must share its meaning, types and fallbacks",
+          "textKo": "여러 소비자가 같은 의미, 타입, 폴백을 공유해야 할 때",
+          "correct": true,
+          "explanationKo": "[정답] 시뮬레이터, 검증 도구, 리뷰 도구가 같은 이름·타입·기본값으로 읽어야 한다면 스키마로 정의할 가치가 있습니다."
         },
         {
           "id": "D",
-          "text": "When several consumers must share its semantics, types and fallbacks",
-          "textKo": "여러 소비자가 같은 의미, 타입, 폴백을 공유해야 할 때",
-          "correct": true,
-          "explanationKo": "여러 소비자가 같은 의미로 읽어야 할 때 스키마가 정당화될 수 있습니다."
+          "text": "Whenever any new property is added to an asset, however small",
+          "textKo": "에셋에 새 프로퍼티를 추가할 때마다(아무리 작아도)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 모든 확장은 스키마로] 소비자가 하나뿐인 값은 커스텀 프로퍼티로 충분합니다. 스키마는 유지보수 비용이 큽니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "공유 의미가 핵심 기준입니다.",
+      "answer": "C",
+      "explanationKo": "정답: C. 여러 소비자가 같은 의미를 공유해야 할 때입니다.\n\n왜 그런가요?\n스키마의 가치는 '합의된 의미'입니다. 여러 도구가 같은 데이터를 같은 뜻으로 읽어야 할 때 그 합의를 문서가 아닌 정의 파일로 강제하는 것이 스키마입니다.\n\n기억 팁: 공유 의미가 기준.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 본문 4번째 문단(3단계)",
       "sourceIds": [
         "R05",
         "R20"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -8002,44 +8038,47 @@
       "difficulty": "Advanced",
       "type": "single-choice",
       "stem": "A manager believes that publishing a custom 'SssPayloadAPI' schema will make every partner tool understand payload ratings. What is the accurate response?",
-      "stemKo": "관리자는 커스텀 'SssPayloadAPI' 스키마(Schema)를 공개하면 모든 협력사 툴이 가반하중 정보를 이해할 것이라고 믿습니다. 정확한 답변은 무엇입니까?",
+      "stemKo": "관리자는 커스텀 'SssPayloadAPI' 스키마(Schema)를 공개하면 모든 협력사 도구가 가반하중 정보를 이해할 것이라고 믿습니다. 정확한 답변은 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Schemas cannot be custom; only Pixar can create them",
-          "textKo": "스키마는 커스텀으로 만들 수 없다. Pixar만 만들 수 있다",
-          "correct": false,
-          "explanationKo": "사용자 정의 스키마(코드리스 포함)를 만들 수 있습니다."
+          "text": "Each consumer must install the schema and implement support for it",
+          "textKo": "각 소비자가 스키마를 설치하고 지원 기능을 구현해야 한다",
+          "correct": true,
+          "explanationKo": "[정답] 스키마는 '읽는 법'을 정의할 뿐입니다. 협력사 도구마다 스키마 플러그인을 설치하고 그 값을 해석하는 기능을 만들어야 합니다."
         },
         {
           "id": "B",
-          "text": "Correct; once published, a schema is understood by every USD-based tool",
-          "textKo": "맞다. 공개된 스키마는 USD 기반 도구라면 모두 이해한다",
+          "text": "Schemas cannot be custom-made; only Pixar is able to create them",
+          "textKo": "스키마는 직접 만들 수 없다. Pixar만 만들 수 있다",
           "correct": false,
-          "explanationKo": "스키마는 설치·구현되어야 인식됩니다."
+          "explanationKo": "[오답 · 함정: 스키마는 공식 전용] 누구나 커스텀 스키마를 만들 수 있습니다. 코드 없이 정의 파일만으로 만드는 방식도 있습니다."
         },
         {
           "id": "C",
-          "text": "Each consumer must install and support the schema",
-          "textKo": "각 소비자가 스키마를 설치하고 지원해야 한다",
-          "correct": true,
-          "explanationKo": "스키마를 만들면 배포·버전 관리 책임이 생기고, 각 툴이 스키마를 설치하고 해석을 구현해야 합니다."
+          "text": "Correct; once published, a schema is understood by every USD tool",
+          "textKo": "맞다. 공개된 스키마는 USD 기반 도구라면 모두 이해한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 공개 = 보급] 공개만으로는 아무 도구도 그 스키마를 알지 못합니다. 설치와 구현이 필요합니다."
         },
         {
           "id": "D",
-          "text": "Correct, as long as the schema is shipped inside a .usdz package",
-          "textKo": "맞다. 스키마를 .usdz 패키지 안에 넣어 배포하기만 하면 된다",
+          "text": "Correct, as long as the schema ships inside a .usdz package",
+          "textKo": "맞다. 스키마를 .usdz 패키지 안에 넣어 보내기만 하면 된다",
           "correct": false,
-          "explanationKo": "USDZ에 넣어도 도구가 스키마를 지원하지 않으면 이해하지 못합니다."
+          "explanationKo": "[오답 · 함정: 함께 보내면 해결] USDZ에 넣어 보내도 받는 도구가 그 스키마를 지원하지 않으면 이해하지 못합니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "가이드: Creating a schema adds maintenance responsibility and does not make every application understand the data.",
+      "answer": "A",
+      "explanationKo": "정답: A. 각 소비자가 스키마를 설치하고 지원해야 합니다.\n\n왜 그런가요?\n스키마는 사전과 같습니다. 사전을 만들어 공개해도 상대가 그 사전을 갖고 읽는 법을 익혀야 뜻이 통합니다. 그리고 사전을 만든 쪽에는 배포, 버전 관리, 문서화 책임이 생깁니다.\n\n기억 팁: 스키마 공개 ≠ 모두가 이해.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 본문 5번째 문단",
       "sourceIds": [
         "R05",
         "R20"
       ],
-      "tags": [],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -8057,45 +8096,48 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "Which item is a dependency that a handoff should list besides layers?",
+      "stem": "Besides layers, which item is a dependency that a handoff should list?",
       "stemKo": "핸드오프에서 레이어(Layer) 외에 나열해야 할 의존성은 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Textures and other referenced asset files",
-          "textKo": "텍스처와 그 밖에 참조되는 에셋 파일",
-          "correct": true,
-          "explanationKo": "텍스처 같은 비레이어 에셋도 의존성입니다."
+          "text": "The text editor that the author used to write the files",
+          "textKo": "작성자가 파일을 쓸 때 사용한 텍스트 편집기",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 만든 도구 = 의존성] 받는 쪽은 편집기가 없어도 파일을 엽니다. 결과물에 필요한 입력이 아닙니다."
         },
         {
           "id": "B",
-          "text": "The text editor the author used",
-          "textKo": "작성자가 사용한 텍스트 편집기",
+          "text": "The number of prims contained in each layer",
+          "textKo": "각 레이어에 들어 있는 프림 수",
           "correct": false,
-          "explanationKo": "작성 도구의 편집기 종류는 소비자가 필요로 하는 의존성이 아닙니다."
+          "explanationKo": "[오답 · 함정: 통계 = 의존성] 프림 수는 참고 정보일 뿐, 장면을 열기 위해 필요한 파일이 아닙니다."
         },
         {
           "id": "C",
-          "text": "The number of prims in each layer",
-          "textKo": "각 레이어의 프림 수",
-          "correct": false,
-          "explanationKo": "프림 수는 통계 정보일 뿐 의존성(필요한 입력)이 아닙니다."
+          "text": "Textures and other referenced asset files",
+          "textKo": "텍스처와 그 밖에 참조되는 에셋 파일",
+          "correct": true,
+          "explanationKo": "[정답] 텍스처, MDL·셰이더 파일처럼 레이어가 아닌 파일도 없으면 결과가 달라집니다. 핸드오프 목록에 함께 넣어야 합니다."
         },
         {
           "id": "D",
           "text": "The operating-system creation date of each layer file",
           "textKo": "각 레이어 파일의 운영체제상 생성 날짜",
           "correct": false,
-          "explanationKo": "파일 생성 날짜는 결과물이 올바르게 동작하는 데 필요한 입력이 아닙니다."
+          "explanationKo": "[오답 · 함정: 날짜가 버전 역할] 생성 날짜는 파일을 복사하면 바뀌고, 결과물에 필요한 입력도 아닙니다."
         }
       ],
-      "answer": "A",
-      "explanationKo": "레이어·텍스처·버전·애플리케이션 가정을 모두 포함합니다.",
+      "answer": "C",
+      "explanationKo": "정답: C. 텍스처 같은 에셋 파일도 의존성입니다.\n\n왜 그런가요?\n의존성은 네 종류입니다. 레이어 의존성(서브레이어·레퍼런스·페이로드), 에셋 의존성(텍스처, 셰이더), 버전 의존성, 애플리케이션 가정(단위, 축, 필요한 플러그인)입니다.\n\n기억 팁: 레이어·에셋·버전·가정, 네 가지를 넘긴다.\n\n다시 볼 곳: 레슨 「의존성과 핸드오프」 본문 2번째 문단",
       "sourceIds": [
         "R15",
         "R16"
       ],
-      "tags": [],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -8119,38 +8161,41 @@
         {
           "id": "A",
           "text": "Only the author's email address, so questions can be asked later",
-          "textKo": "나중에 질문할 수 있도록 작성자의 이메일 주소 하나만",
+          "textKo": "나중에 물어볼 수 있도록 작성자 이메일 주소만",
           "correct": false,
-          "explanationKo": "연락처만으로는 무엇이 보장되는지 알 수 없습니다."
+          "explanationKo": "[오답 · 함정: 물어보면 된다] 연락처만으로는 무엇이 넘어왔고 무엇이 보장되는지 알 수 없습니다."
         },
         {
           "id": "B",
-          "text": "What is delivered, what is guaranteed, and which checks passed",
-          "textKo": "무엇을 넘기고 무엇을 보장하며 어떤 검사를 통과했는지",
-          "correct": true,
-          "explanationKo": "무엇을 넘기고, 무엇을 보장하며, 어떤 검사를 통과했는지 명시해야 합니다."
+          "text": "Only the date and the time at which the delivery was made",
+          "textKo": "전달한 날짜와 시각만",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 언제가 중요] 날짜는 무엇이 들어 있고 어떤 품질을 보장하는지 알려 주지 않습니다."
         },
         {
           "id": "C",
-          "text": "Only the date and time of the delivery",
-          "textKo": "전달 날짜와 시각만",
+          "text": "Only the file name and the folder it was copied into",
+          "textKo": "파일 이름과 복사한 폴더만",
           "correct": false,
-          "explanationKo": "날짜는 무엇이 보장되는지 알려 주지 않습니다."
+          "explanationKo": "[오답 · 함정: 위치를 알면 충분] 위치만으로는 무엇이 들어 있고 어떤 검사를 거쳤는지 알 수 없습니다."
         },
         {
           "id": "D",
-          "text": "Only the file name and the folder it was copied into",
-          "textKo": "파일 이름과 복사된 폴더만",
-          "correct": false,
-          "explanationKo": "파일 위치만으로는 내용과 보장 범위를 알 수 없습니다."
+          "text": "What is delivered, what is guaranteed, and which checks passed",
+          "textKo": "넘기는 것, 보장하는 것, 통과한 검사",
+          "correct": true,
+          "explanationKo": "[정답] 받는 팀이 결과를 믿고 쓰려면 내용물, 보장 범위, 통과한 검사가 명시되어야 합니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "핸드오프는 계약의 일부입니다.",
+      "answer": "D",
+      "explanationKo": "정답: D. 넘기는 것, 보장하는 것, 통과한 검사를 명시합니다.\n\n왜 그런가요?\n핸드오프는 택배 인수증과 같습니다. 무엇이 들어 있는지, 어떤 상태를 보장하는지, 어떤 검수를 거쳤는지 적혀 있어야 받는 쪽이 문제를 빨리 발견합니다.\n\n기억 팁: 핸드오프 = 내용 + 보장 + 검사.\n\n다시 볼 곳: 레슨 「의존성과 핸드오프」 본문 3번째 문단",
       "sourceIds": [
         "R16"
       ],
-      "tags": [],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -8173,40 +8218,43 @@
       "options": [
         {
           "id": "A",
-          "text": "Keep the old approval because work happened in parallel",
+          "text": "Keep the old approval, because the work happened in parallel",
           "textKo": "작업이 병렬로 진행되었으므로 이전 승인을 유지한다",
           "correct": false,
-          "explanationKo": "가이드 오해 포인트: 병렬 작업이 이전 승인을 유지시키지 않습니다."
+          "explanationKo": "[오답 · 함정: 병렬 작업 = 승인 유지] 승인은 그때의 입력에 대한 것입니다. 입력이 바뀌면 승인도 다시 확인해야 합니다."
         },
         {
           "id": "B",
           "text": "Rerun the collider fit and other checks that depend on that mesh",
-          "textKo": "그 메시에 의존하는 콜라이더 피팅 등 검사를 다시 실행한다",
+          "textKo": "그 메시에 의존하는 충돌체 피팅 등 검사를 다시 실행한다",
           "correct": true,
-          "explanationKo": "상위 토폴로지가 바뀌면 그에 의존하는 승인과 검사는 다시 확인해야 합니다."
+          "explanationKo": "[정답] 토폴로지가 바뀌면 그 메시에 맞춘 충돌체, UV, 센서 오프셋이 어긋날 수 있습니다. 의존하는 검사를 다시 돌립니다."
         },
         {
           "id": "C",
           "text": "Delete the collider and wait for the simulation team to notice",
-          "textKo": "콜라이더를 지운 뒤 시뮬레이션 팀이 알아챌 때까지 기다린다",
+          "textKo": "충돌체를 지우고 시뮬레이션 팀이 알아챌 때까지 기다린다",
           "correct": false,
-          "explanationKo": "삭제는 문제를 숨길 뿐이며, 의존 검사를 다시 해야 합니다."
+          "explanationKo": "[오답 · 함정: 지우면 문제도 사라진다] 삭제는 문제를 숨길 뿐입니다. 나중에 더 큰 문제로 돌아옵니다."
         },
         {
           "id": "D",
           "text": "Approve automatically, since the file name did not change",
-          "textKo": "파일 이름이 바뀌지 않았으므로 자동 승인한다",
+          "textKo": "파일 이름이 그대로이므로 자동으로 승인한다",
           "correct": false,
-          "explanationKo": "파일 이름이 같아도 내용(토폴로지)이 바뀌었습니다."
+          "explanationKo": "[오답 · 함정: 이름이 같으면 같은 파일] 이름이 같아도 내용(토폴로지)이 바뀌었습니다. 이름은 내용을 보장하지 않습니다."
         }
       ],
       "answer": "B",
-      "explanationKo": "입력이 바뀌면 관련 검사를 다시 실행합니다.",
+      "explanationKo": "정답: B. 그 메시에 의존하는 검사를 다시 실행합니다.\n\n왜 그런가요?\n상위 에셋이 바뀌었는데 하위 승인을 그대로 믿는 것이 가장 흔한 함정입니다. 입력이 바뀌면 그 입력을 바탕으로 한 결과(충돌체 피팅)도 다시 확인해야 합니다.\n\n기억 팁: 입력이 바뀌면 검사도 다시.\n\n다시 볼 곳: 레슨 「의존성과 핸드오프」 본문 4번째 문단",
       "sourceIds": [
         "R15",
         "R16"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
