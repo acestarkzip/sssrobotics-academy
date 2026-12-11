@@ -1,0 +1,9 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import {CATALOG,adaptPack,storageKey,emptyState,cleanState,startSession,choose,finish,mockAvailability,esc} from '../course-engine.mjs';
+let c=CATALOG[1],raw=Object.fromEntries(['curriculum','lessons','questions','sources'].map(n=>[n,JSON.parse(fs.readFileSync(c.path+n+'.json','utf8'))])),p=adaptPack(c,raw);
+assert.equal(p.lessons.length,9);assert.equal(p.questions.length,60);assert.equal(p.domains.size,8);assert.equal(p.questions.filter(q=>q.code?.source).length,27);
+assert.notEqual(storageKey(c.id),'sss-academy-v1');assert.throws(()=>storageKey(CATALOG[0].id));
+assert.equal(mockAvailability(p).enabled,false);assert.equal(mockAvailability(p).count,65);assert.equal(mockAvailability(p).minutes,120);
+let state=emptyState(),q=p.questions[0];state.session=startSession([q.id],p);let wrong=q.options.find(o=>!o.correct).id;assert(choose(state.session,p,wrong));assert(!choose(state.session,p,q.answer));state=cleanState(JSON.parse(JSON.stringify(state)),p);assert.equal(state.session.answers[q.id],wrong);let result=finish(state,p);assert.equal(result.correct,0);assert.deepEqual(state.wrong,[q.id]);state.session=startSession([q.id],p);choose(state.session,p,q.answer);assert.equal(finish(state,p).correct,1);assert.equal(state.wrong.length,0);assert.equal(state.history.length,2);
+assert.equal(cleanState({completed:['L-D1-01',p.lessons[0].id],wrong:['Q-D1-001']},p).completed.length,1);assert.equal(cleanState({wrong:['Q-D1-001']},p).wrong.length,0);
+assert.equal(esc('<script>alert(1)</script>'),'&lt;script&gt;alert(1)&lt;/script&gt;');
+assert.throws(()=>adaptPack(c,{...raw,questions:{questions:[{...q,domainId:'BAD'}]}}));assert(fs.readFileSync('sw.js','utf8').includes("'./"+c.path+"questions.json'"));console.log('PASS: 9 lessons, 60 questions, 8 domains, 27 code questions, separate state, resume and scoring, incomplete mock gate, escaped code and cache paths');
