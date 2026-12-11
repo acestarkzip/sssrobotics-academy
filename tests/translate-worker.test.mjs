@@ -106,6 +106,22 @@ const fbRes = await worker.fetch(req({ text: 'Fallback test sentence.', mode: 't
 assert.equal(fbRes.status, 200);
 assert.equal((await fbRes.json()).model, '@cf/meta/m2m100-1.2b');
 
+// 7B. TR-001 regression: non-Korean CJK (Hanzi/Japanese) leak in primary LLM automatically falls back
+const cjkLeakAi = {
+  async run(model) {
+    if (model.includes('llama-3.3-70b')) return { response: '디스크上的 파일을 수정하지 않습니다.' };
+    if (model.includes('llama-3.1-8b')) return { response: '디스크의 파일을 수정하지 않습니다.' };
+    return { translated_text: '디스크 파일을 수정하지 않습니다.' };
+  },
+};
+const cjkRes = await worker.fetch(req({ text: 'Do not modify files on disk.', mode: 'technical' }), { ...ENV, AI: cjkLeakAi });
+assert.equal(cjkRes.status, 200);
+const cjkJson = await cjkRes.json();
+assert(!/[\u3040-\u30ff\u4e00-\u9fff]/.test(cjkJson.translation), 'Non-Korean CJK characters must not leak');
+assert.equal(cjkJson.model, '@cf/meta/llama-3.1-8b-instruct-fast');
+assert(findGlossaryTerms('Payloads and References').some(t => t.term === 'payloads'));
+assert(findGlossaryTerms('Payloads and References').some(t => t.term === 'references'));
+
 // 8. Optional DeepL Free provider & secret non-leak
 const origFetch = globalThis.fetch;
 try {
