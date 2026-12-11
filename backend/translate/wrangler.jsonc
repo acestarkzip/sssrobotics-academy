@@ -1,0 +1,26 @@
+{
+  "name": "sss-academy-translate",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-11",
+  "ai": {
+    "binding": "AI"
+  },
+  "ratelimits": [
+    {
+      "name": "TRANSLATE_IP_LIMIT",
+      "namespace_id": "11011",
+      "simple": {
+        "limit": 15,
+        "period": 60
+      }
+    },
+    {
+      "name": "TRANSLATE_GLOBAL_LIMIT",
+      "namespace_id": "11012",
+      "simple": {
+        "limit": 120,
+        "period": 60
+      }
+    }
+  ]
+}
