@@ -8273,44 +8273,47 @@
       "difficulty": "Intermediate",
       "type": "single-choice",
       "stem": "Which 'application assumption' is most likely to break a handoff between a Z-up CAD tool and a Y-up simulator?",
-      "stemKo": "Z-up CAD 툴과 Y-up 시뮬레이터 사이의 핸드오프를 깨뜨릴 가능성이 가장 높은 '애플리케이션 가정'은 무엇입니까?",
+      "stemKo": "Z-up CAD 도구와 Y-up 시뮬레이터 사이의 핸드오프를 깨뜨릴 가능성이 가장 높은 '애플리케이션 가정'은 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "The number of CPU cores available on each team's machine",
-          "textKo": "각 팀 장비에서 사용할 수 있는 CPU 코어 수",
-          "correct": false,
-          "explanationKo": "하드웨어 사양은 축과 단위 해석과 무관합니다."
+          "text": "Undeclared or ignored upAxis and metersPerUnit",
+          "textKo": "upAxis·metersPerUnit 미선언 또는 무시",
+          "correct": true,
+          "explanationKo": "[정답] 축과 단위 가정이 서로 다르면 로봇이 누워 보이거나 100배 크기로 들어옵니다. 핸드오프 문서에 반드시 적어야 할 가정입니다."
         },
         {
           "id": "B",
-          "text": "The order in which prims appear when the file is opened in a text editor",
-          "textKo": "파일을 텍스트 편집기에서 열었을 때 화면에 프림이 나오는 순서",
+          "text": "The number of CPU cores on each team's machine",
+          "textKo": "각 팀 장비에서 쓸 수 있는 CPU 코어 수",
           "correct": false,
-          "explanationKo": "텍스트 순서는 의미에 영향을 주지 않습니다."
+          "explanationKo": "[오답 · 함정: 장비 사양이 원인] 하드웨어 사양은 속도에 영향을 줄 뿐, 축과 크기 해석은 바꾸지 않습니다."
         },
         {
           "id": "C",
-          "text": "Undeclared or ignored upAxis and metersPerUnit",
-          "textKo": "upAxis와 metersPerUnit의 미선언 또는 무시",
-          "correct": true,
-          "explanationKo": "축과 단위 가정이 다르면 로봇이 눕거나 크기가 틀어집니다."
+          "text": "The order of prims shown when the file is opened as text",
+          "textKo": "파일을 텍스트 편집기로 열었을 때 프림이 화면에 나오는 순서",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 적힌 순서가 의미를 바꾼다] 텍스트상의 순서는 장면의 방향이나 크기에 영향을 주지 않습니다."
         },
         {
           "id": "D",
-          "text": "The wording of the layer's doc string metadata",
+          "text": "The exact wording of the layer's doc string metadata",
           "textKo": "레이어 doc 문자열 메타데이터의 문구",
           "correct": false,
-          "explanationKo": "문서 문자열은 동작에 영향을 주지 않습니다."
+          "explanationKo": "[오답 · 함정: 설명문이 동작을 바꾼다] doc은 사람이 읽는 설명입니다. 해석에 영향을 주지 않습니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "애플리케이션 가정(단위·축·스키마 지원)도 의존성입니다.",
+      "answer": "A",
+      "explanationKo": "정답: A. upAxis와 metersPerUnit 가정이 가장 위험합니다.\n\n왜 그런가요?\n의존성에는 파일뿐 아니라 '애플리케이션 가정'도 있습니다. 단위, 축, 필요한 스키마·플러그인처럼 받는 쪽이 같은 가정을 해야 결과가 같아지는 항목입니다. 특히 축과 단위는 USD가 자동으로 맞춰 주지 않습니다.\n\n기억 팁: 축·단위는 파일이 아닌 의존성.\n\n다시 볼 곳: 레슨 「의존성과 핸드오프」 본문 2번째 문단(애플리케이션 가정)",
       "sourceIds": [
         "R24",
         "R16"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -8334,38 +8337,41 @@
         {
           "id": "A",
           "text": "Never rerun a check once it has been approved, whatever changes",
-          "textKo": "어떤 변경이 있어도 한 번 승인된 검사는 다시 실행하지 않는다",
+          "textKo": "한 번 승인된 검사는 무엇이 바뀌어도 다시 실행하지 않는다",
           "correct": false,
-          "explanationKo": "입력이 바뀌면 승인 근거가 사라집니다."
+          "explanationKo": "[오답 · 함정: 승인은 영원하다] 입력이 바뀌면 이전 승인의 근거가 사라집니다. 영향받는 검사는 다시 해야 합니다."
         },
         {
           "id": "B",
-          "text": "Skip checks for binary .usdc files, since they cannot change silently",
-          "textKo": ".usdc 바이너리 파일은 몰래 바뀔 수 없으므로 검사를 건너뛴다",
-          "correct": false,
-          "explanationKo": "바이너리 파일도 내용이 바뀔 수 있습니다."
+          "text": "Track which checks depend on which inputs; rerun only those affected",
+          "textKo": "검사별 입력 의존성을 기록해 영향받는 검사만 다시 실행한다",
+          "correct": true,
+          "explanationKo": "[정답] 검사마다 의존하는 입력을 기록해 두면, 바뀐 입력에 연결된 검사만 골라 다시 돌릴 수 있습니다."
         },
         {
           "id": "C",
-          "text": "Rerun all checks on a fixed yearly schedule instead of on change",
-          "textKo": "변경 시점이 아니라 1년 주기로 모든 검사를 다시 실행한다",
+          "text": "Skip checks for binary .usdc files, since they cannot change silently",
+          "textKo": ".usdc 바이너리는 몰래 바뀔 수 없으므로 검사를 건너뛴다",
           "correct": false,
-          "explanationKo": "변경과 무관한 주기는 오류를 오래 방치합니다."
+          "explanationKo": "[오답 · 함정: 바이너리는 안전] 바이너리 파일도 내용이 바뀝니다. 오히려 눈으로 차이를 보기 어렵습니다."
         },
         {
           "id": "D",
-          "text": "Track which checks depend on which inputs; rerun only affected ones",
-          "textKo": "검사별 입력 의존성을 추적해 영향받는 검사만 다시 실행한다",
-          "correct": true,
-          "explanationKo": "입력별 의존 관계와 지문을 기록하면 영향받은 검사만 다시 실행할 수 있습니다."
+          "text": "Rerun every check on a fixed yearly schedule instead of on change",
+          "textKo": "변경 시점이 아니라 1년 주기로 모든 검사를 다시 실행한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 정기 점검이면 충분] 변경과 상관없는 주기는 오류를 오랫동안 방치합니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "레슨 예제: 입력 해시 비교로 재검사 대상 결정.",
+      "answer": "B",
+      "explanationKo": "정답: B. 검사와 입력의 의존 관계를 기록해 영향받는 것만 다시 실행합니다.\n\n왜 그런가요?\n'입력이 바뀌면 관련 검사를 다시'가 원칙입니다. 어떤 검사가 어떤 입력을 쓰는지 알고 있으면, 메시가 바뀌었을 때 충돌체·UV 검사만 다시 돌리고 무관한 검사는 건너뛸 수 있습니다.\n\n기억 팁: 검사마다 '무엇에 의존하나'를 적어 둔다.\n\n다시 볼 곳: 레슨 「의존성과 핸드오프」 본문 4번째 문단과 【보충】 문단 ③",
       "sourceIds": [
         "R16"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -8388,40 +8394,43 @@
       "options": [
         {
           "id": "A",
-          "text": "Announce it, pin versions per shot, and rerun checks when moving to v1.4",
-          "textKo": "변경 공지, 샷별 버전 고정, v1.4로 옮길 때 관련 검사 재실행",
-          "correct": true,
-          "explanationKo": "의존성에 영향을 주는 변경을 공지하고, 샷별 버전을 고정하며, 업그레이드 시 관련 검사를 다시 수행합니다."
+          "text": "Merge v1.3 and v1.4 into one layer so both sets of names exist",
+          "textKo": "두 이름이 모두 있도록 v1.3과 v1.4를 한 레이어로 병합한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 둘 다 두면 안전] 병합하면 같은 재질이 두 이름으로 존재해 바인딩이 엉키고 혼란만 커집니다."
         },
         {
           "id": "B",
-          "text": "Merge v1.3 and v1.4 into one layer so both sets of names exist",
-          "textKo": "두 이름이 모두 존재하도록 v1.3과 v1.4를 한 레이어로 병합한다",
+          "text": "Forbid the asset team from ever renaming materials after release",
+          "textKo": "첫 릴리스 이후 재질 이름을 절대 바꾸지 못하게 한다",
           "correct": false,
-          "explanationKo": "병합은 충돌과 혼란만 만듭니다."
+          "explanationKo": "[오답 · 함정: 변경 금지가 해결책] 변경을 영원히 막는 것은 현실적이지 않습니다. 변경을 관리하는 것이 핵심입니다."
         },
         {
           "id": "C",
-          "text": "Forbid the asset team from ever renaming materials after the first release",
-          "textKo": "첫 릴리스 이후 에셋 팀이 머티리얼 이름을 절대 바꾸지 못하게 한다",
-          "correct": false,
-          "explanationKo": "변경 금지는 비현실적입니다. 변경을 관리하는 것이 핵심입니다."
+          "text": "Announce it, pin versions per shot, rerun checks when moving to v1.4",
+          "textKo": "변경 공지, 샷별 버전 고정, v1.4로 옮길 때 관련 검사 재실행",
+          "correct": true,
+          "explanationKo": "[정답] 미리 알리고, 각 샷은 준비될 때까지 v1.3에 고정하며, v1.4로 옮길 때 재질 바인딩과 렌더 확인을 다시 합니다."
         },
         {
           "id": "D",
           "text": "Silently replace v1.3 with v1.4 everywhere so all shots stay current",
-          "textKo": "모든 샷이 최신을 유지하도록 v1.3을 v1.4로 조용히 일괄 교체한다",
+          "textKo": "모든 샷이 최신이 되도록 v1.3을 v1.4로 조용히 일괄 교체한다",
           "correct": false,
-          "explanationKo": "공지 없는 교체는 이름이 바뀐 머티리얼 때문에 조명 작업을 깨뜨립니다."
+          "explanationKo": "[오답 · 함정: 최신이 항상 좋다] 공지 없는 교체는 이름이 바뀐 재질 때문에 조명 작업을 한꺼번에 깨뜨립니다."
         }
       ],
-      "answer": "A",
-      "explanationKo": "보조 주제 S2와 연결: 하위 작업을 잃지 않는 상위 업데이트.",
+      "answer": "C",
+      "explanationKo": "정답: C. 공지, 버전 고정, 이동 시 재검사를 함께 합니다.\n\n왜 그런가요?\n상위 에셋 변경은 막을 수 없지만 하위 작업을 잃지 않게 관리할 수는 있습니다. 버전을 고정하면 준비되지 않은 샷이 갑자기 깨지지 않고, 옮길 때만 영향을 받는 검사를 다시 하면 됩니다.\n\n기억 팁: 공지 → 고정 → 옮길 때 재검사.\n\n다시 볼 곳: 레슨 「의존성과 핸드오프」 【보충: 상위 에셋이 바뀔 때의 핸드오프 절차】 문단",
       "sourceIds": [
         "R15",
         "R16"
       ],
-      "tags": [],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -8444,40 +8453,43 @@
       "options": [
         {
           "id": "A",
-          "text": "Required units and up axis",
-          "textKo": "요구되는 단위와 업 축",
-          "correct": true,
-          "explanationKo": "단위와 축은 에셋 계약의 기본 항목입니다."
-        },
-        {
-          "id": "B",
           "text": "The modeler's personal viewport color theme",
           "textKo": "모델러 개인의 뷰포트 색상 테마",
           "correct": false,
-          "explanationKo": "개인 UI 설정은 에셋 품질 계약과 무관합니다."
+          "explanationKo": "[오답 · 함정: 작업 환경도 계약] 개인 화면 설정은 에셋을 받는 쪽과 관계가 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "The time of day at which the asset was exported",
+          "textKo": "에셋을 내보낸 시각",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 시각 = 버전] 내보낸 시각은 릴리스 식별 방식이 아닙니다. 버전은 assetInfo 등으로 따로 표기합니다."
         },
         {
           "id": "C",
-          "text": "The time of day the asset was exported",
-          "textKo": "에셋을 내보낸 시각",
+          "text": "The hostname of the workstation that exported it",
+          "textKo": "에셋을 내보낸 워크스테이션의 호스트 이름",
           "correct": false,
-          "explanationKo": "내보낸 시각은 릴리스 식별 방식이 아니며 계약 항목이 아닙니다."
+          "explanationKo": "[오답 · 함정: 출처 정보 = 계약] 작성 장비 정보는 받는 쪽에 보장할 품질 항목이 아닙니다."
         },
         {
           "id": "D",
-          "text": "The hostname of the workstation that exported the asset",
-          "textKo": "에셋을 내보낸 워크스테이션의 호스트 이름",
-          "correct": false,
-          "explanationKo": "작성 환경 정보는 소비자에게 보장할 계약 항목이 아닙니다."
+          "text": "The required units and up axis",
+          "textKo": "요구되는 단위와 업 축",
+          "correct": true,
+          "explanationKo": "[정답] metersPerUnit과 upAxis는 에셋 계약의 첫 항목입니다. 적지 않으면 각각 0.01(cm)과 Y로 해석됩니다."
         }
       ],
-      "answer": "A",
-      "explanationKo": "단위, 축, 공개 구조, 스키마, 의존성, 구성, 릴리스 식별, 허용 오차.",
+      "answer": "D",
+      "explanationKo": "정답: D. 단위와 업 축이 계약 항목입니다.\n\n왜 그런가요?\n에셋 가이드라인은 만드는 쪽과 쓰는 쪽 사이의 계약서입니다. 단위·축, 공개 구조, 스키마, 의존성, 구성 선택, 릴리스 식별, 허용 오차처럼 받는 쪽이 믿고 쓸 수 있게 하는 항목을 담습니다.\n\n기억 팁: 계약 = 받는 쪽이 믿을 수 있는 약속.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 본문 2번째 문단",
       "sourceIds": [
         "R15",
         "R17"
       ],
-      "tags": [],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -8500,39 +8512,42 @@
       "options": [
         {
           "id": "A",
-          "text": "usdview",
-          "textKo": "usdview",
-          "correct": false,
-          "explanationKo": "usdview는 뷰어입니다."
-        },
-        {
-          "id": "B",
-          "text": "usdresolve",
-          "textKo": "usdresolve",
-          "correct": false,
-          "explanationKo": "usdresolve는 에셋 경로가 어떻게 해석되는지 보여 주는 도구입니다. 규칙 검사는 usdchecker가 합니다."
-        },
-        {
-          "id": "C",
           "text": "usdchecker",
           "textKo": "usdchecker",
           "correct": true,
-          "explanationKo": "usdchecker는 USD 에셋의 규칙 준수 여부를 검사합니다."
+          "explanationKo": "[정답] usdchecker는 에셋이 정해진 규칙을 지키는지 자동으로 검사합니다. 최신 버전에서는 UsdValidation 프레임워크도 같은 역할을 합니다."
+        },
+        {
+          "id": "B",
+          "text": "usdview",
+          "textKo": "usdview",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 열어 보면 검사] usdview는 장면을 보고 살펴보는 뷰어입니다. 규칙 위반을 자동으로 찾아 주지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "usdresolve",
+          "textKo": "usdresolve",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 경로 확인 = 규칙 검사] usdresolve는 에셋 경로가 어디로 해석되는지 보여 줄 뿐입니다."
         },
         {
           "id": "D",
           "text": "usdstitch",
           "textKo": "usdstitch",
           "correct": false,
-          "explanationKo": "usdstitch는 여러 USD 파일의 타임 샘플을 이어 붙이는 도구입니다. 규칙 검사는 usdchecker가 합니다."
+          "explanationKo": "[오답 · 함정: 이름이 낯선 도구] usdstitch는 여러 파일의 타임 샘플을 이어 붙이는 도구입니다. 검사 기능이 아닙니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "자동 검증은 가이드라인을 실효성 있게 만듭니다.",
+      "answer": "A",
+      "explanationKo": "정답: A. usdchecker가 규칙 준수를 검사합니다.\n\n왜 그런가요?\n가이드라인은 검증되어야 의미가 있습니다. 사람이 눈으로 확인하는 대신 usdchecker 같은 자동 검사로 단위, defaultPrim, 경로 규칙 위반을 찾아냅니다.\n\n기억 팁: checker = 검사기.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 본문 3번째 문단",
       "sourceIds": [
         "R17"
       ],
-      "tags": [],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
@@ -8557,40 +8572,43 @@
       "options": [
         {
           "id": "A",
-          "text": "Because only the author's workstation can run usdchecker on it",
+          "text": "Only the author's workstation is able to run usdchecker on it",
           "textKo": "작성자 워크스테이션에서만 usdchecker를 실행할 수 있기 때문",
           "correct": false,
-          "explanationKo": "usdchecker는 어느 환경에서나 실행할 수 있습니다. 깨끗한 환경에서의 테스트가 핵심입니다."
+          "explanationKo": "[오답 · 함정: 검사 도구가 장비에 묶임] usdchecker는 어느 환경에서나 실행할 수 있습니다. 핵심은 깨끗한 환경에서 여는 것입니다."
         },
         {
           "id": "B",
-          "text": "It may rely on local paths, plugins or settings; test in a clean setup",
-          "textKo": "로컬 경로, 플러그인, 설정에 의존할 수 있다. 깨끗한 환경에서 시험한다",
-          "correct": true,
-          "explanationKo": "작성자 PC에만 있는 절대 경로나 플러그인 덕분에 열렸을 수 있습니다. 깨끗한 환경에서 테스트해야 합니다."
+          "text": "Portability requires packaging the asset as .usdz before delivery",
+          "textKo": "이식성을 위해서는 납품 전에 반드시 .usdz로 패키징해야 하기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: USDZ = 이식성] USDZ는 선택지 중 하나일 뿐 필수 조건이 아닙니다."
         },
         {
           "id": "C",
-          "text": "Because portability requires packaging the asset as .usdz before delivery",
-          "textKo": "이식성을 위해서는 납품 전에 에셋을 .usdz로 패키징해야 하기 때문",
-          "correct": false,
-          "explanationKo": "USDZ는 하나의 선택지일 뿐 이식성의 필수 조건이 아닙니다."
+          "text": "It may rely on local paths or plugins; test it in a clean setup",
+          "textKo": "로컬 경로나 플러그인에 의존할 수 있다. 깨끗한 환경에서 시험한다",
+          "correct": true,
+          "explanationKo": "[정답] 작성자 PC에만 있는 절대 경로 텍스처나 플러그인 덕분에 열렸을 수 있습니다. 그런 것이 없는 환경에서 열어 봐야 확인됩니다."
         },
         {
           "id": "D",
-          "text": "Because USD files always break when copied to another machine",
+          "text": "USD files always break whenever they are copied to another machine",
           "textKo": "USD 파일은 다른 장비로 복사하면 항상 깨지기 때문",
           "correct": false,
-          "explanationKo": "올바르게 만든 USD는 복사해도 동작합니다. 문제는 로컬 의존성입니다."
+          "explanationKo": "[오답 · 함정: USD는 원래 불안정] 올바르게 만든 USD는 복사해도 동작합니다. 문제는 로컬 의존성입니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "가이드: Opening an asset on the author's machine is not evidence of portability.",
+      "answer": "C",
+      "explanationKo": "정답: C. 로컬 환경 덕분에 열렸을 수 있기 때문입니다.\n\n왜 그런가요?\n'내 컴퓨터에서는 되는데'는 이식성의 증거가 아닙니다. 작성자의 경로, 플러그인, 환경 변수가 없는 깨끗한 환경에서 열어 봐야 받는 쪽에서도 열린다고 말할 수 있습니다.\n\n기억 팁: 내 PC에서 된다 ≠ 어디서나 된다.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 본문 3번째 문단",
       "sourceIds": [
         "R15",
         "R17"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -8617,37 +8635,40 @@
           "text": "instanceable = true",
           "textKo": "instanceable = true",
           "correct": false,
-          "explanationKo": "인스턴싱 여부이며 모델 계층 분류가 아닙니다."
+          "explanationKo": "[오답 · 함정: 에셋 표시 = 인스턴싱] instanceable은 인스턴싱 여부를 정하는 메타데이터입니다. 모델 계층 분류가 아닙니다."
         },
         {
           "id": "B",
-          "text": "kind = \"assembly\"",
-          "textKo": "kind = \"assembly\"",
-          "correct": false,
-          "explanationKo": "assembly는 여러 컴포넌트를 묶는 상위 모델입니다."
-        },
-        {
-          "id": "C",
-          "text": "active = false",
-          "textKo": "active = false",
-          "correct": false,
-          "explanationKo": "프림을 비활성화하는 메타데이터입니다."
-        },
-        {
-          "id": "D",
           "text": "kind = \"component\"",
           "textKo": "kind = \"component\"",
           "correct": true,
-          "explanationKo": "component는 모델 계층에서 하위에 다른 모델을 두지 않는 리프 모델을 뜻하는 kind 값입니다."
+          "explanationKo": "[정답] component는 모델 계층에서 더 이상 하위 모델을 갖지 않는 잎(리프) 모델을 뜻합니다. 로봇 하나 같은 개별 에셋에 씁니다."
+        },
+        {
+          "id": "C",
+          "text": "kind = \"assembly\"",
+          "textKo": "kind = \"assembly\"",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 큰 에셋 = assembly] assembly는 여러 component를 묶는 상위 모델입니다. 셀이나 공장 전체에 씁니다."
+        },
+        {
+          "id": "D",
+          "text": "active = false",
+          "textKo": "active = false",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 고정 표시] active = false는 프림을 합성 결과에서 빼는 메타데이터입니다. 표시하면 로봇이 사라집니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "공개 구조 항목: defaultPrim, 루트 프림의 kind, 안정적 경로.",
+      "answer": "B",
+      "explanationKo": "정답: B. kind = \"component\"를 작성합니다.\n\n왜 그런가요?\nkind는 모델 계층을 나타냅니다. 개별 에셋(로봇 한 대)은 component, 여러 에셋을 묶은 것(작업 셀)은 assembly입니다. 도구는 이 정보로 선택 단위나 로딩 단위를 정합니다.\n\n기억 팁: 개별 = component, 묶음 = assembly.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 본문 2번째 문단(공개 구조)",
       "sourceIds": [
         "R15",
         "R07"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
@@ -8672,40 +8693,43 @@
       "options": [
         {
           "id": "A",
-          "text": "Network drive letters specific to one office",
-          "textKo": "특정 사무실에서만 쓰는 네트워크 드라이브 문자",
-          "correct": false,
-          "explanationKo": "특정 환경에 종속됩니다."
+          "text": "Relative (anchored) paths to dependencies packaged with the asset",
+          "textKo": "함께 패키징한 의존 파일을 가리키는 상대(anchored) 경로",
+          "correct": true,
+          "explanationKo": "[정답] 상대 경로는 에셋 파일 위치를 기준으로 해석되므로 폴더째 옮겨도 그대로 동작합니다."
         },
         {
           "id": "B",
-          "text": "Paths stored in string attributes instead of asset-valued attributes",
-          "textKo": "asset 타입 어트리뷰트 대신 문자열 어트리뷰트에 저장한 경로",
+          "text": "Network drive letters that are specific to one office",
+          "textKo": "특정 사무실에서만 쓰는 네트워크 드라이브 문자",
           "correct": false,
-          "explanationKo": "문자열은 에셋 해석/의존성 추적 대상이 아닙니다."
+          "explanationKo": "[오답 · 함정: 공유 드라이브면 모두 접근] 다른 사무실이나 협력사에는 그 드라이브가 없습니다."
         },
         {
           "id": "C",
-          "text": "Absolute paths to the author's desktop",
-          "textKo": "작성자 바탕화면을 가리키는 절대 경로",
+          "text": "Paths stored in string attributes instead of asset-valued attributes",
+          "textKo": "asset 타입 어트리뷰트 대신 문자열 어트리뷰트에 적어 둔 경로",
           "correct": false,
-          "explanationKo": "다른 환경에서 해석되지 않습니다."
+          "explanationKo": "[오답 · 함정: 문자열이 더 유연] 문자열은 에셋 해석과 의존성 수집 대상이 아닙니다. 패키징할 때 빠집니다."
         },
         {
           "id": "D",
-          "text": "Relative (anchored) paths to dependencies packaged with the asset",
-          "textKo": "에셋과 함께 패키징된 의존 파일에 대한 상대(anchored) 경로",
-          "correct": true,
-          "explanationKo": "상대 경로는 에셋 위치 기준으로 해석되어 다른 환경에서도 동작합니다."
+          "text": "Absolute paths pointing to files on the author's desktop",
+          "textKo": "작성자 바탕화면의 파일을 가리키는 절대 경로",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 정확한 주소가 안전] 절대 경로는 작성자 PC에서만 맞습니다. 다른 환경에서는 찾지 못합니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "레슨 예제의 검사기는 절대 경로를 위반으로 보고합니다.",
+      "answer": "A",
+      "explanationKo": "정답: A. 함께 패키징한 파일을 상대 경로로 가리킵니다.\n\n왜 그런가요?\n가이드라인의 의존성 항목은 '상대 경로 사용, 텍스처 동봉, 외부 절대 경로 금지'입니다. 그래야 납품 폴더를 어디에 두든 같은 결과가 나옵니다.\n\n기억 팁: 상대 경로 + 동봉 = 이식성.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 본문 2번째 문단(의존성)",
       "sourceIds": [
         "R15",
         "R17"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -8723,46 +8747,49 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "A partner delivers a gripper in millimeters with no metersPerUnit authored and Y-up, while your guideline requires meters and Z-up. What should your intake process do?",
-      "stemKo": "협력사가 metersPerUnit을 작성하지 않은 밀리미터 단위, Y-up 그리퍼를 납품했습니다. 우리 가이드라인은 미터와 Z-up을 요구합니다. 입고 프로세스는 어떻게 해야 합니까?",
+      "stem": "A partner delivers a gripper in millimeters, with no metersPerUnit authored, and Y-up, while your guideline requires meters and Z-up. What should your intake process do?",
+      "stemKo": "협력사가 metersPerUnit을 적지 않은 밀리미터 단위, Y-up 그리퍼를 납품했습니다. 우리 가이드라인은 미터와 Z-up을 요구합니다. 접수 프로세스는 어떻게 해야 합니까?",
       "options": [
         {
           "id": "A",
-          "text": "Accept it, since it opened correctly in the partner's own tool",
-          "textKo": "협력사 도구에서 제대로 열렸으므로 수락한다",
+          "text": "Accept it, since it already opened correctly in the partner's own tool",
+          "textKo": "협력사 도구에서 제대로 열렸으므로 받아들인다",
           "correct": false,
-          "explanationKo": "열리는 것과 가이드라인 준수는 다릅니다."
+          "explanationKo": "[오답 · 함정: 열리면 합격] 열리는 것과 가이드라인 준수는 다릅니다. 계약 위반을 그냥 넘기면 계약이 의미를 잃습니다."
         },
         {
           "id": "B",
-          "text": "Accept it, because USD converts units and axes automatically when referencing",
-          "textKo": "USD가 레퍼런스할 때 단위와 축을 자동 변환하므로 수락한다",
+          "text": "Accept it, since USD converts units and axes when referencing",
+          "textKo": "USD가 레퍼런스할 때 단위와 축을 자동으로 변환하므로 받아들인다",
           "correct": false,
-          "explanationKo": "USD는 단위와 축을 자동 변환하지 않습니다(코드로 확인). 명시적 변환이 필요합니다."
+          "explanationKo": "[오답 · 함정: USD가 자동 변환] USD는 단위와 축을 자동으로 변환하지 않습니다. 적지 않은 단위는 cm(0.01)로 해석됩니다."
         },
         {
           "id": "C",
-          "text": "Fail validation; require declared units and axis or a documented conversion",
-          "textKo": "검증에서 불합격시키고, 단위·축 선언이나 문서화된 변환을 요구한다",
-          "correct": true,
-          "explanationKo": "계약 위반을 자동 검증으로 잡아내고, 단위·축 명시 또는 문서화된 변환 단계를 요구합니다. 미작성 시 cm(0.01)로 해석된다는 점도 함께 지적합니다."
+          "text": "Edit the partner's source file directly, without telling them",
+          "textKo": "협력사에 알리지 않고 원본 파일을 직접 고친다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 조용히 고치면 빠르다] 몰래 고치면 다음 납품에서 같은 문제가 반복되고, 원본과 우리 사본이 어긋납니다."
         },
         {
           "id": "D",
-          "text": "Edit the partner's source file directly and fix it without telling them",
-          "textKo": "협력사에 알리지 않고 원본 파일을 직접 고친다",
-          "correct": false,
-          "explanationKo": "소유자 몰래 원본을 고치면 다음 납품에서 문제가 반복됩니다."
+          "text": "Fail validation; require declared units/axis or a documented conversion",
+          "textKo": "검증 실패 처리 후, 단위·축 선언이나 문서화된 변환을 요구한다",
+          "correct": true,
+          "explanationKo": "[정답] 접수 검증이 위반을 잡아 실패로 처리하고, 단위와 축을 제대로 선언해 다시 보내거나 기록된 변환 절차를 거치게 합니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "가이드라인 + 자동 검증 + 깨끗한 환경 테스트.",
+      "answer": "D",
+      "explanationKo": "정답: D. 검증 실패로 처리하고 수정이나 문서화된 변환을 요구합니다.\n\n왜 그런가요?\n가이드라인은 자동 검증과 함께 있을 때 힘을 가집니다. 위반을 발견하면 상대에게 알리고 고치게 해야 다음 납품부터 같은 문제가 줄어듭니다.\n\n기억 팁: 계약 위반 = 실패 처리 + 재요청.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 【보충: 계약을 지키지 않은 납품이 들어오면】 문단",
       "sourceIds": [
         "R15",
         "R17",
         "R24"
       ],
-      "tags": [],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -8785,40 +8812,43 @@
       "options": [
         {
           "id": "A",
-          "text": "Measure and state the actual bottleneck",
-          "textKo": "실제 병목을 측정하고 명시한다",
-          "correct": true,
-          "explanationKo": "측정된 비용을 먼저 확인해야 맞는 기능을 고를 수 있습니다."
+          "text": "Convert every reference in the scene to a payload",
+          "textKo": "장면의 모든 레퍼런스를 페이로드로 바꾼다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 페이로드가 만능] 원인을 모르고 적용하면 효과가 없거나 관리만 복잡해집니다."
         },
         {
           "id": "B",
-          "text": "Convert all references to payloads",
-          "textKo": "모든 레퍼런스를 페이로드로 바꾼다",
+          "text": "Turn on instancing for everything in the scene",
+          "textKo": "장면 전체에 인스턴싱을 켠다",
           "correct": false,
-          "explanationKo": "측정 없이 적용하는 것은 오해 포인트입니다."
+          "explanationKo": "[오답 · 함정: 많이 켤수록 빠르다] 반복 구조가 병목이 아니면 인스턴싱은 도움이 되지 않고, 편집만 어려워집니다."
         },
         {
           "id": "C",
-          "text": "Enable instancing everywhere in the scene",
-          "textKo": "씬 전체에 인스턴싱을 켠다",
-          "correct": false,
-          "explanationKo": "병목을 모른 채 기능을 켜면 효과가 없거나 역효과가 납니다."
+          "text": "Measure and state the actual bottleneck",
+          "textKo": "실제 병목을 측정하고 명시한다",
+          "correct": true,
+          "explanationKo": "[정답] 무엇이 느린지(로딩, 메모리, 협업, 승인) 먼저 재야 그 병목에 맞는 기능을 고를 수 있습니다."
         },
         {
           "id": "D",
-          "text": "Add more sublayers",
-          "textKo": "서브레이어를 더 추가한다",
+          "text": "Add more sublayers to spread out the data",
+          "textKo": "데이터를 나누도록 서브레이어를 더 추가한다",
           "correct": false,
-          "explanationKo": "병목과 무관할 수 있습니다."
+          "explanationKo": "[오답 · 함정: 나누면 빨라진다] 레이어 수는 병목과 관계없을 수 있습니다. 측정 없이 구조만 늘어납니다."
         }
       ],
-      "answer": "A",
-      "explanationKo": "가이드: State the measured cost before choosing a feature.",
+      "answer": "C",
+      "explanationKo": "정답: C. 먼저 병목을 측정합니다.\n\n왜 그런가요?\n의사가 진단 없이 약을 주지 않는 것처럼, 병목을 재지 않고 기능을 고르면 엉뚱한 곳을 고치게 됩니다. '씬을 여는 데 3분, 그중 2분이 숲 메시 로딩'처럼 숫자로 적는 것이 출발점입니다.\n\n기억 팁: 측정 먼저, 기능은 그다음.\n\n다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 본문 1번째 문단",
       "sourceIds": [
         "R10",
         "R19"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -8837,44 +8867,47 @@
       "difficulty": "Beginner",
       "type": "single-choice",
       "stem": "Thousands of identical shelves make a warehouse scene use too much memory. Which feature targets this?",
-      "stemKo": "동일한 선반 수천 개 때문에 창고 씬의 메모리 사용량이 너무 큽니다. 이 문제를 겨냥한 기능은 무엇입니까?",
+      "stemKo": "똑같은 선반 수천 개 때문에 창고 장면의 메모리 사용량이 너무 큽니다. 이 문제를 겨냥한 기능은 무엇입니까?",
       "options": [
         {
           "id": "A",
           "text": "Variant sets",
           "textKo": "배리언트 세트(Variant Set)",
           "correct": false,
-          "explanationKo": "배리언트는 대안 선택용입니다."
+          "explanationKo": "[오답 · 함정: 여러 개 = 배리언트] 배리언트는 대안 중 하나를 고르는 기능입니다. 반복으로 인한 메모리를 줄이지 않습니다."
         },
         {
           "id": "B",
-          "text": "Instancing",
-          "textKo": "인스턴싱(Instancing)",
-          "correct": true,
-          "explanationKo": "반복되는 동일 구조에는 인스턴싱이 맞습니다."
-        },
-        {
-          "id": "C",
           "text": "customData",
           "textKo": "customData",
           "correct": false,
-          "explanationKo": "메타데이터는 메모리 문제를 해결하지 않습니다."
+          "explanationKo": "[오답 · 함정: 표시만 하면 최적화] customData는 메모입니다. 메모리 사용에 영향을 주지 않습니다."
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "Sublayers",
           "textKo": "서브레이어(Sublayer)",
           "correct": false,
-          "explanationKo": "레이어 분리는 반복 비용을 줄이지 않습니다."
+          "explanationKo": "[오답 · 함정: 파일을 나누면 가볍다] 레이어를 나눠도 선반 수천 개는 그대로 만들어집니다."
+        },
+        {
+          "id": "D",
+          "text": "Instancing",
+          "textKo": "인스턴싱(Instancing)",
+          "correct": true,
+          "explanationKo": "[정답] instanceable 레퍼런스를 쓰면 똑같은 선반들이 하나의 프로토타입을 공유합니다. 반복 구조의 메모리와 장면 그래프 크기를 줄입니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "반복 → 인스턴싱, 로딩 → 페이로드, 덮어쓰기 → 소유권.",
+      "answer": "D",
+      "explanationKo": "정답: D. 반복되는 동일 구조에는 인스턴싱입니다.\n\n왜 그런가요?\n병목별 짝을 기억하면 쉽습니다. 반복이 많으면 인스턴싱, 여는 데 오래 걸리면 페이로드, 서로 덮어쓰면 소유권과 레이어 분리, 승인이 느리면 프로세스 개선입니다.\n\n기억 팁: 반복 → 인스턴싱.\n\n다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 본문 2번째 문단",
       "sourceIds": [
         "R19",
         "R26"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -8893,43 +8926,46 @@
       "difficulty": "Intermediate",
       "type": "single-choice",
       "stem": "Opening a factory scene takes minutes, but engineers only need one production line at a time. Which approach fits?",
-      "stemKo": "공장 씬을 여는 데 몇 분이 걸리지만, 엔지니어는 한 번에 생산 라인 하나만 필요합니다. 적합한 접근은 무엇입니까?",
+      "stemKo": "공장 장면을 여는 데 몇 분이 걸리지만, 엔지니어는 한 번에 생산 라인 하나만 필요합니다. 적합한 접근은 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Converting the scene to USDA so it parses faster",
-          "textKo": "더 빨리 파싱되도록 씬을 USDA로 변환한다",
-          "correct": false,
-          "explanationKo": "텍스트는 대용량에서 오히려 느립니다."
-        },
-        {
-          "id": "B",
-          "text": "Adding customData flags that tell tools which line to skip",
-          "textKo": "어느 라인을 건너뛸지 알려 주는 customData 플래그를 추가한다",
-          "correct": false,
-          "explanationKo": "customData는 로딩을 제어하지 않습니다."
-        },
-        {
-          "id": "C",
           "text": "Payloads: open with LoadNone, then load the needed line",
           "textKo": "페이로드. LoadNone으로 연 뒤 필요한 라인만 로드한다",
           "correct": true,
-          "explanationKo": "로딩 문제에는 페이로드와 로드 정책이 맞습니다."
+          "explanationKo": "[정답] 라인마다 페이로드로 감싸 두면, 가볍게 연 뒤 필요한 라인만 불러올 수 있습니다. 로딩 병목에 맞는 해결책입니다."
+        },
+        {
+          "id": "B",
+          "text": "Convert the scene to USDA so that it parses faster",
+          "textKo": "더 빨리 읽히도록 장면을 USDA 텍스트로 변환한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 텍스트가 가볍다] 큰 데이터에서는 텍스트가 오히려 느립니다. 그리고 필요한 부분만 여는 문제는 그대로입니다."
+        },
+        {
+          "id": "C",
+          "text": "Add customData flags telling tools which lines to skip",
+          "textKo": "어느 라인을 건너뛸지 알려 주는 customData 플래그를 추가한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 메모로 로딩 제어] customData는 로딩을 제어하지 않습니다. 도구가 그 메모를 읽어 줄 보장도 없습니다."
         },
         {
           "id": "D",
-          "text": "Instancing the entire factory as one instance to cut load time",
-          "textKo": "로딩 시간을 줄이려 공장 전체를 하나의 인스턴스로 만든다",
+          "text": "Instance the whole factory as one instance to cut load time",
+          "textKo": "로딩 시간을 줄이려고 공장 전체를 인스턴스 하나로 만든다",
           "correct": false,
-          "explanationKo": "인스턴싱은 동일한 반복 구조를 공유하는 기능이며, 필요한 부분만 여는 기능이 아닙니다."
+          "explanationKo": "[오답 · 함정: 인스턴싱 = 로딩 단축] 인스턴싱은 같은 구조의 반복을 공유하는 기능입니다. 원하는 부분만 여는 기능이 아닙니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "Match loading strategies to loading problems.",
+      "answer": "A",
+      "explanationKo": "정답: A. 페이로드와 로드 정책으로 필요한 라인만 엽니다.\n\n왜 그런가요?\n'여는 데 오래 걸리고, 전부 필요하지는 않다'는 로딩 병목입니다. 로딩 병목에는 로딩 전략(페이로드, LoadNone, 필요한 부분만 Load)을 짝지어 씁니다.\n\n기억 팁: 로딩 문제 → 로딩 전략.\n\n다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 본문 2번째 문단(첫 항목)",
       "sourceIds": [
         "R10"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -8947,44 +8983,47 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "Teams keep overwriting each other's changes, causing rework. Which change targets this bottleneck?",
+      "stem": "Teams keep overwriting each other's changes, which causes rework. Which change targets this bottleneck?",
       "stemKo": "팀들이 서로의 변경을 계속 덮어써서 재작업이 생깁니다. 이 병목을 겨냥한 변경은 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Increase renderer sample counts for review renders",
+          "text": "Increase the renderer sample count for review renders",
           "textKo": "리뷰 렌더의 렌더러 샘플 수를 늘린다",
           "correct": false,
-          "explanationKo": "렌더 품질은 협업 병목과 무관합니다."
+          "explanationKo": "[오답 · 함정: 품질을 올리면 해결] 렌더 품질은 팀 간 덮어쓰기와 관계가 없습니다."
         },
         {
           "id": "B",
-          "text": "Enable instancing on shared assets",
-          "textKo": "공유 에셋에 인스턴싱을 켠다",
+          "text": "Enable instancing on every shared asset in the shot",
+          "textKo": "샷의 모든 공유 에셋에 인스턴싱을 켠다",
           "correct": false,
-          "explanationKo": "인스턴싱은 메모리 문제용입니다."
+          "explanationKo": "[오답 · 함정: 성능 기능으로 협업 해결] 인스턴싱은 메모리 문제용입니다. 누가 무엇을 쓰는지와는 관계가 없습니다."
         },
         {
           "id": "C",
-          "text": "Switch every reference in the shot to a payload",
-          "textKo": "샷의 모든 레퍼런스를 페이로드로 바꾼다",
-          "correct": false,
-          "explanationKo": "페이로드는 로딩 문제용이며 덮어쓰기 문제를 해결하지 않습니다."
+          "text": "Define ownership and separate workstream layers",
+          "textKo": "소유권을 정하고 워크스트림 레이어를 분리한다",
+          "correct": true,
+          "explanationKo": "[정답] 덮어쓰기는 협업 구조의 병목입니다. 누가 무엇을 소유하는지 정하고 팀별 레이어와 편집 대상 규칙을 두면 해결됩니다."
         },
         {
           "id": "D",
-          "text": "Define ownership and separate workstream layers",
-          "textKo": "소유권 정의와 워크스트림 레이어 분리",
-          "correct": true,
-          "explanationKo": "덮어쓰기 문제에는 소유권과 레이어 분리가 맞습니다."
+          "text": "Switch every reference in the shot to a payload",
+          "textKo": "샷의 모든 레퍼런스를 페이로드로 한꺼번에 바꾼다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 페이로드가 만능] 페이로드는 로딩 문제용입니다. 서로 덮어쓰는 문제는 그대로 남습니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "Match ownership changes to overwrite problems.",
+      "answer": "C",
+      "explanationKo": "정답: C. 소유권 정의와 레이어 분리입니다.\n\n왜 그런가요?\n병목이 '사람들이 서로의 작업을 지운다'라면 해결책은 기술 기능이 아니라 협업 구조입니다. 팀별 레이어, 소유 범위, 편집 대상 규칙을 정합니다.\n\n기억 팁: 덮어쓰기 → 소유권과 레이어.\n\n다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 본문 2번째 문단(세 번째 항목)",
       "sourceIds": [
         "R14"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -9002,45 +9041,48 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "After enabling instancing in a small test scene, memory dropped 60%. What should you do before claiming the same benefit for production?",
-      "stemKo": "작은 테스트 씬에서 인스턴싱(Instancing)을 켜자 메모리가 60% 줄었습니다. 운영 환경에서도 같은 효과를 주장하기 전에 무엇을 해야 합니까?",
+      "stem": "After instancing was enabled in a small test scene, memory dropped by 60%. What should you do before claiming the same benefit for production?",
+      "stemKo": "작은 테스트 장면에서 인스턴싱(Instancing)을 켜자 메모리가 60% 줄었습니다. 운영 환경에서도 같은 효과를 주장하기 전에 무엇을 해야 합니까?",
       "options": [
         {
           "id": "A",
-          "text": "Re-measure on a representative production-scale scene",
-          "textKo": "실제 운영 규모를 대표하는 씬에서 다시 측정한다",
-          "correct": true,
-          "explanationKo": "작은 씬 결과가 실제 규모에 그대로 나타난다는 보장이 없으므로 대표 씬에서 다시 측정해야 합니다."
+          "text": "Nothing; small test scenes always predict production results",
+          "textKo": "아무것도 안 한다. 작은 테스트 장면은 항상 운영 결과를 예측한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 작은 실험 = 큰 결과] 작은 장면은 반복 비율, 데이터 크기가 실제와 달라 결과가 그대로 나오지 않을 수 있습니다."
         },
         {
           "id": "B",
-          "text": "Nothing; test scenes always predict production",
-          "textKo": "아무것도 하지 않는다. 테스트 씬은 항상 운영 환경을 예측한다",
+          "text": "Disable payloads permanently to isolate the instancing effect",
+          "textKo": "인스턴싱 효과만 보려고 페이로드를 영구히 끈다",
           "correct": false,
-          "explanationKo": "대표성이 없을 수 있습니다."
+          "explanationKo": "[오답 · 함정: 변수를 영구히 없앤다] 측정을 위한 조건 통제와 영구 설정 변경은 다릅니다. 운영 환경을 바꿔 버리면 안 됩니다."
         },
         {
           "id": "C",
-          "text": "Disable payloads to isolate the effect permanently",
-          "textKo": "효과를 분리하기 위해 페이로드를 영구적으로 끈다",
-          "correct": false,
-          "explanationKo": "측정 설계와 무관한 영구 변경입니다."
-        },
-        {
-          "id": "D",
           "text": "Announce a 60% memory saving for every project right away",
           "textKo": "모든 프로젝트에 60% 메모리 절감을 바로 발표한다",
           "correct": false,
-          "explanationKo": "작은 테스트 결과를 일반화하면 안 됩니다."
+          "explanationKo": "[오답 · 함정: 좋은 숫자는 빨리 알린다] 대표성 없는 결과를 일반화하면 나중에 신뢰를 잃습니다."
+        },
+        {
+          "id": "D",
+          "text": "Re-measure on a representative, production-scale scene",
+          "textKo": "실제 운영 규모를 대표하는 장면에서 다시 측정한다",
+          "correct": true,
+          "explanationKo": "[정답] 실제와 비슷한 규모와 구성의 장면에서 다시 재야 효과를 주장할 수 있습니다."
         }
       ],
-      "answer": "A",
-      "explanationKo": "가이드: benefits should be measured on representative scenes.",
+      "answer": "D",
+      "explanationKo": "정답: D. 대표성 있는 장면에서 다시 측정합니다.\n\n왜 그런가요?\n변경 후에는 실제 규모와 비슷한 장면에서 다시 재어 효과를 확인합니다. 작은 실험의 개선이 실제 장면에서도 나온다는 보장은 없습니다.\n\n기억 팁: 효과 주장은 대표 장면에서 잰 숫자로.\n\n다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 본문 4번째 문단",
       "sourceIds": [
         "R19",
         "R26"
       ],
-      "tags": [],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
@@ -9059,43 +9101,46 @@
       "difficulty": "Advanced",
       "type": "single-choice",
       "stem": "Reviews are delayed because approvals wait days in a queue. A developer proposes converting references to payloads. What is the best response?",
-      "stemKo": "승인이 대기열에서 며칠씩 기다려 리뷰가 지연됩니다. 개발자가 레퍼런스(Reference)를 페이로드(Payload)로 바꾸자고 제안합니다. 가장 적절한 답변은 무엇입니까?",
+      "stemKo": "승인이 대기열에서 며칠씩 기다려 리뷰가 늦어집니다. 개발자가 레퍼런스(Reference)를 페이로드(Payload)로 바꾸자고 제안합니다. 가장 적절한 답변은 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Agree, and flatten every scene as well so reviews open faster",
-          "textKo": "동의하고, 리뷰가 빨리 열리도록 모든 씬을 평탄화도 한다",
+          "text": "Agree, and also flatten every scene so that reviews open faster",
+          "textKo": "동의하고, 리뷰가 빨리 열리도록 모든 장면을 평탄화도 한다",
           "correct": false,
-          "explanationKo": "병목은 열리는 속도가 아니라 승인 대기입니다."
+          "explanationKo": "[오답 · 함정: 더 빨리 열면 해결] 병목은 장면이 열리는 속도가 아니라 사람이 승인하기까지 기다리는 시간입니다."
         },
         {
           "id": "B",
-          "text": "It targets loading, not the approval queue; fix review ownership instead",
-          "textKo": "로딩을 겨냥할 뿐 승인 대기열 문제가 아니다. 리뷰 소유권을 바로잡는다",
+          "text": "Payloads target loading, not the approval queue; fix review ownership",
+          "textKo": "페이로드는 로딩용이지 승인 대기열 문제가 아니다. 리뷰 담당을 바로잡는다",
           "correct": true,
-          "explanationKo": "승인 대기열은 프로세스 병목이므로 페이로드 전환으로 해결되지 않습니다. 리뷰 담당자 지정 등 프로세스를 개선해야 합니다."
+          "explanationKo": "[정답] 병목이 사람과 프로세스에 있으면 해결책도 프로세스입니다. 리뷰 담당자 지정, 대기열 관리처럼 승인 흐름을 고칩니다."
         },
         {
           "id": "C",
           "text": "Replace approvals with customData flags that tools set automatically",
-          "textKo": "승인을 도구가 자동으로 설정하는 customData 플래그로 대체한다",
+          "textKo": "승인을 도구가 자동으로 설정하는 customData 플래그로 바꾼다",
           "correct": false,
-          "explanationKo": "플래그는 리뷰를 대신하지 못하며 책임 소재를 없앱니다."
+          "explanationKo": "[오답 · 함정: 자동화로 승인 대체] 플래그는 리뷰를 대신하지 못하고 책임 소재만 없앱니다."
         },
         {
           "id": "D",
-          "text": "Agree, because payloads speed up every part of a pipeline, reviews included",
-          "textKo": "동의한다. 페이로드는 리뷰를 포함해 파이프라인 전 단계를 빠르게 하기 때문",
+          "text": "Agree, since payloads speed up every part of a pipeline, reviews too",
+          "textKo": "동의한다. 페이로드는 리뷰를 포함한 파이프라인 전체를 빠르게 하기 때문",
           "correct": false,
-          "explanationKo": "페이로드는 로딩만 빠르게 합니다. 사람의 승인 대기는 그대로입니다."
+          "explanationKo": "[오답 · 함정: 페이로드 = 전체 가속] 페이로드는 로딩만 빠르게 합니다. 승인 대기 시간은 그대로입니다."
         }
       ],
       "answer": "B",
-      "explanationKo": "가이드 예시 그대로: changing references to payloads does not fix a slow approval queue.",
+      "explanationKo": "정답: B. 승인 대기열은 프로세스 병목이므로 프로세스를 고칩니다.\n\n왜 그런가요?\n기술 기능은 기술 병목에만 효과가 있습니다. '승인이 며칠씩 걸린다'는 사람과 절차의 문제라서 레퍼런스를 페이로드로 바꿔도 하루도 줄지 않습니다.\n\n기억 팁: 사람 병목 → 프로세스 해결.\n\n다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 본문 2~3번째 문단",
       "sourceIds": [
         "R10"
       ],
-      "tags": [],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
       "review": {
         "status": "guide-aligned",
         "methods": [
