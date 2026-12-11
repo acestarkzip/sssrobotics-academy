@@ -90,7 +90,7 @@ console.log('PASS: study notes, escaped text, term status, daily goal, dated les
 for(const ids of Object.values(forms))assert.equal(new Set(ids).size,55);assert(html.includes('function openExamDate()'));assert(html.includes('function settingsAccountIntro()'));assert(html.includes('function settingsInstallIntro()'));assert(html.includes('brand-logo-192.webp'));assert(!html.includes('function releaseNotice()'));assert(html.includes('D/E형'));console.log('PASS: brand, 5 forms, date/settings/update hooks');
 
 let compact=render('| 항목 | 내용 |\n|---|---|\n| 제목 | **설명** |',true);assert(compact.includes('resource-row-card'));assert(compact.includes('<strong>설명</strong>'));assert(!compact.includes('<table>'));for(const path of paths){let content=render(fs.readFileSync(path,'utf8'),true);assert(!content.includes('class="resource-table"'));assert(content.length>100)}
-assert(html.includes('function progressPanel()'));assert(html.includes('function showStudyDay(day)'));assert(html.includes('selection-toolbar'));assert(html.includes('관리자에게 전송되지 않습니다.'));assert(html.includes("currentRoute?.view==='settings'"));
+assert(html.includes('function progressPanel()'));assert(html.includes('function showStudyDay(day)'));assert(html.includes('selection-toolbar'));assert(html.includes('관리자에게 전달되지 않습니다.'));assert(html.includes("currentRoute?.view==='settings'"));
 assert(!extract('function lessonPractice(i)','function markLibrary').includes('state.libraryDone.push'));
 assert.equal(JSON.parse(fs.readFileSync('release.json','utf8')).build,'beta-2026.12.11.6');console.log('PASS: compact reader cards, learning state, study day controls, selection toolbar, update version');
 
