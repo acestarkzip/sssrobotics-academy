@@ -3252,47 +3252,50 @@
       "options": [
         {
           "id": "A",
-          "text": "Combining opinions from layers and arcs into one stage by set rules",
-          "textKo": "레이어와 아크의 오피니언을 정해진 규칙으로 한 스테이지에 합치는 과정",
-          "correct": true,
-          "explanationKo": "컴포지션은 여러 레이어와 아크의 오피니언을 정해진 규칙(강도 순서 등)에 따라 하나의 스테이지로 합치는 과정입니다."
+          "text": "Rendering the composed scene into an image through Hydra",
+          "textKo": "Hydra로 합성된 장면을 이미지로 렌더링하는 과정",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 합성 = 화면 합성] 이미지로 그리는 일은 Hydra와 렌더러의 몫입니다. 컴포지션은 그리기 전에 데이터를 합치는 단계입니다."
         },
         {
           "id": "B",
-          "text": "Rendering the composed scene into an image through Hydra",
-          "textKo": "Hydra로 합성된 씬을 이미지로 렌더링하는 과정",
+          "text": "Permanently merging every referenced file into one new file",
+          "textKo": "레퍼런스된 모든 파일을 새 파일 하나로 영구 병합하는 과정",
           "correct": false,
-          "explanationKo": "렌더링은 Hydra와 렌더 델리게이트의 역할입니다."
+          "explanationKo": "[오답 · 함정: 합성 = 평탄화] 파일 하나로 굽는 것은 평탄화(Flatten)입니다. 컴포지션은 원본 파일을 그대로 두고 열 때마다 합칩니다."
         },
         {
           "id": "C",
-          "text": "Permanently merging all referenced files into a single new file",
-          "textKo": "레퍼런스된 모든 파일을 하나의 새 파일로 영구히 병합해 버리는 과정",
-          "correct": false,
-          "explanationKo": "그것은 평탄화(Flatten)에 가깝습니다. 컴포지션은 원본 레이어를 바꾸지 않고 스테이지를 열 때 합성합니다."
+          "text": "Combining opinions from layers and arcs into one stage by set rules",
+          "textKo": "레이어와 아크의 오피니언을 정해진 규칙으로 한 스테이지에 합치는 과정",
+          "correct": true,
+          "explanationKo": "[정답] 여러 파일에 흩어진 오피니언을 강도 순서 같은 규칙으로 모아 하나의 장면(스테이지)을 만드는 것이 컴포지션입니다."
         },
         {
           "id": "D",
           "text": "Compressing every layer into the binary crate format before loading",
-          "textKo": "로드 전에 모든 레이어를 바이너리 crate 포맷으로 압축해 두는 과정",
+          "textKo": "로드하기 전에 모든 레이어를 바이너리 crate 포맷으로 압축하는 과정",
           "correct": false,
-          "explanationKo": "압축과 인코딩은 파일 포맷의 문제이며 컴포지션과 무관합니다."
+          "explanationKo": "[오답 · 함정: 합성 = 파일 변환] 압축이나 인코딩은 파일 포맷의 문제입니다. 컴포지션과는 관계가 없습니다."
         }
       ],
-      "answer": "A",
-      "explanationKo": "컴포지션 덕분에 원본을 수정하지 않는(비파괴) 협업이 가능합니다.",
+      "answer": "C",
+      "explanationKo": "정답: C. 컴포지션은 오피니언을 규칙에 따라 합쳐 스테이지를 만드는 과정입니다.\n\n왜 그런가요?\n투명 필름 여러 장을 겹쳐 한 장의 그림을 보는 것과 비슷합니다. 필름(레이어)은 그대로 두고, 겹치는 규칙에 따라 보이는 결과만 정해집니다. 그래서 원본을 고치지 않는 비파괴 협업이 가능합니다.\n\n기억 팁: 컴포지션 = 원본은 그대로, 결과만 합친다.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 본문 1번째 문단",
       "sourceIds": [
         "R08",
         "R09",
         "SRC-TR-COMP-BASICS"
       ],
-      "tags": [],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -3304,50 +3307,53 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "Which composition mechanism stacks whole layers so that their opinions apply to the same prim paths?",
-      "stemKo": "레이어(Layer) 전체를 쌓아 올려 그 오피니언(Opinion)들이 같은 프림(Prim) 경로에 적용되도록 하는 컴포지션(Composition) 메커니즘은 무엇입니까?",
+      "stem": "Layout, lighting and animation teams each keep a separate layer, and all three layers write opinions for the same prim paths. Which composition mechanism stacks these whole layers?",
+      "stemKo": "레이아웃, 조명, 애니메이션 팀이 각자 레이어(Layer)를 두고, 세 레이어 모두 같은 프림(Prim) 경로에 오피니언(Opinion)을 적습니다. 이 레이어들을 통째로 쌓는 컴포지션(Composition) 메커니즘은 무엇입니까?",
       "options": [
         {
           "id": "A",
           "text": "Relationships",
           "textKo": "릴레이션십(Relationship)",
           "correct": false,
-          "explanationKo": "릴레이션십은 프로퍼티이지 컴포지션 아크가 아닙니다."
+          "explanationKo": "[오답 · 함정: 연결 = 컴포지션] 릴레이션십은 다른 프림을 가리키는 프로퍼티입니다. 레이어를 쌓는 컴포지션 아크가 아닙니다."
         },
         {
           "id": "B",
-          "text": "Sublayers",
-          "textKo": "서브레이어(Sublayer)",
-          "correct": true,
-          "explanationKo": "서브레이어는 레이어 전체를 레이어 스택에 쌓아 같은 경로에 대한 오피니언을 겹칩니다."
-        },
-        {
-          "id": "C",
           "text": "Variant sets",
           "textKo": "배리언트 세트(Variant Set)",
           "correct": false,
-          "explanationKo": "배리언트 세트는 대안 중 하나를 선택합니다."
+          "explanationKo": "[오답 · 함정: 여러 개 = 배리언트] 배리언트 세트는 대안 중 하나만 고릅니다. 세 팀의 작업을 모두 합치는 용도가 아닙니다."
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "References",
           "textKo": "레퍼런스(Reference)",
           "correct": false,
-          "explanationKo": "레퍼런스는 특정 프림을 대상 위치 아래로 가져옵니다."
+          "explanationKo": "[오답 · 함정: 다른 파일을 가져오면 레퍼런스] 레퍼런스는 특정 프림을 원하는 위치로 가져옵니다. 레이어 전체를 같은 경로에 겹치는 것은 서브레이어입니다."
+        },
+        {
+          "id": "D",
+          "text": "Sublayers",
+          "textKo": "서브레이어(Sublayer)",
+          "correct": true,
+          "explanationKo": "[정답] 서브레이어는 레이어 전체를 레이어 스택에 쌓습니다. 각 레이어가 같은 경로에 오피니언을 주고, 위쪽(앞쪽) 레이어가 더 강합니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "Sublayer = 같은 경로에 대한 기여를 겹치기.",
+      "answer": "D",
+      "explanationKo": "정답: D. 레이어 전체를 겹치는 것은 서브레이어입니다.\n\n왜 그런가요?\n서브레이어는 투명 필름을 겹치듯 레이어를 쌓습니다. 팀마다 레이어를 나눠 같은 장면을 동시에 작업할 때 가장 많이 쓰는 구조입니다.\n\n기억 팁: 팀별 작업을 겹친다 = 서브레이어.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 본문 2번째 문단(서브레이어 항목)",
       "sourceIds": [
         "R08"
       ],
-      "tags": [],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -3359,50 +3365,53 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "Which mechanism adds load/unload control on top of reference-like behavior?",
-      "stemKo": "레퍼런스(Reference)와 비슷한 동작에 로드/언로드 제어를 더한 메커니즘은 무엇입니까?",
+      "stem": "Which mechanism works like a reference but also lets you choose whether its content is loaded?",
+      "stemKo": "레퍼런스(Reference)처럼 동작하면서 그 내용을 로드할지 말지도 고를 수 있는 메커니즘은 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Metadata",
-          "textKo": "메타데이터(Metadata)",
-          "correct": false,
-          "explanationKo": "메타데이터는 아크가 아닙니다."
+          "text": "Payloads",
+          "textKo": "페이로드(Payload)",
+          "correct": true,
+          "explanationKo": "[정답] 페이로드는 '로드 스위치가 달린 레퍼런스'입니다. 스테이지를 열 때 불러오지 않았다가 필요할 때만 로드할 수 있습니다."
         },
         {
           "id": "B",
           "text": "Inherits",
           "textKo": "인헤릿(Inherits)",
           "correct": false,
-          "explanationKo": "인헤릿은 클래스 오피니언 전파 아크입니다."
+          "explanationKo": "[오답 · 함정: 가져온다 = 로드 제어] 인헤릿은 클래스 프림의 오피니언을 여러 프림에 전파합니다. 로드 여부를 제어하지 않습니다."
         },
         {
           "id": "C",
           "text": "Sublayers",
           "textKo": "서브레이어(Sublayer)",
           "correct": false,
-          "explanationKo": "서브레이어는 로드 제어 기능이 없습니다."
+          "explanationKo": "[오답 · 함정: 레이어 단위면 켜고 끌 수 있다] 서브레이어에는 로드/언로드 스위치가 없습니다. 목록에 있으면 항상 합성됩니다."
         },
         {
           "id": "D",
-          "text": "Payloads",
-          "textKo": "페이로드(Payload)",
-          "correct": true,
-          "explanationKo": "페이로드는 레퍼런스처럼 동작하면서 로드/언로드를 제어할 수 있습니다."
+          "text": "Metadata",
+          "textKo": "메타데이터(Metadata)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 설정 = 메커니즘] 메타데이터는 데이터에 대한 정보입니다. 다른 파일을 가져오는 컴포지션 아크가 아닙니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "Payload = 로드 제어 경계가 있는 레퍼런스.",
+      "answer": "A",
+      "explanationKo": "정답: A. 로드 제어가 되는 레퍼런스는 페이로드입니다.\n\n왜 그런가요?\n레퍼런스와 페이로드는 둘 다 다른 파일의 프림을 가져옵니다. 차이는 페이로드만 '지금은 불러오지 않기'를 고를 수 있다는 점입니다. 무거운 메시를 필요할 때만 불러올 때 씁니다.\n\n기억 팁: Payload = 짐(load)을 실을지 고른다.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 본문 2번째 문단(페이로드 항목)",
       "sourceIds": [
         "R10"
       ],
-      "tags": [],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -3422,44 +3431,47 @@
           "text": "Variant sets cannot contain references, only attribute values",
           "textKo": "배리언트 세트는 레퍼런스를 담을 수 없고 어트리뷰트 값만 담는다",
           "correct": false,
-          "explanationKo": "배리언트 안에는 레퍼런스, 페이로드, 자식 프림 등 어떤 오피니언도 둘 수 있습니다."
+          "explanationKo": "[오답 · 함정: 배리언트 = 값 묶음] 배리언트 안에는 레퍼런스, 페이로드, 자식 프림까지 어떤 오피니언이든 넣을 수 있습니다."
         },
         {
           "id": "B",
-          "text": "Each prim may use only one kind of composition arc",
-          "textKo": "각 프림은 한 종류의 컴포지션 아크만 쓸 수 있다",
-          "correct": false,
-          "explanationKo": "한 프림에 레퍼런스, 배리언트, 인헤릿 등을 함께 쓸 수 있습니다."
+          "text": "Arcs combine: a referenced asset can hold payloads and variants",
+          "textKo": "아크는 조합된다. 레퍼런스된 에셋도 페이로드·배리언트를 가질 수 있다",
+          "correct": true,
+          "explanationKo": "[정답] 아크는 서로 겹쳐 쓸 수 있습니다. 레퍼런스로 가져온 로봇 에셋 안에 무거운 메시용 페이로드와 그리퍼용 배리언트 세트가 있는 구조가 흔합니다."
         },
         {
           "id": "C",
-          "text": "Arcs combine: a referenced asset can itself hold payloads and variants",
-          "textKo": "아크는 조합된다. 레퍼런스된 에셋도 페이로드·배리언트를 가질 수 있다",
-          "correct": true,
-          "explanationKo": "아크는 조합할 수 있습니다. 레퍼런스된 에셋 내부에 페이로드나 배리언트가 있을 수 있고, 배리언트 안에 레퍼런스가 있을 수도 있습니다."
+          "text": "Each prim may use only one kind of composition arc at a time",
+          "textKo": "각 프림은 한 번에 한 종류의 컴포지션 아크만 쓸 수 있다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 아크는 하나만] 한 프림에 레퍼런스, 배리언트 세트, 인헤릿을 함께 쓸 수 있습니다. 강도 순서가 있는 이유도 그 때문입니다."
         },
         {
           "id": "D",
           "text": "Payloads cannot be used inside an asset that is itself referenced",
-          "textKo": "자신이 레퍼런스되는 에셋 안에서는 페이로드를 쓸 수 없다",
+          "textKo": "레퍼런스되는 에셋 안에서는 페이로드를 쓸 수 없다",
           "correct": false,
-          "explanationKo": "레퍼런스된 에셋 안에 페이로드를 두는 것은 흔한 구조입니다."
+          "explanationKo": "[오답 · 함정: 아크 안에 아크 금지] 레퍼런스된 에셋 안에 페이로드를 두는 것은 대규모 장면의 대표적인 구조입니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "요구사항에 맞게 메커니즘을 조합하는 것이 일반적입니다.",
+      "answer": "B",
+      "explanationKo": "정답: B. 아크는 서로 조합해 쓸 수 있습니다.\n\n왜 그런가요?\n실제 에셋은 여러 아크를 겹쳐 만듭니다. 장면은 로봇을 레퍼런스하고, 로봇 안에는 페이로드와 배리언트 세트가 있으며, 배리언트 안에 또 레퍼런스가 들어갈 수도 있습니다.\n\n기억 팁: 아크는 레고 블록처럼 겹쳐 쓴다.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 본문 3번째 문단",
       "sourceIds": [
         "R09",
         "R10",
         "R11"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -3471,51 +3483,54 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "Which arc lets you edit an opinion once on a class prim and have it broadcast to every prim that uses that class?",
-      "stemKo": "클래스 프림(Class Prim)에서 오피니언(Opinion)을 한 번 수정하면 그 클래스를 사용하는 모든 프림에 전파되게 하는 아크는 무엇입니까?",
+      "stem": "Fifty bolt prims should all pick up a change made once on a shared class prim. Which arc provides this broadcast?",
+      "stemKo": "볼트 프림 50개가 공유 클래스 프림(Class Prim)에서 한 번 수정한 내용을 모두 받아야 합니다. 이런 전파를 제공하는 아크는 무엇입니까?",
       "options": [
         {
           "id": "A",
           "text": "Relocates",
           "textKo": "리로케이트(Relocates)",
           "correct": false,
-          "explanationKo": "리로케이트는 네임스페이스 이동용입니다."
+          "explanationKo": "[오답 · 함정: 이름이 낯설면 고급 기능이 정답] 리로케이트는 합성된 프림을 다른 경로로 옮기는 기능입니다. 수정 전파와는 관계가 없습니다."
         },
         {
           "id": "B",
-          "text": "Inherits",
-          "textKo": "인헤릿(Inherits)",
-          "correct": true,
-          "explanationKo": "인헤릿한 모든 프림이 클래스 프림의 오피니언을 받아, 한 곳의 수정이 모두에 전파됩니다."
-        },
-        {
-          "id": "C",
-          "text": "Sublayers",
-          "textKo": "서브레이어(Sublayer)",
-          "correct": false,
-          "explanationKo": "서브레이어는 경로별 클래스 전파를 하지 않습니다."
-        },
-        {
-          "id": "D",
           "text": "Payloads",
           "textKo": "페이로드(Payload)",
           "correct": false,
-          "explanationKo": "페이로드는 로드 제어용입니다."
+          "explanationKo": "[오답 · 함정: 많은 프림 = 페이로드] 페이로드는 로드 여부를 제어할 뿐입니다. 한 곳의 수정을 여러 프림에 퍼뜨리지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "Inherits",
+          "textKo": "인헤릿(Inherits)",
+          "correct": true,
+          "explanationKo": "[정답] 인헤릿한 모든 프림은 클래스 프림의 오피니언을 받습니다. 그래서 클래스를 한 번 고치면 50개 볼트 모두에 반영됩니다."
+        },
+        {
+          "id": "D",
+          "text": "Sublayers",
+          "textKo": "서브레이어(Sublayer)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어로 일괄 수정] 서브레이어는 같은 경로에 오피니언을 겹칠 뿐입니다. 경로가 서로 다른 50개 프림에 한 번에 전파하지 못합니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "class 프림 + inherits = 한 번의 편집으로 여러 프림에 전파.",
+      "answer": "C",
+      "explanationKo": "정답: C. 클래스에서 한 번 고쳐 모두에 전파하는 아크는 인헤릿입니다.\n\n왜 그런가요?\n인헤릿은 회사 표준 지침과 같습니다. 표준(클래스 프림)을 바꾸면 그 표준을 따르는 모든 프림이 함께 바뀝니다. 각 프림에 직접 적은 로컬 값이 있으면 그 값이 더 강합니다.\n\n기억 팁: Inherits = 회사 표준을 따른다.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 본문 2번째 문단(인헤릿 항목)",
       "sourceIds": [
         "R12",
         "SRC-TR-ARCS"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -3532,45 +3547,48 @@
       "options": [
         {
           "id": "A",
-          "text": "string reference = \"./robot.usda\"",
-          "textKo": "string reference = \"./robot.usda\"",
-          "correct": false,
-          "explanationKo": "문자열 어트리뷰트는 컴포지션 아크가 아닙니다."
-        },
-        {
-          "id": "B",
-          "text": "subLayers = [@./robot.usda@] on the prim",
-          "textKo": "프림에 작성한 subLayers = [@./robot.usda@]",
-          "correct": false,
-          "explanationKo": "subLayers는 레이어 메타데이터이며 프림에 작성하지 않습니다."
-        },
-        {
-          "id": "C",
-          "text": "rel references = </robot.usda>",
-          "textKo": "rel references = </robot.usda>",
-          "correct": false,
-          "explanationKo": "릴레이션십 문법이며 레퍼런스가 아닙니다."
-        },
-        {
-          "id": "D",
           "text": "prepend references = @./robot.usda@",
           "textKo": "prepend references = @./robot.usda@",
           "correct": true,
-          "explanationKo": "프림 경로를 생략하면 대상 레이어의 defaultPrim이 레퍼런스됩니다."
+          "explanationKo": "[정답] @...@ 사이가 파일 경로입니다. 뒤에 프림 경로를 붙이지 않았으므로 robot.usda의 defaultPrim을 가져옵니다."
+        },
+        {
+          "id": "B",
+          "text": "string reference = \"./robot.usda\"",
+          "textKo": "string reference = \"./robot.usda\"",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 경로 글자를 적으면 연결된다] 이것은 문자열 어트리뷰트일 뿐입니다. USD는 이 글자를 보고 파일을 가져오지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "subLayers = [@./robot.usda@] on the prim",
+          "textKo": "프림에 적은 subLayers = [@./robot.usda@]",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 서브레이어로도 가져올 수 있다] subLayers는 레이어 메타데이터라서 프림에 적지 않습니다. 또 특정 위치로 프림을 가져오지도 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "rel references = </robot.usda>",
+          "textKo": "rel references = </robot.usda>",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 꺾쇠 경로 = 레퍼런스] rel은 릴레이션십 문법입니다. 꺾쇠 안에는 파일이 아니라 프림 경로가 들어갑니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "레퍼런스 문법: references = @asset@</PrimPath> (경로 생략 시 defaultPrim).",
+      "answer": "A",
+      "explanationKo": "정답: A. prepend references = @./robot.usda@ 입니다.\n\n왜 그런가요?\n레퍼런스는 프림의 메타데이터 괄호 안에 적고, 파일은 @...@, 프림 경로는 </...>로 표시합니다. 프림 경로를 생략하면 그 파일의 defaultPrim을 가져옵니다.\n\n기억 팁: @파일@ + </프림>, 프림을 빼면 defaultPrim.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 【보충: USDA에서 레퍼런스를 적는 법】 문단",
       "sourceIds": [
         "R09"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -3582,52 +3600,55 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "A team wants: (1) a robot asset placed 30 times, (2) each robot can switch gripper type, (3) heavy CAD meshes load only on demand. Which combination fits?",
-      "stemKo": "팀의 요구사항은 (1) 로봇 에셋을 30번 배치, (2) 로봇마다 그리퍼 종류 전환, (3) 무거운 CAD 메시는 필요할 때만 로드입니다. 어떤 조합이 맞습니까?",
+      "stem": "A team needs: (1) one robot asset placed 30 times, (2) each robot can switch gripper type, (3) heavy CAD meshes load only on demand. Which combination fits?",
+      "stemKo": "팀의 요구사항은 (1) 로봇 에셋 하나를 30번 배치, (2) 로봇마다 그리퍼 종류 전환, (3) 무거운 CAD 메시는 필요할 때만 로드입니다. 어떤 조합이 맞습니까?",
       "options": [
         {
           "id": "A",
-          "text": "Thirty sublayers, one per robot, with the gripper chosen by layer order",
-          "textKo": "로봇마다 서브레이어 하나씩 30개를 두고, 그리퍼는 레이어 순서로 고른다",
+          "text": "Thirty sublayers, one per robot, with grippers picked by layer order",
+          "textKo": "로봇마다 서브레이어 하나씩 30개, 그리퍼는 레이어 순서로 고른다",
           "correct": false,
-          "explanationKo": "서브레이어는 배치 도구가 아니며, 레이어 순서로 대안을 고르는 것은 배리언트 세트를 대신하지 못합니다."
+          "explanationKo": "[오답 · 함정: 서브레이어로 배치] 서브레이어는 같은 경로에 겹칠 뿐, 한 에셋을 30개 위치에 놓지 못합니다. 레이어 순서로 대안을 고르는 것도 배리언트를 대신하지 못합니다."
         },
         {
           "id": "B",
-          "text": "One payload containing all 30 robots with gripper choice in metadata comments",
-          "textKo": "30대 로봇을 모두 담은 페이로드 하나와, 그리퍼 선택은 메타데이터 주석으로",
+          "text": "One payload holding all 30 robots, grippers chosen in metadata notes",
+          "textKo": "30대를 모두 담은 페이로드 하나, 그리퍼는 메타데이터 메모로 고른다",
           "correct": false,
-          "explanationKo": "주석으로는 선택 기능이 생기지 않고, 개별 로드 제어도 불가능합니다."
+          "explanationKo": "[오답 · 함정: 메모로 선택 기능] 메모로는 선택 기능이 생기지 않습니다. 30대를 한 페이로드에 넣으면 로봇별 로드 제어도 할 수 없습니다."
         },
         {
           "id": "C",
-          "text": "References for placement, a variant set for grippers, payloads for CAD meshes",
-          "textKo": "배치는 레퍼런스, 그리퍼는 배리언트 세트, CAD 메시는 페이로드",
-          "correct": true,
-          "explanationKo": "배치=레퍼런스, 선택 가능한 구성=배리언트 세트, 선택적 로드=페이로드로 요구사항을 각각 충족합니다."
+          "text": "Inherits for every robot, since inherited prims load faster",
+          "textKo": "모든 로봇에 인헤릿을 쓴다. 인헤릿한 프림이 더 빨리 로드되기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 인헤릿 = 성능 기능] 인헤릿은 공통 수정을 전파하는 아크입니다. 배치나 로딩 속도와는 관계가 없습니다."
         },
         {
           "id": "D",
-          "text": "Inherits for every robot, because inherited prims load faster than referenced ones",
-          "textKo": "모든 로봇에 인헤릿을 쓴다. 인헤릿 프림이 레퍼런스보다 빨리 로드되기 때문",
-          "correct": false,
-          "explanationKo": "인헤릿은 공유 오피니언 전파용이며 배치나 로딩 제어 기능이 아닙니다."
+          "text": "References to place, a variant set for grippers, payloads for meshes",
+          "textKo": "배치는 레퍼런스, 그리퍼는 배리언트 세트, 메시는 페이로드",
+          "correct": true,
+          "explanationKo": "[정답] 요구사항마다 맞는 아크가 있습니다. 여러 위치에 배치는 레퍼런스, 대안 선택은 배리언트 세트, 필요할 때만 로드는 페이로드입니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "요구사항을 키워드별로 아크에 대응시키고 조합하세요.",
+      "answer": "D",
+      "explanationKo": "정답: D. 레퍼런스 + 배리언트 세트 + 페이로드를 조합합니다.\n\n왜 그런가요?\n요구사항의 핵심 단어를 아크로 번역하면 됩니다. '여러 곳에 배치'는 레퍼런스, '골라 쓰기'는 배리언트 세트, '필요할 때만 로드'는 페이로드입니다. 세 아크는 한 에셋 안에서 함께 쓸 수 있습니다.\n\n기억 팁: 배치=R, 선택=V, 지연 로드=P.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 본문 2~3번째 문단",
       "sourceIds": [
         "R09",
         "R10",
         "R11"
       ],
-      "tags": [],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -3644,47 +3665,50 @@
       "options": [
         {
           "id": "A",
-          "text": "They remap prims to new paths and rank between variants and references",
-          "textKo": "프림을 새 경로로 재매핑하며, 강도는 배리언트와 레퍼런스 사이다",
-          "correct": true,
-          "explanationKo": "리로케이트는 합성된 프림의 네임스페이스 위치를 옮기는 아크로, LIVERPS에서 V와 R 사이(E)에 위치합니다."
+          "text": "Another name for sublayers that were renamed on disk",
+          "textKo": "디스크에서 이름이 바뀐 서브레이어를 부르는 다른 이름",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름 변경 = 서브레이어] 리로케이트는 서브레이어와 별개인 컴포지션 기능입니다. 파일 이름과는 관계가 없습니다."
         },
         {
           "id": "B",
-          "text": "They are another name for sublayers that were renamed on disk",
-          "textKo": "디스크에서 이름이 바뀐 서브레이어를 부르는 다른 이름이다",
-          "correct": false,
-          "explanationKo": "리로케이트는 서브레이어와 무관한 별도의 컴포지션 기능입니다."
+          "text": "It remaps prims to new paths and ranks between variants and references",
+          "textKo": "프림을 새 경로로 옮기며, 강도는 배리언트와 레퍼런스 사이다",
+          "correct": true,
+          "explanationKo": "[정답] 리로케이트는 합성된 프림의 경로(네임스페이스 위치)를 바꿉니다. LIVERPS에서 E로, V와 R 사이에 있습니다."
         },
         {
           "id": "C",
-          "text": "They copy referenced files to a new directory on disk and update asset paths",
-          "textKo": "레퍼런스된 파일을 디스크의 새 디렉터리로 복사하고 에셋 경로를 갱신한다",
+          "text": "It copies referenced files into a new folder and updates asset paths",
+          "textKo": "레퍼런스된 파일을 새 폴더로 복사하고 에셋 경로를 고친다",
           "correct": false,
-          "explanationKo": "리로케이트는 파일이 아니라 합성된 네임스페이스 경로를 바꿉니다."
+          "explanationKo": "[오답 · 함정: 위치 이동 = 파일 이동] 리로케이트는 디스크의 파일이 아니라 스테이지 안의 프림 경로를 옮깁니다."
         },
         {
           "id": "D",
-          "text": "They are the strongest arc, so they override even local opinions in LIVERPS",
-          "textKo": "가장 강한 아크라서 LIVERPS에서 로컬 오피니언보다도 우선한다",
+          "text": "It is the strongest arc, overriding even local opinions in LIVERPS",
+          "textKo": "가장 강한 아크라서 LIVERPS에서 로컬 오피니언도 이긴다",
           "correct": false,
-          "explanationKo": "LIVERPS에서 가장 강한 것은 로컬(L)입니다. 리로케이트(E)는 배리언트 다음입니다."
+          "explanationKo": "[오답 · 함정: 새 기능 = 가장 강함] LIVERPS에서 가장 강한 것은 로컬(L)입니다. 리로케이트(E)는 배리언트 다음입니다."
         }
       ],
-      "answer": "A",
-      "explanationKo": "최신 OpenUSD는 LIVRPS에 Relocates를 추가해 LIVERPS로 설명합니다.",
+      "answer": "B",
+      "explanationKo": "정답: B. 리로케이트는 프림 경로를 옮기며, 강도는 V와 R 사이입니다.\n\n왜 그런가요?\n최신 OpenUSD는 LIVRPS에 리로케이트(Relocates)를 더해 LIVERPS라고도 씁니다. 레퍼런스로 가져온 프림을 장면 안의 다른 경로에 보이게 할 때 쓰는 고급 기능입니다.\n\n기억 팁: LIVERPS의 E = rElocates, V와 R 사이.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 【참고: LIVERPS】 문단",
       "sourceIds": [
         "R12"
       ],
-      "tags": [],
+      "tags": [
+        "scope:advanced",
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
           "usd-core-26.11-execution",
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10",
-        "noteKo": "리로케이트(relocates)의 경로 재매핑과 레퍼런스보다 강하다는 점은 usd-core 26.11로 실행 확인. 배리언트와의 상대 순서(LIVERPS에서 V와 R 사이)는 공식 문서·스터디 가이드 기준이며 코드로는 확인하지 않음."
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -3997,50 +4021,53 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "What determines opinion strength in OpenUSD?",
-      "stemKo": "OpenUSD에서 오피니언(Opinion)의 강도는 무엇이 결정합니까?",
+      "stem": "Two layers author different values for the same attribute. What decides which opinion is stronger?",
+      "stemKo": "두 레이어(Layer)가 같은 어트리뷰트에 서로 다른 값을 적었습니다. 어느 오피니언(Opinion)이 더 강한지는 무엇이 결정합니까?",
       "options": [
         {
           "id": "A",
-          "text": "Alphabetical order of the layer file names",
+          "text": "The alphabetical order of the layer file names",
           "textKo": "레이어 파일 이름의 알파벳 순서",
           "correct": false,
-          "explanationKo": "이름 순서는 강도와 무관합니다. 서브레이어 목록의 순서가 중요합니다."
+          "explanationKo": "[오답 · 함정: 정렬 순서 = 강도] 이름 순서는 관계가 없습니다. 중요한 것은 subLayers 목록에 적힌 순서입니다."
         },
         {
           "id": "B",
-          "text": "The file size, since larger layers carry more opinions",
-          "textKo": "파일 크기. 큰 레이어가 더 많은 오피니언을 담기 때문",
+          "text": "The file size, since larger layers always carry more opinions",
+          "textKo": "파일 크기. 큰 레이어가 오피니언을 더 많이 담기 때문",
           "correct": false,
-          "explanationKo": "파일 크기는 강도와 무관합니다."
+          "explanationKo": "[오답 · 함정: 많이 적은 쪽이 이긴다] 파일 크기나 오피니언 개수는 강도와 관계가 없습니다."
         },
         {
           "id": "C",
-          "text": "The modification time of each layer file, newest first",
-          "textKo": "각 레이어 파일의 수정 시각(최신 우선)",
-          "correct": false,
-          "explanationKo": "수정 시각은 강도와 무관합니다."
+          "text": "Layer stack order and the arc type that brought in each opinion",
+          "textKo": "레이어 스택 순서와 각 오피니언을 가져온 아크 종류",
+          "correct": true,
+          "explanationKo": "[정답] 강도는 구조로 정해집니다. 레이어 스택의 몇 번째에 있는지, 그리고 LIVRPS 중 어떤 아크로 들어왔는지가 기준입니다."
         },
         {
           "id": "D",
-          "text": "Layer stack order and the arc types bringing in each opinion",
-          "textKo": "레이어 스택 순서와 각 오피니언을 가져온 아크의 종류",
-          "correct": true,
-          "explanationKo": "강도는 레이어 스택 순서와 아크 종류 같은 구조로 결정됩니다."
+          "text": "Each layer file's modification time, newest first",
+          "textKo": "각 레이어 파일의 수정 시각(최신이 우선)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 마지막에 저장한 쪽이 이긴다] 가장 흔한 오해입니다. 파일을 다시 저장해도 강도는 바뀌지 않습니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "Re-saving a file does not change its strength.",
+      "answer": "C",
+      "explanationKo": "정답: C. 레이어 스택 순서와 아크 종류가 강도를 정합니다.\n\n왜 그런가요?\n회사 결재처럼 '누가 마지막에 말했나'가 아니라 '어느 자리에서 말했나'로 정해집니다. 그래서 파일 이름, 크기, 저장 시각은 결과에 영향을 주지 않습니다.\n\n기억 팁: 강도 = 자리(스택 순서) + 연결 방식(아크).\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 【핵심 먼저: 3줄 요약】 ②~③",
       "sourceIds": [
         "R12"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -4178,46 +4205,49 @@
       "options": [
         {
           "id": "A",
-          "text": "Metadata",
-          "textKo": "메타데이터(Metadata)",
-          "correct": false,
-          "explanationKo": "메타데이터는 배치 수단이 아닙니다."
-        },
-        {
-          "id": "B",
-          "text": "Specializes",
-          "textKo": "스페셜라이즈(Specializes)",
-          "correct": false,
-          "explanationKo": "가장 약한 기본값 제공용 아크입니다."
-        },
-        {
-          "id": "C",
-          "text": "Sublayers",
-          "textKo": "서브레이어(Sublayer)",
-          "correct": false,
-          "explanationKo": "서브레이어는 같은 경로에 오피니언을 겹칠 뿐, 한 에셋을 여러 위치에 둘 수 없습니다."
-        },
-        {
-          "id": "D",
           "text": "References",
           "textKo": "레퍼런스(Reference)",
           "correct": true,
-          "explanationKo": "같은 에셋을 여러 경로에 배치하는 것은 레퍼런스의 전형적 용도입니다."
+          "explanationKo": "[정답] 레퍼런스는 한 에셋을 원하는 경로마다 가져와 놓습니다. /Cell/Bench_01부터 _05까지 같은 파일을 다섯 번 레퍼런스하면 됩니다."
+        },
+        {
+          "id": "B",
+          "text": "Sublayers",
+          "textKo": "서브레이어(Sublayer)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 파일을 가져오면 다 서브레이어] 서브레이어는 같은 경로에 오피니언을 겹칠 뿐입니다. 한 에셋을 다섯 경로에 놓을 수 없습니다."
+        },
+        {
+          "id": "C",
+          "text": "Specializes",
+          "textKo": "스페셜라이즈(Specializes)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 낯선 아크가 정답] 스페셜라이즈는 가장 약한 기본값을 주는 아크입니다. 배치 수단이 아닙니다."
+        },
+        {
+          "id": "D",
+          "text": "Metadata",
+          "textKo": "메타데이터(Metadata)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 설정으로 배치] 메타데이터는 데이터에 대한 정보일 뿐 다른 파일의 프림을 가져오지 않습니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "가이드 오해 포인트: 서브레이어만으로는 한 에셋을 여러 위치에 배치할 수 없습니다.",
+      "answer": "A",
+      "explanationKo": "정답: A. 같은 에셋을 여러 곳에 놓을 때는 레퍼런스를 씁니다.\n\n왜 그런가요?\n레퍼런스는 '이 경로에 저 에셋을 가져다 놓아라'라는 연결입니다. 원본은 하나이고 배치마다 연결만 늘어나므로, 원본을 고치면 다섯 곳 모두 바뀝니다.\n\n기억 팁: 여러 곳에 배치 = 레퍼런스.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 본문 2번째 문단(첫 항목)",
       "sourceIds": [
         "R09",
         "R08"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -4229,50 +4259,53 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "A product must be shown in red, blue or black, selectable per scene. Which arc fits?",
-      "stemKo": "제품을 빨강, 파랑, 검정 중 하나로 씬마다 선택해 보여줘야 합니다. 어떤 아크가 적합합니까?",
+      "stem": "A product must be shown in red, blue or black, chosen per scene. Which arc fits?",
+      "stemKo": "제품을 빨강, 파랑, 검정 중 하나로 장면마다 골라 보여 줘야 합니다. 어떤 아크가 적합합니까?",
       "options": [
         {
           "id": "A",
-          "text": "Three copies of the asset file",
-          "textKo": "에셋 파일 복사본 세 개",
-          "correct": false,
-          "explanationKo": "복사본은 중복과 유지보수 부담을 만듭니다."
-        },
-        {
-          "id": "B",
-          "text": "A relationship",
-          "textKo": "릴레이션십(Relationship)",
-          "correct": false,
-          "explanationKo": "릴레이션십은 경로 연결용입니다."
-        },
-        {
-          "id": "C",
-          "text": "A variant set",
-          "textKo": "배리언트 세트(Variant Set)",
-          "correct": true,
-          "explanationKo": "이름 있는 대안 중 하나를 선택하는 요구에는 배리언트 세트가 적합합니다."
-        },
-        {
-          "id": "D",
           "text": "A payload",
           "textKo": "페이로드(Payload)",
           "correct": false,
-          "explanationKo": "페이로드는 로드 제어용입니다."
+          "explanationKo": "[오답 · 함정: 켜고 끄기 = 고르기] 페이로드는 로드할지 말지만 정합니다. 세 가지 중 하나를 고르는 기능은 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "A variant set",
+          "textKo": "배리언트 세트(Variant Set)",
+          "correct": true,
+          "explanationKo": "[정답] 이름 붙은 대안(red, blue, black) 중 하나를 고르는 것이 배리언트 세트의 용도입니다. 장면마다 다른 선택을 적을 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "A relationship",
+          "textKo": "릴레이션십(Relationship)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 재질 연결 = 선택] 릴레이션십은 대상을 가리키는 프로퍼티일 뿐 컴포지션 아크가 아닙니다. 대안 묶음을 관리하지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "Three copies of the asset file",
+          "textKo": "에셋 파일 복사본 세 개",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 복사가 가장 간단] 복사본은 형상 수정 때마다 세 파일을 모두 고쳐야 합니다. 중복과 누락 위험이 큽니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "선택 가능한 스타일/구성 → 배리언트 세트.",
+      "answer": "B",
+      "explanationKo": "정답: B. 선택 가능한 대안에는 배리언트 세트가 맞습니다.\n\n왜 그런가요?\n배리언트 세트는 메뉴판과 같습니다. 같은 제품에 색상 메뉴를 붙여 두고, 장면마다 하나를 주문합니다. 공통 형상은 배리언트 밖에 한 번만 두면 됩니다.\n\n기억 팁: 골라 쓰기 = 배리언트 세트.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 본문 2번째 문단(세 번째 항목)",
       "sourceIds": [
         "R11"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -4284,51 +4317,54 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "Lighting, layout and simulation-setup teams each work on the same shot paths in parallel. Which structure best separates their contributions?",
+      "stem": "Lighting, layout and simulation-setup teams work on the same shot paths in parallel. Which structure best separates their contributions?",
       "stemKo": "조명, 레이아웃, 시뮬레이션 세팅 팀이 같은 샷 경로에서 각자 병렬로 작업합니다. 각 팀의 기여를 가장 잘 분리하는 구조는 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "A sublayer per team in the shot's layer stack",
-          "textKo": "샷의 레이어 스택에 팀마다 서브레이어 하나",
-          "correct": true,
-          "explanationKo": "같은 경로에 대한 팀별 기여는 팀별 서브레이어로 분리하는 것이 자연스럽습니다."
+          "text": "A payload per team so others can unload it",
+          "textKo": "다른 팀이 언로드할 수 있도록 팀마다 페이로드 하나",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 분리 = 로드 제어] 페이로드는 무거운 데이터를 선택적으로 불러오는 장치입니다. 팀 작업을 나누는 목적과 맞지 않습니다."
         },
         {
           "id": "B",
-          "text": "A payload per team so others can unload it",
-          "textKo": "다른 팀이 언로드할 수 있도록 팀별 페이로드",
+          "text": "One shared layer that every team edits",
+          "textKo": "모든 팀이 함께 편집하는 공유 레이어 하나",
           "correct": false,
-          "explanationKo": "로드 제어는 팀 기여 분리 목적과 맞지 않습니다."
+          "explanationKo": "[오답 · 함정: 한 파일이 단순하다] 여러 팀이 한 파일을 고치면 서로의 작업을 덮어쓰고, 누가 무엇을 바꿨는지 추적하기 어렵습니다."
         },
         {
           "id": "C",
-          "text": "One shared layer that all teams edit",
-          "textKo": "모든 팀이 편집하는 공유 레이어 하나",
-          "correct": false,
-          "explanationKo": "공동 편집은 덮어쓰기 충돌을 만듭니다."
+          "text": "A sublayer per team in the shot's layer stack",
+          "textKo": "샷의 레이어 스택에 팀마다 서브레이어 하나",
+          "correct": true,
+          "explanationKo": "[정답] 팀마다 자기 레이어를 갖고, 샷이 그 레이어들을 서브레이어로 쌓습니다. 같은 경로에 각자 오피니언을 적어도 파일이 분리됩니다."
         },
         {
           "id": "D",
           "text": "A variant set with one variant per team",
           "textKo": "팀마다 배리언트가 하나씩 있는 배리언트 세트",
           "correct": false,
-          "explanationKo": "배리언트는 한 번에 하나만 선택되므로 모든 팀의 기여를 동시에 합칠 수 없습니다."
+          "explanationKo": "[오답 · 함정: 팀별 버전 = 배리언트] 배리언트는 한 번에 하나만 선택됩니다. 세 팀의 기여를 동시에 합칠 수 없습니다."
         }
       ],
-      "answer": "A",
-      "explanationKo": "같은 경로 + 여러 기여자 → 서브레이어.",
+      "answer": "C",
+      "explanationKo": "정답: C. 팀별 서브레이어로 기여를 분리합니다.\n\n왜 그런가요?\n같은 경로에 여러 팀이 동시에 기여할 때는 서브레이어가 기본 구조입니다. 각 팀은 자기 파일만 고치고, 겹치는 값은 레이어 순서로 우선순위가 정해집니다.\n\n기억 팁: 같은 경로 + 여러 팀 = 팀별 서브레이어.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 본문 2번째 문단(네 번째 항목)",
       "sourceIds": [
         "R08",
         "R14"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -4340,50 +4376,53 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "An environment includes a dense forest that most users do not need while editing robot paths. Which arc best supports opening the scene without it?",
-      "stemKo": "환경에 울창한 숲이 있는데, 대부분의 사용자는 로봇 경로를 편집할 때 이것이 필요 없습니다. 숲 없이 씬을 열 수 있게 하는 데 가장 적합한 아크는 무엇입니까?",
+      "stem": "An environment includes a dense forest that most users do not need while editing robot paths. Which arc best lets them open the scene without it?",
+      "stemKo": "환경에 울창한 숲이 있는데, 대부분의 사용자는 로봇 경로를 편집할 때 이것이 필요 없습니다. 숲 없이 장면을 열 수 있게 하는 데 가장 적합한 아크는 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "An inherits arc",
-          "textKo": "인헤릿 아크",
+          "text": "An inherits arc on the forest prims",
+          "textKo": "숲 프림에 건 인헤릿 아크",
           "correct": false,
-          "explanationKo": "인헤릿은 로드 제어를 제공하지 않습니다."
+          "explanationKo": "[오답 · 함정: 아크면 다 로드 제어] 인헤릿은 공통 오피니언을 전파합니다. 불러오지 않는 기능은 없습니다."
         },
         {
           "id": "B",
-          "text": "A payload around the forest content",
-          "textKo": "숲 콘텐츠를 감싸는 페이로드",
-          "correct": true,
-          "explanationKo": "페이로드로 감싸면 LoadNone 등으로 숲을 로드하지 않고 열 수 있습니다."
+          "text": "A sublayer placed last in the stack",
+          "textKo": "스택 맨 뒤에 둔 서브레이어",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 약한 자리 = 안 불러옴] 맨 뒤 서브레이어는 약할 뿐 항상 합성됩니다. 메모리 사용은 그대로입니다."
         },
         {
           "id": "C",
-          "text": "A sublayer placed last in the stack",
-          "textKo": "스택의 맨 뒤에 둔 서브레이어",
+          "text": "A \"none\" variant selection stored in customData",
+          "textKo": "customData에 적은 \"none\" 배리언트 선택",
           "correct": false,
-          "explanationKo": "약한 위치라도 서브레이어는 항상 합성됩니다."
+          "explanationKo": "[오답 · 함정: 메모로 선택] customData는 컴포지션에 쓰이지 않습니다. 배리언트 선택은 정식 선택 메타데이터로 적어야 합니다."
         },
         {
           "id": "D",
-          "text": "A variant selection set to \"none\" stored in customData",
-          "textKo": "customData에 저장한 \"none\" 배리언트 선택",
-          "correct": false,
-          "explanationKo": "customData는 컴포지션을 바꾸지 않습니다."
+          "text": "A payload around the forest content",
+          "textKo": "숲 콘텐츠를 감싼 페이로드",
+          "correct": true,
+          "explanationKo": "[정답] 숲을 페이로드로 감싸면 LoadNone으로 열거나 숲만 언로드할 수 있습니다. 필요한 사람만 불러오면 됩니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "선택적/무거운 디테일 → 페이로드.",
+      "answer": "D",
+      "explanationKo": "정답: D. 선택적으로 불러올 무거운 내용은 페이로드로 감쌉니다.\n\n왜 그런가요?\n페이로드는 '필요할 때만 실을 짐'입니다. 로봇 경로를 고치는 사람은 숲 없이 가볍게 열고, 렌더링 담당자는 숲을 로드해서 봅니다.\n\n기억 팁: 무겁고 가끔 필요 = 페이로드.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 본문 2번째 문단(두 번째 항목)",
       "sourceIds": [
         "R10"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -4400,46 +4439,49 @@
       "options": [
         {
           "id": "A",
-          "text": "Inherits",
-          "textKo": "인헤릿(Inherits)",
-          "correct": false,
-          "explanationKo": "인헤릿은 강도가 높아 레퍼런스/배리언트 오피니언보다 강합니다."
-        },
-        {
-          "id": "B",
           "text": "Specializes",
           "textKo": "스페셜라이즈(Specializes)",
           "correct": true,
-          "explanationKo": "Specializes는 가장 약한 아크로, 기본 오피니언을 제공하면서 다른 모든 오피니언이 덮어쓸 수 있게 합니다."
+          "explanationKo": "[정답] 스페셜라이즈는 LIVRPS의 맨 끝(S), 가장 약한 아크입니다. 기본값을 주되 다른 어떤 오피니언이든 이길 수 있게 합니다."
+        },
+        {
+          "id": "B",
+          "text": "Inherits",
+          "textKo": "인헤릿(Inherits)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 공통값 = 가장 약함] 인헤릿(I)은 로컬 다음으로 강합니다. 레퍼런스나 배리언트의 값보다 이기므로 '약한 기본값'이 아닙니다."
         },
         {
           "id": "C",
           "text": "Variant sets",
           "textKo": "배리언트 세트(Variant Set)",
           "correct": false,
-          "explanationKo": "배리언트는 R/P/S보다 강합니다."
+          "explanationKo": "[오답 · 함정: 선택지 = 기본값] 배리언트(V)는 레퍼런스, 페이로드, 스페셜라이즈보다 강합니다."
         },
         {
           "id": "D",
           "text": "Local opinions in the root layer",
           "textKo": "루트 레이어(Root Layer)의 로컬 오피니언",
           "correct": false,
-          "explanationKo": "로컬은 가장 강합니다."
+          "explanationKo": "[오답 · 함정: 루트 = 기본] 로컬(L)은 가장 강한 오피니언입니다. 덮어쓰이기 쉬운 기본값과는 정반대입니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "Specializes = 가장 약한 '기본값' 제공.",
+      "answer": "A",
+      "explanationKo": "정답: A. 가장 약한 기본값은 스페셜라이즈가 제공합니다.\n\n왜 그런가요?\nLIVRPS에서 S는 맨 끝입니다. 그래서 스페셜라이즈로 준 값은 '아무도 다른 값을 적지 않았을 때만' 쓰입니다. 기본값은 주되 어디서든 바꿀 수 있어야 할 때 고릅니다.\n\n기억 팁: S = 맨 끝 = 가장 약한 기본값.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 본문 2번째 문단(마지막 항목)",
       "sourceIds": [
         "R12"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
           "usd-core-26.11-execution",
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -4451,51 +4493,54 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "All 40 sensor mounts across many robots must share a tilt angle that engineers can change in one place, while individual robots may still override it locally. Which design fits best?",
-      "stemKo": "여러 로봇에 걸친 센서 마운트 40개가 같은 기울기 각도를 공유해야 하고, 엔지니어가 한 곳에서 바꿀 수 있어야 하며, 개별 로봇은 여전히 로컬에서 덮어쓸 수 있어야 합니다. 가장 적합한 설계는 무엇입니까?",
+      "stem": "Forty sensor mounts across many robots must share a tilt angle that engineers can change in one place, while individual robots may still override it locally. Which design fits best?",
+      "stemKo": "여러 로봇에 걸친 센서 마운트 40개가 같은 기울기 각도를 공유해야 하고, 엔지니어가 한 곳에서 바꿀 수 있어야 하며, 개별 로봇은 로컬에서 덮어쓸 수 있어야 합니다. 가장 적합한 설계는 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Inherit from a class prim holding the tilt",
-          "textKo": "기울기를 가진 클래스 프림을 인헤릿한다",
-          "correct": true,
-          "explanationKo": "인헤릿으로 한 곳에서 일괄 수정하고, 필요한 마운트는 로컬 오피니언으로 덮어쓸 수 있습니다(L > I)."
+          "text": "Put all 40 mounts inside one variant so they share one selection",
+          "textKo": "40개 마운트를 한 배리언트 안에 넣어 선택 하나를 공유하게 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 같은 선택 = 같은 값] 배리언트는 대안을 바꾸는 장치입니다. 서로 다른 경로의 40개 프림에 값을 전파하지 않습니다."
         },
         {
           "id": "B",
-          "text": "Put all 40 mounts inside one variant so they share a single selection",
-          "textKo": "40개 마운트를 모두 한 배리언트 안에 넣어 하나의 선택을 공유하게 한다",
-          "correct": false,
-          "explanationKo": "배리언트는 대안 전환용이며 여러 프림에 값을 전파하지 않습니다."
+          "text": "Inherit from a class prim that holds the tilt",
+          "textKo": "기울기를 가진 클래스 프림을 인헤릿한다",
+          "correct": true,
+          "explanationKo": "[정답] 클래스 프림의 값을 고치면 인헤릿한 40개가 모두 바뀝니다. 특정 로봇은 로컬 값을 적으면 L이 I보다 강하므로 예외가 됩니다."
         },
         {
           "id": "C",
-          "text": "Copy the tilt value into each robot file and keep the copies in sync with a script",
-          "textKo": "기울기 값을 각 로봇 파일에 복사하고, 스크립트로 복사본을 계속 동기화한다",
+          "text": "Copy the tilt into each robot file and sync the copies by script",
+          "textKo": "각 로봇 파일에 값을 복사하고 스크립트로 동기화한다",
           "correct": false,
-          "explanationKo": "복사본은 한곳에서 바꿀 수 없고 누락될 위험이 큽니다. 인헤릿이 이 요구에 맞습니다."
+          "explanationKo": "[오답 · 함정: 스크립트로 해결] 복사본은 한 곳에서 바꿀 수 없고, 스크립트가 빠뜨리면 값이 어긋납니다. 구조로 해결할 문제입니다."
         },
         {
           "id": "D",
           "text": "Put the tilt in a payload so every robot loads the same value",
           "textKo": "모든 로봇이 같은 값을 로드하도록 기울기를 페이로드에 둔다",
           "correct": false,
-          "explanationKo": "페이로드는 로딩 제어용이며 공유 값을 전파하는 장치가 아닙니다."
+          "explanationKo": "[오답 · 함정: 같이 불러오면 공유] 페이로드는 로드 제어 장치입니다. 값을 여러 프림에 퍼뜨리지 않습니다."
         }
       ],
-      "answer": "A",
-      "explanationKo": "클래스 프림 + 인헤릿: 일괄 변경, 로컬 예외 허용.",
+      "answer": "B",
+      "explanationKo": "정답: B. 클래스 프림 + 인헤릿이 맞습니다.\n\n왜 그런가요?\n요구사항은 '한 곳에서 일괄 수정'과 '개별 예외 허용' 두 가지입니다. 인헤릿은 일괄 전파를 해 주고, LIVRPS에서 로컬(L)이 인헤릿(I)보다 강하므로 예외도 자연스럽게 허용됩니다.\n\n기억 팁: 일괄 수정 + 개별 예외 = 인헤릿.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 본문 2번째 문단(인헤릿 항목)",
       "sourceIds": [
         "R12",
         "SRC-TR-ARCS"
       ],
-      "tags": [],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -4507,52 +4552,55 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "A requirement says: \"Assemble the factory from department contributions, place 200 identical racks, and let reviewers switch between 'empty' and 'stocked' rack states.\" Which mapping is most appropriate?",
-      "stemKo": "요구사항: \"부서별 기여로 공장을 조립하고, 동일한 랙 200개를 배치하며, 리뷰어가 랙 상태를 'empty'와 'stocked' 사이에서 전환할 수 있게 하라.\" 가장 적절한 매핑은 무엇입니까?",
+      "stem": "A requirement says: \"Assemble the factory from department contributions, place 200 identical racks, and let reviewers switch racks between 'empty' and 'stocked'.\" Which mapping is most appropriate?",
+      "stemKo": "요구사항: \"부서별 기여로 공장을 조립하고, 똑같은 랙 200개를 배치하며, 리뷰어가 랙 상태를 'empty'와 'stocked' 사이에서 바꿀 수 있게 하라.\" 가장 적절한 매핑은 무엇입니까?",
       "options": [
         {
           "id": "A",
           "text": "Payloads for everything, so reviewers load only what they need",
-          "textKo": "모든 것을 페이로드로 해서 리뷰어가 필요한 것만 로드하게 한다",
+          "textKo": "모두 페이로드로 만들어 리뷰어가 필요한 것만 로드하게 한다",
           "correct": false,
-          "explanationKo": "페이로드는 로딩 제어일 뿐 부서 기여 조립이나 상태 전환 요구를 해결하지 못합니다."
+          "explanationKo": "[오답 · 함정: 페이로드가 만능] 페이로드는 로드 제어만 합니다. 부서 기여를 조립하거나 상태를 바꾸는 요구는 해결하지 못합니다."
         },
         {
           "id": "B",
-          "text": "A single flattened layer that all departments edit, with racks copied 200 times",
-          "textKo": "모든 부서가 편집하는 평탄화된 단일 레이어 하나에 랙을 200번 복사해 넣는다",
+          "text": "One flattened layer all departments edit, with racks copied 200 times",
+          "textKo": "모든 부서가 편집하는 평탄화 레이어 하나에 랙을 200번 복사한다",
           "correct": false,
-          "explanationKo": "단일 레이어는 부서별 분리를 잃고, 복사본은 인스턴싱의 이점이 없습니다."
+          "explanationKo": "[오답 · 함정: 하나로 합치면 단순] 단일 레이어는 부서별 분리를 잃고, 복사본 200개는 수정과 메모리 모두에 부담입니다."
         },
         {
           "id": "C",
-          "text": "Department sublayers, instanceable references for racks, a variant set for state",
+          "text": "Department sublayers, instanceable rack references, a state variant set",
           "textKo": "부서별 서브레이어, 랙은 instanceable 레퍼런스, 상태는 배리언트 세트",
           "correct": true,
-          "explanationKo": "팀 기여=서브레이어, 동일 에셋 반복 배치=레퍼런스(인스턴싱 가능), 상태 선택=배리언트 세트."
+          "explanationKo": "[정답] 부서 기여는 서브레이어, 같은 에셋 반복 배치는 레퍼런스(인스턴싱 가능), 상태 전환은 배리언트 세트로 각각 해결합니다."
         },
         {
           "id": "D",
-          "text": "Variant sets for departments, sublayers for each rack, payloads for the rack state",
-          "textKo": "부서는 배리언트 세트로, 랙마다 서브레이어로, 랙 상태는 페이로드로",
+          "text": "Variant sets for departments, sublayers per rack, payloads for state",
+          "textKo": "부서는 배리언트 세트로, 랙은 하나씩 서브레이어로, 상태는 페이로드로 나눈다",
           "correct": false,
-          "explanationKo": "배리언트는 대안 전환용, 서브레이어는 부서 기여용, 페이로드는 로딩 제어용으로 역할이 뒤바뀌었습니다."
+          "explanationKo": "[오답 · 함정: 아크 역할 뒤섞기] 이름은 맞는 아크들이지만 역할이 모두 뒤바뀌었습니다. 부서를 배리언트로 두면 한 부서만 보입니다."
         }
       ],
       "answer": "C",
-      "explanationKo": "요구사항 → 구조 번역 능력이 2.3의 핵심입니다.",
+      "explanationKo": "정답: C. 서브레이어 + instanceable 레퍼런스 + 배리언트 세트입니다.\n\n왜 그런가요?\n요구사항 문장을 세 조각으로 나눠 각각 아크로 번역합니다. '부서별 기여'는 서브레이어, '똑같은 것 200개'는 레퍼런스(반복이 많으면 instanceable), '상태 전환'은 배리언트 세트입니다.\n\n기억 팁: 문장을 쪼개고, 조각마다 아크 하나.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 본문 2~3번째 문단",
       "sourceIds": [
         "R08",
         "R09",
         "R11"
       ],
-      "tags": [],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -4564,52 +4612,56 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A prim references robot.usda without a prim path, but robot.usda authors no defaultPrim. What happens?",
-      "stemKo": "어떤 프림(Prim)이 프림 경로 없이 robot.usda를 레퍼런스(Reference)하는데, robot.usda에는 defaultPrim이 작성되어 있지 않습니다. 어떻게 됩니까?",
+      "stem": "A prim references robot.usda without a prim path, but robot.usda has no defaultPrim. What happens?",
+      "stemKo": "어떤 프림(Prim)이 프림 경로 없이 robot.usda를 레퍼런스(Reference)하는데, robot.usda에는 defaultPrim이 없습니다. 어떻게 됩니까?",
       "options": [
         {
           "id": "A",
-          "text": "The first root prim in robot.usda is used automatically as the target",
-          "textKo": "robot.usda의 첫 번째 루트 프림이 자동으로 대상이 된다",
+          "text": "The first root prim in robot.usda is chosen automatically",
+          "textKo": "robot.usda의 첫 번째 루트 프림이 자동으로 선택된다",
           "correct": false,
-          "explanationKo": "defaultPrim이 없으면 USD는 임의의 프림을 고르지 않습니다."
+          "explanationKo": "[오답 · 함정: USD가 알아서 고른다] defaultPrim이 없으면 USD는 임의로 프림을 고르지 않습니다. 대상이 없는 것으로 봅니다."
         },
         {
           "id": "B",
-          "text": "All root prims of robot.usda are composed together under the prim",
-          "textKo": "robot.usda의 모든 루트 프림이 해당 프림 아래에 함께 합성된다",
+          "text": "All root prims of robot.usda are composed under the prim",
+          "textKo": "robot.usda의 모든 루트 프림이 그 프림 아래에 합성된다",
           "correct": false,
-          "explanationKo": "레퍼런스는 프림 하나를 대상으로 합니다. 대상이 없으면 아무것도 합성되지 않습니다."
+          "explanationKo": "[오답 · 함정: 파일 전체를 가져온다] 레퍼런스는 프림 하나를 대상으로 합니다. 파일의 모든 프림을 한꺼번에 가져오지 않습니다."
         },
         {
           "id": "C",
-          "text": "The stage refuses to open and raises an exception for the whole file",
-          "textKo": "스테이지가 열리지 않고 파일 전체에 대해 예외가 발생한다",
+          "text": "The stage refuses to open and raises an exception",
+          "textKo": "스테이지가 열리지 않고 예외가 발생한다",
           "correct": false,
-          "explanationKo": "스테이지는 열리며, 해당 레퍼런스만 해석되지 않은 채 경고가 보고됩니다."
+          "explanationKo": "[오답 · 함정: 오류 = 전체 실패] 스테이지는 정상적으로 열립니다. 그 레퍼런스 하나만 해석되지 않고 경고가 남습니다."
         },
         {
           "id": "D",
-          "text": "It does not resolve: an error is reported and nothing is composed",
+          "text": "It does not resolve: an error is reported and nothing is added",
           "textKo": "해석되지 않는다. 오류가 보고되고 아무것도 합성되지 않는다",
           "correct": true,
-          "explanationKo": "대상 프림을 정할 수 없으므로 '미해결 레퍼런스' 컴포지션 오류가 보고되고 아무 내용도 합성되지 않습니다(실행 검증됨)."
+          "explanationKo": "[정답] 가져올 프림을 정할 수 없으므로 '해석되지 않은 레퍼런스' 오류가 보고되고, 그 프림 아래에는 아무 내용도 생기지 않습니다."
         }
       ],
       "answer": "D",
-      "explanationKo": "에셋 레이어에 defaultPrim을 지정하거나, 레퍼런스에 프림 경로를 명시해야 합니다.",
+      "explanationKo": "정답: D. 레퍼런스가 해석되지 않고 아무것도 합성되지 않습니다.\n\n왜 그런가요?\n프림 경로를 생략한 레퍼런스는 대상 파일의 defaultPrim을 씁니다. defaultPrim이 없으면 대상이 없으므로 조용히 빈 프림이 됩니다. 그래서 에셋 파일에는 defaultPrim을 꼭 지정합니다.\n\n기억 팁: 경로 없는 레퍼런스는 defaultPrim이 있어야 동작한다.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 1번째 문단",
       "sourceIds": [
         "R09",
         "R07"
       ],
-      "tags": [],
+      "tags": [
+        "scope:advanced",
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
           "usd-core-26.11-execution",
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -4622,50 +4674,53 @@
       "difficulty": "Beginner",
       "type": "single-choice",
       "stem": "By default, what does Usd.Stage.Open(path) do with payloads?",
-      "stemKo": "기본적으로 Usd.Stage.Open(path)는 페이로드(Payload)를 어떻게 처리합니까?",
+      "stemKo": "기본 설정에서 Usd.Stage.Open(path)는 페이로드(Payload)를 어떻게 처리합니까?",
       "options": [
         {
           "id": "A",
-          "text": "Deletes payload arcs",
-          "textKo": "페이로드 아크를 삭제한다",
-          "correct": false,
-          "explanationKo": "열기만으로 아크가 삭제되지 않습니다."
+          "text": "Loads all payloads",
+          "textKo": "모든 페이로드를 로드한다",
+          "correct": true,
+          "explanationKo": "[정답] 기본 로드 정책은 LoadAll입니다. 따로 지정하지 않으면 스테이지를 열 때 모든 페이로드를 불러옵니다."
         },
         {
           "id": "B",
           "text": "Loads no payloads",
-          "textKo": "어떤 페이로드도 로드하지 않는다",
+          "textKo": "페이로드를 하나도 로드하지 않는다",
           "correct": false,
-          "explanationKo": "LoadNone을 지정해야 로드하지 않습니다."
+          "explanationKo": "[오답 · 함정: 페이로드는 기본이 꺼짐] 로드하지 않으려면 LoadNone을 직접 지정해야 합니다. 기본은 모두 로드입니다."
         },
         {
           "id": "C",
-          "text": "Loads all payloads",
-          "textKo": "모든 페이로드를 로드한다",
-          "correct": true,
-          "explanationKo": "기본 로드 정책은 LoadAll이며 모든 페이로드를 로드합니다(실행 검증됨)."
+          "text": "Deletes the payload arcs",
+          "textKo": "페이로드 아크를 삭제한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 열기가 파일을 바꾼다] 스테이지를 여는 것만으로 레이어 내용이 바뀌거나 아크가 지워지지 않습니다."
         },
         {
           "id": "D",
           "text": "Loads only payloads in .usdc files",
           "textKo": ".usdc 파일 안의 페이로드만 로드한다",
           "correct": false,
-          "explanationKo": "포맷과 무관합니다."
+          "explanationKo": "[오답 · 함정: 포맷에 따라 로드] 로드 여부는 파일 포맷과 관계없이 로드 정책으로 정해집니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "가이드: Stages load payloads on open unless a load policy says otherwise.",
+      "answer": "A",
+      "explanationKo": "정답: A. 기본은 모든 페이로드를 로드합니다.\n\n왜 그런가요?\n페이로드는 '끌 수 있는' 레퍼런스이지 '꺼져 있는' 레퍼런스가 아닙니다. 끄려면 Usd.Stage.LoadNone으로 열거나 필요 없는 경로를 Unload해야 합니다.\n\n기억 팁: 기본 = LoadAll, 끄려면 LoadNone.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 2번째 문단",
       "sourceIds": [
         "R10"
       ],
-      "tags": [],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
           "usd-core-26.11-execution",
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -4682,46 +4737,50 @@
       "options": [
         {
           "id": "A",
-          "text": "Usd.Stage.Open(path, Usd.Stage.LoadNone)",
-          "textKo": "Usd.Stage.Open(path, Usd.Stage.LoadNone)",
-          "correct": true,
-          "explanationKo": "LoadNone 로드 정책으로 열면 페이로드를 로드하지 않습니다."
-        },
-        {
-          "id": "B",
           "text": "Usd.Stage.Open(path, Usd.Stage.LoadAll)",
           "textKo": "Usd.Stage.Open(path, Usd.Stage.LoadAll)",
           "correct": false,
-          "explanationKo": "LoadAll은 모든 페이로드를 로드합니다(기본값)."
+          "explanationKo": "[오답 · 함정: 이름만 보고 고르기] LoadAll은 모든 페이로드를 로드하는 기본 정책입니다. 요구와 정반대입니다."
+        },
+        {
+          "id": "B",
+          "text": "Usd.Stage.Open(path, Usd.Stage.LoadNone)",
+          "textKo": "Usd.Stage.Open(path, Usd.Stage.LoadNone)",
+          "correct": true,
+          "explanationKo": "[정답] LoadNone 정책으로 열면 페이로드를 하나도 불러오지 않습니다. 이후 stage.Load(경로)로 필요한 것만 로드합니다."
         },
         {
           "id": "C",
           "text": "Sdf.Layer.FindOrOpen(path).Clear()",
           "textKo": "Sdf.Layer.FindOrOpen(path).Clear()",
           "correct": false,
-          "explanationKo": "레이어 내용을 지우는 위험한 동작이며 로드 정책과 무관합니다."
+          "explanationKo": "[오답 · 함정: 내용을 비우면 가볍다] Clear()는 레이어 내용을 지우는 위험한 호출입니다. 로드 정책과는 관계가 없습니다."
         },
         {
           "id": "D",
           "text": "Usd.Stage.CreateNew(path)",
           "textKo": "Usd.Stage.CreateNew(path)",
           "correct": false,
-          "explanationKo": "새 레이어/스테이지를 만드는 함수입니다."
+          "explanationKo": "[오답 · 함정: 새로 만들면 빈 상태] CreateNew는 새 파일과 스테이지를 만듭니다. 기존 장면을 여는 함수가 아닙니다."
         }
       ],
-      "answer": "A",
-      "explanationKo": "LoadNone으로 연 뒤 stage.Load(path)로 필요한 부분만 로드합니다.",
+      "answer": "B",
+      "explanationKo": "정답: B. LoadNone 정책으로 엽니다.\n\n왜 그런가요?\nUsd.Stage.Open의 두 번째 인자가 로드 정책입니다. LoadNone으로 가볍게 연 뒤, 작업할 부분만 stage.Load로 불러오는 것이 큰 장면을 다루는 기본 방법입니다.\n\n기억 팁: None = 아무것도 안 싣는다.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 2번째 문단",
       "sourceIds": [
         "R10"
       ],
-      "tags": [],
+      "tags": [
+        "scope:advanced",
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
           "usd-core-26.11-execution",
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -4738,46 +4797,49 @@
       "options": [
         {
           "id": "A",
-          "text": "Because USD forbids authoring metadata inside payload layers",
+          "text": "USD forbids authoring metadata inside payload layers",
           "textKo": "USD는 페이로드 레이어 안에 메타데이터 작성을 금지하기 때문",
           "correct": false,
-          "explanationKo": "페이로드 안에도 메타데이터를 쓸 수 있습니다. 문제는 언로드되면 보이지 않는다는 점입니다."
+          "explanationKo": "[오답 · 함정: 금지 규칙이 있다] 페이로드 안에도 메타데이터를 적을 수 있습니다. 문제는 언로드되면 그 정보가 보이지 않는다는 점입니다."
         },
         {
           "id": "B",
-          "text": "So the payload's own opinions become stronger than references",
-          "textKo": "페이로드 자체의 오피니언이 레퍼런스보다 강해지도록",
+          "text": "So the payload's opinions become stronger than references",
+          "textKo": "페이로드 오피니언이 레퍼런스보다 강해지도록 하기 위해서",
           "correct": false,
-          "explanationKo": "작성 위치는 아크 강도를 바꾸지 않습니다."
+          "explanationKo": "[오답 · 함정: 위치가 강도를 바꾼다] 정보를 어디에 적든 아크 강도 순서는 바뀌지 않습니다. 페이로드(P)는 레퍼런스(R)보다 약합니다."
         },
         {
           "id": "C",
-          "text": "Because payloads cannot contain prims",
-          "textKo": "페이로드는 프림을 담을 수 없기 때문이다",
-          "correct": false,
-          "explanationKo": "페이로드는 프림 계층을 담습니다."
+          "text": "So the information stays visible when the payload is unloaded",
+          "textKo": "페이로드를 언로드해도 그 정보가 보이도록 하기 위해서",
+          "correct": true,
+          "explanationKo": "[정답] 언로드하면 페이로드 안의 내용은 사라집니다. 이름, kind, assetInfo 같은 정체성 정보를 밖에 두면 언로드 상태에서도 무엇인지 알 수 있습니다."
         },
         {
           "id": "D",
-          "text": "So they remain visible when the payload is unloaded",
-          "textKo": "페이로드를 언로드해도 그 정보가 보이도록 하기 위해서",
-          "correct": true,
-          "explanationKo": "페이로드를 언로드해도 정체성 정보가 보이도록 페이로드 밖에 작성합니다(실행 예제로 검증)."
+          "text": "Because payloads are not able to contain any prims",
+          "textKo": "페이로드는 프림을 담을 수 없기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 페이로드 = 데이터 덩어리] 페이로드는 프림 계층 전체를 담을 수 있습니다. 보통 무거운 메시 프림이 그 안에 있습니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "가이드: Required identity should be authored outside the payload.",
+      "answer": "C",
+      "explanationKo": "정답: C. 언로드 상태에서도 정체성 정보가 보이게 하려는 것입니다.\n\n왜 그런가요?\n택배 상자에 비유하면, 내용물(무거운 메시)은 상자(페이로드) 안에, 송장(이름, kind, assetInfo)은 상자 밖에 붙입니다. 상자를 열지 않아도 무엇인지 알 수 있습니다.\n\n기억 팁: 송장은 상자 밖, 내용물은 상자 안.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 3번째 문단",
       "sourceIds": [
         "R10"
       ],
-      "tags": [],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
           "usd-core-26.11-execution",
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -4789,51 +4851,55 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A stage was opened with Usd.Stage.LoadNone. Which call loads only the payload of /Cell/Robot_07 (and its descendants)?",
-      "stemKo": "Usd.Stage.LoadNone으로 스테이지(Stage)를 열었습니다. /Cell/Robot_07의 페이로드(Payload)(와 그 하위)만 로드하는 호출은 무엇입니까?",
+      "stem": "A stage was opened with Usd.Stage.LoadNone. Which call loads only the payload of /Cell/Robot_07 and its descendants?",
+      "stemKo": "Usd.Stage.LoadNone으로 스테이지(Stage)를 열었습니다. /Cell/Robot_07과 그 하위의 페이로드(Payload)만 로드하는 호출은 무엇입니까?",
       "options": [
         {
           "id": "A",
           "text": "stage.Reload()",
           "textKo": "stage.Reload()",
           "correct": false,
-          "explanationKo": "Reload는 레이어를 디스크에서 다시 읽는 함수이며 페이로드 로드 범위를 바꾸지 않습니다."
+          "explanationKo": "[오답 · 함정: 다시 읽기 = 로드] Reload는 레이어를 디스크에서 다시 읽습니다. 어떤 페이로드를 로드할지는 바꾸지 않습니다."
         },
         {
           "id": "B",
-          "text": "stage.Load(\"/Cell/Robot_07\")",
-          "textKo": "stage.Load(\"/Cell/Robot_07\")",
-          "correct": true,
-          "explanationKo": "Load(path)는 지정한 경로의 페이로드를 로드해 작업 집합에 추가합니다(레슨 예제로 실행 검증)."
-        },
-        {
-          "id": "C",
           "text": "stage.Flatten()",
           "textKo": "stage.Flatten()",
           "correct": false,
-          "explanationKo": "Flatten은 단일 레이어를 만드는 함수이며 로드 제어 기능이 아닙니다."
+          "explanationKo": "[오답 · 함정: 합치면 로드된다] Flatten은 현재 합성 결과를 레이어 하나로 굽는 함수입니다. 로드 제어 기능이 아닙니다."
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "Usd.Stage.Open(path, Usd.Stage.LoadAll)",
           "textKo": "Usd.Stage.Open(path, Usd.Stage.LoadAll)",
           "correct": false,
-          "explanationKo": "새 스테이지를 열면서 모든 페이로드를 로드하므로 '하나만' 로드한다는 요구와 다릅니다."
+          "explanationKo": "[오답 · 함정: 다시 열면 된다] 새 스테이지를 열면서 모든 페이로드를 불러옵니다. '하나만' 로드하라는 요구와 다릅니다."
+        },
+        {
+          "id": "D",
+          "text": "stage.Load(\"/Cell/Robot_07\")",
+          "textKo": "stage.Load(\"/Cell/Robot_07\")",
+          "correct": true,
+          "explanationKo": "[정답] Load(경로)는 그 경로와 하위의 페이로드만 불러옵니다. 반대로 Unload(경로)로 다시 내릴 수 있습니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "LoadNone으로 연 뒤 stage.Load(path)/stage.Unload(path)로 작업 집합을 조절합니다.",
+      "answer": "D",
+      "explanationKo": "정답: D. stage.Load(\"/Cell/Robot_07\")를 호출합니다.\n\n왜 그런가요?\nLoadNone으로 연 스테이지는 페이로드가 모두 내려진 상태입니다. 여기서 Load(경로)로 필요한 로봇만 올리고, Unload(경로)로 내리면서 메모리에 올라온 범위를 조절합니다.\n\n기억 팁: LoadNone으로 열고, Load로 골라 싣기.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 2번째 문단",
       "sourceIds": [
         "R10"
       ],
-      "tags": [],
+      "tags": [
+        "scope:advanced",
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
           "usd-core-26.11-execution",
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -4850,45 +4916,48 @@
       "options": [
         {
           "id": "A",
-          "text": "prepend references = @</Library/Bolt>@",
-          "textKo": "prepend references = @</Library/Bolt>@",
-          "correct": false,
-          "explanationKo": "에셋 경로 표기(@...@) 안에 프림 경로를 넣는 문법은 없습니다."
-        },
-        {
-          "id": "B",
-          "text": "rel references = </Library/Bolt>",
-          "textKo": "rel references = </Library/Bolt>",
-          "correct": false,
-          "explanationKo": "릴레이션십 문법입니다."
-        },
-        {
-          "id": "C",
           "text": "prepend references = </Library/Bolt>",
           "textKo": "prepend references = </Library/Bolt>",
           "correct": true,
-          "explanationKo": "파일 경로 없이 <프림 경로>만 지정하면 같은 레이어 스택 안의 프림을 레퍼런스합니다."
+          "explanationKo": "[정답] 파일 경로(@...@) 없이 꺾쇠 프림 경로만 적으면 같은 레이어 안의 프림을 레퍼런스합니다."
+        },
+        {
+          "id": "B",
+          "text": "prepend references = @</Library/Bolt>@",
+          "textKo": "prepend references = @</Library/Bolt>@",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 기호를 모두 붙여야 한다] @...@ 안에는 파일 경로가 들어갑니다. 그 안에 프림 경로를 넣는 문법은 없습니다."
+        },
+        {
+          "id": "C",
+          "text": "rel references = </Library/Bolt>",
+          "textKo": "rel references = </Library/Bolt>",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 꺾쇠 경로 = rel] rel은 릴레이션십 선언입니다. 이름을 references로 지어도 컴포지션 아크가 되지 않습니다."
         },
         {
           "id": "D",
           "text": "inherits = @./Library/Bolt@",
           "textKo": "inherits = @./Library/Bolt@",
           "correct": false,
-          "explanationKo": "인헤릿은 파일 경로를 받지 않으며 레퍼런스도 아닙니다."
+          "explanationKo": "[오답 · 함정: 같은 파일 재사용 = 인헤릿] 인헤릿은 파일 경로를 받지 않고, 레퍼런스와도 다른 아크입니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "내부 레퍼런스는 같은 파일 내 프로토타입 재사용에 유용합니다.",
+      "answer": "A",
+      "explanationKo": "정답: A. prepend references = </Library/Bolt> 입니다.\n\n왜 그런가요?\n레퍼런스는 '@파일@</프림>' 형태입니다. 같은 파일 안의 프림을 가져올 때는 파일 부분을 빼고 </프림>만 씁니다. 한 파일 안에 부품 라이브러리를 두고 여러 곳에서 재사용할 때 유용합니다.\n\n기억 팁: 파일을 빼면 같은 파일 안.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 【보충: USDA에서 레퍼런스를 적는 법】 문단",
       "sourceIds": [
         "R09"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -4900,51 +4969,54 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "A teammate proposes converting every reference in a small 12-prim test scene into a payload \"for performance\" and believes this also fixes broken absolute texture paths. What is the best assessment?",
-      "stemKo": "팀원이 프림(Prim) 12개짜리 작은 테스트 씬의 모든 레퍼런스(Reference)를 \"성능을 위해\" 페이로드(Payload)로 바꾸자고 하며, 이렇게 하면 깨진 절대 텍스처 경로도 고쳐진다고 믿습니다. 가장 적절한 평가는 무엇입니까?",
+      "stem": "A teammate proposes turning every reference in a small 12-prim test scene into a payload \"for performance\", and believes this also fixes broken absolute texture paths. What is the best assessment?",
+      "stemKo": "팀원이 프림(Prim) 12개짜리 작은 테스트 장면의 모든 레퍼런스(Reference)를 \"성능을 위해\" 페이로드(Payload)로 바꾸자고 하며, 이렇게 하면 깨진 절대 텍스처 경로도 고쳐진다고 믿습니다. 가장 적절한 평가는 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Incorrect, because payloads cannot reference external files",
-          "textKo": "틀렸다. 페이로드는 외부 파일을 참조할 수 없기 때문이다",
+          "text": "Correct, because payloads always speed up scenes and re-resolve paths",
+          "textKo": "맞다. 페이로드는 항상 장면을 빠르게 하고 경로를 다시 해석하기 때문",
           "correct": false,
-          "explanationKo": "페이로드도 외부 파일을 가리킵니다."
+          "explanationKo": "[오답 · 함정: 페이로드 = 성능 만능] 작은 장면에서는 이점이 거의 없습니다. 페이로드는 경로를 고쳐 주지도 않습니다."
         },
         {
           "id": "B",
-          "text": "Correct, because payloads always speed up scenes and re-resolve paths",
-          "textKo": "맞다. 페이로드는 항상 씬을 빠르게 하고 경로를 다시 해석해 주기 때문",
-          "correct": false,
-          "explanationKo": "작은 씬에서는 이점이 거의 없고, 페이로드는 경로 문제를 고치지 않습니다."
+          "text": "Payloads only add load control; they will not fix non-portable paths",
+          "textKo": "페이로드는 로드 제어만 더할 뿐, 이식성 없는 경로를 고치지 못한다",
+          "correct": true,
+          "explanationKo": "[정답] 페이로드는 '불러올지 말지'를 정하는 장치입니다. 모든 레퍼런스에 필요한 것도 아니고, 깨진 절대 경로는 상대 경로 등으로 따로 고쳐야 합니다."
         },
         {
           "id": "C",
-          "text": "Correct, because payload opinions are stronger than reference opinions",
+          "text": "Correct, because payload opinions are stronger than reference ones",
           "textKo": "맞다. 페이로드 오피니언이 레퍼런스 오피니언보다 강하기 때문",
           "correct": false,
-          "explanationKo": "LIVRPS에서 페이로드(P)는 레퍼런스(R)보다 약합니다."
+          "explanationKo": "[오답 · 함정: P가 R보다 강하다] LIVRPS에서 페이로드(P)는 레퍼런스(R)보다 약합니다. 강도와 성능은 관계도 없습니다."
         },
         {
           "id": "D",
-          "text": "Payloads add load control only; they will not fix non-portable texture paths",
-          "textKo": "페이로드는 로딩 제어만 더할 뿐, 이식성 없는 텍스처 경로를 고치지 못한다",
-          "correct": true,
-          "explanationKo": "페이로드는 로드 제어 경계일 뿐입니다. 모든 레퍼런스에 필요한 것도 아니고 경로 이식성 문제를 해결하지도 않습니다."
+          "text": "Incorrect, because payloads are unable to target external files",
+          "textKo": "틀렸다. 페이로드는 외부 파일을 가리킬 수 없기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 결론은 맞지만 이유가 틀림] 페이로드도 외부 파일을 가리킵니다. 반대하는 이유가 잘못되었습니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "가이드 오해 포인트: Payloads do not replace portable paths or load decisions, and not every referenced asset needs a payload.",
+      "answer": "B",
+      "explanationKo": "정답: B. 페이로드는 로드 제어일 뿐, 경로 문제를 해결하지 않습니다.\n\n왜 그런가요?\n페이로드는 큰 장면에서 메모리를 아끼는 도구입니다. 작은 장면에서는 얻는 것이 거의 없고, 텍스처 경로가 깨진 문제는 경로를 이식 가능하게(상대 경로, 검색 경로) 고쳐야 해결됩니다.\n\n기억 팁: 페이로드 = 로드 스위치, 경로 수리 도구 아님.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 4번째 문단",
       "sourceIds": [
         "R10",
         "R09"
       ],
-      "tags": [],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -4956,7 +5028,7 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "A stage is opened with LoadNone. What does this code print for the payload content and the prim's kind?",
+      "stem": "The stage is opened with LoadNone. What does this code print for the payload content and the prim's kind?",
       "stemKo": "LoadNone으로 스테이지(Stage)를 열었습니다. 이 코드는 페이로드(Payload) 내용과 프림(Prim)의 kind에 대해 무엇을 출력합니까?",
       "code": {
         "language": "python",
@@ -4965,46 +5037,50 @@
       "options": [
         {
           "id": "A",
-          "text": "False True",
-          "textKo": "False True",
-          "correct": true,
-          "explanationKo": "LoadNone으로 열면 페이로드 내용(Belt)은 구성되지 않아 False, 페이로드 밖에 작성한 kind는 읽을 수 있어 True가 출력됩니다(실행 검증됨)."
-        },
-        {
-          "id": "B",
           "text": "True True",
           "textKo": "True True",
           "correct": false,
-          "explanationKo": "LoadNone에서는 페이로드 내용이 로드되지 않습니다."
+          "explanationKo": "[오답 · 함정: 열면 다 보인다] LoadNone으로 열었으므로 페이로드 안의 Belt는 합성되지 않습니다. 첫 값은 False입니다."
         },
         {
-          "id": "C",
+          "id": "B",
           "text": "True False",
           "textKo": "True False",
           "correct": false,
-          "explanationKo": "순서와 값 모두 틀립니다."
+          "explanationKo": "[오답 · 함정: 안과 밖을 반대로 생각] 페이로드 안(Belt)은 보이지 않고, 밖에 적은 kind가 보입니다. 두 값이 모두 반대입니다."
+        },
+        {
+          "id": "C",
+          "text": "False True",
+          "textKo": "False True",
+          "correct": true,
+          "explanationKo": "[정답] 페이로드 내용(/Conveyor/Belt)은 로드되지 않아 False이고, 페이로드 밖에 적은 kind = \"component\"는 읽을 수 있어 True입니다."
         },
         {
           "id": "D",
           "text": "False False",
           "textKo": "False False",
           "correct": false,
-          "explanationKo": "kind는 페이로드 바깥에 있어 읽을 수 있습니다."
+          "explanationKo": "[오답 · 함정: 언로드하면 프림 정보 전부 사라짐] kind는 /Conveyor 프림 자체에 적혀 있어 페이로드와 상관없이 보입니다."
         }
       ],
-      "answer": "A",
-      "explanationKo": "식별 정보는 페이로드 밖, 무거운 데이터는 안에 두는 설계를 코드로 확인합니다.",
+      "answer": "C",
+      "explanationKo": "정답: C. False True가 출력됩니다.\n\n왜 그런가요?\n페이로드를 언로드한 상태에서는 페이로드가 가져오는 내용(Belt)만 없고, 페이로드를 건 프림(/Conveyor)과 그 프림에 직접 적은 kind는 그대로 있습니다. '송장은 상자 밖' 설계를 코드로 확인하는 문제입니다.\n\n기억 팁: 언로드해도 상자 겉면 정보는 보인다.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 2~3번째 문단",
       "sourceIds": [
         "R10"
       ],
-      "tags": [],
+      "tags": [
+        "scope:advanced",
+        "skill:분석",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
           "usd-core-26.11-execution",
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -5021,45 +5097,48 @@
       "options": [
         {
           "id": "A",
-          "text": "Flattening the stage after each edit to keep one clean layer",
-          "textKo": "편집할 때마다 스테이지를 평탄화해 깔끔한 레이어 하나를 유지하는 것",
+          "text": "Flatten the stage after each edit to keep one clean layer",
+          "textKo": "편집할 때마다 스테이지를 평탄화해 깔끔한 레이어 하나를 유지한다",
           "correct": false,
-          "explanationKo": "평탄화는 레이어 구조를 없애 오히려 비파괴 워크플로를 깨뜨립니다."
+          "explanationKo": "[오답 · 함정: 정리 = 비파괴] 평탄화는 레이어 구조와 출처를 없앱니다. 오히려 비파괴 작업 방식을 깨뜨립니다."
         },
         {
           "id": "B",
-          "text": "Author stronger opinions in your layer instead of editing the source",
-          "textKo": "원본을 고치지 않고 자기 레이어에 더 강한 오피니언을 작성한다",
-          "correct": true,
-          "explanationKo": "원본을 수정하지 않고 자신의 레이어에 더 강한 오피니언을 작성해 결과를 바꾸는 방식입니다."
+          "text": "Save every layer as read-only USDZ so no one can overwrite it",
+          "textKo": "아무도 덮어쓰지 못하게 모든 레이어를 읽기 전용 USDZ로 저장한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 잠금 = 비파괴] 편집을 막는 것은 비파괴 편집이 아닙니다. USDZ는 전달용 패키지입니다."
         },
         {
           "id": "C",
-          "text": "Saving every layer as read-only USDZ so nobody can overwrite it",
-          "textKo": "아무도 덮어쓰지 못하도록 모든 레이어를 읽기 전용 USDZ로 저장하는 것",
+          "text": "Never delete files from disk so every past version stays available",
+          "textKo": "디스크에서 파일을 지우지 않아 모든 과거 버전을 남겨 둔다",
           "correct": false,
-          "explanationKo": "USDZ는 배포 포맷이며, 편집을 막는 것은 비파괴 편집이 아닙니다."
+          "explanationKo": "[오답 · 함정: 보관 = 비파괴] 파일 보관은 버전 관리 정책입니다. 비파괴 편집은 '어떻게 작성하느냐'의 방식입니다."
         },
         {
           "id": "D",
-          "text": "Never deleting files from disk, so every past version stays available",
-          "textKo": "디스크에서 파일을 지우지 않아 모든 과거 버전을 남겨 두는 것",
-          "correct": false,
-          "explanationKo": "비파괴 편집은 파일 보관 정책이 아니라 오피니언을 덧쓰는 작성 방식입니다."
+          "text": "Author stronger opinions in your layer instead of editing the source",
+          "textKo": "원본을 고치지 않고 내 레이어에 더 강한 오피니언을 작성한다",
+          "correct": true,
+          "explanationKo": "[정답] 원본 파일은 그대로 두고, 내 레이어에 바꾸고 싶은 부분만 적습니다. 내 레이어가 더 강한 자리에 있으면 결과가 바뀝니다."
         }
       ],
-      "answer": "B",
-      "explanationKo": "소유권 분리 + 컴포지션 = 비파괴 협업.",
+      "answer": "D",
+      "explanationKo": "정답: D. 원본 대신 내 레이어에 더 강한 오피니언을 적는 것입니다.\n\n왜 그런가요?\n남의 책에 직접 쓰지 않고 그 위에 포스트잇을 붙이는 것과 같습니다. 포스트잇을 떼면 원래 상태로 돌아가고, 누가 무엇을 바꿨는지도 레이어별로 남습니다.\n\n기억 팁: 비파괴 = 원본 위에 포스트잇.\n\n다시 볼 곳: 레슨 「비파괴 협업」 본문 1~2번째 문단",
       "sourceIds": [
         "R14"
       ],
-      "tags": [],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -5076,45 +5155,48 @@
       "options": [
         {
           "id": "A",
-          "text": "rel",
-          "textKo": "rel",
-          "correct": false,
-          "explanationKo": "rel은 릴레이션십 선언 키워드입니다."
+          "text": "over",
+          "textKo": "over",
+          "correct": true,
+          "explanationKo": "[정답] over는 '여기서 정의하지는 않지만, 다른 곳에서 정의된 이 프림에 값을 덧씌운다'는 뜻입니다. 희소 오버라이드 레이어의 기본 재료입니다."
         },
         {
           "id": "B",
           "text": "def",
           "textKo": "def",
           "correct": false,
-          "explanationKo": "def는 프림을 정의합니다."
+          "explanationKo": "[오답 · 함정: 값을 적으려면 def] def는 프림을 정의합니다. 원본이 없는 곳에 새 프림을 만들 때 씁니다."
         },
         {
           "id": "C",
-          "text": "over",
-          "textKo": "over",
-          "correct": true,
-          "explanationKo": "over는 프림을 정의하지 않고 다른 곳에서 정의된 프림에 오피니언만 추가합니다."
-        },
-        {
-          "id": "D",
           "text": "class",
           "textKo": "class",
           "correct": false,
-          "explanationKo": "class는 추상 클래스 프림을 정의합니다."
+          "explanationKo": "[오답 · 함정: 공통 설정 = class] class는 인헤릿용 추상 클래스 프림을 정의합니다. 기존 프림에 값을 덧씌우는 용도가 아닙니다."
+        },
+        {
+          "id": "D",
+          "text": "rel",
+          "textKo": "rel",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 지정자와 키워드 혼동] rel은 프림 지정자가 아니라 릴레이션십 프로퍼티를 선언하는 키워드입니다."
         }
       ],
-      "answer": "C",
-      "explanationKo": "희소 오버라이드 레이어는 over 스펙으로 구성됩니다.",
+      "answer": "A",
+      "explanationKo": "정답: A. over가 정의 없이 오피니언만 더합니다.\n\n왜 그런가요?\n프림 지정자는 def(정의), over(덧씌우기), class(클래스) 세 가지입니다. 레이아웃 팀이 로봇 위치만 바꿀 때 over \"Robot_01\" { 위치 }처럼 필요한 값만 적습니다.\n\n기억 팁: over = 위에 덧씌운다.\n\n다시 볼 곳: 레슨 「비파괴 협업」 본문 2번째 문단",
       "sourceIds": [
         "R14"
       ],
-      "tags": [],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
       "review": {
         "status": "doc-verified",
         "methods": [
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
@@ -5132,45 +5214,48 @@
         {
           "id": "A",
           "text": "Move layout.usda to the end of the sublayer list so it is written last",
-          "textKo": "layout.usda가 마지막에 기록되도록 서브레이어 목록의 맨 끝으로 옮긴다",
+          "textKo": "layout.usda가 마지막에 기록되도록 서브레이어 목록 맨 끝으로 옮긴다",
           "correct": false,
-          "explanationKo": "서브레이어 순서는 강도를 바꿀 뿐 편집이 기록되는 레이어를 바꾸지 않습니다."
+          "explanationKo": "[오답 · 함정: 순서 = 기록 위치] 서브레이어 순서는 강도만 바꿉니다. 어느 레이어에 기록할지는 정하지 않습니다."
         },
         {
           "id": "B",
-          "text": "Rename layout.usda to root.usda so the stage treats it as the root",
-          "textKo": "스테이지가 루트로 취급하도록 layout.usda 파일 이름을 root.usda로 바꾼다",
-          "correct": false,
-          "explanationKo": "파일 이름은 루트 여부를 정하지 않습니다. 기록 위치는 편집 대상이 정합니다."
+          "text": "Set the stage's edit target to layout.usda first",
+          "textKo": "먼저 스테이지의 편집 대상을 layout.usda로 설정한다",
+          "correct": true,
+          "explanationKo": "[정답] stage.SetEditTarget(layer)로 편집 대상을 정하면 이후 작성하는 오피니언이 그 레이어에 기록됩니다. 기본 편집 대상은 루트 레이어입니다."
         },
         {
           "id": "C",
-          "text": "Call stage.Flatten()",
-          "textKo": "stage.Flatten()을 호출한다",
+          "text": "Rename layout.usda to root.usda so the stage treats it as root",
+          "textKo": "스테이지가 루트로 여기도록 layout.usda 이름을 root.usda로 바꾼다",
           "correct": false,
-          "explanationKo": "Flatten은 편집 위치 지정 기능이 아닙니다."
+          "explanationKo": "[오답 · 함정: 파일 이름이 역할을 정한다] 루트 레이어는 처음 연 파일이지 이름으로 정해지지 않습니다."
         },
         {
           "id": "D",
-          "text": "Set the edit target to layout.usda first",
-          "textKo": "먼저 편집 대상을 layout.usda로 설정한다",
-          "correct": true,
-          "explanationKo": "편집 대상을 지정하면 이후 작성되는 오피니언이 해당 레이어에 기록됩니다. 기본 편집 대상은 루트 레이어입니다."
+          "text": "Call stage.Flatten() before making the edits",
+          "textKo": "편집하기 전에 stage.Flatten()을 호출한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 합치면 원하는 곳에 써진다] Flatten은 새 레이어를 만들어 돌려줄 뿐입니다. 편집 위치를 지정하는 기능이 아닙니다."
         }
       ],
-      "answer": "D",
-      "explanationKo": "Edit target = 내 오피니언이 기록될 레이어.",
+      "answer": "B",
+      "explanationKo": "정답: B. 편집 대상(Edit Target)을 layout.usda로 설정합니다.\n\n왜 그런가요?\n편집 대상은 '지금 펜을 들고 있는 레이어'입니다. 이것을 잘못 두면 남의 레이어를 고치거나, 약한 레이어에 적어서 결과가 보이지 않는 문제가 생깁니다.\n\n기억 팁: Edit Target = 펜을 든 레이어.\n\n다시 볼 곳: 레슨 「비파괴 협업」 본문 3번째 문단",
       "sourceIds": [
         "R14"
       ],
-      "tags": [],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
       "review": {
         "status": "code-verified",
         "methods": [
           "usd-core-26.11-execution",
           "official-docs"
         ],
-        "reviewedOn": "2026-12-10"
+        "reviewedOn": "2026-12-11"
       }
     },
     {
