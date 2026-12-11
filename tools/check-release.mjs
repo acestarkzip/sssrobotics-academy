@@ -18,3 +18,12 @@ for(let i=0;i<100;i++){const a=sample(Q);assert.equal(a.length,55);assert.equal(
 const m=json('manifest.json');assert.equal(m.name,'S급로봇연구소');assert.equal(m.short_name,'S급로봇연구소');for(const p of ['brand-logo-192.webp','brand-logo-500.png','brand-icon-512.svg','brand-maskable-512.svg','brand-apple-touch.png','brand-favicon.ico','brand-favicon-64.png'])assert(existsSync(p),p);for(const i of m.icons)assert(existsSync(i.src),i.src);assert(m.icons.some(i=>i.purpose==='maskable'&&i.sizes==='512x512'));assert.equal(read('CNAME').trim(),'academy.sssrobotics.com');
 for(const k of ['text','textKo']){const n=Q.filter(q=>{const a=q.options.find(o=>o.id===q.answer);return q.options.every(o=>a[k].length>=o[k].length)}).length;console.log(k+' longest including ties: '+n+'/200 (informational)')}
 console.log('PASS: content references, translations, JavaScript syntax, 100 mock samples, PWA assets and CNAME');
+
+const V=json('content/associate-v2/questions.json').questions,VL=json('content/associate-v2/lessons.json').lessons,E=json('content/associate-v2/questions.mock.json').questions,SETS=json('content/associate-v2/mock-sets.json').sets;
+assert.equal(V.length,200);assert.equal(E.length,110);assert.equal(VL.length,30);
+assert.equal(new Set([...V,...E].map(q=>q.id)).size,310);
+for(const q of [...V,...E]){assert(q.sourceIds.length&&q.sourceIds.every(id=>si.has(id)));assert(q.lessonIds.length&&q.lessonIds.every(id=>li.has(id)));assert(q.options.every(o=>nonempty(o.text)&&nonempty(o.textKo)&&nonempty(o.explanationKo)));assert(nonempty(q.stem)&&nonempty(q.stemKo)&&nonempty(q.explanationKo));assert.equal(q.options.filter(o=>o.correct===true).length,1);assert(q.options.some(o=>o.id===q.answer&&o.correct===true))}
+for(const l of VL){assert(li.has(l.id));assert(l.sourceIds.every(id=>si.has(id)));assert(l.questionIds.every(id=>qi.has(id)))}
+for(let i=0;i<100;i++){const a=sample(V);assert.equal(a.length,55);assert.equal(new Set(a.map(q=>q.id)).size,55);for(const [d,n] of Object.entries({D1:15,D2:14,D3:13,D4:13}))assert.equal(a.filter(q=>q.domainId===d).length,n);for(const [d,n] of Object.entries({Beginner:17,Intermediate:27,Advanced:11}))assert.equal(a.filter(q=>q.difficulty===d).length,n)}
+assert.equal(new Set(SETS.flatMap(x=>x.questionIds)).size,110);for(const x of SETS){assert.equal(x.questionIds.length,55);assert(x.questionIds.every(id=>E.some(q=>q.id===id)));assert.equal(x.durationMinutes,60)}
+console.log('PASS: v2 source/lesson references and translations; 100 v2 random mock samples; dedicated exam separation');
