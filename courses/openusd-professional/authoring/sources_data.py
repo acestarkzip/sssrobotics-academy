@@ -36,3 +36,43 @@ SOURCES = [
  ("PSRC-API-MATERIAL", "UsdShadeMaterial Class Reference", API + "class_usd_shade_material.html", "Pixar / OpenUSD", "api-reference"),
  ("PSRC-UG-RENDERING", "User Guide: Rendering with USD", "https://openusd.org/release/user_guides/render_user_guide.html", "Pixar / OpenUSD", "user-guide"),
 ]
+
+# ---- batch 2 (PM03-PM05), opened 2026-12-11 ----
+CA = LO + "creating-composition-arcs/"
+AMI = LO + "asset-modularity-instancing/"
+AS = LO + "asset-structure/"
+SOURCES += [
+ ("PSRC-LO-LIVERPS", "Learn OpenUSD - What Is LIVERPS?", CA + "strength-ordering/what-is-liverps.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-LIVERPS-TRACE", "Learn OpenUSD - Tracing Through LIVERPS", CA + "strength-ordering/tracing-through-liverps.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-SUBLAYERS", "Learn OpenUSD - What Are Sublayers?", CA + "sublayers/what-are-sublayers.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-REFERENCES", "Learn OpenUSD - What Are References?", CA + "references-payloads/what-are-references.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-PAYLOADS", "Learn OpenUSD - What Are Payloads?", CA + "references-payloads/what-are-payloads.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-VARIANTS", "Learn OpenUSD - What Are Variant Sets?", CA + "variant-sets/what-are-variant-sets.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-INHERITS", "Learn OpenUSD - What Is Inherits?", CA + "inherits-specializes/what-is-inherits.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-SPECIALIZES", "Learn OpenUSD - What Is Specializes?", CA + "inherits-specializes/what-is-specializes.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-TIMECODES", "Learn OpenUSD - Time Codes and Time Samples", LO + "stage-setting/timecodes-timesamples.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-INSTANCING", "Learn OpenUSD - What Is Instancing?", AMI + "what-is-instancing.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-SG-INSTANCING", "Learn OpenUSD - Introduction to Scenegraph Instancing", AMI + "authoring-scenegraph-instancing/scenegraph-instancing-intro.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-SG-REFINE", "Learn OpenUSD - Introduction to Scenegraph Instance Refinement", AMI + "refining-scenegraph-instances/scenegraph-instance-refinement.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-SG-DEINSTANCE", "Learn OpenUSD - Deinstancing Refinement", AMI + "refining-scenegraph-instances/scenegraph-deinstance-refinement.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-SG-VARIANT", "Learn OpenUSD - Refinement Using Variant Sets", AMI + "refining-scenegraph-instances/scenegraph-variant-set-refinement.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-SG-HIER", "Learn OpenUSD - Hierarchical Refinement", AMI + "refining-scenegraph-instances/scenegraph-hierarchical-refinement.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-SG-BROADCAST", "Learn OpenUSD - Broadcasted Refinement", AMI + "refining-scenegraph-instances/scenegraph-broadcasted-refinement.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-PI-INTRO", "Learn OpenUSD - Introduction to Point Instancing", AMI + "authoring-point-instancing/point-instancing-intro.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-PI-REFINE", "Learn OpenUSD - Refining Point Instances", AMI + "refining-point-instances.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-INSTANCING-FAQ", "Learn OpenUSD - Instancing FAQ", AMI + "instancing-faq.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-ASSET-WHY", "Learn OpenUSD - Why Is an Asset Structure Necessary?", AS + "asset-structure-principles/why-necessary.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-ASSET-IFACE", "Learn OpenUSD - What Is an Asset Interface?", AS + "asset-structure-principles/asset-interface-pt1.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-WORKSTREAMS", "Learn OpenUSD - Modeling Workstreams With Layer Stacks", AS + "workstreams/modeling-workstreams.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-PARAM", "Learn OpenUSD - What Is Asset Parameterization?", AS + "asset-parameterization/what-is-asset-parameterization.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-REFPAYLOAD", "Learn OpenUSD - What Is Reference/Payload Pattern?", AS + "reference-payload-pattern/what-is-ref-payload-pattern.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-LO-KINDS", "Learn OpenUSD - What Are Model Kinds?", AS + "model-hierarchy/what-are-model-kinds.html", "NVIDIA", "learn-openusd"),
+ ("PSRC-GLOSSARY", "USD Terms and Concepts (Glossary)", "https://openusd.org/release/glossary.html", "Pixar / OpenUSD", "glossary"),
+ ("PSRC-API-POINTINSTANCER", "UsdGeomPointInstancer Class Reference", API + "class_usd_geom_point_instancer.html", "Pixar / OpenUSD", "api-reference"),
+ ("PSRC-API-COMPQUERY", "UsdPrimCompositionQuery Class Reference", API + "class_usd_prim_composition_query.html", "Pixar / OpenUSD", "api-reference"),
+ ("PSRC-API-LAYEROFFSET", "SdfLayerOffset Class Reference", API + "class_sdf_layer_offset.html", "Pixar / OpenUSD", "api-reference"),
+ ("PSRC-API-VARIANTSET", "UsdVariantSet Class Reference", API + "class_usd_variant_set.html", "Pixar / OpenUSD", "api-reference"),
+ ("PSRC-API-REFERENCES", "UsdReferences Class Reference", API + "class_usd_references.html", "Pixar / OpenUSD", "api-reference"),
+ ("PSRC-SPEC-USDZ", "Usdz File Format Specification", "https://openusd.org/release/spec_usdz.html", "Pixar / OpenUSD", "specification"),
+]
+VERIFIED_AT_BATCH2 = "2026-12-11"
