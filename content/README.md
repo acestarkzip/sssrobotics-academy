@@ -10,7 +10,7 @@ Course content for the first Academy track: preparation for the **NVIDIA-Certifi
 | `lessons.json` | 30 lessons (one per official objective): English concepts, Korean explanations, key terms, 53 code examples, robotics use cases, common mistakes, Korean key-point summaries, confusing-term comparisons, exam phrases |
 | `questions.json` | 200 original multiple-choice questions (English + Korean translation `stemKo` / `options[].textKo`) with a Korean explanation for the answer **and for every option**, plus a per-question `review` record |
 | `sources.json` | 49 official reference URLs (NVIDIA exam page, Learn OpenUSD, openusd.org, AOUSD) |
-| `glossary.json` | 112 exam terms: English term, standard Korean form, definition, spellings to avoid, linked lessons/sources |
+| `glossary.json` | 144 exam terms (schema 1.1.0): English term, standard Korean form, definition, spellings to avoid, linked lessons/sources, plus optional detail, practice use case, exam phrases and comparisons |
 | `CONTENT_REVIEW.md` | Quality review report (round 2): changed questions with before/after, verification methods, limitations |
 | `tools/validate_content.py` | Data integrity + Korean coverage validator (standard library only) |
 | `tools/run_code_examples.py` | Runs every Python example and parses every USDA example (needs `usd-core`) |
@@ -106,6 +106,15 @@ Options are already shuffled (answer letters are balanced). If the app shuffles 
 ### `glossary.json`
 
 `{ policyKo, terms: [{ id: "G-001", term, ko, displayKo, definitionKo, avoidKo[], domainIds, lessonIds, sourceIds }] }`. `displayKo` is the "한국어(English)" form used on first mention. `avoidKo` lists spellings the validator rejects in Korean text.
+
+Schema 1.1.0 (2026-12-11) adds **optional** fields; every 1.0.0 field and ID is unchanged, so existing readers keep working:
+
+- `detailKo`: a longer beginner explanation.
+- `useCaseKo`: a practice or robotics example.
+- `examPhrases[]`: `{ en, ko }` exam-style English phrases with Korean meaning.
+- `compareWith[]`: `{ term, differenceKo }` — a commonly confused term and how it differs (`term` is display text, not an ID).
+
+Terms `G-113`…`G-144` were added in 1.1.0. Source: `/mnt/project-files/associate-improvement-build/glossary_ext.py` (do not hand-edit). A readable preview is in `content/improvement/glossary/GLOSSARY_PREVIEW.md`.
 
 ### `sources.json`
 

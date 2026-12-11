@@ -7,7 +7,7 @@
 
 - 아래의 모든 ```python 블록과 ```usda 블록은 `usd-core` 26.11 (PyPI 패키지, Python 3)에서 **직접 실행 또는 파싱해 통과**했습니다. 검증 명령은 `python3 resources/openusd/tools/check_resources.py`입니다.
 - 각 Python 블록은 **독립 실행형**입니다. 빈 임시 폴더에서 처음부터 끝까지 실행되며, 앞 블록의 결과에 의존하지 않습니다. 블록 안의 `assert` 문이 설명과 실제 동작이 같은지 확인합니다. 설명과 다르게 동작하면 검증 스크립트가 실패합니다.
-- ```shell 블록(예: `usdview`, `usdcat`)은 **실행하지 않았습니다**. PyPI의 `usd-core` 패키지에는 명령줄 도구와 usdview가 포함되어 있지 않기 때문입니다. 실행하지 못한 항목은 [8. 검증 결과와 실행하지 못한 항목](#8-검증-결과와-실행하지-못한-항목)에 모아 두었습니다.
+- ```shell 블록(예: `usdview`, `usdcat`)은 **실행하지 않았습니다**. PyPI의 `usd-core` 패키지에는 명령줄 도구와 usdview가 포함되어 있지 않기 때문입니다. 실행하지 못한 항목은 [9. 검증 결과와 실행하지 못한 항목](#9-검증-결과와-실행하지-못한-항목)에 모아 두었습니다.
 
 | 절 | 주제 | 관련 레슨 | 함께 풀 문제 (예) |
 |---|---|---|---|
@@ -19,6 +19,7 @@
 | 5 | Variant Set | `L-D2-06`, `L-D4-04` | Q-D2-043, Q-D2-044, Q-D4-021 |
 | 6 | Python API와 USDA 예제 정리 | `L-D1-03`, `L-D1-05` | Q-D1-033, Q-D1-037 |
 | 7 | 로보틱스 적용 사례 | `L-D1-04`, `L-D3-05`, `L-D3-07` | Q-D1-030, Q-D3-028, Q-D3-040 |
+| 8 | 심화 실습: 강도 비교, 문제 해결, 평탄화, 납품 점검, 컨베이어 셀, 디지털 트윈 레이어 | 8절 표 참고 | 8절 표 참고 |
 
 ---
 
@@ -884,9 +885,403 @@ assert len(issues) == 3
 
 ---
 
-## 8. 검증 결과와 실행하지 못한 항목
+## 8. 심화 실습 (2026-12-11 보강)
 
-검증 환경: Linux, Python 3, `usd-core` 26.11 (PyPI), 2026-12-10. 검증 명령:
+1~7절을 마친 뒤 진행합니다. 모든 블록은 1~7절과 같은 방식으로 `usd-core` 26.11에서 실행해 `assert`까지 통과했습니다(빈 임시 폴더에서 독립 실행). 마지막 8-7절의 셸 명령만 **실행하지 않았습니다**.
+
+| 절 | 주제 | 관련 레슨 | 함께 풀 문제 (예) |
+|---|---|---|---|
+| 8-1 | Inherits와 Specializes의 강도 차이 | `L-D2-03` | Q-D2-015, Q-D2-021 |
+| 8-2 | 문제 해결: 값과 프림이 왜 이렇게 보이나 | `L-D2-05`, `L-D2-07` | Q-D2-049, Q-D2-051, Q-D2-052 |
+| 8-3 | Flatten, FlattenLayerStack, Export 비교 | `L-D2-06`, `L-D4-04` | Q-D4-024 |
+| 8-4 | 납품 전 의존성 점검과 USDZ 패키징 | `L-D1-03`, `L-D3-06` | Q-D1-019, Q-D1-023 |
+| 8-5 | 로보틱스: 컨베이어 셀(시간, 물리, 센서, 컬렉션) | `L-D1-04`, `L-D1-06` | Q-D1-025, Q-D1-040 |
+| 8-6 | 디지털 트윈 팀 레이어: 편집 대상, 뮤트, 세션 레이어 | `L-D3-01`, `L-D2-05` | Q-D1-005, Q-D3-004 |
+
+### 8-1. Inherits와 Specializes: 같은 클래스, 다른 강도
+
+LIVERPS에서 인헤릿(I)은 레퍼런스(R)보다 강하고, 스페셜라이즈(S)는 가장 약합니다. 그래서 같은 값을 클래스에 적어도 결과가 달라집니다. 스페셜라이즈는 "다른 곳에 값이 없을 때만 쓰는 기본값"에 맞습니다.
+
+```python
+from pxr import Usd, Sdf
+
+stage = Usd.Stage.CreateInMemory()
+# 공통 클래스 두 개: 인헤릿용과 스페셜라이즈용
+base_i = stage.CreateClassPrim("/_MountInherit")
+base_i.CreateAttribute("sss:tiltDeg", Sdf.ValueTypeNames.Double).Set(15.0)
+base_s = stage.CreateClassPrim("/_MountSpecialize")
+base_s.CreateAttribute("sss:tiltDeg", Sdf.ValueTypeNames.Double).Set(15.0)
+
+# 레퍼런스로 들어오는 에셋 값 = 30
+asset = Sdf.Layer.CreateAnonymous("mount.usda")
+asset.ImportFromString('''#usda 1.0
+(defaultPrim = "Mount")
+def Xform "Mount"
+{
+    double sss:tiltDeg = 30
+}
+''')
+
+a = stage.DefinePrim("/Robot_A/Mount")
+a.GetReferences().AddReference(asset.identifier)
+a.GetInherits().AddInherit("/_MountInherit")
+b = stage.DefinePrim("/Robot_B/Mount")
+b.GetReferences().AddReference(asset.identifier)
+b.GetSpecializes().AddSpecialize("/_MountSpecialize")
+
+# 인헤릿(I)은 레퍼런스(R)보다 강함 -> 15
+assert a.GetAttribute("sss:tiltDeg").Get() == 15.0
+# 스페셜라이즈(S)는 레퍼런스(R)보다 약함 -> 에셋 값 30이 이김
+assert b.GetAttribute("sss:tiltDeg").Get() == 30.0
+
+# 레퍼런스에 값이 없는 프림에서는 스페셜라이즈 값이 '기본값'처럼 쓰임
+c = stage.DefinePrim("/Robot_C/Mount")
+c.GetSpecializes().AddSpecialize("/_MountSpecialize")
+assert c.GetAttribute("sss:tiltDeg").Get() == 15.0
+# 로컬 오피니언은 둘 다 이김
+c.GetAttribute("sss:tiltDeg").Set(5.0)
+assert c.GetAttribute("sss:tiltDeg").Get() == 5.0
+print("inherits vs specializes checks passed")
+```
+
+### 8-2. 문제 해결: 값과 프림이 왜 이렇게 보이나
+
+현장에서 가장 많이 묻는 질문 네 가지를 코드로 확인합니다. ① 이 값은 어느 레이어에서 왔나(프로퍼티 스택), ② 프림이 왜 순회에 안 보이나(active), ③ 오버라이드가 왜 적용되지 않았나(경로 오타), ④ 이 프림에 어떤 컴포지션 아크가 있나(컴포지션 쿼리).
+
+```python
+from pxr import Usd, Sdf, Pcp
+
+# 두 레이어: 약한 layout, 강한 safety
+layout = Sdf.Layer.CreateAnonymous("layout.usda")
+layout.ImportFromString('''#usda 1.0
+def Xform "Cell"
+{
+    def Xform "Robot_01"
+    {
+        double sss:maxSpeed = 1.5
+    }
+    def Xform "Robot_03" (
+        active = false
+    )
+    {
+    }
+    def Xform "Robot_04"
+    {
+    }
+}
+''')
+safety = Sdf.Layer.CreateAnonymous("safety.usda")
+safety.ImportFromString('''#usda 1.0
+over "Cell"
+{
+    over "Robot_01"
+    {
+        double sss:maxSpeed = 0.25
+    }
+    over "Robot_4"
+    {
+        double sss:maxSpeed = 0.1
+    }
+}
+''')
+root = Sdf.Layer.CreateAnonymous("shot.usda")
+root.subLayerPaths = [safety.identifier, layout.identifier]  # 앞쪽이 더 강함
+stage = Usd.Stage.Open(root)
+
+# 질문 1. Robot_01의 속도는 왜 0.25인가? -> 프로퍼티 스택을 강한 순으로 본다
+attr = stage.GetAttributeAtPath("/Cell/Robot_01.sss:maxSpeed")
+assert attr.Get() == 0.25
+stack = [(spec.layer.identifier, spec.default) for spec in attr.GetPropertyStack()]
+assert stack[0] == (safety.identifier, 0.25) and stack[1] == (layout.identifier, 1.5)
+info = attr.GetResolveInfo()
+assert info.GetSource() == Usd.ResolveInfoSourceDefault   # 기본값에서 해석됨
+
+# 질문 2. Robot_03이 Traverse에 안 보이는 이유는? -> active = false
+names = [p.GetName() for p in stage.Traverse()]
+assert "Robot_03" not in names
+r3 = stage.GetPrimAtPath("/Cell/Robot_03")
+assert r3.IsValid() and not r3.IsActive()      # 프림은 남아 있고 비활성일 뿐
+
+# 질문 3. Robot_04에 0.1이 안 들어간 이유는? -> over 이름 오타(Robot_4)
+assert not stage.GetPrimAtPath("/Cell/Robot_04").GetAttribute("sss:maxSpeed").HasAuthoredValue()
+typo = stage.GetPrimAtPath("/Cell/Robot_4")
+assert typo.IsValid() and not typo.IsDefined()  # 정의되지 않은 over 프림이 생김
+assert "Robot_4" not in names                    # 기본 Traverse에도 안 보임
+
+# 질문 4. Robot_01에 어떤 컴포지션 아크가 있나? -> 컴포지션 쿼리
+arcs = Usd.PrimCompositionQuery(stage.GetPrimAtPath("/Cell/Robot_01")).GetCompositionArcs()
+# 서브레이어는 별도 아크가 아니라 루트 레이어 스택의 일부 -> 루트 아크 하나만 보임
+assert len(arcs) == 1 and arcs[0].GetArcType() == Pcp.ArcTypeRoot
+print("debugging checks passed")
+```
+
+포인트: 오타가 난 `over`는 오류를 내지 않고 **정의되지 않은 프림**을 조용히 만듭니다. 값이 안 바뀌면 경로 철자부터 확인하세요.
+
+### 8-3. Flatten, FlattenLayerStack, Export: 무엇이 남고 무엇이 사라지나
+
+```python
+from pxr import Usd, Sdf, UsdUtils
+
+asset = Sdf.Layer.CreateNew("gripper.usda")
+asset.ImportFromString('''#usda 1.0
+(
+    defaultPrim = "Gripper"
+)
+def Xform "Gripper" (
+    variantSets = "type"
+    variants = {
+        string type = "two_finger"
+    }
+)
+{
+    variantSet "type" = {
+        "two_finger" {
+            double sss:fingerCount = 2
+        }
+        "suction" {
+            double sss:fingerCount = 0
+        }
+    }
+}
+''')
+asset.Save()
+team = Sdf.Layer.CreateNew("sim_team.usda")
+team.ImportFromString('''#usda 1.0
+over "Cell"
+{
+    over "Gripper_01"
+    {
+        double sss:gripForceN = 40
+    }
+}
+''')
+team.Save()
+shot = Sdf.Layer.CreateNew("shot.usda")
+shot.ImportFromString('''#usda 1.0
+(
+    subLayers = [@./sim_team.usda@]
+)
+def Xform "Cell"
+{
+    def "Gripper_01" (
+        references = @./gripper.usda@
+    )
+    {
+    }
+}
+''')
+shot.Save()
+stage = Usd.Stage.Open("shot.usda")
+
+# (1) Flatten: 모든 합성을 굽는다 -> 서브레이어·레퍼런스·배리언트 세트가 사라짐
+flat = stage.Flatten()
+g = flat.GetPrimAtPath("/Cell/Gripper_01")
+assert not flat.subLayerPaths
+assert not g.referenceList.GetAddedOrExplicitItems()
+assert not g.variantSets                                   # 선택된 값만 남음
+assert g.properties["sss:fingerCount"].default == 2
+assert g.properties["sss:gripForceN"].default == 40
+
+# (2) FlattenLayerStack: 서브레이어만 합치고 레퍼런스(와 그 안의 배리언트)는 유지
+fls = UsdUtils.FlattenLayerStack(stage)
+g2 = fls.GetPrimAtPath("/Cell/Gripper_01")
+assert not fls.subLayerPaths
+assert g2.referenceList.GetAddedOrExplicitItems()           # 레퍼런스가 남아 있음
+assert g2.properties["sss:gripForceN"].default == 40      # 서브레이어 값은 합쳐짐
+
+# (3) Export(): 루트 레이어만 저장. 서브레이어 목록은 남고 값은 합치지 않음
+stage.GetRootLayer().Export("shot_copy.usda")
+copy = Sdf.Layer.FindOrOpen("shot_copy.usda")
+assert copy.subLayerPaths == ["./sim_team.usda"]
+print("flatten checks passed")
+```
+
+| 방법 | 서브레이어 | 레퍼런스 | 배리언트 세트 | 언제 쓰나 |
+|---|---|---|---|---|
+| `stage.Flatten()` | 합쳐짐 | 사라짐(내용이 복사됨) | 선택된 값만 남음 | 구조가 필요 없는 최종 납품 |
+| `UsdUtils.FlattenLayerStack()` | 합쳐짐 | 유지 | 유지 | 팀 레이어만 한 파일로 정리 |
+| `layer.Export()` | 목록 그대로 | 유지 | 유지 | 레이어 하나를 다른 이름·포맷으로 저장 |
+
+### 8-4. 납품 전 의존성 점검과 USDZ 패키징
+
+`UsdUtils.ComputeAllDependencies`로 빠진 파일을 먼저 찾고, `UsdUtils.CreateNewUsdzPackage`(명령줄 `usdzip`과 같은 일)로 묶습니다. USDZ는 압축하지 않은 zip이고 첫 파일이 기본 레이어입니다(`R33`).
+
+```python
+import os, zipfile
+from pxr import Usd, Sdf, UsdUtils
+
+os.makedirs("textures", exist_ok=True)
+with open("textures/rubber.png", "wb") as f:
+    f.write(b"\x89PNG\r\n\x1a\n")          # 실습용 자리 표시 파일(실제 이미지 아님)
+
+layer = Sdf.Layer.CreateNew("gripper.usda")
+layer.ImportFromString('''#usda 1.0
+(
+    defaultPrim = "Gripper"
+)
+def Xform "Gripper"
+{
+    asset sss:padTexture = @./textures/rubber.png@
+    asset sss:logoTexture = @./textures/logo.png@
+}
+''')
+layer.Save()
+
+# (1) 납품 전 의존성 점검: 해석하지 못한 경로를 찾는다
+layers, assets, unresolved = UsdUtils.ComputeAllDependencies("gripper.usda")
+assert len(layers) == 1
+assert any(p.endswith("rubber.png") for p in assets)
+assert any(p.endswith("logo.png") for p in unresolved)   # 없는 파일이 잡힘
+
+# (2) 없는 경로를 고친 뒤 다시 점검
+layer.GetPrimAtPath("/Gripper").properties["sss:logoTexture"].default = Sdf.AssetPath("./textures/rubber.png")
+layer.Save()
+layers, assets, unresolved = UsdUtils.ComputeAllDependencies("gripper.usda")
+assert unresolved == []
+
+# (3) USDZ로 묶기 (usdzip 명령과 같은 일을 하는 Python API)
+assert UsdUtils.CreateNewUsdzPackage(Sdf.AssetPath("gripper.usda"), "gripper.usdz")
+with zipfile.ZipFile("gripper.usdz") as z:
+    infos = z.infolist()
+    assert infos[0].filename.endswith(".usdc") or infos[0].filename.endswith(".usda")  # 첫 파일 = 기본 레이어(여기서는 gripper.usda)
+    assert all(i.compress_type == zipfile.ZIP_STORED for i in infos)                 # 압축하지 않음
+    assert any(i.filename.endswith("rubber.png") for i in infos)                     # 텍스처 포함
+
+# (4) 패키지 안 기본 레이어를 그대로 연다
+stage = Usd.Stage.Open("gripper.usdz")
+assert stage.GetDefaultPrim().GetName() == "Gripper"
+print("delivery checks passed:", [i.filename for i in infos])
+```
+
+### 8-5. 로보틱스: 컨베이어 셀
+
+상자가 컨베이어를 따라 3초 동안 1.5 m 움직이고, 위에서 카메라가 내려다보는 셀입니다. 시간(timeCodesPerSecond), 물리 기술(RigidBodyAPI, CollisionAPI, MassAPI), 센서(Camera), 표시 용도(purpose), 시간에 따른 보이기(visibility), 컬렉션을 한 번에 연습합니다.
+
+```python
+from pxr import Usd, UsdGeom, UsdPhysics, Sdf, Gf
+
+stage = Usd.Stage.CreateNew("conveyor_cell.usda")
+UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.z)
+UsdGeom.SetStageMetersPerUnit(stage, 1.0)          # 1 단위 = 1 m
+stage.SetTimeCodesPerSecond(30)
+stage.SetStartTimeCode(0)
+stage.SetEndTimeCode(90)                            # 3초
+
+world = UsdGeom.Xform.Define(stage, "/Cell")
+stage.SetDefaultPrim(world.GetPrim())
+
+# (1) 컨베이어 위 상자: 3초 동안 x 0 m -> 1.5 m 이동 (타임 샘플)
+box = UsdGeom.Cube.Define(stage, "/Cell/Box")
+box.GetSizeAttr().Set(0.3)
+move = box.AddTranslateOp()
+move.Set(Gf.Vec3d(0, 0, 0.15), 0)
+move.Set(Gf.Vec3d(1.5, 0, 0.15), 90)
+assert move.Get(45) == Gf.Vec3d(0.75, 0, 0.15)     # 1.5초 = 타임코드 45, 선형 보간
+assert 45 / stage.GetTimeCodesPerSecond() == 1.5
+
+# (2) 강체와 질량: 물리 '기술'만 하고 계산은 시뮬레이터가 함
+UsdPhysics.RigidBodyAPI.Apply(box.GetPrim())
+UsdPhysics.CollisionAPI.Apply(box.GetPrim())
+UsdPhysics.MassAPI.Apply(box.GetPrim()).CreateMassAttr(2.0)    # kg
+assert "PhysicsMassAPI" in box.GetPrim().GetAppliedSchemas()
+
+# (3) 카메라 센서: 초점 거리와 클리핑 범위를 기술
+cam = UsdGeom.Camera.Define(stage, "/Cell/Sensors/TopCamera")
+cam.GetFocalLengthAttr().Set(18.0)
+cam.GetClippingRangeAttr().Set(Gf.Vec2f(0.05, 10.0))
+cam.AddTranslateOp().Set(Gf.Vec3d(0.75, 0, 2.0))
+
+# (4) 센서 시야 표시용 도형은 guide 용도: 최종 렌더에서 빠지도록
+frustum = UsdGeom.Cone.Define(stage, "/Cell/Sensors/TopCamera/FovGuide")
+frustum.GetPurposeAttr().Set(UsdGeom.Tokens.guide)
+
+# (5) 상자가 1초 뒤에 나타나도록 visibility를 시간에 따라 바꿈
+vis = box.GetVisibilityAttr()
+vis.Set(UsdGeom.Tokens.invisible, 0)
+vis.Set(UsdGeom.Tokens.inherited, 30)
+assert vis.Get(10) == UsdGeom.Tokens.invisible       # token은 보간하지 않고 이전 값 유지
+assert vis.Get(40) == UsdGeom.Tokens.inherited
+
+# (6) 센서 묶음을 이름 붙은 컬렉션으로 정의
+sensors = Usd.CollectionAPI.Apply(world.GetPrim(), "sensors")
+sensors.CreateIncludesRel().AddTarget("/Cell/Sensors")
+assert sensors.ComputeMembershipQuery().IsPathIncluded("/Cell/Sensors/TopCamera")
+
+stage.GetRootLayer().Save()
+text = stage.GetRootLayer().ExportToString()
+assert 'uniform token purpose = "guide"' in text
+assert "timeCodesPerSecond = 30" in text
+print("robot cell checks passed")
+```
+
+포인트: USD 파일은 질량과 충돌체를 **기술**할 뿐입니다. 상자가 실제로 떨어지거나 미끄러지는 계산은 시뮬레이터(예: Isaac Sim)가 합니다. 이 실습에서는 시뮬레이션을 실행하지 않았습니다.
+
+### 8-6. 디지털 트윈 팀 레이어: 편집 대상, 뮤트, 세션 레이어
+
+```python
+from pxr import Usd, Sdf
+
+# 디지털 트윈 셀: 팀마다 레이어 하나, shot.usda가 모두 모음
+for name, body in [
+    ("layout.usda", 'def Xform "Cell"\n{\n    def Xform "Robot_01"\n    {\n        double sss:maxSpeed = 1.5\n    }\n}\n'),
+    ("sim.usda", 'over "Cell"\n{\n    over "Robot_01"\n    {\n        double sss:gripForceN = 40\n    }\n}\n'),
+    ("safety.usda", 'over "Cell"\n{\n    over "Robot_01"\n    {\n        double sss:maxSpeed = 0.25\n    }\n}\n'),
+]:
+    layer = Sdf.Layer.CreateNew(name)
+    layer.ImportFromString("#usda 1.0\n" + body)
+    layer.Save()
+
+shot = Sdf.Layer.CreateNew("shot.usda")
+shot.subLayerPaths = ["./safety.usda", "./sim.usda", "./layout.usda"]   # 안전 규칙이 가장 강함
+shot.Save()
+
+stage = Usd.Stage.Open("shot.usda")
+speed = stage.GetAttributeAtPath("/Cell/Robot_01.sss:maxSpeed")
+assert speed.Get() == 0.25
+
+# (1) 시뮬레이션 팀은 자기 레이어에만 씀 (편집 대상)
+sim = Sdf.Layer.FindOrOpen("sim.usda")
+stage.SetEditTarget(Usd.EditTarget(sim))
+stage.GetPrimAtPath("/Cell/Robot_01").GetAttribute("sss:gripForceN").Set(45.0)
+assert sim.GetAttributeAtPath("/Cell/Robot_01.sss:gripForceN").default == 45.0
+assert Sdf.Layer.FindOrOpen("layout.usda").GetAttributeAtPath("/Cell/Robot_01.sss:gripForceN") is None
+
+# (2) 안전 레이어를 잠시 빼고 보기: 뮤트(mute)는 파일을 지우지 않고 합성에서만 제외
+safety_id = Sdf.Layer.FindOrOpen("safety.usda").identifier
+stage.MuteLayer(safety_id)
+assert speed.Get() == 1.5
+stage.UnmuteLayer(safety_id)
+assert speed.Get() == 0.25
+
+# (3) 리뷰 중 임시 변경은 세션 레이어에: 가장 강하고, 파일로 저장되지 않음
+stage.SetEditTarget(Usd.EditTarget(stage.GetSessionLayer()))
+speed.Set(0.1)
+assert speed.Get() == 0.1
+stage.Save()                                          # 세션 레이어는 저장 대상이 아님
+again = Usd.Stage.Open("shot.usda")
+assert again.GetAttributeAtPath("/Cell/Robot_01.sss:maxSpeed").Get() == 0.25
+print("digital twin layer checks passed")
+```
+
+| 도구 | 하는 일 | 파일 변경 |
+|---|---|---|
+| 편집 대상(`SetEditTarget`) | 내가 쓰는 값이 어느 레이어에 들어갈지 정함 | 고른 레이어만 바뀜 |
+| 뮤트(`MuteLayer`) | 레이어를 잠시 합성에서 뺌 | 없음 |
+| 세션 레이어 | 가장 강한 임시 레이어 | 저장되지 않음 |
+
+### 8-7. 직접 확인할 명령 (⚠ 검증하지 않은 예제)
+
+아래 명령은 OpenUSD 전체 빌드나 NVIDIA 배포판에 들어 있는 명령줄 도구입니다. `usd-core`에는 포함되지 않아 **이 문서에서 실행하지 않았습니다.** 옵션과 출력 형식은 버전마다 다를 수 있으니 `--help`로 먼저 확인하세요.
+
+```shell
+usdchecker gripper.usdz          # 패키지 규칙 위반 검사
+usdzip --list gripper.usdz       # 패키지 안 파일 목록
+usdtree shot.usda                # 합성된 프림 계층 보기
+```
+
+## 9. 검증 결과와 실행하지 못한 항목
+
+검증 환경: Linux, Python 3, `usd-core` 26.11 (PyPI), 2026-12-10 (8절은 2026-12-11). 검증 명령:
 
 ```shell
 python3 -m pip install usd-core
@@ -904,7 +1299,7 @@ python3 resources/openusd/tools/check_resources.py
 | 항목 | 이유 |
 |---|---|
 | `usdview`로 씬 보기 | GUI 도구이며 `usd-core`에 포함되지 않음. 공식 설치 안내 `SRC-USDVIEW` 참고 |
-| `usdcat`, `usdtree`, `usdchecker`, `usdzip`, `usdresolve` 명령 | `usd-core`에 명령줄 도구가 포함되지 않음. 이 문서에서는 같은 일을 하는 Python API(`ExportToString`, `UsdUtils.CreateNewUsdzPackage` 등)로 대신 검증함 |
+| `usdcat`, `usdtree`, `usdchecker`, `usdzip`, `usdresolve` 명령 (8-7절 포함) | `usd-core`에 명령줄 도구가 포함되지 않음. 이 문서에서는 같은 일을 하는 Python API(`ExportToString`, `UsdUtils.CreateNewUsdzPackage` 등)로 대신 검증함 |
 | 7-1절 로봇 팔의 실제 물리 시뮬레이션 | USD는 기술만 담당하며 시뮬레이션 런타임(예: Isaac Sim)이 필요함. 런타임 동작은 실행하지 않음 |
 | Omniverse / Isaac Sim에서의 import 결과 | 애플리케이션과 버전별로 지원 범위가 다름 |
 | 0절의 `pip install` 셸 명령 | 셸 블록이라 스크립트가 실행하지 않음. 같은 환경에서 수동 설치 후 나머지 블록을 실행함 |

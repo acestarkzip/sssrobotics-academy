@@ -226,7 +226,150 @@
 
 ---
 
-## 5. 영어 시험 대비 연습 루틴
+## 5. 질문 유형별 분석 (아카데미 문항 475개 기준)
+
+아카데미 연습 문제 200개와 모의고사 275개의 영어 질문 문장을 유형별로 세어 본 결과입니다(2026-12-11, 자동 집계라 한 문항이 두 유형에 함께 잡힐 수 있습니다). **실제 시험의 유형 비율이 아니라** 우리 문항을 풀 때의 참고 자료입니다. 질문 문장 평균 길이는 연습 16단어, 모의고사 19단어였고 가장 긴 문장은 41단어였습니다.
+
+| 유형 | 알아보는 신호 | 연습 / 모의 | 푸는 순서 | 연습 문제 예 |
+|---|---|---|---|---|
+| 최적 선택형 | *best*, *most appropriate*, *fits* | 20 / 16 | ① 요구사항을 번호로 나눈다 ② 요구사항을 **모두** 만족하는 선택지만 남긴다 ③ 남은 것 중 가장 직접적인 것 | Q-D1-019, Q-D2-022 |
+| 코드 추적형 | 코드 블록, *print*, *Get()* | 8 / 23 (API 이름만 나오는 문항 포함 시 15 / 34) | ① 변수마다 현재 값을 적는다 ② 인자 하나(`Get()` vs `Get(0)`)까지 확인 ③ 출력 형식(None, 숫자, 경로)을 맞춘다 | Q-D1-016, Q-D2-031 |
+| 이유 설명형 | *Why*, *why not*, *Why will this not help?* | 10 / 14 | ① 질문 속 오해(전제)를 한 줄로 적는다 ② 그 오해를 **바로잡는** 이유를 고른다 | Q-D1-036, Q-D3-039 |
+| 부정형 | *NOT*, *EXCEPT*, *LEAST*, *cannot* | 11 / 10 | ① 부정어에 동그라미 ② 선택지마다 T/F ③ 질문이 원하는 쪽 고르기 (3장 참고) | Q-D1-005, Q-D2-020 |
+| 원인 진단형 | *most likely cause*, *Which cause should you check?* | 4 / 7 | ① 증상을 정확히 적는다(보이지 않음 vs 값이 다름) ② 그 증상을 **직접** 만드는 원인 | Q-D2-049, Q-D2-052 |
+| 결과 예측형 | *What happens ...?* | 5 / 7 | ① 바뀐 것과 안 바뀐 것을 나눈다 ② 강도 순서·로드 상태로 결과를 계산 | Q-D2-024, Q-D2-036 |
+| 첫 단계형 | *first*, *before* | 5 / 5 | 맞는 행동이 여러 개일 수 있음. **가장 먼저** 할 것(보통 확인·측정) | Q-D1-030, Q-D3-025 |
+| 값 해석형 | *Which value wins?*, *What is x?* | 7 / 3 | ① 오피니언을 강한 순으로 줄 세우기(LIVERPS) ② 시간 조건 확인(Default vs 숫자) | Q-D2-010, Q-D2-012 |
+| 결론형 | *What can you conclude?* | 2 / 0 | 주어진 증거가 허락하는 만큼만 말하는 선택지 | Q-D1-027, Q-D2-051 |
+
+**길이가 긴 시나리오 문제를 줄이는 법.** 문장마다 역할이 있습니다. 대부분 "상황 → 조건 → 질문"의 3문장입니다.
+
+> *A team needs: (1) one robot asset placed 30 times, (2) each robot can switch gripper type, (3) heavy CAD meshes load only on demand. Which combination fits?* (Q-D2-007)
+
+- 상황: A team needs ... (팀이 필요로 하는 것)
+- 조건: (1) 30번 배치 → 레퍼런스(+인스턴싱), (2) 그리퍼 전환 → 배리언트 세트, (3) 필요할 때만 로드 → 페이로드
+- 질문: Which combination fits? → 세 조건을 각각 만족하는 조합
+
+## 6. 혼동하기 쉬운 문법·연결 표현
+
+기술 단어보다 이런 작은 연결어가 문장의 뜻을 뒤집는 경우가 많습니다.
+
+| 표현 | 뜻 | 예문 | 한국어 해설 |
+|---|---|---|---|
+| whether | ~인지 아닌지 | Check *whether* the payload is loaded. | 페이로드가 로드되었는지 **확인**하라. 조건(if)이 아니라 확인 대상 |
+| rather than / instead of | ~대신에 | Use a reference *rather than* copying the file. | 파일을 복사하지 **말고** 레퍼런스를 써라. 뒤쪽이 **버리는** 선택 |
+| regardless of | ~와 관계없이 | The fallback applies *regardless of* time. | 시간과 **상관없이** 폴백이 적용된다 |
+| as long as | ~하는 한 | The path resolves *as long as* the folder moves together. | 폴더를 함께 옮기는 **한** 경로가 해석된다 = 조건 |
+| so that / in order to | ~하도록 / ~하기 위해 | Mark the prim instanceable *so that* copies share a prototype. | 뒤가 **목적**. 원인과 헷갈리지 않기 |
+| neither A nor B | A도 B도 아니다 | The value is *neither* authored *nor* inherited. | 둘 다 **없음**(이중 부정이 아님) |
+| either A or B | A 또는 B | Author it in *either* the session layer *or* a sublayer. | 둘 중 **하나** |
+| at most / at least | 최대 / 최소 | A prim has *at most* one active variant per set. | 세트마다 선택은 **많아야 하나** |
+| no more than | ~를 넘지 않는 | Keep each layer to *no more than* one team's edits. | 한 팀 이하. *no longer* (더 이상 ~않다)와 구분 |
+| no longer | 더 이상 ~않다 | The relationship target *no longer* resolves. | 예전엔 됐지만 **지금은 안 됨** → 무언가 바뀌었다는 신호 |
+| only after | ~한 뒤에야 | The values appear *only after* the payload is loaded. | 로드 **전에는 없다**는 뜻 |
+| unless otherwise authored | 따로 작성하지 않으면 | Y is up *unless otherwise authored*. | 기본값(폴백)을 설명하는 문장 |
+| the same ... as | ~와 같은 | Use *the same* camera prim *as* the customer. | 비교 대상이 *as* 뒤에 온다 |
+| each / every / all | 각각 / 모든 | *Each* robot can switch gripper type. | each = 하나하나 따로(개별 배리언트 선택 힌트) |
+
+### 6-1. 기술 문서에서 뜻이 좁아지는 일반 단어
+
+| 단어 | 일반 뜻 | 문항 속 뜻 | 예문 |
+|---|---|---|---|
+| contribute | 기여하다 | (레이어가) 값에 오피니언을 **제공하다** | Which layers can *contribute* opinions? |
+| participate | 참여하다 | (레이어가) 스테이지 합성에 **포함되다** | an override in a *participating* layer |
+| supply | 공급하다 | (레이어가) 이기는 오피니언을 **가지고 있다** | which layer *supplies* the winning opinion |
+| expose | 노출하다 | (에셋이) 배리언트 등을 **선택할 수 있게 내놓다** | The asset *exposes* a 'gripper' variant set. |
+| intake | 섭취 | 외부 에셋을 **받아들이는 검수 단계** | What should your *intake* process do? |
+| handoff | 넘겨주기 | 팀 간 **인계** | the best *handoff* practice |
+| mandate | 명령하다 | 규칙으로 **의무화하다** | Your team *mandates* two-phase export. |
+| claim | 주장하다 | 검증이 필요한 **주장** | before claiming the same benefit |
+| leaf | 나뭇잎 | 트리의 **말단**(더 쪼개지 않는 단위) | marked as a *leaf* model |
+| topology | 위상 | 메시의 **점·면 연결 구조** | changes the *topology* of a link mesh |
+
+## 7. 문장 구조 분석: 연습 문제 예문 10개
+
+아카데미 연습 문제의 실제 영어 문장을 구조로 나눠 읽습니다. 굵은 글씨가 정답을 결정하는 부분입니다.
+
+**예문 1** (Q-D1-004)
+> *A stage is opened from shot.usda. shot.usda sublayers layout.usda and lighting.usda, and its /Cell/Robot prim **references** robot.usda. Which layers can **contribute** opinions to /Cell/Robot?*
+
+- 구조: 수동태(is opened from) + 동사로 쓰인 sublayer, reference + 질문.
+- 해설: "sublayers"와 "references"는 여기서 **동사**입니다. "shot.usda가 두 레이어를 서브레이어로 두고, 로봇 프림이 robot.usda를 레퍼런스한다". contribute = 오피니언을 제공한다. 레이어 스택과 레퍼런스된 레이어 **모두**가 답에 들어갑니다.
+
+**예문 2** (Q-D1-012)
+> *A tool stores "/Robot/Looks/Rubber" in a **string attribute** named materialPath. When the robot asset is referenced at /Cell/Robot_01, what does materialPath contain?*
+
+- 구조: named ~ (~라는 이름의) 분사구 + When 조건절.
+- 해설: 핵심은 **string attribute**입니다. 문자열은 경로로 취급되지 않아 레퍼런스해도 바뀌지 않습니다. 릴레이션십이었다면 새 위치로 바뀝니다.
+
+**예문 3** (Q-D1-042)
+> *A double attribute has time samples {0: 0.0, 24: 0.08}, **no default value**, and the stage uses its **default interpolation**. What does attr.Get(12) return?*
+
+- 구조: 조건 세 개를 쉼표로 나열.
+- 해설: default가 두 번 나오지만 뜻이 다릅니다. *no default value* = 기본값(시간 무관 값)이 없음, *default interpolation* = 기본 보간 방식(선형). 0과 24의 중간인 12에서는 0.04입니다.
+
+**예문 4** (Q-D1-045)
+> *A **weaker** layer authors time samples for sss:opening; a **stronger** layer authors **only a default value** of 0.05. What does the stage return at time 12?*
+
+- 구조: 세미콜론(;)으로 두 사실을 대비.
+- 해설: 강도가 먼저입니다. 더 강한 레이어의 기본값이 약한 레이어의 타임 샘플을 **가립니다(masks)**. 그래서 시간 12에서도 0.05입니다.
+
+**예문 5** (Q-D1-030)
+> *A team exports a robot from tool A **(which understands UsdPhysics)** to tool B. Tool B shows the robot, but the gripper **does not move** when simulated. What is the most appropriate **first** check?*
+
+- 구조: 괄호 삽입구 + but 대조 + first.
+- 해설: 괄호가 단서입니다. A는 물리를 이해하지만 B는 모를 수 있습니다. "보이지만 움직이지 않는다" = 형상은 전달되었고 물리 해석이 문제. 첫 확인은 B가 UsdPhysics를 지원하는지입니다.
+
+**예문 6** (Q-D2-010)
+> *A root layer has subLayers = [@safety.usda@, @layout.usda@]. Both sublayers set the same attribute with different values. Which value appears on the stage?*
+
+- 구조: 목록 + Both 주어 + Which 질문.
+- 해설: 목록의 **앞쪽(earlier)이 더 강합니다**. 그래서 safety.usda의 값이 보입니다. "나중에 읽힌 것이 덮어쓴다"는 일상 감각과 반대라서 자주 틀립니다.
+
+**예문 7** (Q-D2-022)
+> *Forty sensor mounts across many robots must share a tilt angle that engineers can change **in one place**, **while** individual robots may still **override it locally**. Which design fits best?*
+
+- 구조: 관계절(that engineers can change) + while 대조.
+- 해설: while 앞뒤가 **두 요구사항**입니다. 한 곳에서 바꾸기(클래스 + 인헤릿)와 로컬 덮어쓰기(로컬이 인헤릿보다 강함)를 모두 만족해야 합니다.
+
+**예문 8** (Q-D2-051)
+> *You authored sss:payloadKg = 12 in my_edit.usda, but the stage reports 5. The property stack shows site_override.usda (5) **above** my_edit.usda (12). What is the correct conclusion?*
+
+- 구조: but 대조 + shows A above B.
+- 해설: 프로퍼티 스택에서 **위(above) = 더 강함**입니다. 내 값은 저장되었지만 더 강한 레이어에 가려졌습니다. "저장이 실패했다"는 오답입니다.
+
+**예문 9** (Q-D3-015)
+> *In v2, an asset **renames** its child prim Gripper to EndEffector. A shot has 'over "Gripper"' that sets a grip force. What happens?*
+
+- 구조: rename A to B (A를 B로 이름 바꾸다) + 인용된 코드.
+- 해설: over는 경로 이름으로 대상을 찾습니다. Gripper가 사라지면 over는 대상을 잃고(orphaned override), 값은 EndEffector에 적용되지 않습니다.
+
+**예문 10** (Q-D4-046)
+> *A vendor says, "We are an AOUSD member, **so** our tool is **fully** compatible with your pipeline." What is the best response?*
+
+- 구조: 인용된 주장 + so(그러므로) + 단정어 fully.
+- 해설: so 앞(회원사)이 뒤(완전 호환)의 근거가 되지 않습니다. *fully*, *always*, *guarantee* 같은 단정 표현이 들어간 주장은 확인할 점을 찾으라는 신호입니다. 정답은 실제 데이터로 시험해 보자는 쪽입니다.
+
+## 8. 아카데미 문항에서 자주 나온 기술 단어
+
+연습·모의 475문항의 질문과 선택지에서 많이 나온 단어(6글자 이상)입니다. 이 단어들은 바로 뜻이 떠오를 때까지 반복하세요.
+
+| 단어 | 뜻 | 단어 | 뜻 |
+|---|---|---|---|
+| because | 왜냐하면(선택지가 이유를 붙일 때) | stronger / weaker | 더 강한 / 더 약한(우선순위) |
+| variant / variants | 배리언트(이름 있는 대안) | authored / authors | 작성된 / 작성한다 |
+| payload(s) | 페이로드(로드 제어 아크) | always / cannot | 항상 / ~할 수 없다(단정 표현 주의) |
+| reference(s) / referenced | 레퍼런스 / 레퍼런스된 | metadata | 메타데이터(값이 아닌 설명 정보) |
+| sublayer(s) | 서브레이어 | samples | (타임) 샘플 |
+| default | 기본값 / 기본 설정 | schema(s) | 스키마 |
+| custom | 커스텀(스키마에 없는) | renderer / delegate | 렌더러 / 델리게이트 |
+| attribute / property | 어트리뷰트 / 프로퍼티 | selection | (배리언트) 선택 |
+| opinion(s) | 오피니언(작성된 값) | flatten | 평탄화하다 |
+| without | ~없이(조건) | whether | ~인지 아닌지 |
+| nothing | 아무것도 ~않다 | instanceable / instancing | 인스턴스 가능 / 인스턴싱 |
+| version / release | 버전 / 배포 | inherits / specializes | 인헤릿 / 스페셜라이즈 |
+
+## 9. 영어 시험 대비 연습 루틴
 
 1. **한·영 대조 1회차**: 레슨 문제를 처음 풀 때는 영어 원문을 읽고, 막히면 `stemKo`로 확인합니다. 모르는 표현은 이 문서 표에 체크합니다.
 2. **영어 전용 2회차**: 오답 재풀이부터는 한국어를 가리고 영어로만 풉니다.
