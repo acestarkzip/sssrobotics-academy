@@ -9,17 +9,18 @@ For every question in <content_dir>/questions.json, reads the coverage spec
 and searches the linked lesson(s) section by section:
 
   본문 Pn   explanationKo paragraph n          (teaching text)
-  요약      summaryKo                           (teaching text)
   영문 요약 summaryEn, keyPointsEn              (shown, but English only)
   용어      keyTerms                            (teaching text)
-  보조      commonMistakesKo, confusingTermsKo, examPhrasesKo, roboticsUseCaseKo
+  보조      commonMistakesKo, roboticsUseCaseKo (teaching text)
+  미표시    summaryKo, confusingTermsKo, examPhrasesKo
+            (stored in the JSON but NOT rendered by the current lesson screen, so not teaching)
   코드      codeExamples code/explanation       (shown, but not explained in prose)
 
 Verdict per question
-  충분    every needle is found in teaching text (본문/요약/용어/보조) of a linked lesson
+  충분    every needle is found in teaching text (본문/용어/보조) of a linked lesson
           or of a declared prerequisite lesson
   부족    every needle is found somewhere in the linked/prerequisite lessons, but at least one only
-          in code or only in the English summary, or some needles are taught only in another
+          in code, only in the English summary or only in fields the app does not show, or some needles are taught only in another
           (non-prerequisite) lesson
   미포함  at least one needle is not found in the linked or prerequisite lessons at all
 
@@ -35,14 +36,15 @@ def sections(lesson):
     out = []
     for i, p in enumerate(lesson["explanationKo"].split("\n\n"), 1):
         out.append((f"본문 P{i}", "teach", p))
-    out.append(("요약", "teach", "\n".join(lesson.get("summaryKo", []))))
     out.append(("영문 요약", "en", "\n".join([lesson.get("summaryEn", "")] + lesson.get("keyPointsEn", []))))
     out.append(("용어", "teach", "\n".join(f"{t['term']} {t['ko']} {t['definitionKo']}" for t in lesson.get("keyTerms", []))))
-    aux = lesson.get("commonMistakesKo", []) + [f"{' '.join(c['terms'])} {c['differenceKo']}" for c in lesson.get("confusingTermsKo", [])]
-    aux += [f"{e['en']} {e['ko']}" for e in lesson.get("examPhrasesKo", [])]
+    aux = list(lesson.get("commonMistakesKo", []))
     ru = lesson.get("roboticsUseCaseKo") or {}
     aux.append(f"{ru.get('title', '')} {ru.get('description', '')}")
     out.append(("보조", "teach", "\n".join(aux)))
+    hidden = list(lesson.get("summaryKo", [])) + [f"{' '.join(c['terms'])} {c['differenceKo']}" for c in lesson.get("confusingTermsKo", [])]
+    hidden += [f"{e['en']} {e['ko']}" for e in lesson.get("examPhrasesKo", [])]
+    out.append(("미표시", "hidden", "\n".join(hidden)))
     for c in lesson.get("codeExamples", []):
         out.append((f"코드 {c['id']}", "code", c["code"] + "\n" + c["explanationKo"]))
     return out
@@ -80,9 +82,10 @@ def main():
             taught = [(lid, h) for lid, hs in where.items() for h in hs if h["kind"] == "teach"]
             code = [(lid, h) for lid, hs in where.items() for h in hs if h["kind"] == "code"]
             en = [(lid, h) for lid, hs in where.items() for h in hs if h["kind"] == "en"]
-            elsewhere = [] if (taught or code or en) else [lid for lid, l in lessons.items() if lid not in allowed and any(h["kind"] == "teach" for h in find(n, l))]
-            status = "taught" if taught else "en-only" if en else "code-only" if code else "elsewhere" if elsewhere else "missing"
-            first = (taught or en or code or [(None, None)])[0]
+            hid = [(lid, h) for lid, hs in where.items() for h in hs if h["kind"] == "hidden"]
+            elsewhere = [] if (taught or code or en or hid) else [lid for lid, l in lessons.items() if lid not in allowed and any(h["kind"] == "teach" for h in find(n, l))]
+            status = "taught" if taught else "hidden-only" if hid else "en-only" if en else "code-only" if code else "elsewhere" if elsewhere else "missing"
+            first = (taught or hid or en or code or [(None, None)])[0]
             needles.append({"needle": n, "status": status, "lesson": first[0],
                             "section": first[1]["section"] if first[1] else None,
                             "snippet": first[1]["snippet"] if first[1] else None, "elsewhere": elsewhere[:3]})

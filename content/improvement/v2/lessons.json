@@ -171,9 +171,10 @@
         "Relationships store target paths; they are not time-sampled.",
         "A path written in a string attribute is just text: it is not a relationship and is not remapped by composition.",
         "Relationship targets inside a referenced asset are remapped to the new location; targets pointing outside the referenced subtree may not resolve.",
-        "Common relationships: material:binding, physics:body0 / physics:body1, proxyPrim, collection includes."
+        "Common relationships: material:binding, physics:body0 / physics:body1, proxyPrim, collection includes.",
+        "USDA declares relationships with the rel keyword; a relationship may have many targets but no time samples."
       ],
-      "explanationKo": "프로퍼티는 두 종류입니다.\n\n어트리뷰트(Attribute)는 타입이 정해진 값을 담습니다. double, float3, color3f, token, string, asset(파일 경로) 같은 스칼라 타입과 배열 타입(point3f[] 등)이 있습니다. 어트리뷰트는 기본값(default)과 시간별 값(time samples)을 가질 수 있어 애니메이션이 가능합니다. 'uniform' 변형성(variability)이 지정된 어트리뷰트는 시간에 따라 변하지 않는 값을 뜻합니다.\n\n릴레이션십(Relationship)은 다른 프림이나 프로퍼티를 가리키는 경로(target)를 담습니다. 예: 메시가 어떤 재질을 쓰는지(material:binding), 물리 조인트가 어떤 두 바디를 연결하는지(physics:body0, physics:body1). 릴레이션십은 타임 샘플을 가질 수 없습니다.\n\n왜 릴레이션십을 써야 할까요? 문자열 어트리뷰트에 \"/World/Looks/Steel\" 같은 경로를 적으면 그것은 단순한 글자일 뿐입니다. 반면 릴레이션십의 타깃 경로는 컴포지션 과정에서 의미가 유지됩니다. 예를 들어 /Asset 안의 재질을 가리키는 릴레이션십이 있는 에셋을 /World/Robot_01로 레퍼런스하면, 타깃 경로도 /World/Robot_01/... 로 자동 변환(remap)됩니다. 단, 레퍼런스된 서브트리 '밖'을 가리키던 타깃은 새 위치에서 존재하지 않을 수 있으므로 주의해야 합니다.\n\n로보틱스에서는 조인트가 대표적입니다. 조인트는 메시의 속성이 아니라 별도의 프림이며, body0/body1 릴레이션십으로 두 링크를 연결합니다.",
+      "explanationKo": "프로퍼티는 두 종류입니다.\n\n어트리뷰트(Attribute)는 타입이 정해진 값을 담습니다. double, float3, color3f, token, string, asset(파일 경로) 같은 스칼라 타입과 배열 타입(point3f[] 등)이 있습니다. 어트리뷰트는 기본값(default)과 시간별 값(time samples)을 가질 수 있어 애니메이션이 가능합니다. 'uniform' 변형성(variability)이 지정된 어트리뷰트는 시간에 따라 변하지 않는 값을 뜻합니다.\n\n릴레이션십(Relationship)은 다른 프림이나 프로퍼티를 가리키는 경로(target)를 담습니다. 예: 메시가 어떤 재질을 쓰는지(material:binding), 물리 조인트가 어떤 두 바디를 연결하는지(physics:body0, physics:body1). 릴레이션십은 타임 샘플을 가질 수 없습니다.\n\n왜 릴레이션십을 써야 할까요? 문자열 어트리뷰트에 \"/World/Looks/Steel\" 같은 경로를 적으면 그것은 단순한 글자일 뿐입니다. 반면 릴레이션십의 타깃 경로는 컴포지션 과정에서 의미가 유지됩니다. 예를 들어 /Asset 안의 재질을 가리키는 릴레이션십이 있는 에셋을 /World/Robot_01로 레퍼런스하면, 타깃 경로도 /World/Robot_01/... 로 자동 변환(remap)됩니다. 단, 레퍼런스된 서브트리 '밖'을 가리키던 타깃은 새 위치에서 존재하지 않을 수 있으므로 주의해야 합니다.\n\n로보틱스에서는 조인트가 대표적입니다. 조인트는 메시의 속성이 아니라 별도의 프림이며, body0/body1 릴레이션십으로 두 링크를 연결합니다.\n\n【보충: USDA에서 릴레이션십 알아보기, 그리고 여러 타깃】\n텍스트 파일(.usda)에서 릴레이션십은 rel 키워드로 선언합니다. 예: rel material:binding = </World/Looks/Steel>. 릴레이션십 하나는 여러 타깃을 가질 수 있습니다(예: rel targets = [</Cell/A>, </Cell/B>]). 하지만 타임 샘플은 가질 수 없어서, 시간에 따라 다른 대상을 가리키게 만들 수는 없습니다. 어트리뷰트는 rel이 아니라 double, float3 같은 값 타입 이름으로 선언합니다.",
       "keyTerms": [
         {
           "term": "Attribute",
@@ -299,9 +300,10 @@
         ".usd: either text or binary; tools detect the encoding from the content.",
         ".usdz: a zip archive (stored without compression) that packages layers and assets such as textures for delivery; treated as read-only.",
         "Format/encoding does not affect composition strength or value resolution.",
-        "USDZ is a read-only delivery package; editing pipelines exchange .usd/.usdc layers."
+        "USDZ is a read-only delivery package; editing pipelines exchange .usd/.usdc layers.",
+        "File format (usda/usdc) never changes opinion strength; only layer order and arcs do."
       ],
-      "explanationKo": "OpenUSD 데이터는 같은 내용을 여러 인코딩으로 저장할 수 있습니다.\n\n• .usda – 사람이 읽을 수 있는 텍스트입니다. 학습, 디버깅, 코드 리뷰(diff), 작은 레이아웃·오버라이드 레이어에 적합합니다. 대신 대용량 메시에는 크고 느립니다.\n• .usdc – 'Crate'라 불리는 바이너리 포맷입니다. 용량이 작고 로딩이 빨라 대용량 지오메트리나 캐시에 적합합니다.\n• .usd – 텍스트일 수도, 바이너리일 수도 있는 범용 확장자입니다. 파일 내용을 보고 인코딩을 판단하므로, 확장자를 바꾸지 않고 내부 인코딩을 바꿀 수 있다는 장점이 있습니다.\n• .usdz – 여러 레이어와 텍스처 같은 의존 파일을 하나로 묶는 패키지입니다. 압축하지 않은(zip stored) 아카이브로, 데이터를 바로 읽을 수 있도록 정렬되어 있으며 배포·전달용으로 읽기 전용처럼 다룹니다. 'USDC를 더 작게 압축한 것'이 아닙니다.\n\nusdcat 도구로 포맷 간 변환이 가능합니다(예: usdcat robot.usdc -o robot.usda). 중요한 시험 포인트는 두 가지입니다. (1) 포맷은 용도와 수신 측 지원 여부로 선택한다. (2) 어떤 포맷으로 저장했는지는 컴포지션에서 어떤 오피니언이 이기는지에 영향을 주지 않는다.\n\n【보충: USDZ는 배달 상자, 작업 파일이 아니다】\nUSDZ는 편집용이 아니라 전달용 패키지입니다. 레이어와 텍스처를 한 파일로 묶어 보내기 위한 것으로, 패키지 안의 레이어를 그대로 열어 읽을 수는 있지만 그 안을 직접 고쳐 쓰는 형식은 아닙니다. 여러 팀이 레이어로 나눠 편집하는 파이프라인에는 .usd/.usdc(또는 .usda) 레이어를 받아야 하고, USDZ는 리뷰어나 고객에게 보내는 마지막 단계에 씁니다. '가장 효율적인 형식'이라서 쓰는 것이 아닙니다.",
+      "explanationKo": "OpenUSD 데이터는 같은 내용을 여러 인코딩으로 저장할 수 있습니다.\n\n• .usda – 사람이 읽을 수 있는 텍스트입니다. 학습, 디버깅, 코드 리뷰(diff), 작은 레이아웃·오버라이드 레이어에 적합합니다. 대신 대용량 메시에는 크고 느립니다.\n• .usdc – 'Crate'라 불리는 바이너리 포맷입니다. 용량이 작고 로딩이 빨라 대용량 지오메트리나 캐시에 적합합니다.\n• .usd – 텍스트일 수도, 바이너리일 수도 있는 범용 확장자입니다. 파일 내용을 보고 인코딩을 판단하므로, 확장자를 바꾸지 않고 내부 인코딩을 바꿀 수 있다는 장점이 있습니다.\n• .usdz – 여러 레이어와 텍스처 같은 의존 파일을 하나로 묶는 패키지입니다. 압축하지 않은(zip stored) 아카이브로, 데이터를 바로 읽을 수 있도록 정렬되어 있으며 배포·전달용으로 읽기 전용처럼 다룹니다. 'USDC를 더 작게 압축한 것'이 아닙니다.\n\nusdcat 도구로 포맷 간 변환이 가능합니다(예: usdcat robot.usdc -o robot.usda). 중요한 시험 포인트는 두 가지입니다. (1) 포맷은 용도와 수신 측 지원 여부로 선택한다. (2) 어떤 포맷으로 저장했는지는 컴포지션에서 어떤 오피니언이 이기는지에 영향을 주지 않는다.\n\n【보충: USDZ는 배달 상자, 작업 파일이 아니다】\nUSDZ는 편집용이 아니라 전달용 패키지입니다. 레이어와 텍스처를 한 파일로 묶어 보내기 위한 것으로, 패키지 안의 레이어를 그대로 열어 읽을 수는 있지만 그 안을 직접 고쳐 쓰는 형식은 아닙니다. 여러 팀이 레이어로 나눠 편집하는 파이프라인에는 .usd/.usdc(또는 .usda) 레이어를 받아야 하고, USDZ는 리뷰어나 고객에게 보내는 마지막 단계에 씁니다. '가장 효율적인 형식'이라서 쓰는 것이 아닙니다.\n\n【보충: 포맷은 강도와 관계없다】\n.usda로 저장하든 .usdc로 저장하든 레이어가 담는 내용은 같습니다. 어떤 오피니언이 이기는지는 레이어 스택에서의 위치와 컴포지션 아크가 정하며, 포맷(인코딩)은 강도에 아무 영향을 주지 않습니다. 그래서 '바이너리 레이어가 텍스트 레이어보다 강하다'는 틀린 말입니다. 포맷은 용도(읽기 쉬움, 크기와 읽기 속도)와 받는 쪽의 지원 여부로 고릅니다.",
       "keyTerms": [
         {
           "term": "USDA",
@@ -1211,9 +1213,10 @@
         "Payloads are weaker than references in LIVRPS and can be loaded or unloaded.",
         "Usd.Stage.Open loads payloads by default; use Usd.Stage.LoadNone, stage.Load(path) and stage.Unload(path) to control the working set.",
         "Keep identity and lightweight data outside the payload; heavy data inside.",
-        "Not every referenced asset needs a payload; payloads do not fix non-portable asset paths."
+        "Not every referenced asset needs a payload; payloads do not fix non-portable asset paths.",
+        "Referencing a layer without a prim path needs its defaultPrim; otherwise the reference does not resolve and nothing composes."
       ],
-      "explanationKo": "레퍼런스(Reference)는 다른 레이어의 프림(또는 같은 레이어 내부 프림)을 지정한 위치로 가져와 합성합니다. references = @./robot.usda@</Robot> 처럼 파일과 프림 경로를 지정하며, 프림 경로를 생략하면 대상 레이어의 defaultPrim이 사용됩니다. 그래서 에셋 파일에는 defaultPrim을 지정하는 것이 좋은 습관입니다.\n\n페이로드(Payload)는 '로드 제어가 가능한 레퍼런스'입니다. 스테이지를 열 때 페이로드를 불러올지 말지 결정할 수 있어, 거대한 씬에서 필요한 부분만 메모리에 올릴 수 있습니다.\n • Usd.Stage.Open(path) → 기본적으로 모든 페이로드를 로드합니다.\n • Usd.Stage.Open(path, Usd.Stage.LoadNone) → 페이로드를 로드하지 않고 엽니다. 이후 stage.Load('/Cell/Robot_07')로 필요한 것만 로드합니다.\n\n설계 팁: 페이로드를 언로드해도 '이것이 무엇인지' 알 수 있도록, 이름·kind·assetInfo·간단한 바운딩 정보 같은 식별 정보는 페이로드 '바깥'에 두고 무거운 메시는 '안'에 둡니다.\n\n주의: 모든 레퍼런스를 페이로드로 바꿀 필요는 없습니다. 작은 에셋은 레퍼런스로 충분합니다. 또 페이로드는 로딩 제어 수단일 뿐, 깨진 절대 경로 같은 이식성 문제나 로드 정책 결정을 대신해 주지 않습니다. 강도 순서에서 페이로드(P)는 레퍼런스(R)보다 약합니다.",
+      "explanationKo": "레퍼런스(Reference)는 다른 레이어의 프림(또는 같은 레이어 내부 프림)을 지정한 위치로 가져와 합성합니다. references = @./robot.usda@</Robot> 처럼 파일과 프림 경로를 지정하며, 프림 경로를 생략하면 대상 레이어의 defaultPrim이 사용됩니다. 그래서 에셋 파일에는 defaultPrim을 지정하는 것이 좋은 습관입니다.\n\n페이로드(Payload)는 '로드 제어가 가능한 레퍼런스'입니다. 스테이지를 열 때 페이로드를 불러올지 말지 결정할 수 있어, 거대한 씬에서 필요한 부분만 메모리에 올릴 수 있습니다.\n • Usd.Stage.Open(path) → 기본적으로 모든 페이로드를 로드합니다.\n • Usd.Stage.Open(path, Usd.Stage.LoadNone) → 페이로드를 로드하지 않고 엽니다. 이후 stage.Load('/Cell/Robot_07')로 필요한 것만 로드합니다.\n\n설계 팁: 페이로드를 언로드해도 '이것이 무엇인지' 알 수 있도록, 이름·kind·assetInfo·간단한 바운딩 정보 같은 식별 정보는 페이로드 '바깥'에 두고 무거운 메시는 '안'에 둡니다.\n\n주의: 모든 레퍼런스를 페이로드로 바꿀 필요는 없습니다. 작은 에셋은 레퍼런스로 충분합니다. 또 페이로드는 로딩 제어 수단일 뿐, 깨진 절대 경로 같은 이식성 문제나 로드 정책 결정을 대신해 주지 않습니다. 강도 순서에서 페이로드(P)는 레퍼런스(R)보다 약합니다.\n\n【보충: defaultPrim이 없는 파일을 경로 없이 레퍼런스하면】\nreferences = @./robot.usda@ 처럼 프림 경로를 생략했는데 robot.usda에 defaultPrim이 없으면, 어느 프림을 가져올지 정할 수 없습니다. 이때 레퍼런스는 해석되지 않고 컴포지션 오류(경고)가 기록되며, 그 프림에는 아무것도 합성되지 않습니다. 에셋 파일에 defaultPrim을 지정하거나, 레퍼런스에 </Robot>처럼 프림 경로를 직접 적어 해결합니다.",
       "keyTerms": [
         {
           "term": "defaultPrim",
@@ -1732,9 +1735,10 @@
         "Content inside variants can include any opinions, even references and payloads.",
         "Put only the differences in each variant; keep common structure outside.",
         "Flattening bakes in the selected variant and removes the alternatives.",
-        "Switching a selection swaps the child prims that the stage shows (SetVariantSelection)."
+        "Switching a selection swaps the child prims that the stage shows (SetVariantSelection).",
+        "With no selection (and no fallback), no variant of the set is applied; the first one is not picked automatically."
       ],
-      "explanationKo": "배리언트 세트(Variant Set)는 프림에 '선택 가능한 대안 묶음'을 붙이는 기능입니다. 예를 들어 그리퍼(gripper) 세트에 twoFinger / suction / magnetic 세 배리언트를 두고, 그중 하나를 선택합니다. 한 프림에 여러 배리언트 세트(그리퍼, 색상, LOD)를 둘 수 있고, 세트마다 한 번에 하나만 선택됩니다.\n\n배리언트 '선택' 자체도 오피니언(메타데이터)입니다. 따라서 에셋에서 기본 선택을 정하고, 씬 레이어에서 더 강한 오피니언으로 선택을 바꿀 수 있습니다.\n\n배리언트 안에는 어트리뷰트 값뿐 아니라 자식 프림, 레퍼런스, 페이로드 등 어떤 오피니언이든 넣을 수 있습니다. 예를 들어 suction 배리언트 안에서만 진공 컵 메시를 레퍼런스할 수 있습니다.\n\n설계 원칙: 모든 배리언트에 공통인 내용(로봇 본체, 장착 플랜지)은 배리언트 '밖'에 두고, 다른 부분(그리퍼 형상)만 '안'에 둡니다. 각 배리언트에 전체 로봇을 복사해 넣으면 중복이 생기고, 공통 부분 수정 시 모든 배리언트를 고쳐야 합니다.\n\nFlatten으로 단일 레이어를 만들면 현재 선택된 배리언트 내용만 구워지고(baked) 나머지 대안은 사라집니다.\n\n【보충: 선택을 바꾸면 자식 프림 구성도 바뀐다】\n배리언트 안에는 자식 프림도 넣을 수 있으므로, 선택을 바꾸면 스테이지에 보이는 프림 목록 자체가 달라집니다. 예를 들어 gripper 세트의 'suction' 배리언트에 /Robot/Cup이, 'finger' 배리언트에 /Robot/FingerL이 있다면, Python에서 vset.SetVariantSelection('suction') 뒤에는 /Robot과 /Robot/Cup이, 'finger'로 바꾼 뒤에는 /Robot과 /Robot/FingerL이 Traverse()에 나타납니다. 선택되지 않은 배리언트의 프림은 보이지 않습니다.",
+      "explanationKo": "배리언트 세트(Variant Set)는 프림에 '선택 가능한 대안 묶음'을 붙이는 기능입니다. 예를 들어 그리퍼(gripper) 세트에 twoFinger / suction / magnetic 세 배리언트를 두고, 그중 하나를 선택합니다. 한 프림에 여러 배리언트 세트(그리퍼, 색상, LOD)를 둘 수 있고, 세트마다 한 번에 하나만 선택됩니다.\n\n배리언트 '선택' 자체도 오피니언(메타데이터)입니다. 따라서 에셋에서 기본 선택을 정하고, 씬 레이어에서 더 강한 오피니언으로 선택을 바꿀 수 있습니다.\n\n배리언트 안에는 어트리뷰트 값뿐 아니라 자식 프림, 레퍼런스, 페이로드 등 어떤 오피니언이든 넣을 수 있습니다. 예를 들어 suction 배리언트 안에서만 진공 컵 메시를 레퍼런스할 수 있습니다.\n\n설계 원칙: 모든 배리언트에 공통인 내용(로봇 본체, 장착 플랜지)은 배리언트 '밖'에 두고, 다른 부분(그리퍼 형상)만 '안'에 둡니다. 각 배리언트에 전체 로봇을 복사해 넣으면 중복이 생기고, 공통 부분 수정 시 모든 배리언트를 고쳐야 합니다.\n\nFlatten으로 단일 레이어를 만들면 현재 선택된 배리언트 내용만 구워지고(baked) 나머지 대안은 사라집니다.\n\n【보충: 선택을 바꾸면 자식 프림 구성도 바뀐다】\n배리언트 안에는 자식 프림도 넣을 수 있으므로, 선택을 바꾸면 스테이지에 보이는 프림 목록 자체가 달라집니다. 예를 들어 gripper 세트의 'suction' 배리언트에 /Robot/Cup이, 'finger' 배리언트에 /Robot/FingerL이 있다면, Python에서 vset.SetVariantSelection('suction') 뒤에는 /Robot과 /Robot/Cup이, 'finger'로 바꾼 뒤에는 /Robot과 /Robot/FingerL이 Traverse()에 나타납니다. 선택되지 않은 배리언트의 프림은 보이지 않습니다.\n\n【보충: 선택이 없으면 어떤 배리언트도 적용되지 않는다】\n배리언트 세트를 만들어 두기만 하고 어느 레이어에도 선택을 적지 않으면(폴백 선택도 없으면), 그 세트의 어떤 배리언트도 적용되지 않습니다. 첫 번째 배리언트가 자동으로 고르는 일도 없습니다. 그래서 에셋 파일에서 기본 선택을 정해 두고, 필요한 씬에서만 더 강한 레이어로 선택을 바꾸는 것이 안전합니다.",
       "keyTerms": [
         {
           "term": "Variant set",
@@ -3165,9 +3169,10 @@
         "Check geometry, materials, animation, physics schemas, custom properties and metadata.",
         "Stage.Flatten() writes one layer with arcs resolved: only the selected variant survives.",
         "Unknown/custom properties should pass through untouched; verify it.",
-        "Opening or rendering a file once is one observation, not full compatibility."
+        "Opening or rendering a file once is one observation, not full compatibility.",
+        "Stage.Flatten bakes all arcs (only selected variants survive); UsdUtils.FlattenLayerStack merges sublayers but keeps other arcs."
       ],
-      "explanationKo": "'이 툴은 USD를 지원합니다'라는 말은 너무 모호합니다. 실제로는 기능별로 확인해야 합니다.\n\n호환성 검증 항목(수용 기준)\n• 데이터 방향: 가져오기(import)만? 내보내기(export)도? 왕복(round trip) 시 무엇이 남는가?\n• 컴포지션 보존: 서브레이어/레퍼런스/배리언트 구조를 유지하는가, 하나로 평탄화(flatten)하는가?\n• 지오메트리: 메시, 노멀, UV, 서브디비전\n• 재질: UsdPreviewSurface, MDL 등 어떤 셰이딩을 이해하는가\n• 애니메이션: 타임 샘플, 스켈레톤\n• 물리: UsdPhysics 리지드 바디, 조인트\n• 커스텀 데이터: 이해하지 못하는 커스텀 프로퍼티·메타데이터를 그대로 보존하는가\n• 버전: 어떤 USD 버전/스키마 버전 기준인가\n\nFlatten에 대한 정확한 이해가 중요합니다. Stage.Flatten()은 합성 결과를 단일 레이어로 굽습니다. 이때 컴포지션 아크가 사라지고, 배리언트는 현재 선택된 것만 남고 나머지 대안은 제거됩니다. 이는 단순히 레이어를 합치는 것(layer stack 병합)과 다릅니다.\n\n파일을 한 번 열어 화면에 보였다는 것은 '관찰 하나'일 뿐입니다. 위 항목별 테스트 케이스를 만들어 통과 여부를 확인해야 호환성을 말할 수 있습니다.",
+      "explanationKo": "'이 툴은 USD를 지원합니다'라는 말은 너무 모호합니다. 실제로는 기능별로 확인해야 합니다.\n\n호환성 검증 항목(수용 기준)\n• 데이터 방향: 가져오기(import)만? 내보내기(export)도? 왕복(round trip) 시 무엇이 남는가?\n• 컴포지션 보존: 서브레이어/레퍼런스/배리언트 구조를 유지하는가, 하나로 평탄화(flatten)하는가?\n• 지오메트리: 메시, 노멀, UV, 서브디비전\n• 재질: UsdPreviewSurface, MDL 등 어떤 셰이딩을 이해하는가\n• 애니메이션: 타임 샘플, 스켈레톤\n• 물리: UsdPhysics 리지드 바디, 조인트\n• 커스텀 데이터: 이해하지 못하는 커스텀 프로퍼티·메타데이터를 그대로 보존하는가\n• 버전: 어떤 USD 버전/스키마 버전 기준인가\n\nFlatten에 대한 정확한 이해가 중요합니다. Stage.Flatten()은 합성 결과를 단일 레이어로 굽습니다. 이때 컴포지션 아크가 사라지고, 배리언트는 현재 선택된 것만 남고 나머지 대안은 제거됩니다. 이는 단순히 레이어를 합치는 것(layer stack 병합)과 다릅니다.\n\n파일을 한 번 열어 화면에 보였다는 것은 '관찰 하나'일 뿐입니다. 위 항목별 테스트 케이스를 만들어 통과 여부를 확인해야 호환성을 말할 수 있습니다.\n\n【보충: 두 가지 평탄화】\n평탄화에는 두 가지가 있으니 구분해야 합니다. Stage.Flatten()은 모든 아크를 풀어 합성 결과를 한 레이어로 굽습니다. 레퍼런스와 배리언트 세트가 사라지고 지금 선택된 배리언트의 내용만 남습니다. 반면 UsdUtils.FlattenLayerStack()은 서브레이어(레이어 스택)만 한 레이어로 합치고, 레퍼런스·페이로드·배리언트 세트 같은 다른 아크는 그대로 둡니다. 하위 팀이 배리언트를 계속 바꿔야 한다면 앞의 방식은 맞지 않습니다.",
       "keyTerms": [
         {
           "term": "Acceptance plan",
@@ -3531,9 +3536,10 @@
         "Expected result and how it will be measured.",
         "Cost: tooling, integration, training, maintenance.",
         "Acceptance evidence and decision criteria.",
-        "Fallback: what happens if the pilot does not meet the criteria."
+        "Fallback: what happens if the pilot does not meet the criteria.",
+        "If the pilot misses its target: apply the predefined criteria and fallback, and report the measured results honestly."
       ],
-      "explanationKo": "도입 사례(adoption case)는 의사결정자를 설득하는 문서입니다. 신뢰를 얻으려면 다음 여섯 가지가 필요합니다.\n\n1. 현재 문제: 지금 무엇이 문제인가? 기준값(baseline)을 측정해 제시 (예: 셀 레이아웃 변경 반영에 평균 3일)\n2. 제안 변경: 어떤 OpenUSD 기능을 어떤 범위에 적용하는가 (예: 팀별 레이어 + 레퍼런스 기반 셀 조립)\n3. 기대 결과: 어떤 지표가 얼마나 좋아질 것인가, 어떻게 측정할 것인가\n4. 비용: 툴 라이선스, 변환기 개발, 교육, 유지보수\n5. 수용 증거: 어떤 결과가 나오면 성공으로 판단하는가\n6. 대안(fallback): 기준을 충족하지 못하면 어떻게 되돌리거나 축소하는가\n\n멋진 렌더 이미지 한 장은 사례가 아닙니다. '변환된 파일 수', '교육 이수 인원' 같은 활동 수치도 목표로 한 지연이 줄었다는 증거가 아닙니다. 핸드오프 시간, 회피 가능한 재작업 건수처럼 '결과'를 측정해야 합니다.",
+      "explanationKo": "도입 사례(adoption case)는 의사결정자를 설득하는 문서입니다. 신뢰를 얻으려면 다음 여섯 가지가 필요합니다.\n\n1. 현재 문제: 지금 무엇이 문제인가? 기준값(baseline)을 측정해 제시 (예: 셀 레이아웃 변경 반영에 평균 3일)\n2. 제안 변경: 어떤 OpenUSD 기능을 어떤 범위에 적용하는가 (예: 팀별 레이어 + 레퍼런스 기반 셀 조립)\n3. 기대 결과: 어떤 지표가 얼마나 좋아질 것인가, 어떻게 측정할 것인가\n4. 비용: 툴 라이선스, 변환기 개발, 교육, 유지보수\n5. 수용 증거: 어떤 결과가 나오면 성공으로 판단하는가\n6. 대안(fallback): 기준을 충족하지 못하면 어떻게 되돌리거나 축소하는가\n\n멋진 렌더 이미지 한 장은 사례가 아닙니다. '변환된 파일 수', '교육 이수 인원' 같은 활동 수치도 목표로 한 지연이 줄었다는 증거가 아닙니다. 핸드오프 시간, 회피 가능한 재작업 건수처럼 '결과'를 측정해야 합니다.\n\n【보충: 파일럿이 목표에 못 미쳤을 때】\n결과가 목표에 못 미쳐도 당황할 필요가 없습니다. 사례를 쓸 때 미리 정한 기준과 대안 계획(되돌리기, 범위 축소, 다른 방법 시험)에 따라 결정하고, 측정값을 있는 그대로 정직하게 보고합니다. 결과를 숨기거나, 변환한 파일 수 같은 활동 수치로 성공을 주장하거나, 나중에 기준값을 바꾸는 것은 사례의 신뢰를 무너뜨립니다.",
       "keyTerms": [
         {
           "term": "Adoption case",

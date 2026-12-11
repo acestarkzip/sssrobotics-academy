@@ -211,7 +211,7 @@
  "Q-D1-029": {
   "concept": "Camera는 UsdGeom",
   "needles": [
-   "Camera"
+   "Camera|UsdGeom.{0,60}카메라"
   ],
   "prereq": []
  },
@@ -328,7 +328,7 @@
  "Q-D1-045": {
   "concept": "강한 레이어의 기본값이 약한 레이어의 타임 샘플을 가림",
   "needles": [
-   "(가림|가린다|가립니다|mask|우선)"
+   "(가림|가린다|가립니다|가려|mask|우선)"
   ],
   "prereq": []
  },
@@ -388,7 +388,7 @@
  "Q-D1-053": {
   "concept": "variants·active 같은 메타데이터는 합성 결과를 바꿈",
   "needles": [
-   "합성 결과를 바꾸|change what the (composed )?stage contains"
+   "합성 결과를 바꾸|컴포지션이나 해석에 직접 영향|change what the (composed )?stage contains"
   ],
   "prereq": []
  },
@@ -519,7 +519,7 @@
  "Q-D2-017": {
   "concept": "여러 곳 배치 = 레퍼런스",
   "needles": [
-   "레퍼런스.{0,40}(배치|여러 곳|place)|place.{0,30}reference|여러 곳"
+   "레퍼런스.{0,40}(배치|여러 곳|place)|place.{0,30}reference|여러 곳|여러 위치에 배치.{0,5}→ 레퍼런스"
   ],
   "prereq": []
  },
@@ -691,7 +691,7 @@
  "Q-D2-041": {
   "concept": "공통은 배리언트 밖, 차이만 안",
   "needles": [
-   "공통.{0,20}밖|outside the variant"
+   "공통.{0,40}밖|outside the variant"
   ],
   "prereq": []
  },
@@ -726,7 +726,7 @@
  "Q-D2-046": {
   "concept": "진단 첫 단계: 경로·의도 레이어·기대값 확정 후 오피니언 조사",
   "needles": [
-   "경로.{0,30}(확인|확정)|confirm the path"
+   "경로.{0,30}(확인|확정)|대상 확인.{0,20}경로|confirm the path"
   ],
   "prereq": []
  },
@@ -740,7 +740,7 @@
  "Q-D2-048": {
   "concept": "배리언트 선택 확인",
   "needles": [
-   "배리언트 선택|variant selection"
+   "배리언트 선택|선택되지 않은 배리언트|variant selection"
   ],
   "prereq": []
  },
@@ -1018,7 +1018,7 @@
  "Q-D3-035": {
   "concept": "검사-입력 의존 추적, 영향받는 것만 재실행",
   "needles": [
-   "재실행|rerun"
+   "재실행|영향을 받는 검사.{0,30}다시 실행|rerun"
   ],
   "prereq": []
  },
