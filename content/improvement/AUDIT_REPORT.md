@@ -289,3 +289,18 @@ python3 content/improvement/tools/verify_pilot_behaviors.py # 정답이 의존�
 승인 기준(제안): 기존 검증기 + `check_pilot.py` 규칙 통과, usd-core 동작 검사 통과, PM이 레슨 3개를 무작위로 읽고 "핵심 3줄만으로 연결 문제 초급을 풀 수 있는지" 확인.
 
 추가 지시(레슨-문항 교육 내용 대조, 실전 모의고사)는 이 브랜치에서 이어서 진행하며 결과는 별도 문서로 추가합니다.
+
+---
+
+## 10. 추가 지시 진행 현황 (2026-12-11)
+
+| 지시 | 상태 | 결과물 |
+|---|---|---|
+| 200문항 전체 개선(작성 규칙 6절 적용) | 완료 | `v2/questions.json` (200/200 재작성, 정답 A/B/C/D 각 50, 코드·API 세부 문항에 `scope:advanced`) · 검사 `tools/check_v2.py` |
+| 레슨-문항 교육 내용 전수 대조 | 완료 | `coverage/COVERAGE_REPORT.md` · 기존 main 기준 충분 177 / 부족 17 / 미포함 6 → 개선본 200 / 0 / 0 |
+| 대조 결과에 따른 레슨 보충 | 완료 | 레슨 16개에 보충 설명 추가(15개는 `【보충: …】` 문단, 1개는 시범 레슨 단계 안에 추가), `v2/lessons.json` |
+| 실전 모의고사 시범 2회분 | 완료 | `mock/` (110문항, 설계 [MOCK_DESIGN.md](mock/MOCK_DESIGN.md), 미리보기 [MOCK_PREVIEW.md](mock/MOCK_PREVIEW.md)) · 검사 `tools/check_mock.py`, `tools/verify_mock_behaviors.py` |
+
+대조 기준을 한 번 더 엄격하게 바꿨습니다. 앱 레슨 화면이 `summaryKo`, `confusingTermsKo`, `examPhrasesKo`를 표시하지 않으므로(8절 1번), 이 필드에만 있던 개념은 "가르친 것"으로 치지 않고 '부족'으로 다시 판정했습니다. 해당 15문항의 개념(릴레이션십 rel 키워드·다중 타깃, 포맷과 강도, defaultPrim 누락, 배리언트 미선택, 두 가지 평탄화, 파일럿 목표 미달 시 대응 등)은 레슨 본문 보충 문단으로 옮겼고, 동작이 걸린 내용은 usd-core로 확인했습니다.
+
+`v2/`와 `mock/`은 운영 파일을 대체할 수 있는 형태(같은 스키마, 같은 ID)지만 병합하지 않았습니다. 적용 여부와 방식은 PM·Technical Lead 검수 후 결정합니다.
