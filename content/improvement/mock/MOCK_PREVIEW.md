@@ -30,7 +30,7 @@ You open cell.usda, which sublayers layout.usda and lighting.usda. What does sta
   
 기억 팁: 루트 = 내가 연 파일.  
   
-다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 5단계(루트 레이어와 세션 레이어)
+다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 2단계 '스테이지: 레이어를 합친 최종 장면'
 
 </details>
 
@@ -58,7 +58,7 @@ layout.usda defines /Cell/Robot, and shot.usda (stronger) has an over for /Cell/
   
 기억 팁: 경로 하나 = 프림 하나.  
   
-다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 6단계(파일 수와 물체 수는 다르다)
+다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 1단계 '레이어: 내용을 적어 두는 문서', 6단계 '시험 포인트: 파일 수와 물체 수는 다르다'
 
 </details>
 
@@ -86,7 +86,7 @@ A camera rig must keep pointing at the robot it tracks, and the link must stay c
   
 기억 팁: 가리키기 = 릴레이션십, 글자 = 리맵 안 됨.  
   
-다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 본문 3~4번째 문단
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 3단계 '릴레이션십: 다른 대상을 가리키는 경로', 5단계 '왜 문자열 대신 릴레이션십을 쓸까'
 
 </details>
 
@@ -114,7 +114,7 @@ Which value type is the usual choice for an attribute that stores an RGB display
   
 기억 팁: 색 = color3f (RGB 실수 3개).  
   
-다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 본문 2번째 문단
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 1단계 '어트리뷰트: 타입이 정해진 값'
 
 </details>
 
@@ -142,7 +142,7 @@ A team keeps small layout override layers that change daily and are reviewed as 
   
 기억 팁: 읽고 비교 = usda, 크고 빠름 = usdc, 배달 = usdz.  
   
-다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 본문 2번째 문단
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 1단계 '.usda: 사람이 읽는 텍스트'
 
 </details>
 
@@ -170,7 +170,7 @@ Which OpenUSD domain provides Material and Shader prims and material binding?
   
 기억 팁: Shade = 칠하기(재질).  
   
-다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 본문 2번째 문단
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 1단계 '스키마 도메인: USD가 표현하는 영역'
 
 </details>
 
@@ -198,7 +198,7 @@ UsdGeom에는 메시, 기본 도형, 카메라와 함께 Xform이 있습니다. 
   
 기억 팁: Xform = 형상 없는 이동용 그룹.  
   
-다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 본문 2번째 문단
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 1단계 '스키마 도메인: USD가 표현하는 영역'
 
 </details>
 
@@ -226,7 +226,7 @@ What does UsdGeom.Sphere.Define(stage, "/Ball") do?
   
 기억 팁: 타입 = Define, API = Apply.  
   
-다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 본문 2~3번째 문단
+다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 2단계 '타입 스키마(Typed / IsA): 프림이 무엇인지'
 
 </details>
 
@@ -262,7 +262,7 @@ print(prim.HasAPI(UsdPhysics.RigidBodyAPI), prim.IsA(UsdGeom.Mesh), prim.IsA(Usd
   
 기억 팁: API는 HasAPI로, 타입은 IsA로 확인.  
   
-다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 본문 2~3번째 문단과 보충 문단
+다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 6단계 '코드로 확인하기'
 
 </details>
 
@@ -290,7 +290,7 @@ A Sphere prim is defined but its radius is never authored. What do GetRadiusAttr
   
 기억 팁: 폴백은 '읽을 때만' 생긴다. 파일에는 없다.  
   
-다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 본문 1~2번째 문단
+다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 3단계 '폴백(fallback) 값'
 
 </details>
 
@@ -318,7 +318,7 @@ What is a time code in OpenUSD?
   
 기억 팁: 타임코드 ÷ timeCodesPerSecond = 초.  
   
-다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 5번째 문단
+다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 5단계 '타임코드와 초'
 
 </details>
 
@@ -346,7 +346,7 @@ timeCodesPerSecond는 레이어 메타데이터로, 타임코드를 실제 초�
   
 기억 팁: 초 = 타임코드 길이 ÷ timeCodesPerSecond.  
   
-다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 5번째 문단
+다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 5단계 '타임코드와 초'
 
 </details>
 
@@ -383,7 +383,7 @@ print(attr.Get(5), attr.Get(25), attr.Get(15))
   
 기억 팁: 앞뒤는 끝값 유지, 사이는 보간.  
   
-다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 4번째 문단
+다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 4단계 '샘플 사이의 값: 보간'
 
 </details>
 
@@ -411,7 +411,7 @@ Which metadata setting removes a prim and its descendants from the composed stag
   
 기억 팁: active = 켜고 끄는 스위치.  
   
-다시 볼 곳: 레슨 「메타데이터」 본문 3번째 문단
+다시 볼 곳: 레슨 「메타데이터」 2단계 '프림과 프로퍼티 메타데이터'
 
 </details>
 
@@ -439,7 +439,7 @@ upAxis와 metersPerUnit은 데이터를 어떻게 해석해야 하는지 알려 
   
 기억 팁: 선언 ≠ 변환.  
   
-다시 볼 곳: 레슨 「메타데이터」 본문 2~3번째 문단
+다시 볼 곳: 레슨 「메타데이터」 1단계 '레이어 메타데이터', 3단계 '메타데이터는 단순한 주석이 아니다'
 
 </details>
 
@@ -467,7 +467,7 @@ What does adding a layer as a sublayer contribute to a stage?
   
 기억 팁: 서브레이어 = 같은 경로에 겹치기.  
   
-다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 본문 2번째 문단
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 2단계 '서브레이어: 겹쳐 쌓기'
 
 </details>
 
@@ -495,7 +495,7 @@ LIVRPS는 Local, Inherits, VariantSets, References, Payloads, Specializes의 순
   
 기억 팁: L(내가 직접 쓴 것)이 제일 세다.  
   
-다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계(아크끼리 비교하는 LIVRPS)
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS'
 
 </details>
 
@@ -523,7 +523,7 @@ A robot asset selects color = "red" as its default. In the shot layer, Robot_03 
   
 기억 팁: 에셋은 기본값, 씬은 최종 결정.  
   
-다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계(LIVRPS)
+다시 볼 곳: 레슨 「배리언트 세트」 2단계 '선택도 오피니언이다'
 
 </details>
 
@@ -551,7 +551,7 @@ A root layer has subLayers = [strong.usda, weak.usda]. In strong.usda, the class
   
 기억 팁: 먼저 아크 종류, 그다음 레이어 순서.  
   
-다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 4단계(문제를 푸는 3단계 절차)
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS'
 
 </details>
 
@@ -579,7 +579,7 @@ A robot arm asset must offer high and low levels of detail chosen per scene, and
   
 기억 팁: 고르기 = 배리언트, 미루기 = 페이로드.  
   
-다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 본문 2~3번째 문단
+다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 2단계 '무거운 디테일을 선택적으로 로드 → 페이로드', 3단계 '여러 대안 중 선택 → 배리언트 세트', 6단계 '요구사항이 여러 개면 조합'
 
 </details>
 
@@ -607,7 +607,7 @@ A stage was opened with everything loaded. You call stage.Unload("/Cell/Line2"),
   
 기억 팁: 언로드 = 내용만 내리고 이름표는 남긴다.  
   
-다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 2~3번째 문단
+다시 볼 곳: 레슨 「레퍼런스와 페이로드」 4단계 '코드로 로드 제어하기'
 
 </details>
 
@@ -635,7 +635,7 @@ references = @./robot.usda@</Robot/Arm>는 'robot.usda의 /Robot/Arm 내용을 �
   
 기억 팁: 레퍼런스 = 그 프림이 '여기'가 된다.  
   
-다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 1번째 문단
+다시 볼 곳: 레슨 「레퍼런스와 페이로드」 1단계 '레퍼런스: 프림을 지정한 위치로 가져오기'
 
 </details>
 
@@ -663,7 +663,7 @@ A layout artist must remove a damaged spare part from a referenced robot asset f
   
 기억 팁: 남의 파일은 그대로, 내 레이어에서 끄기.  
   
-다시 볼 곳: 레슨 「비파괴 협업」 본문 1~2번째 문단
+다시 볼 곳: 레슨 「비파괴 협업」 1단계 '비파괴 협업이란', 2단계 '희소(sparse) 오버라이드'
 
 </details>
 
@@ -691,7 +691,7 @@ Can a single prim have more than one variant set, for example 'gripper' and 'col
   
 기억 팁: 세트 여러 개 × 세트당 선택 1개.  
   
-다시 볼 곳: 레슨 「배리언트 세트」 본문 1~2번째 문단
+다시 볼 곳: 레슨 「배리언트 세트」 1단계 '배리언트 세트와 배리언트'
 
 </details>
 
@@ -719,7 +719,7 @@ A robot asset's 'color' variant set defaults to red. In one scene, only Robot_03
   
 기억 팁: 기본은 에셋에서, 예외는 장면에서.  
   
-다시 볼 곳: 레슨 「배리언트 세트」 본문 2번째 문단
+다시 볼 곳: 레슨 「배리언트 세트」 2단계 '선택도 오피니언이다'
 
 </details>
 
@@ -747,7 +747,7 @@ A designer put the complete robot (body, flange and gripper) inside each of thre
   
 기억 팁: 공통은 밖, 차이만 안.  
   
-다시 볼 곳: 레슨 「배리언트 세트」 본문 4번째 문단
+다시 볼 곳: 레슨 「배리언트 세트」 6단계 '설계 원칙: 공통은 밖, 차이만 안'
 
 </details>
 
@@ -775,7 +775,7 @@ Which tool view helps you see which layers contribute opinions to a selected pri
   
 기억 팁: 추측 말고 스택을 본다.  
   
-다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 본문 3번째 문단
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 6단계 '진단 도구'
 
 </details>
 
@@ -803,7 +803,7 @@ Your override on a conveyor's speed is inside the content of a payload. The stag
   
 기억 팁: 안 보이면: 레이어 → 로드 → 배리언트 → 강도.  
   
-다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 본문 2번째 문단 3번 항목
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 3단계 '로드 상태와 배리언트'
 
 </details>
 
@@ -831,7 +831,7 @@ In layout.usda you author over "Robot01" under /Cell to move a robot, but the ro
   
 기억 팁: over는 이름이 정확해야 붙는다.  
   
-다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 본문 2번째 문단 1번과 8번 항목
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 5단계 '질의 시간과 경로/활성 상태'
 
 </details>
 
@@ -859,7 +859,7 @@ In layer-stack modeling, what is a workstream?
   
 기억 팁: 워크스트림 = 책임 단위.  
   
-다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 본문 1~2번째 문단
+다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 1단계 '워크스트림이란'
 
 </details>
 
@@ -887,7 +887,7 @@ A new simulation-tuning team joins a shot whose layer stack already has layout a
   
 기억 팁: 책임 → 레이어 → 순서.  
   
-다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 본문 2~3번째 문단
+다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 3단계 '레이어 배치와 강도 순서'
 
 </details>
 
@@ -915,7 +915,7 @@ In a workflow diagram, what does an arrow between two boxes usually represent?
   
 기억 팁: 화살표 = 넘겨주기.  
   
-다시 볼 곳: 레슨 「워크플로 다이어그램」 본문 1~2번째 문단
+다시 볼 곳: 레슨 「워크플로 다이어그램」 1단계 '생산자, 산출물, 소비자', 2단계 '검사와 화살표 라벨'
 
 </details>
 
@@ -943,7 +943,7 @@ A workflow diagram shows layout → lighting → render review. The layout team 
   
 기억 팁: 변경 영향 = 화살표를 따라간다.  
   
-다시 볼 곳: 레슨 「워크플로 다이어그램」 본문 2번째 문단
+다시 볼 곳: 레슨 「워크플로 다이어그램」 3단계 '퍼블리시 경계와 소유자'
 
 </details>
 
@@ -971,7 +971,7 @@ A converter tries to create a prim named 2nd_Gripper and fails. What is the reas
   
 기억 팁: 글자·숫자·밑줄만, 숫자로 시작 금지.  
   
-다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 본문 4번째 문단
+다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 4단계 '프림 이름 규칙'
 
 </details>
 
@@ -999,7 +999,7 @@ A folder holds robot_final.usd, robot_final_v2.usd and robot_really_final.usd. W
   
 기억 팁: final은 버전이 아니다.  
   
-다시 볼 곳: 레슨 「버전 관리와 재현성」 본문 4~5번째 문단
+다시 볼 곳: 레슨 「버전 관리와 재현성」 5단계 '에셋 해석기와 승인 기록'
 
 </details>
 
@@ -1027,7 +1027,7 @@ latest 같은 유동 경로는 편리하지만 재현성이 없습니다. 리뷰
   
 기억 팁: 승인은 '버전'에 한다.  
   
-다시 볼 곳: 레슨 「버전 관리와 재현성」 본문 2~4번째 문단
+다시 볼 곳: 레슨 「버전 관리와 재현성」 1단계 '편의: 유동(floating) 경로', 2단계 '재현: 고정(pinned) 경로'
 
 </details>
 
@@ -1055,7 +1055,7 @@ A planner, a simulator and a dashboard, built by different teams, must all read 
   
 기억 팁: 혼자 쓰면 프로퍼티, 함께 쓰면 스키마.  
   
-다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 본문 3~5번째 문단
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 3단계 '커스텀 스키마: 여러 소비자가 같은 의미로'
 
 </details>
 
@@ -1083,7 +1083,7 @@ A handoff message says only: "Robot v2 delivered." Which information is most imp
   
 기억 팁: 넘긴 것·보장한 것·검사한 것.  
   
-다시 볼 곳: 레슨 「의존성과 핸드오프」 본문 2~3번째 문단
+다시 볼 곳: 레슨 「의존성과 핸드오프」 1단계 '핸드오프란'
 
 </details>
 
@@ -1111,7 +1111,7 @@ An asset guideline requires every delivered asset file to author defaultPrim. Wh
   
 기억 팁: 계약 항목 = 소비자가 기대는 것.  
   
-다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 본문 1~2번째 문단
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 1단계 '계약 항목 1: 단위·축과 공개 구조'
 
 </details>
 
@@ -1139,7 +1139,7 @@ usdchecker나 검증 프레임워크로 가이드라인을 자동 검사하면, 
   
 기억 팁: 들어오는 문에서 검사.  
   
-다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 본문 3번째 문단
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 3단계 '계약 항목 3: 릴리스 식별과 허용 오차', 5단계 '계약을 지키지 않은 납품이 들어오면'
 
 </details>
 
@@ -1167,7 +1167,7 @@ Profiling shows that most of a scene's open time is spent parsing a 3 GB .usda t
   
 기억 팁: 병목 → 맞춤 처방 → 재측정.  
   
-다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 본문 2번째 문단
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 1단계 '측정이 먼저' · 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 2단계 '.usdc: 빠르고 작은 바이너리'
 
 </details>
 
@@ -1195,7 +1195,7 @@ One frame takes 40 minutes to render. Measurements show that shader compilation 
   
 기억 팁: 측정된 원인과 기능이 짝이 맞아야 한다.  
   
-다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 본문 2~3번째 문단
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 1단계 '측정이 먼저', 2단계 '열기가 느리고 메모리 부족 → 페이로드'
 
 </details>
 
@@ -1223,7 +1223,7 @@ You are explaining OpenUSD's value to a simulation engineer. Which statement spe
   
 기억 팁: 기능 말고 그 사람의 결과.  
   
-다시 볼 곳: 레슨 「이해관계자 가치」 본문 1~2번째 문단
+다시 볼 곳: 레슨 「이해관계자 가치」 1단계 '기능이 아니라 결과로', 2단계 '엔지니어와 시뮬레이션 담당'
 
 </details>
 
@@ -1251,7 +1251,7 @@ A finance director asks for a reason to fund an OpenUSD pilot. Which answer fits
   
 기억 팁: 목표·범위·가정 세트.  
   
-다시 볼 곳: 레슨 「이해관계자 가치」 본문 4~5번째 문단
+다시 볼 곳: 레슨 「이해관계자 가치」 6단계 '좋은 효과 문장의 세 요소'
 
 </details>
 
@@ -1279,7 +1279,7 @@ In Hydra, what is the role of the scene delegate (for USD, UsdImaging)?
   
 기억 팁: 씬 델리게이트 = 장면 쪽 통역사.  
   
-다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계(Hydra의 세 부분)
+다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'
 
 </details>
 
@@ -1307,7 +1307,7 @@ Hydra는 장면 데이터와 렌더러 사이를 잇는 프레임워크입니다
   
 기억 팁: 렌더러 추가 = 렌더 델리게이트 추가.  
   
-다시 볼 곳: 레슨 「Hydra 아키텍처」 1~2단계
+다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'
 
 </details>
 
@@ -1335,7 +1335,7 @@ Engineers need fast interactive layout reviews, while marketing needs final-qual
   
 기억 팁: 목적이 렌더러를 정한다.  
   
-다시 볼 곳: 레슨 「시각화 전략」 본문 2~3번째 문단
+다시 볼 곳: 레슨 「시각화 전략」 1단계 '렌더러와 렌더러 설정'
 
 </details>
 
@@ -1363,7 +1363,7 @@ Two sites review the same robot cell with the same renderer version and settings
   
 기억 팁: 렌더러 + 장면 상태를 함께 고정.  
   
-다시 볼 곳: 레슨 「시각화 전략」 본문 2번째와 4번째 문단
+다시 볼 곳: 레슨 「시각화 전략」 5단계 '렌더링 계약 만들기'
 
 </details>
 
@@ -1391,7 +1391,7 @@ Your downstream teams switch gripper variants after receiving assets from a DCC 
   
 기억 팁: 우리가 쓰는 기능 = 우리가 시험할 기능.  
   
-다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 본문 2번째 문단
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 2단계 '컴포지션 보존', 6단계 '열린다 ≠ 호환된다'
 
 </details>
 
@@ -1419,7 +1419,7 @@ A vendor tool imports your assets correctly, but on export it drops all sss: cus
   
 기억 팁: 결과표가 도구의 자리를 정한다.  
   
-다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 본문 2~3번째 문단
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 1단계 '데이터 방향', 4단계 '커스텀 데이터와 버전'
 
 </details>
 
@@ -1447,7 +1447,7 @@ In a two-phase exchange, why should phase 1 extract the source data as faithfull
   
 기억 팁: 먼저 보존, 나중에 맞춤.  
   
-다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 본문 3번째 문단
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 3단계 '2단계 교환 패턴'
 
 </details>
 
@@ -1475,7 +1475,7 @@ In scenegraph instancing, what is a prototype?
   
 기억 팁: 프로토타입 = 함께 쓰는 원판.  
   
-다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 본문 3~4번째 문단
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 2단계 '인스턴싱: 로드된 것을 공유'
 
 </details>
 
@@ -1503,7 +1503,7 @@ A warehouse scene has 500 identical robots. Opening the scene takes too long, an
   
 기억 팁: 미루기 = 페이로드, 나눠 쓰기 = 인스턴싱.  
   
-다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 본문 2~3번째와 5번째 문단
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 1단계 '페이로드: 무엇을 로드할지', 2단계 '인스턴싱: 로드된 것을 공유', 6단계 '포인트 인스턴서와 조합'
 
 </details>
 
@@ -1531,7 +1531,7 @@ Which pilot scope makes an OpenUSD adoption case most credible?
   
 기억 팁: 작게, 기한 있게, 숫자로.  
   
-다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 본문 2번째 문단
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 1단계 '현재 문제와 기준값', 3단계 '비용, 수용 증거, 대안'
 
 </details>
 
@@ -1559,7 +1559,7 @@ USD는 Pixar에서 시작해 2016년 오픈소스로 공개되었습니다. AOUS
   
 기억 팁: 사용은 자유, 표준화는 AOUSD.  
   
-다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 본문 1~2번째 문단
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 1단계 'USD의 출발'
 
 </details>
 
@@ -1591,7 +1591,7 @@ What is a prim path such as /Cell/Robot_01/Gripper used for?
   
 기억 팁: 경로 = 장면 속 주소, 파일 위치 아님.  
   
-다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 3단계(프림: 장면 속 물체와 그 주소)
+다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 3단계 '프림: 장면 속 물체와 그 주소'
 
 </details>
 
@@ -1619,7 +1619,7 @@ On the prim /World/Robot, which item is a property of that prim rather than a ch
   
 기억 팁: / 는 자식 프림, . 은 프로퍼티.  
   
-다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 4단계(프로퍼티: 물체가 가진 실제 데이터)
+다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 4단계 '프로퍼티: 물체가 가진 실제 데이터'
 
 </details>
 
@@ -1647,7 +1647,7 @@ What can a relationship target?
   
 기억 팁: rel = 경로 화살표.  
   
-다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 본문 3번째 문단
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 3단계 '릴레이션십: 다른 대상을 가리키는 경로'
 
 </details>
 
@@ -1686,7 +1686,7 @@ print(rel.GetTargets())
   
 기억 팁: 타깃 여러 개 OK, 타임 샘플 X.  
   
-다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 본문 3번째 문단과 보충 문단
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 3단계 '릴레이션십: 다른 대상을 가리키는 경로'
 
 </details>
 
@@ -1714,7 +1714,7 @@ A pipeline renames robot.usda to robot.usd without changing its content. Will to
   
 기억 팁: .usd = 어느 쪽이든.  
   
-다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 본문 2번째 문단
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 3단계 '.usd: 내용을 보고 판단하는 범용 확장자'
 
 </details>
 
@@ -1742,7 +1742,7 @@ You need to read a binary layer as text during debugging. What does usdcat robot
   
 기억 팁: usdcat = 포맷 번역기.  
   
-다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 본문 3번째 문단
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 5단계 '파이프라인에서는 레이어, 마지막에 USDZ'
 
 </details>
 
@@ -1770,7 +1770,7 @@ Which pairing of a schema and its OpenUSD domain is NOT correct?
   
 기억 팁: 이름 앞부분(Physics…)이 도메인을 알려 준다.  
   
-다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 본문 2번째 문단
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 2단계 '조명, 스켈레톤, 물리'
 
 </details>
 
@@ -1798,7 +1798,7 @@ USD 파일에 '이 링크는 질량 2kg의 리지드 바디'라고 적는 것은
   
 기억 팁: 기술 ≠ 실행.  
   
-다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 본문 3~4번째 문단
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 3단계 '기술(description)과 실행(behavior)의 구분'
 
 </details>
 
@@ -1826,7 +1826,7 @@ What does applying an API schema to a prim do?
   
 기억 팁: 타입은 하나, API는 덧붙이기.  
   
-다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 본문 3번째 문단
+다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 4단계 'API 스키마: 타입을 바꾸지 않고 기능 추가'
 
 </details>
 
@@ -1854,7 +1854,7 @@ Why do schemas matter when several tools exchange the same robot data?
   
 기억 팁: 스키마 = 공용 사전.  
   
-다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 본문 4번째 문단
+다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 1단계 '스키마는 합의된 의미를 주는 설계도'
 
 </details>
 
@@ -1882,7 +1882,7 @@ Which USDA line authors time samples for an attribute?
   
 기억 팁: = 값 은 기본값, .timeSamples 는 시간별 값.  
   
-다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 2번째 문단
+다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 1단계 '두 가지 작성 방식'
 
 </details>
 
@@ -1910,7 +1910,7 @@ By default, which attribute values are linearly interpolated between time sample
   
 기억 팁: 실수는 섞고, 나머지는 유지.  
   
-다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 4번째 문단
+다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 4단계 '샘플 사이의 값: 보간'
 
 </details>
 
@@ -1938,7 +1938,7 @@ A strong sublayer authors time samples {0: 1.0, 10: 3.0} for /G.w. A weaker subl
   
 기억 팁: Default 질의 = 기본값만 본다.  
   
-다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 3번째와 6번째 문단
+다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 2단계 '기본값 ≠ 0프레임 값', 6단계 '강도와의 관계, 그리고 시뮬레이션과의 차이'
 
 </details>
 
@@ -1966,7 +1966,7 @@ A layer authors metersPerUnit = 1.0. What does this mean?
   
 기억 팁: metersPerUnit = 1단위가 몇 m?  
   
-다시 볼 곳: 레슨 「메타데이터」 본문 2~3번째 문단
+다시 볼 곳: 레슨 「메타데이터」 1단계 '레이어 메타데이터'
 
 </details>
 
@@ -1994,7 +1994,7 @@ Which of these is prim metadata rather than layer metadata?
   
 기억 팁: 파일 전체 = 레이어, 물체 하나 = 프림.  
   
-다시 볼 곳: 레슨 「메타데이터」 본문 2번째 문단
+다시 볼 곳: 레슨 「메타데이터」 2단계 '프림과 프로퍼티 메타데이터'
 
 </details>
 
@@ -2022,7 +2022,7 @@ In OpenUSD composition, what is an arc?
   
 기억 팁: 아크 = 오피니언을 끌어오는 줄.  
   
-다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 본문 1~2번째 문단
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 1단계 '컴포지션이란'
 
 </details>
 
@@ -2050,7 +2050,7 @@ How do inherits and specializes differ?
   
 기억 팁: I = 강한 전파, S = 약한 기본값.  
   
-다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 본문 2번째 문단
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 5단계 '인헤릿·스페셜라이즈·리로케이트' · 레슨 「요구사항에 맞는 아크 선택」 5단계 '일괄 전파는 인헤릿, 덮어쓸 수 있는 기본값은 스페셜라이즈'
 
 </details>
 
@@ -2078,7 +2078,7 @@ LIVRPS와 LIVERPS는 같은 순서에 리로케이트를 V와 R 사이에 넣었
   
 기억 팁: V 다음 E(relocatEs), 그다음 R.  
   
-다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 【참고: LIVERPS】 문단
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 참고: LIVERPS
 
 </details>
 
@@ -2106,7 +2106,7 @@ In one layer, /Q references robot.usda (which sets x = 1) and also inherits the 
   
 기억 팁: L > I > V > R > P > S.  
   
-다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 4단계(문제를 푸는 3단계 절차)
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS'
 
 </details>
 
@@ -2134,7 +2134,7 @@ A referenced supplier asset puts the gripper at /Robot/Tool, but your pipeline e
   
 기억 팁: 옮겨 보이기 = 리로케이트.  
   
-다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 본문 2번째 문단
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 5단계 '인헤릿·스페셜라이즈·리로케이트'
 
 </details>
 
@@ -2162,7 +2162,7 @@ Requirements: each customer picks a paint finish for a robot model, the factory 
   
 기억 팁: 고르기·반복·미루기를 각각 다른 아크로.  
   
-다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 본문 2~3번째 문단
+다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 1단계 '같은 에셋을 여러 위치에 배치 → 레퍼런스', 6단계 '요구사항이 여러 개면 조합'
 
 </details>
 
@@ -2190,7 +2190,7 @@ Why should a payload's root prim keep simple bounding information outside the pa
   
 기억 팁: 이름표는 밖, 무거운 짐은 안.  
   
-다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 3번째 문단
+다시 볼 곳: 레슨 「레퍼런스와 페이로드」 5단계 '설계 팁: 식별 정보는 바깥, 무거운 메시는 안'
 
 </details>
 
@@ -2218,7 +2218,7 @@ robot.usda declares defaultPrim = "Robot", but its root prim was renamed to Robo
   
 기억 팁: 루트 이름을 바꾸면 defaultPrim도 같이.  
   
-다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 1번째 문단과 보충 문단
+다시 볼 곳: 레슨 「레퍼런스와 페이로드」 2단계 'defaultPrim이 없는 파일을 경로 없이 레퍼런스하면'
 
 </details>
 
@@ -2246,7 +2246,7 @@ In non-destructive editing, what happens to the original asset file when you ove
   
 기억 팁: 남의 파일은 읽기만, 쓰기는 내 레이어에.  
   
-다시 볼 곳: 레슨 「비파괴 협업」 본문 1~2번째 문단
+다시 볼 곳: 레슨 「비파괴 협업」 1단계 '비파괴 협업이란'
 
 </details>
 
@@ -2274,7 +2274,7 @@ The lighting layer is stronger than the layout layer in a shot. The lighting tea
   
 기억 팁: 강도는 결과, 소유권은 합의.  
   
-다시 볼 곳: 레슨 「비파괴 협업」 본문 4번째 문단
+다시 볼 곳: 레슨 「비파괴 협업」 4단계 '한계: 컴포지션은 의도를 모른다'
 
 </details>
 
@@ -2302,7 +2302,7 @@ How is a variant selection written in USDA?
   
 기억 팁: variants = 선택, variantSet = 정의.  
   
-다시 볼 곳: 레슨 「배리언트 세트」 본문 2번째 문단
+다시 볼 곳: 레슨 「배리언트 세트」 2단계 '선택도 오피니언이다'
 
 </details>
 
@@ -2330,7 +2330,7 @@ A 'lod' variant set selects 'high', and the 'high' variant contains a payload wi
   
 기억 팁: 선택 ≠ 로드.  
   
-다시 볼 곳: 레슨 「배리언트 세트」 본문 3번째 문단
+다시 볼 곳: 레슨 「배리언트 세트」 4단계 '배리언트 안에는 무엇이든 넣을 수 있다' · 레슨 「레퍼런스와 페이로드」 4단계 '코드로 로드 제어하기'
 
 </details>
 
@@ -2358,7 +2358,7 @@ GetPropertyStack()은 기여하는 스펙을 강한 순으로 보여 줍니다. 
   
 기억 팁: 스택 첫 줄 = 이기는 값.  
   
-다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 본문 2번째 문단 5번 항목
+다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 5단계 '알아 둘 레이어 두 가지: 루트 레이어와 세션 레이어'
 
 </details>
 
@@ -2370,7 +2370,7 @@ You try to author a damage flag on /Rack_07/Shelf_3 from Python, and USD raises 
 
 - **A.** The attribute name is invalid; rename it without any namespace prefix / 어트리뷰트 이름이 잘못되었다. 네임스페이스 접두사 없이 이름을 다시 짓는다
   - [오답 · 함정: 이름 문제] 네임스페이스 이름은 유효합니다. 오류는 편집 위치(인스턴스 프록시) 때문입니다.
-- **B.** Shelf_3 is an instance proxy; de-instance Rack_07 or use a variant / Shelf_3은 인스턴스 프록시다. 랙의 인스턴싱을 풀거나 배리언트를 쓴다 ✅
+- **B.** Shelf_3 is an instance proxy; de-instance Rack_07 or use a variant / Shelf_3은 인스턴스 프록시다. Rack_07 인스턴싱 해제나 배리언트를 쓴다 ✅
   - [정답] 인스턴스 루트 아래 프림은 공유 프로토타입을 보여 주는 읽기용 프록시라 직접 편집할 수 없습니다. 그 랙만 해제하거나 다른 배리언트를 고릅니다.
 - **C.** The edit target is the session layer, which is read-only / 편집 대상이 읽기 전용인 세션 레이어이기 때문
   - [오답 · 함정: 세션 레이어 = 읽기 전용] 세션 레이어도 쓸 수 있습니다. 원인은 인스턴스 프록시입니다.
@@ -2386,7 +2386,7 @@ You try to author a damage flag on /Rack_07/Shelf_3 from Python, and USD raises 
   
 기억 팁: 인스턴스 아래는 읽기 전용.  
   
-다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 본문 2번째 문단 8번 항목
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 5단계 '질의 시간과 경로/활성 상태'
 
 </details>
 
@@ -2414,7 +2414,7 @@ In a well-designed workstream layer, what should each team's layer contain?
   
 기억 팁: 레이어 하나 = 책임 하나.  
   
-다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 본문 2~3번째 문단
+다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 2단계 '책임 정의'
 
 </details>
 
@@ -2442,7 +2442,7 @@ A new perception team must author sensor settings on robot prims that the physic
   
 기억 팁: 책임 → 레이어 → 순서.  
   
-다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 본문 2번째 문단과 보충 문단
+다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 4단계 '같은 프림을 두 팀이 함께 쓸 때'
 
 </details>
 
@@ -2470,7 +2470,7 @@ In a workflow diagram, what does a check (or gate) represent?
   
 기억 팁: 검사 = 다음 단계로 가는 문.  
   
-다시 볼 곳: 레슨 「워크플로 다이어그램」 본문 2번째 문단
+다시 볼 곳: 레슨 「워크플로 다이어그램」 2단계 '검사와 화살표 라벨'
 
 </details>
 
@@ -2498,7 +2498,7 @@ A shot places GripperTwoFinger version v1.4.0 at /Cell/Robot_03/Gripper. Which p
   
 기억 팁: 무엇·어디·어떤 버전, 세 이름은 따로.  
   
-다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 본문 2번째 문단
+다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 2단계 '세 가지 이름을 구분하기'
 
 </details>
 
@@ -2526,7 +2526,7 @@ What should a version manifest for a delivered scene list?
   
 기억 팁: 매니페스트 = 그날의 정확한 재료 목록.  
   
-다시 볼 곳: 레슨 「버전 관리와 재현성」 본문 3~4번째 문단
+다시 볼 곳: 레슨 「버전 관리와 재현성」 3단계 '구조만으로는 재현할 수 없다'
 
 </details>
 
@@ -2554,7 +2554,7 @@ During active modeling, artists want the newest robot every day; for the weekly 
   
 기억 팁: 작업 = 편의(latest), 리뷰 = 재현(pin).  
   
-다시 볼 곳: 레슨 「버전 관리와 재현성」 본문 1~4번째 문단
+다시 볼 곳: 레슨 「버전 관리와 재현성」 1단계 '편의: 유동(floating) 경로', 2단계 '재현: 고정(pinned) 경로'
 
 </details>
 
@@ -2582,7 +2582,7 @@ Your team needs to store a new kind of robot data in USD. In what order should y
   
 기억 팁: 있는지 → 혼자 쓰는지 → 함께 쓰는지.  
   
-다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 본문 2~4번째 문단
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 1단계 '기존 스키마부터 확인', 2단계 '커스텀 프로퍼티: 빠르고 가볍다', 3단계 '커스텀 스키마: 여러 소비자가 같은 의미로'
 
 </details>
 
@@ -2610,7 +2610,7 @@ Why should a handoff list every dependency explicitly instead of only the root f
   
 기억 팁: 루트만 넘기면 반쪽 핸드오프.  
   
-다시 볼 곳: 레슨 「의존성과 핸드오프」 본문 2~3번째 문단
+다시 볼 곳: 레슨 「의존성과 핸드오프」 2단계 '의존성의 네 종류'
 
 </details>
 
@@ -2638,7 +2638,7 @@ A shot was handed to a render farm with its layers but without a dependency list
   
 기억 팁: 레이어 + 텍스처 + 버전을 한 묶음으로.  
   
-다시 볼 곳: 레슨 「의존성과 핸드오프」 본문 2~3번째 문단
+다시 볼 곳: 레슨 「의존성과 핸드오프」 2단계 '의존성의 네 종류'
 
 </details>
 
@@ -2666,7 +2666,7 @@ usdchecker reports that a newly delivered asset has no defaultPrim. What is the 
   
 기억 팁: 문제는 들어온 문에서, 원본에서 고친다.  
   
-다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 본문 3번째 문단과 보충 문단
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 5단계 '계약을 지키지 않은 납품이 들어오면'
 
 </details>
 
@@ -2694,7 +2694,7 @@ upAxis와 metersPerUnit은 데이터를 어떻게 해석할지 알려 주는 선
   
 기억 팁: 정확한 선언 ≠ 계약 준수.  
   
-다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 본문 2번째 문단과 보충 문단
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 5단계 '계약을 지키지 않은 납품이 들어오면'
 
 </details>
 
@@ -2722,7 +2722,7 @@ Which measured bottleneck is scenegraph instancing designed to address?
   
 기억 팁: 반복 = 인스턴싱.  
   
-다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 본문 2번째 문단
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 3단계 '같은 물체 수천 개 → 인스턴싱'
 
 </details>
 
@@ -2750,7 +2750,7 @@ After converting a scene's layers to .usdc, open time on a small test scene drop
   
 기억 팁: 작은 장면의 숫자는 참고용.  
   
-다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 본문 4번째 문단
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 6단계 '대표 씬에서 다시 측정'
 
 </details>
 
@@ -2778,7 +2778,7 @@ An executive asks: "Once we adopt OpenUSD, will all our data conversion work dis
   
 기억 팁: 효과 + 전제 + 남은 일.  
   
-다시 볼 곳: 레슨 「이해관계자 가치」 본문 3~4번째 문단
+다시 볼 곳: 레슨 「이해관계자 가치」 4단계 '전제와 남은 작업도 함께'
 
 </details>
 
@@ -2806,7 +2806,7 @@ OpenUSD에는 Storm 외에도 구현 예제인 HdEmbree 등이 있고, 여러 �
   
 기억 팁: Hydra는 길, Storm은 그 길을 달리는 차 한 대.  
   
-다시 볼 곳: 레슨 「Hydra 아키텍처」 4~5단계
+다시 볼 곳: 레슨 「Hydra 아키텍처」 3단계 '데이터가 흐르는 방향'
 
 </details>
 
@@ -2834,7 +2834,7 @@ Hydra의 세 부분은 씬 델리게이트(장면 정보 전달), 렌더 인덱�
   
 기억 팁: 렌더 인덱스 = 인쇄 대기열.  
   
-다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계(Hydra의 세 부분)
+다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'
 
 </details>
 
@@ -2862,7 +2862,7 @@ Your team reviews in Storm, and the customer reviews in a path tracer. Final sig
   
 기억 팁: 승인 기준은 하나로.  
   
-다시 볼 곳: 레슨 「시각화 전략」 본문 2~4번째 문단
+다시 볼 곳: 레슨 「시각화 전략」 5단계 '렌더링 계약 만들기'
 
 </details>
 
@@ -2890,7 +2890,7 @@ When checking tool compatibility, which data directions should you test?
   
 기억 팁: 들어가고, 나오고, 돌아오고.  
   
-다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 본문 2번째 문단
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 1단계 '데이터 방향'
 
 </details>
 
@@ -2918,7 +2918,7 @@ Where should a tool's acceptance criteria come from?
   
 기억 팁: 우리 필요 = 우리 기준.  
   
-다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 본문 2번째와 4번째 문단
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 6단계 '열린다 ≠ 호환된다'
 
 </details>
 
@@ -2946,7 +2946,7 @@ Which approach lets USD read a foreign file format directly, as if it were a USD
   
 기억 팁: 읽는 법을 가르치는 플러그인.  
   
-다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 본문 5번째 문단
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 6단계 '구현 방식'
 
 </details>
 
@@ -2974,7 +2974,7 @@ A CAD-to-USD exporter produces one output: decimated meshes in meters, with join
   
 기억 팁: 보존은 한 번, 맞춤은 소비자마다.  
   
-다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 본문 3~4번째 문단
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 3단계 '2단계 교환 패턴', 4단계 '패턴이지 규칙은 아니다, 소비자마다 기준이 다르다'
 
 </details>
 
@@ -3002,7 +3002,7 @@ Can payloads and instancing be used together, for example a payload inside an in
   
 기억 팁: 로드 제어 + 공유 = 함께 가능.  
   
-다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 본문 5번째 문단
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 6단계 '포인트 인스턴서와 조합'
 
 </details>
 
@@ -3030,7 +3030,7 @@ In an adoption case, what is a baseline?
   
 기억 팁: 기준값 없이는 '얼마나 나아졌나'를 말할 수 없다.  
   
-다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 본문 2번째 문단
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 1단계 '현재 문제와 기준값'
 
 </details>
 
@@ -3058,7 +3058,7 @@ A pilot reports a 30% faster handoff. The baseline was measured on large cell re
   
 기억 팁: 같은 조건으로 전후 비교.  
   
-다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 본문 2~3번째 문단
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 1단계 '현재 문제와 기준값', 4단계 '이미지와 활동 수치는 증거가 아니다'
 
 </details>
 
@@ -3086,7 +3086,7 @@ Where can you find the official OpenUSD API documentation and specifications?
   
 기억 팁: 공식 = openusd.org.  
   
-다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 본문 3번째 문단
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 3단계 '커뮤니티 자원'
 
 </details>
 
@@ -3114,7 +3114,7 @@ AOUSD는 OpenUSD의 사양을 문서화하고 표준화해 여러 산업과 도�
   
 기억 팁: 코드가 기준 → 글이 기준.  
   
-다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 본문 2번째 문단
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 2단계 'AOUSD'
 
 </details>
 
@@ -3146,7 +3146,7 @@ Which description of an opinion, as the word is used for USD layers, is correct?
   
 기억 팁: 오피니언 = 후보 값, 스테이지 값 = 이긴 오피니언.  
   
-다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 중 '레이어: 내용을 적어 두는 문서' 부분
+다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 1단계 '레이어: 내용을 적어 두는 문서'
 
 </details>
 
@@ -3174,7 +3174,7 @@ In usdview, a user hides a robot; the change goes to the session layer. The user
   
 기억 팁: 세션 레이어 = 강하지만 임시.  
   
-다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 중 '루트 레이어와 세션 레이어' 부분
+다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 5단계 '알아 둘 레이어 두 가지: 루트 레이어와 세션 레이어'
 
 </details>
 
@@ -3202,7 +3202,7 @@ Which kind of property can hold time samples?
   
 기억 팁: 시간에 따라 변하면 어트리뷰트.  
   
-다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 중 어트리뷰트와 릴레이션십 비교 부분
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 2단계 '어트리뷰트는 시간에 따라 변할 수 있다', 4단계 '릴레이션십은 타임 샘플을 가질 수 없다'
 
 </details>
 
@@ -3230,7 +3230,7 @@ A schema declares an attribute as 'uniform token axis'. What does 'uniform' tell
   
 기억 팁: uniform = 시간 불변.  
   
-다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 중 'uniform 변형성' 설명
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 2단계 '어트리뷰트는 시간에 따라 변할 수 있다'
 
 </details>
 
@@ -3278,7 +3278,7 @@ print(r1.GetRelationship("tool").GetTargets(), r1.GetRelationship("inner").GetTa
   
 기억 팁: 에셋 밖을 가리키는 rel은 레퍼런스하면 끊긴다.  
   
-다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 중 '왜 릴레이션십을 써야 할까요' 부분
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 5단계 '왜 문자열 대신 릴레이션십을 쓸까'
 
 </details>
 
@@ -3306,7 +3306,7 @@ USD는 같은 내용을 여러 인코딩으로 저장합니다. .usda는 텍스�
   
 기억 팁: c = Crate = 바이너리.  
   
-다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 중 포맷별 설명 목록
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 2단계 '.usdc: 빠르고 작은 바이너리'
 
 </details>
 
@@ -3334,7 +3334,7 @@ A text root layer shot.usda lists two sublayers: layout.usda (text) and scan.usd
   
 기억 팁: 포맷은 강도와 무관, 섞어 써도 된다.  
   
-다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 중 '포맷은 강도와 관계없다' 부분
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 6단계 '포맷은 강도와 관계없다'
 
 </details>
 
@@ -3362,7 +3362,7 @@ Which schema domain contains Xform and Mesh?
   
 기억 팁: Geom = 모양과 위치.  
   
-다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 중 도메인 목록
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 1단계 '스키마 도메인: USD가 표현하는 영역'
 
 </details>
 
@@ -3390,7 +3390,7 @@ UsdLux 같은 스키마는 '이런 조명이 있다'를 기술합니다. 그 값
   
 기억 팁: 기술은 USD, 실행은 런타임.  
   
-다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 중 '기술과 실행의 구분' 부분
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 3단계 '기술(description)과 실행(behavior)의 구분'
 
 </details>
 
@@ -3418,7 +3418,7 @@ Your files apply a custom API schema, SssGripperAPI. A partner tool opens them w
   
 기억 팁: 스키마 = 모두가 알아야 통하는 약속.  
   
-다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 중 '스키마의 가치는 합의된 의미' 부분
+다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 1단계 '스키마는 합의된 의미를 주는 설계도'
 
 </details>
 
@@ -3454,7 +3454,7 @@ print(cell.GetAppliedSchemas())
   
 기억 팁: 다중 적용 = 이름표 붙여 여러 번.  
   
-다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 중 단일 적용과 다중 적용 설명
+다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 5단계 '단일 적용과 다중 적용'
 
 </details>
 
@@ -3492,7 +3492,7 @@ double/float는 기본적으로 선형 보간되지만, 스테이지 보간 방�
   
 기억 팁: Held = 다음 샘플까지 이전 값 유지.  
   
-다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 중 보간 설명
+다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 4단계 '샘플 사이의 값: 보간'
 
 </details>
 
@@ -3530,7 +3530,7 @@ print(attr.Get(), attr.Get(20))
   
 기억 팁: Default ≠ 0프레임, 범위 밖은 끝 값 유지.  
   
-다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 중 '기본값 = 0프레임 값이 아니다' 부분과 보간 설명
+다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 2단계 '기본값 ≠ 0프레임 값', 4단계 '샘플 사이의 값: 보간'
 
 </details>
 
@@ -3558,7 +3558,7 @@ kind는 프림이 component(완결된 에셋), assembly(에셋 묶음) 등 어�
   
 기억 팁: kind = 모델의 종류.  
   
-다시 볼 곳: 레슨 「메타데이터」 중 프림 메타데이터 목록
+다시 볼 곳: 레슨 「메타데이터」 2단계 '프림과 프로퍼티 메타데이터'
 
 </details>
 
@@ -3586,7 +3586,7 @@ metersPerUnit은 장면의 1단위가 몇 미터인지 알려 주는 레이어 �
   
 기억 팁: 실제 크기 = 값 × metersPerUnit.  
   
-다시 볼 곳: 레슨 「메타데이터」 중 upAxis와 metersPerUnit 설명
+다시 볼 곳: 레슨 「메타데이터」 1단계 '레이어 메타데이터'
 
 </details>
 
@@ -3614,7 +3614,7 @@ A shot references robot.usda. Inside robot.usda, /Robot has a 'gripper' variant 
   
 기억 팁: 아크는 겹겹이 조합된다.  
   
-다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 중 '이 메커니즘들은 함께 쓸 수 있습니다' 부분
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 7단계 '아크는 조합해서 쓴다'
 
 </details>
 
@@ -3642,7 +3642,7 @@ LIVRPS는 강한 순서로 Local, Inherits, VariantSets, References, Payloads, S
   
 기억 팁: L이 가장 강하고 S가 가장 약하다.  
   
-다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 중 'LIVRPS' 설명
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS'
 
 </details>
 
@@ -3683,7 +3683,7 @@ print(q.GetAttribute("x").Get())
   
 기억 팁: I는 V·R·P보다 강하다.  
   
-다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 중 'LIVRPS' 설명과 '문제를 푸는 3단계 절차'
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS'
 
 </details>
 
@@ -3711,7 +3711,7 @@ In asset.usda, /Robot authors speed = 1.5 directly and also has a 'mode' variant
   
 기억 팁: 중첩되면 안쪽 승자부터.  
   
-다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 중 '아크 안에 또 아크가 있을 때' 부분
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS', 5단계 '고급: 아크 안에 또 아크가 있을 때'
 
 </details>
 
@@ -3739,7 +3739,7 @@ A digital twin of a cell must be shown either 'as built' or 'as planned', switch
   
 기억 팁: 고르기 = 배리언트.  
   
-다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 중 요구사항 키워드 목록
+다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 3단계 '여러 대안 중 선택 → 배리언트 세트'
 
 </details>
 
@@ -3781,7 +3781,7 @@ Usd.Stage.Open(path, Usd.Stage.LoadNone)은 페이로드를 로드하지 않고 
   
 기억 팁: LoadNone → 필요한 것만 Load.  
   
-다시 볼 곳: 레슨 「레퍼런스와 페이로드」 중 로드 정책 설명
+다시 볼 곳: 레슨 「레퍼런스와 페이로드」 4단계 '코드로 로드 제어하기'
 
 </details>
 
@@ -3809,7 +3809,7 @@ In one layer, /Library/Bolt is defined once, and /Cell/Bolt_01 to /Cell/Bolt_20 
   
 기억 팁: 레퍼런스 = 복사가 아닌 연결.  
   
-다시 볼 곳: 레슨 「레퍼런스와 페이로드」 중 레퍼런스 설명과 용어 'Internal reference'
+다시 볼 곳: 레슨 「레퍼런스와 페이로드」 1단계 '레퍼런스: 프림을 지정한 위치로 가져오기', 핵심 용어
 
 </details>
 
@@ -3837,7 +3837,7 @@ What is a sparse override?
   
 기억 팁: 필요한 것만 덮어쓴다.  
   
-다시 볼 곳: 레슨 「비파괴 협업」 중 희소(sparse) 오버라이드 설명
+다시 볼 곳: 레슨 「비파괴 협업」 2단계 '희소(sparse) 오버라이드'
 
 </details>
 
@@ -3865,7 +3865,7 @@ To move one robot for a single shot, an artist opens the shared robot asset file
   
 기억 팁: 남의 파일은 읽기만, 내 변경은 내 레이어에.  
   
-다시 볼 곳: 레슨 「비파괴 협업」 중 비파괴 협업의 정의와 예시
+다시 볼 곳: 레슨 「비파괴 협업」 1단계 '비파괴 협업이란', 2단계 '희소(sparse) 오버라이드'
 
 </details>
 
@@ -3893,7 +3893,7 @@ A prim's 'gripper' variant set has 'suction' selected. What happens to the opini
   
 기억 팁: 선택 = 하나만 보임, 나머지는 보관.  
   
-다시 볼 곳: 레슨 「배리언트 세트」 중 배리언트 세트 정의와 '선택을 바꾸면 자식 프림 구성도 바뀐다' 부분
+다시 볼 곳: 레슨 「배리언트 세트」 1단계 '배리언트 세트와 배리언트', 5단계 '선택을 바꾸면 자식 프림 구성도 바뀐다'
 
 </details>
 
@@ -3921,7 +3921,7 @@ A robot model needs 3 gripper types and 4 paint colors, and any gripper may be c
   
 기억 팁: 독립된 선택마다 세트 하나.  
   
-다시 볼 곳: 레슨 「배리언트 세트」 중 배리언트 세트 정의와 설계 원칙
+다시 볼 곳: 레슨 「배리언트 세트」 1단계 '배리언트 세트와 배리언트'
 
 </details>
 
@@ -3949,7 +3949,7 @@ Which Python call tells you whether an attribute's value comes from its default,
   
 기억 팁: 어느 레이어? → Stack, 어떤 종류? → ResolveInfo.  
   
-다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 중 진단 도구 목록과 용어 'Resolve info'
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 6단계 '진단 도구', 핵심 용어
 
 </details>
 
@@ -3961,7 +3961,7 @@ You authored a new color on /Cell/Robot_05 in your layer, which participates in 
 
 - **A.** Whether your layer is saved in .usdc instead of .usda / 내 레이어가 .usda가 아니라 .usdc로 저장되었는지
   - [오답 · 함정: 포맷이 표시를 막는다] 포맷은 합성 결과에 영향을 주지 않습니다. 프림이 통째로 빠진 원인이 될 수 없습니다.
-- **B.** Whether a stronger layer set active = false on Robot_05 / 더 강한 레이어가 active = false를 적었는지 ✅
+- **B.** Whether a stronger layer set active = false on Robot_05 / 더 강한 레이어가 Robot_05를 비활성화했는지 ✅
   - [정답] active = false이면 프림과 하위 계층이 합성 결과에서 비활성화되어 Traverse()에 나오지 않습니다. 경로/활성 상태 확인 단계에 해당합니다.
 - **C.** Whether the color attribute needs time samples instead of a default / 색 어트리뷰트에 기본값 대신 타임 샘플이 필요한지
   - [오답 · 함정: 값 종류 문제] 값 종류는 프로퍼티 값에만 영향을 줍니다. 프림 자체가 사라지는 현상과 관계없습니다.
@@ -3977,7 +3977,7 @@ You authored a new color on /Cell/Robot_05 in your layer, which participates in 
   
 기억 팁: 프림이 통째로 없다 → 경로·active 확인.  
   
-다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 중 진단 순서의 '경로/활성 상태' 단계와 용어 'active'
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 5단계 '질의 시간과 경로/활성 상태'
 
 </details>
 
@@ -4019,7 +4019,7 @@ subLayers 목록에서 앞에 적힌 레이어가 강합니다. GetPropertyStack
   
 기억 팁: 스택의 맨 앞 = 이긴 값.  
   
-다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 중 '더 강한 오피니언' 확인 단계
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 4단계 '더 강한 오피니언과 편집 대상'
 
 </details>
 
@@ -4047,7 +4047,7 @@ A shot has subLayers = [sim_setup.usda, lighting.usda, layout.usda]. Which layer
   
 기억 팁: subLayers는 위(앞)가 이긴다.  
   
-다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 중 '강도 순서' 단계
+다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 3단계 '레이어 배치와 강도 순서'
 
 </details>
 
@@ -4075,7 +4075,7 @@ Layout and lighting artists both save their edits into the same shot.usda file a
   
 기억 팁: 팀 하나 = 레이어 하나.  
   
-다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 중 '레이어 배치' 단계와 흔한 실수
+다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 3단계 '레이어 배치와 강도 순서'
 
 </details>
 
@@ -4103,7 +4103,7 @@ In a robot-cell workflow diagram, which box is a consumer?
   
 기억 팁: 만든다 = 생산자, 받는다 = 소비자.  
   
-다시 볼 곳: 레슨 「워크플로 다이어그램」 중 좋은 다이어그램의 구성 요소
+다시 볼 곳: 레슨 「워크플로 다이어그램」 1단계 '생산자, 산출물, 소비자'
 
 </details>
 
@@ -4131,7 +4131,7 @@ Which arrow label in a CAD-to-simulator workflow diagram is the most useful?
   
 기억 팁: 화살표 = 무엇이 넘어가는가.  
   
-다시 볼 곳: 레슨 「워크플로 다이어그램」 중 '화살표 라벨' 항목과 나쁜 예
+다시 볼 곳: 레슨 「워크플로 다이어그램」 2단계 '검사와 화살표 라벨'
 
 </details>
 
@@ -4159,7 +4159,7 @@ Why should a prim not be named Robot_v3 to mark its release?
   
 기억 팁: 버전은 이름이 아니라 기록에.  
   
-다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 중 세 가지 이름 구분과 명명 규칙
+다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 5단계 '버전 번호는 이름에 넣지 않는다'
 
 </details>
 
@@ -4187,7 +4187,7 @@ What is a pinned reference?
   
 기억 팁: pinned = 핀으로 꽂아 둔 버전.  
   
-다시 볼 곳: 레슨 「버전 관리와 재현성」 중 편의와 재현 두 목적 설명
+다시 볼 곳: 레슨 「버전 관리와 재현성」 2단계 '재현: 고정(pinned) 경로'
 
 </details>
 
@@ -4215,7 +4215,7 @@ A delivery manifest pinned every layer version but did not list textures. A mont
   
 기억 팁: 매니페스트 = 레이어 + 텍스처 + 버전.  
   
-다시 볼 곳: 레슨 「버전 관리와 재현성」 중 매니페스트 설명
+다시 볼 곳: 레슨 「버전 관리와 재현성」 3단계 '구조만으로는 재현할 수 없다'
 
 </details>
 
@@ -4243,7 +4243,7 @@ Compared with a custom schema, what does a namespaced custom property such as ss
   
 기억 팁: 프로퍼티 = 빠름, 스키마 = 합의.  
   
-다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 중 '커스텀 프로퍼티'와 '커스텀 스키마' 단계
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 2단계 '커스텀 프로퍼티: 빠르고 가볍다'
 
 </details>
 
@@ -4271,7 +4271,7 @@ What is a codeless schema?
   
 기억 팁: codeless = 컴파일 없이 정의만.  
   
-다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 중 '커스텀 스키마' 단계와 용어 'Codeless schema'
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 3단계 '커스텀 스키마: 여러 소비자가 같은 의미로'
 
 </details>
 
@@ -4299,7 +4299,7 @@ Which item is an 'application assumption' dependency in a handoff?
   
 기억 팁: 앱 가정 = 받는 쪽이 전제하는 환경.  
   
-다시 볼 곳: 레슨 「의존성과 핸드오프」 중 의존성의 종류 목록
+다시 볼 곳: 레슨 「의존성과 핸드오프」 2단계 '의존성의 네 종류'
 
 </details>
 
@@ -4327,7 +4327,7 @@ The lighting team received a shot, but a custom shader appears gray because its 
   
 기억 팁: 레이어 밖의 파일도 의존성.  
   
-다시 볼 곳: 레슨 「의존성과 핸드오프」 중 의존성의 종류 목록과 흔한 실수
+다시 볼 곳: 레슨 「의존성과 핸드오프」 2단계 '의존성의 네 종류'
 
 </details>
 
@@ -4355,7 +4355,7 @@ What should an asset guideline say about variant sets?
   
 기억 팁: 계약 = 쓰는 쪽이 믿을 수 있는 약속.  
   
-다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 중 가이드라인 포함 항목 목록
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 2단계 '계약 항목 2: 스키마, 의존성, 구성 선택'
 
 </details>
 
@@ -4383,7 +4383,7 @@ A team plans to convert every layer to .usdc because a blog says it is faster. P
   
 기억 팁: 측정 → 병목에 맞는 조치 → 재측정.  
   
-다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 중 병목-해결책 대응과 재측정 설명
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 1단계 '측정이 먼저', 6단계 '대표 씬에서 다시 측정'
 
 </details>
 
@@ -4411,7 +4411,7 @@ OpenUSD의 가치는 '누구에게 어떤 관찰 가능한 결과가 생기는�
   
 기억 팁: 효과는 대상과 짝지어 말한다.  
   
-다시 볼 곳: 레슨 「이해관계자 가치」 중 기능-효과-대상 예시 목록
+다시 볼 곳: 레슨 「이해관계자 가치」 3단계 '파이프라인 담당과 관리자'
 
 </details>
 
@@ -4439,7 +4439,7 @@ Hydra는 씬 델리게이트 → 렌더 인덱스 → 렌더 델리게이트로 
   
 기억 팁: Hd로 시작하면 Hydra 델리게이트.  
   
-다시 볼 곳: 레슨 「Hydra 아키텍처」 중 'OpenUSD에 들어 있는 렌더 델리게이트' 부분
+다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계 'OpenUSD에 들어 있는 렌더 델리게이트'
 
 </details>
 
@@ -4467,7 +4467,7 @@ What should a shared review layer contain so that reviewers see the same scene s
   
 기억 팁: 리뷰 레이어 = 모두가 같은 장면을 보는 약속.  
   
-다시 볼 곳: 레슨 「시각화 전략」 중 실무 팁과 용어 'Review layer'
+다시 볼 곳: 레슨 「시각화 전략」 5단계 '렌더링 계약 만들기'
 
 </details>
 
@@ -4495,7 +4495,7 @@ A customer asks you to reproduce, one month from now, exactly what they approved
   
 기억 팁: 재현 = 장면 상태 + 렌더 조건 + 고정 버전.  
   
-다시 볼 곳: 레슨 「시각화 전략」 중 맞춰야 할 항목 목록과 실무 팁
+다시 볼 곳: 레슨 「시각화 전략」 5단계 '렌더링 계약 만들기'
 
 </details>
 
@@ -4523,7 +4523,7 @@ In a tool-compatibility test, what does a round-trip test check?
   
 기억 팁: round trip = 들어갔다 나와도 남는가.  
   
-다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 중 호환성 검증 항목과 용어 'Round trip'
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 1단계 '데이터 방향'
 
 </details>
 
@@ -4551,7 +4551,7 @@ A vendor tool exports with UsdUtils.FlattenLayerStack instead of Stage.Flatten. 
   
 기억 팁: Stage.Flatten = 전부 굽기, FlattenLayerStack = 레이어만 합치기.  
   
-다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 중 '두 가지 평탄화' 부분
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 5단계 '두 가지 평탄화'
 
 </details>
 
@@ -4579,7 +4579,7 @@ Which is an example of conceptual data mapping from CAD to USD?
   
 기억 팁: 개념을 개념으로 옮긴다.  
   
-다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 중 '개념 데이터 매핑' 부분
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 2단계 '개념 데이터 매핑'
 
 </details>
 
@@ -4607,7 +4607,7 @@ A robot model is exchanged for a physics simulation consumer. Which acceptance c
   
 기억 팁: 기준은 받는 사람이 정한다.  
   
-다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 중 소비자별 수용 기준 설명
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 4단계 '패턴이지 규칙은 아니다, 소비자마다 기준이 다르다'
 
 </details>
 
@@ -4635,7 +4635,7 @@ Which schema is designed for millions of simple copies, such as bolts or trees, 
   
 기억 팁: 아주 많고 단순하면 PointInstancer.  
   
-다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 중 인스턴싱 규칙과 용어 'PointInstancer'
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 6단계 '포인트 인스턴서와 조합'
 
 </details>
 
@@ -4693,7 +4693,7 @@ instanceable 프림 중 컴포지션이 같은 것끼리 하나의 프로토타�
   
 기억 팁: 같은 결과끼리만 공유.  
   
-다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 중 인스턴싱의 규칙
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 3단계 '인스턴스 루트는 각자 다를 수 있다'
 
 </details>
 
@@ -4721,7 +4721,7 @@ A pilot reports 40% fewer rework items after adopting per-team layers. During th
   
 기억 팁: 같은 조건의 기준값과 비교한다.  
   
-다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 중 '현재 문제: 기준값' 항목과 결과 측정 설명
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 1단계 '현재 문제와 기준값'
 
 </details>
 
@@ -4749,7 +4749,7 @@ USD는 Pixar에서 영화 제작 파이프라인을 위해 개발되었고 2016�
   
 기억 팁: 2016 공개, 2023 AOUSD.  
   
-다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 중 USD의 시작과 AOUSD 설명
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 1단계 'USD의 출발'
 
 </details>
 
@@ -4777,7 +4777,7 @@ AOUSD는 2023년 Pixar, Adobe, Apple, Autodesk, NVIDIA가 설립한 단체로, J
   
 기억 팁: AOUSD = 사양 표준화, 인증 아님.  
   
-다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 중 AOUSD 설명과 '주의할 점'
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 2단계 'AOUSD'
 
 </details>
 
@@ -4809,7 +4809,7 @@ Which prim is the parent of /Cell/Robot_02/Base?
   
 기억 팁: 마지막 / 앞까지가 부모.  
   
-다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 중 '프림: 장면 속 물체와 그 주소' 부분
+다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 3단계 '프림: 장면 속 물체와 그 주소'
 
 </details>
 
@@ -4837,7 +4837,7 @@ A stage is opened from shot.usda, which sublayers three layers that all author /
   
 기억 팁: 레이어 = 재료, 스테이지 = 완성품.  
   
-다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 중 '스테이지: 레이어를 합친 최종 장면' 부분
+다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 2단계 '스테이지: 레이어를 합친 최종 장면'
 
 </details>
 
@@ -4865,7 +4865,7 @@ Which attribute value type is meant for a file path, such as a texture image?
   
 기억 팁: 파일 = asset, 장면 속 대상 = rel.  
   
-다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 중 어트리뷰트 타입 목록
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 1단계 '어트리뷰트: 타입이 정해진 값'
 
 </details>
 
@@ -4893,7 +4893,7 @@ Which USDA line declares an array attribute of 3D points?
   
 기억 팁: [] = 여러 개 값.  
   
-다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 중 어트리뷰트 타입 설명
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 1단계 '어트리뷰트: 타입이 정해진 값'
 
 </details>
 
@@ -4921,7 +4921,7 @@ Many shots reference robot.usd. The asset team re-saves robot.usd with binary en
   
 기억 팁: .usd = 이름은 고정, 속은 바꿀 수 있음.  
   
-다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 중 '.usd' 항목
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 3단계 '.usd: 내용을 보고 판단하는 범용 확장자'
 
 </details>
 
@@ -4949,7 +4949,7 @@ A robot is described with UsdPhysics rigid bodies and joints. What actually runs
   
 기억 팁: USD는 적고, 런타임이 돌린다.  
   
-다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 중 '기술과 실행의 구분' 부분
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 3단계 '기술(description)과 실행(behavior)의 구분'
 
 </details>
 
@@ -4977,7 +4977,7 @@ UsdSkel은 스켈레톤, 스키닝, 스켈레탈 애니메이션을 기술하는
   
 기억 팁: 열린다 ≠ 똑같이 움직인다.  
   
-다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 중 도메인 목록과 '파일이 열린다 = 동작이 동일하다가 아닙니다' 부분
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 2단계 '조명, 스켈레톤, 물리', 4단계 '다른 앱에서 같은 결과를 얻으려면'
 
 </details>
 
@@ -5005,7 +5005,7 @@ Which of these is a typed (IsA) schema rather than an API schema?
   
 기억 팁: 타입은 명사(Mesh), API는 기능(…API).  
   
-다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 중 타입 스키마와 API 스키마 설명
+다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 2단계 '타입 스키마(Typed / IsA): 프림이 무엇인지', 4단계 'API 스키마: 타입을 바꾸지 않고 기능 추가'
 
 </details>
 
@@ -5033,7 +5033,7 @@ API 스키마는 단일 적용(PhysicsRigidBodyAPI, PhysicsCollisionAPI, Materia
   
 기억 팁: single = 한 번, multiple = 이름 붙여 여러 번.  
   
-다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 중 단일 적용과 다중 적용 설명
+다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 5단계 '단일 적용과 다중 적용'
 
 </details>
 
@@ -5061,7 +5061,7 @@ Which USDA line authors only a default value, with no time samples?
   
 기억 팁: = 값 → 기본값, .timeSamples → 시간별 값.  
   
-다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 중 기본값과 타임 샘플 작성 예
+다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 1단계 '두 가지 작성 방식'
 
 </details>
 
@@ -5098,7 +5098,7 @@ double/float 계열은 기본적으로 선형 보간되지만, string·token·bo
   
 기억 팁: 글자·참거짓·정수는 계단식.  
   
-다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 중 보간 설명
+다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 4단계 '샘플 사이의 값: 보간'
 
 </details>
 
@@ -5144,7 +5144,7 @@ print(attr.GetTimeSamples(), attr.Get(5))
   
 기억 팁: 샘플은 섞이지 않는다, 이긴 레이어 것만.  
   
-다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 중 '강도와의 관계' 부분과 보간 설명
+다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 4단계 '샘플 사이의 값: 보간', 6단계 '강도와의 관계, 그리고 시뮬레이션과의 차이'
 
 </details>
 
@@ -5172,7 +5172,7 @@ What is the documentation metadata field used for?
   
 기억 팁: documentation = 설명서.  
   
-다시 볼 곳: 레슨 「메타데이터」 중 프림·프로퍼티 메타데이터 목록
+다시 볼 곳: 레슨 「메타데이터」 2단계 '프림과 프로퍼티 메타데이터'
 
 </details>
 
@@ -5200,7 +5200,7 @@ Which prim metadata is commonly used to record an asset's identifying name and v
   
 기억 팁: assetInfo = 에셋 신분증.  
   
-다시 볼 곳: 레슨 「메타데이터」 중 프림 메타데이터 목록
+다시 볼 곳: 레슨 「메타데이터」 2단계 '프림과 프로퍼티 메타데이터'
 
 </details>
 
@@ -5228,7 +5228,7 @@ metersPerUnit을 작성하지 않으면 UsdGeom 폴백은 0.01, 즉 센티미터
   
 기억 팁: 단위는 적어야 전달된다.  
   
-다시 볼 곳: 레슨 「메타데이터」 중 upAxis·metersPerUnit 설명
+다시 볼 곳: 레슨 「메타데이터」 3단계 '메타데이터는 단순한 주석이 아니다'
 
 </details>
 
@@ -5256,7 +5256,7 @@ Where are sublayers listed in a USDA file?
   
 기억 팁: subLayers = 레이어 머리말, references = 프림 괄호.  
   
-다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 중 서브레이어 설명과 'USDA에서 레퍼런스를 적는 법' 부분
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 6단계 'USDA에서 레퍼런스를 적는 법', 핵심 용어
 
 </details>
 
@@ -5284,7 +5284,7 @@ Can one prim have both a reference and a payload at the same time?
   
 기억 팁: 아크는 섞어 쓰고, 강도는 LIVRPS로.  
   
-다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 중 '이 메커니즘들은 함께 쓸 수 있습니다' 부분
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 7단계 '아크는 조합해서 쓴다'
 
 </details>
 
@@ -5312,7 +5312,7 @@ A weaker sublayer is re-saved today, after the stronger sublayer was saved last 
   
 기억 팁: 자리가 강도를 정한다.  
   
-다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 중 3줄 요약과 '스스로 확인' Q3
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 핵심 먼저: 3줄 요약
 
 </details>
 
@@ -5340,7 +5340,7 @@ A weaker sublayer is re-saved today, after the stronger sublayer was saved last 
   
 기억 팁: S는 맨 끝, 누구에게나 진다.  
   
-다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 중 'LIVRPS' 설명
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS'
 
 </details>
 
@@ -5383,7 +5383,7 @@ print(r.GetAttribute("x").Get())
   
 기억 팁: 안쪽 승자부터, 바깥은 한 칸.  
   
-다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 중 '아크 안에 또 아크가 있을 때' 부분
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 5단계 '고급: 아크 안에 또 아크가 있을 때'
 
 </details>
 
@@ -5411,7 +5411,7 @@ A team used inherits to give all conveyors a default speed, then found that the 
   
 기억 팁: 강제 전파 = 인헤릿, 약한 기본값 = 스페셜라이즈.  
   
-다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 중 요구사항 키워드 목록과 흔한 실수
+다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 5단계 '일괄 전파는 인헤릿, 덮어쓸 수 있는 기본값은 스페셜라이즈', 흔한 실수·로봇 예시
 
 </details>
 
@@ -5439,7 +5439,7 @@ Requirements: (1) the safety team's speed limits must beat the layout team's val
   
 기억 팁: 요구 하나에 아크 하나, 그리고 조합.  
   
-다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 중 요구사항 키워드 목록과 조합 예
+다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 1단계 '같은 에셋을 여러 위치에 배치 → 레퍼런스', 6단계 '요구사항이 여러 개면 조합'
 
 </details>
 
@@ -5467,7 +5467,7 @@ references = @./robot.usda@</Robot>처럼 파일과 프림 경로를 지정하�
   
 기억 팁: 경로 생략 = defaultPrim.  
   
-다시 볼 곳: 레슨 「레퍼런스와 페이로드」 중 레퍼런스 설명
+다시 볼 곳: 레슨 「레퍼런스와 페이로드」 1단계 '레퍼런스: 프림을 지정한 위치로 가져오기'
 
 </details>
 
@@ -5495,7 +5495,7 @@ In a large factory scene opened with LoadNone, an engineer loads only Line 3. Wh
   
 기억 팁: working set = 지금 메모리에 있는 것.  
   
-다시 볼 곳: 레슨 「레퍼런스와 페이로드」 중 페이로드 설명과 용어 'Working set'
+다시 볼 곳: 레슨 「레퍼런스와 페이로드」 핵심 용어
 
 </details>
 
@@ -5523,7 +5523,7 @@ For one shot only, the layout team must bind a different material to a gripper i
   
 기억 팁: 남의 것 위에 내 over.  
   
-다시 볼 곳: 레슨 「비파괴 협업」 중 비파괴 협업 예시와 용어 'over'
+다시 볼 곳: 레슨 「비파괴 협업」 1단계 '비파괴 협업이란', 2단계 '희소(sparse) 오버라이드'
 
 </details>
 
@@ -5551,7 +5551,7 @@ In Python, what lets you author opinions inside a specific variant?
   
 기억 팁: 배리언트 안에 쓰려면 컨텍스트에 들어간다.  
   
-다시 볼 곳: 레슨 「배리언트 세트」 중 용어 'Variant edit context'
+다시 볼 곳: 레슨 「배리언트 세트」 핵심 용어
 
 </details>
 
@@ -5590,7 +5590,7 @@ print(vset.GetVariantNames(), vset.GetVariantSelection())
   
 기억 팁: 목록은 여러 개, 선택은 하나.  
   
-다시 볼 곳: 레슨 「배리언트 세트」 중 배리언트 세트 정의와 '선택이 없으면' 부분
+다시 볼 곳: 레슨 「배리언트 세트」 1단계 '배리언트 세트와 배리언트', 2단계 '선택도 오피니언이다'
 
 </details>
 
@@ -5618,7 +5618,7 @@ Your fixes in layout.usda never show up. shot.usda lists subLayers = [@./lightin
   
 기억 팁: 전혀 안 보이면 참여부터.  
   
-다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 중 진단 순서의 '레이어 참여' 단계
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 2단계 '대상과 레이어 참여 확인'
 
 </details>
 
@@ -5663,7 +5663,7 @@ print(attr.GetResolveInfo().GetSource(), attr.Get(12))
   
 기억 팁: 샘플이 안 먹으면 ResolveInfo로 출처 확인.  
   
-다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 중 진단 순서의 '질의 시간' 단계와 용어 'Resolve info'
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 5단계 '질의 시간과 경로/활성 상태', 6단계 '진단 도구'
 
 </details>
 
@@ -5691,7 +5691,7 @@ In workstream modeling, what does it mean to publish?
   
 기억 팁: publish = 남이 쓸 수 있게 확정.  
   
-다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 중 '책임 정의' 단계와 용어 'Publish'
+다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 2단계 '책임 정의'
 
 </details>
 
@@ -5719,7 +5719,7 @@ When ordering workstream sublayers in a shot, what should the order express?
   
 기억 팁: 앞 = 이겨야 할 팀.  
   
-다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 중 '강도 순서' 단계와 흔한 실수
+다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 3단계 '레이어 배치와 강도 순서'
 
 </details>
 
@@ -5747,7 +5747,7 @@ In a workflow diagram, which item is an artifact?
   
 기억 팁: 산출물 = 오가는 파일.  
   
-다시 볼 곳: 레슨 「워크플로 다이어그램」 중 좋은 다이어그램의 구성 요소
+다시 볼 곳: 레슨 「워크플로 다이어그램」 1단계 '생산자, 산출물, 소비자'
 
 </details>
 
@@ -5775,7 +5775,7 @@ A pipeline diagram omits all check steps. A unit error is found only at final re
   
 기억 팁: 검사를 그려야 추적된다.  
   
-다시 볼 곳: 레슨 「워크플로 다이어그램」 중 구성 요소의 '검사(Check)'와 흔한 실수
+다시 볼 곳: 레슨 「워크플로 다이어그램」 흔한 실수·로봇 예시
 
 </details>
 
@@ -5803,7 +5803,7 @@ An asset renames its child prim Gripper to EndEffector. A shot's 'over "Gripper"
   
 기억 팁: 이름 변경 = 조용한 단절.  
   
-다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 중 에셋 인터페이스 설명
+다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 1단계 '프림 경로는 인터페이스다'
 
 </details>
 
@@ -5831,7 +5831,7 @@ A team saved shot.usda's layer stack structure but did not record which version 
   
 기억 팁: 구조 + 버전 = 재현.  
   
-다시 볼 곳: 레슨 「버전 관리와 재현성」 중 유동 경로와 매니페스트 설명
+다시 볼 곳: 레슨 「버전 관리와 재현성」 3단계 '구조만으로는 재현할 수 없다'
 
 </details>
 
@@ -5859,7 +5859,7 @@ Your team decides to create a custom schema. Which new responsibility comes with
   
 기억 팁: 스키마 = 계속 관리할 제품.  
   
-다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 중 '주의' 부분
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 4단계 '스키마에는 책임이 따른다'
 
 </details>
 
@@ -5887,7 +5887,7 @@ In a production pipeline, what is a handoff?
   
 기억 팁: handoff = 바통 터치.  
   
-다시 볼 곳: 레슨 「의존성과 핸드오프」 중 핸드오프 정의
+다시 볼 곳: 레슨 「의존성과 핸드오프」 1단계 '핸드오프란'
 
 </details>
 
@@ -5915,7 +5915,7 @@ Sensor-mount offsets were validated against a robot link mesh. In the next relea
   
 기억 팁: 무엇이 바뀌었나 → 그에 묶인 검사만.  
   
-다시 볼 곳: 레슨 「의존성과 핸드오프」 중 '가장 흔한 함정' 부분
+다시 볼 곳: 레슨 「의존성과 핸드오프」 3단계 '가장 흔한 함정: 예전 승인이 그대로 유효하다는 착각', 5단계 '피해야 할 방법'
 
 </details>
 
@@ -5943,7 +5943,7 @@ If a layer does not author upAxis, which axis does UsdGeom use as the fallback?
   
 기억 팁: 안 적으면 Y-up, 센티미터.  
   
-다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 중 가이드라인의 '단위와 축' 항목
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 1단계 '계약 항목 1: 단위·축과 공개 구조'
 
 </details>
 
@@ -5971,7 +5971,7 @@ Besides usdchecker, which newer OpenUSD framework is used to validate assets aga
   
 기억 팁: 계약은 자동 검사로 지킨다.  
   
-다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 중 자동 검증 설명
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 4단계 '계약은 검증되어야 의미가 있다'
 
 </details>
 
@@ -5999,7 +5999,7 @@ What does a stage population mask do?
   
 기억 팁: mask = 필요한 경로만 연다.  
   
-다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 중 병목-해결책 목록과 용어 'Population mask'
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 2단계 '열기가 느리고 메모리 부족 → 페이로드'
 
 </details>
 
@@ -6027,7 +6027,7 @@ Measurements show two problems: opening the factory scene takes 6 minutes becaus
   
 기억 팁: 병목이 둘이면 해결책도 둘.  
   
-다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 중 병목-해결책 목록
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 2단계 '열기가 느리고 메모리 부족 → 페이로드', 4단계 '덮어쓰기와 승인 지연 → 사람과 절차'
 
 </details>
 
@@ -6055,7 +6055,7 @@ A benefit statement says: 'Per-team layers will cut overwrite rework from 14 to 
   
 기억 팁: 목표 + 범위 + 가정.  
   
-다시 볼 곳: 레슨 「이해관계자 가치」 중 '좋은 효과 문장의 세 요소' 부분
+다시 볼 곳: 레슨 「이해관계자 가치」 6단계 '좋은 효과 문장의 세 요소'
 
 </details>
 
@@ -6083,7 +6083,7 @@ In a Hydra-enabled application, what does it mean to 'swap delegates'?
   
 기억 팁: swap delegates = 프린터 드라이버 바꾸기.  
   
-다시 볼 곳: 레슨 「Hydra 아키텍처」 중 렌더 델리게이트 설명과 '시험 영어'
+다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계 'OpenUSD에 들어 있는 렌더 델리게이트', 시험 영어
 
 </details>
 
@@ -6111,7 +6111,7 @@ Hydra는 씬 델리게이트(UsdImaging이 장면 정보를 넘김) → 렌더 �
   
 기억 팁: 인덱스 = 대기열과 변경 장부.  
   
-다시 볼 곳: 레슨 「Hydra 아키텍처」 중 'Hydra의 세 부분'
+다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'
 
 </details>
 
@@ -6139,7 +6139,7 @@ A customer's monitor shows your robot renders washed out, while your team sees c
   
 기억 팁: 물빠진 색 = 색 변환 차이.  
   
-다시 볼 곳: 레슨 「시각화 전략」 중 맞춰야 할 항목 목록과 용어 'Color management'
+다시 볼 곳: 레슨 「시각화 전략」 2단계 '색 관리, 카메라, 조명'
 
 </details>
 
@@ -6167,7 +6167,7 @@ Two reviewers use the same renderer, settings and camera, yet a safety fence is 
   
 기억 팁: 세션에서 숨긴 것도 장면을 바꾼다.  
   
-다시 볼 곳: 레슨 「시각화 전략」 중 맞춰야 할 항목의 '씬 상태'
+다시 볼 곳: 레슨 「시각화 전략」 3단계 '씬 상태'
 
 </details>
 
@@ -6195,7 +6195,7 @@ In a tool compatibility plan, what does 'pass-through' mean?
   
 기억 팁: 모르는 건 건드리지 않고 통과.  
   
-다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 중 호환성 검증 항목과 용어 'Pass-through'
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 핵심 용어
 
 </details>
 
@@ -6223,7 +6223,7 @@ A tool built on an older USD release opens your assets but ignores attributes fr
   
 기억 팁: USD 지원 = 어느 버전의 무엇을?  
   
-다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 중 호환성 검증 항목의 '버전'
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 4단계 '커스텀 데이터와 버전'
 
 </details>
 
@@ -6251,7 +6251,7 @@ Customer A only views the robot for design review; customer B runs physics simul
   
 기억 팁: 추출은 한 번, 변환은 소비자마다.  
   
-다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 중 '2단계 교환 패턴' 부분
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 3단계 '2단계 교환 패턴'
 
 </details>
 
@@ -6291,7 +6291,7 @@ instanceable = true인 프림은 인스턴스 루트가 되어 자기 위치와 
   
 기억 팁: 루트 = 인스턴스, 자식 = 프록시.  
   
-다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 중 인스턴싱의 규칙과 용어 'Instance proxy'
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 4단계 '인스턴스 프록시는 편집할 수 없다'
 
 </details>
 
@@ -6319,7 +6319,7 @@ Which item belongs in the 'cost' part of an OpenUSD adoption case?
   
 기억 팁: 비용 = 돈과 시간이 드는 모든 것.  
   
-다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 중 사례의 여섯 가지 요소
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 3단계 '비용, 수용 증거, 대안'
 
 </details>
 
@@ -6347,7 +6347,7 @@ While drafting an OpenUSD adoption case, which description fits its acceptance e
   
 기억 팁: 성공 기준은 시작 전에.  
   
-다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 중 사례의 여섯 가지 요소 중 '수용 증거'
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 3단계 '비용, 수용 증거, 대안'
 
 </details>
 
@@ -6375,7 +6375,7 @@ Which company provides the Learn OpenUSD curriculum listed among community resou
   
 기억 팁: 문서는 openusd.org, 학습 과정은 Learn OpenUSD.  
   
-다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 중 커뮤니티 자원 목록
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 3단계 '커뮤니티 자원'
 
 </details>
 
@@ -6403,7 +6403,7 @@ AOUSD는 OpenUSD 사양을 문서화·표준화해 여러 산업과 툴 간 상�
   
 기억 팁: 표준은 기반, 테스트는 여전히.  
   
-다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 중 AOUSD 설명과 '주의할 점'
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 4단계 '회원사 = 기능 보장이 아니다'
 
 </details>
 
@@ -6435,7 +6435,7 @@ A single .usda file defines 300 prims for a warehouse. How many layers is that f
   
 기억 팁: 파일 = 레이어, 물체 수와 무관.  
   
-다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 중 '파일 수와 물체 수는 다르다' 부분
+다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 6단계 '시험 포인트: 파일 수와 물체 수는 다르다', 핵심 먼저: 3줄 요약
 
 </details>
 
@@ -6463,7 +6463,7 @@ A colleague flattened a shot into one layer to share it. You now need to know wh
   
 기억 팁: 출처 추적은 평탄화 전에.  
   
-다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 중 '값의 출처를 확인하는 도구' 부분
+다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 7단계 '값의 출처를 확인하는 도구'
 
 </details>
 
@@ -6501,7 +6501,7 @@ print(len(stage.GetLayerStack()))
   
 기억 팁: 스택 = 세션 > 루트 > 서브레이어들.  
   
-다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 중 루트 레이어와 세션 레이어 설명
+다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 5단계 '알아 둘 레이어 두 가지: 루트 레이어와 세션 레이어'
 
 </details>
 
@@ -6529,7 +6529,7 @@ USDA에서 릴레이션십은 rel 키워드로 선언하고 </...> 형식의 프
   
 기억 팁: rel ... = </경로> → 타깃.  
   
-다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 중 'USDA에서 릴레이션십 알아보기' 부분
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 6단계 'USDA에서 알아보기'
 
 </details>
 
@@ -6557,7 +6557,7 @@ A camera rig should watch conveyor A from frame 0 to 50 and conveyor B after tha
   
 기억 팁: rel = 시간 불변, 여러 개는 가능.  
   
-다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 중 릴레이션십 설명과 '여러 타깃' 부분
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 3단계 '릴레이션십: 다른 대상을 가리키는 경로', 4단계 '릴레이션십은 타임 샘플을 가질 수 없다'
 
 </details>
 
@@ -6585,7 +6585,7 @@ USDZ는 편집용이 아니라 전달용 패키지입니다. 안의 레이어를
   
 기억 팁: USDZ = 배달 상자.  
   
-다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 중 'USDZ는 배달 상자, 작업 파일이 아니다' 부분
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 4단계 '.usdz: 배달 상자, 작업 파일이 아니다'
 
 </details>
 
@@ -6613,7 +6613,7 @@ USDZ는 전달용이지만 패키지 안의 레이어를 그대로 열어 읽을
   
 기억 팁: 받은 상자는 열지 말고 위에 덧쓴다.  
   
-다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 중 USDZ 설명과 '포맷은 강도와 관계없다' 부분
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 4단계 '.usdz: 배달 상자, 작업 파일이 아니다', 6단계 '포맷은 강도와 관계없다'
 
 </details>
 
@@ -6641,7 +6641,7 @@ What does the distinction between description and behavior mean for OpenUSD?
   
 기억 팁: 적는 것과 돌리는 것은 다르다.  
   
-다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 중 '기술과 실행의 구분' 부분
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 3단계 '기술(description)과 실행(behavior)의 구분'
 
 </details>
 
@@ -6669,7 +6669,7 @@ A revolute joint is authored with limits of -90° to 90°. Simulator A respects 
   
 기억 팁: 같은 데이터, 다른 런타임 → 다른 동작.  
   
-다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 중 '파일이 열린다 = 동작이 동일하다가 아닙니다' 부분
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 4단계 '다른 앱에서 같은 결과를 얻으려면'
 
 </details>
 
@@ -6697,7 +6697,7 @@ In a schema, what is a fallback value?
   
 기억 팁: fallback = 스키마가 준비한 비상 값.  
   
-다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 중 타입 스키마 설명과 용어 'Fallback value'
+다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 3단계 '폴백(fallback) 값'
 
 </details>
 
@@ -6725,7 +6725,7 @@ Why can one prim be a Mesh and, at the same time, a rigid body and a collider?
   
 기억 팁: 타입은 하나, API는 여러 개.  
   
-다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 중 API 스키마 설명
+다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 4단계 'API 스키마: 타입을 바꾸지 않고 기능 추가'
 
 </details>
 
@@ -6764,7 +6764,7 @@ startTimeCode/endTimeCode는 재생 범위를 설명하는 레이어 메타데�
   
 기억 팁: 재생 범위 ≠ 값의 범위.  
   
-다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 중 타임코드 설명과 '타임 샘플이 없으면 기본값이 모든 시간의 값' 부분
+다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 3단계 '타임 샘플이 없으면 기본값이 모든 시간의 값'
 
 </details>
 
@@ -6792,7 +6792,7 @@ What kind of data is instanceable?
   
 기억 팁: instanceable = 공유를 켜는 스위치.  
   
-다시 볼 곳: 레슨 「메타데이터」 중 '메타데이터는 단순한 주석이 아닙니다' 부분
+다시 볼 곳: 레슨 「메타데이터」 3단계 '메타데이터는 단순한 주석이 아니다'
 
 </details>
 
@@ -6820,7 +6820,7 @@ customData는 사용자 정의 키-값 메타데이터입니다. 프로젝트 �
   
 기억 팁: 변하지 않는 메모 = customData.  
   
-다시 볼 곳: 레슨 「메타데이터」 중 customData 설명
+다시 볼 곳: 레슨 「메타데이터」 5단계 '프로젝트 고유 기록은 customData'
 
 </details>
 
@@ -6848,7 +6848,7 @@ active는 컴포지션에 직접 영향을 주는 메타데이터입니다. fals
   
 기억 팁: active = 존재 끄기, visibility = 보이기 끄기.  
   
-다시 볼 곳: 레슨 「메타데이터」 중 '메타데이터는 단순한 주석이 아닙니다' 부분과 프림 메타데이터 목록
+다시 볼 곳: 레슨 「메타데이터」 2단계 '프림과 프로퍼티 메타데이터', 3단계 '메타데이터는 단순한 주석이 아니다'
 
 </details>
 
@@ -6876,7 +6876,7 @@ What is the biggest practical advantage of OpenUSD composition?
   
 기억 팁: 컴포지션 = 고치지 않고 바꾸기.  
   
-다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 중 컴포지션 정의
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 1단계 '컴포지션이란'
 
 </details>
 
@@ -6904,7 +6904,7 @@ The class prim /_RobotDefaults holds opinions shared by many robots through inhe
   
 기억 팁: class = 그려지지 않는 설정 모음.  
   
-다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 중 인헤릿/스페셜라이즈 설명
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 5단계 '인헤릿·스페셜라이즈·리로케이트'
 
 </details>
 
@@ -6932,7 +6932,7 @@ LIVRPS는 강한 순서로 Local, Inherits, VariantSets, References, Payloads, S
   
 기억 팁: L-I-V-R-P-S, 앞이 강하다.  
   
-다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 중 'LIVRPS' 설명
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS'
 
 </details>
 
@@ -6970,7 +6970,7 @@ print(attr.Get(), stage.GetRootLayer().GetAttributeAtPath("/R.speed").default)
   
 기억 팁: 세션 = 가장 강한 임시 레이어.  
   
-다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 중 '레이어 스택 안에서' 순서
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 2단계 '첫 번째 순서: 레이어 스택 안에서'
 
 </details>
 
@@ -7022,7 +7022,7 @@ print(first, second, x.Get())
   
 기억 팁: 하나씩 지우면 LIVRPS 순서대로 드러난다.  
   
-다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 중 'LIVRPS' 설명과 '문제를 푸는 3단계 절차'
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS'
 
 </details>
 
@@ -7050,7 +7050,7 @@ A team made robot_red.usda, robot_blue.usda and robot_black.usda as full copies.
   
 기억 팁: 사본 3개 → 배리언트 3개.  
   
-다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 중 요구사항 키워드 목록과 흔한 실수
+다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 흔한 실수·로봇 예시
 
 </details>
 
@@ -7078,7 +7078,7 @@ A factory has 12 identical robot cells, each containing 6 robots. A change to th
   
 기억 팁: 여러 곳에 배치 = 레퍼런스, 중첩도 가능.  
   
-다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 중 요구사항 키워드 목록
+다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 1단계 '같은 에셋을 여러 위치에 배치 → 레퍼런스'
 
 </details>
 
@@ -7106,7 +7106,7 @@ A shot opens slowly, and many textures are missing because they use absolute pat
   
 기억 팁: 페이로드 = 언제 불러올지, 경로 문제는 별개.  
   
-다시 볼 곳: 레슨 「레퍼런스와 페이로드」 중 '주의' 부분
+다시 볼 곳: 레슨 「레퍼런스와 페이로드」 6단계 '주의: 페이로드는 만능이 아니다'
 
 </details>
 
@@ -7134,7 +7134,7 @@ In non-destructive collaboration, what does ownership define?
   
 기억 팁: 강도는 승자를, 소유권은 책임자를 정한다.  
   
-다시 볼 곳: 레슨 「비파괴 협업」 중 한계 설명과 용어 'Ownership'
+다시 볼 곳: 레슨 「비파괴 협업」 시험 영어
 
 </details>
 
@@ -7162,7 +7162,7 @@ stage.SetEditTarget(layer)는 오피니언이 기록될 레이어를 정합니�
   
 기억 팁: 어디에 썼는지와 누가 이기는지를 함께 본다.  
   
-다시 볼 곳: 레슨 「비파괴 협업」 중 SetEditTarget 설명
+다시 볼 곳: 레슨 「비파괴 협업」 3단계 '편집 대상(Edit Target) 정하기'
 
 </details>
 
@@ -7190,7 +7190,7 @@ An asset sets a variant selection, and a shot layer sets a different one for the
   
 기억 팁: 선택 = 오피니언 = 강도 규칙.  
   
-다시 볼 곳: 레슨 「배리언트 세트」 중 '배리언트 선택 자체도 오피니언' 부분
+다시 볼 곳: 레슨 「배리언트 세트」 2단계 '선택도 오피니언이다'
 
 </details>
 
@@ -7218,7 +7218,7 @@ Only the 'suction' gripper variant needs a vacuum cup mesh from cup.usda. Where 
   
 기억 팁: 다른 것만 안으로.  
   
-다시 볼 곳: 레슨 「배리언트 세트」 중 '배리언트 안에는 어떤 오피니언이든' 부분과 설계 원칙
+다시 볼 곳: 레슨 「배리언트 세트」 4단계 '배리언트 안에는 무엇이든 넣을 수 있다'
 
 </details>
 
@@ -7246,7 +7246,7 @@ A value does not show up. A teammate 'fixes' it by adding yet another stronger l
   
 기억 팁: 덮지 말고 찾는다.  
   
-다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 중 진단 순서 소개 부분과 흔한 실수
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 1단계 '덮어쓰기는 진단이 아니다'
 
 </details>
 
@@ -7289,7 +7289,7 @@ GetPrimStack()은 그 프림에 기여하는 스펙 목록을 강한 순서로 �
   
 기억 팁: PrimStack = 이 프림에 손댄 레이어들(강한 순).  
   
-다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 중 진단 도구와 용어 'Prim stack'
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 6단계 '진단 도구', 핵심 용어
 
 </details>
 
@@ -7317,7 +7317,7 @@ A team keeps its version history by adding a new sublayer, such as fix_017.usda,
   
 기억 팁: 레이어 = 역할, 이력 = 버전 관리.  
   
-다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 중 흔한 실수 설명
+다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 5단계 '흔한 실수: 수정마다 레이어 추가'
 
 </details>
 
@@ -7345,7 +7345,7 @@ A converter reads STEP files and writes robot_asset.usd for the simulation team.
   
 기억 팁: 만들어 넘기면 생산자.  
   
-다시 볼 곳: 레슨 「워크플로 다이어그램」 중 좋은 다이어그램의 구성 요소
+다시 볼 곳: 레슨 「워크플로 다이어그램」 1단계 '생산자, 산출물, 소비자'
 
 </details>
 
@@ -7373,7 +7373,7 @@ A customer reports missing textures in delivery.usdz. The diagram shows a 'packa
   
 기억 팁: 경계마다 책임자와 검사.  
   
-다시 볼 곳: 레슨 「워크플로 다이어그램」 중 구성 요소의 '퍼블리시 경계와 소유자'와 '검사'
+다시 볼 곳: 레슨 「워크플로 다이어그램」 2단계 '검사와 화살표 라벨', 3단계 '퍼블리시 경계와 소유자'
 
 </details>
 
@@ -7401,7 +7401,7 @@ Among GripperTwoFinger, /Cell/Robot_03/Gripper and v1.4.0, which one is the asse
   
 기억 팁: 무엇 / 어디 / 언제 버전.  
   
-다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 중 세 가지 이름 구분
+다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 2단계 '세 가지 이름을 구분하기'
 
 </details>
 
@@ -7429,7 +7429,7 @@ A converter must turn the CAD part name 'Arm-Link 2' into a valid prim name. Whi
   
 기억 팁: 글자로 시작, 밑줄로 연결.  
   
-다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 중 프림 이름 규칙
+다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 4단계 '프림 이름 규칙'
 
 </details>
 
@@ -7457,7 +7457,7 @@ Which reference is a floating reference?
   
 기억 팁: latest = 움직이는 표적.  
   
-다시 볼 곳: 레슨 「버전 관리와 재현성」 중 편의와 재현 두 목적 설명
+다시 볼 곳: 레슨 「버전 관리와 재현성」 1단계 '편의: 유동(floating) 경로'
 
 </details>
 
@@ -7485,7 +7485,7 @@ UsdUtils.ComputeAllDependencies()는 서브레이어·레퍼런스·페이로드
   
 기억 팁: 빠진 것부터 채우고 기록.  
   
-다시 볼 곳: 레슨 「버전 관리와 재현성」 중 '의존성 목록을 자동으로 모으는 도구' 부분
+다시 볼 곳: 레슨 「버전 관리와 재현성」 4단계 '의존성 목록을 자동으로 모으기'
 
 </details>
 
@@ -7513,7 +7513,7 @@ In USDA, what does the 'custom' keyword in front of a property mean?
   
 기억 팁: custom = 스키마 밖.  
   
-다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 중 '커스텀 프로퍼티' 단계와 용어 'Custom property'
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 2단계 '커스텀 프로퍼티: 빠르고 가볍다'
 
 </details>
 
@@ -7541,7 +7541,7 @@ The lighting team says: 'We worked in parallel on robot v1.3, so our approval al
   
 기억 팁: 승인은 그 입력 버전에만 유효.  
   
-다시 볼 곳: 레슨 「의존성과 핸드오프」 중 '가장 흔한 함정' 부분
+다시 볼 곳: 레슨 「의존성과 핸드오프」 3단계 '가장 흔한 함정: 예전 승인이 그대로 유효하다는 착각'
 
 </details>
 
@@ -7569,7 +7569,7 @@ Which item in a handoff note records a version dependency?
   
 기억 팁: 기준 버전 = 버전 의존성.  
   
-다시 볼 곳: 레슨 「의존성과 핸드오프」 중 의존성의 종류 목록
+다시 볼 곳: 레슨 「의존성과 핸드오프」 2단계 '의존성의 네 종류'
 
 </details>
 
@@ -7597,7 +7597,7 @@ What is a clean environment for testing an asset?
   
 기억 팁: 남의 PC에서도 열리나?  
   
-다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 중 깨끗한 환경 설명과 용어 'Clean environment'
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 4단계 '계약은 검증되어야 의미가 있다'
 
 </details>
 
@@ -7625,7 +7625,7 @@ An asset guideline includes a 'tolerances' section. What belongs there?
   
 기억 팁: 숫자로 검사할 수 있는 한계.  
   
-다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 중 가이드라인 포함 항목의 '허용 오차'
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 3단계 '계약 항목 3: 릴리스 식별과 허용 오차'
 
 </details>
 
@@ -7653,7 +7653,7 @@ A scene has 300 robots that share one asset, but each robot needs its own transf
   
 기억 팁: 개성 있는 반복 = instanceable, 단순 대량 = PointInstancer.  
   
-다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 중 병목-해결책 목록
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 3단계 '같은 물체 수천 개 → 인스턴싱'
 
 </details>
 
@@ -7681,7 +7681,7 @@ Which benefit statement is best aimed at a simulation lead?
   
 기억 팁: 듣는 사람의 일에 맞춘다.  
   
-다시 볼 곳: 레슨 「이해관계자 가치」 중 기능-효과-대상 예시 목록
+다시 볼 곳: 레슨 「이해관계자 가치」 2단계 '엔지니어와 시뮬레이션 담당'
 
 </details>
 
@@ -7709,7 +7709,7 @@ A proposal describes OpenUSD benefits for a robot cell project. Which item is 'r
   
 기억 팁: 효과 + 전제 + 남은 일.  
   
-다시 볼 곳: 레슨 「이해관계자 가치」 중 '함께 적어야 할 것' 부분
+다시 볼 곳: 레슨 「이해관계자 가치」 4단계 '전제와 남은 작업도 함께'
 
 </details>
 
@@ -7737,7 +7737,7 @@ Why does Hydra reduce integration work when many applications must support many 
   
 기억 팁: N×M 대신 N+M.  
   
-다시 볼 곳: 레슨 「Hydra 아키텍처」 중 '왜 Hydra가 필요한가'와 비유
+다시 볼 곳: 레슨 「Hydra 아키텍처」 1단계 '렌더러란 무엇이고, 왜 Hydra가 필요한가'
 
 </details>
 
@@ -7765,7 +7765,7 @@ Hydra의 데이터 흐름은 스테이지 → 씬 델리게이트 → 렌더 인
   
 기억 팁: 렌더러는 읽기만 한다.  
   
-다시 볼 곳: 레슨 「Hydra 아키텍처」 중 '데이터가 흐르는 방향'과 시험 포인트
+다시 볼 곳: 레슨 「Hydra 아키텍처」 3단계 '데이터가 흐르는 방향', 5단계 '시험 포인트 세 가지'
 
 </details>
 
@@ -7793,7 +7793,7 @@ What is a rendering contract in a review workflow?
   
 기억 팁: 같은 그림을 보려면 조건 전체를 맞춘다.  
   
-다시 볼 곳: 레슨 「시각화 전략」 중 맞춰야 할 항목 목록과 용어 'Rendering contract'
+다시 볼 곳: 레슨 「시각화 전략」 핵심 용어
 
 </details>
 
@@ -7821,7 +7821,7 @@ Two reviewers compare the same robot arm, but in one image the arm is raised and
   
 기억 팁: 모양·자세 차이 = 씬 상태 차이.  
   
-다시 볼 곳: 레슨 「시각화 전략」 중 맞춰야 할 항목의 '씬 상태'
+다시 볼 곳: 레슨 「시각화 전략」 3단계 '씬 상태'
 
 </details>
 
@@ -7849,7 +7849,7 @@ A vendor tool reads USD files well, but can save only to its own format and FBX.
   
 기억 팁: 읽기 ≠ 쓰기 ≠ 왕복.  
   
-다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 중 호환성 검증 항목의 '데이터 방향'
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 1단계 '데이터 방향'
 
 </details>
 
@@ -7877,7 +7877,7 @@ You must evaluate a new DCC tool for your robot pipeline. Which acceptance plan 
   
 기억 팁: 항목별 시험 + 합격선.  
   
-다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 중 호환성 검증 항목과 용어 'Acceptance plan'
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 6단계 '열린다 ≠ 호환된다', 핵심 용어
 
 </details>
 
@@ -7905,7 +7905,7 @@ In OpenUSD data exchange, what does interoperability mean?
   
 기억 팁: 필요한 것이 살아남는가.  
   
-다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 중 상호운용성 정의
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 1단계 '상호운용성이란'
 
 </details>
 
@@ -7933,7 +7933,7 @@ When enabling scenegraph instancing for a rack placed many times, on which prim 
   
 기억 팁: 가져오는 쪽 프림에 스위치.  
   
-다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 중 씬그래프 인스턴싱 설명
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 2단계 '인스턴싱: 로드된 것을 공유'
 
 </details>
 
@@ -7974,7 +7974,7 @@ print(sum(1 for _ in stage.Traverse()))
   
 기억 팁: 인스턴스 내부는 기본 순회 밖.  
   
-다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 중 인스턴싱의 규칙과 용어 'Instance proxy'
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 4단계 '인스턴스 프록시는 편집할 수 없다'
 
 </details>
 
@@ -8002,7 +8002,7 @@ A pilot misses its target. The team proposes changing the baseline to an older, 
   
 기억 팁: 기준은 미리, 보고는 정직하게.  
   
-다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 중 '파일럿이 목표에 못 미쳤을 때' 부분
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 5단계 '파일럿이 목표에 못 미쳤을 때'
 
 </details>
 
@@ -8030,7 +8030,7 @@ USD는 Pixar에서 영화 제작 파이프라인을 위해 개발되었고 2016�
   
 기억 팁: Pixar 시작, 2016 공개, 2023 AOUSD.  
   
-다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 중 USD의 시작과 AOUSD 설명
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 1단계 'USD의 출발'
 
 </details>
 
