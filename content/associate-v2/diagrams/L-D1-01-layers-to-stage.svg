@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="t d">
+  <title id="t">레이어가 합쳐져 스테이지가 된다</title>
+  <desc id="d">레이어 세 장(로봇 모양, 위치, 색)이 컴포지션으로 합쳐져 스테이지 하나가 되고, 스테이지 안에는 프림 계층과 프로퍼티가 있다.</desc>
+  <style>
+    text { font-family: 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif; fill:#1f2937; }
+    .h { font-size:20px; font-weight:700; }
+    .s { font-size:14px; }
+    .xs { font-size:12.5px; fill:#4b5563; }
+    .mono { font-family: ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace; font-size:13.5px; }
+  </style>
+  <rect width="800" height="440" fill="#ffffff"/>
+  <text x="40" y="40" class="h">레이어(재료) → 컴포지션 → 스테이지(완성된 장면)</text>
+
+  <!-- stacked films -->
+  <g>
+    <polygon points="70,250 250,250 280,205 100,205" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" opacity="0.95"/>
+    <text x="112" y="234" class="mono">look.usda</text><text x="190" y="234" class="xs">색</text>
+    <polygon points="70,195 250,195 280,150 100,150" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" opacity="0.95"/>
+    <text x="112" y="179" class="mono">layout.usda</text><text x="208" y="179" class="xs">위치</text>
+    <polygon points="70,140 250,140 280,95 100,95" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" opacity="0.95"/>
+    <text x="112" y="124" class="mono">robot.usda</text><text x="200" y="124" class="xs">모양</text>
+    <text x="70" y="285" class="s" font-weight="700">레이어 3장</text>
+    <text x="70" y="305" class="xs">= 내용(오피니언)을 적은 투명 필름</text>
+  </g>
+
+  <!-- arrow -->
+  <g>
+    <line x1="300" y1="175" x2="400" y2="175" stroke="#2563eb" stroke-width="3"/>
+    <polygon points="400,166 418,175 400,184" fill="#2563eb"/>
+    <text x="303" y="160" class="s" fill="#2563eb" style="fill:#2563eb;font-weight:700">컴포지션</text>
+    <text x="303" y="200" class="xs">겹쳐서 합친다</text>
+  </g>
+
+  <!-- stage -->
+  <g>
+    <rect x="430" y="70" width="330" height="250" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+    <text x="450" y="100" class="s" font-weight="700">스테이지 = 뷰어에 보이는 최종 장면</text>
+    <rect x="452" y="116" width="120" height="30" rx="6" fill="#fff" stroke="#6366f1"/>
+    <text x="464" y="136" class="mono">/World</text>
+    <line x1="470" y1="146" x2="470" y2="176" stroke="#6366f1"/><line x1="470" y1="176" x2="492" y2="176" stroke="#6366f1"/>
+    <rect x="492" y="161" width="150" height="30" rx="6" fill="#fff" stroke="#6366f1"/>
+    <text x="504" y="181" class="mono">/World/Robot</text>
+    <line x1="510" y1="191" x2="510" y2="221" stroke="#6366f1"/><line x1="510" y1="221" x2="532" y2="221" stroke="#6366f1"/>
+    <rect x="532" y="206" width="210" height="30" rx="6" fill="#fff" stroke="#6366f1"/>
+    <text x="544" y="226" class="mono">/World/Robot/Base</text>
+    <text x="652" y="140" class="xs">← 프림(물체)</text>
+    <rect x="532" y="246" width="210" height="26" rx="5" fill="#fef9c3" stroke="#ca8a04"/>
+    <text x="542" y="264" class="xs" style="fill:#713f12">size = 0.4 → 어트리뷰트(값)</text>
+    <rect x="532" y="278" width="210" height="26" rx="5" fill="#fce7f3" stroke="#db2777"/>
+    <text x="542" y="296" class="xs" style="fill:#831843">재질 → 고무 → 릴레이션십(가리킴)</text>
+  </g>
+
+  <!-- footer -->
+  <rect x="40" y="345" width="720" height="70" rx="10" fill="#f9fafb" stroke="#e5e7eb"/>
+  <text x="60" y="372" class="s">레이어 = 재료(문서)   ·   스테이지 = 합친 결과   ·   프림 = 물체   ·   프로퍼티 = 데이터</text>
+  <text x="60" y="398" class="xs">로봇 하나의 모양·위치·색이 서로 다른 파일에서 올 수 있다 → "파일 수 = 물체 수"가 아니다</text>
+</svg>

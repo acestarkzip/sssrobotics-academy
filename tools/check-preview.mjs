@@ -19,7 +19,7 @@ assert(render('\x60\x60\x60python\nx=1\n\x60\x60\x60').includes('<pre>'));
 assert.equal(paths.length,5);
 const sw=fs.readFileSync('sw.js','utf8');new Function(sw);for(const path of paths){assert(fs.existsSync(path));assert(sw.includes("'./"+path+"'"));assert(render(fs.readFileSync(path,'utf8')).length>100)}
 assert(html.includes("localStorage.getItem('sss-academy-v1')"));
-assert(sw.includes("sss-academy-v18"));
+assert(sw.includes("sss-academy-v19"));
 console.log('PASS: syntax, legacy state, invalid input, resource HTML escaping, five documents and cache paths');
 
 const rendered=paths.map(p=>render(fs.readFileSync(p,'utf8')));
@@ -92,10 +92,17 @@ for(const ids of Object.values(forms))assert.equal(new Set(ids).size,55);assert(
 let compact=render('| 항목 | 내용 |\n|---|---|\n| 제목 | **설명** |',true);assert(compact.includes('resource-row-card'));assert(compact.includes('<strong>설명</strong>'));assert(!compact.includes('<table>'));for(const path of paths){let content=render(fs.readFileSync(path,'utf8'),true);assert(!content.includes('class="resource-table"'));assert(content.length>100)}
 assert(html.includes('function progressPanel()'));assert(html.includes('function showStudyDay(day)'));assert(html.includes('selection-toolbar'));assert(html.includes('관리자에게 전송되지 않습니다.'));assert(html.includes("currentRoute?.view==='settings'"));
 assert(!extract('function lessonPractice(i)','function markLibrary').includes('state.libraryDone.push'));
-assert.equal(JSON.parse(fs.readFileSync('release.json','utf8')).build,'beta-2026.12.11.4');console.log('PASS: compact reader cards, learning state, study day controls, selection toolbar, update version');
+assert.equal(JSON.parse(fs.readFileSync('release.json','utf8')).build,'beta-2026.12.11.5');console.log('PASS: compact reader cards, learning state, study day controls, selection toolbar, update version');
 
 const matchLesson=new Function(extract('function lessonMatches(l,query)','function relatedLessonButton')+'return lessonMatches')();
 assert(matchLesson(lessonData[0],'Stage 레이어'));assert(!matchLesson(lessonData[0],'zzzznotfound'));assert(matchLesson(lessonData[0],''));
 assert.equal(clean({...legacy,readingSize:'large'}).readingSize,'large');assert.equal(clean({...legacy,readingSize:'bad'}).readingSize,'normal');
-assert(html.includes("section('핵심 요약'"));assert(html.includes("section('시험 영어 표현'"));assert(html.includes('function openQuestionLessons(id)'));assert(html.includes('function searchLessonList()'));assert.equal(JSON.parse(fs.readFileSync('release.json','utf8')).version,'beta-v0.9.1-2026.12.11');
+assert(html.includes("section('핵심 요약'"));assert(html.includes("section('시험 영어 표현'"));assert(html.includes('function openQuestionLessons(id)'));assert(html.includes('function searchLessonList()'));assert.equal(JSON.parse(fs.readFileSync('release.json','utf8')).version,'beta-v0.9.2-2026.12.11');
 console.log('PASS: searchable lesson text, saved reading preference, related lesson routes and public version label');
+
+const v2=JSON.parse(fs.readFileSync('content/associate-v2/questions.json','utf8')).questions,v2l=JSON.parse(fs.readFileSync('content/associate-v2/lessons.json','utf8')).lessons,exams=JSON.parse(fs.readFileSync('content/associate-v2/questions.mock.json','utf8')).questions,examSets=JSON.parse(fs.readFileSync('content/associate-v2/mock-sets.json','utf8')).sets;
+assert.equal(v2.length,200);assert.equal(v2l.length,30);assert.equal(exams.length,110);assert.equal(new Set([...v2,...exams].map(q=>q.id)).size,310);const oldIds=new Set(allQuestions.map(q=>q.id)),lessonIds=new Set(v2l.map(l=>l.id));assert(v2.every(q=>oldIds.has(q.id)));assert([...v2,...exams].every(q=>q.lessonIds.every(id=>lessonIds.has(id))&&q.options.filter(o=>o.correct).length===1&&q.options.find(o=>o.correct).id===q.answer));
+assert.equal(new Set(examSets.flatMap(x=>x.questionIds)).size,110);for(const set of examSets){const selected=set.questionIds.map(id=>exams.find(q=>q.id===id));assert.equal(selected.length,55);assert(selected.every(Boolean));for(const [d,n] of Object.entries({D1:15,D2:14,D3:13,D4:13}))assert.equal(selected.filter(q=>q.domainId===d).length,n);for(const [d,n] of Object.entries({Beginner:17,Intermediate:27,Advanced:11}))assert.equal(selected.filter(q=>q.difficulty===d).length,n)}
+const examSession={...m,id:'exam-test',qs:exams.slice(0,55),orders:exams.slice(0,55).map(q=>q.options),answers:{0:exams[0].answer},form:'M1'};const examDraft=helpers.serializeBank(examSession);assert(examDraft);assert.equal(helpers.restoreBankDraft(examDraft,[...v2,...exams]).form,'M1');assert.equal(helpers.restoreBankDraft(d,v2),null);assert(helpers.restoreBankDraft(d,allQuestions));assert.equal(clean({...legacy,bankDraft:examDraft}).bankDraft.form,'M1');
+assert(html.includes("loadLegacyBank()"));assert(html.includes("fetch('content/associate-v2/lessons.json')"));assert(html.includes("shuffle(bank.filter(q=>q.domainId===domain))"));assert(html.includes("reviewPool().filter"));
+console.log('PASS: v2 content references, 110 separate exam questions, quotas, legacy draft restored from immutable v1, exam draft round trip');
