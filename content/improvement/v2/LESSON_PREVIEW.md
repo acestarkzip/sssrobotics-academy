@@ -2,6 +2,7 @@
 
 > 자동 생성 문서입니다(`build_v2.py`). 앱 레슨 화면에 표시되는 본문(explanationKo)과 핵심 용어, 흔한 실수를 그대로 옮겼습니다.
 > 모든 레슨이 목표 → 핵심 3줄 → 쉬운 비유 → 단계별 설명 → 그림으로 보기 → 스스로 확인 → 시험 영어 순서입니다.
+> 핵심 개념 도식(SVG)이 있는 레슨은 제목 아래에 그림을 함께 넣었습니다. 앱 스키마에는 그림 필드가 없으므로 앱 반영 방식은 Technical Lead 결정 사항입니다.
 
 - [스테이지·레이어·프림·프로퍼티](#l-d1-01)
 - [어트리뷰트와 릴레이션십](#l-d1-02)
@@ -38,6 +39,8 @@
 ## 스테이지·레이어·프림·프로퍼티
 
 *Stages, Layers, Prims and Properties · 약 40분*
+
+![레이어 세 장(모양, 위치, 색)이 합쳐져 스테이지 하나가 되고, 스테이지 안에 프림 계층과 프로퍼티가 있는 그림](../diagrams/L-D1-01-layers-to-stage.svg)
 
 **【이 레슨의 목표】**  
 OpenUSD 장면을 이루는 네 가지 기본 단위인 레이어(Layer), 스테이지(Stage), 프림(Prim), 프로퍼티(Property)를 서로 구분해서 설명할 수 있게 됩니다. 이후의 모든 레슨이 이 네 단어 위에서 진행됩니다.
@@ -116,6 +119,8 @@ prim path = 프림 경로(/A/B/C)
 ## 어트리뷰트와 릴레이션십
 
 *Attributes and Relationships · 약 30분*
+
+![왼쪽은 값을 담는 어트리뷰트(질량 2.0), 오른쪽은 다른 프림을 가리키는 릴레이션십. 아래는 에셋을 /World/Robot_01로 레퍼런스하면 안쪽 타깃 경로가 새 위치로 바뀌고, 서브트리 밖 타깃은 사라질 수 있음을 보여 주는 그림](../diagrams/L-D1-02-attribute-vs-relationship.svg)
 
 **【이 레슨의 목표】**  
 프로퍼티의 두 종류인 어트리뷰트(Attribute)와 릴레이션십(Relationship)을 구분하고, 어떤 데이터를 어느 쪽에 담아야 하는지 고를 수 있게 됩니다. 특히 '경로를 문자열로 적는 것'과 '릴레이션십으로 가리키는 것'의 차이를 이해합니다.
@@ -319,6 +324,8 @@ schema domain = 스키마 도메인(UsdGeom, UsdShade, UsdLux, UsdSkel, UsdPhysi
 
 *Schemas: Typed (IsA) and API Schemas · 약 30분*
 
+![프림 하나에 타입 스키마는 Cube 하나만 있고, API 스키마(강체, 충돌체, 이름 붙은 CollectionAPI:lidar)는 여러 개 붙을 수 있다는 그림. GetTypeName()은 Cube, GetAppliedSchemas()는 API 목록을 돌려준다](../diagrams/L-D1-05-typed-vs-api-schema.svg)
+
 **【이 레슨의 목표】**  
 스키마가 무엇인지, 그리고 타입 스키마(IsA)와 API 스키마가 어떻게 다른지 구분할 수 있게 됩니다. 단일 적용과 다중 적용 API 스키마, 폴백 값의 뜻도 이해합니다.
 
@@ -386,6 +393,8 @@ fallback value = 작성된 값이 없을 때 스키마가 주는 값
 ## 기본값, 타임코드, 타임 샘플
 
 *Default Values, Time Codes and Time Samples · 약 30분*
+
+![가로축 타임코드, 세로축 값인 그래프. 0프레임 0.4와 24프레임 0.8 사이는 선형 보간으로 이어지고, 첫 샘플 이전과 마지막 이후는 경계 값이 유지된다. string 같은 타입은 계단식으로 이전 값을 유지한다. 기본값은 타임라인 밖의 별도 값이다](../diagrams/L-D1-06-time-samples.svg)
 
 **【이 레슨의 목표】**  
 어트리뷰트의 기본값(default)과 타임 샘플(time samples)을 구분하고, 어떤 시간으로 질의하면 어떤 값이 나오는지 예측할 수 있게 됩니다. 보간 방식과 레이어 강도와의 관계도 이해합니다.
@@ -589,6 +598,8 @@ defaultPrim = 프림 경로 없이 레퍼런스할 때 가져오는 기본 프�
 
 *Choosing the Right Arc for a Requirement · 약 30분*
 
+![요구사항 키워드 여섯 개를 알맞은 아크로 연결한 그림: 여러 위치 배치는 레퍼런스, 필요할 때만 로드는 페이로드, 대안 선택은 배리언트 세트, 팀별 분업은 서브레이어, 일괄 전파는 인헤릿, 덮어쓸 수 있는 기본값은 스페셜라이즈](../diagrams/L-D2-03-requirement-to-arc.svg)
+
 **【이 레슨의 목표】**  
 '어떤 아크를 써야 하는가?'라는 시나리오 문제에서 요구사항 키워드를 알맞은 컴포지션 아크로 번역할 수 있게 됩니다. 여러 요구사항이 겹칠 때 아크를 조합하는 법도 익힙니다.
 
@@ -653,6 +664,8 @@ broadcast a change = 변경을 한꺼번에 전파하다(인헤릿)
 ## 레퍼런스와 페이로드
 
 *References and Payloads · 약 35분*
+
+![레퍼런스는 열자마자 내용이 합성되고, 페이로드는 LoadNone으로 열면 바깥의 식별 정보만 보이다가 stage.Load()를 하면 무거운 메시가 들어오는 그림. defaultPrim이 없는 파일을 경로 없이 레퍼런스하면 해석되지 않는다는 주의도 있다](../diagrams/L-D2-04-reference-vs-payload.svg)
 
 **【이 레슨의 목표】**  
 레퍼런스(Reference)와 페이로드(Payload)의 공통점과 차이를 알고, 페이로드로 로딩을 제어하는 방법과 설계 요령을 설명할 수 있게 됩니다.
@@ -719,6 +732,8 @@ unresolved reference = 해석되지 않은 레퍼런스(대상을 찾지 못함)
 ## 강도 순서: LIVRPS와 LIVERPS
 
 *Strength Ordering: LIVRPS and LIVERPS · 약 45분*
+
+![왼쪽은 레이어 스택의 강도 순서(세션, 루트, 서브레이어), 오른쪽은 LIVERPS 사다리를 위에서 아래로 강한 순서로 그린 그림](../diagrams/L-D2-02-strength-ladder.svg)
 
 **【이 레슨의 목표】**  
 같은 값에 대해 여러 레이어가 서로 다른 내용을 적었을 때, 어느 것이 최종 값이 되는지 순서대로 판단할 수 있게 됩니다. 컴포지션 영역에서 가장 많이 묻는 주제입니다.
@@ -801,6 +816,8 @@ weaker than / stronger than = ~보다 약한 / ~보다 강한
 ## 보이지 않는(예상과 다른) 오피니언 진단
 
 *Diagnosing a Missing or Unexpected Opinion · 약 35분*
+
+![값이 안 보일 때 확인하는 여덟 단계: 대상, 레이어 참여, 로드, 배리언트, 더 강한 오피니언, 편집 대상, 질의 시간, 경로와 활성 상태. 더 강한 레이어를 덧붙이는 것은 원인을 숨기는 나쁜 방법으로 표시되어 있다](../diagrams/L-D2-07-diagnosis-flow.svg)
 
 **【이 레슨의 목표】**  
 '분명히 값을 썼는데 반영되지 않는다'는 상황에서, 레이어를 덧붙이지 않고 정해진 순서로 원인을 찾을 수 있게 됩니다. 진단에 쓰는 도구(usdview 패널, GetPrimStack, GetPropertyStack, GetResolveInfo)도 알게 됩니다.
@@ -930,6 +947,8 @@ ownership = 어느 팀이 어느 레이어·경로를 책임지는지
 ## 배리언트 세트
 
 *Variant Sets · 약 30분*
+
+![로봇 프림의 공통 부분(본체, 플랜지)은 배리언트 밖에 있고, gripper 배리언트 세트 안에 suction, finger, magnetic이 있다. 에셋의 기본 선택 suction보다 씬 레이어의 선택 finger가 강해서 최종 선택은 finger이다](../diagrams/L-D2-06-variant-set.svg)
 
 **【이 레슨의 목표】**  
 배리언트 세트(Variant Set)로 한 에셋에 여러 대안을 담고, 선택을 바꾸는 방법과 설계 원칙을 설명할 수 있게 됩니다. 선택이 없을 때와 평탄화(Flatten)했을 때 어떻게 되는지도 이해합니다.
@@ -1195,6 +1214,8 @@ naming convention = 명명 규칙
 
 *Versioning and Reproducibility · 약 25분*
 
+![작업 중에는 latest 같은 유동 경로로 늘 최신을 쓰지만, 리뷰와 납품 시점에는 v1.4.0 같은 고정 경로와 모든 의존성의 버전 매니페스트, 누가·언제·어떤 버전을 승인했는지 기록해야 과거 장면을 재현할 수 있다는 그림](../diagrams/L-D3-04-floating-vs-pinned.svg)
+
 **【이 레슨의 목표】**  
 버전 관리의 두 목적(편의와 재현)을 구분하고, 유동(floating) 경로와 고정(pinned) 경로를 상황에 맞게 고를 수 있게 됩니다. 과거 장면을 그대로 다시 열기 위해 무엇을 기록해야 하는지(매니페스트, 승인 기록)도 알게 됩니다.
 
@@ -1317,6 +1338,8 @@ namespace = 이름 앞에 붙이는 구분자(sss:, physics:)
 ## 의존성과 핸드오프
 
 *Dependencies and Handoffs · 약 25분*
+
+![에셋팀이 robot v1.3을 v1.4로 바꿀 때의 핸드오프 절차: 변경 공지, 각 샷의 버전 고정, 샷을 옮길 때 영향받는 검사 재실행. v1.3 승인이 v1.4에 그대로 적용되지 않는다는 경고가 있다](../diagrams/L-D3-06-handoff-upstream-change.svg)
 
 **【이 레슨의 목표】**  
 핸드오프(팀 간 인계) 때 넘겨야 할 의존성의 네 종류를 알고, 상위 에셋이 바뀔 때 어떤 검사를 다시 해야 하는지 판단할 수 있게 됩니다.
@@ -1579,6 +1602,8 @@ activity metric = 활동 지표(변환 파일 수, 교육 인원 등)
 
 *Hydra Architecture · 약 35분*
 
+![USD 스테이지에서 씬 델리게이트, 렌더 인덱스를 거쳐 세 개의 렌더 델리게이트로 데이터가 한 방향으로 흐르는 그림](../diagrams/L-D4-02-hydra-flow.svg)
+
 **【이 레슨의 목표】**  
 OpenUSD 장면이 화면의 이미지가 되기까지의 구조인 Hydra를 설명하고, 렌더러를 바꿔도 USD 데이터가 바뀌지 않는 이유를 말할 수 있게 됩니다.
 
@@ -1717,6 +1742,8 @@ comparable review = 비교 가능한 리뷰
 
 *Tool Compatibility: Beyond 'Supports USD' · 약 30분*
 
+![Stage.Flatten()은 서브레이어, 레퍼런스, 배리언트 세트를 모두 풀어 한 레이어로 굽고 선택된 배리언트만 남긴다. UsdUtils.FlattenLayerStack()은 서브레이어만 한 레이어로 합치고 레퍼런스와 배리언트 세트는 그대로 둔다](../diagrams/L-D4-04-two-flattens.svg)
+
 **【이 레슨의 목표】**  
 '이 툴은 USD를 지원합니다'라는 말을 기능별 수용 기준으로 바꿔 확인할 수 있게 됩니다. 두 가지 평탄화(Stage.Flatten과 FlattenLayerStack)의 차이도 정확히 구분합니다.
 
@@ -1783,6 +1810,8 @@ flatten = 평탄화(여러 레이어·아크를 한 레이어로 굽기)
 ## 상호운용성과 데이터 교환
 
 *Interoperability and Data Exchange · 약 30분*
+
+![mm 단위 CAD 원본을 1단계에서 원본에 충실하게 USD로 추출하며 metersPerUnit 0.001을 기록하고, 2단계에서 시각화용과 시뮬레이션용으로 각각 변환하는 그림. 어셈블리는 Xform, 파트는 Mesh, 조인트는 조인트 프림으로 대응한다](../diagrams/L-D4-05-extract-transform.svg)
 
 **【이 레슨의 목표】**  
 상호운용성을 '필요한 데이터가 툴 사이에서 살아남는 것'으로 이해하고, 개념 데이터 매핑과 2단계(추출 → 변환) 교환 패턴을 설명할 수 있게 됩니다.
@@ -1851,6 +1880,8 @@ extract / transform = 추출(원본 충실) / 변환(소비자 맞춤)
 ## 대규모 씬 확장성: 페이로드와 인스턴싱
 
 *Large-Scene Scalability: Payloads and Instancing · 약 30분*
+
+![창고 선반 5,000개가 모두 instanceable이고 각자 위치를 가지지만, 내부 구조는 프로토타입 하나를 공유한다. 인스턴스 아래 자식은 인스턴스 프록시라 편집할 수 없고 기본 Traverse()에 나오지 않는다. 단순 복제가 매우 많으면 PointInstancer를 쓴다](../diagrams/L-D4-06-instancing.svg)
 
 **【이 레슨의 목표】**  
 대규모 씬의 두 핵심 도구인 페이로드(무엇을 로드할지)와 씬그래프 인스턴싱(로드된 것을 공유)을 구분하고, 인스턴싱의 규칙과 포인트 인스턴서를 쓸 때를 설명할 수 있게 됩니다.

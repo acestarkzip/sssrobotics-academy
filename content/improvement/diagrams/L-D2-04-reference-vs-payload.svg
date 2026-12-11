@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="t d">
+  <title id="t">레퍼런스와 페이로드</title>
+  <desc id="d">레퍼런스와 페이로드의 로드 차이</desc>
+  <style>
+    text { font-family: 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif; fill:#1f2937; }
+    .h { font-size:20px; font-weight:700; }
+    .b { font-size:15px; font-weight:700; }
+    .s { font-size:14px; }
+    .xs { font-size:12.5px; fill:#4b5563; }
+    .mono { font-family: ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace; font-size:13px; }
+    .ok { fill:#15803d; font-weight:700; }
+    .ng { fill:#b91c1c; font-weight:700; }
+  </style>
+  <rect width="800" height="440" fill="#ffffff"/>
+  <text x="40" y="40" class="h">레퍼런스 = 바로 가져오기 / 페이로드 = 로드를 제어하는 레퍼런스</text>
+  <rect x="40" y="70" width="330" height="140" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+  <text x="54" y="96" class="b" text-anchor="start">레퍼런스</text>
+  <text x="54" y="116" class="mono" text-anchor="start">references = @./robot.usda@&lt;/Robot&gt;</text>
+  <text x="54" y="136" class="s" text-anchor="start">• 스테이지를 열면 바로 합성</text>
+  <text x="54" y="156" class="s" text-anchor="start">• 경로 생략 → defaultPrim 사용</text>
+  <text x="54" y="176" class="s" text-anchor="start">• 작은 에셋은 이것으로 충분</text>
+  <rect x="430" y="70" width="330" height="140" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="444" y="96" class="b" text-anchor="start">페이로드</text>
+  <text x="444" y="116" class="mono" text-anchor="start">payload = @./robot_heavy.usdc@</text>
+  <text x="444" y="136" class="s" text-anchor="start">• 열 때 로드 여부를 정함</text>
+  <text x="444" y="156" class="s" text-anchor="start">• 강도: 레퍼런스(R)보다 약함(P)</text>
+  <text x="444" y="176" class="s" text-anchor="start">• 경로 문제는 해결해 주지 않음</text>
+  <text x="40" y="245" class="b" text-anchor="start">Usd.Stage.Open(path, Usd.Stage.LoadNone) 이후</text>
+  <rect x="40" y="260" width="300" height="100" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1.6"/>
+  <text x="54" y="286" class="mono" text-anchor="start">/Cell/Robot_07 (페이로드 바깥)</text>
+  <text x="54" y="306" class="s" text-anchor="start">이름·kind·assetInfo·바운딩 → 보임</text>
+  <text x="54" y="326" class="ng" text-anchor="start">메시 없음 (IsLoaded = False)</text>
+  <line x1="350" y1="310" x2="426.0" y2="310.0" stroke="#2563eb" stroke-width="2.4"/>
+  <polygon points="440,310 426.0,303.0 426.0,317.0" fill="#2563eb"/>
+  <rect x="450" y="260" width="310" height="100" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="464" y="286" class="mono" text-anchor="start">stage.Load('/Cell/Robot_07') 후</text>
+  <text x="464" y="306" class="s" text-anchor="start">식별 정보 + 고해상도 메시</text>
+  <text x="464" y="326" class="ok" text-anchor="start">로드됨 (IsLoaded = True)</text>
+  <rect x="40" y="375" width="720" height="46" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="48" y="395" class="s" text-anchor="start">주의: defaultPrim이 없는 파일을 프림 경로 없이 레퍼런스하면 → 해석 실패(경고), 아무것도 합성되지 않음</text>
+</svg>
