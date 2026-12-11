@@ -1,9 +1,9 @@
 name: Academy release checks
 on:
   push:
-    branches: [release/beta-integration, release/beta-preview, fix/associate-usability, feature/associate-learning-engine, feature/associate-account-sync, feature/associate-account-sync-preview, feature/associate-study-workspace, main, fix/associate-brand-home, fix/associate-reader-navigation, fix/associate-study-accessibility, feature/associate-content-v2, fix/associate-review-ux, fix/associate-design-reader, fix/associate-language-study, fix/associate-settings-icon]
+    branches: [release/beta-integration, release/beta-preview, main, 'fix/**', 'qa/**', 'feature/associate-*']
   pull_request:
-    branches: [release/beta-integration, release/beta-preview, fix/associate-usability, feature/associate-learning-engine, feature/associate-account-sync-preview, main]
+    branches: [release/beta-integration, release/beta-preview, main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,3 +20,4 @@ jobs:
       - run: node tools/check-preview.mjs
       - run: node tools/check-pwa.mjs
       - run: node tools/check-account-sync.mjs
+      - run: node tools/check-regression.mjs
