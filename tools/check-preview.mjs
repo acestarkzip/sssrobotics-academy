@@ -5,7 +5,7 @@ const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 new Function(script);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const extract=(a,b)=>{let start=script.indexOf(a),end=script.indexOf(b,start);assert(start>=0&&end>start);return script.slice(start,end)};
-const clean=new Function('lessons','dayNum','cleanHighlights',extract('function cleanState(s)','async function importProgress')+'return cleanState')(Array(12).fill({}),s=>Date.parse(s+'T00:00:00Z')/86400000,new Function(extract('function cleanHighlights(raw)','function highlightedText')+'return cleanHighlights')());
+const clean=new Function('lessons','dayNum','cleanHighlights','cleanBankDraft',extract('function cleanState(s)','async function importProgress')+'return cleanState')(Array(12).fill({}),s=>Date.parse(s+'T00:00:00Z')/86400000,new Function(extract('function cleanHighlights(raw)','function highlightedText')+'return cleanHighlights')(),new Function(extract('function cleanBankDraft(d)','function serializeBank')+'return cleanBankDraft')());
 const legacy={done:[0,11],wrong:[3],total:12,right:9,target:'2026-12-31',period:21,libraryDone:['L-D1-01'],bankWrong:['Q-D1-001'],bookmarks:['Q-D1-002'],bankHistory:[{date:'2026-12-10',time:'12:00',correct:4,total:5,scores:{D1:{correct:4,total:5}}}],questionLanguage:'ko',onboarded:true};
 const state=clean(legacy);for(const k of Object.keys(legacy)){if(k==='bankHistory')assert.equal(state[k][0].correct,4);else assert.deepEqual(state[k],legacy[k])}
 assert.deepEqual(clean({...legacy,bookmarks:['<img onerror=alert(1)>','Q-D1-002']}).bookmarks,['Q-D1-002']);
@@ -19,7 +19,7 @@ assert(render('\x60\x60\x60python\nx=1\n\x60\x60\x60').includes('<pre>'));
 assert.equal(paths.length,5);
 const sw=fs.readFileSync('sw.js','utf8');new Function(sw);for(const path of paths){assert(fs.existsSync(path));assert(sw.includes("'./"+path+"'"));assert(render(fs.readFileSync(path,'utf8')).length>100)}
 assert(html.includes("localStorage.getItem('sss-academy-v1')"));
-assert(sw.includes("sss-academy-v12"));
+assert(sw.includes("sss-academy-v13"));
 console.log('PASS: syntax, legacy state, invalid input, resource HTML escaping, five documents and cache paths');
 
 const rendered=paths.map(p=>render(fs.readFileSync(p,'utf8')));
@@ -47,12 +47,6 @@ const links=new Function('esc','library',extract('function planLessonLinks(value
 assert(links('L-D1-01 (35)').includes(lessonData.find(l=>l.id==='L-D1-01').titleKo));
 assert(links('L-D1-01 (35)').includes('onclick="libraryLesson('));
 assert(!links('<img onerror=x>').includes('<img'));
-const navCode=extract('let backReady=false','function scrollTopView');
-let entries=[{outside:true}],pos=0,handler,clock=10000,goHome=0;const history={get state(){return entries[pos]},replaceState(v){entries[pos]=v},pushState(v){entries=entries.slice(0,pos+1);entries.push(v);pos++},back(){if(pos>0){pos--;handler({state:entries[pos]})}}};const toast={hidden:true,textContent:''};
-const model=new Function('history','location','window','document','Date','setTimeout','clearTimeout','confirm',navCode+';let bankRun=null,mock=null,bankTimer=null,bankView=0,libraryView=0;function stopMock(){};function home(){if(routeHome())return;return window.onHome()};return {initBackNavigation,routeSub,routeHome}')(history,{href:'https://academy.test/'},{addEventListener(n,fn){handler=fn},onHome(){goHome++}},{getElementById(){return toast}},{now:()=>clock},()=>1,()=>{},()=>true);
-model.initBackNavigation();assert.equal(history.state.academyRoute,'home');model.routeSub();model.routeSub();assert.equal(history.state.academyRoute,'sub');history.back();assert.equal(history.state.academyRoute,'home');assert.equal(goHome,1);history.back();assert.equal(history.state.academyRoute,'home');assert.equal(toast.hidden,false);assert.match(toast.textContent,/한 번 더/);clock+=1000;history.back();assert.equal(history.state.academyRoute,'exit');
-console.log('PASS: study plan lesson titles/links and simulated history transitions; real browser and physical exit still require QA');
-
 const forms=JSON.parse(script.match(/const fixedMockForms=(\{[^;]+\});/)[1]);
 const allQuestions=JSON.parse(fs.readFileSync('content/questions.json','utf8')).questions;
 assert.equal(Object.keys(forms).length,3);assert.equal(new Set(Object.values(forms).flat()).size,165);
@@ -64,3 +58,19 @@ assert.equal(renderedHighlight({id:'L-D1-01',explanationKo:'<x> test'}),'<mark>&
 assert(html.includes('class="settings-trigger"'));assert(html.includes('flash-controls'));assert(html.includes('function glossaryPage()'));assert(html.includes('function filterResults(all)'));console.log('PASS: 3 nonoverlapping mock forms, highlights sanitation/escaping, new UI hooks');
 
 assert(extract('function bankScreen()','function bankBackLabel').includes('정답입니다'));assert(!extract('function mockScreen()','function pickMock').includes('q.explanationKo'));console.log('PASS: feedback placed in bank practice, legacy mock unchanged');
+
+const draftCode=extract('function questionRevision(q)','function persistBankDraft');
+const helpers=new Function(draftCode+'return {cleanBankDraft,serializeBank,restoreBankDraft,questionRevision}')();
+const qs=allQuestions.slice(0,55),now=Date.now(),m={id:'session-test',qs,orders:qs.map(q=>q.options.slice().reverse()),answers:{0:qs[0].options[0].id,4:qs[4].options[2].id},flags:[4,8],pos:4,timed:true,started:now,end:now+3600000,form:'A',source:'bank'};
+const d=helpers.serializeBank(m);assert(d);const restored=helpers.restoreBankDraft(JSON.parse(JSON.stringify(d)),allQuestions);
+assert.deepEqual(restored.qs.map(q=>q.id),qs.map(q=>q.id));assert.deepEqual(restored.orders.map(o=>o.map(x=>x.id)),d.orders);assert.deepEqual(restored.answers,m.answers);assert.deepEqual(restored.flags,m.flags);assert.equal(restored.pos,4);assert.equal(restored.end,m.end);assert.equal(restored.form,'A');assert.deepEqual(clean({...legacy,bankDraft:d}).bankDraft,d);
+assert.equal(helpers.restoreBankDraft(d,allQuestions.filter(q=>q.id!==qs[0].id)),null);assert.equal(helpers.restoreBankDraft(d,allQuestions.map(q=>q.id===qs[0].id?{...q,stem:q.stem+' modified'}:q)),null);assert.equal(helpers.cleanBankDraft({...d,end:now+7200000}),null);assert.deepEqual(helpers.cleanBankDraft({...d,answers:{0:'bad'},flags:[-1,999,4,4]}).flags,[4]);assert.deepEqual(helpers.cleanBankDraft({...d,answers:{0:'bad'}}).answers,{});
+assert.equal(helpers.cleanBankDraft({...d,ids:[...d.ids,d.ids[0]]}),null);
+assert(html.includes("state.bankDraft=null;replaceRoute('bankResult'"));assert(html.includes("function renderBankResult(m)"));assert(html.includes("function routeBack()"));assert(html.includes("history.go(-old.depth)"));
+console.log('PASS: timed session round trip, ordering, deadline, flags, content revision, invalid data and legacy state');
+
+const navCode=extract('let backReady=false','function scrollTopView');
+let entries=[{outside:true}],pos=0,handler,clock=10000,views=[];const hist={get state(){return entries[pos]},replaceState(v){entries[pos]=v},pushState(v){entries=entries.slice(0,pos+1);entries.push(v);pos++},go(n){if(pos+n>=0&&pos+n<entries.length){pos+=n;handler({state:entries[pos]})}},back(){this.go(-1)}};const toast={hidden:true,textContent:''};
+const navModel=new Function('history','location','window','document','Date','setTimeout','clearTimeout','confirm',navCode+';let bankRun=null,mock=null,bankTimer=null,bankView=0,libraryView=0,selectedPlan=14;function stopMock(){};function home(){if(routeHome())return;window.render("home")};function settings(){routeSub("settings");window.render("settings")};function pwaInstallPage(){routeSub("install");window.render("install")};function activeTab(){};function resourceLibrary(){routeSub("resources");window.render("resources")};async function openResource(i,a){routeSub("resource",[i,a]);window.render("resource")};async function loadLibrary(){};function libraryLesson(i){routeSub("lesson",[i]);window.render("lesson")};return {initBackNavigation,routeSub,routeHome,routeBack,home,settings,pwaInstallPage,resourceLibrary,openResource,libraryLesson}')(hist,{href:'https://academy.test/'},{addEventListener(n,fn){handler=fn},render(v){views.push(v)},scrollY:0,scrollTo(){}},{getElementById(){return toast}},{now:()=>clock},()=>1,()=>{},()=>true);
+navModel.initBackNavigation();navModel.resourceLibrary();await navModel.openResource(1,'');navModel.libraryLesson(3);assert.equal(hist.state.depth,3);hist.back();await Promise.resolve();assert.equal(hist.state.view,'resource');hist.back();assert.equal(hist.state.view,'resources');hist.back();assert.equal(hist.state.view,'home');navModel.settings();navModel.pwaInstallPage();assert.equal(hist.state.depth,2);hist.back();assert.equal(hist.state.view,'settings');navModel.home();assert.equal(hist.state.view,'home');hist.back();assert.equal(hist.state.view,'home');assert.match(toast.textContent,/한 번 더/);clock+=1000;hist.back();assert.equal(hist.state.academyRoute,'exit');
+console.log('PASS: nested route history, home reset and two-back exit simulation');
