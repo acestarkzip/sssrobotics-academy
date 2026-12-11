@@ -12,7 +12,7 @@ assert.deepEqual(clean({...legacy,bookmarks:['<img onerror=alert(1)>','Q-D1-002'
 assert.equal(clean({...legacy,target:'2026-02-31'}).target,undefined);
 assert.equal(clean({...legacy,right:999}).right,12);
 let paths=JSON.parse(script.match(/const resourceDocs=(\[[^;]+\]);/)[1]);
-const render=new Function('esc','resourceDocs',extract('function resourceMarkup(md)','let planMarkdown')+'return resourceMarkup')(esc,paths);
+const render=new Function('esc','resourceDocs','library',extract('function resourceMarkup(md)','let planMarkdown')+'return resourceMarkup')(esc,paths,JSON.parse(fs.readFileSync('content/associate-v2/lessons.json','utf8')).lessons.sort((a,b)=>a.order-b.order));
 for(const malicious of ['<script>alert(1)</script>','<img src=x onerror=alert(1)>','[click](javascript:alert(1))','**<svg onload=alert(1)>**'])assert(!/<(?:script|img|svg|a)\b/i.test(render(malicious)));
 assert(render('| A | B |\n|---|---|\n| C | D |').includes('<table>'));
 assert(render('\x60\x60\x60python\nx=1\n\x60\x60\x60').includes('<pre>'));
