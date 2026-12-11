@@ -95,6 +95,36 @@ def main():
     if "충분 200" not in r.stdout:
         errors.append("coverage is not 200/200 충분:\n" + r.stdout[-2000:] + r.stderr[-2000:])
 
+    # beginner lesson structure (3차 업무): every lesson, not only the 3 pilot lessons
+    les = json.load(open(os.path.join(vdir, "lessons.json"), encoding="utf-8"))["lessons"]
+    # the 3 pilot lessons keep their reviewed text (SVG diagrams in pilot-manifest.json); strict step rules apply to the rest
+    pilot_ids = {l["id"] for l in json.load(open(os.path.join(cdir, "improvement", "pilot", "lessons.pilot.json"), encoding="utf-8"))["lessons"]}
+    for l in les:
+        strict = l["id"] not in pilot_ids
+        e = l["explanationKo"]
+        paras = e.split("\n\n")
+        heads = [p.split("\n", 1)[0] for p in paras]
+        if not heads[0].startswith("【이 레슨의 목표】") or not heads[1].startswith("【핵심 먼저") or not heads[2].startswith("【쉬운 비유"):
+            errors.append(f"{l['id']}: explanationKo must open with 목표, 핵심, 비유")
+        steps = [p for p in paras if re.match(r"^\d단계\. ", p)]
+        if len(steps) < 4:
+            errors.append(f"{l['id']}: fewer than 4 numbered 단계")
+        for st in steps:
+            body = st.split("\n", 1)[1] if "\n" in st else ""
+            n = len(re.findall(r"[.?!](?=\s|$)", re.sub(r"\d\.\d|e\.g\.|\.usd[acz]?|\.png|\.\.\.", "", body)))
+            if n > 4 and strict:
+                errors.append(f"{l['id']}: step has {n} sentences (max 4): {st[:25]}...")
+        for h in ("【그림으로 보기】", "【스스로 확인】", "【시험 영어】"):
+            if h not in heads and (strict or h != "【그림으로 보기】"):
+                errors.append(f"{l['id']}: missing {h}")
+        for p in paras:
+            if len(p) > 420 and not p.startswith("【그림으로 보기】"):
+                errors.append(f"{l['id']}: paragraph over 420 chars: {p[:30]}...")
+        m = INTERNAL.search(e)
+        if m:
+            errors.append(f"{l['id']}: internal reference in learner text: '{m.group(0)}'")
+    print(f"lessons: {len(les)} checked for beginner structure ({len(les) - len(pilot_ids)} strict, {len(pilot_ids)} pilot)")
+
     qs = json.load(open(os.path.join(vdir, "questions.json"), encoding="utf-8"))["questions"]
     rewritten = [q for q in qs if {"v2", "pilot-v2"} & set(q.get("tags", []))]
     letters = Counter(q["answer"] for q in rewritten)
