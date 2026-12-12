@@ -1,0 +1,3 @@
+# Antigravity handoff
+
+Independently verify GPT-001–020 against the pinned baseline and official guide. Pay special attention to the seven method/syntax questions, missing fallback assumptions, property-stack/value-resolution distinction, and the instancing/flatten caveats. Do not accept the GPT scope labels as final. Verify all other rows as independent semantic review, compare S1–S3 coverage and worked-case reasoning, and audit exact paragraph pointers rather than treating the 800 flags as confirmed errors. Produce explicit agreements/disagreements by issue ID. No production merge until PM approval and both reviews. For any question rewrite use a new revision archive and test mixed old/new in-flight sessions.
