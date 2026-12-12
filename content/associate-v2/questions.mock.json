@@ -4902,28 +4902,32 @@
           "text": "One sublayer per customer, copied racks and a reference to the scan",
           "textKo": "고객마다 서브레이어 하나, 랙은 하나씩 복사, 스캔은 일반 레퍼런스",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 레이어로 다 해결] 서브레이어는 대안 선택 기능이 없고, 복사한 랙은 공유되지 않으며, 레퍼런스는 로드를 미룰 수 없습니다."
+          "explanationKo": "[오답 · 함정: 레이어로 다 해결] 서브레이어는 대안 선택 기능이 없고, 복사한 랙은 공유되지 않으며, 레퍼런스는 로드를 미룰 수 없습니다.",
+          "explanationEn": "Separate customer layers and copied racks do not provide the requested selectable configurations or prototype sharing; an ordinary reference lacks payload load control."
         },
         {
           "id": "B",
           "text": "Inherits for the finish, payloads for racks, a variant for the scan",
           "textKo": "마감은 인헤릿, 랙은 페이로드, 스캔은 배리언트",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 아크 역할 뒤섞기] 인헤릿은 고르기 기능이 아니고, 페이로드는 공유가 아니며, 배리언트는 로드 제어가 아닙니다."
+          "explanationKo": "[오답 · 함정: 아크 역할 뒤섞기] 인헤릿은 고르기 기능이 아니고, 페이로드는 공유가 아니며, 배리언트는 로드 제어가 아닙니다.",
+          "explanationEn": "The mechanisms are mismatched: inherits propagates opinions, payloads control loading, and variants select alternatives."
         },
         {
           "id": "C",
           "text": "A flattened file per customer with every option baked in",
           "textKo": "모든 선택지를 구워 넣은 고객별 평탄화 파일",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 평탄화 = 단순화] 평탄화하면 선택지와 구조를 잃고, 랙 공유와 로드 제어도 사라집니다."
+          "explanationKo": "[오답 · 함정: 평탄화 = 단순화] 평탄화하면 선택지와 구조를 잃고, 랙 공유와 로드 제어도 사라집니다.",
+          "explanationEn": "A flattened delivery loses original selectable alternatives and load-control structure; it is not a suitable authoring design."
         },
         {
           "id": "D",
           "text": "A finish variant set, instanceable rack references, a scan payload",
           "textKo": "마감 배리언트, instanceable 랙 레퍼런스, 스캔 페이로드",
           "correct": true,
-          "explanationKo": "[정답] 대안 선택은 배리언트 세트, 같은 물체의 대량 반복은 instanceable 레퍼런스, 무거운 선택적 데이터는 페이로드로 조합합니다."
+          "explanationKo": "[정답] 대안 선택은 배리언트 세트, 같은 물체의 대량 반복은 instanceable 레퍼런스, 무거운 선택적 데이터는 페이로드로 조합합니다.",
+          "explanationEn": "Variants handle finish selection, native instancing shares equivalent rack structures, and a payload supports selective scan loading."
         }
       ],
       "answer": "D",
@@ -4943,7 +4947,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Use a finish variant set to choose paint, instanceable references for repeated equivalent racks, and a payload to defer loading the large scan. Each mechanism addresses a different requirement and can coexist in one scene. Remember: choose, share and defer."
     },
     {
       "id": "QM-02-022",
@@ -4962,28 +4967,32 @@
           "text": "So the payload loads faster once it is requested",
           "textKo": "요청했을 때 페이로드가 더 빨리 로드되도록",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 바깥 정보 = 로드 가속] 바깥 정보는 로드 속도를 바꾸지 않습니다. 로드하지 않은 상태를 위한 것입니다."
+          "explanationKo": "[오답 · 함정: 바깥 정보 = 로드 가속] 바깥 정보는 로드 속도를 바꾸지 않습니다. 로드하지 않은 상태를 위한 것입니다.",
+          "explanationEn": "External bounds serve unloaded inspection; they do not guarantee faster loading of the heavy payload."
         },
         {
           "id": "B",
           "text": "So the payload's meshes become stronger than local opinions",
           "textKo": "페이로드의 메시가 로컬 오피니언보다 강해지도록",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 위치가 강도를 바꾼다] 페이로드 내용의 강도는 아크 종류로 정해집니다. 바깥에 무엇을 두든 바뀌지 않습니다."
+          "explanationKo": "[오답 · 함정: 위치가 강도를 바꾼다] 페이로드 내용의 강도는 아크 종류로 정해집니다. 바깥에 무엇을 두든 바뀌지 않습니다.",
+          "explanationEn": "The location of bounds does not make payload opinions outrank local opinions."
         },
         {
           "id": "C",
           "text": "So tools can show and frame it while the payload is unloaded",
           "textKo": "언로드 상태에서도 도구가 위치와 크기를 보여 줄 수 있도록",
           "correct": true,
-          "explanationKo": "[정답] 이름, kind, assetInfo, 간단한 바운딩 정보를 바깥에 두면, 무거운 내용을 로드하지 않아도 무엇이 어디에 있는지 알 수 있습니다."
+          "explanationKo": "[정답] 이름, kind, assetInfo, 간단한 바운딩 정보를 바깥에 두면, 무거운 내용을 로드하지 않아도 무엇이 어디에 있는지 알 수 있습니다.",
+          "explanationEn": "Lightweight bounds and identification support meaningful navigation even before the payload is loaded."
         },
         {
           "id": "D",
           "text": "Because a payload cannot contain any bounding information",
           "textKo": "페이로드 안에는 바운딩 정보를 아예 넣을 수 없게 되어 있기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 안에는 못 넣는다] 페이로드 안에도 무엇이든 넣을 수 있습니다. 바깥에 두는 이유는 언로드 상태 때문입니다."
+          "explanationKo": "[오답 · 함정: 안에는 못 넣는다] 페이로드 안에도 무엇이든 넣을 수 있습니다. 바깥에 두는 이유는 언로드 상태 때문입니다.",
+          "explanationEn": "Payloads may contain bounding information; the reason for keeping some outside is availability while unloaded."
         }
       ],
       "answer": "C",
@@ -5003,7 +5012,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Keep lightweight bounds or extent hints and identifying metadata on the payload root so tools can locate, inspect and frame the asset while its heavy content is unloaded. This is an interface design choice that preserves useful information without loading full geometry. Remember: keep the label outside the package."
     },
     {
       "id": "QM-02-023",
@@ -5022,28 +5032,32 @@
           "text": "It fails to resolve: an error is logged and nothing composes",
           "textKo": "레퍼런스가 해석되지 않아 오류가 기록되고, 아무것도 합성되지 않는다",
           "correct": true,
-          "explanationKo": "[정답] defaultPrim이 가리키는 /Robot이 없으므로 레퍼런스를 해석할 수 없습니다. 컴포지션 오류가 기록되고 프림은 비어 있게 됩니다."
+          "explanationKo": "[정답] defaultPrim이 가리키는 /Robot이 없으므로 레퍼런스를 해석할 수 없습니다. 컴포지션 오류가 기록되고 프림은 비어 있게 됩니다.",
+          "explanationEn": "The stale defaultPrim cannot identify a valid source prim, so the referenced contribution fails to compose."
         },
         {
           "id": "B",
           "text": "USD falls back to the first root prim, Robot_v2, automatically",
           "textKo": "USD가 첫 번째 루트 프림인 Robot_v2로 자동 대체한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 알아서 대체한다] USD는 다른 프림을 추측해 고르지 않습니다. 정확한 defaultPrim이나 프림 경로가 필요합니다."
+          "explanationKo": "[오답 · 함정: 알아서 대체한다] USD는 다른 프림을 추측해 고르지 않습니다. 정확한 defaultPrim이나 프림 경로가 필요합니다.",
+          "explanationEn": "USD does not automatically select another root prim to repair a stale defaultPrim."
         },
         {
           "id": "C",
           "text": "The whole robot.usda layer is added as a sublayer instead",
           "textKo": "대신 robot.usda 레이어 전체가 서브레이어로 추가된다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 실패하면 서브레이어] 레퍼런스가 실패해도 다른 아크로 바뀌지 않습니다."
+          "explanationKo": "[오답 · 함정: 실패하면 서브레이어] 레퍼런스가 실패해도 다른 아크로 바뀌지 않습니다.",
+          "explanationEn": "A failed reference does not automatically become a sublayer."
         },
         {
           "id": "D",
           "text": "The stage refuses to open until robot.usda is fixed",
           "textKo": "robot.usda가 고쳐질 때까지 스테이지가 열리지 않는다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 오류 = 열기 실패] 스테이지는 열립니다. 해당 레퍼런스만 비어 있어 놓치기 쉽습니다."
+          "explanationKo": "[오답 · 함정: 오류 = 열기 실패] 스테이지는 열립니다. 해당 레퍼런스만 비어 있어 놓치기 쉽습니다.",
+          "explanationEn": "The stage can still open with a composition error and missing referenced content."
         }
       ],
       "answer": "A",
@@ -5064,7 +5078,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "A reference without an explicit prim path relies on the target layer's defaultPrim. Because Robot no longer exists, the reference cannot resolve its intended prim and reports a composition diagnostic. The destination prim may still exist with local opinions, but the referenced content is absent. Remember: update defaultPrim when changing its target root."
     },
     {
       "id": "QM-02-024",
@@ -5083,28 +5098,32 @@
           "text": "It is overwritten with your new values when you save",
           "textKo": "저장할 때 새 값으로 덮어써진다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 오버라이드 = 덮어쓰기] 비파괴 편집에서는 원본을 건드리지 않습니다. 새 값은 내 레이어에 저장됩니다."
+          "explanationKo": "[오답 · 함정: 오버라이드 = 덮어쓰기] 비파괴 편집에서는 원본을 건드리지 않습니다. 새 값은 내 레이어에 저장됩니다.",
+          "explanationEn": "The override is saved in the chosen authoring layer, not necessarily in the original asset."
         },
         {
           "id": "B",
           "text": "It is locked so that its owners can no longer edit it",
           "textKo": "소유 팀이 더 이상 편집할 수 없도록 잠긴다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 오버라이드 = 잠금] 원본 팀은 계속 편집할 수 있고, 그 변경은 내 오버라이드와 함께 합성됩니다."
+          "explanationKo": "[오답 · 함정: 오버라이드 = 잠금] 원본 팀은 계속 편집할 수 있고, 그 변경은 내 오버라이드와 함께 합성됩니다.",
+          "explanationEn": "The source owner may continue updating the asset; overrides do not implement a file lock."
         },
         {
           "id": "C",
           "text": "It is duplicated so that each team edits its own copy",
           "textKo": "팀마다 자기 사본을 편집하도록 복제된다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 비파괴 = 사본] 사본을 만들면 원본 업데이트를 받지 못합니다. 비파괴 편집은 사본 없이 레이어로 덧씁니다."
+          "explanationKo": "[오답 · 함정: 비파괴 = 사본] 사본을 만들면 원본 업데이트를 받지 못합니다. 비파괴 편집은 사본 없이 레이어로 덧씁니다.",
+          "explanationEn": "Independent copies are unnecessary and may lose the live link to source updates."
         },
         {
           "id": "D",
           "text": "It stays unchanged; your opinions live in your own layer",
           "textKo": "그대로 남는다. 내 오피니언은 내 레이어에 있다",
           "correct": true,
-          "explanationKo": "[정답] 비파괴 편집은 원본 파일을 고치지 않고, 더 강한 내 레이어에 오피니언만 작성하는 방식입니다."
+          "explanationKo": "[정답] 비파괴 편집은 원본 파일을 고치지 않고, 더 강한 내 레이어에 오피니언만 작성하는 방식입니다.",
+          "explanationEn": "The source remains unchanged and the override resides in the editor's own layer."
         }
       ],
       "answer": "D",
@@ -5123,7 +5142,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Non-destructive editing places override opinions in the editor's own layer while leaving the shared source asset unchanged. Compatible source updates can continue to compose beneath those overrides. Remember: author the difference, not a modified copy of the source."
     },
     {
       "id": "QM-02-025",
@@ -5142,28 +5162,32 @@
           "text": "Edit the layout layer directly, since lighting has the stronger layer",
           "textKo": "조명 레이어가 더 강하니 레이아웃 레이어를 직접 고친다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 강하면 남의 레이어도 고쳐도 된다] 레이어 강도는 편집 권한이 아닙니다. 남의 레이어를 고치면 책임이 섞입니다."
+          "explanationKo": "[오답 · 함정: 강하면 남의 레이어도 고쳐도 된다] 레이어 강도는 편집 권한이 아닙니다. 남의 레이어를 고치면 책임이 섞입니다.",
+          "explanationEn": "A stronger layer does not authorize editing another team's owned layer."
         },
         {
           "id": "B",
           "text": "Ask layout to move it, or agree before overriding it in lighting",
           "textKo": "레이아웃 팀에 요청하거나, 합의 후 조명 레이어에서 오버라이드",
           "correct": true,
-          "explanationKo": "[정답] 기술적으로는 조명 레이어에서 덮어쓸 수 있지만, 소유권을 먼저 존중해야 합니다. 합의 없이 덮어쓰면 레이아웃 변경이 조용히 가려집니다."
+          "explanationKo": "[정답] 기술적으로는 조명 레이어에서 덮어쓸 수 있지만, 소유권을 먼저 존중해야 합니다. 합의 없이 덮어쓰면 레이아웃 변경이 조용히 가려집니다.",
+          "explanationEn": "Coordinate the position change with its owner before authoring an override."
         },
         {
           "id": "C",
           "text": "Override it in lighting silently, because strength settles everything",
           "textKo": "강도가 모든 것을 정리하니 조명 레이어에서 조용히 덮어쓴다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 강도 = 합의] 강도는 결과 하나를 고를 뿐입니다. 나중에 레이아웃이 위치를 바꿔도 반영되지 않아 혼란이 생깁니다."
+          "explanationKo": "[오답 · 함정: 강도 = 합의] 강도는 결과 하나를 고를 뿐입니다. 나중에 레이아웃이 위치를 바꿔도 반영되지 않아 혼란이 생깁니다.",
+          "explanationEn": "A silent override can mask future layout changes and create an ownership conflict."
         },
         {
           "id": "D",
           "text": "Copy the lamp into a new prim in lighting and hide the original",
           "textKo": "조명 레이어에 램프를 새 프림으로 복사하고 원래 것은 숨긴다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 복사본으로 우회] 같은 물체가 두 개가 되어 관리가 어려워지고, 원래 램프의 업데이트도 받지 못합니다."
+          "explanationKo": "[오답 · 함정: 복사본으로 우회] 같은 물체가 두 개가 되어 관리가 어려워지고, 원래 램프의 업데이트도 받지 못합니다.",
+          "explanationEn": "Duplicating and hiding the lamp introduces unnecessary scene and maintenance complexity."
         }
       ],
       "answer": "B",
@@ -5182,7 +5206,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Ask the layout owner to move the lamp or agree explicitly on a lighting-layer override. Although lighting's stronger layer can technically mask layout's value, composition strength does not determine ownership or intended design. Remember: strength resolves values; teams resolve intent."
     },
     {
       "id": "QM-02-026",
@@ -5201,28 +5226,32 @@
           "text": "rel gripper = </Variants/suction>",
           "textKo": "rel gripper = </Variants/suction>",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 선택 = 경로 연결] 배리언트 선택은 릴레이션십이 아닙니다. 프림 메타데이터로 적습니다."
+          "explanationKo": "[오답 · 함정: 선택 = 경로 연결] 배리언트 선택은 릴레이션십이 아닙니다. 프림 메타데이터로 적습니다.",
+          "explanationEn": "A relationship target is not the syntax for choosing a variant."
         },
         {
           "id": "B",
           "text": "string gripper.timeSamples = { 0: \"suction\" }",
           "textKo": "string gripper.timeSamples = { 0: \"suction\" }",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 시간별로 바꾼다] 배리언트 선택은 메타데이터라 타임 샘플을 가질 수 없습니다."
+          "explanationKo": "[오답 · 함정: 시간별로 바꾼다] 배리언트 선택은 메타데이터라 타임 샘플을 가질 수 없습니다.",
+          "explanationEn": "Variant selections are metadata opinions rather than time-sampled attributes."
         },
         {
           "id": "C",
           "text": "variants = { string gripper = \"suction\" }",
           "textKo": "variants = { string gripper = \"suction\" }",
           "correct": true,
-          "explanationKo": "[정답] 배리언트 선택은 프림 메타데이터 괄호 안에 variants = { string 세트이름 = \"배리언트이름\" } 형식으로 적습니다."
+          "explanationKo": "[정답] 배리언트 선택은 프림 메타데이터 괄호 안에 variants = { string 세트이름 = \"배리언트이름\" } 형식으로 적습니다.",
+          "explanationEn": "This is the correct USDA prim-metadata syntax for selecting suction in the gripper set."
         },
         {
           "id": "D",
           "text": "customData = { string gripper = \"suction\" }",
           "textKo": "customData = { string gripper = \"suction\" }",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 주석으로 선택] customData는 주석일 뿐이라 배리언트 선택으로 쓰이지 않습니다."
+          "explanationKo": "[오답 · 함정: 주석으로 선택] customData는 주석일 뿐이라 배리언트 선택으로 쓰이지 않습니다.",
+          "explanationEn": "customData can record annotations but does not set the composed variant selection."
         }
       ],
       "answer": "C",
@@ -5242,7 +5271,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "USDA records a variant selection in prim metadata using variants = { string gripper = \"suction\" }. The variantSet definition declares the available alternatives, while the variants metadata selects one. Stronger layer opinions may change that selection. Remember: variants selects; variantSet defines."
     },
     {
       "id": "QM-02-027",
@@ -5261,28 +5291,32 @@
           "text": "No; the variant applies, but its payload stays unloaded until loaded",
           "textKo": "아니다. 배리언트는 적용되지만 페이로드는 로드 전까지 언로드다",
           "correct": true,
-          "explanationKo": "[정답] 배리언트 선택과 로드 상태는 별개입니다. 선택된 배리언트의 페이로드도 LoadNone이면 stage.Load()로 불러올 때까지 로드되지 않습니다."
+          "explanationKo": "[정답] 배리언트 선택과 로드 상태는 별개입니다. 선택된 배리언트의 페이로드도 LoadNone이면 stage.Load()로 불러올 때까지 로드되지 않습니다.",
+          "explanationEn": "The variant can contribute its authored payload arc without loading the heavy payload contents."
         },
         {
           "id": "B",
           "text": "Yes; selecting a variant always forces its payloads to load",
           "textKo": "그렇다. 배리언트를 선택하면 그 페이로드는 항상 강제로 로드된다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 선택 = 로드] 선택은 어떤 오피니언을 쓸지 정할 뿐, 로드 정책을 무시하지 않습니다."
+          "explanationKo": "[오답 · 함정: 선택 = 로드] 선택은 어떤 오피니언을 쓸지 정할 뿐, 로드 정책을 무시하지 않습니다.",
+          "explanationEn": "Selecting a variant does not override the stage's payload load rules."
         },
         {
           "id": "C",
           "text": "Yes, because payloads inside variants are treated as references",
           "textKo": "그렇다. 배리언트 안의 페이로드는 레퍼런스로 취급되기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 위치가 아크 종류를 바꾼다] 페이로드는 어디에 있든 페이로드입니다. 로드 제어가 그대로 적용됩니다."
+          "explanationKo": "[오답 · 함정: 위치가 아크 종류를 바꾼다] 페이로드는 어디에 있든 페이로드입니다. 로드 제어가 그대로 적용됩니다.",
+          "explanationEn": "A payload authored inside a variant still has payload semantics."
         },
         {
           "id": "D",
           "text": "No, because a variant cannot contain a payload",
           "textKo": "아니다. 배리언트 안에는 페이로드를 넣을 수 없기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 배리언트엔 값만] 배리언트에는 값, 자식 프림, 레퍼런스, 페이로드 등 어떤 오피니언이든 넣을 수 있습니다."
+          "explanationKo": "[오답 · 함정: 배리언트엔 값만] 배리언트에는 값, 자식 프림, 레퍼런스, 페이로드 등 어떤 오피니언이든 넣을 수 있습니다.",
+          "explanationEn": "Variants may author payloads as well as other composition opinions."
         }
       ],
       "answer": "A",
@@ -5303,7 +5337,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "The high variant is selected, but its payload remains unloaded under LoadNone until an applicable load operation is requested. Selecting a configuration and loading its payload content are independent composition controls. Remember: selection is not loading."
     },
     {
       "id": "QM-02-028",
@@ -5322,28 +5357,32 @@
           "text": "The shot layer is corrupt, so USD skips its opinions",
           "textKo": "샷 레이어가 손상되어 USD가 그 오피니언을 건너뛰기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 안 보이면 손상] 스택에 나온다는 것은 정상적으로 읽혔다는 뜻입니다. 순서상 약할 뿐입니다."
+          "explanationKo": "[오답 · 함정: 안 보이면 손상] 스택에 나온다는 것은 정상적으로 읽혔다는 뜻입니다. 순서상 약할 뿐입니다.",
+          "explanationEn": "The stated evidence indicates a competing stronger opinion, not a corrupt shot layer."
         },
         {
           "id": "B",
           "text": "GetPropertyStack lists the weakest spec first",
           "textKo": "GetPropertyStack이 가장 약한 스펙을 먼저 보여 주기 때문",
           "correct": false,
-          "explanationKo": "[오답] 프로퍼티 스택은 강한 순서로 기여 스펙을 나열하지만 첫 스펙이 항상 해소된 값의 출처는 아닙니다."
+          "explanationKo": "[오답] 프로퍼티 스택은 강한 순서로 기여 스펙을 나열하지만 첫 스펙이 항상 해소된 값의 출처는 아닙니다.",
+          "explanationEn": "The property stack is ordered strongest first, although value resolution also depends on the authored value and query context."
         },
         {
           "id": "C",
           "text": "The session layer is stronger than the root layer stack",
           "textKo": "세션 레이어가 루트 레이어 스택보다 강하기 때문",
           "correct": true,
-          "explanationKo": "[정답] 세션 레이어는 루트보다 강합니다. 도구나 스크립트가 세션 레이어에 임시로 쓴 값이 내 값을 가리고 있습니다."
+          "explanationKo": "[정답] 세션 레이어는 루트보다 강합니다. 도구나 스크립트가 세션 레이어에 임시로 쓴 값이 내 값을 가리고 있습니다.",
+          "explanationEn": "A stronger session-layer value accounts for the displayed result in this example."
         },
         {
           "id": "D",
           "text": "Session values are always shown until the stage is saved",
           "textKo": "스테이지를 저장하기 전까지는 항상 세션 값이 보이기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 저장하면 바뀐다] 저장 여부와 관계없이 강도 때문입니다. 세션 레이어는 기본적으로 저장되지도 않습니다."
+          "explanationKo": "[오답 · 함정: 저장하면 바뀐다] 저장 여부와 관계없이 강도 때문입니다. 세션 레이어는 기본적으로 저장되지도 않습니다.",
+          "explanationEn": "Saving the stage does not inherently remove or weaken a session opinion."
         }
       ],
       "answer": "C",
@@ -5363,7 +5402,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "The session layer is stronger than the root layer stack, so its authored value can mask the shot-layer value in the stated scenario. Inspect the resolved value source and remove or revise the temporary session opinion if it is unintended. A property stack lists contributing specs in strength order, but the first spec is not universally the resolved value source. Remember: inspect both stack and resolved source."
     },
     {
       "id": "QM-02-029",
@@ -5382,28 +5422,32 @@
           "text": "The attribute name is invalid; rename it without any namespace prefix",
           "textKo": "어트리뷰트 이름이 잘못되었다. 네임스페이스 접두사 없이 이름을 다시 짓는다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이름 문제] 네임스페이스 이름은 유효합니다. 오류는 편집 위치(인스턴스 프록시) 때문입니다."
+          "explanationKo": "[오답 · 함정: 이름 문제] 네임스페이스 이름은 유효합니다. 오류는 편집 위치(인스턴스 프록시) 때문입니다.",
+          "explanationEn": "The stated issue concerns an instance-proxy authoring restriction rather than an invalid namespace prefix."
         },
         {
           "id": "B",
           "text": "Shelf_3 is an instance proxy; de-instance Rack_07 or use a variant",
           "textKo": "Shelf_3은 인스턴스 프록시다. Rack_07 인스턴싱 해제나 배리언트를 쓴다",
           "correct": true,
-          "explanationKo": "[정답] 인스턴스 루트 아래 프림은 공유 프로토타입을 보여 주는 읽기용 프록시라 직접 편집할 수 없습니다. 그 랙만 해제하거나 다른 배리언트를 고릅니다."
+          "explanationKo": "[정답] 인스턴스 루트 아래 프림은 공유 프로토타입을 보여 주는 읽기용 프록시라 직접 편집할 수 없습니다. 그 랙만 해제하거나 다른 배리언트를 고릅니다.",
+          "explanationEn": "De-instancing the exceptional rack or selecting a suitable variant allows its configuration to differ."
         },
         {
           "id": "C",
           "text": "The edit target is the session layer, which is read-only",
           "textKo": "편집 대상이 읽기 전용인 세션 레이어이기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 세션 레이어 = 읽기 전용] 세션 레이어도 쓸 수 있습니다. 원인은 인스턴스 프록시입니다."
+          "explanationKo": "[오답 · 함정: 세션 레이어 = 읽기 전용] 세션 레이어도 쓸 수 있습니다. 원인은 인스턴스 프록시입니다.",
+          "explanationEn": "An anonymous session layer can be editable; it does not remove instance-proxy restrictions."
         },
         {
           "id": "D",
           "text": "The rack's payload is unloaded; load it first and then retry the edit",
           "textKo": "랙의 페이로드가 언로드 상태다. 로드한 뒤 다시 시도한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 로드하면 편집된다] 로드해도 인스턴스 프록시는 여전히 편집할 수 없습니다."
+          "explanationKo": "[오답 · 함정: 로드하면 편집된다] 로드해도 인스턴스 프록시는 여전히 편집할 수 없습니다.",
+          "explanationEn": "Loading a payload does not make a shared instance descendant individually editable."
         }
       ],
       "answer": "B",
@@ -5424,7 +5468,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Shelf_3 is an instance proxy beneath the instance root Rack_07 in the described situation. Native instance descendants share prototype structure and cannot be individually authored through the proxy. Disable instanceability for that rack or select a suitable authored damage variant at its root. Remember: instance roots are individually editable; shared descendants are not."
     },
     {
       "id": "QM-02-030",
@@ -5443,28 +5488,32 @@
           "text": "Only the opinions that the team is responsible for",
           "textKo": "그 팀이 책임지는 오피니언만",
           "correct": true,
-          "explanationKo": "[정답] 팀 레이어에는 그 팀이 맡은 경로와 프로퍼티에 대한 오피니언만 둡니다. 그래야 서로 덮어쓰지 않고 책임이 분명합니다."
+          "explanationKo": "[정답] 팀 레이어에는 그 팀이 맡은 경로와 프로퍼티에 대한 오피니언만 둡니다. 그래야 서로 덮어쓰지 않고 책임이 분명합니다.",
+          "explanationEn": "The team's layer should hold its own agreed contributions rather than unrelated opinions."
         },
         {
           "id": "B",
           "text": "A full copy of the shot, so the team can work offline",
           "textKo": "팀이 오프라인으로 작업할 수 있도록 샷 전체 사본",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 전체를 가져야 안전] 사본을 두면 다른 팀 변경을 받지 못하고, 어느 값이 맞는지 알 수 없게 됩니다."
+          "explanationKo": "[오답 · 함정: 전체를 가져야 안전] 사본을 두면 다른 팀 변경을 받지 못하고, 어느 값이 맞는지 알 수 없게 됩니다.",
+          "explanationEn": "A full shot copy duplicates data and may disconnect the team from upstream changes."
         },
         {
           "id": "C",
           "text": "Every change made this week, one sublayer per change",
           "textKo": "이번 주 변경 전부, 변경마다 서브레이어 하나씩",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 레이어 = 변경 이력] 변경 이력은 버전 관리의 몫입니다. 레이어를 변경마다 늘리면 구조가 무너집니다."
+          "explanationKo": "[오답 · 함정: 레이어 = 변경 이력] 변경 이력은 버전 관리의 몫입니다. 레이어를 변경마다 늘리면 구조가 무너집니다.",
+          "explanationEn": "Revision history belongs in version control rather than an ever-growing layer per change."
         },
         {
           "id": "D",
           "text": "Whatever values the team last saw in the viewer",
           "textKo": "팀이 뷰어에서 마지막으로 본 값 전부",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 보이는 대로 저장] 합성 결과를 통째로 저장하면 남의 값까지 내 레이어에 들어와 책임이 섞입니다."
+          "explanationKo": "[오답 · 함정: 보이는 대로 저장] 합성 결과를 통째로 저장하면 남의 값까지 내 레이어에 들어와 책임이 섞입니다.",
+          "explanationEn": "Saving all observed composed values would capture other teams' contributions and blur ownership."
         }
       ],
       "answer": "A",
@@ -5484,7 +5533,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Each workstream layer should contain the opinions within that team's agreed path and property ownership. Sparse, responsibility-based authoring preserves contributions from other teams and makes changes traceable. Remember: one responsibility boundary, one coherent authoring layer or layer group."
     },
     {
       "id": "QM-02-031",
@@ -5503,28 +5553,32 @@
           "text": "Let both teams write to the physics layer and sort out conflicts later",
           "textKo": "두 팀이 물리 레이어에 함께 쓰고 충돌은 나중에 정리한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 일단 같이 쓴다] 한 레이어를 두 팀이 쓰면 누가 무엇을 바꿨는지 알기 어렵고 덮어쓰기가 생깁니다."
+          "explanationKo": "[오답 · 함정: 일단 같이 쓴다] 한 레이어를 두 팀이 쓰면 누가 무엇을 바꿨는지 알기 어렵고 덮어쓰기가 생깁니다.",
+          "explanationEn": "Sharing an editable physics layer obscures ownership and increases overwrite risk."
         },
         {
           "id": "B",
           "text": "Make the perception layer the strongest so its values always win",
           "textKo": "인식 팀 값이 항상 이기도록 그 레이어를 가장 강하게 둔다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 가장 강하면 해결] 순서를 정하기 전에 무엇을 책임지는지부터 정해야 합니다. 강도만으로는 충돌이 감춰질 뿐입니다."
+          "explanationKo": "[오답 · 함정: 가장 강하면 해결] 순서를 정하기 전에 무엇을 책임지는지부터 정해야 합니다. 강도만으로는 충돌이 감춰질 뿐입니다.",
+          "explanationEn": "Making one layer strongest does not establish which team should author each property."
         },
         {
           "id": "C",
           "text": "Copy the robot asset so the perception team has its own version",
           "textKo": "인식 팀만의 버전을 갖도록 로봇 에셋을 복사한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 사본으로 분리] 사본은 업데이트가 끊기고 같은 로봇이 둘이 됩니다."
+          "explanationKo": "[오답 · 함정: 사본으로 분리] 사본은 업데이트가 끊기고 같은 로봇이 둘이 됩니다.",
+          "explanationEn": "Duplicating the robot can disconnect updates and create redundant scene objects."
         },
         {
           "id": "D",
           "text": "Agree who owns which properties, then give perception its own layer",
           "textKo": "프로퍼티 소유를 먼저 합의하고, 인식 팀에 전용 레이어를 준다",
           "correct": true,
-          "explanationKo": "[정답] 먼저 책임(어떤 프로퍼티를 누가 쓰는지, 예: sensor:… 네임스페이스)을 정하고, 그다음 전용 레이어와 순서를 정합니다."
+          "explanationKo": "[정답] 먼저 책임(어떤 프로퍼티를 누가 쓰는지, 예: sensor:… 네임스페이스)을 정하고, 그다음 전용 레이어와 순서를 정합니다.",
+          "explanationEn": "Explicit ownership followed by a separate perception layer supports coordinated parallel authoring."
         }
       ],
       "answer": "D",
@@ -5544,7 +5598,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "First agree which properties and paths each team owns, including any appropriate custom namespaces. Then establish a dedicated perception authoring layer and its intended strength position. This avoids relying on stronger opinions to conceal ownership conflicts. Remember: define responsibility before layer order."
     },
     {
       "id": "QM-02-032",
@@ -5563,28 +5618,32 @@
           "text": "A team member who approves vacation requests",
           "textKo": "휴가 신청을 승인하는 팀원",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 승인 = 인사 업무] 다이어그램의 검사는 데이터에 대한 검증입니다. 인사 절차와 관계가 없습니다."
+          "explanationKo": "[오답 · 함정: 승인 = 인사 업무] 다이어그램의 검사는 데이터에 대한 검증입니다. 인사 절차와 관계가 없습니다.",
+          "explanationEn": "The gate refers to data acceptance, not personnel administration."
         },
         {
           "id": "B",
           "text": "A validation data must pass before going downstream",
           "textKo": "데이터가 다음 단계로 가기 전에 통과해야 하는 검증",
           "correct": true,
-          "explanationKo": "[정답] 검사는 단위·축 확인, 명명 규칙 검사처럼 데이터가 다음 소비자에게 넘어가기 전에 통과해야 하는 관문입니다."
+          "explanationKo": "[정답] 검사는 단위·축 확인, 명명 규칙 검사처럼 데이터가 다음 소비자에게 넘어가기 전에 통과해야 하는 관문입니다.",
+          "explanationEn": "A gate checks that the artifact meets the agreed criteria before downstream use."
         },
         {
           "id": "C",
           "text": "A composition arc between two layers in the stack",
           "textKo": "레이어 스택 안 두 레이어 사이의 컴포지션 아크",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 다이어그램 = 컴포지션] 컴포지션 관계는 별도 다이어그램으로 그립니다. 검사는 데이터 흐름의 요소입니다."
+          "explanationKo": "[오답 · 함정: 다이어그램 = 컴포지션] 컴포지션 관계는 별도 다이어그램으로 그립니다. 검사는 데이터 흐름의 요소입니다.",
+          "explanationEn": "A composition arc describes how scene opinions combine, not the workflow's validation step."
         },
         {
           "id": "D",
           "text": "A backup copy of the data stored at each step",
           "textKo": "단계마다 저장해 두는 데이터 백업 사본",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 검사 = 백업] 백업은 보관 수단입니다. 검사는 데이터가 기준에 맞는지 확인하는 단계입니다."
+          "explanationKo": "[오답 · 함정: 검사 = 백업] 백업은 보관 수단입니다. 검사는 데이터가 기준에 맞는지 확인하는 단계입니다.",
+          "explanationEn": "A backup preserves data but does not by itself verify compliance with requirements."
         }
       ],
       "answer": "B",
@@ -5604,7 +5663,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "A gate is a validation step that checks whether data meets agreed requirements before it is published to the next consumer. Examples include unit, axis, dependency and naming checks. Showing gates in the workflow makes responsibility and failure points easier to trace. Remember: validate before handoff."
     },
     {
       "id": "QM-02-033",
@@ -5623,28 +5683,32 @@
           "text": "GripperTwoFinger",
           "textKo": "GripperTwoFinger",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이름 = 위치] GripperTwoFinger는 '이것이 무엇인가'를 나타내는 에셋 정체성입니다."
+          "explanationKo": "[오답 · 함정: 이름 = 위치] GripperTwoFinger는 '이것이 무엇인가'를 나타내는 에셋 정체성입니다.",
+          "explanationEn": "GripperTwoFinger identifies what the asset is rather than where it is placed."
         },
         {
           "id": "B",
           "text": "v1.4.0",
           "textKo": "v1.4.0",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 버전 = 위치] v1.4.0은 어떤 버전인지 나타내는 릴리스 식별자입니다. assetInfo나 버전 관리 시스템에 기록합니다."
+          "explanationKo": "[오답 · 함정: 버전 = 위치] v1.4.0은 어떤 버전인지 나타내는 릴리스 식별자입니다. assetInfo나 버전 관리 시스템에 기록합니다.",
+          "explanationEn": "v1.4.0 identifies the release version, not the scene location."
         },
         {
           "id": "C",
           "text": "/Cell/Robot_03/Gripper",
           "textKo": "/Cell/Robot_03/Gripper",
           "correct": true,
-          "explanationKo": "[정답] 프림 경로는 장면 어디에 놓였는지, 즉 씬 배치를 나타냅니다. 같은 에셋을 다른 곳에 두면 이 경로만 달라집니다."
+          "explanationKo": "[정답] 프림 경로는 장면 어디에 놓였는지, 즉 씬 배치를 나타냅니다. 같은 에셋을 다른 곳에 두면 이 경로만 달라집니다.",
+          "explanationEn": "The prim path specifies where the gripper is located in the scene hierarchy."
         },
         {
           "id": "D",
           "text": "The file extension of the gripper layer",
           "textKo": "그리퍼 레이어 파일의 확장자(.usd 등)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 파일 정보 = 배치] 확장자는 인코딩 정보일 뿐, 장면 안의 위치와 관계가 없습니다."
+          "explanationKo": "[오답 · 함정: 파일 정보 = 배치] 확장자는 인코딩 정보일 뿐, 장면 안의 위치와 관계가 없습니다.",
+          "explanationEn": "The file extension describes a storage format or encoding choice, not scene placement."
         }
       ],
       "answer": "C",
@@ -5663,7 +5727,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "/Cell/Robot_03/Gripper identifies the gripper's placement in the shot namespace. GripperTwoFinger describes the reusable asset's identity, while v1.4.0 identifies its release. Separating these concepts supports stable scene interfaces and version tracking. Remember: what, where, which version."
     },
     {
       "id": "QM-02-034",
@@ -5682,28 +5747,32 @@
           "text": "Exact versions of all assets and dependencies, incl. textures",
           "textKo": "텍스처를 포함한 모든 에셋과 의존성의 정확한 버전",
           "correct": true,
-          "explanationKo": "[정답] 매니페스트는 결과물을 만든 모든 레이어, 에셋, 텍스처의 정확한 버전 목록입니다. 이것이 있어야 나중에 같은 장면을 재현할 수 있습니다."
+          "explanationKo": "[정답] 매니페스트는 결과물을 만든 모든 레이어, 에셋, 텍스처의 정확한 버전 목록입니다. 이것이 있어야 나중에 같은 장면을 재현할 수 있습니다.",
+          "explanationEn": "Exact versions of the contributing layers and assets make the delivery reproducible."
         },
         {
           "id": "B",
           "text": "Only the root layer's file name and its save date",
           "textKo": "루트 레이어 파일 이름과 저장 날짜만",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 루트만 알면 된다] 루트가 연결한 레이어와 텍스처가 바뀌면 장면도 바뀝니다. 의존성 전체가 필요합니다."
+          "explanationKo": "[오답 · 함정: 루트만 알면 된다] 루트가 연결한 레이어와 텍스처가 바뀌면 장면도 바뀝니다. 의존성 전체가 필요합니다.",
+          "explanationEn": "The root filename and timestamp do not identify the versions of transitive dependencies."
         },
         {
           "id": "C",
           "text": "The names of the people who worked on the scene",
           "textKo": "장면 작업에 참여한 사람들의 이름",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 사람 = 버전] 참여자 정보는 재현에 필요한 버전 정보를 대신하지 못합니다."
+          "explanationKo": "[오답 · 함정: 사람 = 버전] 참여자 정보는 재현에 필요한 버전 정보를 대신하지 못합니다.",
+          "explanationEn": "Author names are not a replacement for the version information needed for reconstruction."
         },
         {
           "id": "D",
           "text": "The latest/ folder paths, so updates arrive automatically",
           "textKo": "업데이트가 자동으로 오도록 latest/ 폴더 경로",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 최신 경로 = 기록] 유동 경로는 시간이 지나면 내용이 바뀌어 재현할 수 없습니다."
+          "explanationKo": "[오답 · 함정: 최신 경로 = 기록] 유동 경로는 시간이 지나면 내용이 바뀌어 재현할 수 없습니다.",
+          "explanationEn": "Floating latest paths may resolve to changed data and are not stable historical version records."
         }
       ],
       "answer": "A",
@@ -5723,7 +5792,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "A version manifest records the exact versions of all contributing layers and external assets, including textures, needed to reconstruct the delivered scene. Dependency-discovery tools can help collect the inputs, but their versions and relevant resolution context must also be recorded. Remember: preserve the exact inputs."
     },
     {
       "id": "QM-02-035",
@@ -5742,28 +5812,32 @@
           "text": "Use pinned versions everywhere, even for daily work in progress",
           "textKo": "매일 하는 작업까지 모든 곳에 고정 버전을 쓴다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 항상 고정이 안전] 작업 중에는 매번 버전을 올리는 부담이 커집니다. 편의와 재현을 목적에 따라 나눕니다."
+          "explanationKo": "[오답 · 함정: 항상 고정이 안전] 작업 중에는 매번 버전을 올리는 부담이 커집니다. 편의와 재현을 목적에 따라 나눕니다.",
+          "explanationEn": "Pinning everything can be valid in some pipelines, but it does not best address the stated desire for automatic daily updates."
         },
         {
           "id": "B",
           "text": "Float to latest during work; pin exact versions for the review",
           "textKo": "작업 중엔 latest를 따르고, 리뷰 장면은 정확한 버전으로 고정",
           "correct": true,
-          "explanationKo": "[정답] 편의가 필요한 작업에는 유동 경로를, 재현이 필요한 리뷰·납품에는 정확한 버전 고정과 매니페스트를 씁니다."
+          "explanationKo": "[정답] 편의가 필요한 작업에는 유동 경로를, 재현이 필요한 리뷰·납품에는 정확한 버전 고정과 매니페스트를 씁니다.",
+          "explanationEn": "Floating during work and pinning at review meet both stated requirements."
         },
         {
           "id": "C",
           "text": "Use latest everywhere and take screenshots as review records",
           "textKo": "모든 곳에 latest를 쓰고 스크린샷을 리뷰 기록으로 남긴다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이미지 = 재현] 스크린샷으로는 장면을 다시 열어 확인할 수 없습니다. 어떤 버전이었는지도 남지 않습니다."
+          "explanationKo": "[오답 · 함정: 이미지 = 재현] 스크린샷으로는 장면을 다시 열어 확인할 수 없습니다. 어떤 버전이었는지도 남지 않습니다.",
+          "explanationEn": "Screenshots cannot reconstruct the exact USD data and do not make floating paths reproducible."
         },
         {
           "id": "D",
           "text": "Copy all files into the review folder and rename them _final",
           "textKo": "모든 파일을 리뷰 폴더에 복사하고 이름에 _final을 붙인다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이름 붙이기 = 버전 관리] 이름은 정확한 버전을 보장하지 않습니다. 사본 관리 부담만 늘어납니다."
+          "explanationKo": "[오답 · 함정: 이름 붙이기 = 버전 관리] 이름은 정확한 버전을 보장하지 않습니다. 사본 관리 부담만 늘어납니다.",
+          "explanationEn": "Renaming copies to final is not a reliable version record without precise provenance and dependencies."
         }
       ],
       "answer": "B",
@@ -5783,7 +5857,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Use floating latest identifiers during suitable work-in-progress workflows when frequent updates are desirable, then pin exact asset versions and record dependencies for the customer review. The policy balances convenience and reproducibility at different stages. Remember: float for iteration when appropriate, pin for publication."
     },
     {
       "id": "QM-02-036",
@@ -5802,28 +5877,32 @@
           "text": "Custom schema first, then custom property, then existing schemas",
           "textKo": "커스텀 스키마 → 커스텀 프로퍼티 → 기존 스키마 순",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 가장 강력한 것부터] 스키마는 유지 부담이 큽니다. 이미 있는 표준부터 찾는 것이 호환성에 가장 좋습니다."
+          "explanationKo": "[오답 · 함정: 가장 강력한 것부터] 스키마는 유지 부담이 큽니다. 이미 있는 표준부터 찾는 것이 호환성에 가장 좋습니다.",
+          "explanationEn": "A custom schema adds maintenance and distribution work that may be unnecessary when a standard exists."
         },
         {
           "id": "B",
           "text": "Custom property first, because it never needs documentation",
           "textKo": "문서화가 필요 없으니 커스텀 프로퍼티부터",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 커스텀 프로퍼티는 공짜] 커스텀 프로퍼티도 네임스페이스와 문서화가 필요합니다. 그리고 기존 스키마 확인이 먼저입니다."
+          "explanationKo": "[오답 · 함정: 커스텀 프로퍼티는 공짜] 커스텀 프로퍼티도 네임스페이스와 문서화가 필요합니다. 그리고 기존 스키마 확인이 먼저입니다.",
+          "explanationEn": "Custom properties still need clear types, semantics, names and documentation."
         },
         {
           "id": "C",
           "text": "Existing schema, then custom property, then custom schema",
           "textKo": "기존 스키마 → 커스텀 프로퍼티 → 커스텀 스키마 순",
           "correct": true,
-          "explanationKo": "[정답] 먼저 UsdPhysics, UsdGeom 등에 이미 있는지 찾고, 한 도구만 쓰면 커스텀 프로퍼티, 여러 소비자가 공유하면 커스텀 스키마를 검토합니다."
+          "explanationKo": "[정답] 먼저 UsdPhysics, UsdGeom 등에 이미 있는지 찾고, 한 도구만 쓰면 커스텀 프로퍼티, 여러 소비자가 공유하면 커스텀 스키마를 검토합니다.",
+          "explanationEn": "This order favors interoperability and keeps extension complexity proportionate to the requirement."
         },
         {
           "id": "D",
           "text": "Any order works, since all three give the same compatibility",
           "textKo": "세 방법의 호환성이 같으므로 순서는 상관없다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 다 똑같다] 표준 스키마가 호환성이 가장 좋고, 커스텀 방식일수록 소비자가 직접 지원해야 합니다."
+          "explanationKo": "[오답 · 함정: 다 똑같다] 표준 스키마가 호환성이 가장 좋고, 커스텀 방식일수록 소비자가 직접 지원해야 합니다.",
+          "explanationEn": "The approaches have different compatibility and maintenance implications."
         }
       ],
       "answer": "C",
@@ -5843,7 +5922,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "First look for a suitable existing standard schema. If no standard meets the need, consider a documented namespaced custom property for a narrow use case, then a custom schema when several consumers require a shared data contract. Custom extensions introduce documentation and compatibility obligations. Remember: standard first, smallest adequate extension next."
     },
     {
       "id": "QM-02-037",
@@ -5862,28 +5942,32 @@
           "text": "Because USD cannot open a root file without such a list",
           "textKo": "그런 목록이 없으면 USD가 루트 파일을 열 수 없기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 목록이 있어야 열린다] USD는 목록 없이도 파일을 엽니다. 목록은 받는 쪽의 확인을 위한 것입니다."
+          "explanationKo": "[오답 · 함정: 목록이 있어야 열린다] USD는 목록 없이도 파일을 엽니다. 목록은 받는 쪽의 확인을 위한 것입니다.",
+          "explanationEn": "A separate manifest is not generally required to open a USD stage; it supports verification and reproducibility."
         },
         {
           "id": "B",
           "text": "Because listing every file makes the delivery package smaller",
           "textKo": "파일을 나열하면 전달물 크기가 작아지기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 목록 = 압축] 목록을 적는다고 크기가 줄지 않습니다. 목록은 확인을 위한 정보입니다."
+          "explanationKo": "[오답 · 함정: 목록 = 압축] 목록을 적는다고 크기가 줄지 않습니다. 목록은 확인을 위한 정보입니다.",
+          "explanationEn": "Listing dependencies does not compress the package or reduce file sizes."
         },
         {
           "id": "C",
           "text": "Because only listed files can be referenced later",
           "textKo": "나열된 파일만 나중에 레퍼런스할 수 있기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 목록 = 권한] 레퍼런스 가능 여부는 목록과 관계가 없습니다. 경로가 해석되면 레퍼런스됩니다."
+          "explanationKo": "[오답 · 함정: 목록 = 권한] 레퍼런스 가능 여부는 목록과 관계가 없습니다. 경로가 해석되면 레퍼런스됩니다.",
+          "explanationEn": "Reference resolution is not generally restricted to entries in an external handoff list."
         },
         {
           "id": "D",
           "text": "So the receiver can confirm every file and version is present",
           "textKo": "받는 쪽이 모든 파일과 버전이 갖춰졌는지 확인할 수 있도록",
           "correct": true,
-          "explanationKo": "[정답] 레이어, 텍스처, 버전, 단위·축 가정까지 명시하면, 받는 팀이 빠진 파일이나 다른 버전을 바로 찾을 수 있습니다."
+          "explanationKo": "[정답] 레이어, 텍스처, 버전, 단위·축 가정까지 명시하면, 받는 팀이 빠진 파일이나 다른 버전을 바로 찾을 수 있습니다.",
+          "explanationEn": "The receiver can check that required inputs and versions are available and correct."
         }
       ],
       "answer": "D",
@@ -5903,7 +5987,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "A handoff should identify contributing USD layers, other assets such as textures, exact versions and applicable environment assumptions. The recipient can then verify that all required inputs resolve and match the intended release. Remember: the root is only the entry point to a dependency graph."
     },
     {
       "id": "QM-02-038",
@@ -5922,28 +6007,32 @@
           "text": "Textures were never delivered; list and send every dependency",
           "textKo": "텍스처가 전달되지 않았다. 의존성을 모두 나열해 함께 보낸다",
           "correct": true,
-          "explanationKo": "[정답] 레이어만 넘기면 텍스처 같은 에셋 의존성이 빠질 수 있습니다. ComputeAllDependencies 등으로 빠짐없이 모아 목록과 함께 넘깁니다."
+          "explanationKo": "[정답] 레이어만 넘기면 텍스처 같은 에셋 의존성이 빠질 수 있습니다. ComputeAllDependencies 등으로 빠짐없이 모아 목록과 함께 넘깁니다.",
+          "explanationEn": "Collecting and delivering the missing texture dependencies addresses the likely cause in the stated scenario."
         },
         {
           "id": "B",
           "text": "The farm's renderer is broken and must be replaced",
           "textKo": "렌더 팜의 렌더러가 고장 나 교체해야 한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 결과가 이상하면 도구 탓] 누락 색은 파일을 찾지 못했다는 신호입니다. 근거 없이 렌더러를 의심한 것입니다."
+          "explanationKo": "[오답 · 함정: 결과가 이상하면 도구 탓] 누락 색은 파일을 찾지 못했다는 신호입니다. 근거 없이 렌더러를 의심한 것입니다.",
+          "explanationEn": "The symptoms do not establish a defective renderer; first inspect asset resolution and missing files."
         },
         {
           "id": "C",
           "text": "The layers were in .usdc; resend them as .usda",
           "textKo": "레이어가 .usdc였으니 .usda로 다시 보낸다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 포맷 탓] 인코딩은 텍스처를 찾는 일과 관계가 없습니다. 텍스처 파일이 함께 가야 합니다."
+          "explanationKo": "[오답 · 함정: 포맷 탓] 인코딩은 텍스처를 찾는 일과 관계가 없습니다. 텍스처 파일이 함께 가야 합니다.",
+          "explanationEn": "Changing USDC to USDA does not automatically supply missing textures or repair their identifiers."
         },
         {
           "id": "D",
           "text": "Textures cannot be used with USD at all; bake colors into meshes",
           "textKo": "USD에서는 텍스처를 아예 쓸 수 없으니 색을 메시에 구워 넣는다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: USD는 텍스처 미지원] USD는 텍스처를 에셋 경로로 참조합니다. 파일이 함께 가지 않은 것이 문제입니다."
+          "explanationKo": "[오답 · 함정: USD는 텍스처 미지원] USD는 텍스처를 에셋 경로로 참조합니다. 파일이 함께 가지 않은 것이 문제입니다.",
+          "explanationEn": "USD supports texture assets through asset-valued properties and material networks."
         }
       ],
       "answer": "A",
@@ -5963,7 +6052,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "The symptoms suggest missing or unresolved texture dependencies in the render-farm environment. Collect required textures and other assets, provide an explicit dependency manifest, and verify that asset identifiers resolve correctly in the receiving environment. Remember: delivering USD layers alone may not deliver their appearance."
     },
     {
       "id": "QM-02-039",
@@ -5982,28 +6072,32 @@
           "text": "Ignore it, since the asset opens fine in the viewer",
           "textKo": "뷰어에서 잘 열리니 무시한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 열리면 괜찮다] 경로 없는 레퍼런스가 해석되지 않는 문제는 뷰어에서 열어 봐서는 드러나지 않습니다."
+          "explanationKo": "[오답 · 함정: 열리면 괜찮다] 경로 없는 레퍼런스가 해석되지 않는 문제는 뷰어에서 열어 봐서는 드러나지 않습니다.",
+          "explanationEn": "Direct viewing does not prove that a reference with an omitted prim path can resolve the asset correctly."
         },
         {
           "id": "B",
           "text": "Reject it and have it fixed at the source, then re-check",
           "textKo": "반려해 원본에서 고치게 한 뒤 다시 검사한다",
           "correct": true,
-          "explanationKo": "[정답] 계약 위반은 접수 단계에서 걸러 원본에서 고치는 것이 원칙입니다. 그래야 같은 문제가 다음 납품에서 반복되지 않습니다."
+          "explanationKo": "[정답] 계약 위반은 접수 단계에서 걸러 원본에서 고치는 것이 원칙입니다. 그래야 같은 문제가 다음 납품에서 반복되지 않습니다.",
+          "explanationEn": "Fixing the source and revalidating prevents the same defect from recurring across downstream shots."
         },
         {
           "id": "C",
           "text": "Patch it quietly in every shot that uses the asset",
           "textKo": "그 에셋을 쓰는 모든 샷에서 조용히 땜질한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 아래에서 고치면 된다] 샷마다 고치면 작업이 반복되고, 원본은 계속 규칙을 어긴 채 남습니다."
+          "explanationKo": "[오답 · 함정: 아래에서 고치면 된다] 샷마다 고치면 작업이 반복되고, 원본은 계속 규칙을 어긴 채 남습니다.",
+          "explanationEn": "Quiet shot-specific patches leave the source defect in place and multiply maintenance work."
         },
         {
           "id": "D",
           "text": "Remove the defaultPrim rule from the guideline",
           "textKo": "가이드라인에서 defaultPrim 규칙을 뺀다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 규칙을 없애면 해결] 규칙을 없애면 경로 없는 레퍼런스가 실패하는 근본 문제가 그대로 남습니다."
+          "explanationKo": "[오답 · 함정: 규칙을 없애면 해결] 규칙을 없애면 경로 없는 레퍼런스가 실패하는 근본 문제가 그대로 남습니다.",
+          "explanationEn": "Removing a needed rule merely hides the validation failure without meeting the reference requirement."
         }
       ],
       "answer": "B",
@@ -6023,7 +6117,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "If the delivery contract requires a valid defaultPrim, treat the reported omission as an intake failure. Have the asset owner correct the source and rerun the relevant validation before acceptance. Opening the asset directly is not sufficient evidence that pathless references will work. Remember: correct contract violations at the source."
     },
     {
       "id": "QM-02-040",
@@ -6042,28 +6137,32 @@
           "text": "Accept it, because the metadata is declared correctly",
           "textKo": "메타데이터를 정확히 선언했으니 받아들인다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 선언만 맞으면 된다] 선언이 정확해도 계약(Z-up)과 다릅니다. USD는 축을 자동 변환하지 않습니다."
+          "explanationKo": "[오답 · 함정: 선언만 맞으면 된다] 선언이 정확해도 계약(Z-up)과 다릅니다. USD는 축을 자동 변환하지 않습니다.",
+          "explanationEn": "Accurate source declarations do not make Y-up compliant with a Z-up requirement."
         },
         {
           "id": "B",
           "text": "Accept it, because USD converts Y-up to Z-up on reference",
           "textKo": "USD가 레퍼런스할 때 Y-up을 Z-up으로 바꿔 주므로 받아들인다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 자동 변환] 레퍼런스는 오피니언을 가져올 뿐 축 변환을 하지 않습니다. 에셋이 누워 보이게 됩니다."
+          "explanationKo": "[오답 · 함정: 자동 변환] 레퍼런스는 오피니언을 가져올 뿐 축 변환을 하지 않습니다. 에셋이 누워 보이게 됩니다.",
+          "explanationEn": "USD references do not automatically rotate source geometry to reconcile up-axis conventions."
         },
         {
           "id": "C",
           "text": "Fail it: require Z-up, or apply the documented conversion step",
           "textKo": "검증 실패. Z-up으로 다시 받거나 문서화된 변환을 거친다",
           "correct": true,
-          "explanationKo": "[정답] 단위는 맞지만 축이 계약과 다릅니다. 정확한 선언 덕분에 문제를 알 수 있으니, 계약대로 다시 받거나 정해진 변환을 적용합니다."
+          "explanationKo": "[정답] 단위는 맞지만 축이 계약과 다릅니다. 정확한 선언 덕분에 문제를 알 수 있으니, 계약대로 다시 받거나 정해진 변환을 적용합니다.",
+          "explanationEn": "The axis mismatch requires correction or an approved, validated conversion."
         },
         {
           "id": "D",
           "text": "Edit the upAxis value to \"Z\" in the supplier file and use it",
           "textKo": "협력사 파일의 upAxis 값을 \"Z\"로 바꿔 쓴다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 선언만 바꾸면 된다] 값만 바꾸면 데이터는 여전히 Y-up 기준이라 잘못 해석됩니다. 실제 변환이 필요합니다."
+          "explanationKo": "[오답 · 함정: 선언만 바꾸면 된다] 값만 바꾸면 데이터는 여전히 Y-up 기준이라 잘못 해석됩니다. 실제 변환이 필요합니다.",
+          "explanationEn": "Changing only the metadata would relabel the existing coordinates rather than performing the needed conversion."
         }
       ],
       "answer": "C",
@@ -6083,7 +6182,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "The asset declares its source conventions correctly, but Y-up violates the required Z-up contract. Fail or quarantine it at intake until the supplier provides a compliant version or the pipeline applies and verifies its documented coordinate conversion. The meter convention already matches. Remember: correct metadata is not the same as contract compliance."
     },
     {
       "id": "QM-02-041",
