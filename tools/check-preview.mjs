@@ -139,8 +139,16 @@ assert.equal(langHelpers.cleanExpressions([{...lessonExpr,question:'L-D9-01'}]).
 assert(html.includes('data-lesson-word onclick="showSelectedWord(false)"'));
 assert(html.includes('data-lesson-word onclick="saveSelectedWord()"'));
 assert(html.includes('문제 원문 및 한국어 번역'));
-const renderOption=new Function('bilingual',extract('function optionResult(o)','function finishBank()')+'return optionResult')((en,ko,mode)=>[en,ko,mode]);
-assert.deepEqual(renderOption({text:'Stage',textKo:'스테이지'}),['Stage','스테이지','both']);
+const renderOption=new Function('studyBilingual',extract('function optionResult(','function finishBank()')+'return optionResult')((en,ko,mode,id)=>[en,ko,mode,id]);
+assert.deepEqual(renderOption({text:'Stage',textKo:'스테이지'},'Q-D1-001'),['Stage','스테이지','both','Q-D1-001']);
+const explanationHelpers=new Function('esc','studyBilingual',extract('function stableQuestionExplanation(','function libraryLesson(')+'return {questionExplanationMarkup,optionExplanationMarkup}')((s)=>String(s),(en,ko,mode,id)=>`<selectable data-id="${id}">${en}|${ko}|${mode}</selectable>`);
+const explanationQuestion={id:'Q-D1-001',answer:'A',explanationEn:'English answer',explanationKo:'한국어 해설'};
+assert(explanationHelpers.questionExplanationMarkup(explanationQuestion,'both').includes('<selectable data-id="Q-D1-001">English answer|한국어 해설|en</selectable>'));
+assert(explanationHelpers.optionExplanationMarkup({explanationEn:'Wrong option',explanationKo:'오답 해설'},'en','Q-D1-001').includes('<selectable data-id="Q-D1-001">Wrong option|오답 해설|en</selectable>'));
+assert(!explanationHelpers.questionExplanationMarkup(explanationQuestion,'ko').includes('<selectable'));
+assert(!explanationHelpers.questionExplanationMarkup({...explanationQuestion,explanationEn:''},'both').includes('<selectable'));
+const wrongReview=extract('function renderBankWrong()','\n');
+assert(wrongReview.includes('wordTools(false)')&&wrongReview.includes('bindWordSelection(false)'));
 let scrollCalls=[],renderCount=0,menuCount=0,group={outerHTML:''},nav={open:true},local={questionLanguage:'en'};
 let setLang=new Function('state','bankRun','app','window','save','notifyAcademy','languagePicker','bankScreen','bankMenu',extract('function setQuestionLanguage(v,context)','function bilingual(en,ko,mode)')+'return setQuestionLanguage');
 const fakeApp={querySelector:s=>s==='.language-segment'?group:nav};
