@@ -269,3 +269,8 @@ const lessons=JSON.parse(fs.readFileSync('content/associate-v2/lessons.json','ut
 assert.equal(lessons.length,30);for(const l of lessons){const en='<h1 lang="en">'+esc(l.title)+'</h1><p lang="ko">'+esc(l.titleKo)+'</p>';assert.equal(title(l,'both'),en);assert.equal(title(l,'en'),en);assert.equal(title(l,undefined),en);assert.equal(title(l,'ko'),'<h1 lang="ko">'+esc(l.titleKo)+'</h1><p lang="en">'+esc(l.title)+'</p>');}
 assert(html.includes('lessonTitleMarkup(l,languageMode())'));console.log('PASS: all 30 lesson titles, Korean/English/default bilingual order');
 }
+
+// Beginner-first bilingual lesson pathway; retained legacy detail and optional practice.
+{
+const guided=new Function('esc',extract('function guidedLessonMarkup(','function lessonTitleMarkup(')+'return guidedLessonMarkup')(esc);const ls=JSON.parse(fs.readFileSync('content/associate-v2/lessons.json','utf8')).lessons;assert.equal(ls.length,30);for(const l of ls){const p=l.learningPath;for(const v of [p.intro,p.core,p.application,p.check.question,p.check.answer]){assert(v.en.length>8&&v.ko.length>3,l.id);}const both=guided(l,'both'),ko=guided(l,'ko'),en=guided(l,'en');assert(both.includes(esc(p.intro.en))&&both.includes(esc(p.intro.ko)));assert(ko.includes(esc(p.core.ko))&&!ko.includes('lang="en"'));assert(en.includes(esc(p.core.en))&&!en.includes('lang="ko"'));assert(both.includes('<details>')&&both.includes(esc(p.check.answer.en)));}assert(html.includes('guidedLessonMarkup(l,languageMode())'));assert(html.includes('Optional hands-on practice'));console.log('PASS: 30 beginner-first bilingual paths and optional code guidance');
+}

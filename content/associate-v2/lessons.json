@@ -149,7 +149,31 @@
         "Q-D1-006",
         "Q-D1-007",
         "Q-D1-008"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "Think of transparent sheets: one describes a robot's shape, another its placement, another its color. The stage is the combined view.",
+          "ko": "투명 필름에 로봇의 모양·위치·색을 각각 적고 겹쳐 보세요. 스테이지는 그 합성 결과입니다."
+        },
+        "core": {
+          "en": "A layer stores authored opinions. A stage provides access to the composed scene. A prim is a named scene node identified by its path. Properties are attributes (typed values) or relationships (target paths). Multiple layers may contribute to one prim; a session layer can supply temporary stronger opinions.",
+          "ko": "레이어는 작성 오피니언을 저장하고 스테이지는 합성 장면에 접근하게 합니다. 프림은 경로로 식별하는 장면 노드입니다. 프로퍼티는 값인 어트리뷰트 또는 대상 경로인 릴레이션십입니다. 여러 레이어가 한 프림에 기여하며 세션 레이어는 강한 임시 오피니언을 제공할 수 있습니다."
+        },
+        "application": {
+          "en": "A supplier defines /World/Robot and a layout team authors its position at that composed path. Keep the source intact. If a setting looks wrong, inspect contributing specs and the resolved value rather than counting files.",
+          "ko": "협력사는 /World/Robot을 정의하고 배치 팀은 합성 경로에 위치를 작성합니다. 원본을 보존하고 값이 이상하면 파일 수 대신 기여 스펙과 실제 해소 값을 조사합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Do three layers necessarily describe three robots?",
+            "ko": "레이어 세 개는 반드시 로봇 세 대를 의미할까요?"
+          },
+          "answer": {
+            "en": "No. They can describe different aspects of one prim.",
+            "ko": "아니요. 한 프림의 서로 다른 정보를 기술할 수 있습니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D1-02",
@@ -278,7 +302,31 @@
         "Q-D1-014",
         "Q-D1-015",
         "Q-D1-016"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "A mass is a number on a robot's specification sheet; a joint connection points to another link's address.",
+          "ko": "질량은 로봇 사양서의 숫자이고 조인트 연결은 다른 링크의 주소를 가리킵니다."
+        },
+        "core": {
+          "en": "Attributes store typed values, including defaults and time samples. Uniform expresses intended time independence. Relationships store target paths rather than time-sampled values. Targets may be remapped during composition; a string containing a path does not have relationship semantics.",
+          "ko": "어트리뷰트는 기본값과 타임 샘플 등 타입 있는 값을 저장합니다. uniform은 시간 독립 의도를 나타냅니다. 릴레이션십은 시간별 값이 아니라 대상 경로를 저장합니다. 합성 시 대상이 매핑될 수 있으며 경로 문자열은 릴레이션십이 아닙니다."
+        },
+        "application": {
+          "en": "Use an attribute for a robot link's mass and relationships for the two bodies connected by a joint. When reusing the asset at a different path, verify that its targets still resolve in the composed namespace.",
+          "ko": "로봇 링크 질량은 어트리뷰트, 조인트가 연결하는 두 몸체는 릴레이션십으로 표현합니다. 다른 경로에 재사용할 때 대상이 합성 네임스페이스에서 해소되는지 확인합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Which property identifies a material binding target?",
+            "ko": "재질 연결 대상을 식별하는 프로퍼티는?"
+          },
+          "answer": {
+            "en": "A relationship.",
+            "ko": "릴레이션십입니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D1-03",
@@ -405,7 +453,31 @@
         "Q-D1-021",
         "Q-D1-022",
         "Q-D1-023"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "Text is convenient for reading, binary for large structured data, and packages for delivery.",
+          "ko": "텍스트는 읽기, 바이너리는 대형 데이터 저장, 패키지는 전달에 편리합니다."
+        },
+        "core": {
+          "en": "USDA is a readable text encoding; USDC is the binary Crate encoding; .usd can use either. USDZ groups USD and resources under package rules. Encoding does not determine opinion strength. Select a format based on access needs and consumer support, not a blanket speed guarantee.",
+          "ko": "USDA는 읽을 수 있는 텍스트, USDC는 바이너리 Crate이며 .usd는 두 인코딩 모두 가능합니다. USDZ는 패키지 규칙에 따라 USD와 리소스를 묶습니다. 인코딩은 강도를 결정하지 않습니다. 접근 방식과 소비 도구 지원에 따라 선택합니다."
+        },
+        "application": {
+          "en": "Review small assembly edits as text, consider binary for a large mesh cache, and use a supported package for portable delivery after validating dependencies. The authored opinions do not become stronger merely because their encoding changes.",
+          "ko": "작은 조립 변경은 텍스트로 검토하고 대형 메시 캐시는 바이너리를 고려합니다. 전달 시 의존성과 도구 지원을 검사한 뒤 패키지를 사용합니다. 인코딩을 바꿔도 오피니언이 강해지지는 않습니다."
+        },
+        "check": {
+          "question": {
+            "en": "Does USDC win over USDA in a value conflict?",
+            "ko": "값 충돌에서 USDC가 USDA보다 강할까요?"
+          },
+          "answer": {
+            "en": "No. Composition determines strength.",
+            "ko": "아니요. 합성 구조가 강도를 결정합니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D1-04",
@@ -527,7 +599,31 @@
         "Q-D1-028",
         "Q-D1-029",
         "Q-D1-030"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "A blueprint describes a motor but cannot turn it. A simulator interprets the blueprint and performs the motion.",
+          "ko": "설계도가 모터를 기술하지만 직접 돌리지는 못합니다. 시뮬레이터가 이를 해석하고 동작을 실행합니다."
+        },
+        "core": {
+          "en": "OpenUSD schemas describe geometry, shading, lighting, skeletal animation and physics. A consumer must interpret the relevant schema and implement behavior. Reading data is different from executing a simulation; a successful file open does not prove equivalent behavior.",
+          "ko": "OpenUSD 스키마는 형상·재질·조명·스켈레톤 애니메이션·물리를 기술합니다. 소비 도구가 관련 스키마를 해석하고 동작을 구현해야 합니다. 데이터를 읽는 것과 시뮬레이션 실행은 별개이며 파일 열기가 동일 동작을 보장하지 않습니다."
+        },
+        "application": {
+          "en": "A rigid robot link opens in a viewer but does not fall. Check whether the viewer supports the required physics runtime and schema before changing the asset. Validate the actual simulation in the intended consumer.",
+          "ko": "리지드 로봇 링크가 뷰어에서 열리지만 떨어지지 않습니다. 에셋을 고치기 전 뷰어가 필요한 물리 런타임과 스키마를 지원하는지 확인합니다. 실제 소비 도구에서 시뮬레이션을 검증합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Can a physics schema alone run a simulation?",
+            "ko": "물리 스키마만으로 시뮬레이션을 실행할까요?"
+          },
+          "answer": {
+            "en": "No. A supporting runtime is required.",
+            "ko": "아니요. 지원 런타임이 필요합니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D1-05",
@@ -663,7 +759,31 @@
         "Q-D1-036",
         "Q-D1-037",
         "Q-D1-038"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "A cube can remain a cube while receiving additional standardized physics information, like adding a specification to a product.",
+          "ko": "제품에 추가 사양을 붙이듯 큐브에 물리 정보를 더해도 큐브 타입은 유지됩니다."
+        },
+        "core": {
+          "en": "A typed schema defines a prim's type and data interface. Applied API schemas provide extra interfaces without replacing its type; single-apply, multiple-apply and non-applied API schemas differ. Schema fallbacks are not authored defaults. Behavior depends on consumer implementation.",
+          "ko": "타입 스키마는 프림 타입과 데이터 인터페이스를 정의합니다. 적용 API는 타입을 바꾸지 않고 추가 인터페이스를 제공하며 단일·다중 적용과 비적용 API를 구분합니다. 스키마 폴백은 작성 기본값과 다르며 동작은 소비 도구 구현에 달려 있습니다."
+        },
+        "application": {
+          "en": "Keep a Cube prim's type when adding appropriate physics API schemas for a movable body. Verify the supported interfaces and physical parameters in the target simulator instead of inventing a geometry type just for motion.",
+          "ko": "움직이는 몸체를 위해 적합한 물리 API 스키마를 적용하되 Cube 타입은 유지합니다. 움직임만을 위해 새 형상 타입을 만드는 대신 대상 시뮬레이터의 지원과 물리 파라미터를 확인합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Does adding an applied API change the prim type?",
+            "ko": "적용 API 추가 시 프림 타입이 바뀔까요?"
+          },
+          "answer": {
+            "en": "No. It provides an additional interface.",
+            "ko": "아니요. 추가 인터페이스를 제공합니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D1-06",
@@ -799,7 +919,31 @@
         "Q-D1-044",
         "Q-D1-045",
         "Q-D1-046"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "A standing machine setting is different from a recorded reading at a particular time. Default time is not frame zero.",
+          "ko": "기계의 상시 설정과 특정 시각의 기록값은 다릅니다. Default 시간은 0프레임이 아닙니다."
+        },
+        "core": {
+          "en": "Default and numeric time queries have distinct semantics. Numeric samples can be interpolated or held depending on supported types and settings. timeCodesPerSecond relates time coordinates to seconds. A stronger default can mask weaker time samples; inspect the applicable value source before reasoning about animation.",
+          "ko": "Default 질의와 숫자 시간 질의는 의미가 다릅니다. 숫자 샘플은 지원 타입과 설정에 따라 보간되거나 이전 값이 유지됩니다. timeCodesPerSecond는 시간 좌표를 초와 연결합니다. 강한 기본값이 약한 샘플을 가릴 수 있으므로 애니메이션 판단 전 유효 값 소스를 확인합니다."
+        },
+        "application": {
+          "en": "Samples at time codes 0 and 24 are one second apart when there are 24 time codes per second. If the animation disappears after a stronger layer writes a constant value, examine the resolved value at the requested time.",
+          "ko": "초당 24 타임코드일 때 0과 24의 샘플은 1초 간격입니다. 강한 레이어에 일정한 값을 작성한 후 애니메이션이 사라지면 질의 시간의 해소 값을 조사합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Is Default the same as numeric time 0?",
+            "ko": "Default와 숫자 시간 0은 같을까요?"
+          },
+          "answer": {
+            "en": "No. They are separate queries.",
+            "ko": "아니요. 서로 다른 질의입니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D1-07",
@@ -932,7 +1076,31 @@
         "Q-D1-052",
         "Q-D1-053",
         "Q-D1-054"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "A drawing needs a scale, orientation and labels besides the actual picture.",
+          "ko": "도면에는 그림 외에 축척·방향·이름 표시가 필요합니다."
+        },
+        "core": {
+          "en": "Metadata describes scene conventions and objects; it is not time-sampled. Stage fields include units, axis and time conventions. Prim fields include kind, active and instanceable. Some affect composition or interpretation, but unit and axis declarations do not automatically convert geometry. An approval annotation does not enforce approval.",
+          "ko": "메타데이터는 장면 규약과 객체를 설명하며 타임 샘플이 없습니다. 스테이지 필드는 단위·축·시간 규약, 프림 필드는 kind·active·instanceable 등이 있습니다. 일부는 합성과 해석에 영향을 주지만 단위·축 선언이 형상을 자동 변환하지는 않습니다. 승인 주석도 승인을 강제하지 않습니다."
+        },
+        "application": {
+          "en": "Inspect the source units of a 500 mm component before bringing it into a meter-based stage. Apply and verify the conversion, rather than just changing metadata. Use an attribute for changing sensor readings.",
+          "ko": "500mm 부품을 미터 기준 스테이지에 가져오기 전 원본 단위를 확인합니다. 메타데이터만 바꾸지 말고 변환을 적용하고 검증합니다. 변하는 센서값은 어트리뷰트를 사용합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Does changing metersPerUnit automatically convert vertex coordinates?",
+            "ko": "metersPerUnit 변경 시 정점 좌표도 자동 변환될까요?"
+          },
+          "answer": {
+            "en": "No. Conversion is separate.",
+            "ko": "아니요. 변환은 별도 작업입니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D2-01",
@@ -1068,7 +1236,31 @@
         "Q-D2-006",
         "Q-D2-007",
         "Q-D2-008"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "An assembly combines drawings, reusable components and alternative configurations. Composition assembles contributions into a scene.",
+          "ko": "조립도에는 도면·재사용 부품·대안 구성이 함께 들어갑니다. 컴포지션은 이런 기여를 장면으로 조립합니다."
+        },
+        "core": {
+          "en": "Sublayers combine layer opinions in a shared namespace. References compose source prims at destination paths. Payloads control loading; variants select alternatives. Inherits and specializes propagate class-like opinions with distinct strength behavior; relocates map namespace locations. These mechanisms can be combined.",
+          "ko": "서브레이어는 공유 네임스페이스에 레이어를 합칩니다. 레퍼런스는 원본 프림을 대상 경로에 합성합니다. 페이로드는 로드 제어, 배리언트는 대안 선택입니다. 인헤릿과 스페셜라이즈는 서로 다른 강도로 클래스 성격의 오피니언을 전달하며 리로케이트는 경로를 매핑합니다. 기능은 조합 가능합니다."
+        },
+        "application": {
+          "en": "Combine layout and material layers, reference reusable robots, and select tools using variants. Identify which relationship serves each purpose instead of treating every input as a copied file.",
+          "ko": "배치·재질 레이어를 합치고 재사용 로봇을 참조하며 도구 배리언트를 선택합니다. 모든 입력을 복사 파일로 취급하지 않고 각 관계의 목적을 확인합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Are sublayers and references always interchangeable?",
+            "ko": "서브레이어와 레퍼런스는 항상 바꿔 쓸 수 있을까요?"
+          },
+          "answer": {
+            "en": "No. They serve different assembly and namespace needs.",
+            "ko": "아니요. 조립과 네임스페이스 요구가 다릅니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D2-03",
@@ -1191,7 +1383,31 @@
         "Q-D2-021",
         "Q-D2-022",
         "Q-D2-023"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "Different tools solve different problems. Pick an arc by the job it needs to do.",
+          "ko": "공구마다 용도가 다르듯 아크도 해결하려는 요구에 따라 선택합니다."
+        },
+        "core": {
+          "en": "Use sublayers for shared-namespace collaboration, references for reuse at new locations, payloads for selective loading and variants for named alternatives. Inherits supports shared class opinions; specializes supports weaker defaults. Consider the required namespace and strength behavior. Multiple requirements can justify multiple arcs.",
+          "ko": "공유 경로 협업은 서브레이어, 새 위치 재사용은 레퍼런스, 선택 로드는 페이로드, 이름 있는 대안은 배리언트를 고려합니다. 인헤릿은 공유 클래스 오피니언, 스페셜라이즈는 약한 기본값에 활용합니다. 경로와 강도를 고려하며 여러 요구에는 여러 아크를 조합할 수 있습니다."
+        },
+        "application": {
+          "en": "A warehouse needs many robot placements, alternative grippers and optional heavy meshes. Reference the robot, define a tool variant set and place heavy detail behind an appropriate payload boundary. Do not use one arc simply because it is familiar.",
+          "ko": "창고에 여러 로봇 배치, 그리퍼 대안, 선택적인 무거운 메시가 필요합니다. 로봇은 참조하고 도구 배리언트 세트와 상세용 페이로드 경계를 설계합니다. 익숙한 아크 하나만 고집하지 않습니다."
+        },
+        "check": {
+          "question": {
+            "en": "Which mechanism represents named alternative configurations?",
+            "ko": "이름 있는 구성 대안을 표현하는 기능은?"
+          },
+          "answer": {
+            "en": "A variant set.",
+            "ko": "배리언트 세트입니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D2-04",
@@ -1319,7 +1535,31 @@
         "Q-D2-029",
         "Q-D2-030",
         "Q-D2-031"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "A reference reuses a component drawing. A payload adds control over when its detail is loaded.",
+          "ko": "레퍼런스는 부품 도면 재사용, 페이로드는 상세 로드 시점을 제어하는 방식입니다."
+        },
+        "core": {
+          "en": "References compose source prims at destination paths. Specify an explicit source path or a valid defaultPrim. An unresolved reference contributes no content through that arc; other opinions may remain. Payloads allow load and unload decisions. Keep necessary identity outside deferred content and validate the load behavior.",
+          "ko": "레퍼런스는 원본 프림을 대상 위치에 합성합니다. 명시적 경로 또는 유효한 defaultPrim을 사용합니다. 해소되지 않은 참조는 해당 아크로 기여하지 못하지만 다른 오피니언은 남을 수 있습니다. 페이로드는 로드·언로드 결정이 가능합니다. 필수 식별 정보는 지연 내용 밖에 두고 로드 동작을 확인합니다."
+        },
+        "application": {
+          "en": "Keep factory machine identifiers lightweight and heavy meshes in payloads. Load only the area being edited. Measure startup and memory instead of assuming every payload always saves memory.",
+          "ko": "공장 기계 식별 정보는 가볍게 유지하고 무거운 메시를 페이로드에 둡니다. 편집 구역만 로드하고 메모리 절약을 당연하게 가정하지 말고 시작 시간과 메모리를 측정합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Does a failed reference erase all opinions on the destination?",
+            "ko": "참조 실패 시 대상의 모든 오피니언이 사라질까요?"
+          },
+          "answer": {
+            "en": "No. Other opinions may still contribute.",
+            "ko": "아니요. 다른 오피니언이 기여할 수 있습니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D2-02",
@@ -1468,7 +1708,31 @@
         "Q-D2-014",
         "Q-D2-015",
         "Q-D2-016"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "When two drawings specify different values, a rule decides which applies. Saving later does not by itself make an opinion stronger.",
+          "ko": "두 도면에 값이 다르면 적용할 값을 정하는 규칙이 필요합니다. 나중에 저장했다고 강해지지는 않습니다."
+        },
+        "core": {
+          "en": "For a simple scalar conflict, the strongest applicable value source wins. In a local stack, session is stronger than root; earlier sublayers are stronger than later ones. LIVERPS orders Local, Inherits, Variants, Relocates, References, Payloads, Specializes in the relevant comparison. LIVRPS omits relocates. Lists, dictionaries and nested arcs need their own rules.",
+          "ko": "단순 스칼라 충돌에서는 가장 강한 유효 값 소스가 선택됩니다. 로컬 스택은 세션이 루트보다, 앞 서브레이어가 뒤보다 강합니다. LIVERPS는 해당 비교에서 로컬·인헤릿·배리언트·리로케이트·레퍼런스·페이로드·스페셜라이즈 순입니다. LIVRPS는 리로케이트 생략 표기입니다. 리스트·딕셔너리·중첩 아크에는 별도 규칙이 있습니다."
+        },
+        "application": {
+          "en": "A reference supplies size 1 and an applicable local opinion supplies size 2 at the same path. The result is 2 in this simple example. If the result is unexpected, investigate the contributing path and time rather than repeatedly saving layers.",
+          "ko": "레퍼런스가 크기 1, 같은 경로의 유효 로컬 오피니언이 2를 제공하면 이 단순 예시의 결과는 2입니다. 예상과 다르면 레이어를 반복 저장하지 말고 기여 경로와 시간을 조사합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Does the most recently saved layer always win?",
+            "ko": "가장 최근 저장한 레이어가 항상 이길까요?"
+          },
+          "answer": {
+            "en": "No. Strength is structural.",
+            "ko": "아니요. 강도는 구조로 결정됩니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D2-07",
@@ -1589,7 +1853,31 @@
         "Q-D2-050",
         "Q-D2-051",
         "Q-D2-052"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "When a machine setting looks wrong, trace its source before changing it.",
+          "ko": "기계 설정이 이상하면 변경하기 전에 값의 출처를 추적합니다."
+        },
+        "core": {
+          "en": "Verify the target path, participating layers, edit target, load state, variants, activation and strength. Check the requested time and actual resolved value. Property stacks help locate contributing specs but their first item does not always supply the resolved value. Avoid random overrides that hide the cause.",
+          "ko": "대상 경로, 참여 레이어, 편집 대상, 로드 상태, 배리언트, 활성 여부, 강도를 확인합니다. 질의 시간과 실제 해소 값을 조사합니다. 프로퍼티 스택은 기여 스펙을 찾는 자료이며 첫 항목이 항상 값을 공급하지는 않습니다. 원인을 가리는 무작위 오버라이드를 피합니다."
+        },
+        "application": {
+          "en": "A joint limit appears unchanged after an edit. Verify the path and edit target, then layer participation, variant and payload state. Inspect stronger opinions and the resolved source before deciding which layer to repair.",
+          "ko": "조인트 한계가 편집 후에도 같다면 경로·편집 대상, 레이어 참여, 배리언트·페이로드 상태를 확인합니다. 강한 오피니언과 해소 출처를 조사한 뒤 고칠 레이어를 정합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Does the first property spec always prove the value source?",
+            "ko": "첫 프로퍼티 스펙이 항상 값의 출처를 증명할까요?"
+          },
+          "answer": {
+            "en": "No. Check value resolution at the requested time.",
+            "ko": "아니요. 해당 시간의 값 해소를 확인합니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D2-05",
@@ -1713,7 +2001,31 @@
         "Q-D2-036",
         "Q-D2-037",
         "Q-D2-038"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "Instead of erasing a supplier drawing, write your correction on a separate transparent sheet.",
+          "ko": "협력사 도면을 지우는 대신 별도 투명 필름에 수정 내용을 작성합니다."
+        },
+        "core": {
+          "en": "Non-destructive editing preserves the original by authoring changes in an appropriate layer. Sparse overrides change only necessary fields. An edit target maps an edit to a layer and spec path. Stronger opinions can change the result, but teams must still agree on ownership and conflicts.",
+          "ko": "비파괴 편집은 적절한 레이어에 변경을 작성해 원본을 보존합니다. 희소 오버라이드는 필요한 필드만 바꿉니다. 편집 대상은 편집을 레이어와 스펙 경로로 매핑합니다. 강한 오피니언이 결과를 바꿀 수 있지만 소유권과 충돌은 팀이 합의해야 합니다."
+        },
+        "application": {
+          "en": "A shared conveyor has speed 1.5, but one cell needs 0.25. Write a cell-specific override and confirm the edit target. Other cells can continue to use the shared asset unchanged.",
+          "ko": "공유 컨베이어 속도는 1.5지만 한 셀만 0.25가 필요합니다. 셀별 오버라이드를 작성하고 편집 대상을 확인합니다. 다른 셀은 공유 에셋을 그대로 사용합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Should a one-scene customization overwrite the shared source?",
+            "ko": "한 장면만 바꾸기 위해 공유 원본을 덮어쓸까요?"
+          },
+          "answer": {
+            "en": "Usually not. Use an appropriate override.",
+            "ko": "보통 아닙니다. 적절한 오버라이드를 사용합니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D2-06",
@@ -1840,7 +2152,31 @@
         "Q-D2-043",
         "Q-D2-044",
         "Q-D2-045"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "A robot can carry a gripper or a welder without requiring two independent copies of its entire body.",
+          "ko": "로봇은 본체 전체를 두 벌 복제하지 않고 그리퍼나 용접기를 선택할 수 있습니다."
+        },
+        "core": {
+          "en": "A variant set groups named alternatives. The selection is an opinion and may be overridden. A configured fallback may apply when no selection is authored. Keep common content outside alternatives and differences inside. Stage flattening captures the composed choice rather than the original editable alternatives.",
+          "ko": "배리언트 세트는 이름 있는 대안을 묶습니다. 선택은 오피니언이며 덮어쓸 수 있습니다. 작성 선택이 없으면 설정된 폴백이 적용될 수 있습니다. 공통 내용은 밖에, 차이점은 안에 둡니다. 스테이지 평탄화는 편집 가능한 원래 대안이 아니라 합성 선택을 기록합니다."
+        },
+        "application": {
+          "en": "Select gripper or welder in a consuming scene while retaining the common robot body. If the wrong tool appears, inspect the composed selection and stronger opinions before editing source data.",
+          "ko": "공통 로봇 본체를 유지하면서 소비 장면에서 그리퍼 또는 용접기를 선택합니다. 다른 도구가 보이면 원본 편집 전 합성 선택과 강한 오피니언을 확인합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Must a set with no authored selection always contribute no variant?",
+            "ko": "작성 선택이 없으면 반드시 대안이 합성되지 않을까요?"
+          },
+          "answer": {
+            "en": "No. A configured fallback may supply a selection.",
+            "ko": "아니요. 설정된 폴백이 선택을 제공할 수 있습니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D3-01",
@@ -1960,7 +2296,31 @@
         "Q-D3-004",
         "Q-D3-005",
         "Q-D3-006"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "Separate teams need separate workspaces and clear responsibility, not just more files.",
+          "ko": "팀마다 작업 공간과 명확한 책임이 필요하지 단순히 파일이 많아야 하는 것은 아닙니다."
+        },
+        "core": {
+          "en": "Define workstream ownership, inputs, outputs and public paths before splitting layers. Arrange composition strength and handoff rules around responsibilities. Separate parallel editing from release history; layers are not a substitute for version control. Agree on how to resolve conflicts.",
+          "ko": "레이어를 나누기 전 워크스트림의 소유권·입력·출력·공개 경로를 정합니다. 책임에 맞게 강도와 인계 규칙을 구성합니다. 병렬 편집과 릴리스 이력은 별개이며 레이어는 버전 관리를 대체하지 않습니다. 충돌 해결 방식을 합의합니다."
+        },
+        "application": {
+          "en": "Mechanical design owns geometry, layout owns placement and materials owns visual properties. Combine their layers in a shared cell stage, agree on public paths and test each publication boundary. This reduces accidental overwriting without eliminating the need for coordination.",
+          "ko": "기계 설계는 형상, 배치 팀은 위치, 재질 팀은 시각 속성을 담당합니다. 공동 셀 스테이지에서 레이어를 합치고 공개 경로와 퍼블리시 경계를 검사합니다. 덮어쓰기를 줄이되 조율은 여전히 필요합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Does layer separation automatically resolve team conflicts?",
+            "ko": "레이어 분리가 팀 충돌을 자동 해결할까요?"
+          },
+          "answer": {
+            "en": "No. Ownership and conflict rules are needed.",
+            "ko": "아니요. 소유권과 충돌 규칙이 필요합니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D3-02",
@@ -2065,7 +2425,31 @@
         "Q-D3-010",
         "Q-D3-011",
         "Q-D3-012"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "A delivery map shows who sends a component to whom; a dependency map shows what a result relies on.",
+          "ko": "배송 지도는 누가 누구에게 부품을 보내는지, 의존 지도는 결과가 무엇에 의존하는지 보여줍니다."
+        },
+        "core": {
+          "en": "Workflow diagrams identify producers, deliverables, consumers, owners and validation gates. Label arrows by the information and direction they represent. Delivery can flow upstream to downstream while a consuming layer references the upstream asset. Distinguish delivery and composition dependencies.",
+          "ko": "워크플로 도식은 생산자·전달물·소비자·담당자·검사 경계를 나타냅니다. 화살표의 정보와 방향을 명시합니다. 전달은 상위에서 하위로 향하지만 소비 레이어는 상위 에셋을 참조할 수 있습니다. 전달과 합성 의존을 구분합니다."
+        },
+        "application": {
+          "en": "CAD publishes geometry, units and joint data to simulation. Label the deliverables, owner and acceptance check. Separately show the simulation stage's reference to the approved CAD asset; a box labeled USD alone cannot communicate the required guarantees.",
+          "ko": "CAD는 형상·단위·조인트를 시뮬레이션에 전달합니다. 전달물·담당자·수용 검사를 표시합니다. 시뮬레이션 스테이지의 승인 CAD 참조는 별도로 그립니다. USD라고만 적은 상자는 보장 범위를 표현하지 못합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Are delivery and reference arrows necessarily identical?",
+            "ko": "전달과 참조 화살표는 반드시 같을까요?"
+          },
+          "answer": {
+            "en": "No. Label their meanings separately.",
+            "ko": "아니요. 의미를 각각 표시합니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D3-03",
@@ -2183,7 +2567,31 @@
         "Q-D3-016",
         "Q-D3-017",
         "Q-D3-018"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "A public prim path is like a delivery address. An unannounced address change can break dependent work.",
+          "ko": "공개 프림 경로는 배송 주소와 같습니다. 공지 없는 주소 변경은 의존 작업을 깨뜨릴 수 있습니다."
+        },
+        "core": {
+          "en": "Stable paths, documented properties and naming rules form an asset interface. Consumers may depend on paths for overrides and relationship targets. Renaming can invalidate assumptions unless migration or appropriate namespace editing handles them. Separate asset identity, placement and release version.",
+          "ko": "안정적 경로·문서화된 프로퍼티·명명 규칙은 에셋 인터페이스입니다. 소비자는 오버라이드·타깃에서 경로에 의존할 수 있습니다. 마이그레이션이나 적절한 경로 편집 없이 이름을 바꾸면 가정이 깨질 수 있습니다. 정체성·배치·릴리스 버전을 구분합니다."
+        },
+        "application": {
+          "en": "When /Robot/Gripper becomes /Robot/Tool, find all consumers of the old path. Plan a compatible migration, notify owners and verify composed paths before approving the release. Do not assume an old override follows the rename.",
+          "ko": "/Robot/Gripper가 /Robot/Tool로 바뀌면 이전 경로 소비자를 찾습니다. 호환 이전을 계획하고 담당자에게 알린 뒤 합성 경로를 검증합니다. 기존 오버라이드가 이름 변경을 자동으로 따라간다고 가정하지 않습니다."
+        },
+        "check": {
+          "question": {
+            "en": "Does renaming guarantee every external override follows?",
+            "ko": "이름 변경 시 외부 오버라이드가 모두 따라갈까요?"
+          },
+          "answer": {
+            "en": "No. Verify and migrate dependent paths.",
+            "ko": "아니요. 의존 경로를 검사하고 이전합니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D3-04",
@@ -2308,7 +2716,31 @@
         "Q-D3-022",
         "Q-D3-023",
         "Q-D3-024"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "A recipe that asks for the latest ingredients can produce a different result next month.",
+          "ko": "최신 재료를 사용하라는 레시피는 다음 달 다른 결과를 만들 수 있습니다."
+        },
+        "core": {
+          "en": "A pinned release identifies an intended immutable revision; floating references may resolve to newer content. Record dependency versions, resolver context and relevant tool versions. Retain actual inputs and validation evidence. A label alone cannot guarantee reproduction.",
+          "ko": "고정 릴리스는 의도한 불변 리비전을 식별하며 유동 참조는 최신 내용으로 해소될 수 있습니다. 의존 버전·리졸버 컨텍스트·관련 도구 버전을 기록합니다. 실제 입력과 검증 근거를 보관합니다. 이름만으로 재현성이 보장되지는 않습니다."
+        },
+        "application": {
+          "en": "A simulation passed review three months ago but references latest assets. Recover the archived inputs and environment to reproduce it. For future approvals pin dependencies, record a manifest and retain the tested revision instead of relying on today's successful open.",
+          "ko": "석 달 전 승인된 시뮬레이션이 최신 에셋을 참조합니다. 당시 입력과 환경을 복구해 재현합니다. 향후에는 의존성을 고정하고 매니페스트와 검사 리비전을 보관하며 오늘 열리는 것만 믿지 않습니다."
+        },
+        "check": {
+          "question": {
+            "en": "Is a release label alone enough for reproducibility?",
+            "ko": "릴리스 이름만으로 재현할 수 있을까요?"
+          },
+          "answer": {
+            "en": "No. Keep inputs, dependencies and environment details.",
+            "ko": "아니요. 입력·의존성·환경 정보도 보관합니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D3-05",
@@ -2432,7 +2864,31 @@
         "Q-D3-028",
         "Q-D3-029",
         "Q-D3-030"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "Before adding a new field to a shared form, check whether an existing field already fits.",
+          "ko": "공유 양식에 새 필드를 추가하기 전 기존 필드로 표현 가능한지 확인합니다."
+        },
+        "core": {
+          "en": "Prefer standard schemas when suitable. A typed custom property with a documented namespace, meaning and units may suffice for limited consumers. Custom schemas can formalize shared contracts but add support and maintenance responsibilities. Neither automatically creates behavior in applications.",
+          "ko": "적합한 표준 스키마를 우선합니다. 제한된 소비자에게는 타입·네임스페이스·의미·단위를 문서화한 커스텀 프로퍼티로 충분할 수 있습니다. 커스텀 스키마는 공통 계약을 정형화하지만 지원과 유지보수 책임이 늘어납니다. 앱 동작이 자동 생성되지는 않습니다."
+        },
+        "application": {
+          "en": "An inventory tool needs a maintenance label. A namespaced custom attribute may suffice. If many tools need a formal shared interface, evaluate a custom schema only after checking existing schemas and consumer capabilities.",
+          "ko": "재고 도구에 정비 라벨이 필요하면 네임스페이스가 있는 커스텀 어트리뷰트로 충분할 수 있습니다. 여러 도구에 공통 인터페이스가 필요하다면 기존 스키마와 소비 도구 기능을 확인한 후 커스텀 스키마를 검토합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Is a new schema always the best solution?",
+            "ko": "새 스키마가 항상 최선일까요?"
+          },
+          "answer": {
+            "en": "No. Choose the simplest sufficient contract.",
+            "ko": "아니요. 충분한 가장 단순한 계약을 선택합니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D3-06",
@@ -2545,7 +3001,31 @@
         "Q-D3-034",
         "Q-D3-035",
         "Q-D3-036"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "If a supplier changes a component, a downstream inspection based on the old component may no longer be valid.",
+          "ko": "협력사가 부품을 변경하면 이전 부품을 기준으로 한 하위 검사 결과가 무효가 될 수 있습니다."
+        },
+        "core": {
+          "en": "Dependencies include layers, external assets, versions, resolver settings and application assumptions. A handoff should identify deliverables, guarantees, owners and acceptance evidence. Track upstream changes and revalidate affected downstream results. Approval belongs to the tested revision and conditions.",
+          "ko": "의존성에는 레이어·외부 에셋·버전·리졸버 설정·앱 가정이 포함됩니다. 핸드오프에는 전달물·보장·담당자·수용 근거를 표시합니다. 상위 변경을 추적하고 영향을 받는 하위 결과를 재검증합니다. 승인은 검사 리비전과 조건에 연결합니다."
+        },
+        "application": {
+          "en": "A robot mesh changes topology after collision and skinning approvals. Find derived data that depends on that topology, notify the owners and rerun affected tests. Record which revision was validated instead of treating the old approval as permanent.",
+          "ko": "충돌·스키닝 승인 후 메시 토폴로지가 바뀝니다. 이에 의존하는 파생 데이터를 찾고 담당자에게 알려 필요한 검사를 다시 실행합니다. 이전 승인을 영구적으로 보지 않고 검사 리비전을 기록합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Does an approval automatically survive an input change?",
+            "ko": "입력이 바뀌어도 승인이 자동 유지될까요?"
+          },
+          "answer": {
+            "en": "No. Assess the impact and revalidate.",
+            "ko": "아니요. 영향을 평가하고 재검증합니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D3-07",
@@ -2672,7 +3152,31 @@
         "Q-D3-040",
         "Q-D3-041",
         "Q-D3-042"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "A digital asset contract defines measurable acceptance conditions, not merely a file extension.",
+          "ko": "디지털 에셋 계약은 확장자만이 아니라 측정 가능한 수용 조건을 정합니다."
+        },
+        "core": {
+          "en": "Specify units, axis, public structure, schemas, dependencies, variants and release identifiers. Unit and axis metadata describe conventions; site configuration can change the usual up-axis fallback. Automated validators test particular rules, not every project requirement. Test in a clean environment and the consuming tool.",
+          "ko": "단위·축·공개 구조·스키마·의존성·배리언트·릴리스 식별자를 명시합니다. 단위·축 메타데이터는 규약이며 사이트 설정으로 일반적인 위쪽 축 폴백이 바뀔 수 있습니다. 자동 검사는 특정 규칙만 확인합니다. 깨끗한 환경과 소비 도구에서 검사합니다."
+        },
+        "application": {
+          "en": "A supplier robot opens locally but misses textures on another machine and has the wrong orientation. Check dependencies and unit/axis conventions. Reject or use an approved conversion, then retest against the agreed project contract.",
+          "ko": "협력사 로봇은 로컬에서 열리지만 다른 기기에서는 텍스처가 누락되고 방향이 틀립니다. 의존성과 단위·축 규약을 확인합니다. 반려 또는 승인된 변환 후 계약 기준에 따라 재검사합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Does passing usdchecker guarantee all project requirements?",
+            "ko": "usdchecker 통과가 모든 프로젝트 요구 충족을 보장할까요?"
+          },
+          "answer": {
+            "en": "No. Check consumer-specific acceptance separately.",
+            "ko": "아니요. 소비자별 수용 검사를 별도로 합니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D3-08",
@@ -2798,7 +3302,31 @@
         "Q-D3-046",
         "Q-D3-047",
         "Q-D3-048"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "Replacing a machine does not help if the actual delay is waiting for approval.",
+          "ko": "실제 지연이 승인 대기라면 기계를 바꿔도 해결되지 않습니다."
+        },
+        "core": {
+          "en": "Measure the bottleneck first. Payloads can address load scope; compatible instancing can address repeated structure; ownership can reduce editing conflicts; approval delays need process changes. Use representative scenes and comparable before/after measurements rather than assuming a feature guarantees improvement.",
+          "ko": "병목을 먼저 측정합니다. 페이로드는 로드 범위, 호환 인스턴싱은 반복 구조, 소유권은 편집 충돌, 승인 지연은 프로세스 개선을 고려합니다. 기능이 개선을 보장한다고 가정하지 말고 대표 장면과 비교 가능한 전후 측정을 사용합니다."
+        },
+        "application": {
+          "en": "A plant takes four minutes to open because unused meshes load. Try appropriate payload boundaries and limited loading. Measure startup and memory on the same scene. If the delay is instead a supervisor queue, change the review process.",
+          "ko": "사용하지 않는 메시 로드 때문에 공장을 여는 데 4분이 걸립니다. 적합한 페이로드 경계와 제한 로드를 시험하고 같은 장면의 시작 시간과 메모리를 측정합니다. 감독 승인 대기가 원인이라면 리뷰 프로세스를 개선합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Can payloads directly fix an approval queue?",
+            "ko": "페이로드가 승인 대기열을 직접 해결할까요?"
+          },
+          "answer": {
+            "en": "No. Match the solution to the measured cause.",
+            "ko": "아니요. 측정된 원인에 맞춰 해결합니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D4-01",
@@ -2903,7 +3431,31 @@
         "Q-D4-004",
         "Q-D4-005",
         "Q-D4-006"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "A feature is valuable when it helps someone achieve a measurable goal.",
+          "ko": "기능은 누군가 측정 가능한 목표를 달성하도록 도울 때 가치가 있습니다."
+        },
+        "core": {
+          "en": "Connect a capability to a stakeholder's workflow and measurable outcome. State required support, costs and trade-offs. Benefits are hypotheses to test, not guarantees. Distinguish activity counts such as files converted from outcomes such as reduced rework or handoff time.",
+          "ko": "기능을 이해관계자의 워크플로와 측정 가능한 성과에 연결합니다. 지원 전제·비용·제약을 명시합니다. 효과는 검증할 가설이지 보장이 아닙니다. 변환 파일 수 같은 활동과 재작업·인계 시간 감소 같은 성과를 구분합니다."
+        },
+        "application": {
+          "en": "A layout team repeatedly rebuilds placement after supplier updates. Stable references and separate overrides might reduce rework. Pilot the change and count placement corrections while validating public paths and noting integration costs.",
+          "ko": "협력사 변경 후 배치 팀이 위치를 반복 작업합니다. 안정적 참조와 별도 오버라이드는 재작업을 줄일 수 있습니다. 파일럿에서 수정 건수를 측정하고 공개 경로와 통합 비용을 확인합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Does converting 100 files prove business value?",
+            "ko": "파일 100개 변환이 사업 가치를 입증할까요?"
+          },
+          "answer": {
+            "en": "No. Compare actual outcomes with a baseline.",
+            "ko": "아니요. 실제 성과를 기준값과 비교합니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D4-02",
@@ -3044,7 +3596,31 @@
         "Q-D4-010",
         "Q-D4-011",
         "Q-D4-012"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "One robot model can be shown in a fast review viewer or a high-quality renderer. Hydra helps connect scene data to supported renderers.",
+          "ko": "같은 로봇을 빠른 리뷰 뷰어와 고품질 렌더러에서 볼 수 있습니다. Hydra는 장면 데이터와 지원 렌더러를 연결합니다."
+        },
+        "core": {
+          "en": "Hydra separates scene representation from renderer integration. In the classic model, scene delegates supply scene information, the render index manages renderable data, and render delegates connect renderer implementations. Newer implementations also use scene-index architecture. Storm is a renderer, not the whole framework. Renderer switching is distinct from authoring scene opinions.",
+          "ko": "Hydra는 장면 표현과 렌더러 통합을 분리합니다. 클래식 모델에서 씬 델리게이트는 장면 정보를 제공하고 렌더 인덱스는 렌더 데이터를 관리하며 렌더 델리게이트는 렌더러 구현을 연결합니다. 최신 구현에는 씬 인덱스 구조도 있습니다. Storm은 프레임워크 전체가 아닌 렌더러입니다. 렌더러 전환과 장면 작성은 별개입니다."
+        },
+        "application": {
+          "en": "Review a robot cell interactively and render a presentation using supported integrations. Verify materials, lighting and settings in each consumer. A change in image appearance alone does not show that a USD layer was edited.",
+          "ko": "지원 렌더러 연결을 이용해 로봇 셀을 대화형으로 검토하고 발표용 이미지를 만듭니다. 재질·조명·설정을 소비 도구별로 확인합니다. 이미지 변화만으로 USD 레이어 편집이 입증되지 않습니다."
+        },
+        "check": {
+          "question": {
+            "en": "Is Storm the same as Hydra?",
+            "ko": "Storm과 Hydra는 같은 것일까요?"
+          },
+          "answer": {
+            "en": "No. Storm is a renderer within the Hydra ecosystem.",
+            "ko": "아니요. Storm은 Hydra 생태계의 렌더러입니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D4-03",
@@ -3147,7 +3723,31 @@
         "Q-D4-016",
         "Q-D4-017",
         "Q-D4-018"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "Two cameras can photograph the same robot differently without changing the robot.",
+          "ko": "두 카메라는 로봇을 바꾸지 않아도 서로 다른 사진을 찍을 수 있습니다."
+        },
+        "core": {
+          "en": "A visualization strategy defines the review purpose, renderer capabilities, scene state, camera, time, lighting, color management and render settings. Share reproducible review conditions. Renderer compatibility does not guarantee identical pixels; separate presentation differences from authored scene changes.",
+          "ko": "시각화 전략은 리뷰 목적·렌더러 기능·장면 상태·카메라·시간·조명·색 관리·설정을 정합니다. 재현 가능한 조건을 공유합니다. 렌더러 호환은 동일 픽셀을 보장하지 않으며 표현 차이와 장면 변경을 구분합니다."
+        },
+        "application": {
+          "en": "A designer sees a darker robot than an engineer. Compare scene state, camera, time, material support, lights and color settings before changing the asset. Record the review conditions so the comparison can be repeated.",
+          "ko": "디자이너가 엔지니어보다 어두운 로봇을 본다면 에셋 편집 전 장면 상태·카메라·시간·재질 지원·조명·색 설정을 비교합니다. 리뷰 조건을 기록해 비교를 반복할 수 있게 합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Does Hydra compatibility imply identical images?",
+            "ko": "Hydra 호환이면 이미지가 동일할까요?"
+          },
+          "answer": {
+            "en": "No. Settings and implementations may differ.",
+            "ko": "아니요. 설정과 구현이 다를 수 있습니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D4-04",
@@ -3274,7 +3874,31 @@
         "Q-D4-022",
         "Q-D4-023",
         "Q-D4-024"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "A tool can open a document but lose its tables when saving. USD tools can similarly lose scene features during exchange.",
+          "ko": "문서를 여는 도구가 다시 저장할 때 표를 잃을 수 있듯 USD 도구도 교환 시 기능을 잃을 수 있습니다."
+        },
+        "core": {
+          "en": "Test compatibility by feature, version and direction: import, export and round trip. Check required composition, geometry, materials, physics and custom data. Stage flattening captures composed results, not the original editable arcs; internal references may preserve instancing. Flattening a local layer stack is a different operation.",
+          "ko": "호환성은 기능·버전·방향별로 가져오기·내보내기·왕복 검사를 합니다. 필요한 합성·형상·재질·물리·커스텀 데이터를 확인합니다. 스테이지 평탄화는 원래 편집 아크가 아닌 합성 결과를 기록하며 인스턴싱 보존용 내부 참조가 생길 수 있습니다. 로컬 레이어 스택 평탄화와는 다릅니다."
+        },
+        "application": {
+          "en": "A viewer renders the robot mesh but export drops joint limits and variant alternatives. Define required preservation, perform a representative round trip and document permitted loss. Do not flatten when editable alternatives are a required deliverable.",
+          "ko": "뷰어는 로봇 메시를 렌더링하지만 내보낼 때 조인트 한계와 배리언트 대안이 사라집니다. 보존 요구를 정하고 대표 왕복 검사와 허용 손실을 문서화합니다. 편집 대안이 필수 전달물이면 평탄화하지 않습니다."
+        },
+        "check": {
+          "question": {
+            "en": "Does successful opening prove round-trip preservation?",
+            "ko": "파일 열기 성공이 왕복 보존을 증명할까요?"
+          },
+          "answer": {
+            "en": "No. Verify the required features after exchange.",
+            "ko": "아니요. 교환 후 필수 기능을 검증합니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D4-05",
@@ -3395,7 +4019,31 @@
         "Q-D4-028",
         "Q-D4-029",
         "Q-D4-030"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "A translator first captures the original meaning, then expresses it in the recipient's preferred form.",
+          "ko": "통역은 원본 의미를 먼저 파악한 뒤 받는 사람에게 적합한 형태로 표현합니다."
+        },
+        "core": {
+          "en": "Map source concepts to USD prims, properties and schemas. Two-phase exchange first extracts faithfully, then transforms for the consumer (units, axis, simplification). Preserve source information to repeat conversion. The pattern is useful for fidelity and multiple consumers, not mandatory for every tool.",
+          "ko": "원본 개념을 USD 프림·프로퍼티·스키마에 매핑합니다. 2단계 교환은 충실한 추출 후 소비자별 단위·축·단순화 변환을 합니다. 반복 변환을 위해 원본 정보를 보존합니다. 여러 소비자와 충실도에 유용하지만 모든 도구의 의무는 아닙니다."
+        },
+        "application": {
+          "en": "A CAD finger is 500 mm long; the target stage uses meters. Record the original unit, then convert coordinates or use an appropriate transform to preserve a 0.5 m length. Verify dimensions and relevant joint semantics in the consumer.",
+          "ko": "CAD 손가락은 500mm이고 대상 스테이지는 미터를 사용합니다. 원본 단위를 기록하고 좌표 또는 적절한 트랜스폼을 변환해 0.5m 길이를 유지합니다. 소비 도구에서 치수와 조인트 의미를 검증합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Is a new unit declaration alone a coordinate conversion?",
+            "ko": "새 단위 선언만으로 좌표가 변환될까요?"
+          },
+          "answer": {
+            "en": "No. Apply and validate the conversion.",
+            "ko": "아니요. 변환을 적용하고 검사합니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D4-06",
@@ -3514,7 +4162,31 @@
         "Q-D4-034",
         "Q-D4-035",
         "Q-D4-036"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "In a warehouse, inspect only one aisle and share the common design of identical racks. These are separate ways to reduce work.",
+          "ko": "창고에서 한 통로만 확인하고 같은 선반의 공통 설계를 공유합니다. 이는 서로 다른 작업 절감 방식입니다."
+        },
+        "core": {
+          "en": "Payloads control loaded detail. Scenegraph instancing shares composed structure among actual instances with compatible instance keys. Root placement can vary; instance proxy descendants cannot be edited directly. Point instancing uses arrays for many simple repetitions. References alone do not enable scenegraph instancing.",
+          "ko": "페이로드는 상세 로드 범위를 제어합니다. 씬그래프 인스턴싱은 호환 인스턴스 키를 가진 실제 인스턴스가 합성 구조를 공유합니다. 루트 배치는 다를 수 있지만 하위 프록시는 직접 편집할 수 없습니다. 포인트 인스턴싱은 대량 반복을 배열로 표현합니다. 참조만으로 씬그래프 인스턴싱이 활성화되지는 않습니다."
+        },
+        "application": {
+          "en": "A warehouse has 5,000 racks; work is limited to zone A. Design zone payload boundaries and investigate compatible rack instances. For a different internal layout, consider a variant or non-instanced editing. Measure prototypes, load time and memory.",
+          "ko": "창고에 랙 5,000개가 있고 A 구역만 작업합니다. 구역별 페이로드 경계와 호환 랙 인스턴스를 검토합니다. 다른 내부 배치는 배리언트 또는 인스턴싱 해제를 고려합니다. 프로토타입·로드 시간·메모리를 측정합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Must you disable instancing just to move an instance root?",
+            "ko": "인스턴스 루트 위치 변경만 위해 인스턴싱을 해제해야 할까요?"
+          },
+          "answer": {
+            "en": "No. Root placement is editable; proxy descendants have different constraints.",
+            "ko": "아니요. 루트 배치는 편집 가능하며 하위 프록시는 제약이 다릅니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D4-07",
@@ -3627,7 +4299,31 @@
         "Q-D4-039",
         "Q-D4-040",
         "Q-D4-041"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "A convincing proposal compares the current process with a measurable target, not just an impressive demonstration.",
+          "ko": "설득력 있는 제안은 멋진 시연뿐 아니라 현재 작업과 측정 목표를 비교합니다."
+        },
+        "core": {
+          "en": "Define a problem, baseline, proposed change, outcome, costs, dependencies, acceptance tests and fallback plan. Choose representative metrics before the pilot. Distinguish correlation from causation and activities from outcomes. Report results, failures and trade-offs against the agreed criteria.",
+          "ko": "문제·기준값·변경·성과·비용·의존성·수용 검사·대안 계획을 정합니다. 파일럿 전 대표 지표를 선택합니다. 상관관계와 인과관계, 활동과 성과를 구분합니다. 결과·실패·제약을 합의 기준에 맞춰 보고합니다."
+        },
+        "application": {
+          "en": "Target handoff reduction from three days to two. A layer-based pilot achieves 2.5 days but adds validation work. Report the improvement and missed target, examine costs and other changes, and choose whether to adjust or stop.",
+          "ko": "인계 시간을 3일에서 2일로 줄이는 목표를 세웁니다. 레이어 파일럿은 2.5일이지만 검증 작업이 증가합니다. 개선과 목표 미달을 보고하고 비용과 다른 변화를 확인해 조정 또는 중단을 결정합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Does an improved metric prove USD alone caused the change?",
+            "ko": "지표 개선이 USD만의 효과를 증명할까요?"
+          },
+          "answer": {
+            "en": "No. Evaluate alternative explanations and evidence.",
+            "ko": "아니요. 다른 원인과 근거를 평가합니다."
+          }
+        }
+      }
     },
     {
       "id": "L-D4-08",
@@ -3739,7 +4435,31 @@
         "Q-D4-044",
         "Q-D4-045",
         "Q-D4-046"
-      ]
+      ],
+      "learningPath": {
+        "intro": {
+          "en": "A common standard helps manufacturers agree on data meaning, but each product must implement it.",
+          "ko": "공통 표준은 제조사들이 데이터 의미에 합의하도록 돕지만 제품별 구현은 필요합니다."
+        },
+        "core": {
+          "en": "Distinguish OpenUSD technology and implementation ecosystem, AOUSD standardization, and individual product support. Specifications describe agreed semantics; implementations differ in versions and capabilities. Verify required features through documentation and actual exchange tests, not a logo or membership.",
+          "ko": "OpenUSD 기술·구현 생태계, AOUSD 표준화, 개별 제품 지원을 구분합니다. 사양은 합의된 의미를 설명하지만 구현별 버전과 기능이 다릅니다. 로고나 회원 자격이 아니라 문서와 실제 교환 검사로 필수 기능을 확인합니다."
+        },
+        "application": {
+          "en": "Two vendors participate in the ecosystem. A robot pipeline requires physics, variants and custom data to survive exchange. Check each product's version and run feature tests before approving interoperability.",
+          "ko": "두 공급업체가 생태계에 참여합니다. 로봇 파이프라인은 물리·배리언트·커스텀 데이터 보존이 필요합니다. 상호운용성 승인 전 각 제품 버전과 기능을 검사합니다."
+        },
+        "check": {
+          "question": {
+            "en": "Does AOUSD membership guarantee complete USD compatibility?",
+            "ko": "AOUSD 회원 자격이 모든 USD 호환성을 보장할까요?"
+          },
+          "answer": {
+            "en": "No. Verify the specific product and workflow.",
+            "ko": "아니요. 해당 제품과 워크플로를 검증합니다."
+          }
+        }
+      }
     }
   ]
 }
