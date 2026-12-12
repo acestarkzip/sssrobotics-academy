@@ -1,7 +1,7 @@
 # Academy Analytics 운영 안내
 
 ## 상태
-이 브랜치는 GA4 연동 코드를 준비한다. academy-analytics.js의 MEASUREMENT_ID는 빈 값이며 실제 통계를 보내지 않는다. Google Analytics 속성 및 측정 ID 발급은 관리자의 계정에서 수행해야 한다. 별도 공개 관리자 페이지나 API 비밀키를 만들지 않는다.
+이 브랜치는 GA4 연동 코드를 준비한다. 관리자가 전달한 측정 ID G-KQ2FPQQB92를 개발 브랜치에 설정했다. 화면상 속성 이름은 sssrobotics-auth이므로 기존 서비스와 혼합되지 않도록 웹 데이터 스트림 URL 및 향상된 측정 비활성화를 확인한 뒤 배포해야 한다. 아직 운영 환경으로 배포하지 않았다. 별도 공개 관리자 페이지나 API 비밀키를 만들지 않는다.
 
 ## 활성화 절차
 1. https://analytics.google.com/ 에 관리자 계정으로 로그인하여 GA4 속성 'SSS Robotics Academy'를 생성하거나 기존 속성을 확인한다. 보고 시간대는 Asia/Seoul.
