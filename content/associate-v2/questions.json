@@ -11442,28 +11442,32 @@
           "text": "Mapping source concepts like parts and joints to USD prims and schemas",
           "textKo": "부품, 조인트 같은 원본 도구의 개념을 USD 프림과 스키마에 대응시키는 것",
           "correct": true,
-          "explanationKo": "[정답] 예를 들어 CAD 어셈블리는 Xform 계층, 파트는 Mesh, 조인트는 UsdPhysics 조인트 프림으로 대응시킵니다."
+          "explanationKo": "[정답] 예를 들어 CAD 어셈블리는 Xform 계층, 파트는 Mesh, 조인트는 UsdPhysics 조인트 프림으로 대응시킵니다.",
+          "explanationEn": "Mapping source concepts to appropriate USD representations preserves their intended meaning across tools."
         },
         {
           "id": "B",
           "text": "Converting every text .usda file into binary .usdc during each export",
           "textKo": "내보낼 때 모든 .usda 텍스트 파일을 .usdc 바이너리로 바꾸는 것",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 변환 = 매핑] 인코딩을 바꾸는 것은 의미를 대응시키는 일이 아닙니다."
+          "explanationKo": "[오답 · 함정: 변환 = 매핑] 인코딩을 바꾸는 것은 의미를 대응시키는 일이 아닙니다.",
+          "explanationEn": "Changing USDA to USDC changes storage encoding, not the conceptual data model."
         },
         {
           "id": "C",
           "text": "Drawing a map of the office network that the exchange runs on",
           "textKo": "교환이 이뤄지는 사무실 네트워크 지도를 그리는 것",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 매핑 = 지도] 네트워크 구성은 데이터 개념 대응과 관계가 없습니다."
+          "explanationKo": "[오답 · 함정: 매핑 = 지도] 네트워크 구성은 데이터 개념 대응과 관계가 없습니다.",
+          "explanationEn": "A network diagram does not define how CAD or other source concepts map to USD data."
         },
         {
           "id": "D",
           "text": "Renaming every prim alphabetically so that both tools sort them alike",
           "textKo": "두 도구가 같은 순서로 정렬하도록 모든 프림 이름을 알파벳순으로 바꾸는 것",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이름 맞추기 = 매핑] 이름 정렬은 의미를 대응시키지 않습니다."
+          "explanationKo": "[오답 · 함정: 이름 맞추기 = 매핑] 이름 정렬은 의미를 대응시키지 않습니다.",
+          "explanationEn": "Alphabetical prim naming does not establish semantic equivalence between the source and target models."
         }
       ],
       "answer": "A",
@@ -11482,7 +11486,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "Conceptual data mapping defines how the source tool's concepts correspond to OpenUSD prims, properties and schemas. For example, a CAD assembly may map to an Xform hierarchy, geometry to Mesh prims, and joints to suitable UsdPhysics schemas. The goal is to preserve the relevant semantics, not just convert bytes. Remember: map meanings, not merely formats."
     },
     {
       "id": "Q-D4-026",
@@ -11501,28 +11506,32 @@
           "text": "Render final images to confirm that the export looks right",
           "textKo": "내보낸 결과를 확인하려고 최종 이미지를 렌더링한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 확인 = 1단계] 렌더링은 교환 단계가 아닙니다. 1단계는 데이터를 옮기는 일입니다."
+          "explanationKo": "[오답 · 함정: 확인 = 1단계] 렌더링은 교환 단계가 아닙니다. 1단계는 데이터를 옮기는 일입니다.",
+          "explanationEn": "Rendering a preview may help validation, but it is not the primary extraction task."
         },
         {
           "id": "B",
           "text": "Delete unsupported data before extraction to keep files small",
           "textKo": "파일을 작게 하려고 추출 전에 지원되지 않는 데이터를 지운다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 먼저 줄인다] 1단계는 원본을 충실히 보존하는 단계입니다. 지우면 나중에 다른 소비자용으로 다시 만들 수 없습니다."
+          "explanationKo": "[오답 · 함정: 먼저 줄인다] 1단계는 원본을 충실히 보존하는 단계입니다. 지우면 나중에 다른 소비자용으로 다시 만들 수 없습니다.",
+          "explanationEn": "Discarding data prematurely prevents other consumers from using the original information later."
         },
         {
           "id": "C",
           "text": "Faithful extraction into USD, keeping source structure and units",
           "textKo": "원본 구조와 단위를 유지한 채 USD로 충실하게 추출한다",
           "correct": true,
-          "explanationKo": "[정답] 1단계에서는 원본 구조와 단위를 그대로 옮기고 metersPerUnit, upAxis를 정확히 기록합니다."
+          "explanationKo": "[정답] 1단계에서는 원본 구조와 단위를 그대로 옮기고 metersPerUnit, upAxis를 정확히 기록합니다.",
+          "explanationEn": "Faithful extraction preserves source structure and conventions, including declared units and up axis."
         },
         {
           "id": "D",
           "text": "Consumer-specific simplification and renaming of prims",
           "textKo": "소비자별로 단순화하고 프림 이름을 바꾼다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 단계 순서 혼동] 소비자에 맞춘 단순화와 정리는 2단계(변환)입니다."
+          "explanationKo": "[오답 · 함정: 단계 순서 혼동] 소비자에 맞춘 단순화와 정리는 2단계(변환)입니다.",
+          "explanationEn": "Consumer-specific simplification and renaming belong to the adaptation phase."
         }
       ],
       "answer": "C",
@@ -11541,7 +11550,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "Phase 1 faithfully extracts source data into USD, preserving its relevant structure and original units and recording the appropriate metadata. The extracted representation can then serve multiple consumer-specific transformations in phase 2. Remember: extract faithfully first, adapt second."
     },
     {
       "id": "Q-D4-027",
@@ -11560,28 +11570,32 @@
           "text": "Reading the original CAD assembly structure into USD prims",
           "textKo": "원본 CAD 어셈블리 구조를 USD 프림으로 읽어 들인다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 읽어 오기도 변환] 원본 구조를 그대로 옮기는 것은 1단계(추출)입니다."
+          "explanationKo": "[오답 · 함정: 읽어 오기도 변환] 원본 구조를 그대로 옮기는 것은 1단계(추출)입니다.",
+          "explanationEn": "Transferring the source assembly structure into USD faithfully is part of phase 1."
         },
         {
           "id": "B",
           "text": "Converting mm to meters and decimating meshes for a simulator",
           "textKo": "시뮬레이터용으로 mm를 미터로 바꾸고 메시를 간소화한다",
           "correct": true,
-          "explanationKo": "[정답] 특정 소비자(시뮬레이터)에 맞춘 단위 변환과 단순화는 2단계 변환 작업입니다."
+          "explanationKo": "[정답] 특정 소비자(시뮬레이터)에 맞춘 단위 변환과 단순화는 2단계 변환 작업입니다.",
+          "explanationEn": "Converting dimensions and simplifying meshes to satisfy a simulator's requirements are phase 2 transformations."
         },
         {
           "id": "C",
           "text": "Choosing which CAD tool the company should buy next year",
           "textKo": "회사가 내년에 살 CAD 도구를 고른다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 도구 선정 = 교환 단계] 도구 구매 결정은 데이터 교환 단계와 관계가 없습니다."
+          "explanationKo": "[오답 · 함정: 도구 선정 = 교환 단계] 도구 구매 결정은 데이터 교환 단계와 관계가 없습니다.",
+          "explanationEn": "Selecting a future CAD purchase is not part of the two-phase data exchange."
         },
         {
           "id": "D",
           "text": "Declaring the source units faithfully in the extracted layer",
           "textKo": "추출한 레이어에 원본 단위를 충실히 선언한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 단위 작업은 모두 2단계] 원본 단위를 기록하는 것은 1단계입니다. 2단계는 그 단위를 소비자에 맞게 바꿉니다."
+          "explanationKo": "[오답 · 함정: 단위 작업은 모두 2단계] 원본 단위를 기록하는 것은 1단계입니다. 2단계는 그 단위를 소비자에 맞게 바꿉니다.",
+          "explanationEn": "Recording source units faithfully belongs to phase 1; converting to the required target convention belongs to phase 2."
         }
       ],
       "answer": "B",
@@ -11600,7 +11614,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "Phase 2 adapts the faithful extracted data to a specific consumer's requirements. For a simulator, that may involve converting millimeter coordinates to meters, updating the metadata appropriately, and simplifying meshes. Another consumer could receive a high-detail representation. Remember: phase 2 is consumer-specific adaptation."
     },
     {
       "id": "Q-D4-028",
@@ -11619,28 +11634,32 @@
           "text": "No acceptance criteria, since viewing cannot break anything",
           "textKo": "보기만 하므로 문제될 것이 없어 수용 기준이 필요 없다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 보기용은 기준 불필요] 보기 목적에도 형상과 재질이 맞는지는 기준이 필요합니다."
+          "explanationKo": "[오답 · 함정: 보기용은 기준 불필요] 보기 목적에도 형상과 재질이 맞는지는 기준이 필요합니다.",
+          "explanationEn": "A viewing workflow still needs criteria for correct visual representation."
         },
         {
           "id": "B",
           "text": "Full round-trip editability of every physics parameter in the cell",
           "textKo": "셀의 모든 물리 파라미터를 왕복 편집할 수 있어야 한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 기준은 높을수록 좋다] 보기만 하는 고객에게는 과한 기준입니다. 비용만 늘어납니다."
+          "explanationKo": "[오답 · 함정: 기준은 높을수록 좋다] 보기만 하는 고객에게는 과한 기준입니다. 비용만 늘어납니다.",
+          "explanationEn": "Complete physics round-trip editability exceeds the stated viewing-only requirement."
         },
         {
           "id": "C",
           "text": "Identical file sizes before and after export to prove nothing changed",
           "textKo": "아무것도 안 바뀌었음을 보이도록 내보내기 전후 파일 크기가 같아야 한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 크기가 같으면 같은 데이터] 파일 크기는 시각적 정확성과 관계가 없습니다."
+          "explanationKo": "[오답 · 함정: 크기가 같으면 같은 데이터] 파일 크기는 시각적 정확성과 관계가 없습니다.",
+          "explanationEn": "Equal file sizes do not prove equivalent geometry, materials or appearance."
         },
         {
           "id": "D",
           "text": "Geometry and materials must look right; no editable round trip",
           "textKo": "형상과 재질이 제대로 보이면 된다. 편집 가능한 왕복은 불필요하다",
           "correct": true,
-          "explanationKo": "[정답] 수용 기준은 소비자 목적에 맞춥니다. 시각화 리뷰라면 보이는 결과가 맞으면 충분합니다."
+          "explanationKo": "[정답] 수용 기준은 소비자 목적에 맞춥니다. 시각화 리뷰라면 보이는 결과가 맞으면 충분합니다.",
+          "explanationEn": "Visual fidelity of the required geometry and materials directly addresses the customer's review purpose."
         }
       ],
       "answer": "D",
@@ -11658,7 +11677,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "For a customer who only needs visual design review, verify that geometry and materials appear as required in the target viewer. Full editable round-trip preservation of physics data is unnecessary unless specified as a separate requirement. Define visual tolerances and view conditions as appropriate. Remember: acceptance criteria follow the consumer's purpose."
     },
     {
       "id": "Q-D4-029",
@@ -11677,28 +11697,32 @@
           "text": "The robot appears 1000 times too large",
           "textKo": "로봇이 1000배 크게 보인다",
           "correct": true,
-          "explanationKo": "[정답] 500 mm(= 0.5 m)인 값을 500 m로 읽으므로 1000배 크게 보입니다. 원본 단위를 선언하고 변환해야 합니다."
+          "explanationKo": "[정답] 500 mm(= 0.5 m)인 값을 500 m로 읽으므로 1000배 크게 보입니다. 원본 단위를 선언하고 변환해야 합니다.",
+          "explanationEn": "Millimeter numbers treated as meters make the model 1,000 times too large."
         },
         {
           "id": "B",
           "text": "The robot appears 1000 times too small",
           "textKo": "로봇이 1000배 작게 보인다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 방향 혼동] mm 숫자는 m 숫자보다 큽니다. 그 큰 숫자를 m로 읽으면 커집니다."
+          "explanationKo": "[오답 · 함정: 방향 혼동] mm 숫자는 m 숫자보다 큽니다. 그 큰 숫자를 m로 읽으면 커집니다.",
+          "explanationEn": "The direction is reversed: a millimeter-based numeric value interpreted in meters becomes larger, not smaller."
         },
         {
           "id": "C",
           "text": "The robot is rotated by 90 degrees",
           "textKo": "로봇이 90도 회전해 보인다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 단위와 축 혼동] 90도 회전은 upAxis(Y/Z) 불일치의 증상입니다. 단위 문제는 크기로 나타납니다."
+          "explanationKo": "[오답 · 함정: 단위와 축 혼동] 90도 회전은 upAxis(Y/Z) 불일치의 증상입니다. 단위 문제는 크기로 나타납니다.",
+          "explanationEn": "A 90-degree orientation mismatch is associated with conflicting up-axis conventions rather than linear units."
         },
         {
           "id": "D",
           "text": "Nothing changes, because USD ignores units",
           "textKo": "아무 변화 없다. USD는 단위를 무시한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 단위는 상관없다] USD는 단위를 자동 변환하지 않을 뿐, 숫자는 스테이지 단위로 해석됩니다. 그래서 크기 오류가 납니다."
+          "explanationKo": "[오답 · 함정: 단위는 상관없다] USD는 단위를 자동 변환하지 않을 뿐, 숫자는 스테이지 단위로 해석됩니다. 그래서 크기 오류가 납니다.",
+          "explanationEn": "USD's lack of automatic unit conversion does not make the discrepancy disappear; the receiving stage interprets the numeric geometry using its conventions."
         }
       ],
       "answer": "A",
@@ -11718,7 +11742,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "Without conversion, numeric millimeter coordinates interpreted as meter coordinates produce a model 1,000 times too large in linear dimensions. For example, a length of 500 mm should be 0.5 m, not 500 m. Referencing does not automatically perform this conversion. Remember: unit mismatches affect scale; axis mismatches affect orientation."
     },
     {
       "id": "Q-D4-030",
@@ -11737,28 +11762,32 @@
           "text": "Correct; every exchange must always be two-phase, even for a viewer",
           "textKo": "맞다. 단순한 뷰어라도 모든 교환은 항상 2단계여야 한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 좋은 패턴 = 필수 규칙] 가치가 없는 곳에 강제하면 비용과 시간만 늘어납니다."
+          "explanationKo": "[오답 · 함정: 좋은 패턴 = 필수 규칙] 가치가 없는 곳에 강제하면 비용과 시간만 늘어납니다.",
+          "explanationEn": "Forcing two-phase exchange on every simple viewer may add cost without useful benefit."
         },
         {
           "id": "B",
           "text": "OpenUSD forbids two-phase export for tools that only view data",
           "textKo": "OpenUSD는 보기 전용 도구에 2단계 내보내기를 금지한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 반대 방향의 규칙] 그런 금지는 없습니다. 쓸지 말지는 판단의 문제입니다."
+          "explanationKo": "[오답 · 함정: 반대 방향의 규칙] 그런 금지는 없습니다. 쓸지 말지는 판단의 문제입니다.",
+          "explanationEn": "OpenUSD does not generally prohibit two-phase exchange for viewing tools."
         },
         {
           "id": "C",
           "text": "A useful pattern, not a rule; use it where a faithful copy helps",
           "textKo": "유용한 패턴일 뿐 규칙은 아니다. 충실한 중간본이 도움될 때 쓴다",
           "correct": true,
-          "explanationKo": "[정답] 2단계 교환은 여러 소비자를 위해 원본 충실본을 남길 가치가 있을 때 씁니다. 메시만 보는 뷰어에는 과할 수 있습니다."
+          "explanationKo": "[정답] 2단계 교환은 여러 소비자를 위해 원본 충실본을 남길 가치가 있을 때 씁니다. 메시만 보는 뷰어에는 과할 수 있습니다.",
+          "explanationEn": "A faithful intermediate is valuable when it supports reuse or preserves important source information for adaptation."
         },
         {
           "id": "D",
           "text": "Viewers must always receive editable round-trip data from phase 1",
           "textKo": "뷰어는 항상 1단계의 편집 가능한 왕복 데이터를 받아야 한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 원본이 가장 좋다] 보기만 하는 소비자에게 편집 가능한 왕복 데이터는 필요 없습니다."
+          "explanationKo": "[오답 · 함정: 원본이 가장 좋다] 보기만 하는 소비자에게 편집 가능한 왕복 데이터는 필요 없습니다.",
+          "explanationEn": "A viewing-only consumer does not necessarily require an editable round-trip representation."
         }
       ],
       "answer": "C",
@@ -11777,7 +11806,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "Two-phase exchange is a useful workflow pattern, not a mandatory OpenUSD rule. It is especially valuable when a faithful intermediate representation can support several consumers or future transformations. A direct export may be sufficient for a simple viewing-only use case. Remember: choose a workflow that matches the requirements."
     },
     {
       "id": "Q-D4-031",
@@ -11796,28 +11826,32 @@
           "text": "active = false",
           "textKo": "active = false",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 끄면 가벼워진다] active = false는 프림을 합성 결과에서 빼 버립니다. 공유가 아니라 제거입니다."
+          "explanationKo": "[오답 · 함정: 끄면 가벼워진다] active = false는 프림을 합성 결과에서 빼 버립니다. 공유가 아니라 제거입니다.",
+          "explanationEn": "active = false deactivates a prim rather than enabling shared scenegraph structure."
         },
         {
           "id": "B",
           "text": "instanceable = true",
           "textKo": "instanceable = true",
           "correct": true,
-          "explanationKo": "[정답] instanceable = true인 프림들 중 컴포지션이 같은 것끼리 하나의 프로토타입을 공유합니다."
+          "explanationKo": "[정답] instanceable = true인 프림들 중 컴포지션이 같은 것끼리 하나의 프로토타입을 공유합니다.",
+          "explanationEn": "instanceable = true enables native instancing for eligible prims; equivalent composition can share prototypes."
         },
         {
           "id": "C",
           "text": "visibility = \"invisible\"",
           "textKo": "visibility = \"invisible\"",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 안 보이면 메모리 절약] visibility는 표시 여부를 정하는 어트리뷰트입니다. 데이터는 그대로 메모리에 있습니다."
+          "explanationKo": "[오답 · 함정: 안 보이면 메모리 절약] visibility는 표시 여부를 정하는 어트리뷰트입니다. 데이터는 그대로 메모리에 있습니다.",
+          "explanationEn": "Visibility controls appearance, not whether a prim shares an instance prototype."
         },
         {
           "id": "D",
           "text": "kind = \"assembly\"",
           "textKo": "kind = \"assembly\"",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 묶음 표시 = 인스턴싱] kind는 모델 계층 분류입니다. 구조를 공유하게 만들지 않습니다."
+          "explanationKo": "[오답 · 함정: 묶음 표시 = 인스턴싱] kind는 모델 계층 분류입니다. 구조를 공유하게 만들지 않습니다.",
+          "explanationEn": "kind classifies the model hierarchy and does not enable native instancing."
         }
       ],
       "answer": "B",
@@ -11837,7 +11871,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "Author instanceable = true on a suitable prim to mark it as eligible for native scenegraph instancing. Instanceable prims with equivalent composition can share a prototype, reducing duplication of their composed descendants. The metadata is not by itself a guarantee that every marked prim shares the same prototype. Remember: instanceability plus compatible composition."
     },
     {
       "id": "Q-D4-032",
@@ -11856,28 +11891,32 @@
           "text": "Payloads control what loads; instancing shares repeated structure",
           "textKo": "페이로드는 무엇을 로드할지 정하고, 인스턴싱은 반복 구조를 공유한다",
           "correct": true,
-          "explanationKo": "[정답] 페이로드는 '아예 올리지 않기', 인스턴싱은 '올린 것을 함께 쓰기'입니다. 둘은 함께 쓸 수 있습니다."
+          "explanationKo": "[정답] 페이로드는 '아예 올리지 않기', 인스턴싱은 '올린 것을 함께 쓰기'입니다. 둘은 함께 쓸 수 있습니다.",
+          "explanationEn": "Payloads support selective loading, while instancing reduces duplication of equivalent repeated structures."
         },
         {
           "id": "B",
           "text": "Payloads share memory between copies; instancing controls loading",
           "textKo": "페이로드는 복사본 사이 메모리를 공유하고, 인스턴싱은 로딩을 정한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 두 기능의 역할을 바꿔 기억] 역할이 뒤바뀌었습니다. 로딩은 페이로드, 공유는 인스턴싱입니다."
+          "explanationKo": "[오답 · 함정: 두 기능의 역할을 바꿔 기억] 역할이 뒤바뀌었습니다. 로딩은 페이로드, 공유는 인스턴싱입니다.",
+          "explanationEn": "This reverses their roles: loading is the payload mechanism, and structural sharing is the instancing mechanism."
         },
         {
           "id": "C",
           "text": "They are two names that different tools use for the same feature",
           "textKo": "도구마다 다르게 부르는 같은 기능의 두 이름이다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 둘 다 성능 기능이니 같다] 둘은 목적이 다른 별개의 기능입니다."
+          "explanationKo": "[오답 · 함정: 둘 다 성능 기능이니 같다] 둘은 목적이 다른 별개의 기능입니다.",
+          "explanationEn": "They are distinct OpenUSD features that address different scalability problems."
         },
         {
           "id": "D",
           "text": "Both only change how prims are colored in the viewport",
           "textKo": "둘 다 뷰포트에서 프림 색만 바꾼다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 표시 기능] 둘 다 색과는 관계가 없습니다. 메모리와 로딩에 관한 기능입니다."
+          "explanationKo": "[오답 · 함정: 표시 기능] 둘 다 색과는 관계가 없습니다. 메모리와 로딩에 관한 기능입니다.",
+          "explanationEn": "Neither mechanism is primarily a viewport-color control."
         }
       ],
       "answer": "A",
@@ -11897,7 +11936,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "Payloads control which scene contents are loaded and composed, while native instancing shares equivalent repeated scene structures through prototypes. The two features can be combined when a large scene contains repeated assets and selectively loaded data. Remember: payloads defer content; instancing shares structure."
     },
     {
       "id": "Q-D4-033",
@@ -11916,28 +11956,32 @@
           "text": "100",
           "textKo": "100",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 인스턴스마다 하나] 프림마다 프로토타입을 만들면 공유하는 의미가 없습니다."
+          "explanationKo": "[오답 · 함정: 인스턴스마다 하나] 프림마다 프로토타입을 만들면 공유하는 의미가 없습니다.",
+          "explanationEn": "One prototype per rack would defeat the sharing that occurs for equivalent native instances."
         },
         {
           "id": "B",
           "text": "50",
           "textKo": "50",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 반씩 나눈다] 그런 규칙은 없습니다. 개수는 '서로 다른 컴포지션'의 수로 정해집니다."
+          "explanationKo": "[오답 · 함정: 반씩 나눈다] 그런 규칙은 없습니다. 개수는 '서로 다른 컴포지션'의 수로 정해집니다.",
+          "explanationEn": "There is no rule that divides instances into groups of 50 or creates 50 prototypes for 100 racks."
         },
         {
           "id": "C",
           "text": "0",
           "textKo": "0",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 표시만 하고 생성 안 함] instanceable이 켜져 있고 공유할 대상이 있으면 프로토타입이 생깁니다."
+          "explanationKo": "[오답 · 함정: 표시만 하고 생성 안 함] instanceable이 켜져 있고 공유할 대상이 있으면 프로토타입이 생깁니다.",
+          "explanationEn": "Eligible instanceable prims with composed content can generate a shared prototype; zero is not the result in this scenario."
         },
         {
           "id": "D",
           "text": "1",
           "textKo": "1",
           "correct": true,
-          "explanationKo": "[정답] 100개 모두 컴포지션이 같으므로 하나의 프로토타입을 공유합니다. stage.GetPrototypes()로 확인할 수 있습니다."
+          "explanationKo": "[정답] 100개 모두 컴포지션이 같으므로 하나의 프로토타입을 공유합니다. stage.GetPrototypes()로 확인할 수 있습니다.",
+          "explanationEn": "With equivalent composition, all 100 rack instances can share one prototype, which can be inspected with stage.GetPrototypes()."
         }
       ],
       "answer": "D",
@@ -11958,7 +12002,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "Assuming the 100 racks have equivalent composition, including compatible variant selections and load rules, they share one prototype through native instancing. Distinct composition configurations may require separate prototypes even when the source asset is the same. Remember: prototype count follows equivalent composition groups, not simply instance count."
     },
     {
       "id": "Q-D4-034",
@@ -11977,28 +12022,32 @@
           "text": "Changing the material binding of a single child prim",
           "textKo": "자식 프림 하나의 재질 바인딩을 바꾸는 것",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 작은 수정은 가능] 인스턴스 아래 자식은 공유 구조라서 하나만 따로 바꿀 수 없습니다."
+          "explanationKo": "[오답 · 함정: 작은 수정은 가능] 인스턴스 아래 자식은 공유 구조라서 하나만 따로 바꿀 수 없습니다.",
+          "explanationEn": "A material binding on an individual instance descendant cannot be independently authored through its instance proxy."
         },
         {
           "id": "B",
           "text": "Changing the transform of the instance root",
           "textKo": "인스턴스 루트의 위치(transform)를 바꾸는 것",
           "correct": true,
-          "explanationKo": "[정답] 인스턴스 루트(instanceable 프림 자체)는 각자 위치를 가질 수 있습니다. 그래서 같은 랙을 여러 곳에 놓을 수 있습니다."
+          "explanationKo": "[정답] 인스턴스 루트(instanceable 프림 자체)는 각자 위치를 가질 수 있습니다. 그래서 같은 랙을 여러 곳에 놓을 수 있습니다.",
+          "explanationEn": "Each instance root can have its own transform without requiring its shared descendants to be de-instanced."
         },
         {
           "id": "C",
           "text": "Deleting one shelf inside the instance",
           "textKo": "인스턴스 안의 선반 하나를 지우는 것",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 삭제는 예외] 내부 구조를 지우는 것도 편집입니다. 인스턴스 안에서는 허용되지 않습니다."
+          "explanationKo": "[오답 · 함정: 삭제는 예외] 내부 구조를 지우는 것도 편집입니다. 인스턴스 안에서는 허용되지 않습니다.",
+          "explanationEn": "Deleting an individual descendant is a structural edit and is not allowed through an instance proxy."
         },
         {
           "id": "D",
           "text": "Adding an attribute to a child prim inside the instance",
           "textKo": "인스턴스 안의 자식 프림에 어트리뷰트를 추가하는 것",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 추가는 수정이 아니다] 인스턴스 안의 자식은 인스턴스 프록시라서 어트리뷰트를 추가할 수 없습니다."
+          "explanationKo": "[오답 · 함정: 추가는 수정이 아니다] 인스턴스 안의 자식은 인스턴스 프록시라서 어트리뷰트를 추가할 수 없습니다.",
+          "explanationEn": "Instance proxies do not permit authoring new attributes on individual shared descendants."
         }
       ],
       "answer": "B",
@@ -12019,7 +12068,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "An instance root can have an independently authored transform, allowing identical racks to occupy different scene locations while sharing their descendant structure. The instance's descendants are accessed through instance proxies and cannot be edited individually in that instance. Remember: edit the instance root, share the descendants."
     },
     {
       "id": "Q-D4-035",
@@ -12038,28 +12088,32 @@
           "text": "Only if all 100 racks are authored in the same sublayer",
           "textKo": "100개 랙이 모두 같은 서브레이어에 작성된 경우에만",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 같은 파일이면 공유] 레이어 위치는 인스턴싱 여부를 정하지 않습니다."
+          "explanationKo": "[오답 · 함정: 같은 파일이면 공유] 레이어 위치는 인스턴싱 여부를 정하지 않습니다.",
+          "explanationEn": "Authoring all references in one sublayer does not automatically enable native instancing."
         },
         {
           "id": "B",
           "text": "Yes; referencing the same file always makes them share a prototype",
           "textKo": "그렇다. 같은 파일을 레퍼런스하면 항상 프로토타입 하나를 공유한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 레퍼런스 = 공유] instanceable이 없으면 프로토타입이 만들어지지 않습니다."
+          "explanationKo": "[오답 · 함정: 레퍼런스 = 공유] instanceable이 없으면 프로토타입이 만들어지지 않습니다.",
+          "explanationEn": "Sharing a reference source alone does not guarantee a shared scenegraph prototype."
         },
         {
           "id": "C",
           "text": "No; references alone do not instance, so each rack has its own prims",
           "textKo": "아니다. 레퍼런스만으로는 인스턴싱되지 않아 랙마다 자기 프림을 가진다",
           "correct": true,
-          "explanationKo": "[정답] 레퍼런스는 원본을 공유하지만, 장면 안에서는 랙마다 프림이 따로 만들어집니다. 공유하려면 instanceable을 지정해야 합니다."
+          "explanationKo": "[정답] 레퍼런스는 원본을 공유하지만, 장면 안에서는 랙마다 프림이 따로 만들어집니다. 공유하려면 instanceable을 지정해야 합니다.",
+          "explanationEn": "Native instancing must be enabled for eligible equivalent prims; ordinary references do not automatically create such shared prototypes."
         },
         {
           "id": "D",
           "text": "Yes, but only when the referenced asset is stored as .usdc",
           "textKo": "그렇다. 단, 레퍼런스된 에셋이 .usdc로 저장된 경우에만",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 바이너리면 공유] 저장 포맷은 인스턴싱과 관계가 없습니다. .usda든 .usdc든 instanceable 지정이 있어야 공유됩니다."
+          "explanationKo": "[오답 · 함정: 바이너리면 공유] 저장 포맷은 인스턴싱과 관계가 없습니다. .usda든 .usdc든 instanceable 지정이 있어야 공유됩니다.",
+          "explanationEn": "USDC encoding does not enable scenegraph instancing by itself."
         }
       ],
       "answer": "C",
@@ -12080,7 +12134,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "Referencing the same asset does not automatically enable native scenegraph instancing. Without instanceable metadata, each rack has its own composed prim hierarchy, although lower-level data or resources may still be cached or reused by implementations. Remember: source reuse is not the same as native prototype sharing."
     },
     {
       "id": "Q-D4-036",
@@ -12099,28 +12154,32 @@
           "text": "Convert all racks to payloads so each one can be edited separately",
           "textKo": "각각 따로 편집할 수 있도록 모든 랙을 페이로드로 바꾼다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 페이로드로 개별 편집] 페이로드는 로딩 제어입니다. 인스턴스 편집 제한을 풀어 주지 않습니다."
+          "explanationKo": "[오답 · 함정: 페이로드로 개별 편집] 페이로드는 로딩 제어입니다. 인스턴스 편집 제한을 풀어 주지 않습니다.",
+          "explanationEn": "Payloads control loading and do not remove instance-proxy editing restrictions."
         },
         {
           "id": "B",
           "text": "Edit the damaged shelf directly through its instance proxy",
           "textKo": "인스턴스 프록시를 통해 파손된 선반을 직접 편집한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 프록시도 프림이니 편집 가능] 인스턴스 프록시는 읽기용입니다. 편집하려 하면 거부됩니다."
+          "explanationKo": "[오답 · 함정: 프록시도 프림이니 편집 가능] 인스턴스 프록시는 읽기용입니다. 편집하려 하면 거부됩니다.",
+          "explanationEn": "An instance proxy is not an independently editable descendant of a native instance."
         },
         {
           "id": "C",
           "text": "Edit the shared prototype directly so every rack shows damage",
           "textKo": "공유 프로토타입을 직접 고쳐 모든 랙에 파손이 보이게 한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 원본을 고치면 된다] 모든 랙이 바뀌어 요구와 다르고, 프로토타입은 직접 편집할 수도 없습니다."
+          "explanationKo": "[오답 · 함정: 원본을 고치면 된다] 모든 랙이 바뀌어 요구와 다르고, 프로토타입은 직접 편집할 수도 없습니다.",
+          "explanationEn": "Generated prototypes are not directly editable in this way, and changing all racks would violate the requirement."
         },
         {
           "id": "D",
           "text": "Give that rack its own variant selection, or de-instance only it",
           "textKo": "그 랙만 다른 배리언트를 고르거나 인스턴싱을 해제한다",
           "correct": true,
-          "explanationKo": "[정답] 파손 배리언트를 고르면 그 랙만 별도 프로토타입을 쓰고, 나머지는 계속 공유합니다. 한 개만 해제하는 방법도 있습니다."
+          "explanationKo": "[정답] 파손 배리언트를 고르면 그 랙만 별도 프로토타입을 쓰고, 나머지는 계속 공유합니다. 한 개만 해제하는 방법도 있습니다.",
+          "explanationEn": "A separate variant configuration or de-instancing the single exceptional rack supports the unique damage state."
         }
       ],
       "answer": "D",
@@ -12141,7 +12200,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "Select an authored damage variant for the exceptional rack, if available, or disable instanceability only for that rack and author its unique changes. A different variant may create a distinct prototype, while the unaffected racks continue sharing their original structure. Remember: isolate exceptions without sacrificing sharing elsewhere."
     },
     {
       "id": "Q-D4-037",
@@ -12160,28 +12220,32 @@
           "text": "A baseline measurement of the current problem",
           "textKo": "현재 문제의 기준값 측정",
           "correct": true,
-          "explanationKo": "[정답] '지금 셀 레이아웃 변경 반영에 평균 3일'처럼 기준값이 있어야 도입 후 개선을 숫자로 증명할 수 있습니다."
+          "explanationKo": "[정답] '지금 셀 레이아웃 변경 반영에 평균 3일'처럼 기준값이 있어야 도입 후 개선을 숫자로 증명할 수 있습니다.",
+          "explanationEn": "A baseline allows the pilot's actual result to be compared with the original workflow."
         },
         {
           "id": "B",
           "text": "A single attractive render of the new pipeline",
           "textKo": "새 파이프라인으로 만든 멋진 렌더 한 장",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 보기 좋으면 설득된다] 시각 자료는 문제가 개선되었다는 증거가 아닙니다."
+          "explanationKo": "[오답 · 함정: 보기 좋으면 설득된다] 시각 자료는 문제가 개선되었다는 증거가 아닙니다.",
+          "explanationEn": "An attractive rendering does not measure the targeted workflow problem."
         },
         {
           "id": "C",
           "text": "The total number of USD files that were created",
           "textKo": "만들어진 USD 파일의 총 개수",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 많이 만들었으면 성과] 파일 수는 활동 지표입니다. 문제가 줄었는지는 보여 주지 않습니다."
+          "explanationKo": "[오답 · 함정: 많이 만들었으면 성과] 파일 수는 활동 지표입니다. 문제가 줄었는지는 보여 주지 않습니다.",
+          "explanationEn": "The number of files created measures activity rather than demonstrating improvement."
         },
         {
           "id": "D",
           "text": "A list of famous companies that already use USD",
           "textKo": "이미 USD를 쓰는 유명 기업 목록",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 남들이 쓰면 우리도 효과] 다른 회사 사례는 우리 문제의 기준값이나 개선 증거가 아닙니다."
+          "explanationKo": "[오답 · 함정: 남들이 쓰면 우리도 효과] 다른 회사 사례는 우리 문제의 기준값이나 개선 증거가 아닙니다.",
+          "explanationEn": "Other companies' adoption provides context but does not measure this team's problem or benefit."
         }
       ],
       "answer": "A",
@@ -12199,7 +12263,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "A credible adoption case begins with a baseline measurement of the problem, such as current handoff duration or rework count. It then defines the proposed change, expected result, costs, acceptance evidence and a fallback plan. Without a baseline, improvement cannot be established quantitatively. Remember: measure the starting point."
     },
     {
       "id": "Q-D4-038",
@@ -12218,28 +12283,32 @@
           "text": "Because fallback plans make the pilot results arrive sooner",
           "textKo": "대안 계획이 있으면 파일럿 결과가 더 빨리 나오기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 계획이 많으면 빨라진다] 대안 계획은 속도와 관계가 없습니다. 목표에 못 미쳤을 때의 대응을 정하는 것입니다."
+          "explanationKo": "[오답 · 함정: 계획이 많으면 빨라진다] 대안 계획은 속도와 관계가 없습니다. 목표에 못 미쳤을 때의 대응을 정하는 것입니다.",
+          "explanationEn": "A fallback plan does not itself make measurements or pilot results arrive faster."
         },
         {
           "id": "B",
           "text": "To define what happens if the pilot misses its acceptance criteria",
           "textKo": "파일럿이 수용 기준에 못 미치면 무엇을 할지 정해 두기 위해",
           "correct": true,
-          "explanationKo": "[정답] 기준을 못 채우면 되돌릴지, 범위를 줄일지 미리 정해 두면 결과가 나빠도 혼란 없이 결정할 수 있습니다."
+          "explanationKo": "[정답] 기준을 못 채우면 되돌릴지, 범위를 줄일지 미리 정해 두면 결과가 나빠도 혼란 없이 결정할 수 있습니다.",
+          "explanationEn": "Predefining the fallback helps the team respond consistently if acceptance targets are missed."
         },
         {
           "id": "C",
           "text": "It should not, because a fallback plan signals a lack of confidence",
           "textKo": "넣으면 안 된다. 대안 계획은 자신감 부족으로 보이기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 대안 = 약점] 대안 계획은 위험 관리의 기본입니다. 오히려 의사결정자의 신뢰를 높입니다."
+          "explanationKo": "[오답 · 함정: 대안 = 약점] 대안 계획은 위험 관리의 기본입니다. 오히려 의사결정자의 신뢰를 높입니다.",
+          "explanationEn": "Planning for an unsuccessful experiment is responsible risk management, not a reason to distrust the proposal."
         },
         {
           "id": "D",
           "text": "Because USD frequently deletes data during conversion",
           "textKo": "USD가 변환 중에 데이터를 자주 지우기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 기술 불안 때문] 근거 없는 주장입니다. 대안 계획은 목표 미달에 대한 대응입니다."
+          "explanationKo": "[오답 · 함정: 기술 불안 때문] 근거 없는 주장입니다. 대안 계획은 목표 미달에 대한 대응입니다.",
+          "explanationEn": "The reason for a fallback plan is uncertainty about the measured result, not an unsupported claim that USD routinely deletes data."
         }
       ],
       "answer": "B",
@@ -12257,7 +12326,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "A fallback plan specifies what the team will do if the pilot fails its predefined acceptance criteria, such as reverting, narrowing the scope or testing another approach. It enables a controlled decision under uncertainty rather than committing to an unproven rollout. Remember: define the response to failure before the pilot."
     },
     {
       "id": "Q-D4-039",
@@ -12276,28 +12346,32 @@
           "text": "The number of layers in the project before and after the pilot",
           "textKo": "파일럿 전후 프로젝트의 레이어 수",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 구조 변화 = 성과] 레이어 수는 구조를 보여 줄 뿐, 핸드오프가 빨라졌는지는 보여 주지 않습니다."
+          "explanationKo": "[오답 · 함정: 구조 변화 = 성과] 레이어 수는 구조를 보여 줄 뿐, 핸드오프가 빨라졌는지는 보여 주지 않습니다.",
+          "explanationEn": "Layer count describes scene organization but does not directly measure handoff duration."
         },
         {
           "id": "B",
           "text": "Gigabytes of USD data produced during the pilot period",
           "textKo": "파일럿 기간에 만든 USD 데이터 용량(GB)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 데이터가 많으면 일을 많이 했다] 데이터 양은 활동 지표입니다."
+          "explanationKo": "[오답 · 함정: 데이터가 많으면 일을 많이 했다] 데이터 양은 활동 지표입니다.",
+          "explanationEn": "The volume of generated data measures activity, not the speed of handoffs."
         },
         {
           "id": "C",
           "text": "Handoff time before and after, measured on comparable changes",
           "textKo": "비슷한 변경 건에서 잰 도입 전후 핸드오프 시간",
           "correct": true,
-          "explanationKo": "[정답] 목표 문제(느린 핸드오프)를 직접 재는 지표입니다. 비슷한 변경 건끼리 비교해야 공정합니다."
+          "explanationKo": "[정답] 목표 문제(느린 핸드오프)를 직접 재는 지표입니다. 비슷한 변경 건끼리 비교해야 공정합니다.",
+          "explanationEn": "Comparing handoff duration for similar changes directly measures the target outcome."
         },
         {
           "id": "D",
           "text": "Engineers who attended USD training sessions this year",
           "textKo": "올해 USD 교육에 참석한 엔지니어 수",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 교육 = 개선] 교육 참석 인원은 활동 지표입니다. 핸드오프가 실제로 빨라졌는지는 보여 주지 않습니다."
+          "explanationKo": "[오답 · 함정: 교육 = 개선] 교육 참석 인원은 활동 지표입니다. 핸드오프가 실제로 빨라졌는지는 보여 주지 않습니다.",
+          "explanationEn": "Training attendance measures rollout activity rather than the resulting handoff speed."
         }
       ],
       "answer": "C",
@@ -12315,7 +12389,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "Measure design-to-simulation handoff time before and after the pilot using comparable changes and consistent measurement conditions. This directly tests the stated bottleneck rather than substituting activity or structural metrics. Remember: measure the problem in its own units."
     },
     {
       "id": "Q-D4-040",
@@ -12334,28 +12409,32 @@
           "text": "Apply the predefined criteria and fallback, and report results honestly",
           "textKo": "미리 정한 판단 기준과 대안을 적용하고 결과를 정직하게 보고한다",
           "correct": true,
-          "explanationKo": "[정답] 잘 만든 사례는 실패했을 때의 기준과 대안을 미리 정해 둡니다. 그 기준대로 결정하고 측정값을 그대로 보고합니다."
+          "explanationKo": "[정답] 잘 만든 사례는 실패했을 때의 기준과 대안을 미리 정해 둡니다. 그 기준대로 결정하고 측정값을 그대로 보고합니다.",
+          "explanationEn": "Apply the agreed decision criteria and report the actual result even when it misses the target."
         },
         {
           "id": "B",
           "text": "Hide the results and start a larger rollout to prove the idea",
           "textKo": "결과를 숨기고 아이디어를 증명하려고 더 큰 롤아웃을 시작한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 더 크게 하면 증명된다] 결과를 숨기면 신뢰를 잃고 위험만 커집니다. 기준에 못 미쳤다면 미리 정한 대안을 따라야 합니다."
+          "explanationKo": "[오답 · 함정: 더 크게 하면 증명된다] 결과를 숨기면 신뢰를 잃고 위험만 커집니다. 기준에 못 미쳤다면 미리 정한 대안을 따라야 합니다.",
+          "explanationEn": "Concealing results and expanding an unproven rollout undermines evidence-based decision-making."
         },
         {
           "id": "C",
           "text": "Declare success anyway, because many files were converted to USD",
           "textKo": "많은 파일을 USD로 변환했으니 어쨌든 성공을 선언한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 활동량으로 성공 주장] 변환 수는 목표 결과가 아닙니다. 성공 여부는 미리 정한 수용 기준으로 판단합니다."
+          "explanationKo": "[오답 · 함정: 활동량으로 성공 주장] 변환 수는 목표 결과가 아닙니다. 성공 여부는 미리 정한 수용 기준으로 판단합니다.",
+          "explanationEn": "Conversion activity does not demonstrate success when the predefined handoff-time target was missed."
         },
         {
           "id": "D",
           "text": "Change the baseline afterwards so that the target appears to be met",
           "textKo": "목표를 달성한 것처럼 보이도록 나중에 기준값을 바꾼다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 기준을 조정하면 된다] 사후에 기준을 바꾸는 것은 결과 조작입니다."
+          "explanationKo": "[오답 · 함정: 기준을 조정하면 된다] 사후에 기준을 바꾸는 것은 결과 조작입니다.",
+          "explanationEn": "Changing the baseline after seeing the result invalidates the intended comparison."
         }
       ],
       "answer": "A",
@@ -12373,7 +12452,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "Use the acceptance criteria and fallback plan defined before the pilot, report the measured outcome accurately, and decide whether to revert, revise or narrow the approach. A missed target is evidence to learn from rather than a reason to change the evaluation retrospectively. Remember: set criteria in advance and report honestly."
     },
     {
       "id": "Q-D4-041",
@@ -12392,28 +12472,32 @@
           "text": "Nothing; the render's visual quality already proves reduced rework",
           "textKo": "없다. 렌더의 화질이 이미 재작업 감소를 증명한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 보기 좋으면 효과가 있다] 화질은 재작업이 줄었는지와 관계가 없습니다."
+          "explanationKo": "[오답 · 함정: 보기 좋으면 효과가 있다] 화질은 재작업이 줄었는지와 관계가 없습니다.",
+          "explanationEn": "Visual quality does not establish that rework decreased."
         },
         {
           "id": "B",
           "text": "A second render of the same twin from another camera angle",
           "textKo": "다른 카메라 각도에서 본 트윈 렌더 한 장 더",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 자료를 더 보여 주면 된다] 렌더를 더해도 목표 결과의 증거는 되지 않습니다."
+          "explanationKo": "[오답 · 함정: 자료를 더 보여 주면 된다] 렌더를 더해도 목표 결과의 증거는 되지 않습니다.",
+          "explanationEn": "An additional camera angle does not measure rework or adoption cost."
         },
         {
           "id": "C",
           "text": "A higher-resolution version of the very same render",
           "textKo": "같은 렌더의 더 높은 해상도 버전",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 품질을 올리면 설득된다] 해상도는 재작업 감소와 관계가 없습니다."
+          "explanationKo": "[오답 · 함정: 품질을 올리면 설득된다] 해상도는 재작업 감소와 관계가 없습니다.",
+          "explanationEn": "Higher rendering resolution is unrelated to the claimed reduction in rework."
         },
         {
           "id": "D",
           "text": "Evidence on the target: baseline vs. measured rework, plus cost",
           "textKo": "목표 결과의 증거: 기준값 대비 측정된 재작업과 비용",
           "correct": true,
-          "explanationKo": "[정답] '재작업이 줄었다'를 증명하려면 도입 전 기준값과 도입 후 측정값, 그리고 든 비용이 필요합니다."
+          "explanationKo": "[정답] '재작업이 줄었다'를 증명하려면 도입 전 기준값과 도입 후 측정값, 그리고 든 비용이 필요합니다.",
+          "explanationEn": "Baseline and measured rework counts, together with implementation costs, support evaluation of the claimed benefit."
         }
       ],
       "answer": "D",
@@ -12431,7 +12515,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "The presentation lacks evidence directly tied to reduced rework: a baseline, comparable post-adoption measurements and the cost of achieving the change. An impressive digital-twin image demonstrates visual output, not the claimed collaboration benefit. Remember: evidence must measure the claimed outcome."
     },
     {
       "id": "Q-D4-042",
@@ -12450,28 +12535,32 @@
           "text": "At NVIDIA, in 2023",
           "textKo": "NVIDIA에서, 2023년",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 최근 주도 기업 = 개발사] NVIDIA는 AOUSD 창립 멤버 중 하나지만, USD를 처음 만든 곳은 아닙니다."
+          "explanationKo": "[오답 · 함정: 최근 주도 기업 = 개발사] NVIDIA는 AOUSD 창립 멤버 중 하나지만, USD를 처음 만든 곳은 아닙니다.",
+          "explanationEn": "NVIDIA helped found AOUSD in 2023, but it did not originally create USD."
         },
         {
           "id": "B",
           "text": "At Pixar, which open-sourced it in 2016",
           "textKo": "Pixar에서, 2016년 오픈소스 공개",
           "correct": true,
-          "explanationKo": "[정답] USD는 Pixar가 영화 제작 파이프라인을 위해 만들었고 2016년에 오픈소스로 공개했습니다."
+          "explanationKo": "[정답] USD는 Pixar가 영화 제작 파이프라인을 위해 만들었고 2016년에 오픈소스로 공개했습니다.",
+          "explanationEn": "Pixar developed USD for production workflows and released it as open source in 2016."
         },
         {
           "id": "C",
           "text": "At Apple, as part of ARKit",
           "textKo": "Apple에서, ARKit의 일부로",
           "correct": false,
-          "explanationKo": "[오답 · 함정: USDZ를 알린 회사 = 개발사] Apple은 USDZ 보급에 기여했지만 USD를 만든 곳은 Pixar입니다."
+          "explanationKo": "[오답 · 함정: USDZ를 알린 회사 = 개발사] Apple은 USDZ 보급에 기여했지만 USD를 만든 곳은 Pixar입니다.",
+          "explanationEn": "Apple contributed to USDZ adoption, but USD originated at Pixar."
         },
         {
           "id": "D",
           "text": "At Autodesk, as a replacement for FBX",
           "textKo": "Autodesk에서, FBX 대체용으로",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 3D 도구 회사 = 개발사] Autodesk가 개발한 것이 아닙니다. Autodesk는 AOUSD 창립 멤버입니다."
+          "explanationKo": "[오답 · 함정: 3D 도구 회사 = 개발사] Autodesk가 개발한 것이 아닙니다. Autodesk는 AOUSD 창립 멤버입니다.",
+          "explanationEn": "Autodesk is an AOUSD founding member, not the original developer of USD."
         }
       ],
       "answer": "B",
@@ -12493,7 +12582,8 @@
         ],
         "reviewedOn": "2026-12-10",
         "noteKo": "역사적 사실. Pixar/OpenUSD 공식 자료 기준."
-      }
+      },
+      "explanationEn": "USD originated at Pixar as scene-description technology for its production pipelines and was released as open source in 2016. The Alliance for OpenUSD was later established in 2023 to support standardization and interoperability. Remember: Pixar origin, 2016 open-source release, 2023 alliance."
     },
     {
       "id": "Q-D4-043",
@@ -12512,28 +12602,32 @@
           "text": "Standardizing OpenUSD in written specs to improve interoperability",
           "textKo": "사양을 문서화해 OpenUSD를 표준화하고 호환성을 높이는 것",
           "correct": true,
-          "explanationKo": "[정답] AOUSD는 OpenUSD의 사양을 문서화하고 표준화해 여러 산업과 도구 사이의 상호운용성을 높이는 것을 목표로 합니다."
+          "explanationKo": "[정답] AOUSD는 OpenUSD의 사양을 문서화하고 표준화해 여러 산업과 도구 사이의 상호운용성을 높이는 것을 목표로 합니다.",
+          "explanationEn": "Developing common written specifications is central to AOUSD's interoperability mission."
         },
         {
           "id": "B",
           "text": "Replacing the open-source project with a closed, licensed format",
           "textKo": "오픈소스 프로젝트를 라이선스가 있는 폐쇄 포맷으로 바꾸는 것",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 표준화 = 독점] AOUSD는 개방 표준화를 추진합니다. 폐쇄 포맷으로 바꾸지 않습니다."
+          "explanationKo": "[오답 · 함정: 표준화 = 독점] AOUSD는 개방 표준화를 추진합니다. 폐쇄 포맷으로 바꾸지 않습니다.",
+          "explanationEn": "AOUSD promotes open standards rather than replacing OpenUSD with a proprietary closed format."
         },
         {
           "id": "C",
           "text": "Certifying that every member's product is fully USD-compatible",
           "textKo": "모든 회원사 제품이 USD와 완전히 호환된다고 인증하는 것",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 단체 = 인증 기관] AOUSD는 제품 호환 인증 기관이 아닙니다. 제품 검증은 여전히 사용자 몫입니다."
+          "explanationKo": "[오답 · 함정: 단체 = 인증 기관] AOUSD는 제품 호환 인증 기관이 아닙니다. 제품 검증은 여전히 사용자 몫입니다.",
+          "explanationEn": "Alliance membership does not certify every member product as fully compatible with every pipeline."
         },
         {
           "id": "D",
           "text": "Selling commercial USD software licenses to its member companies",
           "textKo": "회원사에 상용 USD 소프트웨어 라이선스를 판매하는 것",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 단체 = 판매 조직] AOUSD는 판매 조직이 아닙니다. 사양 표준화를 위한 협력 단체이며 라이선스를 팔지 않습니다."
+          "explanationKo": "[오답 · 함정: 단체 = 판매 조직] AOUSD는 판매 조직이 아닙니다. 사양 표준화를 위한 협력 단체이며 라이선스를 팔지 않습니다.",
+          "explanationEn": "AOUSD is a standards collaboration, not primarily a commercial USD software license vendor."
         }
       ],
       "answer": "A",
@@ -12555,7 +12649,8 @@
         ],
         "reviewedOn": "2026-12-10",
         "noteKo": "Linux Foundation 보도자료(AOUSD 발표) 기준."
-      }
+      },
+      "explanationEn": "AOUSD focuses on standardizing OpenUSD through written specifications and collaborative work that improves interoperability across tools and industries. Open specifications provide a common basis for implementations, although individual products still need testing for their required capabilities. Remember: standardization supports interoperability."
     },
     {
       "id": "Q-D4-044",
@@ -12574,28 +12669,32 @@
           "text": "Pixar, Disney and DreamWorks only",
           "textKo": "Pixar, Disney, DreamWorks만",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 영화 회사들이 만들었다] Disney와 DreamWorks는 설립사가 아닙니다. 설립사에는 도구·플랫폼 회사들이 함께 있습니다."
+          "explanationKo": "[오답 · 함정: 영화 회사들이 만들었다] Disney와 DreamWorks는 설립사가 아닙니다. 설립사에는 도구·플랫폼 회사들이 함께 있습니다.",
+          "explanationEn": "This is not the announced founding group; it omits the creative-tool and platform companies involved."
         },
         {
           "id": "B",
           "text": "Microsoft, Google, Meta, Amazon and Unity",
           "textKo": "Microsoft, Google, Meta, Amazon과 Unity",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 큰 IT 기업 = 설립사] 이 회사들은 AOUSD 설립사가 아닙니다."
+          "explanationKo": "[오답 · 함정: 큰 IT 기업 = 설립사] 이 회사들은 AOUSD 설립사가 아닙니다.",
+          "explanationEn": "These are not the five announced founding members of AOUSD in 2023."
         },
         {
           "id": "C",
           "text": "Pixar, Adobe, Apple, Autodesk and NVIDIA",
           "textKo": "Pixar, Adobe, Apple, Autodesk와 NVIDIA",
           "correct": true,
-          "explanationKo": "[정답] 2023년 이 다섯 회사가 함께 AOUSD를 설립했습니다. 원조, 디자인 도구, 플랫폼 회사가 모인 구성입니다."
+          "explanationKo": "[정답] 2023년 이 다섯 회사가 함께 AOUSD를 설립했습니다. 원조, 디자인 도구, 플랫폼 회사가 모인 구성입니다.",
+          "explanationEn": "Pixar, Adobe, Apple, Autodesk and NVIDIA formed the alliance together in 2023."
         },
         {
           "id": "D",
           "text": "NVIDIA alone, as a company initiative",
           "textKo": "NVIDIA 단독, 회사 차원의 계획으로",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 가장 적극적인 회사 = 단독 설립] AOUSD는 한 회사가 아니라 다섯 회사가 함께 설립했습니다."
+          "explanationKo": "[오답 · 함정: 가장 적극적인 회사 = 단독 설립] AOUSD는 한 회사가 아니라 다섯 회사가 함께 설립했습니다.",
+          "explanationEn": "AOUSD was announced as a collaboration among five founding companies, not a single-company NVIDIA initiative."
         }
       ],
       "answer": "C",
@@ -12617,7 +12716,8 @@
         ],
         "reviewedOn": "2026-12-10",
         "noteKo": "Linux Foundation 보도자료(AOUSD 발표) 기준."
-      }
+      },
+      "explanationEn": "The five founding members of the Alliance for OpenUSD announced in 2023 were Pixar, Adobe, Apple, Autodesk and NVIDIA. The group combines the original developer with major creative-tool and platform companies. Remember the five names: Pixar, Adobe, Apple, Autodesk, NVIDIA."
     },
     {
       "id": "Q-D4-045",
@@ -12636,28 +12736,32 @@
           "text": "NVIDIA's internal standards and legal department",
           "textKo": "NVIDIA 내부의 표준·법무 부서",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 주도 기업이 호스팅] AOUSD는 특정 회사 내부 조직이 아닙니다."
+          "explanationKo": "[오답 · 함정: 주도 기업이 호스팅] AOUSD는 특정 회사 내부 조직이 아닙니다.",
+          "explanationEn": "AOUSD was not established as an internal NVIDIA department."
         },
         {
           "id": "B",
           "text": "The Academy Software Foundation (ASWF), which hosts OpenEXR",
           "textKo": "OpenEXR을 호스팅하는 Academy Software Foundation(ASWF)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 같은 재단 계열 = 같은 조직] ASWF도 Linux Foundation 산하이지만, AOUSD를 호스팅하는 곳은 아닙니다."
+          "explanationKo": "[오답 · 함정: 같은 재단 계열 = 같은 조직] ASWF도 Linux Foundation 산하이지만, AOUSD를 호스팅하는 곳은 아닙니다.",
+          "explanationEn": "The Academy Software Foundation is a different organization and was not the chosen AOUSD host."
         },
         {
           "id": "C",
           "text": "ISO directly, as a technical sub-committee for 3D data",
           "textKo": "ISO 직속의 3D 데이터 기술 소위원회",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 표준 = ISO] AOUSD는 ISO 소위원회가 아닙니다. Linux Foundation 계열의 JDF 산하 프로젝트로 운영됩니다."
+          "explanationKo": "[오답 · 함정: 표준 = ISO] AOUSD는 ISO 소위원회가 아닙니다. Linux Foundation 계열의 JDF 산하 프로젝트로 운영됩니다.",
+          "explanationEn": "AOUSD was established under JDF rather than directly as an ISO technical subcommittee."
         },
         {
           "id": "D",
           "text": "The Joint Development Foundation, part of the Linux Foundation",
           "textKo": "Linux Foundation 산하 Joint Development Foundation",
           "correct": true,
-          "explanationKo": "[정답] AOUSD는 Linux Foundation 계열의 Joint Development Foundation(JDF) 산하 프로젝트입니다."
+          "explanationKo": "[정답] AOUSD는 Linux Foundation 계열의 Joint Development Foundation(JDF) 산하 프로젝트입니다.",
+          "explanationEn": "The Joint Development Foundation, part of the Linux Foundation ecosystem, was chosen to host the alliance."
         }
       ],
       "answer": "D",
@@ -12679,7 +12783,8 @@
         ],
         "reviewedOn": "2026-12-10",
         "noteKo": "Linux Foundation 보도자료 기준(JDF가 호스팅)."
-      }
+      },
+      "explanationEn": "AOUSD was established as a project hosted by the Joint Development Foundation, an organization associated with the Linux Foundation. This provides a collaborative standards-development structure rather than housing the project within one founding company. Remember: AOUSD is hosted by JDF."
     },
     {
       "id": "Q-D4-046",
@@ -12698,28 +12803,32 @@
           "text": "Ask AOUSD to certify the vendor's tool for your specific pipeline",
           "textKo": "AOUSD에 그 도구를 우리 파이프라인용으로 인증해 달라고 요청한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 단체가 인증해 준다] AOUSD는 개별 제품이나 파이프라인을 인증하지 않습니다."
+          "explanationKo": "[오답 · 함정: 단체가 인증해 준다] AOUSD는 개별 제품이나 파이프라인을 인증하지 않습니다.",
+          "explanationEn": "Alliance membership does not provide certification for a vendor's specific integration with your pipeline."
         },
         {
           "id": "B",
           "text": "Membership is not proof; still run product- and version-specific tests",
           "textKo": "회원 자격은 증거가 아니다. 제품·버전별 수용 테스트를 여전히 해야 한다",
           "correct": true,
-          "explanationKo": "[정답] 회원 여부는 표준화 참여일 뿐입니다. 우리에게 필요한 기능을 그 제품의 그 버전이 지원하는지는 직접 시험해야 합니다."
+          "explanationKo": "[정답] 회원 여부는 표준화 참여일 뿐입니다. 우리에게 필요한 기능을 그 제품의 그 버전이 지원하는지는 직접 시험해야 합니다.",
+          "explanationEn": "Product- and version-specific acceptance tests establish whether required capabilities are actually supported."
         },
         {
           "id": "C",
           "text": "Reject the vendor, since alliance members favor their own tools",
           "textKo": "동맹 회원사는 자사 도구에 편향되어 있으므로 거절한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 회원이면 불신] 회원 여부로 거절할 이유도 없습니다. 판단은 테스트 결과로 합니다."
+          "explanationKo": "[오답 · 함정: 회원이면 불신] 회원 여부로 거절할 이유도 없습니다. 판단은 테스트 결과로 합니다.",
+          "explanationEn": "Membership alone is not a reason to reject a vendor; evaluate evidence against your requirements."
         },
         {
           "id": "D",
           "text": "Accept it, since AOUSD membership guarantees full compatibility",
           "textKo": "받아들인다. AOUSD 회원이면 완전한 호환이 보장되기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 회원 = 보증] 회원 자격은 제품 호환성을 보장하지 않습니다. 필요한 기능은 그 제품·버전으로 직접 시험해야 합니다."
+          "explanationKo": "[오답 · 함정: 회원 = 보증] 회원 자격은 제품 호환성을 보장하지 않습니다. 필요한 기능은 그 제품·버전으로 직접 시험해야 합니다.",
+          "explanationEn": "AOUSD membership does not guarantee complete compatibility for a particular product or version."
         }
       ],
       "answer": "B",
@@ -12738,7 +12847,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "AOUSD membership indicates participation in the alliance, not proof that a specific product version satisfies every pipeline requirement. Evaluate the vendor tool using feature-specific import, export and round-trip acceptance tests, and document any limitations or support commitments. Remember: membership is not a compatibility guarantee."
     }
   ]
 }
