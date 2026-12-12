@@ -1,4 +1,4 @@
-# 연습 문제 확장분(700) 미리보기 (190문항)
+# 연습 문제 확장분(700) 미리보기 (242문항)
 
 > 자동 생성 문서입니다(`build_practice_700.py`). 직접 수정하지 마세요.
 
@@ -5527,7 +5527,1548 @@ customData는 사용자 정의 키-값 기록입니다. 'approved: true'를 적�
 
 </details>
 
-## D2 (0문항)
+## D2 (52문항)
+
+### Q-D2-079 · 2.1 · Beginner · 이해 · doc-verified
+
+A trainee asks what 'composition' produces in OpenUSD. Which answer is correct?
+
+> 교육생이 OpenUSD에서 '컴포지션'이 무엇을 만들어 내는지 묻습니다. 올바른 답은 무엇입니까?
+
+- **A.** A render image of the scene / 장면을 렌더링한 이미지
+  - [오답 · 함정: 렌더 결과] 렌더링은 Hydra와 렌더러의 일입니다. 컴포지션은 스테이지를 만듭니다.
+- **B.** A single flattened copy of every file / 모든 파일을 평탄화한 사본 하나
+  - [오답 · 함정: 평탄화] 컴포지션은 원본을 합쳐 보여 줄 뿐 사본 파일을 만드는 작업이 아닙니다.
+- **C.** A zip package of the layers / 레이어들을 묶은 zip 패키지
+  - [오답 · 함정: 패키지] 패키지는 .usdz 전달 형식입니다. 컴포지션의 결과가 아닙니다.
+- **D.** One stage from opinions across layers / 레이어들을 합친 하나의 스테이지 ✅
+  - [정답] 컴포지션은 여러 레이어에 흩어진 오피니언을 규칙에 따라 합쳐 하나의 스테이지를 만듭니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 컴포지션의 결과는 하나의 스테이지입니다.  
+  
+왜 그런가요?  
+컴포지션(composition)은 여러 레이어에 흩어진 오피니언을 규칙에 따라 합쳐 하나의 스테이지를 만듭니다. 합치는 방법 하나하나를 컴포지션 아크라고 부릅니다.  
+  
+기억 팁: 레고 원본은 그대로, 조립 결과는 하나.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 1단계 '컴포지션이란'
+
+</details>
+
+### Q-D2-080 · 2.1 · Beginner · 기억 · doc-verified
+
+What is the biggest advantage of composition named in the lesson?
+
+> 레슨에서 말하는 컴포지션의 가장 큰 장점은 무엇입니까?
+
+- **A.** Results change; sources stay intact / 원본을 고치지 않고 결과를 바꾼다 ✅
+  - [정답] 원본 파일을 고치지 않고(비파괴) 결과를 바꿀 수 있다는 것이 컴포지션의 가장 큰 장점입니다.
+- **B.** Making every file smaller on disk / 모든 파일을 디스크에서 더 작게 만든다
+  - [오답 · 함정: 용량 절감] 용량 절감은 포맷 선택과 관련됩니다. 컴포지션의 핵심 장점이 아닙니다.
+- **C.** Running physics inside the stage / 스테이지 안에서 물리를 실행한다
+  - [오답 · 함정: 실행] USD는 물리를 실행하지 않습니다. 컴포지션은 오피니언을 합칩니다.
+- **D.** Converting all layers to one format / 모든 레이어를 한 포맷으로 바꾼다
+  - [오답 · 함정: 포맷 통일] 포맷은 컴포지션과 관계없습니다. 서로 다른 포맷도 함께 합쳐집니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 가장 큰 장점은 비파괴 편집입니다.  
+  
+왜 그런가요?  
+컴포지션은 OpenUSD의 핵심 기능이며, 원본 파일을 고치지 않고(비파괴) 결과를 바꿀 수 있다는 것이 가장 큰 장점입니다.  
+  
+기억 팁: non-destructive = 원본 보존.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 1단계 '컴포지션이란'
+
+</details>
+
+### Q-D2-081 · 2.1 · Beginner · 이해 · doc-verified
+
+Layout, lighting, and animation teams each write opinions about the same scene paths in their own files. Which arc stacks those files?
+
+> 레이아웃, 조명, 애니메이션 팀이 같은 장면 경로에 대한 오피니언을 각자 파일에 씁니다. 이 파일들을 쌓는 아크는 무엇입니까?
+
+- **A.** Specializes / 스페셜라이즈
+  - [오답 · 함정: 기본값 제공] 스페셜라이즈는 덮어쓸 수 있는 기본값을 줍니다. 팀별 분업용이 아닙니다.
+- **B.** Payload / 페이로드
+  - [오답 · 함정: 로드 제어] 페이로드는 무거운 내용을 필요할 때만 불러오는 아크입니다. 팀별 레이어를 쌓지 않습니다.
+- **C.** Variant set / 배리언트 세트
+  - [오답 · 함정: 대안 선택] 배리언트 세트는 대안 중 하나를 고릅니다. 여러 팀의 레이어를 함께 쌓지 않습니다.
+- **D.** Sublayer / 서브레이어 ✅
+  - [정답] 서브레이어는 여러 레이어를 겹쳐 쌓으며, 부서별 작업을 나누는 데 적합합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 팀별 레이어 쌓기는 서브레이어입니다.  
+  
+왜 그런가요?  
+서브레이어(Sublayer)는 여러 레이어를 '겹쳐 쌓습니다'. 각 레이어가 같은 경로에 대한 오피니언을 제공하고 위에 있는 레이어가 더 강하며, 부서별 작업을 나누는 데 적합합니다.  
+  
+기억 팁: 서브레이어 = 투명 필름 겹치기.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 2단계 '서브레이어: 겹쳐 쌓기'
+
+</details>
+
+### Q-D2-082 · 2.1 · Beginner · 적용 · doc-verified
+
+A factory cell needs the same conveyor asset at /Line/Conv_A and /Line/Conv_B. Which arc places it at both paths?
+
+> 공장 셀에 같은 컨베이어 에셋이 /Line/Conv_A와 /Line/Conv_B에 필요합니다. 두 경로에 배치하는 아크는 무엇입니까?
+
+- **A.** Sublayer / 서브레이어
+  - [오답 · 함정: 서브레이어 배치] 서브레이어는 같은 경로에 오피니언을 겹칠 뿐, 한 에셋을 두 경로에 놓지 못합니다.
+- **B.** Reference / 레퍼런스 ✅
+  - [정답] 레퍼런스는 다른 파일의 프림을 지정한 위치로 가져오므로 같은 에셋을 여러 위치에 둘 수 있습니다.
+- **C.** Inherits / 인헤릿
+  - [오답 · 함정: 전파] 인헤릿은 클래스의 오피니언을 전파합니다. 에셋을 가져와 배치하지 않습니다.
+- **D.** Relocates / 리로케이트
+  - [오답 · 함정: 경로 이동] 리로케이트는 합성된 프림을 다른 경로로 옮겨 보이게 합니다. 복제 배치가 아닙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 여러 위치 배치는 레퍼런스입니다.  
+  
+왜 그런가요?  
+레퍼런스(Reference)는 다른 파일(또는 같은 파일)의 프림을 지정한 위치로 가져옵니다. 같은 에셋을 /Cell/Robot_01, /Cell/Robot_02 처럼 여러 위치에 배치할 수 있습니다.  
+  
+기억 팁: 레퍼런스 = 같은 부품을 여러 자리에.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 3단계 '레퍼런스와 페이로드: 가져오기'
+
+</details>
+
+### Q-D2-083 · 2.1 · Beginner · 기억 · doc-verified
+
+How does a payload differ from a reference?
+
+> 페이로드는 레퍼런스와 어떻게 다릅니까?
+
+- **A.** It can be loaded or unloaded / 로드/언로드를 제어할 수 있다 ✅
+  - [정답] 페이로드는 레퍼런스와 비슷하지만 로드/언로드를 제어할 수 있어, 무거운 지오메트리를 필요할 때만 불러옵니다.
+- **B.** It always loads before references / 항상 레퍼런스보다 먼저 로드된다
+  - [오답 · 함정: 로드 순서] 순서가 아니라 로드 여부를 제어할 수 있다는 점이 차이입니다.
+- **C.** It can only point to .usdz files / .usdz 파일만 가리킬 수 있다
+  - [오답 · 함정: 포맷 제한] 페이로드는 포맷 제한이 없습니다. 정답의 근거: 페이로드 = 로드 제어가 되는 레퍼런스입니다.
+- **D.** It copies data into the root layer / 데이터를 루트 레이어로 복사한다
+  - [오답 · 함정: 복사] 페이로드도 원본을 복사하지 않고 합성합니다. 정답의 근거: 페이로드 = 로드 제어가 되는 레퍼런스입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 페이로드 = 로드 제어가 되는 레퍼런스입니다.  
+  
+왜 그런가요?  
+페이로드(Payload)는 레퍼런스와 비슷하지만 '로드/언로드'를 제어할 수 있어, 무거운 지오메트리를 필요할 때만 불러오는 데 씁니다.  
+  
+기억 팁: 페이로드 = 필요할 때 꺼내는 상자.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 3단계 '레퍼런스와 페이로드: 가져오기'
+
+</details>
+
+### Q-D2-084 · 2.1 · Intermediate · 이해 · doc-verified
+
+What does the Relocates arc do?
+
+> 리로케이트(Relocates) 아크는 무엇을 합니까?
+
+- **A.** Reloads a layer from disk / 레이어를 디스크에서 다시 읽는다
+  - [오답 · 함정: 다시 읽기] 다시 읽기(reload)와는 관계없습니다. 정답의 근거: 리로케이트는 프림 경로를 옮겨 보이게 합니다.
+- **B.** Moves the source file on disk / 디스크의 원본 파일을 옮긴다
+  - [오답 · 함정: 파일 이동] 리로케이트를 파일 이동 기능으로 오해하는 것은 흔한 실수입니다.
+- **C.** Renames the layer's identifier / 레이어 식별자 이름을 바꾼다
+  - [오답 · 함정: 이름 변경] 레이어 이름이 아니라 합성된 프림의 경로를 다룹니다.
+- **D.** Shows a composed prim elsewhere / 프림을 다른 경로에 보이게 함 ✅
+  - [정답] 리로케이트는 컴포지션된 프림의 경로를 다른 위치로 옮겨 보이게 합니다. 최신 USD에서 강도 순서에 추가되었습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 리로케이트는 프림 경로를 옮겨 보이게 합니다.  
+  
+왜 그런가요?  
+리로케이트(Relocates)는 컴포지션된 프림의 경로를 다른 위치로 옮겨 보이게 합니다(최신 USD에서 강도 순서에 추가됨). 파일을 옮기는 기능이 아닙니다.  
+  
+기억 팁: relocate = 장면 안 주소 이전.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 5단계 '인헤릿·스페셜라이즈·리로케이트'
+
+</details>
+
+### Q-D2-085 · 2.1 · Intermediate · 적용 · doc-verified
+
+In a .usda file, how should a prim reference the defaultPrim of robot.usda in the same folder?
+
+> .usda 파일에서 같은 폴더의 robot.usda의 defaultPrim을 프림이 레퍼런스하려면 어떻게 적어야 합니까?
+
+- **A.** subLayers = [@./robot.usda@] on the prim / 프림에 subLayers = [@./robot.usda@]
+  - [오답 · 함정: 서브레이어] 프림 전체를 subLayers로 넣는 것은 레퍼런스가 아닙니다.
+- **B.** string references = "./robot.usda"
+  - [오답 · 함정: 문자열 어트리뷰트] 레퍼런스는 문자열 어트리뷰트로 적지 않습니다.
+- **C.** rel references = </robot.usda>
+  - [오답 · 함정: 릴레이션십] 레퍼런스는 rel로 적지 않습니다. 메타데이터입니다.
+- **D.** prepend references = @./robot.usda@ ✅
+  - [정답] 메타데이터 괄호 안에 @...@로 파일 경로를 적고, 프림 경로를 생략하면 defaultPrim을 가져옵니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 레퍼런스는 메타데이터에 @경로@로 적습니다.  
+  
+왜 그런가요?  
+텍스트 파일(.usda)에서는 프림의 메타데이터 괄호 안에 prepend references = @./robot.usda@ 처럼 적습니다. 프림 경로를 붙이지 않으면 그 파일의 defaultPrim을 가져옵니다.  
+  
+기억 팁: @ 사이 = 파일 경로.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 6단계 'USDA에서 레퍼런스를 적는 법'
+
+</details>
+
+### Q-D2-086 · 2.1 · Intermediate · 적용 · doc-verified
+
+A layer has a /Library/Bolt prim. Another prim in the same file must reference it. How is that written?
+
+> 레이어에 /Library/Bolt 프림이 있습니다. 같은 파일의 다른 프림이 이를 레퍼런스해야 합니다. 어떻게 적습니까?
+
+- **A.** rel bolt = </Library/Bolt>
+  - [오답 · 함정: 릴레이션십] rel은 대상을 가리킬 뿐 프림 내용을 합성하지 않습니다.
+- **B.** references = @/Library/Bolt@
+  - [오답 · 함정: 프림을 파일로] @...@ 사이는 파일 경로 자리입니다. 프림 경로를 넣지 않습니다.
+- **C.** references = </Library/Bolt> ✅
+  - [정답] 같은 파일 안의 프림을 가져올 때는 파일 경로 없이 프림 경로만 씁니다.
+- **D.** string ref = "/Library/Bolt"
+  - [오답 · 함정: 문자열] 문자열 어트리뷰트는 컴포지션에 쓰이지 않습니다. 정답의 근거: 같은 파일 레퍼런스는 </프림 경로>만 씁니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 같은 파일 레퍼런스는 </프림 경로>만 씁니다.  
+  
+왜 그런가요?  
+같은 파일 안의 프림을 가져올 때는 파일 경로 없이 </Library/Bolt>만 씁니다. 레퍼런스는 문자열 어트리뷰트나 rel(릴레이션십)로 적는 것이 아닙니다.  
+  
+기억 팁: 같은 집이면 주소에 동네 이름 생략.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 6단계 'USDA에서 레퍼런스를 적는 법'
+
+</details>
+
+### Q-D2-087 · 2.1 · Intermediate · 분석 · doc-verified
+
+A lead insists every requirement in a project must be solved with exactly one arc type. What is wrong with this view?
+
+> 리드가 프로젝트의 모든 요구사항을 아크 종류 하나로만 풀어야 한다고 고집합니다. 이 관점의 문제는 무엇입니까?
+
+- **A.** Arcs can be combined together / 아크는 함께 조합해 쓸 수 있다 ✅
+  - [정답] 레퍼런스한 에셋 안에 페이로드와 배리언트 세트가 들어 있을 수 있듯, 아크는 조합해서 씁니다.
+- **B.** Only sublayers are allowed per stage / 스테이지마다 서브레이어만 허용된다
+  - [오답 · 함정: 서브레이어 만능] 모든 문제를 서브레이어로 풀려는 것도 흔한 실수입니다.
+- **C.** Each file may hold only one arc / 파일마다 아크를 하나만 담을 수 있다
+  - [오답 · 함정: 파일 제한] 한 파일 안에 여러 아크를 함께 쓸 수 있습니다. 정답의 근거: 아크는 조합할 수 있습니다.
+- **D.** Nothing; mixing arcs causes errors / 문제없다. 아크를 섞으면 오류가 난다
+  - [오답 · 함정: 혼합 오류] 아크를 섞어도 오류가 아닙니다. 정해진 강도 규칙으로 합쳐집니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 아크는 조합할 수 있습니다.  
+  
+왜 그런가요?  
+이 메커니즘들은 함께 쓸 수 있습니다. 예를 들어 레퍼런스한 로봇 에셋 내부에 페이로드(무거운 메시)와 배리언트 세트(그리퍼 종류)가 들어 있을 수 있습니다.  
+  
+기억 팁: 레고도 쌓기와 끼우기를 함께 쓴다.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 7단계 '아크는 조합해서 쓴다'
+
+</details>
+
+### Q-D2-088 · 2.1 · Intermediate · 이해 · doc-verified
+
+A gripper asset offers 'suction' and 'twoFinger' options that users switch between. Which arc provides this?
+
+> 그리퍼 에셋이 사용자가 바꿔 고를 수 있는 'suction'과 'twoFinger' 옵션을 제공합니다. 이것을 제공하는 아크는 무엇입니까?
+
+- **A.** Payload arc / 페이로드 아크
+  - [오답 · 함정: 로드 = 선택] 페이로드는 로드 여부를 제어합니다. 대안 중 하나를 고르지 않습니다.
+- **B.** Variant set / 배리언트 세트 ✅
+  - [정답] 배리언트 세트는 이름 붙은 대안 중 하나를 선택하게 하며, 선택만 바꾸면 같은 에셋이 다른 모습이 됩니다.
+- **C.** Sublayer stack / 서브레이어 스택
+  - [오답 · 함정: 겹치기 = 선택] 서브레이어는 레이어를 모두 겹칩니다. 하나만 고르지 않습니다.
+- **D.** Inherits arc / 인헤릿 아크
+  - [오답 · 함정: 전파 = 선택] 인헤릿은 클래스 오피니언을 전파합니다. 대안 선택 장치가 아닙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 대안 중 고르기는 배리언트 세트입니다.  
+  
+왜 그런가요?  
+배리언트 세트(Variant Set)는 이름 붙은 대안(예: gripper = suction / twoFinger) 중 하나를 선택합니다.  
+  
+기억 팁: 배리언트 = 메뉴판에서 하나.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 4단계 '배리언트 세트: 대안 중 고르기'
+
+</details>
+
+### Q-D2-089 · 2.1 · Intermediate · 적용 · doc-verified
+
+Thirty robot prims must all receive a safety-yellow color from one edit, with each robot still able to override it. Which arc fits the 'one edit, many prims' part?
+
+> 로봇 프림 30개가 모두 한 번의 수정으로 안전 노란색을 받아야 하고, 각 로봇은 여전히 덮어쓸 수 있어야 합니다. '한 번 수정, 여러 프림' 부분에 맞는 아크는 무엇입니까?
+
+- **A.** A variant named yellow / yellow라는 배리언트
+  - [오답 · 함정: 배리언트] 배리언트는 각 프림에서 선택해야 해 '한 번 수정'이 되지 않습니다.
+- **B.** Thirty separate sublayers / 서브레이어 30개
+  - [오답 · 함정: 레이어마다] 레이어를 30개 만들면 한 번에 수정하는 효과가 사라집니다.
+- **C.** A payload per robot / 로봇마다 페이로드
+  - [오답 · 함정: 로드 제어] 페이로드는 로드 제어용입니다. 색 전파와 관계없습니다.
+- **D.** Inherits from a class prim / 클래스 프림에서 인헤릿 ✅
+  - [정답] 인헤릿은 클래스 역할의 프림에 작성한 오피니언을 여러 프림에 한꺼번에 전파합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 한 번에 여러 프림에 전파는 인헤릿입니다.  
+  
+왜 그런가요?  
+인헤릿(Inherits)과 스페셜라이즈(Specializes)는 클래스 역할의 프림에 작성한 오피니언을 여러 프림에 한꺼번에 전파합니다.  
+  
+기억 팁: 클래스 한 곳 = 전체 방송.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 5단계 '인헤릿·스페셜라이즈·리로케이트'
+
+</details>
+
+### Q-D2-090 · 2.1 · Advanced · 분석 · 심화 · code-verified
+
+A layout script places one robot asset at two cells using references. What does this code print?
+
+> 레이아웃 스크립트가 레퍼런스로 로봇 에셋 하나를 두 셀에 배치합니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+arm_layer = Sdf.Layer.CreateAnonymous()
+arm_stage = Usd.Stage.Open(arm_layer)
+arm_stage.DefinePrim("/Arm").CreateAttribute("axes", Sdf.ValueTypeNames.Int).Set(6)
+arm_stage.SetDefaultPrim(arm_stage.GetPrimAtPath("/Arm"))
+plant = Usd.Stage.CreateInMemory()
+for cell in ["/Plant/CellA/Robot", "/Plant/CellB/Robot"]:
+    plant.DefinePrim(cell).GetReferences().AddReference(arm_layer.identifier)
+print(*[plant.GetAttributeAtPath(c + ".axes").Get() for c in ["/Plant/CellA/Robot", "/Plant/CellB/Robot"]])
+```
+
+- **A.** None None
+  - [오답 · 함정: 경로 불일치] 프림 경로 없이 레퍼런스했으므로 defaultPrim /Arm이 두 셀에 합성됩니다.
+- **B.** 6 None
+  - [오답 · 함정: 한 번만 배치] 레퍼런스는 여러 위치에 반복해서 쓸 수 있습니다. 두 번째 셀도 값을 가집니다.
+- **C.** 6 6 ✅
+  - [정답] 레퍼런스는 같은 에셋을 지정한 여러 위치로 가져오므로 두 셀 모두 원본의 axes 값 6을 보여 줍니다.
+- **D.** 12 12
+  - [오답 · 함정: 값 누적] 같은 에셋을 두 번 배치해도 값이 더해지지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 레퍼런스로 같은 에셋을 여러 곳에 둡니다.  
+  
+왜 그런가요?  
+레퍼런스는 다른 파일의 프림을 지정한 위치로 가져옵니다. 같은 로봇 에셋을 /Cell/Robot_01, /Cell/Robot_02 처럼 여러 위치에 배치할 수 있습니다.  
+  
+기억 팁: 부품 하나, 자리 둘.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 3단계 '레퍼런스와 페이로드: 가져오기', 6단계 'USDA에서 레퍼런스를 적는 법'
+
+</details>
+
+### Q-D2-091 · 2.1 · Advanced · 분석 · doc-verified
+
+A pipeline wants a robot asset that: is placed in many cells, lets users pick the gripper, and loads its dense mesh only on demand. Which statement about arcs is most accurate?
+
+> 파이프라인이 다음 로봇 에셋을 원합니다. 여러 셀에 배치되고, 사용자가 그리퍼를 고르며, 촘촘한 메시는 필요할 때만 로드됩니다. 아크에 대한 가장 정확한 설명은 무엇입니까?
+
+- **A.** Combine reference, variant, payload / 레퍼런스·배리언트·페이로드 조합 ✅
+  - [정답] 세 요구사항마다 맞는 아크가 다르며, 레퍼런스한 에셋 안에 배리언트 세트와 페이로드를 함께 둘 수 있습니다.
+- **B.** One sublayer stack handles all three / 서브레이어 스택 하나로 셋 다 해결
+  - [오답 · 함정: 서브레이어 만능] 서브레이어는 여러 위치 배치, 대안 선택, 로드 제어를 제공하지 않습니다.
+- **C.** Pick only one arc; they cannot mix / 아크 하나만 고른다. 섞을 수 없다
+  - [오답 · 함정: 단일 아크] 아크는 조합할 수 있습니다. 하나만 고를 필요가 없습니다.
+- **D.** Three copies of the file per gripper / 그리퍼마다 파일 복사본 세 개
+  - [오답 · 함정: 파일 복사] 대안마다 파일을 복사하면 관리가 어렵습니다. 배리언트 세트가 알맞습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 요구사항마다 아크를 골라 조합합니다.  
+  
+왜 그런가요?  
+이 메커니즘들은 함께 쓸 수 있습니다. 레퍼런스한 로봇 에셋 내부에 페이로드(무거운 메시)와 배리언트 세트(그리퍼 종류)가 들어 있을 수 있으며, 시험에서는 요구사항에 맞는 메커니즘을 고르는 능력이 중요합니다.  
+  
+기억 팁: 배치·선택·로드 = 세 공구.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 3단계 '레퍼런스와 페이로드: 가져오기', 7단계 '아크는 조합해서 쓴다'
+
+</details>
+
+### Q-D2-092 · 2.1 · Beginner · 기억 · doc-verified
+
+Which item is NOT a composition arc?
+
+> 다음 중 컴포지션 아크가 아닌 것은 무엇입니까?
+
+- **A.** Relocates / 리로케이트
+  - [오답 · 함정: 아크 맞음] 리로케이트도 최신 USD 강도 순서에 추가된 컴포지션 아크입니다.
+- **B.** Specializes / 스페셜라이즈
+  - [오답 · 함정: 아크 맞음] 스페셜라이즈는 컴포지션 아크입니다. 덮어쓸 수 있는 기본값을 제공합니다.
+- **C.** Payload / 페이로드
+  - [오답 · 함정: 아크 맞음] 페이로드는 로드 제어가 가능한 레퍼런스로, 컴포지션 아크입니다.
+- **D.** Flatten / 평탄화 ✅
+  - [정답] 컴포지션 아크는 서브레이어, 레퍼런스, 페이로드, 배리언트, 인헤릿, 스페셜라이즈, 리로케이트입니다. 평탄화는 결과를 한 레이어로 굽는 작업입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 평탄화는 아크가 아닙니다.  
+  
+왜 그런가요?  
+Composition arc는 다른 소스의 오피니언을 가져오는 연결(sublayer, reference, payload, variant, inherit, specialize, relocate)입니다.  
+  
+기억 팁: 아크 = 연결 방법, 평탄화 = 굽기.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 핵심 용어
+
+</details>
+
+### Q-D2-093 · 2.1 · Beginner · 이해 · doc-verified
+
+In a sublayer stack, which layer's opinion wins when two layers set the same attribute?
+
+> 서브레이어 스택에서 두 레이어가 같은 어트리뷰트를 정하면 어느 레이어의 오피니언이 이깁니까?
+
+- **A.** The larger file on disk / 디스크에서 더 큰 파일
+  - [오답 · 함정: 파일 크기] 파일 크기는 강도와 관계없습니다. 정답의 근거: 서브레이어는 위쪽이 더 강합니다.
+- **B.** The layer saved most recently / 가장 최근에 저장된 레이어
+  - [오답 · 함정: 저장 시각] 저장 시각은 강도와 관계없습니다. 스택 위치가 정합니다.
+- **C.** The higher (stronger) layer / 더 위쪽 레이어 ✅
+  - [정답] 서브레이어는 레이어를 겹쳐 쌓으며 위에 있는 레이어가 더 강합니다. 서브레이어는 위쪽이 더 강합니다.
+- **D.** The values are averaged / 값을 평균 낸다
+  - [오답 · 함정: 평균] 오피니언은 평균 내지 않습니다. 더 강한 하나가 이깁니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 서브레이어는 위쪽이 더 강합니다.  
+  
+왜 그런가요?  
+서브레이어(Sublayer)는 여러 레이어를 '겹쳐 쌓습니다'. 각 레이어가 같은 경로에 대한 오피니언을 제공하고, 위에 있는 레이어가 더 강합니다.  
+  
+기억 팁: 위에 덮은 필름이 보인다.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 2단계 '서브레이어: 겹쳐 쌓기'
+
+</details>
+
+### Q-D2-094 · 2.1 · Beginner · 기억 · doc-verified
+
+In exam English, what does 'composition arc' mean?
+
+> 시험 영어에서 'composition arc'는 무엇을 뜻합니까?
+
+- **A.** A camera's field of view / 카메라 화각
+  - [오답 · 함정: 카메라] 카메라 속성과 관계없습니다. 정답의 근거: composition arc = 합치는 방법입니다.
+- **B.** A curved animation path / 곡선 애니메이션 경로
+  - [오답 · 함정: 일상 의미] arc의 일상 뜻(호, 곡선)과 혼동한 것입니다. 정답의 근거: composition arc = 합치는 방법입니다.
+- **C.** A way to combine layers, prims / 레이어·프림 합치는 방법 ✅
+  - [정답] composition arc는 레이어와 프림을 합치는 방법, 즉 다른 소스의 오피니언을 가져오는 연결입니다.
+- **D.** A list of saved file versions / 저장된 파일 버전 목록
+  - [오답 · 함정: 버전] 버전 기록과 관계없습니다. 정답의 근거: composition arc = 합치는 방법입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. composition arc = 합치는 방법입니다.  
+  
+왜 그런가요?  
+composition arc는 컴포지션 아크(레이어와 프림을 합치는 방법)입니다. 합치는 방법 하나하나를 컴포지션 아크라고 부릅니다.  
+  
+기억 팁: arc = 연결 다리.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 1단계 '컴포지션이란'
+
+</details>
+
+### Q-D2-095 · 2.1 · Beginner · 이해 · doc-verified
+
+A shot's .usda says prepend references = @./crate.usda@ with no prim path after it. Which prim from crate.usda is brought in?
+
+> 샷의 .usda에 뒤에 프림 경로 없이 prepend references = @./crate.usda@라고 적혀 있습니다. crate.usda의 어떤 프림을 가져옵니까?
+
+- **A.** Every root prim in the file / 파일의 모든 루트 프림
+  - [오답 · 함정: 전부] 레퍼런스는 프림 하나를 가져옵니다. 경로가 없으면 defaultPrim입니다.
+- **B.** Its defaultPrim / 파일의 defaultPrim ✅
+  - [정답] 프림 경로를 붙이지 않으면 그 파일의 defaultPrim을 가져옵니다.
+- **C.** The first prim written in the file / 파일에 처음 적힌 프림
+  - [오답 · 함정: 첫 프림] 작성 순서가 아니라 defaultPrim 메타데이터가 정합니다.
+- **D.** A prim named Crate, by name match / 이름이 같은 Crate 프림
+  - [오답 · 함정: 이름 일치] 파일 이름과 프림 이름을 맞춰 고르지 않습니다. 정답의 근거: 경로 없는 레퍼런스는 defaultPrim입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 경로 없는 레퍼런스는 defaultPrim입니다.  
+  
+왜 그런가요?  
+@...@ 사이가 파일 경로이고, 뒤에 </Robot> 같은 프림 경로를 붙이지 않으면 그 파일의 defaultPrim을 가져옵니다.  
+  
+기억 팁: 주소만 주면 대표 출입문으로.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 6단계 'USDA에서 레퍼런스를 적는 법'
+
+</details>
+
+### Q-D2-096 · 2.1 · Beginner · 적용 · doc-verified
+
+A heavy scanned building should not load until a reviewer asks for it. Which arc should bring it into the scene?
+
+> 무거운 스캔 건물은 리뷰어가 요청할 때까지 로드되지 않아야 합니다. 어떤 아크로 장면에 가져와야 합니까?
+
+- **A.** Variant / 배리언트
+  - [오답 · 함정: 대안] 배리언트는 대안 선택입니다. 로드 여부 제어가 목적이 아닙니다.
+- **B.** Inherits / 인헤릿
+  - [오답 · 함정: 전파] 인헤릿은 클래스 오피니언 전파용입니다. 로드 제어가 없습니다.
+- **C.** Sublayer / 서브레이어
+  - [오답 · 함정: 레이어 쌓기] 서브레이어는 스택에 넣는 순간 함께 합성됩니다. 로드를 미룰 수 없습니다.
+- **D.** Payload / 페이로드 ✅
+  - [정답] 페이로드는 로드/언로드를 제어할 수 있어 무거운 지오메트리를 필요할 때만 불러옵니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 필요할 때만 로드는 페이로드입니다.  
+  
+왜 그런가요?  
+페이로드(Payload)는 레퍼런스와 비슷하지만 '로드/언로드'를 제어할 수 있어, 무거운 지오메트리를 필요할 때만 불러오는 데 씁니다.  
+  
+기억 팁: 무거우면 페이로드.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 3단계 '레퍼런스와 페이로드: 가져오기'
+
+</details>
+
+### Q-D2-097 · 2.1 · Intermediate · 적용 · doc-verified
+
+A vendor's robot file is read-only, but the shot needs the robot painted blue. How does composition allow this?
+
+> 공급사 로봇 파일은 읽기 전용인데 샷에서는 로봇을 파란색으로 칠해야 합니다. 컴포지션은 이것을 어떻게 가능하게 합니까?
+
+- **A.** A stronger layer overrides the color / 더 강한 레이어가 색을 덮어쓴다 ✅
+  - [정답] 원본을 고치지 않고 더 강한 오피니언으로 결과를 바꾸는 비파괴 편집이 컴포지션의 장점입니다.
+- **B.** Edit the vendor file in place / 공급사 파일을 직접 고친다
+  - [오답 · 함정: 원본 수정] 원본 파일은 읽기 전용이며, 컴포지션은 원본을 고치지 않고 결과를 바꿉니다.
+- **C.** Convert the vendor file to .usdc / 공급사 파일을 .usdc로 바꾼다
+  - [오답 · 함정: 포맷 변환] 포맷 변환은 색을 바꾸지 않습니다. 정답의 근거: 비파괴 편집은 더 강한 오피니언으로 합니다.
+- **D.** Copy the file and repaint the copy / 파일을 복사해 사본을 칠한다
+  - [오답 · 함정: 복사본] 복사본은 원본 업데이트를 받지 못합니다. 비파괴 편집이 아닙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 비파괴 편집은 더 강한 오피니언으로 합니다.  
+  
+왜 그런가요?  
+원본 파일을 고치지 않고(비파괴) 결과를 바꿀 수 있다는 것이 가장 큰 장점입니다. Non-destructive editing은 원본을 수정하지 않고 더 강한 오피니언으로 결과를 바꾸는 방식입니다.  
+  
+기억 팁: 원본 위에 투명 필름.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 1단계 '컴포지션이란', 핵심 용어
+
+</details>
+
+### Q-D2-098 · 2.1 · Intermediate · 분석 · doc-verified
+
+A colleague says: 'Relocates will move robot.usd into the archive folder.' What is the correct correction?
+
+> 동료가 '리로케이트가 robot.usd를 보관 폴더로 옮겨 줄 것'이라고 말합니다. 올바른 정정은 무엇입니까?
+
+- **A.** Use a payload to move the file / 파일을 옮기려면 페이로드를 쓴다
+  - [오답 · 함정: 페이로드] 페이로드는 로드 제어용입니다. 파일을 옮기지 않습니다.
+- **B.** It works but only for .usda files / 되지만 .usda 파일만 가능하다
+  - [오답 · 함정: 포맷 조건] 포맷과 관계없이 리로케이트는 파일을 옮기지 않습니다.
+- **C.** It moves prim paths, not files / 파일이 아니라 프림 경로를 옮긴다 ✅
+  - [정답] 리로케이트는 컴포지션된 프림의 경로를 다른 위치로 옮겨 보이게 합니다. 파일 이동 기능이 아닙니다.
+- **D.** Relocates deletes the original file / 리로케이트는 원본 파일을 지운다
+  - [오답 · 함정: 삭제] 리로케이트는 파일을 지우지도 옮기지도 않습니다. 정답의 근거: 리로케이트는 프림 경로를 다루는 아크입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 리로케이트는 프림 경로를 다루는 아크입니다.  
+  
+왜 그런가요?  
+리로케이트(Relocates)는 컴포지션된 프림의 경로를 다른 위치로 옮겨 보이게 합니다. 리로케이트를 파일 이동 기능으로 오해하는 것은 흔한 실수입니다.  
+  
+기억 팁: 장면 속 주소 변경, 디스크는 그대로.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 5단계 '인헤릿·스페셜라이즈·리로케이트'
+
+</details>
+
+### Q-D2-099 · 2.1 · Intermediate · 분석 · doc-verified
+
+A team puts the whole robot asset into the shot's subLayers to place it at /Cell/Robot_02. The robot appears at its original root path instead. Why?
+
+> 팀이 /Cell/Robot_02에 배치하려고 로봇 에셋 전체를 샷의 subLayers에 넣었습니다. 로봇이 대신 원래 루트 경로에 나타납니다. 이유는 무엇입니까?
+
+- **A.** The asset must be a payload first / 에셋이 먼저 페이로드여야 한다
+  - [오답 · 함정: 페이로드] 로드 제어와 경로 배치는 별개입니다. 핵심은 레퍼런스입니다.
+- **B.** Sublayers keep paths; use references / 서브레이어는 경로 유지. 레퍼런스를 쓴다 ✅
+  - [정답] 서브레이어는 같은 경로에 오피니언을 겹칠 뿐입니다. 지정한 위치로 가져오려면 레퍼런스를 씁니다.
+- **C.** subLayers only accept .usdc / subLayers는 .usdc만 받는다
+  - [오답 · 함정: 포맷] 포맷은 경로 배치와 관계없습니다. 정답의 근거: 다른 경로로 가져오려면 레퍼런스입니다.
+- **D.** The asset needs a variant set / 에셋에 배리언트 세트가 필요하다
+  - [오답 · 함정: 배리언트] 대안 선택은 배치 위치를 바꾸지 않습니다. 정답의 근거: 다른 경로로 가져오려면 레퍼런스입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 다른 경로로 가져오려면 레퍼런스입니다.  
+  
+왜 그런가요?  
+서브레이어는 같은 경로에 대한 오피니언을 겹칩니다. 레퍼런스는 다른 파일의 프림을 지정한 위치로 가져오며, 프림 전체를 subLayers로 넣는 것은 레퍼런스가 아닙니다.  
+  
+기억 팁: 겹치기는 제자리, 가져오기는 새 자리.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 3단계 '레퍼런스와 페이로드: 가져오기', 6단계 'USDA에서 레퍼런스를 적는 법'
+
+</details>
+
+### Q-D2-100 · 2.1 · Intermediate · 이해 · doc-verified
+
+Which pairing of arc and its job is correct?
+
+> 아크와 그 역할을 올바르게 짝지은 것은 무엇입니까?
+
+- **A.** Payload: load on demand / 페이로드: 필요할 때 로드 ✅
+  - [정답] 페이로드는 로드/언로드를 제어해 필요할 때만 무거운 내용을 불러옵니다. 페이로드는 필요할 때 로드입니다.
+- **B.** Sublayer: place at many paths / 서브레이어: 여러 경로에 배치
+  - [오답 · 함정: 배치] 여러 경로 배치는 레퍼런스입니다. 서브레이어는 같은 경로를 겹칩니다.
+- **C.** Variant: broadcast to all prims / 배리언트: 모든 프림에 전파
+  - [오답 · 함정: 전파] 일괄 전파는 인헤릿입니다. 배리언트는 대안 선택입니다. 정답의 근거: 페이로드는 필요할 때 로드입니다.
+- **D.** Reference: pick one alternative / 레퍼런스: 대안 하나 선택
+  - [오답 · 함정: 선택] 대안 선택은 배리언트 세트입니다. 레퍼런스는 가져오기입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 페이로드는 필요할 때 로드입니다.  
+  
+왜 그런가요?  
+서브레이어는 겹쳐 쌓기, 레퍼런스는 가져오기, 페이로드는 필요할 때만 로드, 배리언트 세트는 대안 중 고르기, 인헤릿은 한꺼번에 전파입니다.  
+  
+기억 팁: 쌓기·가져오기·꺼내기·고르기·전파.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 3단계 '레퍼런스와 페이로드: 가져오기', 4단계 '배리언트 세트: 대안 중 고르기', 5단계 '인헤릿·스페셜라이즈·리로케이트'
+
+</details>
+
+### Q-D2-101 · 2.1 · Intermediate · 적용 · doc-verified
+
+An asset library file defines /Library/Screw once. Several prims in the same file need that screw. What is the cleanest approach?
+
+> 에셋 라이브러리 파일이 /Library/Screw를 한 번 정의합니다. 같은 파일의 여러 프림이 그 나사를 필요로 합니다. 가장 깔끔한 방법은 무엇입니까?
+
+- **A.** Sublayer the file into itself / 파일을 자기 자신에 서브레이어한다
+  - [오답 · 함정: 자기 서브레이어] 자기 자신을 서브레이어하는 것은 배치 방법이 아닙니다.
+- **B.** Copy the screw prim into each place / 나사 프림을 자리마다 복사한다
+  - [오답 · 함정: 복사] 복사하면 수정할 때 모든 사본을 고쳐야 합니다. 정답의 근거: 같은 파일 안 재사용은 내부 레퍼런스입니다.
+- **C.** Reference </Library/Screw> internally / </Library/Screw> 레퍼런스 ✅
+  - [정답] 레퍼런스는 같은 파일의 프림도 가져올 수 있으며, 이때는 파일 경로 없이 프림 경로만 씁니다.
+- **D.** Point a rel at the screw from each / 각 프림에서 rel로 나사를 가리킨다
+  - [오답 · 함정: 릴레이션십] rel은 가리키기만 하고 내용을 합성하지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 같은 파일 안 재사용은 내부 레퍼런스입니다.  
+  
+왜 그런가요?  
+레퍼런스는 다른 파일(또는 같은 파일)의 프림을 지정한 위치로 가져옵니다. 같은 파일 안의 프림을 가져올 때는 파일 경로 없이 </Library/Bolt>만 씁니다.  
+  
+기억 팁: 같은 집 창고에서 꺼내 쓰기.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 3단계 '레퍼런스와 페이로드: 가져오기', 6단계 'USDA에서 레퍼런스를 적는 법'
+
+</details>
+
+### Q-D2-102 · 2.1 · Advanced · 분석 · 심화 · code-verified
+
+A style class is inherited by two robots, and one edit is made on the class. What does this code print?
+
+> 스타일 클래스를 로봇 두 대가 인헤릿하고, 클래스에서 한 번 수정합니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+fleet = Usd.Stage.CreateInMemory()
+style = fleet.CreateClassPrim("/_RobotStyle")
+paint = style.CreateAttribute("paint", Sdf.ValueTypeNames.String)
+paint.Set("silver")
+for name in ["/Fleet/R1", "/Fleet/R2"]:
+    fleet.DefinePrim(name).GetInherits().AddInherit("/_RobotStyle")
+paint.Set("red")
+print(*[fleet.GetAttributeAtPath(n + ".paint").Get() for n in ["/Fleet/R1", "/Fleet/R2"]])
+```
+
+- **A.** red None
+  - [오답 · 함정: 한 곳만 전파] 두 로봇 모두 클래스를 인헤릿하므로 둘 다 값을 받습니다.
+- **B.** red red ✅
+  - [정답] 인헤릿은 클래스 역할의 프림에 작성한 오피니언을 여러 프림에 한꺼번에 전파합니다.
+- **C.** None None
+  - [오답 · 함정: 클래스 무시] class 지정자 프림은 직접 보이지 않지만 그 오피니언은 인헤릿으로 전파됩니다.
+- **D.** silver red
+  - [오답 · 함정: 작성 순서] 클래스에서 값을 바꾼 마지막 상태가 두 로봇 모두에 전파됩니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 클래스 한 번 수정이 모든 인헤릿 프림에 전파됩니다.  
+  
+왜 그런가요?  
+인헤릿(Inherits)은 클래스 역할의 프림에 작성한 오피니언을 여러 프림에 한꺼번에 전파합니다. 그래서 한 번의 수정이 두 로봇 모두에 보입니다.  
+  
+기억 팁: 방송국 한 곳, 수신기 여럿.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 5단계 '인헤릿·스페셜라이즈·리로케이트'
+
+</details>
+
+### Q-D2-103 · 2.1 · Advanced · 분석 · 심화 · code-verified
+
+A shot root layer stacks a safety layer above a layout layer. What does this code print?
+
+> 샷 루트 레이어가 안전 레이어를 레이아웃 레이어 위에 쌓습니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+safety = Sdf.Layer.CreateAnonymous()
+layout = Sdf.Layer.CreateAnonymous()
+shot = Usd.Stage.CreateInMemory()
+shot.GetRootLayer().subLayerPaths = [safety.identifier, layout.identifier]
+for layer, speed in [(layout, 2.0), (safety, 0.5)]:
+    shot.SetEditTarget(Usd.EditTarget(layer))
+    shot.OverridePrim("/Cell/Cart").CreateAttribute("maxSpeed", Sdf.ValueTypeNames.Double).Set(speed)
+print(shot.GetAttributeAtPath("/Cell/Cart.maxSpeed").Get())
+```
+
+- **A.** 2.0
+  - [오답 · 함정: 아래가 강함] 목록 뒤쪽 layout 레이어가 더 약합니다. 위쪽이 이깁니다.
+- **B.** 0.5 ✅
+  - [정답] subLayers 목록에서 앞에 있는 safety 레이어가 위쪽이라 더 강합니다. 그래서 그 값 0.5가 이깁니다.
+- **C.** 1.25
+  - [오답 · 함정: 평균] 오피니언은 평균 내지 않습니다. 정답의 근거: subLayers 목록 앞쪽이 더 강합니다.
+- **D.** None
+  - [오답 · 함정: 합성 실패] 두 레이어 모두 정상 합성됩니다. 값이 사라지지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. subLayers 목록 앞쪽이 더 강합니다.  
+  
+왜 그런가요?  
+서브레이어는 여러 레이어를 겹쳐 쌓으며 위에 있는 레이어가 더 강합니다. subLayers 목록의 첫 번째가 가장 위입니다.  
+  
+기억 팁: 목록 첫 줄 = 맨 위 필름.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 2단계 '서브레이어: 겹쳐 쌓기'
+
+</details>
+
+### Q-D2-104 · 2.1 · Advanced · 분석 · doc-verified
+
+A tool vendor stores 'references' as a string attribute holding a file path on each prim, and wonders why nothing composes. What is the diagnosis?
+
+> 툴 공급사가 각 프림에 파일 경로를 담은 문자열 어트리뷰트로 'references'를 저장하고, 왜 아무것도 합성되지 않는지 궁금해합니다. 진단은 무엇입니까?
+
+- **A.** References are metadata, not attributes / 레퍼런스는 어트리뷰트가 아니라 메타데이터다 ✅
+  - [정답] 레퍼런스는 프림 메타데이터에 @경로@로 적습니다. 문자열 어트리뷰트는 컴포지션 엔진이 읽지 않습니다.
+- **B.** The path needs a .usdz extension / 경로에 .usdz 확장자가 필요하다
+  - [오답 · 함정: 포맷] 확장자는 문제가 아닙니다. 적는 방식이 틀렸습니다. 정답의 근거: 레퍼런스는 메타데이터로 적어야 합성됩니다.
+- **C.** String attributes compose only on load / 문자열 어트리뷰트는 로드할 때만 합성된다
+  - [오답 · 함정: 로드 시 합성] 문자열 어트리뷰트는 어느 시점에도 아크가 되지 않습니다.
+- **D.** It should be a rel to the file / 파일을 가리키는 rel이어야 한다
+  - [오답 · 함정: 릴레이션십] 레퍼런스는 rel(릴레이션십)로 적는 것도 아닙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 레퍼런스는 메타데이터로 적어야 합성됩니다.  
+  
+왜 그런가요?  
+텍스트 파일(.usda)에서는 프림의 메타데이터 괄호 안에 prepend references = @./robot.usda@ 처럼 적습니다. 레퍼런스는 문자열 어트리뷰트나 rel(릴레이션십)로 적는 것이 아닙니다.  
+  
+기억 팁: 메모장에 주소를 적는다고 택배가 오지 않는다.  
+  
+다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 6단계 'USDA에서 레퍼런스를 적는 법'
+
+</details>
+
+### Q-D2-105 · 2.2 · Beginner · 기억 · doc-verified
+
+What does LIVRPS stand for, from strongest to weakest?
+
+> LIVRPS는 강한 것부터 약한 것 순으로 무엇을 뜻합니까?
+
+- **A.** Layers, Instances, Values, Relations, Paths, Schemas / 레이어, 인스턴스, 값, 릴레이션, 경로, 스키마
+  - [오답 · 함정: 글자 끼워 맞추기] 머리글자를 다른 단어로 맞춘 것입니다. 아크 이름이 아닙니다.
+- **B.** Local, Inherits, Variants, References, Payloads, Specializes / 로컬, 인헤릿, 배리언트, 레퍼런스, 페이로드, 스페셜라이즈 ✅
+  - [정답] LIVRPS는 Local, Inherits, VariantSets, References, Payloads, Specializes이며 왼쪽이 강합니다.
+- **C.** Local, Inherits, Variants, Payloads, References, Specializes / 로컬, 인헤릿, 배리언트, 페이로드, 레퍼런스, 스페셜라이즈
+  - [오답 · 함정: R·P 순서 뒤바뀜] 레퍼런스가 페이로드보다 강합니다. R이 P 앞입니다.
+- **D.** Specializes, Payloads, References, Variants, Inherits, Local / 스페셜라이즈, 페이로드, 레퍼런스, 배리언트, 인헤릿, 로컬
+  - [오답 · 함정: 약한 순서] 이것은 약한 것부터 나열한 거꾸로 된 순서입니다. 정답의 근거: LIVRPS = Local, Inherits, Variants, References, Payloads, Specializes.
+
+<details><summary>종합 해설</summary>
+
+정답: B. LIVRPS = Local, Inherits, Variants, References, Payloads, Specializes.  
+  
+왜 그런가요?  
+아크끼리 비교할 때는 강한 것부터 L 로컬, I 인헤릿, V 배리언트 세트, R 레퍼런스, P 페이로드, S 스페셜라이즈 순입니다.  
+  
+기억 팁: 리브르프스: 내가 쓴 것 → 회사 표준 → 고른 옵션 → 납품 원본 → 나중 짐 → 추천값.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS'
+
+</details>
+
+### Q-D2-106 · 2.2 · Beginner · 이해 · doc-verified
+
+Two layers set different values for the same attribute. What does the stage show?
+
+> 두 레이어가 같은 어트리뷰트에 다른 값을 정했습니다. 스테이지에는 무엇이 보입니까?
+
+- **A.** The average of both values / 두 값의 평균
+  - [오답 · 함정: 평균] 충돌하는 값을 평균 내지 않습니다. 정답의 근거: 가장 강한 오피니언 하나가 최종 값입니다.
+- **B.** The sum of both values / 두 값을 더한 합
+  - [오답 · 함정: 합산] 값을 더하지 않습니다. 가장 강한 하나만 남습니다. 정답의 근거: 가장 강한 오피니언 하나가 최종 값입니다.
+- **C.** Only the strongest opinion / 가장 강한 값만 ✅
+  - [정답] 같은 값에 오피니언이 여러 개면 가장 강한 하나만 최종 값이 됩니다. 가장 강한 오피니언 하나가 최종 값입니다.
+- **D.** Both values as a list / 두 값을 목록으로
+  - [오답 · 함정: 목록] 어트리뷰트 값은 하나로 정해집니다. 목록으로 합쳐지지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 가장 강한 오피니언 하나가 최종 값입니다.  
+  
+왜 그런가요?  
+같은 값에 오피니언이 여러 개면 가장 강한 하나만 최종 값이 됩니다. 값을 더하거나 평균내지 않습니다.  
+  
+기억 팁: 결재는 최고 권한자 한 명.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D2-107 · 2.2 · Beginner · 이해 · doc-verified
+
+shot.usda has subLayers = [qa.usda, base.usda]. Both set the same value differently, and base.usda was saved last. Which wins?
+
+> shot.usda에 subLayers = [qa.usda, base.usda]가 있습니다. 둘 다 같은 값을 다르게 정했고 base.usda가 마지막에 저장되었습니다. 어느 쪽이 이깁니까?
+
+- **A.** Their average / 두 값의 평균
+  - [오답 · 함정: 평균] 값을 평균 내지 않습니다. 정답의 근거: 앞쪽 서브레이어가 이깁니다.
+- **B.** base.usda
+  - [오답 · 함정: 최근 저장] 가장 최근에 저장한 파일이 이긴다는 것은 흔한 오해입니다.
+- **C.** Neither; it errors / 둘 다 아님. 오류
+  - [오답 · 함정: 충돌 오류] 충돌은 강도 규칙으로 풀립니다. 오류가 나지 않습니다.
+- **D.** qa.usda ✅
+  - [정답] subLayers 목록에서 위에 적힌 것이 이깁니다. 저장 시각은 강도와 무관합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 앞쪽 서브레이어가 이깁니다.  
+  
+왜 그런가요?  
+레이어 스택에서는 세션 > 루트 > 앞쪽 서브레이어 > 뒤쪽 서브레이어 순으로 강합니다. 강도는 저장 시각이나 파일 이름과는 무관합니다.  
+  
+기억 팁: 목록 첫 줄이 이긴다.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 2단계 '첫 번째 순서: 레이어 스택 안에서', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D2-108 · 2.2 · Beginner · 기억 · doc-verified
+
+Which layer in a layer stack is the strongest?
+
+> 레이어 스택에서 가장 강한 레이어는 무엇입니까?
+
+- **A.** The session layer / 세션 레이어 ✅
+  - [정답] 레이어 스택의 강한 순서는 세션 > 루트 > 앞쪽 서브레이어 > 뒤쪽 서브레이어입니다.
+- **B.** The root layer / 루트 레이어
+  - [오답 · 함정: 루트 최강] 루트 레이어는 세션 레이어 바로 아래입니다. 정답의 근거: 세션 레이어가 가장 강합니다.
+- **C.** The last sublayer / 마지막 서브레이어
+  - [오답 · 함정: 뒤쪽 강함] 뒤쪽 서브레이어가 가장 약합니다. 정답의 근거: 세션 레이어가 가장 강합니다.
+- **D.** The largest layer / 가장 큰 레이어
+  - [오답 · 함정: 크기] 파일 크기는 강도와 관계없습니다. 정답의 근거: 세션 레이어가 가장 강합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 세션 레이어가 가장 강합니다.  
+  
+왜 그런가요?  
+레이어 스택은 루트 레이어, 그 서브레이어들, 세션 레이어를 강한 순서로 묶은 목록입니다. 세션 > 루트 > 앞쪽 서브레이어 > 뒤쪽 서브레이어입니다.  
+  
+기억 팁: 세션이 꼭대기.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D2-109 · 2.2 · Beginner · 이해 · doc-verified
+
+A prim gets x = 1 from a reference and x = 2 from a payload. There is no local value. What is x?
+
+> 어떤 프림이 레퍼런스에서 x = 1, 페이로드에서 x = 2를 받습니다. 로컬 값은 없습니다. x는 무엇입니까?
+
+- **A.** 3
+  - [오답 · 함정: 합산] 값을 더하지 않습니다. 정답의 근거: R이 P보다 강합니다.
+- **B.** 2
+  - [오답 · 함정: 늦게 로드] 페이로드는 나중에 로드되니 레퍼런스를 덮어쓴다는 생각은 틀립니다.
+- **C.** 1 ✅
+  - [정답] LIVRPS에서 R(레퍼런스)이 P(페이로드)보다 강하므로 1이 이깁니다.
+- **D.** 1.5
+  - [오답 · 함정: 평균] 값을 평균 내지 않습니다. 정답의 근거: R이 P보다 강합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. R이 P보다 강합니다.  
+  
+왜 그런가요?  
+레퍼런스와 페이로드가 모두 있고 로컬 값이 없다면 R이 P보다 강합니다. 로드 시점과 강도는 무관하며 R이 P보다 강합니다.  
+  
+기억 팁: 납품 원본이 나중 짐보다 강하다.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS', 흔한 실수·로봇 예시
+
+</details>
+
+### Q-D2-110 · 2.2 · Beginner · 이해 · doc-verified
+
+Which arc gives the weakest opinions, ones almost anything can override?
+
+> 거의 모든 것이 덮어쓸 수 있는 가장 약한 오피니언을 주는 아크는 무엇입니까?
+
+- **A.** Inherits arcs / 인헤릿 아크
+  - [오답 · 함정: 인헤릿 약함] 인헤릿은 로컬 다음으로 강합니다. 가장 약하지 않습니다.
+- **B.** Specializes / 스페셜라이즈 ✅
+  - [정답] S 스페셜라이즈는 어디서든 덮어쓸 수 있는 기본값으로, LIVRPS의 가장 오른쪽입니다.
+- **C.** Payload arcs / 페이로드 아크
+  - [오답 · 함정: 늦은 로드 = 약함] 페이로드는 S보다 강합니다. 정답의 근거: 가장 약한 아크는 스페셜라이즈입니다.
+- **D.** Variant sets / 배리언트 세트
+  - [오답 · 함정: 옵션 = 약함] 배리언트는 R·P·S보다 강합니다. 정답의 근거: 가장 약한 아크는 스페셜라이즈입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 가장 약한 아크는 스페셜라이즈입니다.  
+  
+왜 그런가요?  
+S 스페셜라이즈(Specializes)는 어디서든 덮어쓸 수 있는 기본값, 즉 가장 약한 추천값입니다.  
+  
+기억 팁: S = 마지막 순번.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS'
+
+</details>
+
+### Q-D2-111 · 2.2 · Intermediate · 분석 · doc-verified
+
+A robot asset is referenced with maxSpeed = 1.5, and the selected variant 'safe' sets 0.25. No local value exists. What is the result?
+
+> 로봇 에셋이 maxSpeed = 1.5로 레퍼런스되고, 선택된 배리언트 'safe'가 0.25를 정합니다. 로컬 값은 없습니다. 결과는 무엇입니까?
+
+- **A.** 1.75
+  - [오답 · 함정: 합산] 값을 더하지 않습니다. 정답의 근거: V가 R보다 강합니다.
+- **B.** 1.5
+  - [오답 · 함정: 레퍼런스 우선] 레퍼런스는 배리언트보다 약합니다. 정답의 근거: V가 R보다 강합니다.
+- **C.** 0.875
+  - [오답 · 함정: 평균] 값을 평균 내지 않습니다. 정답의 근거: V가 R보다 강합니다.
+- **D.** 0.25 ✅
+  - [정답] V(배리언트)가 R(레퍼런스)보다 강하므로 선택된 배리언트의 0.25가 이깁니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. V가 R보다 강합니다.  
+  
+왜 그런가요?  
+예) 레퍼런스한 에셋은 1.5, 선택된 배리언트 'safe'는 0.25, 로컬 값은 없음 → V가 R보다 강하므로 0.25입니다.  
+  
+기억 팁: 고른 옵션이 납품 원본보다 강하다.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS', 4단계 '문제를 푸는 3단계 절차'
+
+</details>
+
+### Q-D2-112 · 2.2 · Intermediate · 분석 · doc-verified
+
+A prim inherits color = gray from a class and its selected variant sets color = green. No local value exists. Which color wins and why?
+
+> 프림이 클래스에서 color = gray를 인헤릿하고 선택된 배리언트는 color = green을 정합니다. 로컬 값은 없습니다. 어느 색이 왜 이깁니까?
+
+- **A.** gray; Inherits beats Variants / gray. 인헤릿이 배리언트보다 강하다 ✅
+  - [정답] LIVRPS에서 I가 V보다 앞에 있으므로 인헤릿의 gray가 이깁니다.
+- **B.** green; variants are on the prim / green. 배리언트가 프림에 붙어 있다
+  - [오답 · 함정: 직접 붙음] 배리언트가 프림에 직접 붙어 있으니 가장 강하다는 생각은 오해입니다.
+- **C.** green; it was chosen most recently / green. 가장 최근에 골랐다
+  - [오답 · 함정: 최근 선택] 선택 시점은 강도와 무관합니다. 정답의 근거: I가 V보다 강합니다.
+- **D.** gray-green; values blend / 회녹색. 값이 섞인다
+  - [오답 · 함정: 혼합] 오피니언은 섞이지 않습니다. 정답의 근거: I가 V보다 강합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. I가 V보다 강합니다.  
+  
+왜 그런가요?  
+로컬과 인헤릿이 배리언트보다 강합니다. LIVRPS 순서상 I(인헤릿)이 V(배리언트 세트)보다 앞입니다.  
+  
+기억 팁: 회사 표준이 고른 옵션보다 강하다.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS', 흔한 실수·로봇 예시
+
+</details>
+
+### Q-D2-113 · 2.2 · Intermediate · 적용 · doc-verified
+
+A shot layer authors maxSpeed = 0.3 directly on /Cell/Robot, which also gets 1.5 from a reference and 0.5 from a variant. What is maxSpeed?
+
+> 샷 레이어가 /Cell/Robot에 maxSpeed = 0.3을 직접 작성했고, 이 프림은 레퍼런스에서 1.5, 배리언트에서 0.5도 받습니다. maxSpeed는 무엇입니까?
+
+- **A.** 0.77
+  - [오답 · 함정: 평균] 세 값을 평균 내지 않습니다. 정답의 근거: 로컬이 모든 아크보다 강합니다.
+- **B.** 0.5
+  - [오답 · 함정: 배리언트 우선] 배리언트는 로컬보다 약합니다. 정답의 근거: 로컬이 모든 아크보다 강합니다.
+- **C.** 1.5
+  - [오답 · 함정: 원본 우선] 레퍼런스 원본은 로컬과 배리언트보다 약합니다. 정답의 근거: 로컬이 모든 아크보다 강합니다.
+- **D.** 0.3 ✅
+  - [정답] 지금 레이어 스택에 직접 적은 로컬 오피니언은 아크로 가져온 어떤 값보다 강합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 로컬이 모든 아크보다 강합니다.  
+  
+왜 그런가요?  
+L 로컬(Local)은 지금 레이어 스택에 직접 적은 값이며, 아크로 가져온 어떤 값보다 강합니다.  
+  
+기억 팁: 내가 직접 적은 것이 최우선.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS', 핵심 용어
+
+</details>
+
+### Q-D2-114 · 2.2 · Intermediate · 이해 · doc-verified
+
+What changes when LIVRPS is written as LIVERPS?
+
+> LIVRPS를 LIVERPS로 쓰면 무엇이 달라집니까?
+
+- **A.** Every arc's order is reversed / 모든 아크 순서가 거꾸로 된다
+  - [오답 · 함정: 순서 반전] 다른 아크의 순서는 그대로이고 E 하나만 추가됩니다.
+- **B.** Relocates (E) sits between V and R / E(리로케이트)가 V와 R 사이에 ✅
+  - [정답] 최신 OpenUSD는 V와 R 사이에 리로케이트(Relocates, E)를 넣어 LIVERPS라고도 씁니다.
+- **C.** E means Edit target, strongest of all / E는 편집 대상이며 가장 강하다
+  - [오답 · 함정: 편집 대상] E는 리로케이트입니다. 편집 대상과 관계없습니다. 정답의 근거: LIVERPS는 V와 R 사이에 E를 넣은 표기입니다.
+- **D.** Payloads move ahead of references / 페이로드가 레퍼런스보다 앞선다
+  - [오답 · 함정: R·P 반전] R이 P보다 강하다는 점은 바뀌지 않습니다. 정답의 근거: LIVERPS는 V와 R 사이에 E를 넣은 표기입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. LIVERPS는 V와 R 사이에 E를 넣은 표기입니다.  
+  
+왜 그런가요?  
+최신 OpenUSD는 V와 R 사이에 리로케이트(Relocates, E)를 넣어 LIVERPS라고도 씁니다. 시험에서는 두 표기가 모두 보일 수 있습니다.  
+  
+기억 팁: E = rElocates, V 다음.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 참고: LIVERPS
+
+</details>
+
+### Q-D2-115 · 2.2 · Intermediate · 적용 · doc-verified
+
+A developer wants to list, strongest first, every place that contributed an opinion to /Bot.speed. Which call does this?
+
+> 개발자가 /Bot.speed에 오피니언을 준 모든 위치를 강한 순서대로 나열하려 합니다. 어떤 호출을 씁니까?
+
+- **A.** stage.GetLayerStack()
+  - [오답 · 함정: 레이어 목록] 스테이지의 레이어 목록일 뿐 그 어트리뷰트에 값을 준 곳만 고르지 않습니다.
+- **B.** attr.GetTimeSamples()
+  - [오답 · 함정: 타임 샘플] 타임 샘플 시간 목록입니다. 오피니언 출처가 아닙니다.
+- **C.** attr.GetPropertyStack() ✅
+  - [정답] attr.GetPropertyStack()은 그 어트리뷰트에 오피니언을 준 위치를 강한 순서대로 돌려줍니다.
+- **D.** attr.GetTypeName()
+  - [오답 · 함정: 타입] 어트리뷰트의 값 타입입니다. 강도와 관계없습니다. 정답의 근거: 오피니언 출처는 GetPropertyStack()으로 봅니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 오피니언 출처는 GetPropertyStack()으로 봅니다.  
+  
+왜 그런가요?  
+Python에서 attr.GetPropertyStack()을 호출하면 그 어트리뷰트에 오피니언을 준 위치가 강한 순서대로 나옵니다. usdview에서도 프로퍼티를 선택해 확인할 수 있습니다.  
+  
+기억 팁: Property stack = 결재 라인 명단.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 6단계 '실제로 확인하는 방법'
+
+</details>
+
+### Q-D2-116 · 2.2 · Advanced · 분석 · 심화 · code-verified
+
+A cart asset is brought in by both a reference and a payload, each with a different speed. What does this code print?
+
+> 카트 에셋이 레퍼런스와 페이로드로 함께 들어오고 각각 속도가 다릅니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+def cart_layer(speed):
+    layer = Sdf.Layer.CreateAnonymous()
+    st = Usd.Stage.Open(layer)
+    st.DefinePrim("/Cart").CreateAttribute("speed", Sdf.ValueTypeNames.Double).Set(speed)
+    st.SetDefaultPrim(st.GetPrimAtPath("/Cart"))
+    return layer
+by_ref, by_payload = cart_layer(1.0), cart_layer(4.0)
+yard = Usd.Stage.CreateInMemory()
+cart = yard.DefinePrim("/Yard/Cart")
+cart.GetPayloads().AddPayload(by_payload.identifier)
+cart.GetReferences().AddReference(by_ref.identifier)
+print(cart.GetAttribute("speed").Get())
+```
+
+- **A.** 2.5
+  - [오답 · 함정: 평균] 값을 평균 내지 않습니다. 정답의 근거: R이 P보다 강합니다.
+- **B.** 4.0
+  - [오답 · 함정: 페이로드 우선] 페이로드가 나중에 로드되어도 레퍼런스보다 약합니다.
+- **C.** 1.0 ✅
+  - [정답] 로컬 값이 없을 때 R(레퍼런스)이 P(페이로드)보다 강하므로 레퍼런스의 1.0이 이깁니다.
+- **D.** 5.0
+  - [오답 · 함정: 합산] 값을 더하지 않습니다. 정답의 근거: R이 P보다 강합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. R이 P보다 강합니다.  
+  
+왜 그런가요?  
+로드 시점과 강도는 무관하며 R이 P보다 강합니다. 로컬 값이 없으므로 레퍼런스의 값이 최종 값이 됩니다.  
+  
+기억 팁: 납품 원본 > 나중 짐.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS', 흔한 실수·로봇 예시
+
+</details>
+
+### Q-D2-117 · 2.2 · Advanced · 분석 · doc-verified
+
+An asset file sets color = blue and its own sublayer detail.usda sets color = red. A shot references the asset with no local color. Which color appears, and why?
+
+> 에셋 파일이 color = blue를 정하고, 그 에셋의 서브레이어 detail.usda는 color = red를 정합니다. 샷은 로컬 색 없이 에셋을 레퍼런스합니다. 어떤 색이 왜 보입니까?
+
+- **A.** purple; nested values blend / 보라. 중첩 값이 섞인다
+  - [오답 · 함정: 혼합] 오피니언은 섞이지 않습니다. 정답의 근거: 안쪽에서 승자를 정한 뒤 바깥에서는 R 한 칸입니다.
+- **B.** red; sublayers are stronger inside / red. 안쪽 서브레이어가 더 강하다
+  - [오답 · 함정: 서브레이어 우선] 레이어 스택에서는 포함하는 레이어가 그 서브레이어보다 강합니다.
+- **C.** red; the deepest file wins / red. 가장 깊은 파일이 이긴다
+  - [오답 · 함정: 깊이] 깊이로 이기지 않습니다. 안쪽부터 강도 규칙으로 판단합니다.
+- **D.** blue; resolved inside, then one R / blue. 안에서 먼저 정해진다 ✅
+  - [정답] 에셋 안에서 포함하는 쪽(asset.usda)이 서브레이어보다 강해 blue가 이기고, 바깥에서는 그 결과 전체가 R 한 칸입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 안쪽에서 승자를 정한 뒤 바깥에서는 R 한 칸입니다.  
+  
+왜 그런가요?  
+레퍼런스로 가져온 에셋 안에도 자기만의 레이어 스택과 아크가 있습니다. 에셋 안에서 먼저 승자를 정하고, 바깥에서 보면 그 에셋 전체가 'R' 한 칸이 됩니다.  
+  
+기억 팁: 포장 안에서 먼저 결재, 밖에선 한 상자.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 5단계 '고급: 아크 안에 또 아크가 있을 때'
+
+</details>
+
+### Q-D2-118 · 2.2 · Beginner · 이해 · doc-verified
+
+What decides an opinion's strength in OpenUSD?
+
+> OpenUSD에서 오피니언의 강도를 정하는 것은 무엇입니까?
+
+- **A.** The alphabetical order of file names / 파일 이름의 알파벳 순서
+  - [오답 · 함정: 파일 이름] 파일 이름은 강도와 관계없습니다. 정답의 근거: 강도는 연결 구조로 정해집니다.
+- **B.** When its file was last saved / 그 파일을 마지막으로 저장한 시각
+  - [오답 · 함정: 저장 시각] 강도는 구조로 정해지며 저장 시각과 무관합니다. 정답의 근거: 강도는 연결 구조로 정해집니다.
+- **C.** Where and how it is connected / 어디에, 어떤 방식으로 연결되었는가 ✅
+  - [정답] 강도는 '어디에, 어떤 방식으로 연결되었는가'로 정해지며 저장 시각이나 파일 이름과는 무관합니다.
+- **D.** Which value is numerically larger / 숫자로 더 큰 값
+  - [오답 · 함정: 값 크기] 값의 크기로 이기는 것이 아닙니다. 정답의 근거: 강도는 연결 구조로 정해집니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 강도는 연결 구조로 정해집니다.  
+  
+왜 그런가요?  
+강도는 '어디에, 어떤 방식으로 연결되었는가'로 정해집니다. 저장 시각이나 파일 이름과는 무관합니다.  
+  
+기억 팁: 권한은 직책으로 미리 정해진다.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D2-119 · 2.2 · Beginner · 이해 · doc-verified
+
+A root layer shot.usda and its sublayer layout.usda both set the same attribute. Which is stronger?
+
+> 루트 레이어 shot.usda와 그 서브레이어 layout.usda가 같은 어트리뷰트를 정합니다. 어느 쪽이 강합니까?
+
+- **A.** shot.usda, the root / 루트인 shot.usda ✅
+  - [정답] 레이어 스택에서 루트 레이어는 그 서브레이어들보다 강합니다. 루트가 서브레이어보다 강합니다.
+- **B.** layout.usda, the sublayer / 서브레이어인 layout.usda
+  - [오답 · 함정: 서브레이어 우선] 서브레이어는 포함하는 루트보다 약합니다. 정답의 근거: 루트가 서브레이어보다 강합니다.
+- **C.** Whichever is bigger / 더 큰 파일 쪽
+  - [오답 · 함정: 파일 크기] 파일 크기는 강도와 관계없습니다. 정답의 근거: 루트가 서브레이어보다 강합니다.
+- **D.** They tie and both show / 동률이라 둘 다 보인다
+  - [오답 · 함정: 동률] 값은 하나로 정해집니다. 동률이 없습니다. 정답의 근거: 루트가 서브레이어보다 강합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 루트가 서브레이어보다 강합니다.  
+  
+왜 그런가요?  
+레이어 스택의 강한 순서는 세션 > 루트 > 앞쪽 서브레이어 > 뒤쪽 서브레이어입니다.  
+  
+기억 팁: 루트 = 서브레이어의 상사.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D2-120 · 2.2 · Beginner · 기억 · doc-verified
+
+In exam English, what is a 'local opinion'?
+
+> 시험 영어에서 'local opinion'은 무엇입니까?
+
+- **A.** One stored on the local hard disk / 로컬 하드디스크에 저장된 오피니언
+  - [오답 · 함정: 로컬 디스크] 저장 위치(디스크)와 관계없습니다. 레이어 스택에 직접 적었는지가 기준입니다.
+- **B.** One written in the current stack / 현재 스택에 직접 적은 값 ✅
+  - [정답] local opinion은 지금 보고 있는 레이어 스택에 직접 적은 오피니언이며, 아크로 가져온 어떤 값보다 강합니다.
+- **C.** One that only affects child prims / 자식 프림에만 영향을 주는 오피니언
+  - [오답 · 함정: 자식 전용] 자식에만 영향을 준다는 뜻이 아닙니다. 정답의 근거: local opinion = 현재 레이어 스택에 직접 적은 오피니언입니다.
+- **D.** The weakest opinion on a prim / 프림에서 가장 약한 오피니언
+  - [오답 · 함정: 가장 약함] 로컬은 가장 강한 쪽입니다. 정답의 근거: local opinion = 현재 레이어 스택에 직접 적은 오피니언입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. local opinion = 현재 레이어 스택에 직접 적은 오피니언입니다.  
+  
+왜 그런가요?  
+Local opinion은 지금 보고 있는 레이어 스택에 직접 적은 오피니언입니다. 아크로 가져온 어떤 값보다 강합니다.  
+  
+기억 팁: local = 여기 직접.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 핵심 용어
+
+</details>
+
+### Q-D2-121 · 2.2 · Beginner · 적용 · doc-verified
+
+A viewer user toggles a light off in the session layer, while the root layer has it on. What does the stage show?
+
+> 뷰어 사용자가 세션 레이어에서 조명을 껐고 루트 레이어에서는 켜져 있습니다. 스테이지에는 무엇이 보입니까?
+
+- **A.** It flickers between both values / 두 값 사이에서 깜빡인다
+  - [오답 · 함정: 번갈아] 값은 하나로 정해집니다. 정답의 근거: 세션 레이어가 루트보다 강합니다.
+- **B.** On; the root layer is strongest / 켜짐. 루트 레이어가 가장 강하다
+  - [오답 · 함정: 루트 최강] 루트는 세션 다음입니다. 정답의 근거: 세션 레이어가 루트보다 강합니다.
+- **C.** On; session edits apply only on save / 켜짐. 세션 편집은 저장해야 적용
+  - [오답 · 함정: 저장 필요] 세션 레이어 편집은 저장하지 않아도 스테이지에 바로 반영됩니다.
+- **D.** Off; the session layer is strongest / 꺼짐. 세션 레이어가 가장 강하다 ✅
+  - [정답] 세션 레이어는 레이어 스택에서 가장 강하므로 루트 레이어의 값을 이깁니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 세션 레이어가 루트보다 강합니다.  
+  
+왜 그런가요?  
+레이어 스택의 강한 순서는 세션 > 루트 > 앞쪽 서브레이어 > 뒤쪽 서브레이어입니다.  
+  
+기억 팁: 세션 = 맨 위 임시 필름.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D2-122 · 2.2 · Beginner · 이해 · doc-verified
+
+A class prim's inherited value and a vendor reference's value disagree on a prim with no local opinion. Which arc's opinion is stronger?
+
+> 로컬 오피니언이 없는 프림에서 클래스 프림의 인헤릿 값과 공급사 레퍼런스 값이 다릅니다. 어느 아크의 오피니언이 더 강합니까?
+
+- **A.** Inherits / 인헤릿 ✅
+  - [정답] LIVRPS에서 I(인헤릿)는 R(레퍼런스)보다 앞에 있어 더 강합니다.
+- **B.** References / 레퍼런스
+  - [오답 · 함정: 가져온 원본 우선] 레퍼런스는 L·I·V 다음입니다. 정답의 근거: I가 R보다 강합니다.
+- **C.** They are equal / 같다
+  - [오답 · 함정: 동급] 아크마다 강도 순위가 정해져 있습니다. 정답의 근거: I가 R보다 강합니다.
+- **D.** Depends on file size / 파일 크기에 따라
+  - [오답 · 함정: 크기] 파일 크기는 강도와 관계없습니다. 정답의 근거: I가 R보다 강합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. I가 R보다 강합니다.  
+  
+왜 그런가요?  
+아크끼리 비교할 때는 L 로컬, I 인헤릿, V 배리언트 세트, R 레퍼런스, P 페이로드, S 스페셜라이즈 순입니다.  
+  
+기억 팁: 회사 표준 > 납품 원본.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS'
+
+</details>
+
+### Q-D2-123 · 2.2 · Intermediate · 적용 · doc-verified
+
+You are solving a strength question with several opinions. What is the correct first step of the three-step procedure?
+
+> 여러 오피니언이 있는 강도 문제를 풉니다. 3단계 절차의 올바른 첫 단계는 무엇입니까?
+
+- **A.** Find all opinions on that property / 그 프로퍼티 오피니언 전부 찾기 ✅
+  - [정답] ① 같은 프림, 같은 프로퍼티에 대한 오피니언을 모두 찾고 ② 각각 들어온 방식을 적은 뒤 ③ 가장 강한 하나를 고릅니다.
+- **B.** Average the candidate values / 후보로 찾은 값들을 평균 내기
+  - [오답 · 함정: 평균] 값을 합치거나 평균내지 않습니다. 정답의 근거: 먼저 같은 프로퍼티의 오피니언을 모두 찾습니다.
+- **C.** Pick the most recently saved file / 가장 최근 저장 파일 고르기
+  - [오답 · 함정: 저장 시각] 저장 시각은 강도와 무관합니다. 정답의 근거: 먼저 같은 프로퍼티의 오피니언을 모두 찾습니다.
+- **D.** Pick the numerically largest value / 숫자로 가장 큰 값 고르기
+  - [오답 · 함정: 값 크기] 값 크기로 고르지 않습니다. 정답의 근거: 먼저 같은 프로퍼티의 오피니언을 모두 찾습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 먼저 같은 프로퍼티의 오피니언을 모두 찾습니다.  
+  
+왜 그런가요?  
+① 같은 프림, 같은 프로퍼티에 대한 오피니언을 모두 찾습니다. ② 각 오피니언 옆에 어떻게 들어왔는지 적습니다. ③ 가장 강한 하나를 고릅니다.  
+  
+기억 팁: 찾고 → 꼬리표 → 최강 하나.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 4단계 '문제를 푸는 3단계 절차'
+
+</details>
+
+### Q-D2-124 · 2.2 · Intermediate · 분석 · doc-verified
+
+A motor prim specializes a base class (torque = 10) and also references a vendor asset (torque = 30). No local value exists. What is torque?
+
+> 모터 프림이 베이스 클래스(torque = 10)를 스페셜라이즈하고 공급사 에셋(torque = 30)도 레퍼런스합니다. 로컬 값은 없습니다. torque는 무엇입니까?
+
+- **A.** 20
+  - [오답 · 함정: 평균] 값을 평균 내지 않습니다. 정답의 근거: S는 가장 약해 R에 집니다.
+- **B.** 10
+  - [오답 · 함정: 클래스 우선] 스페셜라이즈를 인헤릿처럼 강하다고 착각한 것입니다. S는 가장 약합니다.
+- **C.** 30 ✅
+  - [정답] 스페셜라이즈는 가장 약한 아크라 레퍼런스의 30이 이깁니다. S는 가장 약해 R에 집니다.
+- **D.** 40
+  - [오답 · 함정: 합산] 값을 더하지 않습니다. 정답의 근거: S는 가장 약해 R에 집니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. S는 가장 약해 R에 집니다.  
+  
+왜 그런가요?  
+S 스페셜라이즈(Specializes)는 어디서든 덮어쓸 수 있는 기본값으로 LIVRPS에서 가장 약합니다. 그래서 레퍼런스 값이 이깁니다.  
+  
+기억 팁: 추천값은 누구에게나 진다.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS'
+
+</details>
+
+### Q-D2-125 · 2.2 · Intermediate · 분석 · doc-verified
+
+A team believes 'payloads load later, so a payload's values overwrite the reference's'. Which statement corrects them?
+
+> 팀이 '페이로드는 나중에 로드되니 페이로드 값이 레퍼런스 값을 덮어쓴다'고 믿습니다. 이를 바로잡는 설명은 무엇입니까?
+
+- **A.** Payloads and references always merge / 페이로드와 레퍼런스는 항상 합쳐진다
+  - [오답 · 함정: 병합] 같은 값의 오피니언은 합쳐지지 않고 하나만 이깁니다. 정답의 근거: 로드 시점과 강도는 무관합니다.
+- **B.** Correct, but only for .usdc payloads / 맞다. 단 .usdc 페이로드만
+  - [오답 · 함정: 포맷 조건] 포맷과 관계없이 R이 P보다 강합니다. 정답의 근거: 로드 시점과 강도는 무관합니다.
+- **C.** Correct; the last loaded data wins / 맞다. 마지막에 로드된 데이터가 이긴다
+  - [오답 · 함정: 로드 순서] 로드 순서로 강도를 정하지 않습니다. 정답의 근거: 로드 시점과 강도는 무관합니다.
+- **D.** Load timing is irrelevant; R beats P / 로드 시점은 무관하고 R이 P보다 강하다 ✅
+  - [정답] 로드 시점과 강도는 무관하며 R이 P보다 강합니다. 로드 시점과 강도는 무관합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 로드 시점과 강도는 무관합니다.  
+  
+왜 그런가요?  
+페이로드는 나중에 로드되니 레퍼런스를 덮어쓴다고 생각하는 것은 오해입니다. 로드 시점과 강도는 무관하며 R이 P보다 강합니다.  
+  
+기억 팁: 늦게 도착해도 순번은 그대로.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 흔한 실수·로봇 예시
+
+</details>
+
+### Q-D2-126 · 2.2 · Intermediate · 적용 · doc-verified
+
+A safety engineer must make sure a speed cap beats any value coming from references, variants, or inherits on /Cell/Robot. Where should the cap be authored?
+
+> 안전 엔지니어가 /Cell/Robot에서 레퍼런스·배리언트·인헤릿으로 들어오는 어떤 값보다 속도 제한이 이기도록 해야 합니다. 제한 값을 어디에 작성해야 합니까?
+
+- **A.** Inside the referenced asset / 레퍼런스된 에셋 안에
+  - [오답 · 함정: 원본 수정] 에셋 안의 값은 바깥에서 R 한 칸이라 배리언트·인헤릿에 질 수 있습니다.
+- **B.** Locally, in the shot's stack / 샷 스택에 로컬로 ✅
+  - [정답] 현재 레이어 스택에 직접 적은 로컬 오피니언은 아크로 가져온 어떤 값보다 강합니다.
+- **C.** In a class used by specializes / 스페셜라이즈용 클래스에
+  - [오답 · 함정: 기본값] 스페셜라이즈는 가장 약한 아크라 다른 값에 집니다. 정답의 근거: 확실히 이기려면 로컬에 적습니다.
+- **D.** In the payload's layer / 페이로드 레이어 안에
+  - [오답 · 함정: 페이로드] 페이로드는 L·I·V·R보다 약합니다. 정답의 근거: 확실히 이기려면 로컬에 적습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 확실히 이기려면 로컬에 적습니다.  
+  
+왜 그런가요?  
+L 로컬(Local)은 지금 레이어 스택에 직접 적은 값이며, 아크로 가져온 어떤 값보다 강합니다.  
+  
+기억 팁: 직접 적은 지시가 최우선.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS', 핵심 용어
+
+</details>
+
+### Q-D2-127 · 2.2 · Intermediate · 분석 · doc-verified
+
+In a shot, an asset's own internal sublayer sets torque = 8, and the shot's selected variant sets torque = 5. No local value exists. What is torque?
+
+> 샷에서 에셋 내부의 서브레이어가 torque = 8을 정하고, 샷의 선택된 배리언트가 torque = 5를 정합니다. 로컬 값은 없습니다. torque는 무엇입니까?
+
+- **A.** 6.5
+  - [오답 · 함정: 평균] 값을 평균 내지 않습니다. 정답의 근거: 에셋 내부는 바깥에서 R 한 칸입니다.
+- **B.** 8
+  - [오답 · 함정: 깊은 값 우선] 에셋 안의 레이어 스택 결과는 바깥에서 R 한 칸으로 취급됩니다.
+- **C.** 5 ✅
+  - [정답] 에셋 내부 값은 바깥에서 보면 R 한 칸입니다. V가 R보다 강하므로 배리언트의 5가 이깁니다.
+- **D.** 13
+  - [오답 · 함정: 합산] 값을 더하지 않습니다. 정답의 근거: 에셋 내부는 바깥에서 R 한 칸입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 에셋 내부는 바깥에서 R 한 칸입니다.  
+  
+왜 그런가요?  
+에셋 안에서 먼저 승자를 정하고, 바깥에서 보면 그 에셋 전체가 'R' 한 칸이 됩니다. 바깥의 V는 R보다 강합니다.  
+  
+기억 팁: 포장 안 결정 → 밖에선 한 상자.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS', 5단계 '고급: 아크 안에 또 아크가 있을 때'
+
+</details>
+
+### Q-D2-128 · 2.2 · Advanced · 분석 · 심화 · code-verified
+
+A motor references a vendor asset and also specializes a base class. A second motor only specializes the class. What does this code print?
+
+> 모터 하나는 공급사 에셋을 레퍼런스하면서 베이스 클래스를 스페셜라이즈하고, 두 번째 모터는 클래스만 스페셜라이즈합니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+vendor = Sdf.Layer.CreateAnonymous()
+vstage = Usd.Stage.Open(vendor)
+vstage.DefinePrim("/Motor").CreateAttribute("torque", Sdf.ValueTypeNames.Double).Set(30.0)
+vstage.SetDefaultPrim(vstage.GetPrimAtPath("/Motor"))
+line = Usd.Stage.CreateInMemory()
+line.CreateClassPrim("/_MotorBase").CreateAttribute("torque", Sdf.ValueTypeNames.Double).Set(10.0)
+m1, m2 = line.DefinePrim("/Line/M1"), line.DefinePrim("/Line/M2")
+for m in (m1, m2):
+    m.GetSpecializes().AddSpecialize("/_MotorBase")
+m1.GetReferences().AddReference(vendor.identifier)
+print(m1.GetAttribute("torque").Get(), m2.GetAttribute("torque").Get())
+```
+
+- **A.** 30.0 10.0 ✅
+  - [정답] 첫 모터는 레퍼런스(30)가 가장 약한 스페셜라이즈(10)를 이기고, 두 번째 모터는 다른 값이 없어 스페셜라이즈 기본값 10을 씁니다.
+- **B.** 10.0 10.0
+  - [오답 · 함정: 클래스 우선] 스페셜라이즈는 가장 약해 레퍼런스 값에 집니다. 정답의 근거: S는 기본값을 주되 모든 아크에 집니다.
+- **C.** 30.0 None
+  - [오답 · 함정: S 무시] 다른 오피니언이 없으면 스페셜라이즈 기본값이 쓰입니다.
+- **D.** 20.0 10.0
+  - [오답 · 함정: 평균] 값을 평균 내지 않습니다. 정답의 근거: S는 기본값을 주되 모든 아크에 집니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. S는 기본값을 주되 모든 아크에 집니다.  
+  
+왜 그런가요?  
+S 스페셜라이즈(Specializes)는 어디서든 덮어쓸 수 있는 기본값입니다. 다른 오피니언이 있으면 지고, 없으면 그 값이 쓰입니다.  
+  
+기억 팁: 추천값은 아무도 말 안 할 때만.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS'
+
+</details>
+
+### Q-D2-129 · 2.2 · Advanced · 분석 · 심화 · code-verified
+
+A referenced arm gets a 'safe' variant that lowers its torque. What does this code print?
+
+> 레퍼런스된 팔에 토크를 낮추는 'safe' 배리언트가 선택됩니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+arm_src = Sdf.Layer.CreateAnonymous()
+src = Usd.Stage.Open(arm_src)
+src.DefinePrim("/Arm").CreateAttribute("torque", Sdf.ValueTypeNames.Double).Set(30.0)
+src.SetDefaultPrim(src.GetPrimAtPath("/Arm"))
+bay = Usd.Stage.CreateInMemory()
+arm = bay.DefinePrim("/Bay/Arm")
+arm.GetReferences().AddReference(arm_src.identifier)
+mode = arm.GetVariantSets().AddVariantSet("mode")
+mode.AddVariant("safe")
+mode.SetVariantSelection("safe")
+with mode.GetVariantEditContext():
+    arm.CreateAttribute("torque", Sdf.ValueTypeNames.Double).Set(5.0)
+torque = arm.GetAttribute("torque")
+print(torque.Get(), len(torque.GetPropertyStack()))
+```
+
+- **A.** 30.0 2
+  - [오답 · 함정: 레퍼런스 우선] 레퍼런스는 배리언트보다 약합니다. 정답의 근거: V가 R을 이기고, 스택에는 두 출처가 모두 보입니다.
+- **B.** 5.0 2 ✅
+  - [정답] V가 R보다 강해 배리언트의 5.0이 이기고, 프로퍼티 스택에는 오피니언을 준 두 곳이 강한 순서로 나옵니다.
+- **C.** 5.0 1
+  - [오답 · 함정: 약한 출처 숨김] 프로퍼티 스택은 이긴 곳만이 아니라 오피니언을 준 모든 위치를 나열합니다.
+- **D.** 17.5 2
+  - [오답 · 함정: 평균] 값을 평균 내지 않습니다. 정답의 근거: V가 R을 이기고, 스택에는 두 출처가 모두 보입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. V가 R을 이기고, 스택에는 두 출처가 모두 보입니다.  
+  
+왜 그런가요?  
+V가 R보다 강하므로 배리언트 값이 이깁니다. attr.GetPropertyStack()을 호출하면 그 어트리뷰트에 오피니언을 준 위치가 강한 순서대로 나옵니다.  
+  
+기억 팁: 결재 라인엔 진 사람도 이름이 남는다.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS', 6단계 '실제로 확인하는 방법'
+
+</details>
+
+### Q-D2-130 · 2.2 · Advanced · 분석 · doc-verified
+
+A prim has: an inherited value 4 from a class, a selected variant value 6, a referenced value 8, and a payload value 9. A newly hired TD says the answer is 9 'because payloads are loaded last'. What is the actual value?
+
+> 어떤 프림에 클래스에서 인헤릿한 값 4, 선택된 배리언트 값 6, 레퍼런스 값 8, 페이로드 값 9가 있습니다. 신입 TD는 '페이로드가 마지막에 로드되니' 9라고 합니다. 실제 값은 무엇입니까?
+
+- **A.** 9
+  - [오답 · 함정: 마지막 로드] 로드 시점과 강도는 무관하며 P는 L·I·V·R보다 약합니다.
+- **B.** 4 ✅
+  - [정답] 로컬 값이 없을 때 LIVRPS에서 가장 앞에 있는 I(인헤릿)의 4가 이깁니다.
+- **C.** 6
+  - [오답 · 함정: 배리언트 우선] 배리언트는 인헤릿보다 약합니다. 정답의 근거: 로컬이 없으면 I가 가장 강합니다.
+- **D.** 8
+  - [오답 · 함정: 레퍼런스 우선] 레퍼런스는 인헤릿과 배리언트보다 약합니다. 정답의 근거: 로컬이 없으면 I가 가장 강합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 로컬이 없으면 I가 가장 강합니다.  
+  
+왜 그런가요?  
+아크끼리는 L > I > V > R > P > S 순으로 강합니다. 로컬과 인헤릿이 배리언트보다 강하며, 로드 시점과 강도는 무관합니다.  
+  
+기억 팁: 회사 표준이 옵션·원본·짐을 모두 이긴다.  
+  
+다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS', 흔한 실수·로봇 예시
+
+</details>
 
 ## D3 (0문항)
 
