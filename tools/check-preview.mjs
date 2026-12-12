@@ -286,3 +286,15 @@ assert(compactQuiz.includes('wordTools(m.timed)'));
 assert(compactQuiz.includes('m.timed?productExamQuick(m)'));
 assert(html.includes('.quiz-actionbar{position:fixed;'));
 console.log('PASS: question-first layout, deferred metadata and help, persistent navigation, timer and language tools');
+
+const toolHome=extract('async function academyHome()','function skipSetup()');
+const toolNames=['workspacePage','flashcards','bookmarkPage','wrong','bankMenu','resourceLibrary','productSearchPage'];
+const toolMarkup=toolHome.slice(toolHome.indexOf('class="focus-tools"'),toolHome.indexOf('</div></section>',toolHome.indexOf('class="focus-tools"')));
+assert.deepEqual([...toolMarkup.matchAll(/onclick="(\w+)\(\)"/g)].map(m=>m[1]),toolNames);
+assert(html.includes("case 'home':await home();break;"));
+assert(html.includes('activeTab("home");return academyHome()'));
+assert(html.includes("async function bankWrongPage(){routeSub('wrong');scrollTopView()"));
+for(const [a,b] of [['function resourceLibrary()','async function openResourceQuestion'],['async function bookmarkPage()','function retryBookmarks'],['async function flashcards(','function flashAnswerMarkup'],['function showCard()','function termReviewLabel'],['async function workspacePage()','function setDailyGoal'],['async function bankMenu()','function weightedMock('],['function renderBankWrong()','async function bankWrongPage'],['async function productSearchPage()','function productReadiness(']]){
+ const page=extract(a,b);assert(page.includes('onclick="routeBack()"'),a);assert(!page.includes('onclick="navigate(home)"'),a);assert(!page.includes('onclick="home()"'),a);
+}
+console.log('PASS: requested study tool order, previous screen controls and awaited home restoration');
