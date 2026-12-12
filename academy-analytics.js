@@ -31,6 +31,7 @@
   }
   function route() {
     notice();
+    setTimeout(notice,0);
     if (!enabled() || !started) return;
     const state = history.state || {};
     const view = views.has(state.view) ? state.view : 'home';
@@ -73,7 +74,7 @@
     if (allow) { allow.disabled = !configured || privacyBlocked; allow.setAttribute('aria-pressed', String(enabled())); }
     const deny = document.getElementById('academyAnalyticsDeny');
     if (deny) { deny.setAttribute('aria-pressed', String(!enabled())); }
-    if (choice() || !configured || privacyBlocked) document.getElementById('academyAnalyticsNotice')?.remove();
+    if (choice() || !configured || privacyBlocked) removeNotice();
     else notice();
   }
   function consent(value) {
@@ -98,33 +99,59 @@
   function settingsCard() {
     return '<section class="card" aria-labelledby="academyAnalyticsTitle"><h2 id="academyAnalyticsTitle">개인정보 및 이용 통계</h2><p>서비스 개선을 위해 선택적으로 Google Analytics에 방문·설치 감지·학습 기능 이용 및 문항별 정오답 여부를 전송합니다. 이메일, 노트, 검색어, 번역 원문, 선택한 답안은 전송하지 않습니다. 브라우저별 식별 쿠키가 사용될 수 있습니다.</p><p>허용하지 않아도 모든 학습 기능을 이용할 수 있습니다. 설정에서 언제든 중단할 수 있으며 이미 전송된 기록은 소급 삭제되지 않습니다.</p><p id="academyAnalyticsStatus" role="status">'+(!configured?'통계 서비스 준비 중':privacyBlocked?'브라우저 개인정보 보호 설정으로 수집하지 않습니다.':enabled()?'선택적 이용 통계 허용됨':'이용 통계 수집 안 함')+'</p><div class="quick"><button type="button" id="academyAnalyticsAllow" aria-pressed="'+enabled()+'" '+(!configured||privacyBlocked?'disabled':'')+' onclick="AcademyAnalytics.consent(\'granted\')">허용</button><button type="button" id="academyAnalyticsDeny" aria-pressed="'+!enabled()+'" onclick="AcademyAnalytics.consent(\'denied\')">허용 안 함</button></div><p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a></p></section>';
   }
-  // Display only on a learning entry screen, never on the home/install screen or during a quiz.
-  const studyEntryViews = new Set(['road','library','lesson','basicRoad','bankMenu','mockMenu','cards','glossary','expressions','resources','resource','workspace','questionLessons','wrong','bookmarks','notes','highlights']);
-  let dismissedForPage = false;
+  // First-visit nonmodal banner. Keep the existing consent key and respect saved choices.
+  const suppressedViews = new Set(['settings','bankSession','legacyQuestion','legacyMock']);
+  let dismissedForPage = false, noticeObserver = null;
+  function positionNotice() {
+    const section = document.getElementById('academyAnalyticsNotice');
+    if (!section) return;
+    const nav = document.querySelector('nav[aria-label="주 메뉴"]');
+    const rect = nav?.getBoundingClientRect();
+    const offset = rect && rect.height > 0 ? Math.max(0, window.innerHeight - rect.top) + 8 : 12;
+    section.style.setProperty('--consent-bottom', offset + 'px');
+    document.body.style.setProperty('--consent-reserve', Math.ceil(section.getBoundingClientRect().height) + 16 + 'px');
+  }
+  function removeNotice() {
+    noticeObserver?.disconnect(); noticeObserver = null;
+    document.getElementById('academyAnalyticsNotice')?.remove();
+    document.body?.style.removeProperty('--consent-reserve');
+  }
   function notice() {
     const previous = document.getElementById('academyAnalyticsNotice');
-    if (!configured || privacyBlocked || choice() || dismissedForPage || !studyEntryViews.has(history.state?.view)) {
-      previous?.remove();
+    if (!configured || privacyBlocked || choice() || dismissedForPage || suppressedViews.has(history.state?.view) || document.querySelector('.quiz-session')) {
+      removeNotice();
       return;
     }
-    if (previous) return;
+    if (previous) { positionNotice(); return; }
     const app = document.getElementById('app');
     if (!app) return;
     const section = document.createElement('section');
     section.id = 'academyAnalyticsNotice';
     section.className = 'academy-study-consent';
     section.setAttribute('aria-labelledby','academyAnalyticsNoticeTitle');
-    section.innerHTML = '<div class="academy-study-consent-copy"><h2 id="academyAnalyticsNoticeTitle">더 좋은 학습 환경을 함께 만들어요</h2><p>방문·설치·학습 이용 및 문항별 정오답 통계를 Google Analytics로 수집해 레슨과 문제를 개선합니다. 선택 사항이며 거부해도 학습할 수 있습니다.</p><details><summary>수집 항목 및 개인정보 안내</summary><p>브라우저 식별 쿠키, 방문 및 이용 시간, 기기, 화면·레슨 이용, 문항별 정오답 여부를 수집할 수 있습니다. 이메일, 노트, 검색어, 번역 원문, 선택한 답안은 직접 전송하지 않습니다. 설정에서 언제든 변경할 수 있습니다. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a></p></details></div><div class="academy-study-consent-actions"><button type="button" data-analytics-choice="granted">허용하고 학습하기</button><button type="button" data-analytics-choice="denied">허용 없이 학습하기</button></div>';
+    section.innerHTML = '<div class="academy-study-consent-copy"><h2 id="academyAnalyticsNoticeTitle">더 좋은 학습 환경을 함께 만들어요</h2><p>Google Analytics로 방문·설치·학습 이용 및 문항별 정오답 통계를 수집해 서비스를 개선합니다. 거부해도 학습할 수 있습니다.</p><details><summary>수집 항목 및 개인정보 안내</summary><p>브라우저 식별 쿠키, 방문 및 이용 시간, 기기, 화면·레슨 이용, 문항별 정오답 여부를 수집할 수 있습니다. 이메일, 노트, 검색어, 번역 원문, 선택한 답안은 직접 전송하지 않습니다. 설정에서 언제든 변경할 수 있습니다. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a></p></details></div><div class="academy-study-consent-actions"><button type="button" data-analytics-choice="granted">허용</button><button type="button" data-analytics-choice="denied">허용 안 함</button></div>';
     section.querySelectorAll('[data-analytics-choice]').forEach(button => button.addEventListener('click', () => {
       consent(button.dataset.analyticsChoice);
       // If persistent storage is unavailable, do not trap the learner or start tracking.
       dismissedForPage = true;
-      section.remove();
+      removeNotice();
     }));
-    app.before(section);
+    document.body.append(section);
+    positionNotice();
+    if (typeof ResizeObserver === 'function') {
+      noticeObserver = new ResizeObserver(positionNotice);
+      noticeObserver.observe(section);
+      const nav = document.querySelector('nav[aria-label="주 메뉴"]');
+      if (nav) noticeObserver.observe(nav);
+    }
   }
   function init() {
     start(); notice();
+    window.addEventListener('resize', positionNotice, {passive:true});
+    window.addEventListener('orientationchange', () => setTimeout(positionNotice, 100));
+    window.visualViewport?.addEventListener('resize', positionNotice, {passive:true});
+    // Route hooks run before some screens finish rendering; recheck after navigation settles.
+    document.addEventListener('click', () => setTimeout(notice,0));
     window.addEventListener('appinstalled', () => { if (!installed && track('pwa_install_detected')) installed = true; });
     window.addEventListener('popstate', () => setTimeout(route,0));
     window.addEventListener('pageshow', () => { route(); detectLaunch(); });
