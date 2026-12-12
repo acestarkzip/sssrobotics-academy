@@ -1,0 +1,444 @@
+{
+  "schemaVersion": "1.1.0",
+  "language": {
+    "concepts": "en",
+    "explanations": "ko"
+  },
+  "lessons": [
+    {
+      "id": "L-D1-01",
+      "domainId": "D1",
+      "objectiveIds": [
+        "1.1"
+      ],
+      "order": 1,
+      "title": "Stages, Layers, Prims and Properties",
+      "titleKo": "스테이지·레이어·프림·프로퍼티",
+      "difficulty": "Beginner",
+      "estimatedMinutes": 40,
+      "prerequisiteLessonIds": [],
+      "summaryEn": "A layer is a document that stores opinions (authored values), usually one USD file. A stage is the composed result of a root layer and every layer it brings in; viewers and simulators always show a stage. Prims are the objects in the scene, organized as a hierarchy and found by paths such as /World/Robot/Base. Properties hold a prim's data: attributes store typed values and relationships point to other objects. One prim can receive opinions from many layers, so the number of files says nothing about the number of objects.",
+      "keyPointsEn": [
+        "Layer = a document of opinions, usually one .usda/.usdc file (anonymous in-memory layers also exist).",
+        "Stage = the composed result of a root layer and all layers it brings in (UsdStage).",
+        "Prim = a node in the scene hierarchy, addressed by a path such as /World/Robot/Base.",
+        "Property = a prim's data: an attribute (typed value) or a relationship (path to other objects).",
+        "Session layer: stronger than the root layer and not saved with it by default.",
+        "Counting files does not count objects: one prim can gather opinions from many layers.",
+        "attr.GetPropertyStack() lists the layers that contribute to an attribute, strongest first; flattening loses this information."
+      ],
+      "explanationKo": "【이 레슨의 목표】\nOpenUSD 장면을 이루는 네 가지 기본 단위인 레이어(Layer), 스테이지(Stage), 프림(Prim), 프로퍼티(Property)를 서로 구분해서 설명할 수 있게 됩니다. 이후의 모든 레슨이 이 네 단어 위에서 진행됩니다.\n\n【핵심 먼저: 3줄 요약】\n① 레이어 = 장면 내용을 적어 둔 문서입니다. 보통 USD 파일 하나가 레이어 하나입니다.\n② 스테이지 = 여러 레이어를 겹쳐 합친 최종 장면입니다. 뷰어에 보이는 것은 항상 스테이지입니다.\n③ 프림 = 장면 속 물체 하나하나이고, 프로퍼티 = 그 물체가 가진 데이터(크기, 위치, 연결 대상)입니다.\n\n【쉬운 비유: 투명 필름 겹치기】\n투명 필름 여러 장에 사람마다 다른 내용을 그린 뒤, 겹쳐서 위에서 내려다보면 한 장의 완성된 그림이 보입니다. 필름 한 장이 레이어이고, 겹쳐서 보이는 완성된 그림이 스테이지입니다. 필름마다 그린 사람이 달라도 되고, 같은 자리에 여러 필름이 덧그릴 수도 있습니다.\n\n1단계. 레이어: 내용을 적어 두는 문서\n레이어에는 \"이 물체의 크기는 0.4다\", \"이 로봇은 여기에 있다\" 같은 내용이 적혀 있습니다. OpenUSD에서는 레이어에 적힌 이런 값 하나하나를 오피니언(Opinion)이라고 부릅니다. 이름 그대로 여러 레이어가 같은 값에 대해 서로 다른 오피니언을 낼 수 있습니다. 레이어 하나는 완성된 장면이 아니라 장면을 만드는 재료입니다.\n\n2단계. 스테이지: 레이어를 합친 최종 장면\n스테이지는 여러 레이어의 오피니언을 정해진 규칙에 따라 합친 결과입니다. 이렇게 합치는 과정을 컴포지션(Composition, 합성)이라고 합니다. 파일 하나를 열면, 그 파일이 연결해 둔 다른 레이어까지 모두 합쳐져 하나의 스테이지가 됩니다. 이때 처음 연 파일을 루트 레이어(Root Layer)라고 합니다. 연결하는 방법에는 레이어를 통째로 겹쳐 쌓는 서브레이어(Sublayer)와, 다른 파일의 물체를 원하는 위치로 가져오는 레퍼런스(Reference) 등이 있습니다. 자세한 방법은 컴포지션 영역에서 배웁니다.\n\n3단계. 프림: 장면 속 물체와 그 주소\n로봇, 로봇의 베이스, 컨베이어, 카메라처럼 장면을 이루는 요소 하나하나가 프림입니다. 프림은 폴더처럼 부모와 자식 관계로 쌓이고, /World/Robot/Base 같은 경로(Path)로 찾습니다. 컴퓨터의 폴더 경로를 읽는 방식과 같습니다. 'World 안의 Robot 안의 Base'라는 뜻입니다.\n\n4단계. 프로퍼티: 물체가 가진 실제 데이터\n프림은 그릇이고, 실제 데이터는 프로퍼티에 담깁니다. 프로퍼티는 두 종류뿐입니다.\n• 어트리뷰트(Attribute): 크기, 질량, 위치처럼 '값'을 담습니다. 예) size = 0.4\n• 릴레이션십(Relationship): \"이 그리퍼는 저 재질을 쓴다\"처럼 다른 대상을 '가리킵니다'.\n두 프로퍼티의 차이는 다음 레슨에서 자세히 다룹니다.\n\n5단계. 알아 둘 레이어 두 가지: 루트 레이어와 세션 레이어\n• 루트 레이어: 스테이지를 열 때 시작점이 된 파일입니다.\n• 세션 레이어(Session Layer): 스테이지를 열면 함께 생기는 임시 레이어입니다. 루트 레이어보다 강해서 여기에 적은 값이 우선하고, 기본적으로 파일과 함께 저장되지 않습니다. 뷰어에서 잠깐 물체를 숨겨 보는 것처럼 '이번에만 적용할 변경'에 씁니다.\n\n6단계. 시험 포인트: 파일 수와 물체 수는 다르다\n한 프림의 최종 모습은 여러 레이어가 나눠서 정할 수 있습니다. 로봇의 모양은 제조사 파일이, 위치는 배치 담당 파일이, 색은 디자인 파일이 정하는 식입니다. 반대로 파일 하나에 물체 수백 개가 들어 있을 수도 있습니다. 그래서 \"파일이 12개니 물체도 12개\"는 틀린 생각이고, \"이 값은 어느 레이어에서 왔는가\"를 추적하는 능력이 시험에서 자주 확인됩니다.\n\n7단계. 값의 출처를 확인하는 도구\n\"이 값은 어느 레이어에서 왔지?\"를 손으로 찾을 필요는 없습니다. Python에서 attr.GetPropertyStack()을 호출하면 그 어트리뷰트에 오피니언을 준 위치(레이어)가 강한 순서대로 나옵니다. 목록에서 실제 값을 가진 가장 위 항목이 최종 값의 출처입니다. usdview에서도 프로퍼티를 선택하면 같은 정보를 볼 수 있습니다. 반대로 스테이지를 평탄화(Flatten)하면 모든 레이어가 하나로 합쳐져 출처 정보가 사라지므로 출처 확인에는 쓸 수 없습니다. 어느 오피니언이 '더 강한지'의 규칙은 레슨 「강도 순서」에서 배웁니다.\n\n【그림으로 보기】\n[레이어] robot.usda → 로봇의 모양\n[레이어] layout.usda → 로봇의 위치\n[레이어] look.usda → 로봇의 색\n↓ 컴포지션(합성)\n[스테이지] 모양·위치·색이 모두 적용된 로봇 셀\n\n/World (프림)\n└ /World/Robot (프림)\n   └ /World/Robot/Base (프림) → size = 0.4 (어트리뷰트)\n\n【스스로 확인】\nQ1. 뷰어 화면에 보이는 것은 레이어인가요, 스테이지인가요? → 스테이지입니다. 레이어는 재료입니다.\nQ2. /World/Robot/Base에서 Base는 무엇인가요? → 프림입니다. 경로의 마지막 이름이 그 프림의 이름입니다.\nQ3. 프로퍼티의 두 종류는? → 값을 담는 어트리뷰트, 대상을 가리키는 릴레이션십입니다.\n\n【시험 영어】\ncomposed stage = 합성된 스테이지(최종 결과)\ncontributing layer = 그 값에 오피니언을 제공하는 레이어\nprim path = 프림 경로(/A/B/C)",
+      "keyTerms": [
+        {
+          "term": "Layer",
+          "ko": "레이어",
+          "definitionKo": "장면 내용(오피니언)을 적어 둔 문서. 보통 USD 파일 하나가 레이어 하나다. 쉽게 말해 '투명 필름 한 장'."
+        },
+        {
+          "term": "Stage",
+          "ko": "스테이지",
+          "definitionKo": "여러 레이어를 합쳐 만든 최종 장면. 뷰어와 시뮬레이터에 보이는 것은 항상 스테이지다."
+        },
+        {
+          "term": "Opinion",
+          "ko": "오피니언(의견)",
+          "definitionKo": "레이어에 적힌 값이나 설정 하나. 같은 값에 여러 오피니언이 있으면 가장 강한 것이 최종 값이 된다."
+        },
+        {
+          "term": "Prim",
+          "ko": "프림",
+          "definitionKo": "장면 속 물체 하나. /World/Robot처럼 경로로 찾으며, 데이터는 프로퍼티에 담는다."
+        },
+        {
+          "term": "Property",
+          "ko": "프로퍼티",
+          "definitionKo": "프림이 가진 데이터. 값을 담는 어트리뷰트와 대상을 가리키는 릴레이션십 두 종류뿐이다."
+        },
+        {
+          "term": "Root layer / Session layer",
+          "ko": "루트 레이어 / 세션 레이어",
+          "definitionKo": "루트 레이어는 스테이지를 열 때 시작한 파일. 세션 레이어는 그보다 강하고 기본적으로 저장되지 않는 임시 레이어."
+        }
+      ],
+      "codeExamples": [
+        {
+          "id": "CX-D1-01-a",
+          "language": "usda",
+          "title": "A minimal layer with prims and properties",
+          "code": "#usda 1.0\n(\n    defaultPrim = \"World\"\n)\n\ndef Xform \"World\"\n{\n    def Xform \"Robot\"\n    {\n        double3 xformOp:translate = (0, 0, 0.5)\n        uniform token[] xformOpOrder = [\"xformOp:translate\"]\n\n        def Cube \"Base\"\n        {\n            double size = 0.4\n        }\n    }\n}\n",
+          "explanationKo": "레이어 하나를 텍스트(.usda)로 본 모습입니다. World 안에 Robot, Robot 안에 Base가 있어 프림 세 개가 계층을 이룹니다. size와 xformOp:translate는 어트리뷰트입니다. 이 파일을 열면 스테이지가 됩니다."
+        },
+        {
+          "id": "CX-D1-01-b",
+          "language": "python",
+          "title": "Create a stage and inspect composed prims",
+          "code": "from pxr import Usd, UsdGeom\n\nstage = Usd.Stage.CreateInMemory()\nworld = UsdGeom.Xform.Define(stage, \"/World\")\nrobot = UsdGeom.Xform.Define(stage, \"/World/Robot\")\nbase = UsdGeom.Cube.Define(stage, \"/World/Robot/Base\")\nbase.GetSizeAttr().Set(0.4)\n\nfor prim in stage.Traverse():\n    print(prim.GetPath(), prim.GetTypeName())\n\n# Which layers contribute to the stage?\nfor layer in stage.GetLayerStack():\n    print(\"layer:\", layer.identifier)\n",
+          "explanationKo": "Python으로 프림 세 개를 만들고 Traverse()로 스테이지의 프림을 차례로 출력합니다. GetLayerStack()은 이 스테이지에 참여하는 레이어(세션 레이어와 루트 레이어)를 보여 줍니다. 프림 목록과 레이어 목록이 서로 다르다는 점을 확인해 보세요."
+        }
+      ],
+      "roboticsUseCaseKo": {
+        "title": "로봇 셀 디지털 트윈을 여러 팀이 함께 만들기",
+        "description": "6축 로봇팔, 컨베이어, 비전 카메라가 있는 로봇 셀을 OpenUSD로 만든다고 해 봅시다. 로봇팔의 모양은 제조사가 준 robot.usda, 셀 안의 배치는 레이아웃 담당의 layout.usda, 카메라 위치는 비전 담당의 vision.usda에 적습니다. 세 파일은 각자 레이어이고, 셀 파일을 열면 세 팀의 내용이 합쳐진 스테이지 하나가 보입니다. 프림 /Cell/Robot의 모양과 위치가 서로 다른 파일에서 왔다는 점이 이 레슨의 핵심입니다."
+      },
+      "commonMistakesKo": [
+        "레이어와 스테이지를 같은 것으로 생각한다 → 레이어는 재료(문서), 스테이지는 합친 결과입니다.",
+        "파일 수가 곧 물체 수라고 생각한다 → 한 물체가 여러 파일의 내용을 받을 수 있고, 한 파일에 물체가 여러 개 있을 수도 있습니다.",
+        "프림 자체에 값이 들어 있다고 생각한다 → 값은 프림의 프로퍼티(어트리뷰트, 릴레이션십)에 들어 있습니다.",
+        "세션 레이어를 저장되는 일반 파일로 생각한다 → 루트 레이어보다 강한 임시 레이어이며 기본적으로 저장되지 않습니다."
+      ],
+      "summaryKo": [
+        "레이어(Layer)는 오피니언(Opinion)을 적어 둔 문서이고, 스테이지(Stage)는 레이어들을 합친 최종 장면입니다.",
+        "프림(Prim)은 /World/Robot 같은 경로로 찾는 장면 속 물체이고, 데이터는 프로퍼티(Property)에 담깁니다.",
+        "프로퍼티는 값을 담는 어트리뷰트(Attribute)와 대상을 가리키는 릴레이션십(Relationship) 두 종류입니다.",
+        "한 프림의 값은 여러 레이어가 함께 정할 수 있으므로 '파일 수 = 물체 수'가 아닙니다."
+      ],
+      "confusingTermsKo": [
+        {
+          "terms": [
+            "Layer",
+            "Stage"
+          ],
+          "differenceKo": "레이어는 투명 필름 한 장, 스테이지는 필름을 모두 겹쳐서 보이는 완성된 그림입니다. 'open a stage'는 파일 하나(루트 레이어)에서 시작해 연결된 레이어를 모두 합친다는 뜻입니다."
+        },
+        {
+          "terms": [
+            "Root layer",
+            "Session layer"
+          ],
+          "differenceKo": "루트 레이어는 스테이지를 열 때 시작한 파일입니다. 세션 레이어는 그보다 강한 임시 레이어로, 기본적으로 저장되지 않습니다."
+        },
+        {
+          "terms": [
+            "Prim",
+            "Property"
+          ],
+          "differenceKo": "프림은 물체(그릇), 프로퍼티는 그 물체의 데이터(내용물)입니다."
+        }
+      ],
+      "examPhrasesKo": [
+        {
+          "en": "composed stage",
+          "ko": "합성된 스테이지(최종 결과)"
+        },
+        {
+          "en": "contributing layer",
+          "ko": "그 값에 오피니언을 제공하는 레이어"
+        },
+        {
+          "en": "prim path",
+          "ko": "프림 경로(/A/B/C)"
+        },
+        {
+          "en": "session layer",
+          "ko": "루트보다 강하고 기본적으로 저장되지 않는 임시 레이어"
+        }
+      ],
+      "sourceIds": [
+        "R01",
+        "R21",
+        "SRC-TR-STAGE-SETTING",
+        "SRC-GLOSSARY"
+      ],
+      "questionIds": [
+        "Q-D1-001",
+        "Q-D1-002",
+        "Q-D1-003",
+        "Q-D1-004",
+        "Q-D1-005",
+        "Q-D1-006",
+        "Q-D1-007",
+        "Q-D1-008"
+      ]
+    },
+    {
+      "id": "L-D2-02",
+      "domainId": "D2",
+      "objectiveIds": [
+        "2.2"
+      ],
+      "order": 11,
+      "title": "Strength Ordering: LIVRPS and LIVERPS",
+      "titleKo": "강도 순서: LIVRPS와 LIVERPS",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 45,
+      "prerequisiteLessonIds": [
+        "L-D2-04"
+      ],
+      "summaryEn": "When several opinions exist for the same property, exactly one wins: the strongest. Values are never merged or averaged. Strength comes from structure, not from file names or save times. Inside a layer stack the order is session layer, root layer, then sublayers in listed order (earlier is stronger). Across composition arcs the order is LIVRPS: Local, Inherits, VariantSets, References, Payloads, Specializes. Newer OpenUSD versions add Relocates between VariantSets and References (LIVERPS).",
+      "keyPointsEn": [
+        "Strongest opinion wins; values are not merged, summed or averaged.",
+        "Layer stack: session > root > first sublayer > later sublayers.",
+        "LIVRPS = Local, Inherits, VariantSets, References, Payloads, Specializes (strongest to weakest).",
+        "LIVERPS adds Relocates between VariantSets and References in newer OpenUSD versions.",
+        "Strength is structural: re-saving or renaming a file does not change it.",
+        "A referenced asset resolves its own layer stack first; from outside it counts as one 'R' step.",
+        "attr.GetPropertyStack() lists the contributing opinions, strongest first."
+      ],
+      "explanationKo": "【이 레슨의 목표】\n같은 값에 대해 여러 레이어가 서로 다른 내용을 적었을 때, 어느 것이 최종 값이 되는지 순서대로 판단할 수 있게 됩니다. 컴포지션 영역에서 가장 많이 묻는 주제입니다.\n\n【핵심 먼저: 3줄 요약】\n① 같은 값에 오피니언이 여러 개면 가장 강한 하나만 최종 값이 됩니다. 값을 더하거나 평균내지 않습니다.\n② 강도는 '어디에, 어떤 방식으로 연결되었는가'로 정해집니다. 저장 시각이나 파일 이름과는 무관합니다.\n③ 두 가지 순서만 기억합니다. 레이어 스택 순서(세션 > 루트 > 앞쪽 서브레이어 > 뒤쪽 서브레이어)와 아크 순서 LIVRPS입니다.\n\n【쉬운 비유: 회사의 결재 권한】\n같은 일에 여러 사람이 서로 다른 지시를 내리면, '누가 마지막에 말했는가'가 아니라 '누구의 권한이 더 높은가'로 결정됩니다. 권한은 직책으로 미리 정해져 있습니다. OpenUSD도 같습니다. 각 오피니언의 권한(강도)은 그 오피니언이 어떤 자리, 어떤 연결 방식으로 들어왔는지로 미리 정해져 있습니다.\n\n1단계. 왜 강도 규칙이 필요한가\n로봇 에셋 파일에는 최대 속도 sss:maxSpeed = 1.5가 적혀 있고, 셀의 안전 담당은 같은 값을 0.25로 낮추고 싶습니다. 두 오피니언이 같은 어트리뷰트를 가리키므로 결과는 하나여야 합니다. 이때 어느 쪽이 이길지를 정하는 규칙이 강도 순서(Strength Ordering)입니다.\n\n2단계. 첫 번째 순서: 레이어 스택 안에서\n레이어 스택(Layer Stack)은 루트 레이어, 그 서브레이어(Sublayer)들, 세션 레이어를 순서대로 묶은 목록입니다. 강한 순서는 다음과 같습니다.\n[세션 레이어] 가장 강함\n↓\n[루트 레이어] shot.usda\n↓\n[subLayers 목록의 첫 번째] safety.usda\n↓\n[subLayers 목록의 두 번째] layout.usda  가장 약함\n기억 팁: subLayers 목록에서 '위에 적힌 것'이 이깁니다. 나중에 적용된다고 이기는 것이 아닙니다.\n\n3단계. 두 번째 순서: 아크끼리 비교하는 LIVRPS\n아크(Arc)는 다른 곳의 데이터를 이 프림으로 연결해 오는 방법입니다. 강한 것부터 순서대로 외웁니다.\nL 로컬(Local): 지금 레이어 스택에 직접 적은 값 → '내가 직접 적은 것'\nI 인헤릿(Inherits): 공통 클래스에서 물려받은 값 → '회사 표준'\nV 배리언트 세트(VariantSets): 선택된 배리언트 안의 값 → '고른 옵션'\nR 레퍼런스(References): 가져온 에셋 안의 값 → '납품받은 원본'\nP 페이로드(Payloads): 필요할 때 불러오는 데이터 안의 값 → '나중에 싣는 짐'\nS 스페셜라이즈(Specializes): 어디서든 덮어쓸 수 있는 기본값 → '가장 약한 추천값'\n\n【참고: LIVERPS】\n최신 OpenUSD는 V와 R 사이에 리로케이트(Relocates, E)를 넣어 LIVERPS라고도 씁니다. 시험에서는 두 표기가 모두 보일 수 있으니 둘 다 알아 둡니다.\n\n4단계. 문제를 푸는 3단계 절차\n① 같은 프림, 같은 프로퍼티에 대한 오피니언을 모두 찾습니다.\n② 각 오피니언 옆에 '어떻게 들어왔는지'(레이어 스택의 몇 번째, 또는 L·I·V·R·P·S 중 무엇)를 적습니다.\n③ 가장 강한 하나를 고릅니다. 값을 합치거나 평균내지 않습니다.\n예) 레퍼런스한 에셋은 1.5, 선택된 배리언트 'safe'는 0.25, 로컬 값은 없음 → V가 R보다 강하므로 0.25.\n\n5단계. 고급: 아크 안에 또 아크가 있을 때\n레퍼런스로 가져온 에셋 안에도 자기만의 레이어 스택과 아크가 있습니다. 이때는 안쪽부터 판단합니다. 에셋 안에서 먼저 승자를 정하고, 바깥에서 보면 그 에셋 전체가 'R' 한 칸이 됩니다.\n예) asset.usda가 color = blue, 그 서브레이어 detail.usda가 color = red를 적었다면, 에셋 안에서는 포함하는 쪽(asset.usda)이 서브레이어보다 강하므로 blue가 이깁니다. 바깥 샷에 로컬 값이 없으면 최종 값도 blue입니다.\n\n6단계. 실제로 확인하는 방법\nPython에서 attr.GetPropertyStack()을 호출하면 그 어트리뷰트에 오피니언을 준 위치가 강한 순서대로 나옵니다. usdview에서도 프로퍼티를 선택하면 어느 레이어가 값을 주는지 볼 수 있습니다. 문제를 풀다 헷갈리면 실습 가이드의 강도 순서 예제를 직접 실행해 보세요.\n\n【스스로 확인】\nQ1. subLayers = [a.usda, b.usda]에서 둘 다 같은 값을 적었다면? → a.usda가 이깁니다. 앞쪽이 강합니다.\nQ2. 레퍼런스(x = 1)와 페이로드(x = 2)가 모두 있고 로컬 값이 없다면? → 1입니다. R이 P보다 강합니다.\nQ3. b.usda를 방금 다시 저장했다면 결과가 바뀌나요? → 아니요. 강도는 구조로 정해집니다.\n\n【시험 영어】\nstrongest opinion wins = 가장 강한 오피니언이 최종 값이 된다\nstrength ordering = 강도 순서\nlocal opinion = 현재 레이어 스택에 직접 적은 오피니언\nweaker than / stronger than = ~보다 약한 / ~보다 강한",
+      "keyTerms": [
+        {
+          "term": "Strength ordering",
+          "ko": "강도 순서",
+          "definitionKo": "같은 값에 오피니언이 여러 개일 때 어느 것이 이길지 정하는 규칙. 구조로 정해지며 시간과 무관하다."
+        },
+        {
+          "term": "Layer stack",
+          "ko": "레이어 스택",
+          "definitionKo": "루트 레이어, 그 서브레이어들, 세션 레이어를 강한 순서로 묶은 목록. 세션 > 루트 > 앞쪽 서브레이어 > 뒤쪽 서브레이어."
+        },
+        {
+          "term": "LIVRPS / LIVERPS",
+          "ko": "아크 강도 순서 약어",
+          "definitionKo": "Local, Inherits, VariantSets, (Relocates), References, Payloads, Specializes. 왼쪽이 강하다."
+        },
+        {
+          "term": "Local opinion",
+          "ko": "로컬 오피니언",
+          "definitionKo": "지금 보고 있는 레이어 스택에 직접 적은 오피니언. 아크로 가져온 어떤 값보다 강하다."
+        },
+        {
+          "term": "Property stack",
+          "ko": "프로퍼티 스택",
+          "definitionKo": "한 프로퍼티에 오피니언을 준 위치를 강한 순서로 나열한 목록. attr.GetPropertyStack()으로 본다."
+        }
+      ],
+      "codeExamples": [
+        {
+          "id": "CX-D2-02-a",
+          "language": "python",
+          "title": "Local beats reference, earlier sublayer beats later",
+          "code": "from pxr import Usd, Sdf\n\ndef layer(text):\n    l = Sdf.Layer.CreateAnonymous(\".usda\")\n    l.ImportFromString(\"#usda 1.0\\n\" + text)\n    return l\n\nasset = layer('(\\n defaultPrim = \"Arm\"\\n)\\ndef Xform \"Arm\"\\n{\\n double sss:speed = 1\\n}\\n')\nfast = layer('over \"Cell\"\\n{\\n over \"Arm\"\\n {\\n double sss:speed = 3\\n }\\n}\\n')\nslow = layer('over \"Cell\"\\n{\\n over \"Arm\"\\n {\\n double sss:speed = 2\\n }\\n}\\n')\n\nroot = layer('def Xform \"Cell\"\\n{\\n def \"Arm\" (\\n references = @%s@\\n )\\n {\\n }\\n}\\n' % asset.identifier)\nroot.subLayerPaths = [fast.identifier, slow.identifier]\n\nstage = Usd.Stage.Open(root)\nattr = stage.GetPrimAtPath(\"/Cell/Arm\").GetAttribute(\"sss:speed\")\nprint(attr.Get())   # 3.0 -> first sublayer (local) beats later sublayer and the reference\nfor spec in attr.GetPropertyStack():\n    print(spec.layer.identifier[-12:], spec.default)\n",
+          "explanationKo": "같은 sss:speed 값을 세 곳에서 적었습니다. 첫 번째 서브레이어(3), 두 번째 서브레이어(2), 레퍼런스한 에셋(1)입니다. 결과는 3입니다. GetPropertyStack()의 출력 순서가 곧 강한 순서이므로, 첫 번째 서브레이어 → 두 번째 서브레이어 → 레퍼런스 순으로 나옵니다."
+        },
+        {
+          "id": "CX-D2-02-b",
+          "language": "usda",
+          "title": "A variant opinion beats a referenced opinion",
+          "code": "#usda 1.0\n\ndef Xform \"Robot\" (\n    prepend references = @./robot_asset.usda@\n    variants = {\n        string speedMode = \"safe\"\n    }\n    prepend variantSets = \"speedMode\"\n)\n{\n    variantSet \"speedMode\" = {\n        \"safe\" {\n            double sss:maxSpeed = 0.25\n        }\n        \"fast\" {\n            double sss:maxSpeed = 1.5\n        }\n    }\n}\n",
+          "explanationKo": "robot_asset.usda(레퍼런스, R)에 sss:maxSpeed가 있어도, 같은 프림에서 선택된 배리언트 'safe'(V)의 0.25가 이깁니다. V가 R보다 강하기 때문입니다. 이 프림에 직접(로컬, L) 값을 적으면 배리언트보다도 강합니다."
+        }
+      ],
+      "roboticsUseCaseKo": {
+        "title": "에셋 원본을 고치지 않고 안전 속도 낮추기",
+        "description": "협동로봇 에셋 파일에는 제조사 기본 최대 속도 1.5가 들어 있습니다. 현장 안전 담당은 셀 파일의 안전 레이어(로컬)에 0.25를 적습니다. 로컬이 레퍼런스보다 강하므로 에셋 원본은 그대로 두고 이 셀에서만 안전 속도가 적용됩니다. 나중에 제조사가 에셋을 업데이트해도 안전 값은 유지됩니다."
+      },
+      "commonMistakesKo": [
+        "가장 최근에 저장한 파일이 이긴다고 생각한다 → 강도는 구조로 정해지며 저장 시각과 무관합니다.",
+        "subLayers 목록에서 뒤쪽이 이긴다고 생각한다 → 앞쪽(위에 적힌 것)이 더 강합니다.",
+        "페이로드는 나중에 로드되니 레퍼런스를 덮어쓴다고 생각한다 → 로드 시점과 강도는 무관하며 R이 P보다 강합니다.",
+        "배리언트는 프림에 직접 붙어 있으니 가장 강하다고 생각한다 → 로컬과 인헤릿이 배리언트보다 강합니다.",
+        "충돌하는 값을 합치거나 평균낸다고 생각한다 → 가장 강한 하나만 남습니다."
+      ],
+      "summaryKo": [
+        "같은 값에 오피니언이 여러 개면 가장 강한 하나만 최종 값이 되며, 합치거나 평균내지 않습니다.",
+        "레이어 스택 안에서는 세션 > 루트 > 앞쪽 서브레이어 > 뒤쪽 서브레이어 순으로 강합니다.",
+        "아크끼리는 LIVRPS(최신 표기 LIVERPS): 로컬 > 인헤릿 > 배리언트 > (리로케이트) > 레퍼런스 > 페이로드 > 스페셜라이즈.",
+        "강도는 구조로 정해지며 저장 시각과 무관합니다. 중첩된 구조는 안쪽부터 판단합니다."
+      ],
+      "confusingTermsKo": [
+        {
+          "terms": [
+            "LIVRPS",
+            "LIVERPS"
+          ],
+          "differenceKo": "LIVERPS는 LIVRPS의 V와 R 사이에 Relocates(E)를 넣은 최신 표기입니다. 나머지 순서는 같습니다."
+        },
+        {
+          "terms": [
+            "Inherits",
+            "Specializes"
+          ],
+          "differenceKo": "둘 다 공통 클래스의 값을 전해 주지만, 인헤릿은 두 번째로 강하고 스페셜라이즈는 가장 약합니다."
+        },
+        {
+          "terms": [
+            "Earlier sublayer",
+            "Later sublayer"
+          ],
+          "differenceKo": "subLayers 목록의 앞쪽이 강합니다. '나중에 적용되니 이긴다'는 흔한 오해입니다."
+        },
+        {
+          "terms": [
+            "Load order",
+            "Strength"
+          ],
+          "differenceKo": "로드 순서는 언제 읽느냐의 문제이고, 강도는 누가 이기느냐의 문제입니다. 둘은 관계가 없습니다."
+        }
+      ],
+      "examPhrasesKo": [
+        {
+          "en": "strongest opinion wins",
+          "ko": "가장 강한 오피니언이 최종 값이 된다"
+        },
+        {
+          "en": "strength ordering",
+          "ko": "강도 순서"
+        },
+        {
+          "en": "local opinion",
+          "ko": "현재 레이어 스택에 직접 적은 오피니언"
+        },
+        {
+          "en": "weaker than / stronger than",
+          "ko": "~보다 약한 / ~보다 강한"
+        }
+      ],
+      "sourceIds": [
+        "R12",
+        "R13",
+        "SRC-TR-ARCS"
+      ],
+      "questionIds": [
+        "Q-D2-009",
+        "Q-D2-010",
+        "Q-D2-011",
+        "Q-D2-012",
+        "Q-D2-013",
+        "Q-D2-014",
+        "Q-D2-015",
+        "Q-D2-016"
+      ]
+    },
+    {
+      "id": "L-D4-02",
+      "domainId": "D4",
+      "objectiveIds": [
+        "4.2"
+      ],
+      "order": 24,
+      "title": "Hydra Architecture",
+      "titleKo": "Hydra 아키텍처",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 35,
+      "prerequisiteLessonIds": [
+        "L-D4-01"
+      ],
+      "summaryEn": "Hydra is OpenUSD's rendering framework. It sits between scene data and renderers. A scene delegate (UsdImaging for USD stages) provides scene information, the render index tracks changes and manages what will be drawn, and a render delegate (for example HdStorm, the real-time delegate used by usdview) produces images. Because of this split, an application integrates once and switches renderers by swapping delegates. A render delegate only reads scene data; it does not author opinions into layers.",
+      "keyPointsEn": [
+        "Hydra sits between scene data and renderers.",
+        "Three parts: scene delegate (UsdImaging for USD), render index, render delegate.",
+        "OpenUSD ships HdStorm (real-time, used by usdview) plus example delegates such as HdEmbree and HdTiny.",
+        "Integrate once, switch renderers by swapping delegates.",
+        "A render delegate consumes data; it does not author opinions into layers.",
+        "Hydra is a framework, Storm is one render delegate; Hydra support does not mean identical images."
+      ],
+      "explanationKo": "【이 레슨의 목표】\nOpenUSD 장면이 화면의 이미지가 되기까지의 구조인 Hydra를 설명하고, 렌더러를 바꿔도 USD 데이터가 바뀌지 않는 이유를 말할 수 있게 됩니다.\n\n【핵심 먼저: 3줄 요약】\n① Hydra는 '장면 데이터'와 '그림을 그리는 렌더러' 사이를 이어 주는 OpenUSD의 렌더링 프레임워크입니다.\n② 세 부분으로 나뉩니다. 씬 델리게이트(데이터 공급) → 렌더 인덱스(변경 관리) → 렌더 델리게이트(실제 그리기).\n③ 렌더 델리게이트는 데이터를 읽기만 합니다. 렌더러를 바꿔도 USD 파일 내용은 바뀌지 않습니다.\n\n【쉬운 비유: 문서와 프린터 드라이버】\n문서 하나를 사무실의 여러 프린터로 출력할 수 있는 것은 프린터마다 드라이버가 있기 때문입니다. 문서 프로그램은 인쇄 기능을 한 번만 만들고, 프린터 회사는 드라이버만 만들면 됩니다. Hydra에서는 렌더 델리게이트가 이 '프린터 드라이버' 역할입니다. 그리고 인쇄를 한다고 원본 문서가 바뀌지 않듯, 렌더링을 한다고 USD 레이어가 바뀌지 않습니다.\n\n1단계. 렌더러란 무엇이고, 왜 Hydra가 필요한가\n렌더러(Renderer)는 3D 장면 데이터를 받아 화면에 보이는 이미지로 만드는 프로그램입니다. 빠르게 미리 보는 실시간 렌더러도 있고, 시간이 걸려도 사진처럼 만드는 고품질 렌더러도 있습니다. 앱마다 렌더러마다 연결 코드를 따로 만들면 일이 끝없이 늘어납니다. Hydra는 그 사이에 공통 연결 구조를 두어 이 문제를 줄입니다.\n\n2단계. Hydra의 세 부분\n• 씬 델리게이트(Scene Delegate): 장면 정보를 Hydra가 이해하는 형태로 넘겨줍니다. USD 스테이지는 UsdImaging이 이 역할을 합니다. 비유로는 '문서를 인쇄용 데이터로 바꾸는 단계'입니다.\n• 렌더 인덱스(Render Index): 무엇이 바뀌었는지 추적하고, 그릴 대상을 관리하는 목록입니다. 비유로는 '인쇄 대기열'입니다.\n• 렌더 델리게이트(Render Delegate): 렌더 인덱스와 씬 델리게이트의 정보를 받아 실제 이미지를 만드는 렌더러 연결부입니다. 비유로는 '프린터 드라이버'입니다.\n\n3단계. 데이터가 흐르는 방향\n[USD 스테이지] 레이어들을 합친 장면\n↓\n[씬 델리게이트] UsdImaging이 장면 정보를 넘김\n↓\n[렌더 인덱스] 변경 사항을 추적하고 그릴 대상을 관리\n↓\n[렌더 델리게이트] Storm(실시간 미리보기), 고품질 렌더러, 센서 시뮬레이션용 렌더러 등\n↓\n[이미지]\n화살표는 한 방향입니다. 렌더 델리게이트에서 스테이지 쪽으로 무언가를 다시 써 넣지 않습니다.\n\n4단계. OpenUSD에 들어 있는 렌더 델리게이트\nOpenUSD에는 실시간 렌더 델리게이트인 Storm(HdStorm)이 포함되어 있고, usdview가 이를 사용합니다. 구현 예제인 HdEmbree, HdTiny도 들어 있습니다. 여러 상용·오픈소스 렌더러도 자체 Hydra 렌더 델리게이트를 제공하므로, Hydra를 지원하는 앱에서는 델리게이트만 바꿔 같은 장면을 다른 렌더러로 볼 수 있습니다.\n\n5단계. 시험 포인트 세 가지\n• Hydra와 Storm은 다릅니다. Hydra는 구조(프레임워크), Storm은 그 위에서 동작하는 렌더 델리게이트 하나입니다.\n• 렌더 델리게이트는 레이어에 오피니언을 쓰지 않습니다. 렌더러 교체는 USD 데이터 변경이 아닙니다.\n• 'Hydra 호환'은 데이터를 주고받을 수 있다는 뜻이지, 모든 렌더러가 똑같은 이미지를 만든다는 뜻이 아닙니다. 이 내용은 다음 레슨 '시각화 전략'으로 이어집니다.\n\n【더 알아보기】\n최신 OpenUSD는 내부적으로 씬 인덱스(Scene Index)라는 구조도 사용합니다. 이 과정에서는 다루지 않으며, 시험 대비로는 위의 세 부분과 데이터 흐름을 이해하면 충분합니다.\n\n【스스로 확인】\nQ1. usdview에서 기본으로 쓰는 실시간 렌더 델리게이트는? → Storm(HdStorm)입니다.\nQ2. 렌더러를 Storm에서 다른 렌더러로 바꾸면 USD 파일이 수정되나요? → 아니요. 델리게이트는 읽기만 합니다.\nQ3. 'Hydra'와 'Storm' 중 프레임워크는? → Hydra입니다.\n\n【시험 영어】\nrender delegate = 렌더러 쪽 Hydra 연결부\nrender index = 변경을 추적하고 그릴 대상을 관리하는 Hydra 구조\nswap delegates = 델리게이트를 바꾸다\nconsume scene data = 장면 데이터를 읽어 사용하다(수정하지 않음)",
+      "keyTerms": [
+        {
+          "term": "Hydra",
+          "ko": "하이드라",
+          "definitionKo": "장면 데이터와 렌더러 사이를 이어 주는 OpenUSD의 렌더링 프레임워크. 렌더러 하나의 이름이 아니다."
+        },
+        {
+          "term": "Render delegate",
+          "ko": "렌더 델리게이트",
+          "definitionKo": "실제로 이미지를 만드는 렌더러 쪽 연결부. 쉽게 말해 Hydra의 '프린터 드라이버'."
+        },
+        {
+          "term": "Scene delegate",
+          "ko": "씬 델리게이트",
+          "definitionKo": "장면 정보를 Hydra에 넘겨주는 쪽. USD 스테이지는 UsdImaging이 이 역할을 한다."
+        },
+        {
+          "term": "Render index",
+          "ko": "렌더 인덱스",
+          "definitionKo": "무엇이 바뀌었는지 추적하고 그릴 대상을 관리하는 Hydra 내부 목록. 비유하면 '인쇄 대기열'."
+        },
+        {
+          "term": "HdStorm (Storm)",
+          "ko": "스톰",
+          "definitionKo": "OpenUSD에 포함된 실시간 렌더 델리게이트. usdview가 사용한다."
+        },
+        {
+          "term": "UsdImaging",
+          "ko": "UsdImaging",
+          "definitionKo": "USD 스테이지를 Hydra에 공급하는 계층. 씬 델리게이트 역할을 한다."
+        }
+      ],
+      "codeExamples": [
+        {
+          "id": "CX-D4-02-a",
+          "language": "text",
+          "title": "Hydra data flow",
+          "code": "USD Stage (layers composed)\n      |\n      v\nUsdImaging  (scene delegate: provides scene information)\n      |\n      v\n  Render index  (tracks changes, manages the scene)\n      |\n      +--> Storm render delegate      (real-time preview)\n      +--> Path-tracer render delegate (final-quality images)\n      +--> Custom delegate             (e.g. sensor simulation)",
+          "explanationKo": "Hydra의 데이터 흐름을 글자로 그린 그림입니다. 하나의 스테이지가 렌더 인덱스를 거쳐 여러 렌더 델리게이트로 갈 수 있습니다. 화살표가 모두 아래 방향(읽기)이라는 점에 주목하세요."
+        },
+        {
+          "id": "CX-D4-02-b",
+          "language": "shell",
+          "title": "Choosing a renderer in usdview",
+          "code": "# open a stage in usdview (Hydra-based; uses HdStorm for real-time viewing)\nusdview robot_cell.usda\n\n# list or pick a different render delegate if plugins are installed\nusdview --renderer Storm robot_cell.usda\n",
+          "explanationKo": "usdview는 Hydra 기반 뷰어입니다. 기본은 Storm이고, 다른 렌더 델리게이트 플러그인이 설치되어 있으면 --renderer로 고를 수 있습니다. 설치 상태와 버전에 따라 선택지가 다릅니다."
+        }
+      ],
+      "roboticsUseCaseKo": {
+        "title": "같은 로봇 셀을 세 가지 용도로 렌더링하기",
+        "description": "로봇 셀 USD 파일 하나를 엔지니어는 Storm으로 실시간 확인하고, 영업팀은 고품질 렌더러로 제안서 이미지를 만들고, 인지팀은 카메라 센서 시뮬레이션용 렌더러로 학습용 이미지를 만듭니다. 장면 데이터는 하나이고 바뀌는 것은 렌더 델리게이트뿐입니다. 렌더링 때문에 셀 파일이 수정되는 일은 없습니다."
+      },
+      "commonMistakesKo": [
+        "Hydra를 렌더러 하나의 이름으로 생각한다 → Hydra는 구조(프레임워크)이고, Storm 같은 렌더 델리게이트가 그 위에서 동작합니다.",
+        "렌더 델리게이트가 USD 레이어를 수정한다고 생각한다 → 델리게이트는 데이터를 읽어 이미지를 만들 뿐 오피니언을 쓰지 않습니다.",
+        "데이터가 렌더러에서 스테이지 쪽으로 흐른다고 생각한다 → 스테이지 → 씬 델리게이트 → 렌더 인덱스 → 렌더 델리게이트, 한 방향입니다.",
+        "Hydra를 지원하면 어느 렌더러든 같은 이미지가 나온다고 생각한다 → 렌더러마다 재질과 조명 해석이 달라 결과가 다를 수 있습니다."
+      ],
+      "summaryKo": [
+        "Hydra는 장면 데이터와 렌더러 사이를 이어 주는 OpenUSD의 렌더링 프레임워크입니다.",
+        "씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트 순으로 데이터가 한 방향으로 흐릅니다.",
+        "OpenUSD에는 실시간 렌더 델리게이트 Storm(HdStorm)이 포함되어 있고 usdview가 이를 사용합니다.",
+        "렌더 델리게이트는 데이터를 읽기만 하므로, 렌더러를 바꿔도 USD 레이어는 바뀌지 않습니다."
+      ],
+      "confusingTermsKo": [
+        {
+          "terms": [
+            "Scene delegate",
+            "Render delegate"
+          ],
+          "differenceKo": "씬 델리게이트는 장면 데이터를 '넘겨주는' 쪽, 렌더 델리게이트는 그 데이터로 '그림을 만드는' 쪽입니다."
+        },
+        {
+          "terms": [
+            "Hydra",
+            "Storm"
+          ],
+          "differenceKo": "Hydra는 프레임워크(구조), Storm(HdStorm)은 그 위의 렌더 델리게이트 하나입니다."
+        },
+        {
+          "terms": [
+            "Hydra compatible",
+            "Identical images"
+          ],
+          "differenceKo": "Hydra 호환은 데이터를 주고받을 수 있다는 뜻일 뿐, 렌더러마다 결과 이미지는 다를 수 있습니다."
+        }
+      ],
+      "examPhrasesKo": [
+        {
+          "en": "render delegate",
+          "ko": "렌더러 쪽 Hydra 연결부"
+        },
+        {
+          "en": "render index",
+          "ko": "변경을 추적하고 그릴 대상을 관리하는 Hydra 구조"
+        },
+        {
+          "en": "swap delegates",
+          "ko": "델리게이트를 바꾸다"
+        },
+        {
+          "en": "consume scene data",
+          "ko": "장면 데이터를 읽어 사용하다(수정하지 않음)"
+        }
+      ],
+      "sourceIds": [
+        "R18"
+      ],
+      "questionIds": [
+        "Q-D4-007",
+        "Q-D4-008",
+        "Q-D4-009",
+        "Q-D4-010",
+        "Q-D4-011",
+        "Q-D4-012"
+      ]
+    }
+  ]
+}
