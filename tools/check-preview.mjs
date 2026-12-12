@@ -238,3 +238,19 @@ const old=read('questions.previous-round7-20261212.json'),current=[...read('ques
 assert.equal(old.length,4);for(const q of old){const now=current.find(x=>x.id===q.id);assert(now);assert.equal(now.answer,q.answer);assert.notEqual(helpers.questionRevision(now),helpers.questionRevision(q));const d={ids:[q.id],revisions:[helpers.questionRevision(q)]};assert.equal(helpers.questionRevision(helpers.priorRevisionPool(d,current,old)[0]),d.revisions[0]);}
 console.log('PASS: R7 previous translation revisions preserved');
 }
+
+// Question topic context: all 30 objectives, all live questions, language modes, timed guard.
+{
+const topicCode=extract('const questionTopicCatalog=','function bankScreen()');
+const topic=new Function('esc',topicCode+'return {questionTopicCatalog,questionTopicMarkup}')(esc);
+const curriculum=JSON.parse(fs.readFileSync('content/curriculum.json','utf8')).domains;
+assert.equal(Object.keys(topic.questionTopicCatalog).length,4);
+assert.equal(Object.values(topic.questionTopicCatalog).reduce((n,d)=>n+Object.keys(d.objectives).length,0),30);
+const read=p=>JSON.parse(fs.readFileSync('content/associate-v2/'+p,'utf8')).questions;
+const qs=[...read('questions.json'),...read('questions.extra.json'),...read('questions.mock.json'),...read('questions.mock.expansion.json').filter(q=>!/^QM-0[12]-/.test(q.id))];
+assert.equal(qs.length,850);
+for(const q of qs){const d=curriculum.find(d=>d.id===q.domainId),o=d.objectives.find(o=>o.id===q.objectiveId);assert(o,q.id);assert.equal(topic.questionTopicCatalog[d.id].objectives[o.id].ko,o.titleKo);const both=topic.questionTopicMarkup(q,'both');assert(both.includes(esc(d.titleKo))&&both.includes(esc(o.titleKo))&&both.includes(esc(o.title)));const timed=topic.questionTopicMarkup(q,'both',true);assert(timed.includes(esc(d.title))&&!timed.includes('question-topic-objective')&&!timed.includes('세부 학습 목표'));assert(!topic.questionTopicMarkup(q,'ko').includes('question-topic-en'));assert(!topic.questionTopicMarkup(q,'en').includes('시험 영역'));}
+assert.equal(topic.questionTopicMarkup({domainId:'__proto__',objectiveId:'x'}),'');assert(!topic.questionTopicMarkup({domainId:'D2',objectiveId:'unknown'}).includes('question-topic-objective'));
+assert(html.includes('questionTopicMarkup(q,lang,m.timed)'));assert(html.includes("</summary>'+questionTopicMarkup(q,languageMode())"));
+console.log('PASS: topic context for 850 questions, 30 objectives, language modes and timed exam guard');
+}
