@@ -1463,8 +1463,8 @@ An asset defines a 'color' variant set with red, blue and green, but no layer au
   - [오답 · 함정: 첫 번째 자동 선택] 첫 번째 배리언트가 자동으로 선택되지 않습니다. 그래서 에셋에서 기본 선택을 정해 두는 것이 안전합니다.
 - **C.** All three, blended together / 세 가지를 섞은 결과
   - [오답 · 함정: 모두 적용] 배리언트는 섞이지 않고 세트마다 하나만 선택됩니다. 선택이 없으면 아무것도 적용되지 않습니다.
-- **D.** A random one each time it opens / 열 때마다 무작위로 하나
-  - [오답 · 함정: 무작위 선택] 컴포지션은 결정적입니다. 선택이 없을 때 무작위로 고르는 일은 없습니다.
+- **D.** The variant that was authored last in the file / 파일에 마지막으로 작성된 배리언트
+  - [오답 · 함정: 마지막 것 적용] 작성 순서로 고르지 않습니다. 선택도 폴백도 없으면 어떤 배리언트도 적용되지 않습니다.
 
 <details><summary>종합 해설</summary>
 
@@ -1603,8 +1603,8 @@ A studio is about to design the layer stack for a new robot-cell pipeline. What 
   - [오답 · 함정: 렌더러부터] 렌더러는 시각화 단계의 선택입니다. 레이어를 나누는 기준은 팀별 책임입니다.
 - **B.** How many sublayers the final shot will have / 최종 샷에 들어갈 서브레이어 개수
   - [오답 · 함정: 개수부터] 레이어 개수는 책임을 정한 뒤에 따라오는 결과입니다. 숫자부터 정하면 누가 무엇을 쓰는지 불분명해집니다.
-- **C.** Which file format each team prefers to save / 팀마다 선호하는 저장 포맷
-  - [오답 · 함정: 포맷부터] 포맷은 강도나 책임과 관계가 없습니다. 워크스트림 설계의 출발점이 아닙니다.
+- **C.** Which file format each team will save in / 팀마다 저장할 파일 포맷
+  - [오답 · 함정: 포맷 먼저] 포맷은 나중에 정해도 됩니다. 먼저 팀별로 쓰는 경로·프로퍼티 책임을 정해야 레이어를 나눌 수 있습니다.
 - **D.** Which team writes which paths and properties / 팀별 담당 경로·프로퍼티 ✅
   - [정답] 레이어 구조보다 각 팀이 무엇을 책임지는지가 먼저입니다. 어떤 팀이 어떤 프림 경로와 프로퍼티를 작성하는지 답이 있어야 레이어를 나눌 수 있습니다.
 
@@ -1861,10 +1861,10 @@ Which of these counts as a proper approval record for a robot asset?
   - [오답 · 함정: 이름 = 승인] 파일 이름에 _approved를 붙이는 것은 승인 기록이 아닙니다. 누가 어떤 버전을 승인했는지 알 수 없습니다.
 - **B.** Who approved which version, and when / 누가 어떤 버전을 언제 승인했는지 ✅
   - [정답] 승인 기록에는 누가, 언제, 어떤 버전을 승인했는지가 남아야 합니다. 이 정보가 있어야 나중에 같은 상태를 확인할 수 있습니다.
-- **C.** A green thumbnail in the asset folder / 에셋 폴더 안의 초록색 썸네일
-  - [오답 · 함정: 표시 = 기록] 썸네일 색은 사람이 정한 표시일 뿐입니다. 승인자와 버전, 시점이 남지 않습니다.
-- **D.** A chat message saying 'looks fine' / '괜찮아 보여요'라는 채팅 메시지
-  - [오답 · 함정: 대화 = 기록] 채팅은 어떤 버전을 보고 한 말인지 남지 않습니다. 정식 승인 기록으로 쓰기 어렵습니다.
+- **C.** The latest commit time of the asset file / 에셋 파일의 마지막 커밋 시각
+  - [오답 · 함정: 시각만 기록] 언제 바뀌었는지는 알 수 있지만, 누가 어떤 버전을 승인했는지는 알 수 없습니다.
+- **D.** A reviewer's 'looks fine' note with no version / 버전 표시 없는 리뷰어의 '괜찮아 보여요' 메모
+  - [오답 · 함정: 버전 없는 승인] 어떤 버전을 승인했는지가 없으면 나중에 재현하거나 추적할 수 없습니다.
 
 <details><summary>종합 해설</summary>
 
@@ -2175,12 +2175,12 @@ A new robot asset opens perfectly on its author's workstation, so the author mar
 
 > 새 로봇 에셋이 작성자 PC에서 완벽하게 열리자 작성자가 이식성 확인 완료로 표시했습니다. 이것이 충분한 증거가 아닌 이유는 무엇입니까?
 
-- **A.** The author must be on the AOUSD board / 작성자가 AOUSD 이사회 소속이어야 한다
-  - [오답 · 함정: 권위 = 검증] 누가 만들었는지는 검증을 대신하지 못합니다. 이식성은 환경을 바꿔 확인합니다.
-- **B.** Workstations always render too dark / 작업용 PC는 늘 너무 어둡게 렌더한다
-  - [오답 · 함정: 렌더 품질] 렌더 밝기는 이식성과 관계가 없습니다. 문제는 그 PC에만 있는 경로와 플러그인입니다.
-- **C.** Portability is only tested in .usdz form / 이식성은 .usdz 형태에서만 검사한다
-  - [오답 · 함정: 포맷 조건] 포맷과 관계없이 깨끗한 환경에서 열어 봐야 합니다. .usdz만 검사 대상인 것은 아닙니다.
+- **A.** The asset must first be converted to .usdc / 먼저 에셋을 .usdc 포맷으로 변환해야 한다
+  - [오답 · 함정: 포맷 탓] 인코딩은 이식성 증거가 아닙니다. 다른 환경에서 열어 봐야 로컬 경로·플러그인 의존을 찾을 수 있습니다.
+- **B.** Its author's renderer may differ in color / 작성자 렌더러의 색감이 다른 곳과 다를 수 있다
+  - [오답 · 함정: 색감 문제로 착각] 색감은 이식성과 다른 문제입니다. 이식성은 다른 환경에서도 경로·플러그인 없이 열리는지입니다.
+- **C.** It needs a second author's approval first / 다른 작성자의 승인이 먼저 필요하다
+  - [오답 · 함정: 승인 = 이식성] 승인 절차는 품질 관리일 뿐, 다른 환경에서 열리는지 증명하지 않습니다.
 - **D.** Local paths or plugins may hide problems / 로컬 경로나 플러그인이 문제를 가릴 수 있다 ✅
   - [정답] 작성자 PC에만 있는 절대 경로 텍스처나 플러그인 덕분에 열렸을 수 있습니다. 깨끗한 환경에서 열어 보고 자동 검사를 돌려야 합니다.
 
@@ -2457,12 +2457,12 @@ During a remote review, one reviewer sees the robot arm raised while the other s
 
 > 원격 리뷰 중 한 리뷰어는 로봇팔이 올라가 있고 다른 리뷰어는 내려가 있는 것을 봅니다. 둘 다 같은 스테이지를 열었습니다. 먼저 무엇을 비교해야 합니까?
 
-- **A.** The AOUSD membership of the tool / 툴 회사의 AOUSD 회원 여부
-  - [오답 · 함정: 회원 = 상태] 회원 여부는 장면 상태와 관계가 없습니다. 비교할 것은 타임코드 같은 씬 상태입니다.
+- **A.** The renderer version each reviewer runs / 리뷰어마다 쓰는 렌더러 버전
+  - [오답 · 함정: 렌더러 탓] 렌더러 버전은 모양이나 색감에 영향을 줄 수 있지만, 팔이 올라가고 내려간 자세 차이는 보고 있는 시간(타임코드)에서 옵니다.
 - **B.** The file format of the stage / 스테이지의 파일 포맷
   - [오답 · 함정: 포맷 = 자세] 포맷은 장면 내용을 바꾸지 않습니다. 같은 스테이지라면 포맷과 무관하게 같은 데이터입니다.
-- **C.** Their monitors' refresh rate / 모니터의 주사율
-  - [오답 · 함정: 하드웨어 = 자세] 주사율은 화면 갱신 속도일 뿐입니다. 로봇팔의 자세를 바꾸지 않습니다.
+- **C.** The camera each reviewer is looking through / 리뷰어마다 보고 있는 카메라
+  - [오답 · 함정: 카메라와 혼동] 카메라는 보는 방향을 바꿀 뿐 팔의 자세를 바꾸지 않습니다. 자세 차이는 타임코드 차이입니다.
 - **D.** The timecode each one is viewing / 각자 보고 있는 타임코드 ✅
   - [정답] 씬 상태에는 타임코드도 포함됩니다. 두 리뷰어가 서로 다른 타임코드를 보면 로봇팔이 한쪽은 올라가 있고 한쪽은 내려가 있습니다.
 
@@ -2489,8 +2489,8 @@ Three sites must produce comparable review images of the same robot cell. What s
   - [오답 · 함정: 결과만 공유] 결과 이미지만으로는 같은 조건을 다시 만들 수 없습니다. 조건 자체를 공유해야 합니다.
 - **B.** A review layer plus documented settings / 리뷰 레이어와 렌더러 설정 문서 ✅
   - [정답] 리뷰용 카메라·조명·배리언트 선택을 별도의 리뷰 레이어로 만들고 렌더러 설정을 문서화해 함께 공유하면 재현성이 높아집니다.
-- **C.** Each site's own favorite viewer app / 사이트마다 각자 선호하는 뷰어 앱
-  - [오답 · 함정: 각자 도구] 뷰어와 설정이 다르면 이미지가 달라집니다. 같은 조건을 맞추는 것이 목적입니다.
+- **C.** Each site's own viewer app and defaults / 사이트마다 쓰는 뷰어 앱과 기본 설정
+  - [오답 · 함정: 사이트별 도구] 사이트마다 다른 앱과 기본값을 쓰면 이미지가 달라집니다. 공유 리뷰 레이어와 문서화한 설정이 필요합니다.
 - **D.** A flattened copy with the cameras removed / 카메라를 뺀 평탄화 복사본 파일
   - [오답 · 함정: 평탄화 = 재현] 카메라가 없으면 구도부터 달라집니다. 평탄화는 리뷰 조건을 맞추는 방법이 아닙니다.
 
@@ -2513,8 +2513,8 @@ Two Hydra-compatible renderers show noticeably different material looks for the 
 
 > Hydra 호환 렌더러 두 개가 같은 스테이지, 카메라, 조명에서 눈에 띄게 다른 재질 느낌을 보여 줍니다. 이것이 한 렌더러가 고장 났다는 증거입니까?
 
-- **A.** No; Hydra randomizes material output / 아니다. Hydra가 재질을 무작위로 바꾼다
-  - [오답 · 함정: 무작위] Hydra가 재질을 무작위로 바꾸지는 않습니다. 차이는 각 렌더러의 해석 방식에서 옵니다.
+- **A.** No; the material files were cached differently / 아니다. 재질 파일이 다르게 캐시되었을 뿐이다
+  - [오답 · 함정: 캐시 탓] 캐시 차이를 가정할 근거가 없습니다. 같은 장면도 렌더러마다 셰이딩 해석이 다를 수 있습니다.
 - **B.** Yes; Hydra guarantees identical images / 그렇다. Hydra는 같은 이미지를 보장한다
   - [오답 · 함정: 호환 = 동일] Hydra는 데이터를 주고받는 구조입니다. 모든 렌더러가 같은 이미지를 낸다는 보장은 없습니다.
 - **C.** Yes; the stage must have been changed / 그렇다. 스테이지가 바뀌었을 것이다
@@ -2636,27 +2636,27 @@ Stage.Flatten()은 모든 아크를 풀어 합성 결과를 한 레이어로 굽
 
 ### Q-D4-059 · 4.5 · Beginner · 이해 · doc-verified
 
-In the two-step data exchange pattern, what should the first (extraction) step do?
+In the two-step data exchange pattern, what does the second (conversion) step do?
 
-> 2단계 데이터 교환 패턴에서 첫 번째(추출) 단계는 무엇을 해야 합니까?
+> 2단계 데이터 교환 패턴에서 두 번째(변환) 단계는 무엇을 합니까?
 
-- **A.** Copy source faithfully, record units / 원본에 충실하게 옮기고 단위를 기록 ✅
-  - [정답] 1단계 추출은 원본 데이터를 최대한 충실하게 USD로 옮기고, 원본 단위·구조를 유지하며 metersPerUnit과 upAxis를 정확히 기록합니다.
-- **B.** Simplify polygons for the viewer / 뷰어에 맞게 폴리곤을 단순화
-  - [오답 · 함정: 변환 먼저] 폴리곤 단순화는 소비자에 맞추는 2단계 변환 작업입니다. 추출 단계에서 하면 원본 정보가 사라집니다.
-- **C.** Convert units for each consumer / 소비자마다 단위를 바꿔 저장
-  - [오답 · 함정: 단위 변환 먼저] 소비자별 단위 변환은 2단계의 일입니다. 1단계는 원본 단위를 유지하고 정확히 기록합니다.
-- **D.** Rename everything to match the client / 고객사 규칙에 맞게 이름을 모두 정리
-  - [오답 · 함정: 이름 정리 먼저] 이름 정리도 소비자 요구에 맞추는 2단계 작업입니다. 추출 단계는 원본에 충실해야 합니다.
+- **A.** Builds each consumer's output from the extraction / 추출본에서 소비자별 결과물을 만든다 ✅
+  - [정답] 2단계 변환은 1단계 추출본을 바탕으로 소비자마다 단위·축 변환, 단순화, 이름 정리 등을 해서 결과물을 만듭니다.
+- **B.** Overwrites the extraction with the simplified data / 단순화한 데이터로 추출본을 덮어쓴다
+  - [오답 · 함정: 원본 덮어쓰기] 추출본은 다른 소비자용 변환을 다시 만들 기준이라 덮어쓰지 않고 남겨 둡니다.
+- **C.** Records the source's units and axis for the first time / 원본의 단위와 축을 처음으로 기록한다
+  - [오답 · 함정: 1단계 일과 혼동] 단위·축 기록은 1단계(추출)에서 원본을 옮길 때 합니다. 2단계는 소비자에 맞게 바꿉니다.
+- **D.** Sends the CAD source file to every consumer unchanged / CAD 원본 파일을 바꾸지 않고 모든 소비자에게 보낸다
+  - [오답 · 함정: 변환 생략] 소비자마다 필요한 형태가 다르므로 변환 단계에서 맞춰 만들어야 합니다.
 
 <details><summary>종합 해설</summary>
 
-정답: A. 1단계는 원본에 충실한 추출과 단위 기록입니다.  
+정답: A. 2단계 변환은 추출본에서 소비자별 결과물을 만듭니다.  
   
 왜 그런가요?  
-1단계(추출)는 원본 데이터를 최대한 충실하게 USD로 옮기며 원본 단위·구조를 유지하고 metersPerUnit, upAxis를 정확히 기록합니다. 2단계(변환)는 소비자별 요구에 맞게 단위/축 변환, 폴리곤 단순화, 이름 정리 등을 합니다.  
+1단계는 원본을 충실하게 옮기고 단위·축을 기록합니다. 2단계는 그 추출본을 바탕으로 소비자마다 필요한 형태(단위·축 변환, 폴리곤 단순화, 이름 정리)로 바꿉니다. 추출본이 남아 있으니 다른 소비자용 변환도 다시 만들 수 있습니다.  
   
-기억 팁: 1단계 = 충실, 2단계 = 맞춤.  
+기억 팁: 1단계 = 충실하게, 2단계 = 소비자에 맞게.  
   
 다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 3단계 '2단계 교환 패턴'
 
@@ -2668,8 +2668,8 @@ The same robot is exchanged for two consumers: a customer visualization review a
 
 > 같은 로봇을 두 소비자, 즉 고객 시각화 리뷰와 물리 시뮬레이션에 넘깁니다. 시뮬레이션 소비자에게는 어떤 데이터가 반드시 살아남아야 합니까?
 
-- **A.** Marketing render settings / 마케팅용 렌더 설정
-  - [오답 · 함정: 렌더 = 물리] 렌더 설정은 이미지 품질과 관련됩니다. 시뮬레이션 소비자의 필수 데이터가 아닙니다.
+- **A.** Lighting and render settings / 조명과 렌더 설정
+  - [오답 · 함정: 시각화 데이터] 조명·렌더 설정은 시각화 소비자에게 필요합니다. 시뮬레이션에는 조인트·질량·충돌체가 필수입니다.
 - **B.** Only shapes and material looks / 형상과 재질 느낌만
   - [오답 · 함정: 시각화 기준 적용] 형상과 재질은 시각화 리뷰의 기준입니다. 시뮬레이션은 물리 데이터 없이는 동작하지 않습니다.
 - **C.** The full editable CAD history / 편집 가능한 CAD 이력 전체
@@ -2911,13 +2911,13 @@ A new trainee asks where to learn OpenUSD beyond vendor marketing. Which set lis
 
 > 새 교육생이 벤더 홍보 자료 말고 OpenUSD를 어디서 배울 수 있는지 묻습니다. OpenUSD 커뮤니티 자원을 나열한 것은 무엇입니까?
 
-- **A.** Comments inside random USDA files / 인터넷의 아무 USDA 파일 속 주석
-  - [오답 · 함정: 아무 파일] 출처를 알 수 없는 파일 주석은 검증된 자료가 아닙니다. 공식 문서와 커뮤니티 자원을 씁니다.
-- **B.** Only paid courses from AOUSD members / AOUSD 회원사가 파는 유료 강좌만
-  - [오답 · 함정: 회원사 = 유일한 자료] 공식 문서와 저장소는 누구나 볼 수 있습니다. 유료 강좌만 있는 것이 아닙니다.
-- **C.** Private SDK notes from a single vendor / 한 벤더만 가진 비공개 SDK 메모
-  - [오답 · 함정: 벤더 = 출처] 한 벤더의 비공개 자료는 커뮤니티 자원이 아닙니다. 공개된 문서와 저장소가 기본입니다.
-- **D.** openusd.org docs, the repo, Learn OpenUSD / openusd.org·저장소·포럼 ✅
+- **A.** Code comments in sample USDA files online / 인터넷에서 찾은 예제 USDA 파일 속 주석들
+  - [오답 · 함정: 비공식 자료] 예제 파일 주석은 정확성과 최신성을 보장하지 않습니다. 공식 문서와 저장소, 학습 과정이 기준입니다.
+- **B.** Only paid courses from AOUSD members / AOUSD 회원사가 판매하는 유료 강좌뿐
+  - [오답 · 함정: 유료만 있음] OpenUSD 학습 자료는 공개되어 있습니다. AOUSD 회원사 강좌만 있는 것이 아닙니다.
+- **C.** Private SDK notes from a single vendor / 한 벤더만 가지고 있는 비공개 SDK 메모
+  - [오답 · 함정: 비공개 자료] 커뮤니티 자료는 공개되어 누구나 볼 수 있어야 합니다. 비공개 메모는 커뮤니티 자료가 아닙니다.
+- **D.** openusd.org docs, the repo, Learn OpenUSD / openusd.org 문서·저장소·학습 과정 ✅
   - [정답] 커뮤니티 자원으로는 오픈소스 저장소와 openusd.org 공식 문서(API, 스펙, 툴셋), NVIDIA Learn OpenUSD 커리큘럼, 포럼과 커뮤니티 토론이 있습니다.
 
 <details><summary>종합 해설</summary>

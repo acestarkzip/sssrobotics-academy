@@ -1,7 +1,7 @@
 # TASK 01. 시험 직전 핵심 요약집
 
 > S급로봇연구소 아카데미 자체 제작 보충 자료입니다. NVIDIA 공식 자료가 아니며, 실제 시험 문항이나 출제 범위를 단정하지 않고 합격을 보장하지 않습니다.
-> 기준: NVIDIA 공식 시험 페이지(`SRC-EXAM`)와 NCA OpenUSD 스터디 가이드 v0.4(`SRC-GUIDE`, 스스로 *provisional blueprint*라고 밝힘). 2026-12-10 기준이므로 응시 전 공식 페이지를 다시 확인하세요.
+> 기준: NVIDIA 공식 시험 페이지(`SRC-EXAM`)와 NCA OpenUSD 스터디 가이드 v0.4(`SRC-GUIDE`, 스스로 *provisional blueprint*라고 밝힘). 2026-12-10 작성, 2026-12-12 공식 페이지(2026-11-26 갱신)·스터디 가이드 v0.4(2026-11-24)로 재확인했습니다. 응시 전 공식 페이지를 다시 확인하세요. 스터디 가이드는 프로그래밍, 스키마 구현, 렌더러 구현, API 메서드 이름 암기를 시험 범위 밖으로 두므로, 이 요약집의 코드·API 이름은 개념을 확인하는 보조 수단으로만 보세요.
 > 용어 표기는 콘텐츠 팩 `glossary.json` 표준을 따릅니다: 오피니언(Opinion), 타임 샘플(Time Sample), 배리언트(Variant), 릴레이션십(Relationship), 어트리뷰트(Attribute).
 
 ## 0. 시험 한눈에 보기
@@ -136,7 +136,7 @@
 | customData | assetInfo | 자유 주석 vs 에셋 식별 정보 | L-D1-07 |
 | Sublayer (서브레이어) | Reference (레퍼런스) | 같은 경로에 레이어 전체 겹치기 vs 특정 프림을 원하는 위치(여러 곳)로 | L-D2-01 |
 | Reference | Payload (페이로드) | 둘 다 가져오지만 페이로드는 로드/언로드 가능, 더 약함 | L-D2-01 |
-| LIVRPS | LIVERPS | LIVERPS는 Relocates(E)를 VariantSets와 References 사이에 추가한 최신 표기 | L-D2-02 |
+| LIVRPS | LIVERPS | LIVRPS는 전통 표기, LIVERPS는 Relocates(E)를 VariantSets와 References 사이에 넣은 최신 표기. 스터디 가이드 v0.4는 시험이 어느 약어를 쓸지는 시험 운영 측 결정이라고 밝힘. 두 표기 모두 알아 두기 | L-D2-02 |
 | Inherits (인헤릿) | Specializes (스페셜라이즈) | 둘 다 클래스 오피니언 전파, Inherits는 두 번째로 강하고 Specializes는 가장 약함 | L-D2-02 |
 | Earlier sublayer | Later sublayer | 목록 앞쪽(위)이 더 강함. "나중에 적용되니 이긴다"는 오해 | L-D2-02 |
 | Inherits | Reference | 클래스 오피니언 전파 vs 에셋 배치 | L-D2-03 |

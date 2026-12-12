@@ -2965,10 +2965,10 @@
         },
         {
           "id": "D",
-          "text": "A random one each time it opens",
-          "textKo": "열 때마다 무작위로 하나",
+          "text": "The variant that was authored last in the file",
+          "textKo": "파일에 마지막으로 작성된 배리언트",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 무작위 선택] 컴포지션은 결정적입니다. 선택이 없을 때 무작위로 고르는 일은 없습니다."
+          "explanationKo": "[오답 · 함정: 마지막 것 적용] 작성 순서로 고르지 않습니다. 선택도 폴백도 없으면 어떤 배리언트도 적용되지 않습니다."
         }
       ],
       "answer": "A",
@@ -3256,10 +3256,10 @@
         },
         {
           "id": "C",
-          "text": "Which file format each team prefers to save",
-          "textKo": "팀마다 선호하는 저장 포맷",
+          "text": "Which file format each team will save in",
+          "textKo": "팀마다 저장할 파일 포맷",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 포맷부터] 포맷은 강도나 책임과 관계가 없습니다. 워크스트림 설계의 출발점이 아닙니다."
+          "explanationKo": "[오답 · 함정: 포맷 먼저] 포맷은 나중에 정해도 됩니다. 먼저 팀별로 쓰는 경로·프로퍼티 책임을 정해야 레이어를 나눌 수 있습니다."
         },
         {
           "id": "D",
@@ -3790,17 +3790,17 @@
         },
         {
           "id": "C",
-          "text": "A green thumbnail in the asset folder",
-          "textKo": "에셋 폴더 안의 초록색 썸네일",
+          "text": "The latest commit time of the asset file",
+          "textKo": "에셋 파일의 마지막 커밋 시각",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 표시 = 기록] 썸네일 색은 사람이 정한 표시일 뿐입니다. 승인자와 버전, 시점이 남지 않습니다."
+          "explanationKo": "[오답 · 함정: 시각만 기록] 언제 바뀌었는지는 알 수 있지만, 누가 어떤 버전을 승인했는지는 알 수 없습니다."
         },
         {
           "id": "D",
-          "text": "A chat message saying 'looks fine'",
-          "textKo": "'괜찮아 보여요'라는 채팅 메시지",
+          "text": "A reviewer's 'looks fine' note with no version",
+          "textKo": "버전 표시 없는 리뷰어의 '괜찮아 보여요' 메모",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 대화 = 기록] 채팅은 어떤 버전을 보고 한 말인지 남지 않습니다. 정식 승인 기록으로 쓰기 어렵습니다."
+          "explanationKo": "[오답 · 함정: 버전 없는 승인] 어떤 버전을 승인했는지가 없으면 나중에 재현하거나 추적할 수 없습니다."
         }
       ],
       "answer": "B",
@@ -4436,24 +4436,24 @@
       "options": [
         {
           "id": "A",
-          "text": "The author must be on the AOUSD board",
-          "textKo": "작성자가 AOUSD 이사회 소속이어야 한다",
+          "text": "The asset must first be converted to .usdc",
+          "textKo": "먼저 에셋을 .usdc 포맷으로 변환해야 한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 권위 = 검증] 누가 만들었는지는 검증을 대신하지 못합니다. 이식성은 환경을 바꿔 확인합니다."
+          "explanationKo": "[오답 · 함정: 포맷 탓] 인코딩은 이식성 증거가 아닙니다. 다른 환경에서 열어 봐야 로컬 경로·플러그인 의존을 찾을 수 있습니다."
         },
         {
           "id": "B",
-          "text": "Workstations always render too dark",
-          "textKo": "작업용 PC는 늘 너무 어둡게 렌더한다",
+          "text": "Its author's renderer may differ in color",
+          "textKo": "작성자 렌더러의 색감이 다른 곳과 다를 수 있다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 렌더 품질] 렌더 밝기는 이식성과 관계가 없습니다. 문제는 그 PC에만 있는 경로와 플러그인입니다."
+          "explanationKo": "[오답 · 함정: 색감 문제로 착각] 색감은 이식성과 다른 문제입니다. 이식성은 다른 환경에서도 경로·플러그인 없이 열리는지입니다."
         },
         {
           "id": "C",
-          "text": "Portability is only tested in .usdz form",
-          "textKo": "이식성은 .usdz 형태에서만 검사한다",
+          "text": "It needs a second author's approval first",
+          "textKo": "다른 작성자의 승인이 먼저 필요하다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 포맷 조건] 포맷과 관계없이 깨끗한 환경에서 열어 봐야 합니다. .usdz만 검사 대상인 것은 아닙니다."
+          "explanationKo": "[오답 · 함정: 승인 = 이식성] 승인 절차는 품질 관리일 뿐, 다른 환경에서 열리는지 증명하지 않습니다."
         },
         {
           "id": "D",
@@ -5027,10 +5027,10 @@
       "options": [
         {
           "id": "A",
-          "text": "The AOUSD membership of the tool",
-          "textKo": "툴 회사의 AOUSD 회원 여부",
+          "text": "The renderer version each reviewer runs",
+          "textKo": "리뷰어마다 쓰는 렌더러 버전",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 회원 = 상태] 회원 여부는 장면 상태와 관계가 없습니다. 비교할 것은 타임코드 같은 씬 상태입니다."
+          "explanationKo": "[오답 · 함정: 렌더러 탓] 렌더러 버전은 모양이나 색감에 영향을 줄 수 있지만, 팔이 올라가고 내려간 자세 차이는 보고 있는 시간(타임코드)에서 옵니다."
         },
         {
           "id": "B",
@@ -5041,10 +5041,10 @@
         },
         {
           "id": "C",
-          "text": "Their monitors' refresh rate",
-          "textKo": "모니터의 주사율",
+          "text": "The camera each reviewer is looking through",
+          "textKo": "리뷰어마다 보고 있는 카메라",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 하드웨어 = 자세] 주사율은 화면 갱신 속도일 뿐입니다. 로봇팔의 자세를 바꾸지 않습니다."
+          "explanationKo": "[오답 · 함정: 카메라와 혼동] 카메라는 보는 방향을 바꿀 뿐 팔의 자세를 바꾸지 않습니다. 자세 차이는 타임코드 차이입니다."
         },
         {
           "id": "D",
@@ -5100,10 +5100,10 @@
         },
         {
           "id": "C",
-          "text": "Each site's own favorite viewer app",
-          "textKo": "사이트마다 각자 선호하는 뷰어 앱",
+          "text": "Each site's own viewer app and defaults",
+          "textKo": "사이트마다 쓰는 뷰어 앱과 기본 설정",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 각자 도구] 뷰어와 설정이 다르면 이미지가 달라집니다. 같은 조건을 맞추는 것이 목적입니다."
+          "explanationKo": "[오답 · 함정: 사이트별 도구] 사이트마다 다른 앱과 기본값을 쓰면 이미지가 달라집니다. 공유 리뷰 레이어와 문서화한 설정이 필요합니다."
         },
         {
           "id": "D",
@@ -5145,10 +5145,10 @@
       "options": [
         {
           "id": "A",
-          "text": "No; Hydra randomizes material output",
-          "textKo": "아니다. Hydra가 재질을 무작위로 바꾼다",
+          "text": "No; the material files were cached differently",
+          "textKo": "아니다. 재질 파일이 다르게 캐시되었을 뿐이다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 무작위] Hydra가 재질을 무작위로 바꾸지는 않습니다. 차이는 각 렌더러의 해석 방식에서 옵니다."
+          "explanationKo": "[오답 · 함정: 캐시 탓] 캐시 차이를 가정할 근거가 없습니다. 같은 장면도 렌더러마다 셰이딩 해석이 다를 수 있습니다."
         },
         {
           "id": "B",
@@ -5385,40 +5385,40 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "In the two-step data exchange pattern, what should the first (extraction) step do?",
-      "stemKo": "2단계 데이터 교환 패턴에서 첫 번째(추출) 단계는 무엇을 해야 합니까?",
+      "stem": "In the two-step data exchange pattern, what does the second (conversion) step do?",
+      "stemKo": "2단계 데이터 교환 패턴에서 두 번째(변환) 단계는 무엇을 합니까?",
       "options": [
         {
           "id": "A",
-          "text": "Copy source faithfully, record units",
-          "textKo": "원본에 충실하게 옮기고 단위를 기록",
+          "text": "Builds each consumer's output from the extraction",
+          "textKo": "추출본에서 소비자별 결과물을 만든다",
           "correct": true,
-          "explanationKo": "[정답] 1단계 추출은 원본 데이터를 최대한 충실하게 USD로 옮기고, 원본 단위·구조를 유지하며 metersPerUnit과 upAxis를 정확히 기록합니다."
+          "explanationKo": "[정답] 2단계 변환은 1단계 추출본을 바탕으로 소비자마다 단위·축 변환, 단순화, 이름 정리 등을 해서 결과물을 만듭니다."
         },
         {
           "id": "B",
-          "text": "Simplify polygons for the viewer",
-          "textKo": "뷰어에 맞게 폴리곤을 단순화",
+          "text": "Overwrites the extraction with the simplified data",
+          "textKo": "단순화한 데이터로 추출본을 덮어쓴다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 변환 먼저] 폴리곤 단순화는 소비자에 맞추는 2단계 변환 작업입니다. 추출 단계에서 하면 원본 정보가 사라집니다."
+          "explanationKo": "[오답 · 함정: 원본 덮어쓰기] 추출본은 다른 소비자용 변환을 다시 만들 기준이라 덮어쓰지 않고 남겨 둡니다."
         },
         {
           "id": "C",
-          "text": "Convert units for each consumer",
-          "textKo": "소비자마다 단위를 바꿔 저장",
+          "text": "Records the source's units and axis for the first time",
+          "textKo": "원본의 단위와 축을 처음으로 기록한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 단위 변환 먼저] 소비자별 단위 변환은 2단계의 일입니다. 1단계는 원본 단위를 유지하고 정확히 기록합니다."
+          "explanationKo": "[오답 · 함정: 1단계 일과 혼동] 단위·축 기록은 1단계(추출)에서 원본을 옮길 때 합니다. 2단계는 소비자에 맞게 바꿉니다."
         },
         {
           "id": "D",
-          "text": "Rename everything to match the client",
-          "textKo": "고객사 규칙에 맞게 이름을 모두 정리",
+          "text": "Sends the CAD source file to every consumer unchanged",
+          "textKo": "CAD 원본 파일을 바꾸지 않고 모든 소비자에게 보낸다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이름 정리 먼저] 이름 정리도 소비자 요구에 맞추는 2단계 작업입니다. 추출 단계는 원본에 충실해야 합니다."
+          "explanationKo": "[오답 · 함정: 변환 생략] 소비자마다 필요한 형태가 다르므로 변환 단계에서 맞춰 만들어야 합니다."
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 1단계는 원본에 충실한 추출과 단위 기록입니다.\n\n왜 그런가요?\n1단계(추출)는 원본 데이터를 최대한 충실하게 USD로 옮기며 원본 단위·구조를 유지하고 metersPerUnit, upAxis를 정확히 기록합니다. 2단계(변환)는 소비자별 요구에 맞게 단위/축 변환, 폴리곤 단순화, 이름 정리 등을 합니다.\n\n기억 팁: 1단계 = 충실, 2단계 = 맞춤.\n\n다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 3단계 '2단계 교환 패턴'",
+      "explanationKo": "정답: A. 2단계 변환은 추출본에서 소비자별 결과물을 만듭니다.\n\n왜 그런가요?\n1단계는 원본을 충실하게 옮기고 단위·축을 기록합니다. 2단계는 그 추출본을 바탕으로 소비자마다 필요한 형태(단위·축 변환, 폴리곤 단순화, 이름 정리)로 바꿉니다. 추출본이 남아 있으니 다른 소비자용 변환도 다시 만들 수 있습니다.\n\n기억 팁: 1단계 = 충실하게, 2단계 = 소비자에 맞게.\n\n다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 3단계 '2단계 교환 패턴'",
       "sourceIds": [
         "R16",
         "R25",
@@ -5450,10 +5450,10 @@
       "options": [
         {
           "id": "A",
-          "text": "Marketing render settings",
-          "textKo": "마케팅용 렌더 설정",
+          "text": "Lighting and render settings",
+          "textKo": "조명과 렌더 설정",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 렌더 = 물리] 렌더 설정은 이미지 품질과 관련됩니다. 시뮬레이션 소비자의 필수 데이터가 아닙니다."
+          "explanationKo": "[오답 · 함정: 시각화 데이터] 조명·렌더 설정은 시각화 소비자에게 필요합니다. 시뮬레이션에는 조인트·질량·충돌체가 필수입니다."
         },
         {
           "id": "B",
@@ -5930,29 +5930,29 @@
       "options": [
         {
           "id": "A",
-          "text": "Comments inside random USDA files",
-          "textKo": "인터넷의 아무 USDA 파일 속 주석",
+          "text": "Code comments in sample USDA files online",
+          "textKo": "인터넷에서 찾은 예제 USDA 파일 속 주석들",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 아무 파일] 출처를 알 수 없는 파일 주석은 검증된 자료가 아닙니다. 공식 문서와 커뮤니티 자원을 씁니다."
+          "explanationKo": "[오답 · 함정: 비공식 자료] 예제 파일 주석은 정확성과 최신성을 보장하지 않습니다. 공식 문서와 저장소, 학습 과정이 기준입니다."
         },
         {
           "id": "B",
           "text": "Only paid courses from AOUSD members",
-          "textKo": "AOUSD 회원사가 파는 유료 강좌만",
+          "textKo": "AOUSD 회원사가 판매하는 유료 강좌뿐",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 회원사 = 유일한 자료] 공식 문서와 저장소는 누구나 볼 수 있습니다. 유료 강좌만 있는 것이 아닙니다."
+          "explanationKo": "[오답 · 함정: 유료만 있음] OpenUSD 학습 자료는 공개되어 있습니다. AOUSD 회원사 강좌만 있는 것이 아닙니다."
         },
         {
           "id": "C",
           "text": "Private SDK notes from a single vendor",
-          "textKo": "한 벤더만 가진 비공개 SDK 메모",
+          "textKo": "한 벤더만 가지고 있는 비공개 SDK 메모",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 벤더 = 출처] 한 벤더의 비공개 자료는 커뮤니티 자원이 아닙니다. 공개된 문서와 저장소가 기본입니다."
+          "explanationKo": "[오답 · 함정: 비공개 자료] 커뮤니티 자료는 공개되어 누구나 볼 수 있어야 합니다. 비공개 메모는 커뮤니티 자료가 아닙니다."
         },
         {
           "id": "D",
           "text": "openusd.org docs, the repo, Learn OpenUSD",
-          "textKo": "openusd.org·저장소·포럼",
+          "textKo": "openusd.org 문서·저장소·학습 과정",
           "correct": true,
           "explanationKo": "[정답] 커뮤니티 자원으로는 오픈소스 저장소와 openusd.org 공식 문서(API, 스펙, 툴셋), NVIDIA Learn OpenUSD 커리큘럼, 포럼과 커뮤니티 토론이 있습니다."
         }
