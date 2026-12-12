@@ -43,6 +43,8 @@ function getDashboard(period) {
   period=String(period);
   const end=date_(0), start=period==='all'?FIRST_DAY:[FIRST_DAY,date_(1-Number(period))].sort().pop();
   const q=(dims,mets,filter,limit,sort)=>query_(property,start,end,dims,mets,filter,limit,sort);
+  const chartStart=[start,date_(-89)].sort().pop();
+  const cq=(dims,mets,filter,limit,sort)=>query_(property,chartStart,end,dims,mets,filter,limit,sort);
   const count=['totalUsers','eventCount'];
   const learning=or_(list_('eventName',['lesson_complete','question_answered','question_result','practice_complete','mock_complete','translation_opened','vocabulary_saved']),and_(exact_('eventName','page_view'),match_('pagePath','/(lesson/[0-9]+|bankSession|legacyQuestion|legacyMock|cards|glossary|expressions|resource|workspace)')));
   const reports={};
@@ -54,9 +56,9 @@ function getDashboard(period) {
   reports.learners=safe_(()=>q([],['totalUsers'],learning));
   reports.returning=safe_(()=>q([],['totalUsers'],exact_('newVsReturning','returning')));
   reports.events=safe_(()=>q(['eventName'],count,list_('eventName',['pwa_install_detected','pwa_standalone_launch','lesson_complete','question_answered','question_result','practice_complete','mock_complete','translation_opened','vocabulary_saved','language_changed']),30,top_('eventCount')));
-  reports.daily=safe_(()=>q(['date'],['totalUsers','activeUsers','userEngagementDuration'],null,100,[{dimension:{dimensionName:'date'}}]));
-  reports.learnDaily=safe_(()=>q(['date'],['totalUsers'],learning,100,[{dimension:{dimensionName:'date'}}]));
-  reports.installDaily=safe_(()=>q(['date'],['totalUsers'],exact_('eventName','pwa_install_detected'),100,[{dimension:{dimensionName:'date'}}]));
+  reports.daily=safe_(()=>cq(['date'],['totalUsers','activeUsers','userEngagementDuration'],null,100,[{dimension:{dimensionName:'date'}}]));
+  reports.learnDaily=safe_(()=>cq(['date'],['totalUsers'],learning,100,[{dimension:{dimensionName:'date'}}]));
+  reports.installDaily=safe_(()=>cq(['date'],['totalUsers'],exact_('eventName','pwa_install_detected'),100,[{dimension:{dimensionName:'date'}}]));
   reports.devices=safe_(()=>q(['deviceCategory','operatingSystem'],['totalUsers'],null,12,top_('totalUsers')));
   reports.countries=safe_(()=>q(['country'],['totalUsers'],null,10,top_('totalUsers')));
   reports.channels=safe_(()=>q(['sessionDefaultChannelGroup'],['sessions'],null,10,top_('sessions')));
