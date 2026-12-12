@@ -1,7 +1,7 @@
 /* Public measurement configuration. A GA4 measurement ID is public; never add API secrets here. */
 (() => {
   'use strict';
-  const MEASUREMENT_ID = ''; // Set to the academy's G-XXXXXXXXXX after GA4 setup.
+  const MEASUREMENT_ID = 'G-KQ2FPQQB92'; // Administrator-provided public GA4 measurement ID.
   const configured = /^G-[A-Z0-9]+$/.test(MEASUREMENT_ID) && location.hostname === 'academy.sssrobotics.com';
   const consentKey = 'sss-academy-analytics-consent-v1';
   const privacyBlocked = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
