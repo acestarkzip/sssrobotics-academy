@@ -259,7 +259,7 @@ console.log('PASS: topic context for 850 questions, 30 objectives, language mode
 {
 const next=new Function(extract('function feedbackNextButton(','function bankScreen()')+'return feedbackNextButton')();
 const m={qs:[{},{}],pos:0,answers:{0:'A'},timed:false};assert(next(m).includes('onclick="jumpBank(1)"'));assert(next(m).includes('다음 문제'));assert.equal(next({...m,answers:{}}),'');assert.equal(next({...m,timed:true}),'');assert.equal(next(null),'');assert(next({...m,pos:1,answers:{0:'A',1:'B'}}).includes('onclick="submitBank()"'));
-const screen=extract('function bankScreen()','function pendingIndex(');assert(screen.includes("esc(q.explanationKo)+'</p>'+feedbackNextButton(m)+relatedLessonButton(q)+m.orders[i].map"));assert(screen.includes('onclick="jumpBank('+"'"+'+(i-1)'));assert(screen.includes('onclick="jumpBank('+"'"+'+(i+1)'));assert(screen.includes('onclick="submitBank()"'));console.log('PASS: early next after feedback, last-question confirmation, original bottom navigation, no timed/unanswered button');
+const screen=extract('function bankScreen()','function pendingIndex(');assert(screen.includes("esc(stableQuestionExplanation(q))+'</p>'+feedbackNextButton(m)+relatedLessonButton(q)+m.orders[i].map"));assert(screen.includes('onclick="jumpBank('+"'"+'+(i-1)'));assert(screen.includes('onclick="jumpBank('+"'"+'+(i+1)'));assert(screen.includes('onclick="submitBank()"'));console.log('PASS: early next after feedback, last-question confirmation, original bottom navigation, no timed/unanswered button');
 }
 
 // Lesson reader title order: default bilingual and English have English heading; Korean unchanged.
