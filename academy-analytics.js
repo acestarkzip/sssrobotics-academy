@@ -67,13 +67,18 @@
     route();
     detectLaunch();
   }
+  function consentStatus() {
+    return !configured ? '통계 서비스 준비 중' : privacyBlocked ? '브라우저 개인정보 보호 설정으로 수집 차단됨' : choice()==='granted' ? '이용 통계 허용됨' : choice()==='denied' ? '이용 통계 허용 안 함' : '동의 여부 미선택 · 수집 안 함';
+  }
+  function selectedChoice(value) { return configured && !privacyBlocked && choice()===value; }
+  function denyDisabled() { return (!configured || privacyBlocked) && choice()!=='granted'; }
   function updateUI() {
     const status = document.getElementById('academyAnalyticsStatus');
-    if (status) status.textContent = !configured ? '통계 서비스 준비 중' : privacyBlocked ? '브라우저 개인정보 보호 설정으로 수집하지 않습니다.' : enabled() ? '선택적 이용 통계 허용됨' : '이용 통계 수집 안 함';
+    if (status) status.textContent = consentStatus();
     const allow = document.getElementById('academyAnalyticsAllow');
-    if (allow) { allow.disabled = !configured || privacyBlocked; allow.setAttribute('aria-pressed', String(enabled())); }
+    if (allow) { allow.disabled = !configured || privacyBlocked; allow.setAttribute('aria-pressed', String(selectedChoice('granted'))); }
     const deny = document.getElementById('academyAnalyticsDeny');
-    if (deny) { deny.setAttribute('aria-pressed', String(!enabled())); }
+    if (deny) { deny.disabled = denyDisabled(); deny.setAttribute('aria-pressed', String(selectedChoice('denied'))); }
     if (choice() || !configured || privacyBlocked) removeNotice();
     else notice();
   }
@@ -97,7 +102,7 @@
     updateUI();
   }
   function settingsCard() {
-    return '<details class="settings-info-row"><summary id="academyAnalyticsTitle"><span>개인정보 및 이용 통계</span></summary><div class="settings-info-body"><p>서비스 개선을 위해 선택적으로 Google Analytics에 방문·설치 감지·학습 기능 이용 및 문항별 정오답 여부를 전송합니다. 이메일, 노트, 검색어, 번역 원문, 선택한 답안은 전송하지 않습니다. 브라우저별 식별 쿠키가 사용될 수 있습니다.</p><p>허용하지 않아도 모든 학습 기능을 이용할 수 있습니다. 설정에서 언제든 중단할 수 있으며 이미 전송된 기록은 소급 삭제되지 않습니다.</p><p id="academyAnalyticsStatus" role="status">'+(!configured?'통계 서비스 준비 중':privacyBlocked?'브라우저 개인정보 보호 설정으로 수집하지 않습니다.':enabled()?'선택적 이용 통계 허용됨':'이용 통계 수집 안 함')+'</p><div class="quick"><button type="button" id="academyAnalyticsAllow" aria-pressed="'+enabled()+'" '+(!configured||privacyBlocked?'disabled':'')+' onclick="AcademyAnalytics.consent(\'granted\')">허용</button><button type="button" id="academyAnalyticsDeny" aria-pressed="'+!enabled()+'" onclick="AcademyAnalytics.consent(\'denied\')">허용 안 함</button></div><p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a></p></div></details>';
+    return '<details class="settings-info-row"><summary id="academyAnalyticsTitle"><span>개인정보 및 이용 통계</span></summary><div class="settings-info-body"><p id="academyAnalyticsStatus" class="academy-analytics-status" role="status">'+consentStatus()+'</p><p>Google Analytics로 방문·설치 감지·이용 시간·학습 활동 및 문항별 정오답 여부를 선택적으로 수집합니다. 동의하지 않아도 학습할 수 있습니다.</p><div class="academy-analytics-choices"><button type="button" id="academyAnalyticsAllow" aria-pressed="'+selectedChoice('granted')+'" '+(!configured||privacyBlocked?'disabled':'')+' onclick="AcademyAnalytics.consent(\'granted\')">허용</button><button type="button" id="academyAnalyticsDeny" aria-pressed="'+selectedChoice('denied')+'" '+(denyDisabled()?'disabled':'')+' onclick="AcademyAnalytics.consent(\'denied\')">허용 안 함</button></div><p>설정에서 언제든 변경할 수 있습니다. 이메일, 노트, 검색어, 번역 원문, 선택한 답안은 직접 전송하지 않습니다. 브라우저 식별 쿠키가 사용될 수 있으며 이미 전송된 기록은 소급 삭제되지 않습니다.</p><p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a></p></div></details>';
   }
   // First-visit bilingual notice. Analytics remains optional and the existing choice is preserved.
   const suppressedViews = new Set(['settings','bankSession','legacyQuestion','legacyMock']);
