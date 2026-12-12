@@ -24,3 +24,11 @@ assert.equal(ctx.productPeriodStats([],'2026-12-12',30).sessions,0);
 assert.ok(html.includes('+productPeriodPanel()+'));
 assert.ok(html.includes('+productNextStudy()'));
 console.log('PASS: period analytics and recommendation integration');
+
+vm.runInContext(html.slice(html.indexOf('function productReadiness('),html.indexOf('function productReadinessPanel(')),ctx);
+const readiness=ctx.productReadiness([{scores:{a:{correct:2,total:5},b:{correct:8,total:10},c:{correct:4,total:2}}}],{a:'A',b:'B',c:'C'});
+assert.equal(readiness.covered,2);
+assert.equal(readiness.weak.d,'a');
+assert.equal(readiness.rows[2].pct,null);
+assert.equal(ctx.productReadiness([],{a:'A'}).weak,null);
+assert.ok(html.includes('+productReadinessPanel()+'));
