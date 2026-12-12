@@ -11,7 +11,7 @@ assert.equal(rows[6].total,40);
 assert.equal(rows[0].pct,null);
 assert.equal(ctx.productDailyAccuracy([],'invalid').length,0);
 assert.ok(html.includes('examFocusReadiness()+productAccuracyChart(h)'));
-assert.ok(html.includes(`'<div class="focus-home">'+examFocusHome()+homeSavedPractice()`));
+assert.ok(html.includes(`'<div class="focus-home">'+homeGuideEntry()+examFocusHome()+homeSavedPractice()`));
 assert.ok(html.includes('+productWorkspaceTiles()+'));
 console.log('PASS: actual-record weighted accuracy and product integrations');
 
@@ -68,7 +68,7 @@ assert.ok(html.includes("productSearchPage(){routeSub('search')"));
 assert.ok(html.includes("case 'search':await productSearchPage()"));
 
 vm.runInContext(html.slice(html.indexOf('function productGuideItems('),html.indexOf('function productGuidePage(')),ctx);
-assert.equal(ctx.productGuideItems().length,7);
+assert.equal(ctx.productGuideItems().length,9);
 assert.ok(ctx.productGuideItems().every(x=>x[3].length===3));
 assert.ok(html.includes("case 'guide':productGuidePage()"));
 assert.ok(html.includes('onclick="productGuidePage()"'));
@@ -91,7 +91,7 @@ const practice=Array.from({length:20},(_,i)=>({id:'Q'+i,domainId:i<10?'D1':'D2'}
 console.log('PASS: readiness evidence thresholds, recent weighted accuracy, unique mixed review');
 
 const homeHtml=html.slice(html.indexOf('async function academyHome()'),html.indexOf('function skipSetup()'));
-assert(homeHtml.includes("'<div class=\"focus-home\">'+examFocusHome()+homeSavedPractice()"));
+assert(homeHtml.includes("'<div class=\"focus-home\">'+homeGuideEntry()+examFocusHome()+homeSavedPractice()"));
 const heroSource=html.slice(html.indexOf('function examFocusHome()'),html.indexOf('function homeSavedPractice()'));
 const sampleLessons=[{id:'L-D1-01',titleKo:'기초'},{id:'L-D2-05',titleKo:'비파괴 협업'}];
 const makeHero=(saved,done=[])=>new Function('examFocusModel','rawDaysLeft','library','state','latestReaderPosition','DEFAULT_EXAM_DATE','readerLabels','esc',heroSource+';return examFocusHome()')(()=>({done:done.length,lessonTotal:2,total:0}),()=>24,sampleLessons,{libraryDone:done},()=>saved,'2027-01-05',{english:'영어 개념'},String);
@@ -100,3 +100,15 @@ assert(resumed.includes("resumeReading(1,'english')"));assert(resumed.includes('
 assert(makeHero(null).includes('libraryLesson(0)'));assert(makeHero(null,['L-D1-01','L-D2-05']).includes('bankMenu()'));
 assert(html.includes('.focus-home .focus-panel>.sectionhead{margin:0 0 14px'));
 console.log('PASS: exam summary first, unique resume action, home spacing');
+
+assert(!homeHtml.includes('beginnerGuide()'));
+assert(homeHtml.includes('onclick="detailedRoad()">전체 학습 로드맵'));
+assert(html.includes("async function road(){routeSub('library')"));
+assert(html.includes('libraryList(true)'));
+const listSource=html.slice(html.indexOf('const lessonDomainInfo='),html.indexOf('function renderLessonList('));
+const group=new Function('lessonState','lessonMatches',listSource+';return groupVisibleLessons')(l=>l.status,(l,q)=>l.title.includes(q));
+const lessonsForGroup=[{domainId:'D1',status:'done',title:'Stage'},{domainId:'D1',status:'todo',title:'Layer'},{domainId:'D2',status:'todo',title:'Arc'}];
+let groups=group(lessonsForGroup,'all','');assert.equal(groups.length,2);assert.equal(groups[0].done,1);assert.equal(groups[0].total,2);assert.equal(groups[1].rows[0].i,2);
+groups=group(lessonsForGroup,'todo','Layer');assert.equal(groups.length,1);assert.equal(groups[0].rows[0].i,1);assert.equal(groups[0].total,2);
+assert(ctx.productGuideItems().some(x=>x[0]==='스마트 맞춤 복습'));assert(ctx.productGuideItems().some(x=>x[1].includes('30개 레슨')));
+console.log('PASS: library-first navigation, grouped original indices, filter and guide refresh');
