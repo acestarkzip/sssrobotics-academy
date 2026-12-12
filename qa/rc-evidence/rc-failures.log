@@ -1,0 +1,146 @@
+[1] MOB-04 (Low) | desktop-chromium | [MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)
+ERROR: Error: A11Y-001: 가시 텍스트와 aria-label 불일치: [{"visible":"S급로봇연구소 아카데미SSS ROBOTICS ACADE","ariaLabel":"아카데미 홈"}]
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 6
+
+- Array []
++ Array [
++   Object {
++     "ariaLabel": "아카데미 홈",
++     "visible": "S급로봇연구소 아카데미SSS ROBOTICS ACADE",
++   },
++ ]
+SCREENSHOTS: qa/rc-evidence/rc-mob-04-desktop-chromium-1.png
+
+[2] MOB-04 (Low) | desktop-webkit | [MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)
+ERROR: Error: A11Y-001: 가시 텍스트와 aria-label 불일치: [{"visible":"S급로봇연구소 아카데미SSS ROBOTICS ACADE","ariaLabel":"아카데미 홈"}]
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 6
+
+- Array []
++ Array [
++   Object {
++     "ariaLabel": "아카데미 홈",
++     "visible": "S급로봇연구소 아카데미SSS ROBOTICS ACADE",
++   },
++ ]
+SCREENSHOTS: qa/rc-evidence/rc-mob-04-desktop-webkit-1.png
+
+[3] MOB-04 (Low) | desktop-firefox | [MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)
+ERROR: Error: A11Y-001: 가시 텍스트와 aria-label 불일치: [{"visible":"S급로봇연구소 아카데미SSS ROBOTICS ACADE","ariaLabel":"아카데미 홈"}]
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 6
+
+- Array []
++ Array [
++   Object {
++     "ariaLabel": "아카데미 홈",
++     "visible": "S급로봇연구소 아카데미SSS ROBOTICS ACADE",
++   },
++ ]
+SCREENSHOTS: qa/rc-evidence/rc-mob-04-desktop-firefox-1.png
+
+[4] MOB-04 (Low) | mobile-android-chromium | [MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)
+ERROR: Error: A11Y-001: 가시 텍스트와 aria-label 불일치: [{"visible":"S급로봇연구소 아카데미SSS ROBOTICS ACADE","ariaLabel":"아카데미 홈"}]
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 6
+
+- Array []
++ Array [
++   Object {
++     "ariaLabel": "아카데미 홈",
++     "visible": "S급로봇연구소 아카데미SSS ROBOTICS ACADE",
++   },
++ ]
+SCREENSHOTS: qa/rc-evidence/rc-mob-04-mobile-android-chromium-1.png
+
+[5] MOB-04 (Low) | mobile-ios-webkit | [MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)
+ERROR: Error: A11Y-001: 가시 텍스트와 aria-label 불일치: [{"visible":"S급로봇연구소 아카데미SSS ROBOTICS ACADE","ariaLabel":"아카데미 홈"}]
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 6
+
+- Array []
++ Array [
++   Object {
++     "ariaLabel": "아카데미 홈",
++     "visible": "S급로봇연구소 아카데미SSS ROBOTICS ACADE",
++   },
++ ]
+SCREENSHOTS: qa/rc-evidence/rc-mob-04-mobile-ios-webkit-1.png
+
+[6] MOB-04 (Low) | mobile-firefox | [MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)
+ERROR: Error: A11Y-001: 가시 텍스트와 aria-label 불일치: [{"visible":"S급로봇연구소 아카데미SSS ROBOTICS ACADE","ariaLabel":"아카데미 홈"}]
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 6
+
+- Array []
++ Array [
++   Object {
++     "ariaLabel": "아카데미 홈",
++     "visible": "S급로봇연구소 아카데미SSS ROBOTICS ACADE",
++   },
++ ]
+SCREENSHOTS: qa/rc-evidence/rc-mob-04-mobile-firefox-1.png
+
+[7] A11Y-W02 (Medium) | desktop-chromium | [A11Y-W02][Medium] 스크린 리더 호환성(랜드마크·aria-live·role=switch·WCAG 2.5.3)
+ERROR: Error: WCAG 2.5.3 label-content-name-mismatch: [{"visible":"S급로봇연구소 아카데미SSS ROBOTICS ACA","ariaLabel":"아카데미 홈"}]
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 6
+
+- Array []
++ Array [
++   Object {
++     "ariaLabel": "아카데미 홈",
++     "visible": "S급로봇연구소 아카데미SSS ROBOTICS ACA",
++   },
++ ]
+SCREENSHOTS: qa/rc-evidence/rc-a11y-w02-desktop-chromium-1.png
+
+[8] FEAT-06 (High) | desktop-chromium | [FEAT-06][High] 핵심 요약집 체크박스 터치(≥44px), 상태 저장 및 새로고침·재실행 유지
+ERROR: Error: expect(locator).toBeVisible() failed
+
+Locator: locator('input[data-check-key]').first()
+Expected: visible
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" locator('input[data-check-key]').first() with timeout 10000ms
+  - waiting for locator('input[data-check-key]').first()
+SCREENSHOTS: qa/rc-evidence/rc-feat-06-desktop-chromium-1.png
+
+[9] DATA-01 (High) | desktop-chromium | [DATA-01][High] 기존 사용자 학습 기록 보존 + 신규 체크리스트 공존 무결성
+ERROR: Test timeout of 45000ms exceeded.
+SCREENSHOTS: qa/rc-evidence/rc-data-01-desktop-chromium-1.png
+
+[10] DATA-03 (High) | desktop-chromium | [DATA-03][High] 저장 공간 부족(QuotaExceededError) 시 체크리스트 UI·상태 롤백 및 경고
+ERROR: Error: page.evaluate: TypeError: Cannot read properties of null (reading 'dataset')
+    at eval (eval at evaluate (:377:30), <anonymous>:3:25)
+    at UtilityScript.evaluate (<anonymous>:379:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
+SCREENSHOTS: qa/rc-evidence/rc-data-03-desktop-chromium-1.png
+
+[11] DATA-05 (High) | desktop-chromium | [DATA-05][High] 오프라인 상태에서 요약집 체크리스트·레슨·문제은행 동작 및 재접속 복구
+ERROR: Test timeout of 45000ms exceeded.
+SCREENSHOTS: qa/rc-evidence/rc-data-05-desktop-chromium-1.png

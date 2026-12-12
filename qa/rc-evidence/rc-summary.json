@@ -1,0 +1,470 @@
+{
+  "generatedAt": "2026-12-12T00:10:52.780Z",
+  "head": {
+    "ref": "origin/feature/gpt-product-stability-20261212",
+    "sha": "e1d8692",
+    "fullSha": "e1d869240f0d09c48f2094e8aa96f67557b48448",
+    "release": {
+      "build": "beta-2026.12.12.2",
+      "version": "beta-v0.9.13-2026.12.12"
+    }
+  },
+  "previousBaseline": {
+    "sha": "c454556",
+    "corePassed": 30,
+    "coreTotal": 43,
+    "extendedPassed": 10,
+    "extendedTotal": 12,
+    "ciPassed": 7,
+    "ciTotal": 7,
+    "perf": {
+      "targetUrl": "http://127.0.0.1:56028/",
+      "measuredAt": "2026-12-12T00:03:55.962Z",
+      "lighthouseCI": {
+        "mobile": {
+          "preset": "mobile",
+          "assertPassed": true,
+          "assertSummary": [],
+          "scores": {
+            "performance": 98,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "fcp": "1.0 s",
+            "lcp": "2.3 s",
+            "tbt": "0 ms",
+            "cls": "0.046",
+            "speedIndex": "1.0 s",
+            "totalBytes": "Total size was 217 KiB"
+          }
+        },
+        "desktop": {
+          "preset": "desktop",
+          "assertPassed": true,
+          "assertSummary": [],
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "fcp": "0.2 s",
+            "lcp": "0.5 s",
+            "tbt": "0 ms",
+            "cls": "0.024",
+            "speedIndex": "0.2 s",
+            "totalBytes": "Total size was 217 KiB"
+          }
+        }
+      },
+      "runtime": {
+        "initialLoad": {
+          "dclMs": 32,
+          "loadMs": 39,
+          "fcpMs": 32
+        },
+        "transitionsMs": {
+          "home_to_road": 75,
+          "road_to_lesson": 282,
+          "lesson_to_bank": 60,
+          "bank_to_wrong": 42,
+          "wrong_to_report": 34,
+          "report_to_settings": 40
+        },
+        "networkAudit": {
+          "totalRequests": 31,
+          "failedRequests": [],
+          "duplicateRequests": []
+        },
+        "slow3gReloadMs": 49,
+        "offlineReloadMs": 25,
+        "offlineContent": {
+          "lessons": 30,
+          "bank": 200
+        }
+      }
+    }
+  },
+  "counts": {
+    "ciPassed": 10,
+    "ciTotal": 10,
+    "corePassed": 37,
+    "coreTotal": 43,
+    "extendedPassed": 11,
+    "extendedTotal": 12,
+    "rcNewPassed": 11,
+    "rcNewTotal": 15,
+    "grandPassed": 59,
+    "grandTotal": 70
+  },
+  "perf": {
+    "targetUrl": "http://127.0.0.1:56338/",
+    "measuredAt": "2026-12-12T00:10:52.755Z",
+    "lighthouseCI": {
+      "mobile": {
+        "preset": "mobile",
+        "assertPassed": true,
+        "assertSummary": [],
+        "scores": {
+          "performance": 99,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "fcp": "0.9 s",
+          "lcp": "2.1 s",
+          "tbt": "0 ms",
+          "cls": "0.05",
+          "speedIndex": "0.9 s",
+          "totalBytes": "Total size was 219 KiB"
+        }
+      },
+      "desktop": {
+        "preset": "desktop",
+        "assertPassed": true,
+        "assertSummary": [],
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "fcp": "0.3 s",
+          "lcp": "0.5 s",
+          "tbt": "0 ms",
+          "cls": "0.032",
+          "speedIndex": "0.3 s",
+          "totalBytes": "Total size was 219 KiB"
+        }
+      }
+    },
+    "runtime": {
+      "initialLoad": {
+        "dclMs": 33,
+        "loadMs": 41,
+        "fcpMs": 32
+      },
+      "transitionsMs": {
+        "home_to_road": 89,
+        "road_to_lesson": 264,
+        "lesson_to_bank": 65,
+        "bank_to_wrong": 37,
+        "wrong_to_report": 35,
+        "report_to_settings": 37
+      },
+      "networkAudit": {
+        "totalRequests": 31,
+        "failedRequests": [],
+        "duplicateRequests": []
+      },
+      "slow3gReloadMs": 56,
+      "offlineReloadMs": 26,
+      "offlineContent": {
+        "lessons": 30,
+        "bank": 200
+      }
+    }
+  },
+  "ciResults": [
+    {
+      "script": "tools/check-account-sync.mjs",
+      "status": "passed",
+      "output": "PASS: mock OTP/API, isolated key, revision conflict, explicit restore, public key gate, guest preservation hooks and SQL security structure. Live auth/RLS not tested."
+    },
+    {
+      "script": "tools/check-feedback-translation.mjs",
+      "status": "passed",
+      "output": "Exam submission regression checks passed"
+    },
+    {
+      "script": "tools/check-preview.mjs",
+      "status": "passed",
+      "output": "PASS: individual and full wrong-note deletion, save-failure rollback, historical score preservation, bounded retries and load error handling"
+    },
+    {
+      "script": "tools/check-product-activity.mjs",
+      "status": "passed",
+      "output": "PASS: activity and milestone integration"
+    },
+    {
+      "script": "tools/check-product-dashboard.mjs",
+      "status": "passed",
+      "output": "PASS: actual-record weighted accuracy and product integrations"
+    },
+    {
+      "script": "tools/check-product-layout.mjs",
+      "status": "passed",
+      "output": "PASS: layout guard and toolbar placement"
+    },
+    {
+      "script": "tools/check-pwa.mjs",
+      "status": "passed",
+      "output": "PASS: installation prompt hidden in installed settings"
+    },
+    {
+      "script": "tools/check-question-code.mjs",
+      "status": "passed",
+      "output": "PASS: question code rendering, escaping and five screen integrations"
+    },
+    {
+      "script": "tools/check-release.mjs",
+      "status": "passed",
+      "output": "PASS: standard opaque raster icons and full academy name"
+    },
+    {
+      "script": "tools/check-resource-checklist.mjs",
+      "status": "passed",
+      "output": "PASS: resource checklist rendering, persistence and rollback"
+    }
+  ],
+  "rcNewResults": [
+    {
+      "id": "FEAT-01",
+      "severity": "High",
+      "title": "[FEAT-01][High] 홈 대시보드 실제 학습 데이터 연동 (빈 상태 → 실데이터 반영)",
+      "status": "passed",
+      "durationMs": 232,
+      "error": ""
+    },
+    {
+      "id": "FEAT-02",
+      "severity": "High",
+      "title": "[FEAT-02][High] 최근 7일 가중 정답률 계산 정확성 및 리포트 차트 렌더링",
+      "status": "passed",
+      "durationMs": 146,
+      "error": ""
+    },
+    {
+      "id": "FEAT-03",
+      "severity": "High",
+      "title": "[FEAT-03][High] 최근 28일 학습 활동 히트맵 계산 및 28셀 렌더링",
+      "status": "passed",
+      "durationMs": 192,
+      "error": ""
+    },
+    {
+      "id": "FEAT-04",
+      "severity": "Medium",
+      "title": "[FEAT-04][Medium] 개인 학습 공간 카드(.product-tiles) 및 저장 개수 정확성",
+      "status": "passed",
+      "durationMs": 165,
+      "error": ""
+    },
+    {
+      "id": "FEAT-05",
+      "severity": "Medium",
+      "title": "[FEAT-05][Medium] 학습 성취 시스템(productMilestones) 달성 상태 반영",
+      "status": "passed",
+      "durationMs": 172,
+      "error": ""
+    },
+    {
+      "id": "FEAT-06",
+      "severity": "High",
+      "title": "[FEAT-06][High] 핵심 요약집 체크박스 터치(≥44px), 상태 저장 및 새로고침·재실행 유지",
+      "status": "failed",
+      "durationMs": 10274,
+      "error": "Error: expect(locator).toBeVisible() failed"
+    },
+    {
+      "id": "FEAT-07",
+      "severity": "Medium",
+      "title": "[FEAT-07][Medium] 대량 학습 기록 + 체크리스트(700+ 항목)에서 신규 대시보드/히트맵/요약집 안정성",
+      "status": "passed",
+      "durationMs": 345,
+      "error": ""
+    },
+    {
+      "id": "UX-01",
+      "severity": "High",
+      "title": "[UX-01][High] 320·360·390·430px·태블릿(768px)·PC(1280px) × 다크/라이트 가로 오버플로우 및 카드 잘림 0건",
+      "status": "passed",
+      "durationMs": 3033,
+      "error": ""
+    },
+    {
+      "id": "UX-02",
+      "severity": "Medium",
+      "title": "[UX-02][Medium] 글자 크기 확대(large + 150%) 시 모바일 360px/390px 오버플로우 없음",
+      "status": "passed",
+      "durationMs": 516,
+      "error": ""
+    },
+    {
+      "id": "UX-03",
+      "severity": "High",
+      "title": "[UX-03][High] 하단 고정 내비게이션과 콘텐츠 겹침 없음 (스크롤 끝 도달 시 가시성 확보)",
+      "status": "passed",
+      "durationMs": 844,
+      "error": ""
+    },
+    {
+      "id": "DATA-01",
+      "severity": "High",
+      "title": "[DATA-01][High] 기존 사용자 학습 기록 보존 + 신규 체크리스트 공존 무결성",
+      "status": "timedOut",
+      "durationMs": 45172,
+      "error": "Test timeout of 45000ms exceeded."
+    },
+    {
+      "id": "DATA-02",
+      "severity": "High",
+      "title": "[DATA-02][High] 신규 resourceChecks 입력 정제(중복·잘못된 키·500개 상한) 및 백업 라운드트립",
+      "status": "passed",
+      "durationMs": 178,
+      "error": ""
+    },
+    {
+      "id": "DATA-03",
+      "severity": "High",
+      "title": "[DATA-03][High] 저장 공간 부족(QuotaExceededError) 시 체크리스트 UI·상태 롤백 및 경고",
+      "status": "failed",
+      "durationMs": 298,
+      "error": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'dataset')"
+    },
+    {
+      "id": "DATA-04",
+      "severity": "High",
+      "title": "[DATA-04][High] 계정별 학습 기록 저장 키 분리 및 게스트 키 격리 검증",
+      "status": "passed",
+      "durationMs": 200,
+      "error": ""
+    },
+    {
+      "id": "DATA-05",
+      "severity": "High",
+      "title": "[DATA-05][High] 오프라인 상태에서 요약집 체크리스트·레슨·문제은행 동작 및 재접속 복구",
+      "status": "timedOut",
+      "durationMs": 45168,
+      "error": "Test timeout of 45000ms exceeded."
+    }
+  ],
+  "failedCases": [
+    {
+      "id": "MOB-04",
+      "severity": "Low",
+      "project": "desktop-chromium",
+      "title": "[MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)",
+      "error": "Error: A11Y-001: 가시 텍스트와 aria-label 불일치: [{\"visible\":\"S급로봇연구소 아카데미SSS ROBOTICS ACADE\",\"ariaLabel\":\"아카데미 홈\"}]",
+      "screenshots": [
+        "qa/rc-evidence/rc-mob-04-desktop-chromium-1.png"
+      ]
+    },
+    {
+      "id": "MOB-04",
+      "severity": "Low",
+      "project": "desktop-webkit",
+      "title": "[MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)",
+      "error": "Error: A11Y-001: 가시 텍스트와 aria-label 불일치: [{\"visible\":\"S급로봇연구소 아카데미SSS ROBOTICS ACADE\",\"ariaLabel\":\"아카데미 홈\"}]",
+      "screenshots": [
+        "qa/rc-evidence/rc-mob-04-desktop-webkit-1.png"
+      ]
+    },
+    {
+      "id": "MOB-04",
+      "severity": "Low",
+      "project": "desktop-firefox",
+      "title": "[MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)",
+      "error": "Error: A11Y-001: 가시 텍스트와 aria-label 불일치: [{\"visible\":\"S급로봇연구소 아카데미SSS ROBOTICS ACADE\",\"ariaLabel\":\"아카데미 홈\"}]",
+      "screenshots": [
+        "qa/rc-evidence/rc-mob-04-desktop-firefox-1.png"
+      ]
+    },
+    {
+      "id": "MOB-04",
+      "severity": "Low",
+      "project": "mobile-android-chromium",
+      "title": "[MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)",
+      "error": "Error: A11Y-001: 가시 텍스트와 aria-label 불일치: [{\"visible\":\"S급로봇연구소 아카데미SSS ROBOTICS ACADE\",\"ariaLabel\":\"아카데미 홈\"}]",
+      "screenshots": [
+        "qa/rc-evidence/rc-mob-04-mobile-android-chromium-1.png"
+      ]
+    },
+    {
+      "id": "MOB-04",
+      "severity": "Low",
+      "project": "mobile-ios-webkit",
+      "title": "[MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)",
+      "error": "Error: A11Y-001: 가시 텍스트와 aria-label 불일치: [{\"visible\":\"S급로봇연구소 아카데미SSS ROBOTICS ACADE\",\"ariaLabel\":\"아카데미 홈\"}]",
+      "screenshots": [
+        "qa/rc-evidence/rc-mob-04-mobile-ios-webkit-1.png"
+      ]
+    },
+    {
+      "id": "MOB-04",
+      "severity": "Low",
+      "project": "mobile-firefox",
+      "title": "[MOB-04][Low] 기본 접근성(랜드마크·alt·WCAG 2.5.3 레이블 일치 A11Y-001)",
+      "error": "Error: A11Y-001: 가시 텍스트와 aria-label 불일치: [{\"visible\":\"S급로봇연구소 아카데미SSS ROBOTICS ACADE\",\"ariaLabel\":\"아카데미 홈\"}]",
+      "screenshots": [
+        "qa/rc-evidence/rc-mob-04-mobile-firefox-1.png"
+      ]
+    },
+    {
+      "id": "A11Y-W02",
+      "severity": "Medium",
+      "project": "desktop-chromium",
+      "title": "[A11Y-W02][Medium] 스크린 리더 호환성(랜드마크·aria-live·role=switch·WCAG 2.5.3)",
+      "error": "Error: WCAG 2.5.3 label-content-name-mismatch: [{\"visible\":\"S급로봇연구소 아카데미SSS ROBOTICS ACA\",\"ariaLabel\":\"아카데미 홈\"}]",
+      "screenshots": [
+        "qa/rc-evidence/rc-a11y-w02-desktop-chromium-1.png"
+      ]
+    },
+    {
+      "id": "FEAT-06",
+      "severity": "High",
+      "project": "desktop-chromium",
+      "title": "[FEAT-06][High] 핵심 요약집 체크박스 터치(≥44px), 상태 저장 및 새로고침·재실행 유지",
+      "error": "Error: expect(locator).toBeVisible() failed",
+      "screenshots": [
+        "qa/rc-evidence/rc-feat-06-desktop-chromium-1.png"
+      ]
+    },
+    {
+      "id": "DATA-01",
+      "severity": "High",
+      "project": "desktop-chromium",
+      "title": "[DATA-01][High] 기존 사용자 학습 기록 보존 + 신규 체크리스트 공존 무결성",
+      "error": "Test timeout of 45000ms exceeded.",
+      "screenshots": [
+        "qa/rc-evidence/rc-data-01-desktop-chromium-1.png"
+      ]
+    },
+    {
+      "id": "DATA-03",
+      "severity": "High",
+      "project": "desktop-chromium",
+      "title": "[DATA-03][High] 저장 공간 부족(QuotaExceededError) 시 체크리스트 UI·상태 롤백 및 경고",
+      "error": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'dataset')",
+      "screenshots": [
+        "qa/rc-evidence/rc-data-03-desktop-chromium-1.png"
+      ]
+    },
+    {
+      "id": "DATA-05",
+      "severity": "High",
+      "project": "desktop-chromium",
+      "title": "[DATA-05][High] 오프라인 상태에서 요약집 체크리스트·레슨·문제은행 동작 및 재접속 복구",
+      "error": "Test timeout of 45000ms exceeded.",
+      "screenshots": [
+        "qa/rc-evidence/rc-data-05-desktop-chromium-1.png"
+      ]
+    }
+  ],
+  "viewportScreenshots": [
+    "qa/rc-evidence/screens/cram-checklist-390-dark.png",
+    "qa/rc-evidence/screens/home-1280-pc-dark.png",
+    "qa/rc-evidence/screens/home-320-mobile-dark.png",
+    "qa/rc-evidence/screens/home-390-mobile-dark.png",
+    "qa/rc-evidence/screens/home-390-mobile-light.png",
+    "qa/rc-evidence/screens/home-430-mobile-dark.png",
+    "qa/rc-evidence/screens/home-768-tablet-dark.png",
+    "qa/rc-evidence/screens/report-chart-390-dark.png",
+    "qa/rc-evidence/screens/workspace-390-dark.png"
+  ]
+}
