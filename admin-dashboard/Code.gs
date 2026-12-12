@@ -37,6 +37,18 @@ function query_(property, start, end, dims, mets, extra, limit, orderBys) {
 function safe_(fn) { try {return fn();} catch (_) {return {error:true,rows:[],limited:false};} }
 function value_(report,index=0) {return report.error||report.limited?null:report.rows.length?(report.rows[0].m[index]??null):0;}
 function top_(name) {return [{metric:{metricName:name},desc:true}];}
+// Use only fully elapsed acquisition cohorts; never present an immature cohort as zero retention.
+function retention_(property,day) {
+  const cohorts=[];
+  for(let i=0;i<7;i++){const date=date_(-day-1-i);if(date>=FIRST_DAY)cohorts.push({name:'acq'+i,dimension:'firstSessionDate',dateRange:{startDate:date,endDate:date}});}
+  if(!cohorts.length)return {rate:null,reason:'immature'};
+  try {
+    const response=read_(AnalyticsData.Properties.runReport({dimensions:dimensions_(['cohort','cohortNthDay']),metrics:metrics_(['cohortActiveUsers','cohortTotalUsers']),dimensionFilter:exact_('streamId',STREAM_ID),cohortSpec:{cohorts,cohortsRange:{granularity:'DAILY',startOffset:day,endOffset:day}}},property));
+    if(response.limited)return {rate:null,reason:'limited'};
+    let active=0,total=0;for(const row of response.rows){if(Number(row.d[1])!==day)continue;active+=row.m[0]||0;total+=row.m[1]||0;}
+    return {rate:total>0?active/total:null,reason:total>0?'ok':'no_data',cohorts:cohorts.length};
+  }catch(_){return {rate:null,reason:'unavailable'};}
+}
 function getDashboard(period) {
   const property=admin_();
   const allowed=['7','30','90','all']; if(!allowed.includes(String(period))) throw new Error('지원하지 않는 조회 기간입니다.');
@@ -69,5 +81,5 @@ function getDashboard(period) {
   const totals=reports.summary, users=value_(totals), active=value_(totals,1), engagement=value_(totals,4);
   const event=(name,index)=>reports.events.error||reports.events.limited?null:(reports.events.rows.find(r=>r.d[0]===name)?.m[index]??0);
   const rate=(a,b)=>a!==null&&b>0?a/b:null;
-  return {period,start,end,updated:Utilities.formatDate(new Date(),TZ,'yyyy-MM-dd HH:mm:ss'),summary:{lifetime:value_(reports.lifetime),visitors:users,newUsers:value_(totals,2),today:value_(reports.today),activeToday:value_(reports.today,1),activeWeek:value_(reports.week),activeMonth:value_(reports.month),realtime:value_(realtime),learners:value_(reports.learners),returning:value_(reports.returning),returnRate:rate(value_(reports.returning),users),engagement:active>0&&engagement!==null?engagement/active:null,sessions:value_(totals,3),installs:event('pwa_install_detected',0),standalone:event('pwa_standalone_launch',0),installRate:rate(event('pwa_install_detected',0),users),mockUsers:event('mock_complete',0),lessonCompletions:event('lesson_complete',1)},reports, realtimeUnavailable:!!(realtime.error||realtime.limited)};
+  return {period,start,end,chartStart,retention:{d1:retention_(property,1),d7:retention_(property,7),d30:retention_(property,30)},updated:Utilities.formatDate(new Date(),TZ,'yyyy-MM-dd HH:mm:ss'),summary:{lifetime:value_(reports.lifetime),visitors:users,newUsers:value_(totals,2),today:value_(reports.today),activeToday:value_(reports.today,1),activeWeek:value_(reports.week),activeMonth:value_(reports.month),realtime:value_(realtime),learners:value_(reports.learners),returning:value_(reports.returning),returnRate:rate(value_(reports.returning),users),engagement:active>0&&engagement!==null?engagement/active:null,sessions:value_(totals,3),installs:event('pwa_install_detected',0),standalone:event('pwa_standalone_launch',0),installRate:rate(event('pwa_install_detected',0),users),mockUsers:event('mock_complete',0),lessonCompletions:event('lesson_complete',1)},reports, realtimeUnavailable:!!(realtime.error||realtime.limited)};
 }
