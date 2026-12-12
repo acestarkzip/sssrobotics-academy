@@ -1,10 +1,10 @@
-# 연습 문제 확장분(700) 미리보기 (27문항)
+# 연습 문제 확장분(700) 미리보기 (54문항)
 
 > 자동 생성 문서입니다(`build_practice_700.py`). 직접 수정하지 마세요.
 
 > 모든 문항은 공식 스터디 가이드의 과제를 바탕으로 자체 제작한 예상문제입니다. 실제 시험에 나온 문항을 옮기거나 NVIDIA가 제공한 문항이 아닙니다.
 
-## D1 (27문항)
+## D1 (54문항)
 
 ### Q-D1-082 · 1.1 · Beginner · 기억 · doc-verified
 
@@ -780,6 +780,793 @@ A lead proposes: 'To debug faster, always flatten every shot before review, and 
 기억 팁: 평탄화 = 출처를 지운다.  
   
 다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 7단계 '값의 출처를 확인하는 도구'
+
+</details>
+
+### Q-D1-109 · 1.2 · Beginner · 기억 · doc-verified
+
+Which keyword begins a relationship declaration in a .usda file?
+
+> .usda 파일에서 릴레이션십 선언은 어떤 키워드로 시작합니까?
+
+- **A.** rel ✅
+  - [정답] USDA에서 릴레이션십은 rel 키워드로 선언합니다. 예: rel material:binding = </World/Looks/Steel>.
+- **B.** def
+  - [오답 · 함정: 프림 정의와 혼동] def는 프림을 정의할 때 쓰는 키워드입니다. 프로퍼티 선언이 아닙니다.
+- **C.** over
+  - [오답 · 함정: 오버와 혼동] over는 프림에 덧붙이는 오피니언을 적을 때 씁니다. 릴레이션십 선언이 아닙니다.
+- **D.** attr
+  - [오답 · 함정: 없는 키워드] 어트리뷰트는 attr이 아니라 double, float3 같은 값 타입 이름으로 선언합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 릴레이션십은 rel로 시작합니다.  
+  
+왜 그런가요?  
+텍스트 레이어에서 릴레이션십은 rel 키워드로, 어트리뷰트는 double, token 같은 값 타입 이름으로 선언합니다. 줄 맨 앞 단어만 봐도 둘을 구분할 수 있습니다.  
+  
+기억 팁: rel = 화살표.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 6단계 'USDA에서 알아보기'
+
+</details>
+
+### Q-D1-110 · 1.2 · Beginner · 기억 · doc-verified
+
+A gripper stores its open/closed state as one word from a fixed set, such as open or closed. Which value type fits best?
+
+> 그리퍼가 열림/닫힘 상태를 open, closed처럼 정해진 단어 중 하나로 저장합니다. 가장 알맞은 값 타입은 무엇입니까?
+
+- **A.** point3f[]
+  - [오답 · 함정: 배열 타입] point3f[]는 3차원 점들의 배열입니다. 단어 하나를 담지 않습니다.
+- **B.** asset
+  - [오답 · 함정: asset 용도 혼동] asset은 텍스처 같은 파일 경로를 담는 타입입니다. 상태 이름에는 맞지 않습니다.
+- **C.** token ✅
+  - [정답] token은 정해진 이름 중 하나를 담는 타입이라 상태 이름 같은 값에 알맞습니다.
+- **D.** color3f
+  - [오답 · 함정: 색 타입] color3f는 RGB 색을 담는 타입입니다. 열림/닫힘 같은 상태 이름에는 맞지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 정해진 이름 중 하나는 token에 담습니다.  
+  
+왜 그런가요?  
+어트리뷰트는 타입이 정해진 값을 담습니다. token은 정해진 이름 집합의 값, string은 자유 문자열, asset은 파일 경로, color3f는 색, point3f[]는 점 배열입니다.  
+  
+기억 팁: 고정된 이름 = token.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 1단계 '어트리뷰트: 타입이 정해진 값'
+
+</details>
+
+### Q-D1-111 · 1.2 · Beginner · 이해 · doc-verified
+
+A joint must say which two robot links it connects. Which kind of property carries those links?
+
+> 조인트가 어떤 두 로봇 링크를 연결하는지 나타내야 합니다. 그 링크들을 담는 프로퍼티는 무엇입니까?
+
+- **A.** A float3 attribute with link positions / 링크 위치를 담은 float3 어트리뷰트
+  - [오답 · 함정: 위치 값] 위치 값은 어느 링크인지 가리키지 못합니다. 대상을 가리키는 것은 릴레이션십입니다.
+- **B.** A string attribute listing link names / 링크 이름을 나열한 문자열 어트리뷰트
+  - [오답 · 함정: 문자열 경로] 문자열은 단순한 글자라 레퍼런스로 옮겨도 경로가 바뀌지 않습니다. 대상 연결은 릴레이션십으로 합니다.
+- **C.** Relationships such as body0 and body1 / body0, body1 같은 릴레이션십 ✅
+  - [정답] 조인트는 body0/body1 릴레이션십으로 두 링크 프림을 가리킵니다.
+- **D.** Child prims copied from each link / 각 링크에서 복사한 자식 프림
+  - [오답 · 함정: 복사] 복사하면 링크 프림이 둘로 늘어날 뿐 두 링크를 잇는 연결이 되지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 조인트는 릴레이션십(body0/body1)으로 링크를 가리킵니다.  
+  
+왜 그런가요?  
+조인트는 메시의 속성이 아니라 별도의 프림이며, body0/body1 릴레이션십으로 두 링크를 연결합니다. 회전 한계 같은 숫자는 어트리뷰트에 담습니다.  
+  
+기억 팁: 연결 = 릴레이션십, 숫자 = 어트리뷰트.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 7단계 '로보틱스 예: 조인트'
+
+</details>
+
+### Q-D1-112 · 1.2 · Beginner · 이해 · doc-verified
+
+Can one relationship on a light-linking prim target five different lamp prims at once?
+
+> 조명 연결 프림의 릴레이션십 하나가 램프 프림 다섯 개를 한꺼번에 가리킬 수 있습니까?
+
+- **A.** Only when the targets are attributes / 타깃이 어트리뷰트일 때만
+  - [오답 · 함정: 타깃 종류 조건] 프림이든 프로퍼티든 여러 타깃을 담을 수 있습니다.
+- **B.** No; each relationship holds exactly one target / 없다. 릴레이션십은 타깃을 하나만 가진다
+  - [오답 · 함정: 타깃 하나] 릴레이션십은 타깃 목록을 담습니다. 여러 대상을 가리킬 수 있습니다.
+- **C.** Only if the five lamps share one parent / 다섯 램프가 같은 부모를 가질 때만
+  - [오답 · 함정: 같은 부모 조건] 타깃의 위치 관계는 조건이 아닙니다. 어떤 경로든 여러 개 담을 수 있습니다.
+- **D.** Yes; one relationship can hold many targets / 있다. 릴레이션십 하나에 타깃 여러 개 ✅
+  - [정답] 릴레이션십 하나는 여러 타깃을 가질 수 있습니다. 예: rel targets = [</A>, </B>].
+
+<details><summary>종합 해설</summary>
+
+정답: D. 릴레이션십 하나에 여러 타깃을 둘 수 있습니다.  
+  
+왜 그런가요?  
+릴레이션십은 다른 프림이나 프로퍼티를 가리키는 경로 목록을 담습니다. 하나의 릴레이션십으로 여러 대상을 동시에 가리킬 수 있습니다.  
+  
+기억 팁: 화살표 묶음도 하나의 릴레이션십.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 3단계 '릴레이션십: 다른 대상을 가리키는 경로'
+
+</details>
+
+### Q-D1-113 · 1.2 · Beginner · 기억 · doc-verified
+
+Which value type is intended for the path of a texture image file?
+
+> 텍스처 이미지 파일의 경로를 담도록 만들어진 값 타입은 무엇입니까?
+
+- **A.** token
+  - [오답 · 함정: 이름 타입] token은 정해진 이름 값에 씁니다. 파일 경로를 위한 타입이 아닙니다.
+- **B.** asset ✅
+  - [정답] asset 타입은 파일 경로를 담기 위한 타입이라, 도구가 그 값을 파일 의존성으로 인식할 수 있습니다.
+- **C.** double
+  - [오답 · 함정: 숫자 타입] double은 실수 값을 담는 타입입니다. 파일 경로를 담는 용도가 아닙니다.
+- **D.** rel
+  - [오답 · 함정: 릴레이션십] rel은 장면 안의 프림·프로퍼티를 가리킵니다. 디스크 파일 경로가 아닙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 파일 경로는 asset 타입에 담습니다.  
+  
+왜 그런가요?  
+어트리뷰트 타입에는 double, float3, color3f, token, string과 함께 파일 경로용 asset이 있습니다. 텍스처 경로는 asset으로 적어야 의존성 검사에서도 찾을 수 있습니다.  
+  
+기억 팁: 파일 경로 = asset.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 1단계 '어트리뷰트: 타입이 정해진 값'
+
+</details>
+
+### Q-D1-114 · 1.2 · Beginner · 이해 · doc-verified
+
+A schema declares 'uniform token axis'. What does uniform promise about axis?
+
+> 스키마가 'uniform token axis'를 선언합니다. uniform은 axis에 대해 무엇을 약속합니까?
+
+- **A.** It can hold any type, not just token / token 말고 어떤 타입도 담을 수 있다
+  - [오답 · 함정: 타입 자유] 타입은 token으로 정해져 있습니다. uniform은 시간 변화 여부입니다.
+- **B.** Every prim must use the same axis / 모든 프림이 같은 축을 써야 한다
+  - [오답 · 함정: 모두 같은 값] uniform은 프림끼리 값이 같다는 뜻이 아닙니다. 시간 변화가 없다는 뜻입니다.
+- **C.** Its value does not change over time / 값이 시간에 따라 변하지 않는다 ✅
+  - [정답] uniform 변형성은 그 어트리뷰트가 시간에 따라 변하지 않는 값임을 뜻합니다.
+- **D.** It points to another prim like a rel / rel처럼 다른 프림을 가리킨다
+  - [오답 · 함정: 릴레이션십과 혼동] uniform은 어트리뷰트의 성질입니다. 가리키는 기능은 릴레이션십입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. uniform = 시간에 따라 변하지 않음.  
+  
+왜 그런가요?  
+어트리뷰트는 기본값과 타임 샘플로 시간에 따라 변할 수 있지만, uniform으로 선언된 어트리뷰트는 시간에 따라 변하지 않는 값을 뜻합니다.  
+  
+기억 팁: uniform = 고정, varying = 변할 수 있음.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 2단계 '어트리뷰트는 시간에 따라 변할 수 있다'
+
+</details>
+
+### Q-D1-115 · 1.2 · Intermediate · 적용 · doc-verified
+
+A motor's torque rises and falls during a 10-second pick cycle and must be animated. Which property fits?
+
+> 모터 토크가 10초짜리 집기 동작 동안 오르내리며 애니메이션되어야 합니다. 알맞은 프로퍼티는 무엇입니까?
+
+- **A.** A string attribute holding a curve name / 곡선 이름을 담은 문자열 어트리뷰트
+  - [오답 · 함정: 이름만 저장] 곡선 이름은 값의 변화를 담지 못합니다. 시간별 값이 필요합니다.
+- **B.** A relationship to a torque prim / 토크 프림을 가리키는 릴레이션십
+  - [오답 · 함정: 릴레이션십 애니메이션] 릴레이션십은 타임 샘플을 가질 수 없고 값을 담지도 않습니다.
+- **C.** A uniform attribute updated by hand / 손으로 고치는 uniform 어트리뷰트
+  - [오답 · 함정: uniform 사용] uniform은 시간에 따라 변하지 않는 값입니다. 애니메이션에 맞지 않습니다.
+- **D.** An attribute with time samples / 타임 샘플이 있는 어트리뷰트 ✅
+  - [정답] 어트리뷰트는 시간별 값(타임 샘플)을 가질 수 있어 변하는 토크를 표현할 수 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 변하는 값은 타임 샘플이 있는 어트리뷰트에 담습니다.  
+  
+왜 그런가요?  
+어트리뷰트는 기본값과 시간별 값(time samples)을 가질 수 있어 애니메이션이 가능합니다. 릴레이션십은 타임 샘플을 가질 수 없습니다.  
+  
+기억 팁: 움직이는 값 = 어트리뷰트 + 샘플.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 2단계 '어트리뷰트는 시간에 따라 변할 수 있다', 4단계 '릴레이션십은 타임 샘플을 가질 수 없다'
+
+</details>
+
+### Q-D1-116 · 1.2 · Intermediate · 적용 · doc-verified
+
+A tracking camera must follow Robot_A for the first 100 frames and Robot_B afterwards. What design works in OpenUSD?
+
+> 추적 카메라가 처음 100프레임은 Robot_A를, 그 뒤에는 Robot_B를 따라가야 합니다. OpenUSD에서 통하는 설계는 무엇입니까?
+
+- **A.** Time-sample the relationship's targets / 릴레이션십 타깃에 타임 샘플 적용
+  - [오답 · 함정: 릴레이션십 샘플] 릴레이션십은 타임 샘플을 가질 수 없어 시간에 따라 타깃을 바꿀 수 없습니다.
+- **B.** Target both, and time-sample which one is active / 둘 다 타깃으로 두고, 쓸 쪽을 샘플로 정하기 ✅
+  - [정답] 릴레이션십은 시간에 따라 바뀔 수 없으므로, 두 타깃을 두고 선택 값을 타임 샘플 어트리뷰트로 표현합니다.
+- **C.** Store each robot's path in a string per frame / 프레임마다 로봇 경로를 문자열로 저장
+  - [오답 · 함정: 문자열 경로] 문자열은 단순한 글자라 레퍼런스 시 경로가 맞춰지지 않고 관계로 인식되지도 않습니다.
+- **D.** Rename Robot_B to Robot_A at frame 100 / 100프레임에서 Robot_B 이름을 Robot_A로 변경
+  - [오답 · 함정: 이름 바꾸기] 프림 경로는 시간에 따라 바뀌지 않습니다. 이름을 바꾸면 다른 프림이 됩니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 타깃은 둘 다 두고, 어느 쪽을 쓸지는 샘플 어트리뷰트로 정합니다.  
+  
+왜 그런가요?  
+릴레이션십은 타임 샘플을 가질 수 없어 시간에 따라 다른 대상을 가리키지 못합니다. 대신 두 타깃을 두고, 어느 쪽을 쓸지를 타임 샘플이 있는 어트리뷰트로 표현합니다.  
+  
+기억 팁: 화살표는 고정, 선택은 샘플로.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 4단계 '릴레이션십은 타임 샘플을 가질 수 없다'
+
+</details>
+
+### Q-D1-117 · 1.2 · Intermediate · 분석 · doc-verified
+
+A tool saved "/Kit/Looks/Chrome" into a string attribute named lookPath. After /Kit is referenced at /Cell/Kit_02, the look is not found. Why?
+
+> 도구가 "/Kit/Looks/Chrome"을 문자열 어트리뷰트 lookPath에 저장했습니다. /Kit을 /Cell/Kit_02로 레퍼런스한 뒤 그 룩을 찾지 못합니다. 왜 그렇습니까?
+
+- **A.** The look must be stored as a token instead / 룩을 token으로 저장해야 했다
+  - [오답 · 함정: token이면 해결] token도 글자일 뿐 경로를 다시 매핑하지 않습니다.
+- **B.** String attributes are deleted by references / 레퍼런스가 문자열 어트리뷰트를 지워 버린다
+  - [오답 · 함정: 문자열 삭제] 값은 그대로 따라옵니다. 문제는 경로가 옛 위치를 가리킨다는 것입니다.
+- **C.** The string kept /Kit/... and was not remapped / 문자열이 옛 경로로 남았다 ✅
+  - [정답] 문자열은 단순한 글자라 레퍼런스해도 경로가 바뀌지 않습니다. 릴레이션십이었다면 /Cell/Kit_02/...로 바뀌었습니다.
+- **D.** References never bring materials along / 레퍼런스는 재질을 절대 가져오지 않는다
+  - [오답 · 함정: 재질 누락] 레퍼런스는 /Kit 아래 재질도 함께 가져옵니다. 경로가 옛 이름일 뿐입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 문자열 경로는 다시 매핑되지 않습니다.  
+  
+왜 그런가요?  
+릴레이션십의 타깃은 레퍼런스로 옮겨지면 새 위치에 맞게 바뀌지만, 문자열에 적은 경로는 그냥 글자라 옛 경로(/Kit/...)를 그대로 가리킵니다.  
+  
+기억 팁: 경로는 글자 말고 화살표로.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 5단계 '왜 문자열 대신 릴레이션십을 쓸까'
+
+</details>
+
+### Q-D1-118 · 1.2 · Intermediate · 분석 · doc-verified
+
+An asset /Arm has rel camera = </Arm/Cam> and rel table = </Lab/Table>. It is referenced at /Cell/Arm_3. Which target is most likely to break?
+
+> 에셋 /Arm에 rel camera = </Arm/Cam>과 rel table = </Lab/Table>이 있습니다. 이 에셋을 /Cell/Arm_3으로 레퍼런스합니다. 깨질 가능성이 가장 큰 타깃은 무엇입니까?
+
+- **A.** table, since /Lab is outside /Arm / /Arm 밖의 /Lab을 가리키는 table ✅
+  - [정답] 레퍼런스된 서브트리 밖을 가리키던 타깃은 새 위치에서 존재하지 않을 수 있습니다. camera는 /Cell/Arm_3/Cam으로 바뀝니다.
+- **B.** camera, since it points inside the asset / 에셋 안을 가리키는 camera
+  - [오답 · 함정: 안쪽이 깨짐] 안쪽 타깃은 새 위치(/Cell/Arm_3/Cam)로 다시 매핑되어 유지됩니다.
+- **C.** Both, since references drop relationships / 둘 다. 레퍼런스는 릴레이션십을 버린다
+  - [오답 · 함정: 모두 깨짐] 레퍼런스는 릴레이션십을 버리지 않습니다. 안쪽 타깃은 잘 따라옵니다.
+- **D.** Neither, since all targets are remapped / 둘 다 아니다. 모든 타깃이 다시 매핑된다
+  - [오답 · 함정: 모두 매핑] 범위 밖 타깃은 레퍼런스로 따라오는 대상이 없어 다시 매핑할 수 없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 범위 밖 타깃(table)이 깨지기 쉽습니다.  
+  
+왜 그런가요?  
+레퍼런스하면 에셋 안을 가리키던 타깃은 새 위치로 다시 매핑되지만, 레퍼런스된 서브트리 밖을 가리키던 타깃은 새 장면에 없을 수 있습니다. 에셋의 릴레이션십은 안쪽만 가리키게 설계합니다.  
+  
+기억 팁: 안쪽은 따라오고, 바깥은 끊긴다.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 5단계 '왜 문자열 대신 릴레이션십을 쓸까'
+
+</details>
+
+### Q-D1-119 · 1.2 · Intermediate · 이해 · doc-verified
+
+Which pair correctly contrasts attributes and relationships?
+
+> 어트리뷰트와 릴레이션십을 바르게 대비한 것은 무엇입니까?
+
+- **A.** Relationships are prims; attributes are layers / 릴레이션십은 프림, 어트리뷰트는 레이어
+  - [오답 · 함정: 종류 혼동] 둘 다 프림에 속한 프로퍼티입니다. 프림이나 레이어가 아닙니다.
+- **B.** Attributes hold targets; relationships hold numbers / 어트리뷰트는 타깃, 릴레이션십은 숫자
+  - [오답 · 함정: 역할 뒤바뀜] 거꾸로입니다. 숫자는 어트리뷰트, 타깃은 릴레이션십입니다.
+- **C.** Both can hold time samples equally / 둘 다 타임 샘플을 똑같이 가질 수 있다
+  - [오답 · 함정: 둘 다 샘플] 릴레이션십은 타임 샘플을 가질 수 없습니다. 샘플은 어트리뷰트만 가집니다.
+- **D.** Attributes hold typed values; relationships hold targets / 어트리뷰트는 타입 값, 릴레이션십은 타깃 ✅
+  - [정답] 어트리뷰트는 타입이 정해진 값을, 릴레이션십은 다른 프림·프로퍼티를 가리키는 경로를 담습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 어트리뷰트 = 값, 릴레이션십 = 가리키는 경로.  
+  
+왜 그런가요?  
+프로퍼티는 두 종류입니다. 어트리뷰트는 질량·크기·색 같은 타입 값을 담고 시간에 따라 변할 수 있습니다. 릴레이션십은 대상 경로를 담고 타임 샘플을 가질 수 없습니다.  
+  
+기억 팁: 라벨 = 어트리뷰트, 화살표 = 릴레이션십.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 3단계 '릴레이션십: 다른 대상을 가리키는 경로', 4단계 '릴레이션십은 타임 샘플을 가질 수 없다'
+
+</details>
+
+### Q-D1-120 · 1.2 · Intermediate · 적용 · doc-verified
+
+A safety layer must point at both the light curtain prim and the emergency-stop prim of a cell. Which USDA line expresses this?
+
+> 안전 레이어가 셀의 라이트 커튼 프림과 비상 정지 프림을 함께 가리켜야 합니다. 이를 표현하는 USDA 줄은 무엇입니까?
+
+- **A.** rel guards = [</Cell/Curtain>, </Cell/EStop>] ✅
+  - [정답] rel로 선언한 릴레이션십 하나에 라이트 커튼과 비상 정지 타깃 두 개를 대괄호 목록으로 담습니다.
+- **B.** string guards = "/Cell/Curtain /Cell/EStop"
+  - [오답 · 함정: 문자열 경로] 문자열은 글자일 뿐이라 레퍼런스 시 다시 매핑되지 않고 관계로 인식되지 않습니다.
+- **C.** token guards = "Curtain_EStop"
+  - [오답 · 함정: 이름 합치기] token은 이름 값일 뿐 대상을 가리키지 않습니다.
+- **D.** def guards = </Cell/Curtain>
+  - [오답 · 함정: def 오용] def는 프림을 정의하는 키워드입니다. 프로퍼티를 선언하지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. rel 하나에 타깃 목록을 담습니다.  
+  
+왜 그런가요?  
+릴레이션십은 rel 키워드로 선언하고, 하나에 여러 타깃을 대괄호 목록으로 담을 수 있습니다.  
+  
+기억 팁: 여러 대상 = rel 목록.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 3단계 '릴레이션십: 다른 대상을 가리키는 경로', 6단계 'USDA에서 알아보기'
+
+</details>
+
+### Q-D1-121 · 1.2 · Advanced · 분석 · 심화 · code-verified
+
+What does this code print?
+
+> 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+asset = Sdf.Layer.CreateAnonymous("bot.usda")
+asset.ImportFromString('''#usda 1.0
+(defaultPrim = "Bot")
+def "Bot" {
+    rel look = </Bot/Looks/Steel>
+    string lookPath = "/Bot/Looks/Steel"
+    def "Looks" {
+        def "Steel" {
+        }
+    }
+}''')
+stage = Usd.Stage.CreateInMemory()
+bot = stage.DefinePrim("/Cell/Bot")
+bot.GetReferences().AddReference(asset.identifier)
+print(bot.GetRelationship("look").GetTargets(), bot.GetAttribute("lookPath").Get())
+```
+
+- **A.** [Sdf.Path('/Cell/Bot/Looks/Steel')] /Bot/Looks/Steel ✅
+  - [정답] 레퍼런스 뒤 릴레이션십 타깃은 /Cell/Bot/...으로 다시 매핑되지만, 문자열 값은 /Bot/...이 그대로 남습니다.
+- **B.** [Sdf.Path('/Bot/Looks/Steel')] /Bot/Looks/Steel
+  - [오답 · 함정: 타깃도 그대로] 릴레이션십 타깃은 레퍼런스된 위치에 맞게 바뀝니다.
+- **C.** [Sdf.Path('/Cell/Bot/Looks/Steel')] /Cell/Bot/Looks/Steel
+  - [오답 · 함정: 문자열도 매핑] 문자열은 단순한 글자라 다시 매핑되지 않습니다.
+- **D.** [] /Bot/Looks/Steel
+  - [오답 · 함정: 타깃이 끊김] 타깃이 에셋 안쪽을 가리키므로 끊기지 않고 새 위치로 바뀝니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 릴레이션십 타깃만 새 위치로 바뀌고 문자열은 그대로입니다.  
+  
+왜 그런가요?  
+릴레이션십의 타깃 경로는 컴포지션에서 의미가 유지되어 레퍼런스된 위치로 다시 매핑됩니다. 문자열 어트리뷰트에 적은 경로는 글자일 뿐이라 바뀌지 않습니다.  
+  
+기억 팁: 화살표는 따라오고, 글자는 그대로.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 5단계 '왜 문자열 대신 릴레이션십을 쓸까'
+
+</details>
+
+### Q-D1-122 · 1.2 · Advanced · 분석 · doc-verified
+
+A pipeline stores each robot's assigned charging dock as a string path. After docks are reorganized under /Site/Docks, many robots point at nothing. Which redesign removes this class of bug?
+
+> 파이프라인이 로봇마다 배정된 충전 도크를 문자열 경로로 저장합니다. 도크를 /Site/Docks 아래로 재정리한 뒤 많은 로봇이 아무것도 가리키지 않습니다. 이런 종류의 버그를 없애는 설계는 무엇입니까?
+
+- **A.** Store the path in customData / 경로를 customData에 저장
+  - [오답 · 함정: 메타데이터 저장] customData는 기록용이라 관계로 다뤄지지 않고 다시 매핑되지도 않습니다.
+- **B.** Store the dock path as a token / 도크 경로를 token으로 저장
+  - [오답 · 함정: token이면 해결] token도 글자일 뿐이라 경로가 바뀌어도 따라가지 않습니다.
+- **C.** Store the dock's index number / 도크 번호를 숫자로 저장
+  - [오답 · 함정: 번호로 대체] 번호는 재정리 때 의미가 바뀔 수 있고 대상을 가리키지도 않습니다.
+- **D.** Store it as a relationship target / 도크를 릴레이션십 타깃으로 저장 ✅
+  - [정답] 릴레이션십 타깃은 장면의 관계로 인식되어 레퍼런스 시 다시 매핑되고, 도구가 끊어진 타깃을 검사할 수도 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 대상을 가리키는 데이터는 릴레이션십으로 저장합니다.  
+  
+왜 그런가요?  
+문자열에 적은 경로는 단순한 글자라 장면 구조가 바뀌거나 레퍼런스될 때 따라가지 못합니다. 릴레이션십은 컴포지션에서 타깃 의미가 유지됩니다.  
+  
+기억 팁: 가리키기는 rel로.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 5단계 '왜 문자열 대신 릴레이션십을 쓸까'
+
+</details>
+
+### Q-D1-123 · 1.2 · Beginner · 기억 · doc-verified
+
+A mesh uses a steel material. In OpenUSD, which kind of property records which material the mesh uses?
+
+> 메시가 강철 재질을 씁니다. OpenUSD에서 메시가 어떤 재질을 쓰는지 기록하는 프로퍼티는 무엇입니까?
+
+- **A.** The file name of the mesh's layer / 메시가 든 레이어의 파일 이름
+  - [오답 · 함정: 파일 이름] 파일 이름은 재질 연결 정보가 아닙니다. 장면 안의 관계는 릴레이션십이 담습니다.
+- **B.** A color3f attribute on the mesh / 메시에 적은 color3f 색 어트리뷰트
+  - [오답 · 함정: 색 = 재질] 색 값은 재질 프림 자체를 가리키지 않습니다. 재질 연결은 릴레이션십입니다.
+- **C.** A child prim named after the material / 재질 이름을 붙인 메시의 자식 프림
+  - [오답 · 함정: 자식 프림] 자식 프림을 만들어도 재질과 연결되지 않습니다. 연결은 프로퍼티로 표현합니다.
+- **D.** A relationship like material:binding / material:binding 릴레이션십 ✅
+  - [정답] 재질 바인딩은 메시에서 재질 프림을 가리키는 릴레이션십(material:binding)입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 재질 연결은 material:binding 릴레이션십입니다.  
+  
+왜 그런가요?  
+릴레이션십은 다른 프림이나 프로퍼티를 가리키는 경로를 담습니다. 메시가 어떤 재질을 쓰는지(material:binding)가 대표적인 예입니다.  
+  
+기억 팁: 재질 연결 = rel.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 3단계 '릴레이션십: 다른 대상을 가리키는 경로'
+
+</details>
+
+### Q-D1-124 · 1.2 · Beginner · 이해 · doc-verified
+
+In the USDA line 'float3 sss:offset = (0, 0.1, 0)', what kind of property is sss:offset?
+
+> USDA 줄 'float3 sss:offset = (0, 0.1, 0)'에서 sss:offset은 어떤 프로퍼티입니까?
+
+- **A.** Layer metadata for the file / 파일의 레이어 메타데이터
+  - [오답 · 함정: 메타데이터 혼동] 레이어 메타데이터는 파일 맨 위 괄호에 적습니다. 이 줄은 프림의 프로퍼티입니다.
+- **B.** A relationship with three targets / 타깃이 세 개인 릴레이션십
+  - [오답 · 함정: 괄호 = 타깃] 괄호 안 숫자는 값입니다. 릴레이션십은 rel로 시작하고 <경로>를 담습니다.
+- **C.** A child prim named sss / sss라는 자식 프림
+  - [오답 · 함정: 네임스페이스 = 프림] sss:는 이름 앞에 붙인 네임스페이스일 뿐입니다. 프림이 아닙니다.
+- **D.** An attribute of type float3 / float3 타입 어트리뷰트 ✅
+  - [정답] 줄이 float3 같은 값 타입 이름으로 시작하므로 어트리뷰트입니다. 릴레이션십이면 rel로 시작합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 값 타입 이름으로 시작하면 어트리뷰트입니다.  
+  
+왜 그런가요?  
+USDA에서 릴레이션십은 rel로, 어트리뷰트는 double·float3 같은 값 타입 이름으로 선언합니다. 줄 맨 앞 단어로 바로 구분할 수 있습니다.  
+  
+기억 팁: 타입 이름 = 어트리뷰트, rel = 릴레이션십.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 1단계 '어트리뷰트: 타입이 정해진 값', 6단계 'USDA에서 알아보기'
+
+</details>
+
+### Q-D1-125 · 1.2 · Beginner · 기억 · doc-verified
+
+Which value type is used for an array of 3D point positions, such as mesh vertices?
+
+> 메시 정점처럼 3차원 점 위치의 배열에 쓰는 값 타입은 무엇입니까?
+
+- **A.** point3f[] ✅
+  - [정답] point3f[]는 3차원 점의 배열 타입으로, 메시 정점 위치에 씁니다.
+- **B.** color3f[]
+  - [오답 · 함정: 색 배열과 혼동] color3f[]는 RGB 색의 배열입니다. 점 위치를 담는 타입이 아닙니다.
+- **C.** token[]
+  - [오답 · 함정: 이름 배열] token[]은 이름 값들의 배열입니다. 좌표를 담지 않습니다.
+- **D.** asset[]
+  - [오답 · 함정: 파일 경로 배열] asset[]은 파일 경로들의 배열입니다. 정점 좌표와 관계없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 점 배열은 point3f[]입니다.  
+  
+왜 그런가요?  
+어트리뷰트에는 double·float3·color3f·token·string·asset 같은 스칼라 타입과 point3f[] 같은 배열 타입이 있습니다.  
+  
+기억 팁: [] = 배열.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 1단계 '어트리뷰트: 타입이 정해진 값'
+
+</details>
+
+### Q-D1-126 · 1.2 · Beginner · 이해 · doc-verified
+
+Is the rotation limit of a robot joint, in degrees, stored in a relationship or an attribute?
+
+> 로봇 조인트의 회전 한계(도 단위)는 릴레이션십과 어트리뷰트 중 어디에 저장합니까?
+
+- **A.** Either; USD treats them the same way / 아무 쪽이나. USD는 둘을 같게 다룬다
+  - [오답 · 함정: 같은 취급] 둘은 역할이 다릅니다. 값은 어트리뷰트, 대상은 릴레이션십입니다.
+- **B.** A relationship, because joints use relationships / 릴레이션십. 조인트는 릴레이션십을 쓰므로
+  - [오답 · 함정: 조인트 = 모두 rel] 조인트는 링크 연결에만 릴레이션십을 씁니다. 숫자 값은 어트리뷰트입니다.
+- **C.** An attribute, because it is a number / 어트리뷰트. 숫자 값이므로 ✅
+  - [정답] 회전 한계 같은 숫자는 어트리뷰트에 담고, 연결할 링크는 릴레이션십으로 가리킵니다.
+- **D.** Neither; limits go in the layer name / 둘 다 아님. 한계는 레이어 이름에 둔다
+  - [오답 · 함정: 레이어 이름] 레이어 이름은 파일을 구분할 뿐, 조인트의 프로퍼티 값을 담지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 숫자 값은 어트리뷰트, 링크 연결은 릴레이션십입니다.  
+  
+왜 그런가요?  
+조인트는 별도 프림이며 body0/body1 릴레이션십으로 두 링크를 연결하고, 회전 한계 같은 숫자는 어트리뷰트에 담습니다.  
+  
+기억 팁: 숫자 = 어트리뷰트.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 7단계 '로보틱스 예: 조인트'
+
+</details>
+
+### Q-D1-127 · 1.2 · Beginner · 기억 · doc-verified
+
+What is the target of a relationship?
+
+> 릴레이션십의 타깃(target)은 무엇입니까?
+
+- **A.** The file that defines the relationship / 릴레이션십을 정의한 파일
+  - [오답 · 함정: 파일과 혼동] 타깃은 장면 안의 경로입니다. 디스크의 파일이 아닙니다.
+- **B.** The numeric value that it stores / 릴레이션십에 저장된 숫자 값
+  - [오답 · 함정: 값과 혼동] 릴레이션십은 숫자 값을 담지 않습니다. 값은 어트리뷰트가 담습니다.
+- **C.** The path of what it points to / 가리키는 대상의 경로 ✅
+  - [정답] 릴레이션십은 다른 프림이나 프로퍼티를 가리키는 경로(타깃)를 담습니다. 화살표의 끝이 타깃입니다.
+- **D.** The time when the relationship changes / 릴레이션십이 바뀌는 시간
+  - [오답 · 함정: 시간과 혼동] 릴레이션십은 시간에 따라 바뀌지 않습니다. 타깃은 경로입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 타깃 = 가리키는 경로입니다.  
+  
+왜 그런가요?  
+릴레이션십은 다른 프림이나 프로퍼티를 가리키는 경로(target)를 담습니다. 하나의 릴레이션십이 여러 타깃을 가질 수도 있습니다.  
+  
+기억 팁: 타깃 = 화살표 끝.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 3단계 '릴레이션십: 다른 대상을 가리키는 경로'
+
+</details>
+
+### Q-D1-128 · 1.2 · Intermediate · 적용 · doc-verified
+
+A schema-less tool reads 'uniform' on a custom attribute you authored and refuses to store time samples on it. Is the tool right?
+
+> 스키마를 모르는 도구가 내가 만든 커스텀 어트리뷰트의 'uniform' 표시를 보고 타임 샘플 저장을 거부합니다. 도구가 맞습니까?
+
+- **A.** No; uniform only means every prim shares one value / 아니다. uniform은 모든 프림이 같은 값이라는 뜻이다
+  - [오답 · 함정: 모두 같은 값] uniform은 프림끼리 같은 값이라는 뜻이 아닙니다. 시간 변화가 없다는 뜻입니다.
+- **B.** Yes; uniform means the value must not vary in time / 맞다. uniform은 시간에 따라 변하지 않는 값이다 ✅
+  - [정답] uniform 변형성은 시간에 따라 변하지 않는 값을 뜻하므로, 샘플을 적지 않는 것이 의도에 맞습니다.
+- **C.** No; uniform is ignored by all USD tools / 아니다. uniform은 모든 도구가 무시한다
+  - [오답 · 함정: 무시되는 표시] uniform은 어트리뷰트의 변형성 정보로, 시간 변화가 없음을 나타냅니다.
+- **D.** Yes; uniform attributes cannot store any value / 맞다. uniform 어트리뷰트는 값을 저장할 수 없다
+  - [오답 · 함정: 값 저장 불가] uniform 어트리뷰트도 값을 가집니다. 시간에 따라 바꾸지 않을 뿐입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. uniform은 시간에 따라 변하지 않는 값입니다.  
+  
+왜 그런가요?  
+어트리뷰트는 기본값과 타임 샘플을 가질 수 있지만, uniform으로 선언한 어트리뷰트는 시간에 따라 변하지 않는 값을 뜻합니다.  
+  
+기억 팁: uniform = 시간 고정.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 2단계 '어트리뷰트는 시간에 따라 변할 수 있다'
+
+</details>
+
+### Q-D1-129 · 1.2 · Intermediate · 분석 · doc-verified
+
+A reviewer suggests replacing every material:binding relationship with a string attribute 'so it is easier to edit'. What is the main risk?
+
+> 리뷰어가 '편집하기 쉽도록' 모든 material:binding 릴레이션십을 문자열 어트리뷰트로 바꾸자고 제안합니다. 가장 큰 위험은 무엇입니까?
+
+- **A.** Paths stop being remapped under references / 레퍼런스할 때 경로가 다시 매핑되지 않는다 ✅
+  - [정답] 문자열은 단순한 글자라, 에셋을 다른 위치로 레퍼런스하면 재질 경로가 옛 위치를 가리킵니다.
+- **B.** String attributes cannot be saved in .usda / 문자열 어트리뷰트는 .usda에 저장할 수 없다
+  - [오답 · 함정: 저장 불가] 문자열 어트리뷰트도 .usda에 저장됩니다. 문제는 경로 의미가 유지되지 않는 것입니다.
+- **C.** Strings make every layer file much larger / 문자열 때문에 파일이 훨씬 커진다
+  - [오답 · 함정: 파일 크기] 크기 차이는 크지 않습니다. 핵심 위험은 경로가 따라가지 않는 것입니다.
+- **D.** Renderers cannot read string values at all / 렌더러는 문자열 값을 아예 읽지 못한다
+  - [오답 · 함정: 읽기 불가] 읽을 수는 있지만, 재질 연결로 인식되지 않고 경로도 맞춰지지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 문자열로 바꾸면 경로 리매핑을 잃습니다.  
+  
+왜 그런가요?  
+릴레이션십의 타깃 경로는 컴포지션에서 의미가 유지되어 레퍼런스 위치에 맞게 바뀝니다. 문자열에 적은 경로는 단순한 글자라 이 혜택이 없습니다.  
+  
+기억 팁: 경로는 rel로 지켜진다.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 5단계 '왜 문자열 대신 릴레이션십을 쓸까'
+
+</details>
+
+### Q-D1-130 · 1.2 · Intermediate · 적용 · doc-verified
+
+A gripper must store its maximum payload in kilograms for a custom tool. Which declaration fits best?
+
+> 커스텀 도구를 위해 그리퍼의 최대 적재 하중을 킬로그램으로 저장해야 합니다. 가장 알맞은 선언은 무엇입니까?
+
+- **A.** rel sss:maxLoadKg = </Kg/5>
+  - [오답 · 함정: 숫자를 rel로] 릴레이션십은 경로를 담습니다. 숫자 값을 가리키게 만들 수 없습니다.
+- **B.** double sss:maxLoadKg = 5 ✅
+  - [정답] 킬로그램 값은 타입이 있는 숫자이므로 double 어트리뷰트에 담고, 이름에 네임스페이스를 붙입니다.
+- **C.** asset sss:maxLoadKg = @5kg@
+  - [오답 · 함정: asset 오용] asset은 파일 경로용 타입입니다. 숫자 값을 담지 않습니다.
+- **D.** token sss:maxLoadKg = "five"
+  - [오답 · 함정: 숫자를 이름으로] 숫자를 이름 값으로 적으면 계산·비교에 쓸 수 없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 숫자 값은 double 어트리뷰트에 담습니다.  
+  
+왜 그런가요?  
+어트리뷰트는 타입이 정해진 값을 담습니다. 질량·하중 같은 실수 값은 double, 파일 경로는 asset, 정해진 이름은 token을 씁니다.  
+  
+기억 팁: 숫자 = double.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 1단계 '어트리뷰트: 타입이 정해진 값'
+
+</details>
+
+### Q-D1-131 · 1.2 · Intermediate · 분석 · doc-verified
+
+A camera rig asset aims at </Rig/Target>. The rig is referenced twice, at /Cell/RigA and /Cell/RigB. Where does each instance aim?
+
+> 카메라 리그 에셋이 </Rig/Target>을 겨눕니다. 이 리그를 /Cell/RigA와 /Cell/RigB에 두 번 레퍼런스합니다. 각 리그는 어디를 겨눕니까?
+
+- **A.** Each at the Target under its own rig / 각자 자기 리그 아래의 Target ✅
+  - [정답] 에셋 안쪽을 가리키던 타깃은 레퍼런스된 각 위치에 맞게 다시 매핑되어, 리그마다 자기 Target을 겨눕니다.
+- **B.** Both at /Rig/Target, the original asset path / 둘 다 원래 에셋 경로 /Rig/Target
+  - [오답 · 함정: 경로 고정] 릴레이션십 타깃은 레퍼런스 위치에 맞게 바뀝니다. 원래 경로에 남지 않습니다.
+- **C.** Both at /Cell/RigA/Target, the first copy / 둘 다 첫 번째 복사본 /Cell/RigA/Target
+  - [오답 · 함정: 첫 복사본 공유] 레퍼런스마다 따로 다시 매핑됩니다. 첫 번째를 공유하지 않습니다.
+- **D.** Neither; repeated references drop targets / 둘 다 없음. 반복 레퍼런스는 타깃을 버린다
+  - [오답 · 함정: 타깃 손실] 여러 번 레퍼런스해도 안쪽 타깃은 각각 유지됩니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 각 레퍼런스 위치에 맞게 따로 다시 매핑됩니다.  
+  
+왜 그런가요?  
+릴레이션십 타깃은 컴포지션에서 의미가 유지됩니다. 에셋 안을 가리키는 타깃은 레퍼런스된 위치마다 그 아래 경로로 바뀝니다.  
+  
+기억 팁: 복사본마다 자기 화살표.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 5단계 '왜 문자열 대신 릴레이션십을 쓸까'
+
+</details>
+
+### Q-D1-132 · 1.2 · Intermediate · 이해 · doc-verified
+
+Why can a relationship not express 'point at A until frame 50, then at B'?
+
+> 릴레이션십으로 '50프레임까지는 A, 그 뒤에는 B를 가리킨다'를 표현할 수 없는 이유는 무엇입니까?
+
+- **A.** A relationship can hold only one target / 릴레이션십은 타깃을 하나만 가진다
+  - [오답 · 함정: 타깃 하나] 릴레이션십은 여러 타깃을 가질 수 있습니다. 문제는 시간 변화입니다.
+- **B.** Relationships cannot hold time samples / 릴레이션십은 타임 샘플을 가질 수 없다 ✅
+  - [정답] 릴레이션십은 시간에 따라 바뀌지 않습니다. 그래서 시간별로 다른 대상을 가리킬 수 없습니다.
+- **C.** Frame numbers must be stored as tokens / 프레임 번호는 token으로 저장해야 한다
+  - [오답 · 함정: token 필요] 타입 문제가 아닙니다. 릴레이션십 자체가 시간 변화를 지원하지 않습니다.
+- **D.** Targets must be outside the asset / 타깃은 에셋 밖에 있어야 한다
+  - [오답 · 함정: 범위 조건] 타깃 위치와 관계없이 릴레이션십은 시간에 따라 바뀌지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 릴레이션십은 시간에 따라 바뀌지 않기 때문입니다.  
+  
+왜 그런가요?  
+릴레이션십은 타임 샘플을 가질 수 없습니다. 시간에 따른 전환이 필요하면 두 타깃을 두고 어느 쪽을 쓸지를 타임 샘플 어트리뷰트로 표현합니다.  
+  
+기억 팁: 화살표는 시간 고정.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 4단계 '릴레이션십은 타임 샘플을 가질 수 없다'
+
+</details>
+
+### Q-D1-133 · 1.2 · Advanced · 분석 · 심화 · code-verified
+
+What does this code print?
+
+> 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+stage = Usd.Stage.CreateInMemory()
+prim = stage.DefinePrim("/Rig")
+fov = prim.CreateAttribute("fov", Sdf.ValueTypeNames.Float)
+fov.Set(40.0, 0)
+fov.Set(60.0, 24)
+aim = prim.CreateRelationship("aim")
+aim.AddTarget("/Cell/Robot")
+print(fov.ValueMightBeTimeVarying(), hasattr(aim, "GetTimeSamples"))
+```
+
+- **A.** False True
+  - [오답 · 함정: 역할 뒤바뀜] 거꾸로입니다. 샘플은 어트리뷰트만 가질 수 있습니다.
+- **B.** True True
+  - [오답 · 함정: 둘 다 시간 변화] 릴레이션십은 타임 샘플을 가질 수 없습니다. 시간에 따라 변하지 않습니다.
+- **C.** False False
+  - [오답 · 함정: 샘플 인식 실패] 어트리뷰트에 샘플 두 개를 적었으므로 시간에 따라 변할 수 있습니다.
+- **D.** True False ✅
+  - [정답] 어트리뷰트는 타임 샘플을 가질 수 있어 샘플이 있으면 True입니다. 릴레이션십은 타깃만 가지며 시간에 따라 변하지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 어트리뷰트만 시간에 따라 변할 수 있습니다.  
+  
+왜 그런가요?  
+어트리뷰트는 기본값과 타임 샘플을 가질 수 있어 애니메이션이 가능합니다. 릴레이션십은 대상 경로만 담고 타임 샘플을 가질 수 없습니다.  
+  
+기억 팁: 샘플은 어트리뷰트 전용.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 2단계 '어트리뷰트는 시간에 따라 변할 수 있다', 4단계 '릴레이션십은 타임 샘플을 가질 수 없다'
+
+</details>
+
+### Q-D1-134 · 1.2 · Advanced · 분석 · doc-verified
+
+A robot asset rooted at /Bot binds its tires to /Bot/Looks/Rubber and its logo to /Brand/Looks/Logo. After several scene teams reference it, the logo is missing in some scenes only. What explains the pattern?
+
+> /Bot을 루트로 하는 로봇 에셋이 타이어를 /Bot/Looks/Rubber에, 로고를 /Brand/Looks/Logo에 바인딩합니다. 여러 씬 팀이 레퍼런스한 뒤 일부 씬에서만 로고가 사라집니다. 이 현상을 설명하는 것은 무엇입니까?
+
+- **A.** Relationships work only in binary .usdc scenes / 릴레이션십은 바이너리 .usdc 씬에서만 동작한다
+  - [오답 · 함정: 포맷 탓] 릴레이션십은 .usda든 .usdc든 포맷과 관계없이 똑같이 동작합니다.
+- **B.** The tire binding overwrote the logo binding / 타이어 바인딩이 로고 바인딩을 덮어썼다
+  - [오답 · 함정: 바인딩 충돌] 두 바인딩은 서로 다른 프림의 릴레이션십입니다. 서로 덮어쓰지 않습니다.
+- **C.** Some scenes loaded an older USD version / 일부 씬이 옛 USD 버전을 로드했다
+  - [오답 · 함정: 버전 탓] 버전과 관계없이, 범위 밖 타깃은 그 경로가 있는 씬에서만 유효합니다.
+- **D.** Only scenes containing /Brand/Looks/Logo find it / 그 경로가 있는 씬만 로고를 찾는다 ✅
+  - [정답] 로고 타깃은 레퍼런스 범위(/Bot) 밖이라 다시 매핑되지 않습니다. 그 경로가 있는 씬에서만 연결됩니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 범위 밖 타깃은 그 경로가 있는 씬에서만 유효합니다.  
+  
+왜 그런가요?  
+레퍼런스하면 에셋 안을 가리키는 타깃은 새 위치로 다시 매핑되지만, 레퍼런스된 서브트리 밖을 가리키는 타깃은 그대로 남아 새 장면에 그 경로가 없으면 끊어집니다.  
+  
+기억 팁: 바깥 화살표는 씬마다 운에 맡긴다.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 5단계 '왜 문자열 대신 릴레이션십을 쓸까'
+
+</details>
+
+### Q-D1-135 · 1.2 · Advanced · 분석 · doc-verified
+
+A team needs a sensor that switches its reference frame from the robot base to the gripper at frame 120. Which design is correct and keeps paths valid under references?
+
+> 센서의 기준 좌표계를 120프레임에 로봇 베이스에서 그리퍼로 바꿔야 합니다. 맞으면서 레퍼런스 후에도 경로가 유효하게 유지되는 설계는 무엇입니까?
+
+- **A.** A relationship whose targets are time-sampled / 타깃에 타임 샘플을 단 릴레이션십
+  - [오답 · 함정: 릴레이션십 샘플] 릴레이션십은 타임 샘플을 가질 수 없어 타깃을 시간에 따라 바꿀 수 없습니다.
+- **B.** A time-sampled string holding the active path / 활성 경로를 담은 샘플 문자열
+  - [오답 · 함정: 문자열 샘플] 시간 전환은 되지만 문자열 경로는 레퍼런스 시 다시 매핑되지 않습니다.
+- **C.** rel to both frames plus a time-sampled index / 두 좌표계를 가리키는 rel + 샘플 인덱스 ✅
+  - [정답] 릴레이션십은 두 타깃을 담고(리매핑 유지), 시간에 따라 바뀌는 선택은 타임 샘플 어트리뷰트가 맡습니다.
+- **D.** Two sensors, deleting one at frame 120 / 센서 두 개를 두고 120프레임에 하나를 삭제
+  - [오답 · 함정: 프림 삭제] 프림은 시간에 따라 생기거나 지워지지 않습니다. 삭제는 모든 시간에 적용됩니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 타깃은 rel로, 시간 선택은 샘플 어트리뷰트로 나눕니다.  
+  
+왜 그런가요?  
+릴레이션십은 타임 샘플을 가질 수 없지만 타깃 경로의 의미가 컴포지션에서 유지됩니다. 그래서 두 타깃을 릴레이션십에 두고, 어느 쪽을 쓸지를 타임 샘플 어트리뷰트로 표현하는 설계가 맞습니다.  
+  
+기억 팁: 경로는 rel, 시간은 어트리뷰트.  
+  
+다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 4단계 '릴레이션십은 타임 샘플을 가질 수 없다', 5단계 '왜 문자열 대신 릴레이션십을 쓸까'
 
 </details>
 

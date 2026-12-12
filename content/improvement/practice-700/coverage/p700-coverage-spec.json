@@ -192,5 +192,207 @@
    "평탄화\\(Flatten\\)하면 모든 레이어가 하나로 합쳐져 출처 정보가 사라지므로"
   ],
   "prereq": []
+ },
+ "Q-D1-109": {
+  "concept": "USDA 선언",
+  "needles": [
+   "릴레이션십은 rel 키워드로 선언"
+  ],
+  "prereq": []
+ },
+ "Q-D1-110": {
+  "concept": "어트리뷰트 타입",
+  "needles": [
+   "double, float3, color3f, token, string, asset\\(파일 경로\\)"
+  ],
+  "prereq": []
+ },
+ "Q-D1-111": {
+  "concept": "조인트",
+  "needles": [
+   "body0/body1 릴레이션십으로 두 링크를 연결"
+  ],
+  "prereq": []
+ },
+ "Q-D1-112": {
+  "concept": "여러 타깃",
+  "needles": [
+   "릴레이션십 하나는 여러 타깃을 가질 수"
+  ],
+  "prereq": []
+ },
+ "Q-D1-113": {
+  "concept": "어트리뷰트 타입",
+  "needles": [
+   "double, float3, color3f, token, string, asset\\(파일 경로\\)"
+  ],
+  "prereq": []
+ },
+ "Q-D1-114": {
+  "concept": "uniform 변형성",
+  "needles": [
+   "'uniform' 변형성\\(variability\\)이 지정된 어트리뷰트는 시간에 따라 변하지 않는"
+  ],
+  "prereq": []
+ },
+ "Q-D1-115": {
+  "concept": "타임 샘플",
+  "needles": [
+   "기본값\\(default\\)과 시간별 값\\(time samples\\)을 가질 수 있어",
+   "릴레이션십은 타임 샘플을 가질 수 없습니다"
+  ],
+  "prereq": []
+ },
+ "Q-D1-116": {
+  "concept": "시간 전환 설계",
+  "needles": [
+   "릴레이션십은 타임 샘플을 가질 수 없습니다",
+   "두 타깃을 두고, 어느 쪽을 쓸지를 타임 샘플이 있는 어트리뷰트로"
+  ],
+  "prereq": []
+ },
+ "Q-D1-117": {
+  "concept": "문자열 vs 릴레이션십",
+  "needles": [
+   "문자열 어트리뷰트에 \\\"/World/Looks/Steel\\\" 같은 경로를 적으면 그것은 단순한 글자",
+   "타깃 경로도 /World/Robot_01/\\.\\.\\. 로 자동 변환\\(remap\\)"
+  ],
+  "prereq": []
+ },
+ "Q-D1-118": {
+  "concept": "범위 밖 타깃",
+  "needles": [
+   "레퍼런스된 서브트리 '밖'을 가리키던 타깃은 새 위치에서 존재하지 않을 수",
+   "타깃 경로도 /World/Robot_01/\\.\\.\\. 로 자동 변환\\(remap\\)"
+  ],
+  "prereq": []
+ },
+ "Q-D1-119": {
+  "concept": "두 프로퍼티",
+  "needles": [
+   "다른 프림이나 프로퍼티를 가리키는 경로\\(target\\)",
+   "릴레이션십은 타임 샘플을 가질 수 없습니다"
+  ],
+  "prereq": []
+ },
+ "Q-D1-120": {
+  "concept": "여러 타깃",
+  "needles": [
+   "릴레이션십은 rel 키워드로 선언",
+   "릴레이션십 하나는 여러 타깃을 가질 수"
+  ],
+  "prereq": []
+ },
+ "Q-D1-121": {
+  "concept": "문자열 vs 릴레이션십",
+  "needles": [
+   "문자열 어트리뷰트에 \\\"/World/Looks/Steel\\\" 같은 경로를 적으면 그것은 단순한 글자",
+   "타깃 경로도 /World/Robot_01/\\.\\.\\. 로 자동 변환\\(remap\\)"
+  ],
+  "prereq": []
+ },
+ "Q-D1-122": {
+  "concept": "문자열 vs 릴레이션십",
+  "needles": [
+   "문자열 어트리뷰트에 \\\"/World/Looks/Steel\\\" 같은 경로를 적으면 그것은 단순한 글자"
+  ],
+  "prereq": []
+ },
+ "Q-D1-123": {
+  "concept": "릴레이션십 예",
+  "needles": [
+   "메시가 어떤 재질을 쓰는지\\(material:binding\\)"
+  ],
+  "prereq": []
+ },
+ "Q-D1-124": {
+  "concept": "USDA 구분",
+  "needles": [
+   "릴레이션십은 rel 키워드로 선언",
+   "double, float3, color3f, token, string, asset\\(파일 경로\\)"
+  ],
+  "prereq": []
+ },
+ "Q-D1-125": {
+  "concept": "배열 타입",
+  "needles": [
+   "point3f\\[\\] 같은 배열 타입"
+  ],
+  "prereq": []
+ },
+ "Q-D1-126": {
+  "concept": "조인트",
+  "needles": [
+   "body0/body1 릴레이션십으로 두 링크를 연결",
+   "조인트의 회전 한계 같은 숫자는 어트리뷰트에 담습니다"
+  ],
+  "prereq": []
+ },
+ "Q-D1-127": {
+  "concept": "타깃",
+  "needles": [
+   "다른 프림이나 프로퍼티를 가리키는 경로\\(target\\)"
+  ],
+  "prereq": []
+ },
+ "Q-D1-128": {
+  "concept": "uniform",
+  "needles": [
+   "'uniform' 변형성\\(variability\\)이 지정된 어트리뷰트는 시간에 따라 변하지 않는"
+  ],
+  "prereq": []
+ },
+ "Q-D1-129": {
+  "concept": "문자열 vs 릴레이션십",
+  "needles": [
+   "문자열 어트리뷰트에 \\\"/World/Looks/Steel\\\" 같은 경로를 적으면 그것은 단순한 글자",
+   "타깃 경로도 /World/Robot_01/\\.\\.\\. 로 자동 변환\\(remap\\)"
+  ],
+  "prereq": []
+ },
+ "Q-D1-130": {
+  "concept": "어트리뷰트 타입",
+  "needles": [
+   "double, float3, color3f, token, string, asset\\(파일 경로\\)"
+  ],
+  "prereq": []
+ },
+ "Q-D1-131": {
+  "concept": "리매핑",
+  "needles": [
+   "타깃 경로도 /World/Robot_01/\\.\\.\\. 로 자동 변환\\(remap\\)"
+  ],
+  "prereq": []
+ },
+ "Q-D1-132": {
+  "concept": "타임 샘플 불가",
+  "needles": [
+   "릴레이션십은 타임 샘플을 가질 수 없습니다",
+   "두 타깃을 두고, 어느 쪽을 쓸지를 타임 샘플이 있는 어트리뷰트로"
+  ],
+  "prereq": []
+ },
+ "Q-D1-133": {
+  "concept": "타임 샘플",
+  "needles": [
+   "기본값\\(default\\)과 시간별 값\\(time samples\\)을 가질 수 있어",
+   "릴레이션십은 타임 샘플을 가질 수 없습니다"
+  ],
+  "prereq": []
+ },
+ "Q-D1-134": {
+  "concept": "범위 밖 타깃",
+  "needles": [
+   "레퍼런스된 서브트리 '밖'을 가리키던 타깃은 새 위치에서 존재하지 않을 수"
+  ],
+  "prereq": []
+ },
+ "Q-D1-135": {
+  "concept": "시간 전환 설계",
+  "needles": [
+   "두 타깃을 두고, 어느 쪽을 쓸지를 타임 샘플이 있는 어트리뷰트로",
+   "문자열 어트리뷰트에 \\\"/World/Looks/Steel\\\" 같은 경로를 적으면 그것은 단순한 글자"
+  ],
+  "prereq": []
  }
 }
