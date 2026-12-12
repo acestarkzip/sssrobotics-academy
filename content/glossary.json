@@ -85,9 +85,9 @@
     {
       "id": "G-005",
       "term": "Opinion",
-      "ko": "오피니언(의견)",
-      "displayKo": "오피니언(의견)(Opinion)",
-      "definitionKo": "레이어에 작성된 값/설정. 여러 오피니언 중 가장 강한 것이 최종 값이 됨.",
+      "ko": "오피니언",
+      "displayKo": "오피니언(Opinion)",
+      "definitionKo": "레이어에 작성된 값·메타데이터·합성 설정. 데이터 종류와 강도 및 값 해소 규칙에 따라 결과에 기여한다.",
       "avoidKo": [
         "의견"
       ],
@@ -108,7 +108,7 @@
       "term": "Root layer / Session layer",
       "ko": "루트 레이어 / 세션 레이어",
       "displayKo": "루트 레이어 / 세션 레이어(Root layer / Session layer)",
-      "definitionKo": "스테이지를 연 시작 레이어 / 루트보다 강하며 기본적으로 저장되지 않는 임시 레이어.",
+      "definitionKo": "루트 레이어는 스테이지 구성의 진입점이다. 세션 레이어는 루트 레이어 스택보다 강하며 일반 Stage.Save()의 저장 대상이 아니다.",
       "avoidKo": [],
       "domainIds": [
         "D1"
@@ -149,7 +149,7 @@
       "term": "Relationship",
       "ko": "릴레이션십",
       "displayKo": "릴레이션십(Relationship)",
-      "definitionKo": "다른 프림/프로퍼티 경로를 가리키는 프로퍼티. 시간에 따라 변하지 않음.",
+      "definitionKo": "다른 프림 또는 프로퍼티의 대상 경로를 표현하는 프로퍼티. 타깃 목록은 타임 샘플로 작성하지 않는다.",
       "avoidKo": [
         "릴레이션쉽"
       ],
@@ -170,7 +170,7 @@
       "term": "Target path",
       "ko": "타깃 경로",
       "displayKo": "타깃 경로(Target path)",
-      "definitionKo": "릴레이션십이 가리키는 대상 경로. 컴포지션 시 리맵됨.",
+      "definitionKo": "릴레이션십이 가리키는 대상 경로. 합성 네임스페이스에 따라 매핑될 수 있으며 참조 범위 밖의 타깃은 해소되지 않을 수 있다.",
       "avoidKo": [],
       "domainIds": [
         "D1"
@@ -187,9 +187,9 @@
     {
       "id": "G-010",
       "term": "Variability (uniform/varying)",
-      "ko": "변형성",
-      "displayKo": "변형성(Variability (uniform/varying))",
-      "definitionKo": "uniform은 시간에 따라 변하지 않는 어트리뷰트임을 선언.",
+      "ko": "시간 변화 가능성",
+      "displayKo": "시간 변화 가능성(Variability (uniform/varying))",
+      "definitionKo": "uniform은 시간에 따라 변하지 않도록 의도된 값을, varying은 시간 변화가 가능한 값을 나타낸다. 값 API가 uniform의 타임 샘플을 항상 금지하지는 않는다.",
       "avoidKo": [],
       "domainIds": [
         "D1"
@@ -208,7 +208,7 @@
       "term": "USDA",
       "ko": "텍스트 USD",
       "displayKo": "텍스트 USD(USDA)",
-      "definitionKo": "사람이 읽을 수 있는 ASCII 인코딩.",
+      "definitionKo": "사람이 읽을 수 있는 USD 텍스트 인코딩. 현대 OpenUSD는 유니코드 식별자도 지원한다.",
       "avoidKo": [],
       "domainIds": [
         "D1"
@@ -360,7 +360,7 @@
       "term": "API schema",
       "ko": "API 스키마",
       "displayKo": "API 스키마(API schema)",
-      "definitionKo": "타입을 바꾸지 않고 프로퍼티/동작을 추가하는 스키마.",
+      "definitionKo": "프림 타입을 바꾸지 않고 관련 데이터 인터페이스를 제공한다. 적용 API는 프로퍼티 정의를 추가할 수 있으며 실제 동작은 이를 지원하는 애플리케이션이 구현한다.",
       "avoidKo": [],
       "domainIds": [
         "D1"
@@ -398,7 +398,7 @@
       "term": "Fallback value",
       "ko": "폴백 값",
       "displayKo": "폴백 값(Fallback value)",
-      "definitionKo": "값이 작성되지 않았을 때 스키마가 제공하는 기본값.",
+      "definitionKo": "작성값이 해소되지 않을 때 값 해소 규칙에 따라 스키마 정의에서 얻을 수 있는 값. 레이어에 작성한 default와 구분한다.",
       "avoidKo": [],
       "domainIds": [
         "D1"
@@ -417,7 +417,7 @@
       "term": "Default value",
       "ko": "기본값",
       "displayKo": "기본값(Default value)",
-      "definitionKo": "시간과 무관한 값. Default 타임코드로 질의.",
+      "definitionKo": "숫자 타임코드와 별개인 시간 독립적 작성값. Default 시간 질의에서 작성값이 없으면 조건에 따라 스키마 폴백이 해소될 수도 있다.",
       "avoidKo": [],
       "domainIds": [
         "D1"
@@ -476,7 +476,7 @@
       "term": "Interpolation (Linear/Held)",
       "ko": "보간",
       "displayKo": "보간(Interpolation (Linear/Held))",
-      "definitionKo": "샘플 사이 값을 계산하는 방식.",
+      "definitionKo": "숫자 시간 샘플 사이 값을 해소하는 방식. 지원하는 값 타입과 설정에 따라 선형 보간 또는 이전 값 유지(Held)가 적용된다.",
       "avoidKo": [],
       "domainIds": [
         "D1"
@@ -614,7 +614,7 @@
       "term": "Reference",
       "ko": "레퍼런스",
       "displayKo": "레퍼런스(Reference)",
-      "definitionKo": "다른 레이어의 프림을 대상 프림 아래로 합성.",
+      "definitionKo": "원본 프림의 오피니언과 하위 구조를 대상 프림 위치에 합성하는 아크. 외부 에셋이나 내부 프림을 참조할 수 있다.",
       "avoidKo": [
         "레퍼렌스",
         "리퍼런스"
@@ -636,7 +636,7 @@
       "term": "Payload",
       "ko": "페이로드",
       "displayKo": "페이로드(Payload)",
-      "definitionKo": "로드 제어가 가능한 레퍼런스.",
+      "definitionKo": "참조와 유사하지만 로드·언로드 규칙으로 참여 범위를 제어할 수 있는 컴포지션 아크.",
       "avoidKo": [
         "패이로드",
         "페이 로드"
@@ -677,7 +677,7 @@
       "term": "LIVRPS / LIVERPS",
       "ko": "강도 순서 약어",
       "displayKo": "강도 순서 약어(LIVRPS / LIVERPS)",
-      "definitionKo": "Local, Inherits, VariantSets, (Relocates), References, Payloads, Specializes.",
+      "definitionKo": "LIVERPS: Local, Inherits, VariantSets, Relocates, References, Payloads, Specializes. LIVRPS는 Relocates를 생략한 약어. 중첩 아크와 리스트 편집은 별도 규칙을 고려한다.",
       "avoidKo": [],
       "domainIds": [
         "D2"
@@ -734,7 +734,7 @@
       "term": "Strongest opinion wins",
       "ko": "가장 강한 오피니언 우선",
       "displayKo": "가장 강한 오피니언 우선(Strongest opinion wins)",
-      "definitionKo": "값 해석 시 가장 강한 오피니언이 최종 값이 됨.",
+      "definitionKo": "단순 스칼라 값 충돌에서는 가장 강한 유효 값 소스가 선택된다. 리스트 편집과 딕셔너리 메타데이터는 별도 합성 규칙이 있다.",
       "avoidKo": [],
       "domainIds": [
         "D2"
@@ -833,7 +833,7 @@
       "term": "Working set",
       "ko": "작업 집합",
       "displayKo": "작업 집합(Working set)",
-      "definitionKo": "현재 로드되어 메모리에 있는 씬 데이터 범위.",
+      "definitionKo": "현재 작업에 필요한 로드 범위. 언로드 여부가 프로세스 전체의 메모리 사용량을 직접 보장하지는 않는다.",
       "avoidKo": [],
       "domainIds": [
         "D2"
@@ -889,7 +889,7 @@
       "term": "Edit target",
       "ko": "편집 대상",
       "displayKo": "편집 대상(Edit target)",
-      "definitionKo": "스테이지에서 작성한 오피니언이 기록될 레이어.",
+      "definitionKo": "스테이지에서 작성한 오피니언을 기록할 레이어와 스테이지 경로를 해당 레이어의 스펙 경로로 매핑하는 편집 대상.",
       "avoidKo": [],
       "domainIds": [
         "D2"
@@ -989,7 +989,7 @@
       "term": "Variant selection",
       "ko": "배리언트 선택",
       "displayKo": "배리언트 선택(Variant selection)",
-      "definitionKo": "세트에서 현재 활성화된 배리언트를 지정하는 메타데이터 오피니언.",
+      "definitionKo": "세트에서 합성할 대안을 지정하는 메타데이터 오피니언. 명시적인 선택이 없으면 설정된 폴백 선택의 적용 여부 등을 확인한다.",
       "avoidKo": [],
       "domainIds": [
         "D2"
@@ -1027,7 +1027,7 @@
       "term": "Prim stack / Property stack",
       "ko": "프림 스택 / 프로퍼티 스택",
       "displayKo": "프림 스택 / 프로퍼티 스택(Prim stack / Property stack)",
-      "definitionKo": "해당 프림·프로퍼티에 기여하는 스펙 목록(강한 순).",
+      "definitionKo": "해당 프림·프로퍼티에 기여하는 스펙의 강도 순 목록. 특히 프로퍼티 스택은 진단 자료이며 실제 값 해소의 결과로 간주하지 않는다.",
       "avoidKo": [],
       "domainIds": [
         "D2"
@@ -1044,9 +1044,9 @@
     {
       "id": "G-054",
       "term": "Resolve info",
-      "ko": "해석 정보",
-      "displayKo": "해석 정보(Resolve info)",
-      "definitionKo": "어트리뷰트 값이 기본값/타임 샘플/폴백 중 어디서 왔는지 알려주는 정보.",
+      "ko": "값 해소 정보",
+      "displayKo": "값 해소 정보(Resolve info)",
+      "definitionKo": "질의 시간의 값 소스(기본값, 타임 샘플, 폴백 등)를 조사하는 정보. 기여 스펙 목록과 구분한다.",
       "avoidKo": [],
       "domainIds": [
         "D2"
@@ -1065,7 +1065,7 @@
       "term": "active",
       "ko": "활성 메타데이터",
       "displayKo": "활성 메타데이터(active)",
-      "definitionKo": "false이면 프림과 하위 계층이 합성 결과에서 비활성화됨.",
+      "definitionKo": "false이면 해당 프림은 비활성 상태가 되고 그 하위 프림은 정상적인 합성 탐색에서 제외된다. 단순 가시성 제어와 다르다.",
       "avoidKo": [],
       "domainIds": [
         "D2"
@@ -1301,9 +1301,9 @@
     {
       "id": "G-068",
       "term": "Asset resolver (Ar)",
-      "ko": "에셋 해석기",
-      "displayKo": "에셋 해석기(Asset resolver (Ar))",
-      "definitionKo": "에셋 경로를 실제 리소스 위치로 변환하는 OpenUSD 플러그인 계층.",
+      "ko": "에셋 경로 해석기",
+      "displayKo": "에셋 경로 해석기(Asset resolver (Ar))",
+      "definitionKo": "에셋 식별자와 해석 컨텍스트를 사용해 실제 리소스 위치를 결정하는 OpenUSD 계층.",
       "avoidKo": [],
       "domainIds": [
         "D3"
@@ -1472,9 +1472,9 @@
     {
       "id": "G-077",
       "term": "metersPerUnit / upAxis",
-      "ko": "단위 / 업 축",
-      "displayKo": "단위 / 업 축(metersPerUnit / upAxis)",
-      "definitionKo": "장면 단위와 위쪽 축을 정의하는 레이어 메타데이터.",
+      "ko": "단위 / 위쪽 축",
+      "displayKo": "단위 / 위쪽 축(metersPerUnit / upAxis)",
+      "definitionKo": "스테이지의 길이 단위와 위쪽 축을 선언하는 메타데이터. 단위의 기본 폴백은 0.01이며 위쪽 축은 일반적으로 Y지만 사이트 설정에 따라 다를 수 있다.",
       "avoidKo": [],
       "domainIds": [
         "D3"
@@ -1695,7 +1695,7 @@
       "term": "HdStorm (Storm)",
       "ko": "스톰",
       "displayKo": "스톰(HdStorm (Storm))",
-      "definitionKo": "OpenUSD에 포함된 실시간 OpenGL/Metal/Vulkan 렌더 델리게이트.",
+      "definitionKo": "OpenUSD에 포함된 인터랙티브 렌더러. 지원 그래픽 백엔드는 구현 및 빌드 환경에 따라 확인한다.",
       "avoidKo": [],
       "domainIds": [
         "D4"
@@ -1712,7 +1712,7 @@
       "term": "Scene delegate / Render index",
       "ko": "씬 델리게이트 / 렌더 인덱스",
       "displayKo": "씬 델리게이트 / 렌더 인덱스(Scene delegate / Render index)",
-      "definitionKo": "씬 정보를 제공하는 쪽 / 변경을 추적하고 씬을 관리하는 Hydra 내부 구조.",
+      "definitionKo": "클래식 Hydra에서 장면 정보를 공급하는 인터페이스와 렌더링 대상을 관리하는 구조. 최신 구현의 씬 인덱스 구조와 구분한다.",
       "avoidKo": [],
       "domainIds": [
         "D4"
@@ -1816,7 +1816,7 @@
       "term": "Flatten",
       "ko": "평탄화",
       "displayKo": "평탄화(Flatten)",
-      "definitionKo": "합성 결과를 아크 없는 단일 레이어로 굽는 것.",
+      "definitionKo": "Stage.Flatten은 현재 합성 결과를 단일 레이어에 기록하고 기존 아크를 해소한다. 씬그래프 인스턴싱 보존용 내부 레퍼런스는 생길 수 있다. FlattenLayerStack은 별도 작업이다.",
       "avoidKo": [],
       "domainIds": [
         "D4"
@@ -1911,7 +1911,7 @@
       "term": "File format plugin",
       "ko": "파일 포맷 플러그인",
       "displayKo": "파일 포맷 플러그인(File format plugin)",
-      "definitionKo": "다른 포맷을 USD 레이어로 읽고 쓸 수 있게 하는 Sdf 플러그인.",
+      "definitionKo": "Sdf 레이어로 데이터를 해석하는 파일 포맷 플러그인. 읽기·쓰기 지원 범위는 해당 플러그인의 구현에 따라 다르다.",
       "avoidKo": [],
       "domainIds": [
         "D4"
@@ -1949,7 +1949,7 @@
       "term": "Scenegraph instancing",
       "ko": "씬그래프 인스턴싱",
       "displayKo": "씬그래프 인스턴싱(Scenegraph instancing)",
-      "definitionKo": "instanceable 프림들이 프로토타입을 공유하는 방식.",
+      "definitionKo": "실제 인스턴스 중 호환되는 인스턴스 키를 가진 프림들이 합성된 하위 구조를 프로토타입으로 공유하는 방식.",
       "avoidKo": [],
       "domainIds": [
         "D4"
@@ -2117,7 +2117,7 @@
       "term": "Specification",
       "ko": "사양",
       "displayKo": "사양(Specification)",
-      "definitionKo": "구현과 무관하게 동작을 정의하는 표준 문서.",
+      "definitionKo": "데이터 형식·의미 또는 동작에 대한 합의된 규칙. 개별 제품의 특정 버전에서 지원되는 기능과 구분한다.",
       "avoidKo": [],
       "domainIds": [
         "D4"
