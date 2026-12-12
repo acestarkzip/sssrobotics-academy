@@ -1336,28 +1336,32 @@
           "text": "Nothing changes; encoding does not affect strength",
           "textKo": "변하지 않는다. 인코딩은 강도와 관계없다",
           "correct": true,
-          "explanationKo": "[정답] 텍스트냐 바이너리냐는 저장 방식일 뿐입니다. 강도는 레이어 스택의 순서와 아크 종류로 정해집니다."
+          "explanationKo": "[정답] 텍스트냐 바이너리냐는 저장 방식일 뿐입니다. 강도는 레이어 스택의 순서와 아크 종류로 정해집니다.",
+          "explanationEn": "Text and binary are storage encodings. The layer's position and the composition arcs determine strength."
         },
         {
           "id": "B",
           "text": "The layer becomes stronger because binary loads first",
           "textKo": "바이너리가 먼저 로드되므로 그 레이어가 더 강해진다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 로드 순서가 강도를 정한다] 로드 순서와 강도는 관계가 없습니다."
+          "explanationKo": "[오답 · 함정: 로드 순서가 강도를 정한다] 로드 순서와 강도는 관계가 없습니다.",
+          "explanationEn": "Loading binary data faster does not give its opinions higher composition strength."
         },
         {
           "id": "C",
           "text": "The layer becomes weaker than the text layers",
           "textKo": "그 레이어가 텍스트 레이어들보다 약해진다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 포맷마다 등급이 있다] 포맷에 따른 강도 차이는 없습니다. 같은 자리에 있으면 텍스트든 바이너리든 강도가 같습니다."
+          "explanationKo": "[오답 · 함정: 포맷마다 등급이 있다] 포맷에 따른 강도 차이는 없습니다. 같은 자리에 있으면 텍스트든 바이너리든 강도가 같습니다.",
+          "explanationEn": "Text and binary layers at the same composition position have the same strength."
         },
         {
           "id": "D",
           "text": "Its time samples are converted into default values",
           "textKo": "그 레이어의 타임 샘플이 기본값으로 바뀐다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 변환하면 데이터가 바뀐다] 인코딩을 바꿔도 값의 의미는 그대로입니다."
+          "explanationKo": "[오답 · 함정: 변환하면 데이터가 바뀐다] 인코딩을 바꿔도 값의 의미는 그대로입니다.",
+          "explanationEn": "Changing encoding alone preserves the meaning of authored values, including time samples."
         }
       ],
       "answer": "A",
@@ -1375,7 +1379,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Opinion strength remains unchanged when a layer is re-encoded from USDA to USDC without changing its authored content or composition position. Composition strength depends on the layer stack and composition arcs, not on text versus binary storage. Remember: encoding is how data is stored; strength is how opinions are composed."
     },
     {
       "id": "Q-D1-022",
@@ -1394,28 +1399,32 @@
           "text": "USDA, because text compresses well and diffs cleanly",
           "textKo": "USDA. 텍스트는 압축이 잘 되고 변경 비교가 쉽기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 텍스트 장점을 모든 경우에 적용] 텍스트는 리뷰와 변경 비교에 좋지만, 2GB급 메시에서는 파일이 커지고 로딩이 느립니다."
+          "explanationKo": "[오답 · 함정: 텍스트 장점을 모든 경우에 적용] 텍스트는 리뷰와 변경 비교에 좋지만, 2GB급 메시에서는 파일이 커지고 로딩이 느립니다.",
+          "explanationEn": "USDA is convenient for human review and diffs, but large meshes can produce bulky, slower-to-read text files."
         },
         {
           "id": "B",
           "text": "USDA, because only text layers can be referenced",
           "textKo": "USDA. 텍스트 레이어만 레퍼런스할 수 있기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 바이너리는 연결이 안 된다] 바이너리 레이어도 똑같이 레퍼런스할 수 있습니다."
+          "explanationKo": "[오답 · 함정: 바이너리는 연결이 안 된다] 바이너리 레이어도 똑같이 레퍼런스할 수 있습니다.",
+          "explanationEn": "Binary USD layers can be referenced just as text layers can."
         },
         {
           "id": "C",
           "text": "USDZ, because files over 1 GB must be packaged",
           "textKo": "USDZ. 1GB가 넘는 파일은 반드시 패키지로 묶어야 하기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 없는 규칙] 그런 규칙은 없습니다. USDZ는 전달용 패키지입니다."
+          "explanationKo": "[오답 · 함정: 없는 규칙] 그런 규칙은 없습니다. USDZ는 전달용 패키지입니다.",
+          "explanationEn": "There is no one-gigabyte packaging requirement. USDZ serves asset delivery and packaging."
         },
         {
           "id": "D",
           "text": "USDC, because compact binary loads faster",
           "textKo": "USDC. 작고 빠르게 로드되는 바이너리이기 때문",
           "correct": true,
-          "explanationKo": "[정답] 대용량 지오메트리는 보통 크기가 작고 로딩이 빠른 바이너리(Crate, usdc)가 알맞습니다."
+          "explanationKo": "[정답] 대용량 지오메트리는 보통 크기가 작고 로딩이 빠른 바이너리(Crate, usdc)가 알맞습니다.",
+          "explanationEn": "USDC's binary Crate encoding is typically more compact and efficient to read for large geometry."
         }
       ],
       "answer": "D",
@@ -1433,7 +1442,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "USDC is generally the better working format for a large scanned mesh because the binary Crate encoding is compact and efficient to read. USDA is useful for small, human-readable layers and text diffs, while USDZ is intended for packaging assets for delivery. Remember: large working data usually favors USDC."
     },
     {
       "id": "Q-D1-023",
@@ -1452,28 +1462,32 @@
           "text": "Accept, because USDZ compresses best and edits fastest",
           "textKo": "수락한다. USDZ가 압축률이 가장 높고 편집도 가장 빠르기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: USDZ는 압축 포맷] USDZ는 압축하지 않으며, 편집용이 아니라 전달용 패키지입니다."
+          "explanationKo": "[오답 · 함정: USDZ는 압축 포맷] USDZ는 압축하지 않으며, 편집용이 아니라 전달용 패키지입니다.",
+          "explanationEn": "USDZ is an uncompressed package designed primarily for distribution, not the fastest editing format."
         },
         {
           "id": "B",
           "text": "Accept, because USDZ layers always give the strongest opinions",
           "textKo": "수락한다. USDZ 레이어는 항상 가장 강한 오피니언을 주기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 포맷이 강도를 정한다] 강도는 포맷이 아니라 레이어 스택 순서와 아크로 정해집니다."
+          "explanationKo": "[오답 · 함정: 포맷이 강도를 정한다] 강도는 포맷이 아니라 레이어 스택 순서와 아크로 정해집니다.",
+          "explanationEn": "Composition strength is determined by the composition structure, not by the USDZ package format."
         },
         {
           "id": "C",
           "text": "Ask for editable .usd/.usdc layers; USDZ is for delivery",
           "textKo": "편집용 .usd/.usdc 레이어를 요청한다. USDZ는 전달용이다",
           "correct": true,
-          "explanationKo": "[정답] 포맷은 용도로 고릅니다. 레이어 단위로 편집하는 파이프라인에는 개별 레이어가 맞고, USDZ는 리뷰·배포 단계에 씁니다."
+          "explanationKo": "[정답] 포맷은 용도로 고릅니다. 레이어 단위로 편집하는 파이프라인에는 개별 레이어가 맞고, USDZ는 리뷰·배포 단계에 씁니다.",
+          "explanationEn": "Editable layers suit a pipeline that authors changes separately. USDZ is useful for review and delivery."
         },
         {
           "id": "D",
           "text": "Reject USD and ask for FBX, since USD cannot be edited",
           "textKo": "USD를 거부하고 FBX를 요청한다. USD는 편집할 수 없는 포맷이기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: USDZ = USD 전체] 편집이 어려운 것은 USDZ 패키지일 뿐이고, .usda/.usdc 레이어는 자유롭게 편집할 수 있습니다."
+          "explanationKo": "[오답 · 함정: USDZ = USD 전체] 편집이 어려운 것은 USDZ 패키지일 뿐이고, .usda/.usdc 레이어는 자유롭게 편집할 수 있습니다.",
+          "explanationEn": "USD layers are editable. The restrictions of a USDZ package do not apply to all USD files."
         }
       ],
       "answer": "C",
@@ -1492,7 +1506,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Request editable individual USD layers, such as USDC or USDA, for the layered simulation workflow. There is no universally most efficient format: choose according to the need for editing, large-data access, or distribution. Use USDZ when a packaged deliverable is needed. Remember: layers for editing, packages for delivery."
     },
     {
       "id": "Q-D1-024",
@@ -1511,28 +1526,32 @@
           "text": "UsdSkel",
           "textKo": "UsdSkel",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이름이 낯설면 아무거나] UsdSkel은 스켈레톤과 스키닝, 즉 뼈대 애니메이션을 다룹니다. 조명과는 관계가 없습니다."
+          "explanationKo": "[오답 · 함정: 이름이 낯설면 아무거나] UsdSkel은 스켈레톤과 스키닝, 즉 뼈대 애니메이션을 다룹니다. 조명과는 관계가 없습니다.",
+          "explanationEn": "UsdSkel describes skeletons, skinning, and skeletal animation, not lights."
         },
         {
           "id": "B",
           "text": "UsdLux",
           "textKo": "UsdLux",
           "correct": true,
-          "explanationKo": "[정답] Lux는 빛의 밝기 단위(럭스)에서 온 이름입니다. DistantLight, DomeLight, RectLight 같은 조명 스키마가 모두 UsdLux에 있습니다."
+          "explanationKo": "[정답] Lux는 빛의 밝기 단위(럭스)에서 온 이름입니다. DistantLight, DomeLight, RectLight 같은 조명 스키마가 모두 UsdLux에 있습니다.",
+          "explanationEn": "UsdLux provides lighting schemas such as DistantLight, DomeLight, and RectLight."
         },
         {
           "id": "C",
           "text": "UsdShade",
           "textKo": "UsdShade",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 빛과 색을 같은 것으로 생각] UsdShade는 재질과 셰이더, 즉 표면이 빛을 어떻게 받는지를 다룹니다. 빛을 내는 조명 자체는 UsdLux입니다."
+          "explanationKo": "[오답 · 함정: 빛과 색을 같은 것으로 생각] UsdShade는 재질과 셰이더, 즉 표면이 빛을 어떻게 받는지를 다룹니다. 빛을 내는 조명 자체는 UsdLux입니다.",
+          "explanationEn": "UsdShade describes materials and shaders, including how surfaces respond to light; it does not define light sources."
         },
         {
           "id": "D",
           "text": "UsdPhysics",
           "textKo": "UsdPhysics",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 물리 = 빛의 물리] UsdPhysics는 리지드 바디, 충돌체, 조인트 같은 역학을 다룹니다. 광학이나 조명은 포함하지 않습니다."
+          "explanationKo": "[오답 · 함정: 물리 = 빛의 물리] UsdPhysics는 리지드 바디, 충돌체, 조인트 같은 역학을 다룹니다. 광학이나 조명은 포함하지 않습니다.",
+          "explanationEn": "UsdPhysics describes physical bodies, colliders, and joints rather than lighting schemas."
         }
       ],
       "answer": "B",
@@ -1551,7 +1570,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "DistantLight and DomeLight belong to UsdLux, the OpenUSD lighting schema domain. Other domains include UsdGeom for geometry, UsdShade for shading, UsdSkel for skeletal animation, and UsdPhysics for physics descriptions. Remember: lux is a unit associated with light."
     },
     {
       "id": "Q-D1-025",
@@ -1570,28 +1590,32 @@
           "text": "UsdGeomCamera",
           "textKo": "UsdGeomCamera",
           "correct": false,
-          "explanationKo": "[오답 · 함정: Geom이면 다 형상 관련] UsdGeomCamera는 카메라 스키마입니다. 물체의 질량이나 충돌은 기술하지 않습니다."
+          "explanationKo": "[오답 · 함정: Geom이면 다 형상 관련] UsdGeomCamera는 카메라 스키마입니다. 물체의 질량이나 충돌은 기술하지 않습니다.",
+          "explanationEn": "UsdGeomCamera describes a camera, not physical mass or collision behavior."
         },
         {
           "id": "B",
           "text": "UsdShade",
           "textKo": "UsdShade",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 표면 특성 = 물리 특성] UsdShade는 색과 반사 같은 렌더링용 재질입니다. 마찰이나 질량 같은 물리 값은 UsdPhysics에 둡니다."
+          "explanationKo": "[오답 · 함정: 표면 특성 = 물리 특성] UsdShade는 색과 반사 같은 렌더링용 재질입니다. 마찰이나 질량 같은 물리 값은 UsdPhysics에 둡니다.",
+          "explanationEn": "UsdShade describes rendering materials and shaders. Physical properties such as mass and friction are described by physics schemas."
         },
         {
           "id": "C",
           "text": "UsdLux",
           "textKo": "UsdLux",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 도메인 이름 암기 부족] UsdLux는 조명 스키마입니다. 로봇의 몸체나 관절과는 관계가 없습니다."
+          "explanationKo": "[오답 · 함정: 도메인 이름 암기 부족] UsdLux는 조명 스키마입니다. 로봇의 몸체나 관절과는 관계가 없습니다.",
+          "explanationEn": "UsdLux describes lighting, not robot bodies or joints."
         },
         {
           "id": "D",
           "text": "UsdPhysics",
           "textKo": "UsdPhysics",
           "correct": true,
-          "explanationKo": "[정답] UsdPhysics에 RigidBodyAPI, CollisionAPI, MassAPI, 그리고 회전·직선 조인트 타입이 있습니다. 로봇 물리 기술의 표준 도메인입니다."
+          "explanationKo": "[정답] UsdPhysics에 RigidBodyAPI, CollisionAPI, MassAPI, 그리고 회전·직선 조인트 타입이 있습니다. 로봇 물리 기술의 표준 도메인입니다.",
+          "explanationEn": "UsdPhysics provides RigidBodyAPI, CollisionAPI, MassAPI, and joint schemas for describing robot mechanics."
         }
       ],
       "answer": "D",
@@ -1609,7 +1633,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Use UsdPhysics to describe a robot's physical bodies, collision shapes, mass, and joints. These are scene descriptions that a compatible physics runtime can interpret, not simulation calculations by themselves. Remember: bodies, collisions, and joints belong to Physics."
     },
     {
       "id": "Q-D1-026",
@@ -1628,28 +1653,32 @@
           "text": "UsdRender",
           "textKo": "UsdRender",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 화면에 보이는 것은 다 렌더] UsdRender는 렌더 설정(해상도, 출력 등)을 기술합니다. 뼈대나 스키닝 데이터는 담지 않습니다."
+          "explanationKo": "[오답 · 함정: 화면에 보이는 것은 다 렌더] UsdRender는 렌더 설정(해상도, 출력 등)을 기술합니다. 뼈대나 스키닝 데이터는 담지 않습니다.",
+          "explanationEn": "UsdRender describes render settings, products, and outputs, not skeletal animation data."
         },
         {
           "id": "B",
           "text": "UsdLux",
           "textKo": "UsdLux",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 도메인 이름 혼동] UsdLux는 조명 스키마입니다. 캐릭터의 뼈대와는 관계가 없습니다."
+          "explanationKo": "[오답 · 함정: 도메인 이름 혼동] UsdLux는 조명 스키마입니다. 캐릭터의 뼈대와는 관계가 없습니다.",
+          "explanationEn": "UsdLux defines lighting schemas, not character skeletons."
         },
         {
           "id": "C",
           "text": "UsdSkel",
           "textKo": "UsdSkel",
           "correct": true,
-          "explanationKo": "[정답] UsdSkel이 Skeleton, SkelRoot, SkelAnimation을 제공합니다. 뼈대, 스킨 가중치, 뼈대 애니메이션을 표준 방식으로 담습니다."
+          "explanationKo": "[정답] UsdSkel이 Skeleton, SkelRoot, SkelAnimation을 제공합니다. 뼈대, 스킨 가중치, 뼈대 애니메이션을 표준 방식으로 담습니다.",
+          "explanationEn": "UsdSkel provides Skeleton, SkelRoot, and SkelAnimation schemas and supports binding and skinning data."
         },
         {
           "id": "D",
           "text": "UsdGeom",
           "textKo": "UsdGeom",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 메시를 다루니 뼈대도 다룬다] UsdGeom은 메시와 Xform 같은 형상을 다룹니다. 스켈레탈 애니메이션 전용 도메인은 UsdSkel입니다."
+          "explanationKo": "[오답 · 함정: 메시를 다루니 뼈대도 다룬다] UsdGeom은 메시와 Xform 같은 형상을 다룹니다. 스켈레탈 애니메이션 전용 도메인은 UsdSkel입니다.",
+          "explanationEn": "UsdGeom describes geometry and transforms; UsdSkel is the specialized domain for skeletal animation."
         }
       ],
       "answer": "C",
@@ -1668,7 +1697,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "UsdSkel covers skeletons, skinning weights, and skeletal animation. The mesh geometry itself belongs to UsdGeom, while the information used to deform that mesh with a skeleton belongs to UsdSkel. Remember: Skel stands for skeleton."
     },
     {
       "id": "Q-D1-027",
@@ -1687,28 +1717,32 @@
           "text": "Only that the viewer can read and draw the geometry",
           "textKo": "뷰어가 지오메트리를 읽고 그릴 수 있다는 것뿐이다",
           "correct": true,
-          "explanationKo": "[정답] 파일이 열리고 보인다는 것은 형상 데이터를 읽었다는 뜻일 뿐입니다. 조인트가 제대로 움직이는지는 물리 스키마 지원과 런타임이 있어야 알 수 있습니다."
+          "explanationKo": "[정답] 파일이 열리고 보인다는 것은 형상 데이터를 읽었다는 뜻일 뿐입니다. 조인트가 제대로 움직이는지는 물리 스키마 지원과 런타임이 있어야 알 수 있습니다.",
+          "explanationEn": "Visible geometry confirms that the viewer can interpret the scene geometry, not that it can simulate the joints."
         },
         {
           "id": "B",
           "text": "The joints will move the same way in any app that opens the file",
           "textKo": "파일을 여는 모든 앱에서 조인트가 똑같이 움직인다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 열린다 = 동작이 같다] 여는 것과 동작을 재현하는 것은 다른 일입니다. 동작은 앱마다 스키마 지원과 런타임에 따라 달라집니다."
+          "explanationKo": "[오답 · 함정: 열린다 = 동작이 같다] 여는 것과 동작을 재현하는 것은 다른 일입니다. 동작은 앱마다 스키마 지원과 런타임에 따라 달라집니다.",
+          "explanationEn": "Applications may differ in schema support and runtime behavior even when opening the same USD asset."
         },
         {
           "id": "C",
           "text": "The viewer deleted the physics data when it opened the file",
           "textKo": "뷰어가 파일을 열면서 물리 데이터를 지웠다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 모르는 데이터는 사라진다] 이해하지 못하는 스키마 데이터는 무시될 뿐 파일에서 지워지지 않습니다. 물리를 아는 도구로 열면 그대로 있습니다."
+          "explanationKo": "[오답 · 함정: 모르는 데이터는 사라진다] 이해하지 못하는 스키마 데이터는 무시될 뿐 파일에서 지워지지 않습니다. 물리를 아는 도구로 열면 그대로 있습니다.",
+          "explanationEn": "Ignoring unsupported physics data does not by itself delete authored data from the source layer."
         },
         {
           "id": "D",
           "text": "USD ran the joint simulation internally while loading",
           "textKo": "USD가 로드하면서 조인트 시뮬레이션을 내부에서 실행했다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: USD가 시뮬레이터] USD는 데이터를 기술할 뿐 시뮬레이션을 실행하지 않습니다. 움직임 계산은 물리 엔진 같은 런타임의 몫입니다."
+          "explanationKo": "[오답 · 함정: USD가 시뮬레이터] USD는 데이터를 기술할 뿐 시뮬레이션을 실행하지 않습니다. 움직임 계산은 물리 엔진 같은 런타임의 몫입니다.",
+          "explanationEn": "OpenUSD is a scene-description system, not a physics solver. A separate runtime performs simulation."
         }
       ],
       "answer": "A",
@@ -1727,7 +1761,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "The successful display establishes only that the viewer can read and render the geometry. OpenUSD describes the scene; a compatible runtime must interpret physics schemas and calculate behavior. A viewer without physics support cannot demonstrate that the joints will simulate correctly. Remember: opening a file is not the same as reproducing its behavior."
     },
     {
       "id": "Q-D1-028",
@@ -1746,28 +1781,32 @@
           "text": "It solves rigid-body equations each frame using UsdPhysics classes",
           "textKo": "UsdPhysics 클래스로 매 프레임 강체 방정식을 푼다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 스키마 = 솔버] UsdPhysics는 물리 데이터를 담는 스키마일 뿐 계산기가 아닙니다. 방정식은 물리 엔진이 풉니다."
+          "explanationKo": "[오답 · 함정: 스키마 = 솔버] UsdPhysics는 물리 데이터를 담는 스키마일 뿐 계산기가 아닙니다. 방정식은 물리 엔진이 풉니다.",
+          "explanationEn": "UsdPhysics defines data schemas, not a solver that integrates rigid-body equations."
         },
         {
           "id": "B",
           "text": "It describes the scene, and a separate runtime computes the motion",
           "textKo": "장면을 기술하고, 움직임은 별도 런타임이 계산한다",
           "correct": true,
-          "explanationKo": "[정답] USD는 질량, 조인트 범위 같은 장면 정보를 기술합니다. 이 데이터를 읽어 실제로 움직임을 계산하는 것은 물리 엔진 같은 런타임입니다."
+          "explanationKo": "[정답] USD는 질량, 조인트 범위 같은 장면 정보를 기술합니다. 이 데이터를 읽어 실제로 움직임을 계산하는 것은 물리 엔진 같은 런타임입니다.",
+          "explanationEn": "USD stores physical scene descriptions; a physics engine or other runtime computes their behavior."
         },
         {
           "id": "C",
           "text": "It compiles the robot's control code into the stage",
           "textKo": "로봇 제어 코드를 컴파일해 스테이지에 넣는다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: USD가 코드 실행 환경] 제어 코드를 컴파일하거나 실행하는 것은 USD의 기능이 아닙니다. USD는 장면 데이터를 다룹니다."
+          "explanationKo": "[오답 · 함정: USD가 코드 실행 환경] 제어 코드를 컴파일하거나 실행하는 것은 USD의 기능이 아닙니다. USD는 장면 데이터를 다룹니다.",
+          "explanationEn": "Compiling or executing robot control software is not a function of OpenUSD scene description."
         },
         {
           "id": "D",
           "text": "It replaces the simulator by storing precomputed motion for all cases",
           "textKo": "모든 경우의 움직임을 미리 저장해 시뮬레이터를 대신한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 기록 = 계산] USD는 계산된 결과를 타임 샘플로 기록할 수는 있습니다. 하지만 새 상황을 계산하는 시뮬레이터를 대신하지는 못합니다."
+          "explanationKo": "[오답 · 함정: 기록 = 계산] USD는 계산된 결과를 타임 샘플로 기록할 수는 있습니다. 하지만 새 상황을 계산하는 시뮬레이터를 대신하지는 못합니다.",
+          "explanationEn": "USD can store computed motion as time samples, but recording results does not replace simulation of new situations."
         }
       ],
       "answer": "B",
@@ -1785,7 +1824,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "OpenUSD describes the robot and its scene, including mass, joints, and limits. A compatible simulation runtime reads that description and computes the motion. Think of USD as a musical score and the runtime as the performer. Remember: USD describes; the runtime executes."
     },
     {
       "id": "Q-D1-029",
@@ -1804,28 +1844,32 @@
           "text": "Material – UsdLux",
           "textKo": "Material – UsdLux",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 빛과 재질 혼동] Material은 표면 재질이므로 UsdShade에 속합니다. UsdLux는 조명입니다."
+          "explanationKo": "[오답 · 함정: 빛과 재질 혼동] Material은 표면 재질이므로 UsdShade에 속합니다. UsdLux는 조명입니다.",
+          "explanationEn": "Material belongs to UsdShade; UsdLux defines light sources."
         },
         {
           "id": "B",
           "text": "DomeLight – UsdPhysics",
           "textKo": "DomeLight – UsdPhysics",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 물리 = 빛의 물리] DomeLight는 하늘 조명이므로 UsdLux에 속합니다. UsdPhysics는 역학 데이터입니다."
+          "explanationKo": "[오답 · 함정: 물리 = 빛의 물리] DomeLight는 하늘 조명이므로 UsdLux에 속합니다. UsdPhysics는 역학 데이터입니다.",
+          "explanationEn": "DomeLight belongs to UsdLux, not the mechanics-focused UsdPhysics domain."
         },
         {
           "id": "C",
           "text": "Mesh – UsdShade",
           "textKo": "Mesh – UsdShade",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 보이는 것은 다 Shade] Mesh는 형상이므로 UsdGeom에 속합니다. UsdShade는 그 형상에 입히는 재질입니다."
+          "explanationKo": "[오답 · 함정: 보이는 것은 다 Shade] Mesh는 형상이므로 UsdGeom에 속합니다. UsdShade는 그 형상에 입히는 재질입니다.",
+          "explanationEn": "Mesh represents geometry and belongs to UsdGeom. UsdShade describes materials and shaders."
         },
         {
           "id": "D",
           "text": "Camera – UsdGeom",
           "textKo": "Camera – UsdGeom",
           "correct": true,
-          "explanationKo": "[정답] 카메라는 따로 도메인이 있지 않고 UsdGeom 안에 있습니다(UsdGeomCamera). 장면 속 위치와 방향을 가진 물체로 취급하기 때문입니다."
+          "explanationKo": "[정답] 카메라는 따로 도메인이 있지 않고 UsdGeom 안에 있습니다(UsdGeomCamera). 장면 속 위치와 방향을 가진 물체로 취급하기 때문입니다.",
+          "explanationEn": "UsdGeomCamera is the camera schema in the UsdGeom domain."
         }
       ],
       "answer": "D",
@@ -1843,7 +1887,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Camera belongs to UsdGeom. Cameras are scene objects with spatial transforms and camera-specific properties, even though they are not meshes. Materials belong to UsdShade, lights to UsdLux, and meshes to UsdGeom. Remember: cameras are part of UsdGeom."
     },
     {
       "id": "Q-D1-030",
@@ -1862,28 +1907,32 @@
           "text": "Whether the file is corrupt, since valid data behaves the same everywhere",
           "textKo": "파일이 손상됐는지. 올바른 데이터는 어디서나 똑같이 동작하기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 동작이 다르면 파일 문제] 같은 데이터도 도구의 스키마 지원과 런타임에 따라 다르게 동작합니다. 로봇이 보인다면 파일 손상을 먼저 의심할 근거는 약합니다."
+          "explanationKo": "[오답 · 함정: 동작이 다르면 파일 문제] 같은 데이터도 도구의 스키마 지원과 런타임에 따라 다르게 동작합니다. 로봇이 보인다면 파일 손상을 먼저 의심할 근거는 약합니다.",
+          "explanationEn": "Different runtime capabilities can explain different behavior even for valid scene data. A visible robot alone is not evidence of file corruption."
         },
         {
           "id": "B",
           "text": "Whether the file is binary, since .usdc is needed for physics to run",
           "textKo": "파일이 바이너리인지. 물리를 실행하려면 .usdc가 필요하기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 인코딩이 기능을 정한다] .usda와 .usdc는 저장 방식만 다릅니다. 물리 지원 여부와는 관계가 없습니다."
+          "explanationKo": "[오답 · 함정: 인코딩이 기능을 정한다] .usda와 .usdc는 저장 방식만 다릅니다. 물리 지원 여부와는 관계가 없습니다.",
+          "explanationEn": "USDA and USDC differ in encoding, not in whether a tool supports physics."
         },
         {
           "id": "C",
           "text": "Whether tool B supports those physics schemas and has a runtime for them",
           "textKo": "툴 B가 그 물리 스키마를 지원하고 실행할 런타임이 있는지",
           "correct": true,
-          "explanationKo": "[정답] 받는 도구가 UsdPhysics를 이해하고, 그 데이터를 실행할 물리 런타임이 있어야 그리퍼가 움직입니다. 그래서 툴 B의 지원 범위부터 확인합니다."
+          "explanationKo": "[정답] 받는 도구가 UsdPhysics를 이해하고, 그 데이터를 실행할 물리 런타임이 있어야 그리퍼가 움직입니다. 그래서 툴 B의 지원 범위부터 확인합니다.",
+          "explanationEn": "The receiving application must understand the physics schemas and execute them through a suitable runtime before the gripper can move."
         },
         {
           "id": "D",
           "text": "Whether the joint data was moved into prim metadata",
           "textKo": "조인트 데이터가 프림 메타데이터로 옮겨졌는지",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 위치를 바꾸면 인식된다] 조인트는 메타데이터가 아니라 조인트 프림과 릴레이션십으로 표현합니다. 메타데이터로 옮기면 오히려 표준에서 벗어납니다."
+          "explanationKo": "[오답 · 함정: 위치를 바꾸면 인식된다] 조인트는 메타데이터가 아니라 조인트 프림과 릴레이션십으로 표현합니다. 메타데이터로 옮기면 오히려 표준에서 벗어납니다.",
+          "explanationEn": "Standard joints are represented with joint prims and relationships. Moving their data into arbitrary metadata would not create physics support."
         }
       ],
       "answer": "C",
@@ -1902,7 +1951,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "First check whether tool B understands the authored physics schemas and has a compatible physics runtime. Rendering a robot confirms that its geometry can be read, not that its joints can be simulated. Interoperability requires both shared data semantics and runtime support. Remember: visible means readable; motion requires interpretation and execution."
     },
     {
       "id": "Q-D1-031",
@@ -1921,28 +1971,32 @@
           "text": "What kind of prim it is, for example Mesh or Xform",
           "textKo": "프림이 어떤 종류인지 (예: Mesh, Xform)",
           "correct": true,
-          "explanationKo": "[정답] 타입 스키마는 프림의 정체성, 즉 타입 이름이 됩니다. 어떤 프로퍼티가 있고 값이 없을 때 무엇을 쓸지(폴백)도 함께 정합니다."
+          "explanationKo": "[정답] 타입 스키마는 프림의 정체성, 즉 타입 이름이 됩니다. 어떤 프로퍼티가 있고 값이 없을 때 무엇을 쓸지(폴백)도 함께 정합니다.",
+          "explanationEn": "The typed schema defines the prim's type name and the properties and fallbacks supplied by that schema."
         },
         {
           "id": "B",
           "text": "Whether the prim's payload is loaded",
           "textKo": "프림의 페이로드가 로드되었는지",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 스키마가 로딩까지 결정] 페이로드 로드 여부는 스테이지를 열 때의 로드 정책으로 정합니다. 스키마와는 관계가 없습니다."
+          "explanationKo": "[오답 · 함정: 스키마가 로딩까지 결정] 페이로드 로드 여부는 스테이지를 열 때의 로드 정책으로 정합니다. 스키마와는 관계가 없습니다.",
+          "explanationEn": "Payload loading is governed by stage loading policies and load rules, not the prim's typed schema."
         },
         {
           "id": "C",
           "text": "A bundle of properties added without changing the type",
           "textKo": "타입을 바꾸지 않고 기능으로 덧붙이는 프로퍼티 묶음",
           "correct": false,
-          "explanationKo": "[오답 · 함정: IsA와 API 혼동] 타입을 바꾸지 않고 기능을 더하는 것은 API 스키마의 설명입니다. 타입 스키마는 타입 그 자체입니다."
+          "explanationKo": "[오답 · 함정: IsA와 API 혼동] 타입을 바꾸지 않고 기능을 더하는 것은 API 스키마의 설명입니다. 타입 스키마는 타입 그 자체입니다.",
+          "explanationEn": "Adding a bundle of properties without changing the prim's type describes an API schema."
         },
         {
           "id": "D",
           "text": "Whether the layer is saved as text or binary",
           "textKo": "레이어를 텍스트로 저장할지 바이너리로 저장할지",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 스키마 = 파일 형식] 텍스트·바이너리 선택은 파일 포맷의 문제입니다. 스키마는 데이터의 의미를 정합니다."
+          "explanationKo": "[오답 · 함정: 스키마 = 파일 형식] 텍스트·바이너리 선택은 파일 포맷의 문제입니다. 스키마는 데이터의 의미를 정합니다.",
+          "explanationEn": "Text versus binary storage is an encoding choice, not a schema responsibility."
         }
       ],
       "answer": "A",
@@ -1960,7 +2014,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "A typed (IsA) schema defines what kind of prim it is, such as Mesh or Xform. It specifies the type's built-in properties and their schema-defined fallbacks where applicable. API schemas can add capabilities without changing that type. Remember: IsA is identity; API adds capabilities."
     },
     {
       "id": "Q-D1-032",
@@ -1979,28 +2034,32 @@
           "text": "As the prim's type name, written as def PhysicsRigidBodyAPI \"Box\" { }",
           "textKo": "프림의 타입 이름으로: def PhysicsRigidBodyAPI \"Box\" { }",
           "correct": false,
-          "explanationKo": "[오답 · 함정: API도 타입 자리에 쓴다] def 뒤 타입 이름 자리는 Cube 같은 IsA 스키마의 자리입니다. API 스키마는 타입을 바꾸지 않습니다."
+          "explanationKo": "[오답 · 함정: API도 타입 자리에 쓴다] def 뒤 타입 이름 자리는 Cube 같은 IsA 스키마의 자리입니다. API 스키마는 타입을 바꾸지 않습니다.",
+          "explanationEn": "The type-name position after def is for a typed schema. Applying PhysicsRigidBodyAPI does not replace Cube."
         },
         {
           "id": "B",
           "text": "As a separate sublayer named after the schema",
           "textKo": "스키마 이름을 붙인 별도 서브레이어로",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 기능마다 레이어] 서브레이어는 레이어를 겹치는 컴포지션 방법입니다. 스키마 적용 기록과는 관계가 없습니다."
+          "explanationKo": "[오답 · 함정: 기능마다 레이어] 서브레이어는 레이어를 겹치는 컴포지션 방법입니다. 스키마 적용 기록과는 관계가 없습니다.",
+          "explanationEn": "Sublayers are a composition mechanism, not the mechanism for recording applied API schemas."
         },
         {
           "id": "C",
           "text": "In apiSchemas metadata: prepend apiSchemas = [\"PhysicsRigidBodyAPI\"]",
           "textKo": "apiSchemas 메타데이터에: prepend apiSchemas = [\"PhysicsRigidBodyAPI\"]",
           "correct": true,
-          "explanationKo": "[정답] API 스키마를 적용하면 프림의 apiSchemas 메타데이터 목록에 이름이 추가됩니다. 타입 이름은 그대로 남습니다."
+          "explanationKo": "[정답] API 스키마를 적용하면 프림의 apiSchemas 메타데이터 목록에 이름이 추가됩니다. 타입 이름은 그대로 남습니다.",
+          "explanationEn": "Applying the API records its identifier in apiSchemas metadata while leaving the prim's type unchanged."
         },
         {
           "id": "D",
           "text": "As a string attribute on the prim: string schema = \"PhysicsRigidBodyAPI\"",
           "textKo": "프림에 만든 string 어트리뷰트로: string schema = \"PhysicsRigidBodyAPI\"",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이름만 적으면 적용된다] 이런 문자열 어트리뷰트는 아무 효과가 없습니다. USD는 apiSchemas 메타데이터를 보고 적용 여부를 판단합니다."
+          "explanationKo": "[오답 · 함정: 이름만 적으면 적용된다] 이런 문자열 어트리뷰트는 아무 효과가 없습니다. USD는 apiSchemas 메타데이터를 보고 적용 여부를 판단합니다.",
+          "explanationEn": "An arbitrary string attribute named schema does not apply an API schema. USD uses the apiSchemas metadata."
         }
       ],
       "answer": "C",
@@ -2019,7 +2078,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "An applied API schema is recorded in the prim's apiSchemas metadata. For example, a USDA layer can author a prepend list operation containing PhysicsRigidBodyAPI. The typed schema, such as Cube, remains in the prim's type name. Remember: identity after def, applied capabilities in apiSchemas."
     },
     {
       "id": "Q-D1-033",
@@ -2038,28 +2098,32 @@
           "text": "PhysicsRigidBodyAPI",
           "textKo": "PhysicsRigidBodyAPI",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 마지막에 붙인 것이 타입] API 스키마는 타입 이름이 되지 않습니다. apiSchemas 목록에만 추가됩니다."
+          "explanationKo": "[오답 · 함정: 마지막에 붙인 것이 타입] API 스키마는 타입 이름이 되지 않습니다. apiSchemas 목록에만 추가됩니다.",
+          "explanationEn": "PhysicsRigidBodyAPI is recorded as an applied schema, not as the prim's new type name."
         },
         {
           "id": "B",
           "text": "Cube",
           "textKo": "Cube",
           "correct": true,
-          "explanationKo": "[정답] API 스키마 적용은 타입을 바꾸지 않습니다. 그래서 타입은 여전히 Cube이고, 리지드 바디 기능이 덧붙었을 뿐입니다."
+          "explanationKo": "[정답] API 스키마 적용은 타입을 바꾸지 않습니다. 그래서 타입은 여전히 Cube이고, 리지드 바디 기능이 덧붙었을 뿐입니다.",
+          "explanationEn": "The Cube retains its typed schema and gains rigid-body properties through the API schema."
         },
         {
           "id": "C",
           "text": "RigidBody",
           "textKo": "RigidBody",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 물리를 붙이면 물리 타입이 된다] RigidBody라는 타입으로 바뀌지 않습니다. 이름이 그럴듯해도 존재하지 않는 결과입니다."
+          "explanationKo": "[오답 · 함정: 물리를 붙이면 물리 타입이 된다] RigidBody라는 타입으로 바뀌지 않습니다. 이름이 그럴듯해도 존재하지 않는 결과입니다.",
+          "explanationEn": "Applying a rigid-body API does not convert the prim into a type named RigidBody."
         },
         {
           "id": "D",
           "text": "Xform",
           "textKo": "Xform",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 움직이는 물체는 Xform] 기능을 더해도 타입은 처음 정의한 그대로입니다. Cube가 Xform으로 바뀌지 않습니다."
+          "explanationKo": "[오답 · 함정: 움직이는 물체는 Xform] 기능을 더해도 타입은 처음 정의한 그대로입니다. Cube가 Xform으로 바뀌지 않습니다.",
+          "explanationEn": "Adding physics capabilities does not change the existing Cube type to Xform."
         }
       ],
       "answer": "B",
@@ -2078,7 +2142,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "The prim's type name remains Cube after applying PhysicsRigidBodyAPI. A typed schema determines identity, while an applied API schema adds properties and capabilities. Think of obtaining a driver's license without changing who you are. Remember: applying an API does not replace the type."
     },
     {
       "id": "Q-D1-034",
@@ -2097,28 +2162,32 @@
           "text": "The size of the last Cube created",
           "textKo": "마지막으로 생성한 Cube의 크기",
           "correct": false,
-          "explanationKo": "다른 프림의 작성 값은 이 프림의 폴백을 결정하지 않습니다."
+          "explanationKo": "다른 프림의 작성 값은 이 프림의 폴백을 결정하지 않습니다.",
+          "explanationEn": "An authored value on another Cube does not determine the fallback of this prim."
         },
         {
           "id": "B",
           "text": "The absence of an authored value means no value can be resolved",
           "textKo": "작성 값이 없으므로 값을 얻을 수 없음",
           "correct": false,
-          "explanationKo": "스키마가 폴백을 정의하면 작성 값 없이도 값을 얻을 수 있습니다."
+          "explanationKo": "스키마가 폴백을 정의하면 작성 값 없이도 값을 얻을 수 있습니다.",
+          "explanationEn": "A schema-defined fallback can resolve an attribute even when no value has been authored."
         },
         {
           "id": "C",
           "text": "The file format's default numeric value",
           "textKo": "파일 포맷의 기본 숫자 값",
           "correct": false,
-          "explanationKo": "인코딩 형식은 스키마 폴백을 결정하지 않습니다."
+          "explanationKo": "인코딩 형식은 스키마 폴백을 결정하지 않습니다.",
+          "explanationEn": "The USD file encoding does not set schema fallbacks."
         },
         {
           "id": "D",
           "text": "The schema's defined fallback value",
           "textKo": "스키마에 정의된 폴백 값",
           "correct": true,
-          "explanationKo": "작성된 값이 없으면 스키마 정의의 폴백을 사용합니다."
+          "explanationKo": "작성된 값이 없으면 스키마 정의의 폴백을 사용합니다.",
+          "explanationEn": "In the absence of an authored size value, the schema-defined Cube size fallback supplies the value."
         }
       ],
       "answer": "D",
@@ -2138,7 +2207,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "If a Cube has no authored size opinion, its schema-defined fallback may provide the resolved value. The Cube size fallback is 2.0. This comes from the schema definition, not the file encoding or the value on another prim."
     },
     {
       "id": "Q-D1-035",
@@ -2157,28 +2227,32 @@
           "text": "CollectionAPI",
           "textKo": "CollectionAPI",
           "correct": true,
-          "explanationKo": "[정답] CollectionAPI는 CollectionAPI:obstacles처럼 이름을 붙여 같은 프림에 여러 번 적용할 수 있습니다. 컬렉션마다 이름이 다르기 때문입니다."
+          "explanationKo": "[정답] CollectionAPI는 CollectionAPI:obstacles처럼 이름을 붙여 같은 프림에 여러 번 적용할 수 있습니다. 컬렉션마다 이름이 다르기 때문입니다.",
+          "explanationEn": "CollectionAPI supports multiple named instances on one prim, each identifying a different collection."
         },
         {
           "id": "B",
           "text": "PhysicsRigidBodyAPI",
           "textKo": "PhysicsRigidBodyAPI",
           "correct": false,
-          "explanationKo": "[오답 · 함정: API면 다 여러 번 적용] PhysicsRigidBodyAPI는 한 프림에 한 번만 적용하는 단일 적용 스키마입니다."
+          "explanationKo": "[오답 · 함정: API면 다 여러 번 적용] PhysicsRigidBodyAPI는 한 프림에 한 번만 적용하는 단일 적용 스키마입니다.",
+          "explanationEn": "PhysicsRigidBodyAPI is a single-apply API schema, not a multiple-apply schema with instance names."
         },
         {
           "id": "C",
           "text": "Mesh",
           "textKo": "Mesh",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 스키마 종류 혼동] Mesh는 API 스키마가 아니라 타입(IsA) 스키마입니다. 적용하는 것이 아니라 def로 정의합니다."
+          "explanationKo": "[오답 · 함정: 스키마 종류 혼동] Mesh는 API 스키마가 아니라 타입(IsA) 스키마입니다. 적용하는 것이 아니라 def로 정의합니다.",
+          "explanationEn": "Mesh is a typed schema defining the prim's identity, not an applied API schema."
         },
         {
           "id": "D",
           "text": "Xform",
           "textKo": "Xform",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 스키마 종류 혼동] Xform도 타입 스키마입니다. 프림의 정체성이지, 여러 번 붙이는 기능이 아닙니다."
+          "explanationKo": "[오답 · 함정: 스키마 종류 혼동] Xform도 타입 스키마입니다. 프림의 정체성이지, 여러 번 붙이는 기능이 아닙니다.",
+          "explanationEn": "Xform is a typed schema, not a capability that can be applied repeatedly under instance names."
         }
       ],
       "answer": "A",
@@ -2197,7 +2271,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "CollectionAPI is a multiple-apply API schema. It can be applied several times to the same prim using distinct instance names, such as CollectionAPI:obstacles. Each named instance defines a separate collection. Remember: multiple apply means several named instances."
     },
     {
       "id": "Q-D1-036",
@@ -2216,28 +2291,32 @@
           "text": "It will help, because binary files describe the meaning of every property",
           "textKo": "도움이 된다. 바이너리 파일은 모든 프로퍼티의 의미를 설명해 담기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 바이너리는 더 똑똑하다] .usdc는 값과 타입을 저장할 뿐, 그 값이 무슨 뜻인지는 담지 않습니다."
+          "explanationKo": "[오답 · 함정: 바이너리는 더 똑똑하다] .usdc는 값과 타입을 저장할 뿐, 그 값이 무슨 뜻인지는 담지 않습니다.",
+          "explanationEn": "USDC stores values and types efficiently but does not automatically define the intended semantics of custom properties."
         },
         {
           "id": "B",
           "text": "Encoding adds no meaning; tool B needs agreed semantics and support",
           "textKo": "인코딩은 의미를 더하지 않는다. 툴 B가 그 의미를 알고 지원해야 한다",
           "correct": true,
-          "explanationKo": "[정답] 텍스트를 바이너리로 바꿔도 내용은 같습니다. 'sss:payloadKg'가 무엇인지는 팀이 합의하고 툴 B가 지원해야 해석됩니다."
+          "explanationKo": "[정답] 텍스트를 바이너리로 바꿔도 내용은 같습니다. 'sss:payloadKg'가 무엇인지는 팀이 합의하고 툴 B가 지원해야 해석됩니다.",
+          "explanationEn": "Changing the encoding preserves the data; tool B must still understand the agreed meaning of sss:payloadKg."
         },
         {
           "id": "C",
           "text": "Custom properties are always deleted when a file is exported",
           "textKo": "파일을 내보낼 때 커스텀 프로퍼티는 항상 삭제되기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 모르는 값은 버려진다] 정상적으로 저장하면 커스텀 프로퍼티도 그대로 남습니다. 문제는 받는 쪽이 의미를 모른다는 점입니다."
+          "explanationKo": "[오답 · 함정: 모르는 값은 버려진다] 정상적으로 저장하면 커스텀 프로퍼티도 그대로 남습니다. 문제는 받는 쪽이 의미를 모른다는 점입니다.",
+          "explanationEn": "Custom properties are not inherently removed by saving or export. The issue here is interpretation by the receiving tool."
         },
         {
           "id": "D",
           "text": ".usdc cannot store namespaced custom properties such as sss:",
           "textKo": ".usdc는 sss: 같은 네임스페이스 커스텀 프로퍼티를 저장할 수 없기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 바이너리는 제약이 많다] .usdc도 네임스페이스가 있는 커스텀 프로퍼티를 그대로 저장합니다. 저장은 문제가 아닙니다."
+          "explanationKo": "[오답 · 함정: 바이너리는 제약이 많다] .usdc도 네임스페이스가 있는 커스텀 프로퍼티를 그대로 저장합니다. 저장은 문제가 아닙니다.",
+          "explanationEn": "USDC can store namespaced custom properties, so the namespace is not an encoding limitation."
         }
       ],
       "answer": "B",
@@ -2255,7 +2334,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Re-encoding USDA as USDC does not give a custom property new semantics. The receiving tool must understand what sss:payloadKg means through shared conventions, schemas, or other explicit support. Both encodings can preserve the same authored property data. Remember: format stores the data; agreement and implementation supply meaning."
     },
     {
       "id": "Q-D1-037",
@@ -2274,28 +2354,32 @@
           "text": "API schemas apply only to prims that have no typed schema",
           "textKo": "API 스키마는 타입 스키마가 없는 프림에만 적용할 수 있다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 둘 중 하나만 가진다] API 스키마는 Cube 같은 타입 프림에도 적용됩니다. 둘은 함께 쓰는 것이 보통입니다."
+          "explanationKo": "[오답 · 함정: 둘 중 하나만 가진다] API 스키마는 Cube 같은 타입 프림에도 적용됩니다. 둘은 함께 쓰는 것이 보통입니다.",
+          "explanationEn": "Typed prims such as Cubes can also have API schemas applied to them."
         },
         {
           "id": "B",
           "text": "A prim can have several typed schemas but only one API schema",
           "textKo": "프림은 타입 스키마를 여러 개, API 스키마는 하나만 가질 수 있다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 개수 규칙이 반대] 반대입니다. 타입은 하나뿐이고, API 스키마는 여러 개를 붙일 수 있습니다."
+          "explanationKo": "[오답 · 함정: 개수 규칙이 반대] 반대입니다. 타입은 하나뿐이고, API 스키마는 여러 개를 붙일 수 있습니다.",
+          "explanationEn": "The relationship is reversed: one prim type name and potentially several applied API schemas."
         },
         {
           "id": "C",
           "text": "A prim has one type but can have several applied API schemas",
           "textKo": "프림의 타입은 하나지만, 적용된 API 스키마는 여러 개일 수 있다",
           "correct": true,
-          "explanationKo": "[정답] 예를 들어 Mesh 타입 프림에 PhysicsRigidBodyAPI, PhysicsCollisionAPI, MaterialBindingAPI를 함께 적용할 수 있습니다."
+          "explanationKo": "[정답] 예를 들어 Mesh 타입 프림에 PhysicsRigidBodyAPI, PhysicsCollisionAPI, MaterialBindingAPI를 함께 적용할 수 있습니다.",
+          "explanationEn": "A Mesh prim can have PhysicsRigidBodyAPI, PhysicsCollisionAPI, and MaterialBindingAPI applied together."
         },
         {
           "id": "D",
           "text": "Typed schemas are stored in customData; API schemas in the type name",
           "textKo": "타입 스키마는 customData에, API 스키마는 타입 이름에 저장된다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 저장 위치 혼동] 타입은 프림의 타입 이름에, API 스키마는 apiSchemas 메타데이터에 기록됩니다."
+          "explanationKo": "[오답 · 함정: 저장 위치 혼동] 타입은 프림의 타입 이름에, API 스키마는 apiSchemas 메타데이터에 기록됩니다.",
+          "explanationEn": "The typed schema is represented by the type name; applied API schemas are recorded in apiSchemas metadata."
         }
       ],
       "answer": "C",
@@ -2315,7 +2399,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "A prim has one resolved type name but may have multiple applied API schemas. For instance, a Mesh can also carry rigid-body, collision, and material-binding APIs. Typed schemas define identity; API schemas extend available properties and capabilities. Remember: one type, many applied capabilities."
     },
     {
       "id": "Q-D1-038",
@@ -2334,28 +2419,32 @@
           "text": "Cube ['PhysicsCollisionAPI']",
           "textKo": "Cube ['PhysicsCollisionAPI']",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 두 번째 Apply가 첫 번째를 덮어쓴다] API 스키마는 덮어쓰지 않고 목록에 쌓입니다. 두 API가 모두 남습니다."
+          "explanationKo": "[오답 · 함정: 두 번째 Apply가 첫 번째를 덮어쓴다] API 스키마는 덮어쓰지 않고 목록에 쌓입니다. 두 API가 모두 남습니다.",
+          "explanationEn": "Applying the collision API does not erase the previously applied rigid-body API."
         },
         {
           "id": "B",
           "text": "PhysicsCollisionAPI ['Cube', 'PhysicsRigidBodyAPI']",
           "textKo": "PhysicsCollisionAPI ['Cube', 'PhysicsRigidBodyAPI']",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 마지막에 적용한 것이 타입] Apply()는 타입을 바꾸지 않습니다. 원래 타입인 Cube가 API 목록으로 밀려나지도 않습니다."
+          "explanationKo": "[오답 · 함정: 마지막에 적용한 것이 타입] Apply()는 타입을 바꾸지 않습니다. 원래 타입인 Cube가 API 목록으로 밀려나지도 않습니다.",
+          "explanationEn": "Applying an API does not replace the type name or turn the original Cube type into an applied API schema."
         },
         {
           "id": "C",
           "text": "Cube []",
           "textKo": "Cube []",
           "correct": false,
-          "explanationKo": "[오답 · 함정: Apply는 기록을 남기지 않는다] Apply()는 apiSchemas 메타데이터에 이름을 기록합니다. 그래서 목록이 비어 있지 않습니다."
+          "explanationKo": "[오답 · 함정: Apply는 기록을 남기지 않는다] Apply()는 apiSchemas 메타데이터에 이름을 기록합니다. 그래서 목록이 비어 있지 않습니다.",
+          "explanationEn": "Applying these APIs records their identifiers in apiSchemas metadata, so the applied-schema list is not empty."
         },
         {
           "id": "D",
           "text": "Cube ['PhysicsRigidBodyAPI', 'PhysicsCollisionAPI']",
           "textKo": "Cube ['PhysicsRigidBodyAPI', 'PhysicsCollisionAPI']",
           "correct": true,
-          "explanationKo": "[정답] 타입은 Cube 그대로이고, 적용한 두 API 스키마가 적용한 순서대로 나열됩니다."
+          "explanationKo": "[정답] 타입은 Cube 그대로이고, 적용한 두 API 스키마가 적용한 순서대로 나열됩니다.",
+          "explanationEn": "The prim's type stays Cube and both applied API schemas are present in the scenario."
         }
       ],
       "answer": "D",
@@ -2376,7 +2465,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "The Cube remains a Cube, with both PhysicsRigidBodyAPI and PhysicsCollisionAPI applied. GetTypeName() returns the prim's type name, whereas GetAppliedSchemas() reports its applied schemas. Applying a second distinct API does not replace the first. Remember: type name identifies the prim; applied schemas describe added capabilities."
     },
     {
       "id": "Q-D1-039",
@@ -2395,28 +2485,32 @@
           "text": "A time-independent value, separate from any time samples",
           "textKo": "타임 샘플과 별개인, 시간과 무관한 값",
           "correct": true,
-          "explanationKo": "[정답] 기본값은 특정 시간에 묶이지 않은 값입니다. Usd.TimeCode.Default()로 질의하며, 타임 샘플과는 따로 저장됩니다."
+          "explanationKo": "[정답] 기본값은 특정 시간에 묶이지 않은 값입니다. Usd.TimeCode.Default()로 질의하며, 타임 샘플과는 따로 저장됩니다.",
+          "explanationEn": "A default is independent of numeric time and is authored separately from time samples."
         },
         {
           "id": "B",
           "text": "The value at frame 0, used whenever no later sample exists",
           "textKo": "0프레임의 값으로, 이후 샘플이 없을 때 쓰인다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 기본값 = 0프레임 값] 가장 흔한 오해입니다. 0프레임 값은 타임 샘플이고, 기본값은 시간과 무관한 별도의 값입니다."
+          "explanationKo": "[오답 · 함정: 기본값 = 0프레임 값] 가장 흔한 오해입니다. 0프레임 값은 타임 샘플이고, 기본값은 시간과 무관한 별도의 값입니다.",
+          "explanationEn": "A value at time code zero is a time sample, not the time-independent default."
         },
         {
           "id": "C",
           "text": "The average of all time samples, computed when the layer is saved",
           "textKo": "레이어를 저장할 때 계산되는 모든 타임 샘플의 평균",
           "correct": false,
-          "explanationKo": "[오답 · 함정: USD가 값을 계산해 둔다] USD는 평균 같은 값을 만들어 저장하지 않습니다. 기본값은 사람이나 도구가 직접 작성한 값입니다."
+          "explanationKo": "[오답 · 함정: USD가 값을 계산해 둔다] USD는 평균 같은 값을 만들어 저장하지 않습니다. 기본값은 사람이나 도구가 직접 작성한 값입니다.",
+          "explanationEn": "USD does not calculate the mean of the samples to create a default. A default is authored separately."
         },
         {
           "id": "D",
           "text": "The value at the stage's endTimeCode",
           "textKo": "스테이지 endTimeCode에서의 값",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 마지막 값이 기본값] endTimeCode는 재생 범위의 끝을 알리는 메타데이터일 뿐입니다. 기본값과는 관계가 없습니다."
+          "explanationKo": "[오답 · 함정: 마지막 값이 기본값] endTimeCode는 재생 범위의 끝을 알리는 메타데이터일 뿐입니다. 기본값과는 관계가 없습니다.",
+          "explanationEn": "endTimeCode describes the end of the playback range, not an attribute's default value."
         }
       ],
       "answer": "A",
@@ -2434,7 +2528,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "An attribute's default value is a time-independent authored value, distinct from numeric time samples. For example, size may have a default of 0.4 and separate samples at time codes 0 and 24. The default is queried with Usd.TimeCode.Default(), not time code zero. Remember: Default is not frame zero."
     },
     {
       "id": "Q-D1-040",
@@ -2453,28 +2548,32 @@
           "text": "framesPerSecond",
           "textKo": "framesPerSecond",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이름이 비슷하면 같은 역할] framesPerSecond는 재생할 때의 속도 힌트입니다. 타임코드를 초로 바꾸는 기준은 아닙니다."
+          "explanationKo": "[오답 · 함정: 이름이 비슷하면 같은 역할] framesPerSecond는 재생할 때의 속도 힌트입니다. 타임코드를 초로 바꾸는 기준은 아닙니다.",
+          "explanationEn": "framesPerSecond is primarily a playback-rate hint. It can supply a fallback when timeCodesPerSecond is not authored, but timeCodesPerSecond is the direct conversion rate."
         },
         {
           "id": "B",
           "text": "metersPerUnit",
           "textKo": "metersPerUnit",
           "correct": false,
-          "explanationKo": "[오답 · 함정: '단위' 메타데이터 혼동] metersPerUnit은 길이 단위(1단위가 몇 미터인지)입니다. 시간과는 관계가 없습니다."
+          "explanationKo": "[오답 · 함정: '단위' 메타데이터 혼동] metersPerUnit은 길이 단위(1단위가 몇 미터인지)입니다. 시간과는 관계가 없습니다.",
+          "explanationEn": "metersPerUnit describes the scene's linear scale, not time."
         },
         {
           "id": "C",
           "text": "timeCodesPerSecond",
           "textKo": "timeCodesPerSecond",
           "correct": true,
-          "explanationKo": "[정답] 이름 그대로 '1초당 타임코드 수'입니다. 작성하지 않으면 24이므로, 0~48은 2초 분량이 됩니다."
+          "explanationKo": "[정답] 이름 그대로 '1초당 타임코드 수'입니다. 작성하지 않으면 24이므로, 0~48은 2초 분량이 됩니다.",
+          "explanationEn": "timeCodesPerSecond directly defines the conversion between time codes and seconds."
         },
         {
           "id": "D",
           "text": "colorConfiguration",
           "textKo": "colorConfiguration",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 레이어 메타데이터면 다 시간 관련] colorConfiguration은 색 관리 설정을 가리키는 레이어 메타데이터입니다. 시간과는 관계가 없습니다."
+          "explanationKo": "[오답 · 함정: 레이어 메타데이터면 다 시간 관련] colorConfiguration은 색 관리 설정을 가리키는 레이어 메타데이터입니다. 시간과는 관계가 없습니다.",
+          "explanationEn": "colorConfiguration identifies a color-management configuration, not a time conversion rate."
         }
       ],
       "answer": "C",
@@ -2493,7 +2592,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "timeCodesPerSecond specifies how many USD time codes correspond to one second. An animation from time code 0 to 48 spans two seconds when the effective rate is 24 time codes per second. If timeCodesPerSecond is not authored, framesPerSecond can supply a fallback before the usual 24 default. Remember: time codes per second converts scene time to seconds."
     },
     {
       "id": "Q-D1-041",
