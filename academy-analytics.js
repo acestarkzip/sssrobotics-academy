@@ -121,10 +121,10 @@
     en: {
       title: 'Before you start',
       intro: 'SSS Robotics Academy is an independent learning platform for robotics and artificial intelligence. It is not an official NVIDIA service.',
-      purpose: 'With your consent, we use Google Analytics to improve educational content and the learning experience by measuring visits, detected app installations, engagement and learning activity, including whether submitted answers are correct.',
-      optional: 'Analytics is optional. Continue without analytics at no disadvantage, or change your preference at any time in Settings.',
+      purpose: 'With your consent, we use Google Analytics to understand how our academy is used and improve our educational content and learning experience.',
+      optional: 'Analytics is optional. You can learn without sharing statistics and change your preference at any time in Settings.',
       details: 'Data & privacy details',
-      data: 'Google Analytics may use browser identifiers, cookies, device information and engagement time. We do not intentionally send your email, notes, search terms, translation text or selected answer text. Previously transmitted data is not erased by opting out.',
+      data: 'Usage statistics may include visits, app installation events when supported, launches in installed-app mode, engagement time, learning activity and whether submitted answers are correct. Google Analytics may also use device information, browser identifiers and cookies. We do not intentionally send your email, notes, search terms, translation text or selected answer text. Previously transmitted data is not erased by opting out.',
       privacy: 'Google Privacy Policy',
       accept: 'Agree & Continue',
       decline: 'Continue without analytics'
@@ -132,10 +132,10 @@
     ko: {
       title: '시작하기 전에',
       intro: 'S급로봇연구소 아카데미는 로보틱스 및 인공지능 기술 학습을 위한 독립 교육 플랫폼이며, NVIDIA 공식 서비스가 아닙니다.',
-      purpose: '동의하시면 Google Analytics로 방문, 앱 설치 감지, 이용 시간, 학습 활동 및 제출 문항별 정오답 여부를 분석하여 교육 콘텐츠와 학습 환경을 개선합니다.',
-      optional: '이용 통계는 선택 사항입니다. 동의하지 않아도 불이익 없이 학습할 수 있으며 설정에서 언제든 변경할 수 있습니다.',
+      purpose: '더 나은 교육 콘텐츠와 학습 환경을 제공하기 위해 이용자 동의하에 Google Analytics를 활용한 이용 및 학습 통계를 수집합니다.',
+      optional: '통계 제공은 선택 사항입니다. 동의하지 않아도 학습할 수 있으며, 설정에서 언제든 변경할 수 있습니다.',
       details: '수집 항목 및 개인정보 안내',
-      data: 'Google Analytics는 브라우저 식별자, 쿠키, 기기 정보 및 이용 시간을 사용할 수 있습니다. 이메일, 노트, 검색어, 번역 원문 및 선택한 답안 내용은 의도적으로 전송하지 않습니다. 동의를 철회해도 이미 전송된 데이터는 소급 삭제되지 않습니다.',
+      data: '수집 항목에는 방문, 지원되는 환경에서의 앱 설치 이벤트, 설치형 앱 실행, 이용 시간, 학습 활동 및 제출 문항별 정오답 여부가 포함될 수 있습니다. Google Analytics는 기기 정보, 브라우저 식별자 및 쿠키도 사용할 수 있습니다. 이메일, 노트, 검색어, 번역 원문 및 선택한 답안 내용은 의도적으로 전송하지 않습니다. 동의를 철회해도 이미 전송된 데이터는 소급 삭제되지 않습니다.',
       privacy: 'Google 개인정보처리방침',
       accept: '동의하고 계속',
       decline: '통계 제공 없이 시작'
