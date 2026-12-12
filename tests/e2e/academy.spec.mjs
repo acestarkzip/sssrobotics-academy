@@ -450,3 +450,25 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     await ctx.close();
   });
 });
+
+test('Settings secondary information rows and blocked analytics controls', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.evaluate(() => window.toggleSettings());
+  const group = page.locator('.settings-info-group');
+  await expect(group).toBeVisible();
+  const rows = group.locator(':scope > .settings-info-row');
+  await expect(rows).toHaveCount(7);
+  const privacy = group.locator('details').filter({ has: page.locator('#academyAnalyticsTitle') });
+  await expect(privacy).not.toHaveAttribute('open', '');
+  await expect(page.locator('#academyAnalyticsAllow')).not.toBeVisible();
+  await privacy.locator('summary').click();
+  await expect(page.locator('#academyAnalyticsAllow')).toBeVisible();
+  // Local E2E origin must never collect analytics.
+  await expect(page.locator('#academyAnalyticsAllow')).toBeDisabled();
+  await expect(page.locator('#academyAnalyticsDeny')).toBeDisabled();
+  await expect(page.locator('#academyAnalyticsAllow')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#academyAnalyticsDeny')).toHaveAttribute('aria-pressed', 'false');
+  await privacy.locator('summary').click();
+  await expect(page.locator('#academyAnalyticsAllow')).not.toBeVisible();
+});
