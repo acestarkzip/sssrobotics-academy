@@ -11,7 +11,7 @@ assert.equal(rows[6].total,40);
 assert.equal(rows[0].pct,null);
 assert.equal(ctx.productDailyAccuracy([],'invalid').length,0);
 assert.ok(html.includes('examFocusReadiness()+productAccuracyChart(h)'));
-assert.ok(html.includes(`'<div class="focus-home">'+examFocusHome()+examFocusReadiness(true)`));
+assert.ok(html.includes(`'<div class="focus-home">'+homeGuideEntry()+examFocusHome()+homeExamTitle()+examFocusReadiness(true)`));
 assert.ok(html.includes('+productWorkspaceTiles()+'));
 console.log('PASS: actual-record weighted accuracy and product integrations');
 
@@ -55,7 +55,7 @@ assert.equal(ctx.academyCourse().lessons,'content/associate-v2/lessons.json');
 assert.equal(ctx.academyCourse('unknown'),null);
 assert.equal(ctx.academyCourse('__proto__'),null);
 assert.ok(html.includes('readQuestionPack(academyCourse().questions,200)'));
-assert.ok(html.includes('+homeSavedPractice()+homeGuideEntry()'));
+assert.ok(html.includes('+homeSavedPractice()+'));
 
 vm.runInContext(html.slice(html.indexOf('function productResultSummary('),html.indexOf('function renderBankResult(')),ctx);
 const polishQ={answer:'A',options:[{id:'A'},{id:'B'}]};
@@ -91,10 +91,14 @@ const practice=Array.from({length:20},(_,i)=>({id:'Q'+i,domainId:i<10?'D1':'D2'}
 console.log('PASS: readiness evidence thresholds, recent weighted accuracy, unique mixed review');
 
 const homeHtml=html.slice(html.indexOf('async function academyHome()'),html.indexOf('function skipSetup()'));
-assert(homeHtml.includes("'<div class=\"focus-home\">'+examFocusHome()+examFocusReadiness(true)"));
+assert(homeHtml.includes("'<div class=\"focus-home\">'+homeGuideEntry()+examFocusHome()+homeExamTitle()+examFocusReadiness(true)"));
 assert(homeHtml.indexOf('examFocusReadiness(true)')<homeHtml.indexOf('학습 도구'));
 assert(homeHtml.indexOf('학습 도구')<homeHtml.indexOf('homeSavedPractice()'));
-assert(homeHtml.indexOf('homeSavedPractice()')<homeHtml.indexOf('homeGuideEntry()'));
+assert(homeHtml.indexOf('homeGuideEntry()')<homeHtml.indexOf('examFocusHome()'));
+assert(homeHtml.indexOf('examFocusHome()')<homeHtml.indexOf('homeExamTitle()'));
+assert(homeHtml.indexOf('homeExamTitle()')<homeHtml.indexOf('examFocusReadiness(true)'));
+assert.equal((homeHtml.match(/homeGuideEntry\(\)/g)||[]).length,1);
+assert(html.includes('NVIDIA-Certified Associate: OpenUSD Foundations and Workflows <span>(NCA-OFW)</span>'));
 assert(!homeHtml.includes('examFocusSmart()'));assert(!homeHtml.includes('examFocusTrend()'));
 const readinessSource=html.slice(html.indexOf('function examFocusReadiness('),html.indexOf('function examFocusSmart('));
 const readinessMarkup=new Function('examFocusModel','examFocusBars','esc',readinessSource+';return examFocusReadiness')(()=>({weighted:null,covered:0,latest:null}),()=>'<div>FULL DOMAIN BARS</div>',String);
