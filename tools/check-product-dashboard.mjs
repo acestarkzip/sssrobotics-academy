@@ -112,3 +112,14 @@ let groups=group(lessonsForGroup,'all','');assert.equal(groups.length,2);assert.
 groups=group(lessonsForGroup,'todo','Layer');assert.equal(groups.length,1);assert.equal(groups[0].rows[0].i,1);assert.equal(groups[0].total,2);
 assert(ctx.productGuideItems().some(x=>x[0]==='스마트 맞춤 복습'));assert(ctx.productGuideItems().some(x=>x[1].includes('30개 레슨')));
 console.log('PASS: library-first navigation, grouped original indices, filter and guide refresh');
+
+const progressSource=html.slice(html.indexOf('function lessonState(l)'),html.indexOf('function lessonRow(l,i)'));
+const lessonStateFor=s=>new Function('state',progressSource+';return lessonState')(s);
+assert.equal(lessonStateFor({})({id:'a'}),'todo');
+assert.equal(lessonStateFor({readerPosition:{a:{section:'summary'}}})({id:'a'}),'progress');
+assert.equal(lessonStateFor({libraryDone:['a'],readerPosition:{a:{section:'summary'}}})({id:'a'}),'done');
+assert(html.includes('Composition and Scene Assembly'));
+const pageCount=new Function(html.slice(html.indexOf('function cramPageCount('),html.indexOf('function setupCramNavigator('))+';return cramPageCount')();
+assert.equal(pageCount(0),1);assert.equal(pageCount(6),1);assert.equal(pageCount(7),2);assert.equal(pageCount(43),8);
+assert(html.includes('if(i===0)setupCramNavigator(reader)'));assert(html.includes('.flash-definition{min-height:0;overflow:visible;flex:none}'));
+console.log('PASS: study status, official headings, cram pagination and flashcard layout guards');
