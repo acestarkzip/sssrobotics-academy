@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
 const code=fs.readFileSync('pwa.js','utf8'),sw=fs.readFileSync('sw.js','utf8'),html=fs.readFileSync('index.html','utf8');
-function context(ua,platform,touch,standalone=false){const nodes={},handlers={},storage={};const win={addEventListener:(n,f)=>handlers[n]=f,matchMedia:()=>({matches:standalone,addEventListener(){}})};const ctx={window:win,navigator:{userAgent:ua,platform,maxTouchPoints:touch},document:{getElementById:id=>nodes[id]??null},localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},location:{protocol:'file:'}};vm.runInNewContext(code,ctx);return {api:win.AcademyPWA,nodes,handlers,storage}}
+function context(ua,platform,touch,standalone=false){const nodes={},handlers={},storage={};const win={location:{href:'https://academy.sssrobotics.com/'},addEventListener:(n,f)=>handlers[n]=f,matchMedia:()=>({matches:standalone,addEventListener(){}})};const ctx={window:win,navigator:{userAgent:ua,platform,maxTouchPoints:touch},document:{getElementById:id=>nodes[id]??null},localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},location:{protocol:'file:'}};vm.runInNewContext(code,ctx);return {api:win.AcademyPWA,nodes,handlers,storage,win}}
 for(const [ua,p,t,pattern] of [['iPhone','iPhone',5,/Safari에서 공유/],['Macintosh','MacIntel',5,/Safari에서 공유/],['Android','Linux',5,/Chrome의/],['Windows','Win32',0,/Chrome·Edge/]]){const {api}=context(ua,p,t);assert.match(api.homeCard(),pattern);assert.match(api.installPage(),/academy-qr.svg/)}
 assert.equal(context('iPhone','iPhone',5,true).api.homeCard(),'');
 const {api,handlers,storage}=context('Android','Linux',5);await api.init();let prevented=false,prompted=false;handlers.beforeinstallprompt({preventDefault(){prevented=true},prompt:async()=>{prompted=true},userChoice:Promise.resolve({outcome:'accepted'})});assert(prevented);assert.match(api.homeCard(),/앱 설치하기/);await api.install();assert(prompted);handlers.appinstalled();assert.equal(api.homeCard(),'');api.dismiss();assert.equal(storage['sss-academy-install-dismiss-v1'],'1');
@@ -33,3 +33,21 @@ await compact.api.init();assert.match(compact.api.installPage(),/id="pwaNativeCa
 compact.handlers.beforeinstallprompt({preventDefault(){},prompt:async()=>{},userChoice:Promise.resolve({outcome:'accepted'})});assert.equal(compact.nodes.pwaNativeCard.hidden,false);assert.equal(compact.nodes.pwaPageInstall.hidden,false);
 assert.match(context('Windows','Win32',0).api.installPage(),/pwa-qr-desktop/);
 assert.match(html,/\.pwa-action-card\[hidden\]/);console.log('PASS: in-app handoff guidance, no duplicate visible instructions, conditional native card and desktop QR preservation');
+
+for(const [ua,platform,touch,external,android] of [
+ ['Android KAKAOTALK','Linux',5,true,true],['Android; wv)','Linux',5,true,true],
+ ['iPhone KAKAOTALK','iPhone',5,true,false],['Android Chrome','Linux',5,false,true],
+ ['iPhone Safari','iPhone',5,false,false],['Macintosh','MacIntel',5,false,false]
+]){
+ const c=context(ua,platform,touch);const home=c.api.homeCard(),page=c.api.installPage();
+ assert.equal((home.match(/id="pwaHomeInstall"/g)||[]).length,1);
+ assert.equal((home.match(/onclick="AcademyPWA.openExternal\(\)"/g)||[]).length,0);
+ assert.equal((page.match(/onclick="AcademyPWA.openExternal\(\)"/g)||[]).length,external&&android?1:0);
+ Object.assign(c.nodes,{pwaQuickGuide:{hidden:true},pwaQuickGuideText:{textContent:''},pwaHomeHint:{hidden:false,textContent:''}});
+ await c.api.startInstall();
+ assert.equal(c.nodes.pwaHomeHint.hidden,true);assert.equal(c.nodes.pwaQuickGuide.hidden,false);
+ c.api.refresh();assert.equal(c.nodes.pwaHomeHint.hidden,true);
+ if(external&&android)assert.match(c.win.location.href,/^intent:\/\/academy\.sssrobotics\.com\//);
+ c.api.closeGuide();assert.equal(c.nodes.pwaHomeHint.hidden,false);assert.equal(c.nodes.pwaQuickGuide.hidden,true);
+}
+console.log('PASS: single home installation CTA, one visible instruction, KakaoTalk Android/iOS, Android WebView, Chrome, Safari and iPad-style UA');
