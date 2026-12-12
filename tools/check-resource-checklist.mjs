@@ -19,3 +19,10 @@ let input={dataset:{checkKey:'0:Stage'},checked:true};ctx.toggleResourceCheck(in
 assert.equal(input.checked,false);
 assert.ok(!state.resourceChecks.includes('0:Stage'));
 console.log('PASS: resource checklist rendering, persistence and rollback');
+
+const plan=html.slice(html.indexOf('function studyPlanCards('),html.indexOf('function showStudyPlan('));
+const resource=html.slice(html.indexOf('async function openResource(i,'),html.indexOf('async function openResource(i,')+5000);
+assert.ok(plan.includes('resourceMarkup(md,true,1)'));
+assert.ok(!plan.includes('resourceMarkup(md,true,i)'));
+assert.ok(resource.includes('resourceMarkup(md,true,i)'));
+console.log('PASS: resource entry-point document IDs');
