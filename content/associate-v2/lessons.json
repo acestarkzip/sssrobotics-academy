@@ -165,7 +165,7 @@
       "prerequisiteLessonIds": [
         "L-D1-01"
       ],
-      "summaryEn": "Attributes hold typed values (which can vary over time). Relationships hold paths that target other prims or properties, such as a material binding or the bodies of a physics joint.\n\nApplied reasoning: For a robot joint, mass is a typed attribute and body0/body1 are relationships to the connected bodies. Relationships participate in namespace mapping; ordinary strings do not carry the same targeting semantics.",
+      "summaryEn": "Attributes hold typed values (which can vary over time). Relationships hold paths that target other prims or properties, such as a material binding or the bodies of a physics joint.\n\nApplied reasoning: For a robot body, mass is a typed attribute; on a joint, body0/body1 are relationships to the connected bodies. Relationships participate in namespace mapping; ordinary strings do not carry the same targeting semantics.",
       "keyPointsEn": [
         "Attributes have a value type (double, float3, token, asset, string, arrays...) and may have a default and time samples.",
         "Relationships store target paths; they are not time-sampled.",
@@ -814,7 +814,7 @@
       "prerequisiteLessonIds": [
         "L-D1-06"
       ],
-      "summaryEn": "Metadata describes layers, prims and properties (for example defaultPrim, upAxis, metersPerUnit, kind, documentation, customData). Metadata is not time-sampled, and some fields affect composition or interpretation. Use agreed keys in customData for project annotations, and use time-sampled attributes for values that change over time.\n\nApplied reasoning: The stage metadata metersPerUnit and upAxis records interpretation conventions, not an automatic conversion operation. Use time-sampled attributes for changing sensor values and documented customData for project annotations.",
+      "summaryEn": "Metadata describes layers, prims and properties (for example defaultPrim, upAxis, metersPerUnit, kind, documentation, customData). Metadata is not time-sampled, and some fields affect composition or interpretation. Use agreed keys in customData for project annotations, and use time-sampled attributes for values that change over time.\n\nApplied reasoning: The stage metadata fields metersPerUnit and upAxis record interpretation conventions, not an automatic conversion operation. Use time-sampled attributes for changing sensor values and documented customData for project annotations.",
       "keyPointsEn": [
         "Layer metadata: defaultPrim, upAxis, metersPerUnit, timeCodesPerSecond, startTimeCode, endTimeCode, subLayers.",
         "Prim metadata: kind, specifier, active, instanceable, apiSchemas, variant selections, customData, assetInfo.",
