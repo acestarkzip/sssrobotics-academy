@@ -4,6 +4,7 @@ import vm from 'node:vm';
 const html=readFileSync('index.html','utf8');
 const state={resourceChecks:['0:Stage']};
 const ctx=vm.createContext({state,esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),resourceDocs:[],save:()=>true,app:{querySelectorAll:()=>[]},notifyAcademy:()=>{}});
+vm.runInContext(html.slice(html.indexOf('function cleanResourceChecks('),html.indexOf('function cleanStudyExtras(')),ctx);
 vm.runInContext(html.slice(html.indexOf('function resourceCheckKey('),html.indexOf("let planMarkdown=")),ctx);
 let output=ctx.resourceMarkup('- [ ] Stage\n- [ ] Layer\n- ordinary',true,0);
 assert.equal((output.match(/type="checkbox"/g)||[]).length,2);
