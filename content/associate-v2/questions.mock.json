@@ -552,40 +552,40 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A Sphere prim is defined but its radius is never authored. What do GetRadiusAttr().Get() and HasAuthoredValue() return?",
-      "stemKo": "Sphere 프림을 정의했지만 radius는 한 번도 작성하지 않았습니다. GetRadiusAttr().Get()과 HasAuthoredValue()는 각각 무엇을 돌려줍니까?",
+      "stem": "A typed prim's schema defines a fallback value of 1.0 for an attribute. No layer authors or blocks a value for that attribute, and no other value source applies. A reviewer reads 1.0 in the composed stage. What does this establish?",
+      "stemKo": "타입 프림의 스키마는 한 어트리뷰트의 폴백 값을 1.0으로 정의합니다. 어떤 레이어도 그 값을 작성하거나 차단하지 않았고 다른 값 소스도 없습니다. 검토자가 합성 스테이지에서 1.0을 읽었습니다. 무엇을 알 수 있습니까?",
       "options": [
         {
           "id": "A",
-          "text": "None and False, because nothing has been authored yet",
-          "textKo": "아직 아무것도 작성하지 않았으므로 None과 False",
+          "text": "The attribute has no resolved value because no layer authored one",
+          "textKo": "어떤 레이어도 값을 작성하지 않았으므로 해소된 값이 없다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 작성 안 함 = 값 없음] 스키마가 정의한 어트리뷰트는 작성하지 않아도 스키마의 폴백 값을 돌려줍니다."
+          "explanationKo": "[오답] 스키마 폴백이 적용될 수 있으므로 작성값이 없어도 해소된 값이 존재합니다."
         },
         {
           "id": "B",
-          "text": "1.0 and True, because Define authors the default radius",
-          "textKo": "Define이 기본 반지름을 작성하므로 1.0과 True",
+          "text": "Defining the prim must have written 1.0 into its source layer",
+          "textKo": "프림을 정의하면서 반드시 원본 레이어에 1.0을 작성했다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 폴백 = 작성된 값] Define은 반지름을 작성하지 않습니다. 값은 스키마의 폴백에서 오므로 HasAuthoredValue는 False입니다."
+          "explanationKo": "[오답] 스키마 폴백은 레이어에 작성된 오피니언과 구별됩니다."
         },
         {
           "id": "C",
-          "text": "0.0 and False, because numeric attributes start at zero",
-          "textKo": "숫자 어트리뷰트는 0에서 시작하므로 0.0과 False",
+          "text": "The stage automatically authors 1.0 when the reviewer reads it",
+          "textKo": "검토자가 값을 읽으면 스테이지가 자동으로 1.0을 작성한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 숫자 기본은 0] 폴백 값은 스키마마다 정해져 있습니다. Sphere의 radius 폴백은 1.0입니다."
+          "explanationKo": "[오답] 값의 읽기 및 해소 자체는 레이어에 값을 작성하는 작업이 아닙니다."
         },
         {
           "id": "D",
-          "text": "1.0 and False: the schema fallback, with no authored opinion",
-          "textKo": "1.0과 False: 스키마 폴백이며 작성된 값은 없다",
+          "text": "The resolved value comes from the schema fallback, not an authored value",
+          "textKo": "해소된 값은 작성값이 아니라 스키마 폴백에서 온다",
           "correct": true,
-          "explanationKo": "[정답] Sphere 스키마는 radius의 폴백을 1.0으로 정합니다. 작성된 오피니언이 없으므로 HasAuthoredValue()는 False입니다."
+          "explanationKo": "[정답] 스키마에 폴백이 있고 작성값이나 다른 값 소스가 없으므로 1.0은 폴백입니다."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 작성하지 않은 스키마 어트리뷰트는 폴백 값(1.0)을 돌려주고, 작성 여부는 False입니다.\n\n왜 그런가요?\n스키마는 프로퍼티와 그 폴백 값까지 정의하는 설계도입니다. 그래서 값을 쓰지 않아도 Get()은 폴백을 주고, 실제로 어떤 레이어에 적혔는지는 HasAuthoredValue()로 따로 확인합니다.\n\n기억 팁: 폴백은 '읽을 때만' 생긴다. 파일에는 없다.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 본문 1~2번째 문단",
+      "explanationKo": "정답: D. 해소된 값은 작성값이 아니라 스키마 폴백에서 온다\n\n왜 그런가요?\n스키마에 폴백이 있고 작성값이나 다른 값 소스가 없으므로 1.0은 폴백입니다.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 · 복습 키워드: 작성값과 스키마 폴백",
       "sourceIds": [
         "R05",
         "R32"
@@ -593,15 +593,15 @@
       "tags": [
         "mock",
         "mock-set:M1",
-        "skill:이해"
+        "skill:적용"
       ],
       "review": {
-        "status": "code-verified",
+        "status": "doc-verified",
         "methods": [
-          "usd-core-26.11-execution",
-          "official-docs"
+          "official-docs",
+          "study-guide-task"
         ],
-        "reviewedOn": "2026-12-11"
+        "reviewedOn": "2026-12-12"
       }
     },
     {
