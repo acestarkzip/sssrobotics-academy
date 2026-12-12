@@ -177,7 +177,7 @@
   function previewNotice() { openNotice(true); }
   function openNotice(preview) {
     if (document.getElementById('academyAnalyticsNotice') || !document.getElementById('app') || document.querySelector('dialog[open]')) return;
-    noticeLanguage = 'en';
+    noticeLanguage = /^ko(?:-|$)/i.test(navigator.language || navigator.languages?.[0] || '') ? 'ko' : 'en';
     const dialog = document.createElement('dialog');
     dialog.dataset.preview = String(preview);
     dialog.id = 'academyAnalyticsNotice';

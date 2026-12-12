@@ -510,3 +510,19 @@ test('Consent preview opens even without analytics eligibility and never changes
   await expect(preview).toHaveCount(0);
   expect(await page.evaluate(() => localStorage.getItem('sss-academy-analytics-consent-v1'))).toBe(before);
 });
+
+for (const [locale, title, lang] of [['ko-KR','시작하기 전에','ko'],['en-US','Before you start','en'],['ja-JP','Before you start','en']]) {
+  test.describe('Consent locale '+locale, () => {
+    test.use({ locale });
+    test('defaults to browser language without changing consent', async ({ page }) => {
+      await page.goto('/');
+      await page.evaluate(() => window.toggleSettings());
+      await page.locator('.settings-info-group details').filter({has:page.locator('#academyAnalyticsTitle')}).locator('summary').click();
+      await page.getByRole('button', {name:'동의 안내 미리보기'}).click();
+      const dialog=page.locator('#academyAnalyticsNotice');
+      await expect(dialog.locator('h2')).toHaveText(title);
+      await expect(dialog).toHaveAttribute('lang',lang);
+      await expect(dialog.locator('[data-notice-lang="'+lang+'"]')).toHaveAttribute('aria-pressed','true');
+    });
+  });
+}
