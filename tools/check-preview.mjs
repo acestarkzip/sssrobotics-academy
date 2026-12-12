@@ -257,9 +257,29 @@ console.log('PASS: topic context for 850 questions, 30 objectives, language mode
 
 // Early next after answer explanation; keep original bottom navigation and timed exam unchanged.
 {
-const next=new Function(extract('function feedbackNextButton(','function bankScreen()')+'return feedbackNextButton')();
-const m={qs:[{},{}],pos:0,answers:{0:'A'},timed:false};assert(next(m).includes('onclick="jumpBank(1)"'));assert(next(m).includes('다음 문제'));assert.equal(next({...m,answers:{}}),'');assert.equal(next({...m,timed:true}),'');assert.equal(next(null),'');assert(next({...m,pos:1,answers:{0:'A',1:'B'}}).includes('onclick="submitBank()"'));
-const screen=extract('function bankScreen()','function pendingIndex(');assert(screen.includes("esc(stableQuestionExplanation(q))+'</p>'+feedbackNextButton(m)+relatedLessonButton(q)+m.orders[i].map"));assert(screen.includes('onclick="jumpBank('+"'"+'+(i-1)'));assert(screen.includes('onclick="jumpBank('+"'"+'+(i+1)'));assert(screen.includes('onclick="submitBank()"'));console.log('PASS: early next after feedback, last-question confirmation, original bottom navigation, no timed/unanswered button');
+const screen=extract('function bankScreen()','function pendingIndex(');
+assert.equal((screen.match(/class="quiz-actionbar"/g)||[]).length,1);
+assert.equal((screen.match(/aria-label="이전 문항"/g)||[]).length,1);
+assert(!screen.includes('>이전</button>')&&!screen.includes('>다음</button>')&&!screen.includes('feedbackNextButton'));
+assert(screen.includes("i===m.qs.length-1?'submitBank()':'jumpBank("));
+assert(screen.includes('onclick="submitBank()"')&&screen.includes('question-navigator'));
+assert(screen.includes('!m.timed&&m.answers[i]!==undefined?')&&screen.includes('questionExplanationMarkup(q,lang)')&&screen.includes('optionExplanationMarkup(o,lang)'));
+const explanations=new Function('esc',extract('function stableQuestionExplanation(','function libraryLesson(')+';return {questionExplanationMarkup,optionExplanationMarkup}')(esc);
+const example={answer:'B',explanationKo:'정답: B. 예시',explanationEn:'A < B'};
+assert(explanations.questionExplanationMarkup(example,'both').includes('A &lt; B'));
+assert(explanations.questionExplanationMarkup(example,'both').includes('정답: 예시'));
+assert(!explanations.questionExplanationMarkup(example,'en').includes('예시'));
+assert(!explanations.questionExplanationMarkup(example,'ko').includes('A &lt; B'));
+assert(explanations.questionExplanationMarkup({answer:'A',explanationKo:'미번역'},'en').includes('English explanation not yet available.'));
+assert(explanations.optionExplanationMarkup({explanationEn:'Wrong because ...',explanationKo:'오답'},'en').includes('Wrong because'));
+for(const [a,b] of [['function renderBankResult(','function filterResults('],['function renderBankWrong(','function retryBank(']]){const v=extract(a,b);assert(v.includes('questionExplanationMarkup(q,languageMode())')&&v.includes('optionExplanationMarkup(o,languageMode())'));}
+const packs=['questions.json','questions.extra.json','questions.mock.json','questions.mock.expansion.json'].map(f=>JSON.parse(fs.readFileSync('content/associate-v2/'+f,'utf8')).questions);
+const legacyIds=new Set(packs[2].map(q=>q.id)),active=[...packs[0],...packs[1],...packs[2],...packs[3].filter(q=>!legacyIds.has(q.id))];
+assert.equal(active.length,850);const translated=active.filter(q=>q.explanationEn);assert(translated.length>=84);
+for(const q of translated){assert(q.explanationEn.length>30&&q.options.every(o=>typeof o.explanationEn==='string'&&o.explanationEn.length>15),q.id);}
+assert.equal(translated.filter(q=>q.id.startsWith('QM-01-')).length,55);
+assert(translated.some(q=>q.id==='Q-D3-022'));
+console.log('PASS: single fixed quiz navigation, timed feedback guard, language-specific feedback, explicit fallback, and English explanation coverage');
 }
 
 // Lesson reader title order: default bilingual and English have English heading; Korean unchanged.
