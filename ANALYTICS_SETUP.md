@@ -40,7 +40,7 @@ SPA: https://developers.google.com/analytics/devguides/collection/ga4/single-pag
 - translation_opened / vocabulary_saved: 기능 사용 여부만
 - pwa_install_detected / pwa_standalone_launch: 각각 별도 이벤트
 
-GA4 관리자에서 이벤트 범위 맞춤 측정기준 lesson_id, question_id, study_mode, language를 등록한다. 맞춤 측정항목 correct, question_count, correct_count, answered_count를 정수로 등록하면 탐색에서 정답률을 계산할 수 있다. 검색어, 계정 ID, 이메일, 노트, 단어장 내용, 번역 원문, 선택한 보기 내용은 이벤트에 포함하지 않는다. 정오답 여부는 동의 안내에 포함한다. 최초 학습 메뉴 또는 레슨 진입 시 작은 선택 안내를 표시한다. 홈·설치 화면·시험 진행 중에는 표시하지 않는다. 동의 전에는 수집하지 않으므로 학습 전 방문 또는 설치는 누락될 수 있다. 미동의 또는 무응답 상태에서도 모든 학습 기능을 정상 이용할 수 있다. 선택한 사용자는 다시 묻지 않는다. 설정에서 철회 가능하다. GA4의 자동 수집 및 쿠키 사용은 실제 계정에서 검증한다.
+GA4 관리자에서 이벤트 범위 맞춤 측정기준 lesson_id, question_id, study_mode, language를 등록한다. 맞춤 측정항목 correct, question_count, correct_count, answered_count를 정수로 등록하면 탐색에서 정답률을 계산할 수 있다. 검색어, 계정 ID, 이메일, 노트, 단어장 내용, 번역 원문, 선택한 보기 내용은 이벤트에 포함하지 않는다. 정오답 여부는 동의 안내에 포함한다. 최초 접속 시 하단 내비게이션 위에 비차단형 선택 배너를 표시한다. 설정 화면에서는 기존 설정 컨트롤을 사용하고 시험 진행 중에는 표시하지 않는다. 동의 전에는 수집하지 않으므로 미동의 방문 또는 설치는 누락될 수 있다. 미동의 또는 무응답 상태에서도 모든 학습 기능을 정상 이용할 수 있다. 선택한 사용자는 다시 묻지 않는다. 설정에서 철회 가능하다. GA4의 자동 수집 및 쿠키 사용은 실제 계정에서 검증한다.
 
 ## 검증
 문법 검사: analytics JS 및 index.html 인라인 JS.
