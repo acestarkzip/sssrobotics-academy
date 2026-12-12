@@ -1,4 +1,4 @@
-# 연습 문제 확장분(700) 미리보기 (598문항)
+# 연습 문제 확장분(700) 미리보기 (700문항)
 
 > 자동 생성 문서입니다(`build_practice_700.py`). 직접 수정하지 마세요.
 
@@ -15716,7 +15716,7 @@ Measurements show: opening takes 4 minutes mostly loading unseen robots; memory 
 
 </details>
 
-## D4 (63문항)
+## D4 (165문항)
 
 ### Q-D4-070 · 4.1 · Beginner · 이해 · doc-verified
 
@@ -17503,6 +17503,2966 @@ Two images differ. Facts: same delegate and version; same samples; same color sp
 기억 팁: 같은 건 두고 다른 것만.  
   
 다시 볼 곳: 레슨 「시각화 전략」 2단계 '색 관리, 카메라, 조명', 3단계 '씬 상태'
+
+</details>
+
+### Q-D4-133 · 4.4 · Beginner · 이해 · doc-verified
+
+A vendor's website says only 'Supports USD'. Why is that not enough to plan with?
+
+> 벤더 웹사이트에 'USD 지원'이라고만 적혀 있습니다. 왜 이것만으로는 계획을 세울 수 없습니까?
+
+- **A.** USD support is always complete / USD 지원은 항상 완전하다
+  - [오답 · 함정: 과신] 지원 범위는 툴마다 다릅니다. 정답의 근거: 'USD 지원'은 점검표로 바꿔 확인합니다.
+- **B.** Too vague; check item by item / 너무 모호해 항목별 확인 필요 ✅
+  - [정답] 'USD 지원'은 너무 모호하므로 데이터 방향, 컴포지션 보존, 지오메트리, 재질, 애니메이션, 물리, 커스텀 데이터, 버전별로 확인합니다.
+- **C.** Websites can't mention USD / 웹사이트는 USD를 언급할 수 없다
+  - [오답 · 함정: 무관] 근거 없는 주장입니다. 정답의 근거: 'USD 지원'은 점검표로 바꿔 확인합니다.
+- **D.** Only the price matters here / 가격만 중요하다
+  - [오답 · 함정: 논점 이탈] 기능별 확인이 필요합니다. 정답의 근거: 'USD 지원'은 점검표로 바꿔 확인합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 'USD 지원'은 점검표로 바꿔 확인합니다.  
+  
+왜 그런가요?  
+'USD 지원'은 너무 모호하므로 데이터 방향, 컴포지션 보존, 지오메트리, 재질, 애니메이션, 물리, 커스텀 데이터, 버전별로 확인합니다.  
+  
+기억 팁: 시동 말고 점검표.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-134 · 4.4 · Beginner · 기억 · doc-verified
+
+What does 'round trip' mean when evaluating a tool?
+
+> 툴을 평가할 때 'round trip'은 무슨 뜻입니까?
+
+- **A.** Rendering a turntable animation / 턴테이블 애니메이션 렌더링
+  - [오답 · 함정: 렌더] 렌더링과 관계없습니다. 정답의 근거: round trip = 왕복 시 데이터 유지입니다.
+- **B.** Sending files to a client by mail / 고객에게 파일을 메일로 보내기
+  - [오답 · 함정: 일상 의미] 출장이나 발송이 아닙니다. 정답의 근거: round trip = 왕복 시 데이터 유지입니다.
+- **C.** Export then re-import keeps data / 왕복해도 데이터 유지 ✅
+  - [정답] round trip은 내보냈다가 다시 가져와도 데이터가 유지되는 것(왕복)입니다.
+- **D.** Opening a file twice in one day / 하루에 파일을 두 번 열기
+  - [오답 · 함정: 횟수] 여는 횟수가 아닙니다. 정답의 근거: round trip = 왕복 시 데이터 유지입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. round trip = 왕복 시 데이터 유지입니다.  
+  
+왜 그런가요?  
+round trip은 내보냈다가 다시 가져와도 데이터가 유지됨(왕복)입니다. 가져오기(import)만 되는가, 내보내기(export)도 되는가, 왕복(round trip) 시 무엇이 남는가를 확인합니다.  
+  
+기억 팁: 갔다 와도 그대로.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 1단계 '데이터 방향', 시험 영어
+
+</details>
+
+### Q-D4-135 · 4.4 · Beginner · 기억 · doc-verified
+
+Which call bakes all arcs into one layer, keeping only the selected variant's contents?
+
+> 모든 아크를 풀어 한 레이어로 굽고, 선택된 배리언트 내용만 남기는 호출은 무엇입니까?
+
+- **A.** Stage.Flatten() ✅
+  - [정답] Stage.Flatten()은 모든 아크를 풀어 합성 결과를 한 레이어로 굽고, 지금 선택된 배리언트의 내용만 남깁니다.
+- **B.** FlattenLayerStack()
+  - [오답 · 함정: 레이어 스택만] 서브레이어만 합치고 다른 아크는 유지합니다. 정답의 근거: 아크 전부 굽기 = Stage.Flatten()입니다.
+- **C.** Stage.Reload()
+  - [오답 · 함정: 다시 읽기] 파일을 다시 읽을 뿐입니다. 정답의 근거: 아크 전부 굽기 = Stage.Flatten()입니다.
+- **D.** Layer.Export()
+  - [오답 · 함정: 레이어 저장] 레이어 하나를 저장할 뿐 합성 결과를 굽지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 아크 전부 굽기 = Stage.Flatten()입니다.  
+  
+왜 그런가요?  
+Stage.Flatten()은 모든 아크를 풀어 합성 결과를 한 레이어로 굽습니다. 레퍼런스와 배리언트 세트가 사라지고 지금 선택된 배리언트의 내용만 남습니다.  
+  
+기억 팁: 통째로 굽기.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 5단계 '두 가지 평탄화'
+
+</details>
+
+### Q-D4-136 · 4.4 · Beginner · 기억 · doc-verified
+
+Which call merges only the sublayers, leaving references and variant sets intact?
+
+> 서브레이어만 합치고 레퍼런스와 배리언트 세트는 그대로 두는 호출은 무엇입니까?
+
+- **A.** UsdUtils.FlattenLayerStack() ✅
+  - [정답] UsdUtils.FlattenLayerStack()은 서브레이어(레이어 스택)만 한 레이어로 합치고 레퍼런스·페이로드·배리언트 세트는 그대로 둡니다.
+- **B.** Usd.Stage.Flatten()
+  - [오답 · 함정: 전체 평탄화] 모든 아크를 풀어 배리언트 세트가 사라집니다. 정답의 근거: 서브레이어만 = FlattenLayerStack()입니다.
+- **C.** Sdf.Layer.TransferContent()
+  - [오답 · 함정: 복사] 다른 레이어 내용을 그대로 복사할 뿐 레이어 스택을 합치지 않습니다.
+- **D.** Usd.Stage.ExportToString()
+  - [오답 · 함정: 텍스트 출력] 합성 결과를 평탄화한 텍스트로 내보내며 배리언트 세트를 남기지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 서브레이어만 = FlattenLayerStack()입니다.  
+  
+왜 그런가요?  
+UsdUtils.FlattenLayerStack()은 서브레이어(레이어 스택)만 한 레이어로 합치고, 레퍼런스·페이로드·배리언트 세트 같은 다른 아크는 그대로 둡니다.  
+  
+기억 팁: 층만 합치고 연결은 둔다.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 5단계 '두 가지 평탄화'
+
+</details>
+
+### Q-D4-137 · 4.4 · Beginner · 이해 · doc-verified
+
+In the used-car analogy, what does 'it starts fine' correspond to for a USD tool?
+
+> 중고차 비유에서 '시동이 잘 걸린다'는 USD 툴의 무엇에 해당합니까?
+
+- **A.** The file opened once / 파일이 한 번 열렸다 ✅
+  - [정답] 파일을 한 번 열어 화면에 보였다는 것은 관찰 하나일 뿐입니다. 항목별 점검표가 필요합니다.
+- **B.** A passed acceptance plan / 통과한 수용 계획
+  - [오답 · 함정: 반대] 수용 계획 통과는 항목별 점검을 마친 것입니다. 정답의 근거: 한 번 열림 = 관찰 하나입니다.
+- **C.** A verified round trip / 검증을 마친 왕복 결과
+  - [오답 · 함정: 반대] 왕복 검증은 별도 항목입니다. 정답의 근거: 한 번 열림 = 관찰 하나입니다.
+- **D.** Physics data preserved / 물리 데이터 보존
+  - [오답 · 함정: 반대] 그것은 항목별 확인 결과입니다. 정답의 근거: 한 번 열림 = 관찰 하나입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 한 번 열림 = 관찰 하나입니다.  
+  
+왜 그런가요?  
+중고차를 살 때 '시동 걸려요'만 듣고 사지 않습니다. 파일을 한 번 열어 화면에 보였다는 것은 '관찰 하나'일 뿐입니다.  
+  
+기억 팁: 시동 ≠ 차 상태 전부.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 6단계 '열린다 ≠ 호환된다', 쉬운 비유: 중고차 점검표
+
+</details>
+
+### Q-D4-138 · 4.4 · Beginner · 기억 · doc-verified
+
+What are 'acceptance criteria' in a compatibility plan?
+
+> 호환성 계획에서 'acceptance criteria'는 무엇입니까?
+
+- **A.** The installer's system needs / 설치 프로그램 요구 사양
+  - [오답 · 함정: 사양] 설치 사양이 아닙니다. 정답의 근거: acceptance criteria = 통과 기준입니다.
+- **B.** The tool's license agreement / 툴의 라이선스 동의서
+  - [오답 · 함정: 법률] 라이선스 문서가 아닙니다. 정답의 근거: acceptance criteria = 통과 기준입니다.
+- **C.** A list of the vendor's clients / 벤더의 고객 목록
+  - [오답 · 함정: 영업] 영업 자료가 아닙니다. 정답의 근거: acceptance criteria = 통과 기준입니다.
+- **D.** Pass conditions for each test / 각 시험의 통과 기준 ✅
+  - [정답] acceptance criteria는 수용(통과) 기준입니다. 항목별 테스트 케이스를 통과 기준과 함께 확인합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. acceptance criteria = 통과 기준입니다.  
+  
+왜 그런가요?  
+acceptance criteria는 수용(통과) 기준입니다. 위 항목별 테스트 케이스를 만들어 통과 기준과 함께 확인해야 호환성을 말할 수 있습니다.  
+  
+기억 팁: 합격선.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 시험 영어
+
+</details>
+
+### Q-D4-139 · 4.4 · Beginner · 기억 · doc-verified
+
+Under 'materials' in a compatibility checklist, what should be checked?
+
+> 호환성 점검표의 '재질' 항목에서는 무엇을 확인해야 합니까?
+
+- **A.** Rigid bodies and joints / 리지드 바디와 조인트
+  - [오답 · 함정: 물리] 그것은 물리 항목입니다. 정답의 근거: 재질 = 어떤 셰이딩을 이해하는지입니다.
+- **B.** Only the mesh polygon count / 메시 폴리곤 수만
+  - [오답 · 함정: 지오메트리] 그것은 지오메트리 항목입니다. 정답의 근거: 재질 = 어떤 셰이딩을 이해하는지입니다.
+- **C.** Which shading it understands / 이해하는 셰이딩 ✅
+  - [정답] 재질은 UsdPreviewSurface, MDL 등 어떤 셰이딩을 이해하는가를 확인합니다.
+- **D.** Time samples and skeletons / 타임 샘플과 스켈레톤
+  - [오답 · 함정: 애니메이션] 그것은 애니메이션 항목입니다. 정답의 근거: 재질 = 어떤 셰이딩을 이해하는지입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 재질 = 어떤 셰이딩을 이해하는지입니다.  
+  
+왜 그런가요?  
+지오메트리(메시, 노멀, UV, 서브디비전), 재질(UsdPreviewSurface, MDL 등 어떤 셰이딩을 이해하는가), 애니메이션(타임 샘플, 스켈레톤), 물리(UsdPhysics 리지드 바디, 조인트)를 각각 확인합니다.  
+  
+기억 팁: 재질 = 셰이딩 언어.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 3단계 '지오메트리, 재질, 애니메이션, 물리'
+
+</details>
+
+### Q-D4-140 · 4.4 · Beginner · 기억 · doc-verified
+
+What does 'flatten' mean in tool documentation?
+
+> 툴 문서에서 'flatten'은 무슨 뜻입니까?
+
+- **A.** Remove every texture file / 모든 텍스처 파일 삭제
+  - [오답 · 함정: 삭제] 텍스처 삭제가 아닙니다. 정답의 근거: flatten = 하나의 레이어로 굽기입니다.
+- **B.** Make all geometry planar / 모든 형상을 평면으로
+  - [오답 · 함정: 직역] 형상을 납작하게 만드는 것이 아닙니다. 정답의 근거: flatten = 하나의 레이어로 굽기입니다.
+- **C.** Bake layers, arcs into one / 하나로 굽기 ✅
+  - [정답] flatten은 평탄화, 즉 여러 레이어·아크를 한 레이어로 굽는 것입니다.
+- **D.** Lower the image contrast / 이미지 대비 낮추기
+  - [오답 · 함정: 이미지] 이미지 처리와 관계없습니다. 정답의 근거: flatten = 하나의 레이어로 굽기입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. flatten = 하나의 레이어로 굽기입니다.  
+  
+왜 그런가요?  
+flatten은 평탄화(여러 레이어·아크를 한 레이어로 굽기)입니다. 서브레이어/레퍼런스/배리언트 구조를 유지하는가, 하나로 평탄화(flatten)하는가를 확인합니다.  
+  
+기억 팁: 여러 장을 한 장으로.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 2단계 '컴포지션 보존', 시험 영어
+
+</details>
+
+### Q-D4-141 · 4.4 · Intermediate · 분석 · doc-verified
+
+A DCC reads USD well but saves only to its own format and FBX. How should the pipeline plan treat it?
+
+> 어떤 DCC가 USD를 잘 읽지만 자체 포맷과 FBX로만 저장합니다. 파이프라인 계획에서 어떻게 다뤄야 합니까?
+
+- **A.** Import only; no export/round trip / 가져오기 전용, 내보내기·왕복 없음 ✅
+  - [정답] USD를 잘 읽지만 자기 포맷과 FBX로만 저장한다면 가져오기만 지원하는 것이므로, USD 내보내기와 왕복은 없다고 보고 계획합니다.
+- **B.** Full USD support in both ways / 양방향 완전한 USD 지원
+  - [오답 · 함정: 과신] 내보내기를 지원하지 않습니다. 정답의 근거: import ≠ export/왕복입니다.
+- **C.** Export only; it can't read USD / 내보내기 전용, USD를 못 읽음
+  - [오답 · 함정: 반대] 읽기는 됩니다. 정답의 근거: import ≠ export/왕복입니다.
+- **D.** Round trip works through FBX / FBX를 거쳐 왕복이 된다
+  - [오답 · 함정: 우회 과신] FBX 경유는 USD 왕복이 아닙니다. 정답의 근거: import ≠ export/왕복입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. import ≠ export/왕복입니다.  
+  
+왜 그런가요?  
+USD를 잘 읽지만 자기 포맷과 FBX로만 저장한다면 가져오기만 지원하는 것이므로, USD 내보내기와 왕복은 없다고 보고 계획합니다.  
+  
+기억 팁: 읽기만 되는 사전.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 1단계 '데이터 방향'
+
+</details>
+
+### Q-D4-142 · 4.4 · Intermediate · 적용 · doc-verified
+
+Downstream teams must keep switching a robot's gripper variant. Which flattening option is acceptable before handoff?
+
+> 하위 팀이 로봇 그리퍼 배리언트를 계속 바꿔야 합니다. 핸드오프 전에 허용되는 평탄화 방식은 무엇입니까?
+
+- **A.** Export to an OBJ file / OBJ 메시 파일 형식으로 내보내기
+  - [오답 · 함정: 포맷 변환] 배리언트 구조가 남지 않습니다. 정답의 근거: 배리언트를 지키려면 FlattenLayerStack입니다.
+- **B.** Stage.Flatten()
+  - [오답 · 함정: 전체 평탄화] 배리언트 세트가 사라져 전환할 수 없습니다. 정답의 근거: 배리언트를 지키려면 FlattenLayerStack입니다.
+- **C.** FlattenLayerStack() ✅
+  - [정답] FlattenLayerStack()은 서브레이어만 합치고 배리언트 세트를 그대로 둡니다. 하위 팀이 배리언트를 계속 바꿔야 한다면 Stage.Flatten()은 맞지 않습니다.
+- **D.** Bake to an image / 이미지로 굽기
+  - [오답 · 함정: 렌더] 데이터가 남지 않습니다. 정답의 근거: 배리언트를 지키려면 FlattenLayerStack입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 배리언트를 지키려면 FlattenLayerStack입니다.  
+  
+왜 그런가요?  
+UsdUtils.FlattenLayerStack()은 서브레이어(레이어 스택)만 한 레이어로 합치고, 레퍼런스·페이로드·배리언트 세트 같은 다른 아크는 그대로 둡니다. 하위 팀이 배리언트를 계속 바꿔야 한다면 앞의 방식은 맞지 않습니다.  
+  
+기억 팁: 층만 합치고 옵션은 남긴다.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 5단계 '두 가지 평탄화'
+
+</details>
+
+### Q-D4-143 · 4.4 · Intermediate · 분석 · doc-verified
+
+A trial import of a sample robot looked fine on screen, so the lead declares the tool 'USD compatible'. What is missing?
+
+> 샘플 로봇을 시험 삼아 가져왔더니 화면에 잘 보여 리드가 툴을 'USD 호환'이라고 선언합니다. 무엇이 빠졌습니까?
+
+- **A.** A larger sample file / 더 큰 크기의 샘플 파일
+  - [오답 · 함정: 규모] 크기보다 항목별 검증이 필요합니다. 정답의 근거: 열림은 관찰, 호환은 테스트입니다.
+- **B.** Item-by-item test cases / 항목별 테스트 케이스 ✅
+  - [정답] 파일이 한 번 열렸다는 것은 관찰 하나일 뿐, 항목별 테스트 케이스를 통과해야 호환성을 말할 수 있습니다.
+- **C.** A second screenshot / 두 번째 스크린샷
+  - [오답 · 함정: 관찰 반복] 관찰을 늘려도 항목 검증은 아닙니다. 정답의 근거: 열림은 관찰, 호환은 테스트입니다.
+- **D.** A vendor's endorsement / 벤더의 보증
+  - [오답 · 함정: 권위] 보증은 테스트를 대신하지 않습니다. 정답의 근거: 열림은 관찰, 호환은 테스트입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 열림은 관찰, 호환은 테스트입니다.  
+  
+왜 그런가요?  
+파일이 한 번 열렸다는 것은 관찰 하나일 뿐, 항목별 테스트 케이스를 통과해야 호환성을 말할 수 있습니다.  
+  
+기억 팁: 한 번 시동 ≠ 점검 완료.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-144 · 4.4 · Intermediate · 적용 · doc-verified
+
+A studio's pipeline relies on custom 'sss:' properties the new tool doesn't understand. Which checklist item matters most?
+
+> 스튜디오 파이프라인이 새 툴이 이해하지 못하는 커스텀 'sss:' 프로퍼티에 의존합니다. 가장 중요한 점검 항목은 무엇입니까?
+
+- **A.** Color theme of the interface / 인터페이스 색상 테마
+  - [오답 · 함정: 무관] 데이터 보존과 관계없습니다. 정답의 근거: 모르는 데이터를 지우지 않는지 봅니다.
+- **B.** Rendering speed of the viewport / 뷰포트 렌더 속도
+  - [오답 · 함정: 성능] 데이터 보존과 관계없습니다. 정답의 근거: 모르는 데이터를 지우지 않는지 봅니다.
+- **C.** Number of supported languages / 지원 언어 수
+  - [오답 · 함정: 무관] 데이터 보존과 관계없습니다. 정답의 근거: 모르는 데이터를 지우지 않는지 봅니다.
+- **D.** Pass-through of unknown data / 모르는 데이터의 보존 ✅
+  - [정답] 이해하지 못하는 커스텀 프로퍼티·메타데이터를 그대로 보존하는지 확인합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 모르는 데이터를 지우지 않는지 봅니다.  
+  
+왜 그런가요?  
+이해하지 못하는 커스텀 프로퍼티·메타데이터를 그대로 보존하는지 확인합니다. 점검 항목은 우리 하위 파이프라인이 실제로 기대는 데이터와 기능(예: 배리언트 전환, 커스텀 데이터)에서 고릅니다.  
+  
+기억 팁: 모르는 칸도 지우지 않기.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 4단계 '커스텀 데이터와 버전', 6단계 '열린다 ≠ 호환된다'
+
+</details>
+
+### Q-D4-145 · 4.4 · Intermediate · 분석 · doc-verified
+
+A tool always flattens imported USD into one layer before saving. Why is it hard to fit into a team-layer workflow?
+
+> 어떤 툴은 가져온 USD를 저장 전에 항상 한 레이어로 평탄화합니다. 왜 팀별 레이어 흐름에 넣기 어렵습니까?
+
+- **A.** It loses the layer structure / 레이어 구조를 잃는다 ✅
+  - [정답] 평탄화해 버리는 툴은 서브레이어/레퍼런스/배리언트 구조를 유지하지 못해 팀별 레이어 작업 흐름에 넣기 어렵습니다.
+- **B.** Flattened files can't be opened / 평탄화 파일은 열리지 않는다
+  - [오답 · 함정: 열기 불가] 열리지만 구조가 사라집니다. 정답의 근거: 평탄화는 팀별 레이어 구조를 없앱니다.
+- **C.** It makes files read-only / 파일을 읽기 전용으로 만든다
+  - [오답 · 함정: 잠금] 잠금 문제가 아닙니다. 정답의 근거: 평탄화는 팀별 레이어 구조를 없앱니다.
+- **D.** It doubles the polygon count / 폴리곤 수를 두 배로 만든다
+  - [오답 · 함정: 형상] 형상 변화가 아닙니다. 정답의 근거: 평탄화는 팀별 레이어 구조를 없앱니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 평탄화는 팀별 레이어 구조를 없앱니다.  
+  
+왜 그런가요?  
+서브레이어/레퍼런스/배리언트 구조를 유지하는가, 하나로 평탄화(flatten)하는가를 확인합니다. 평탄화해 버리는 툴은 팀별 레이어 작업 흐름에 넣기 어렵습니다.  
+  
+기억 팁: 층을 없애면 팀 분업이 깨진다.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 2단계 '컴포지션 보존'
+
+</details>
+
+### Q-D4-146 · 4.4 · Intermediate · 적용 · doc-verified
+
+A robotics team evaluates a simulator. Which checklist item is essential for them in particular?
+
+> 로보틱스 팀이 시뮬레이터를 평가합니다. 특히 이 팀에게 필수인 점검 항목은 무엇입니까?
+
+- **A.** Film-grain post effects / 필름 그레인 후처리
+  - [오답 · 함정: 무관] 시뮬레이션과 관계없습니다. 정답의 근거: 하위 파이프라인이 기대는 항목을 고릅니다.
+- **B.** Subdivision crease quality / 서브디비전 크리스 품질
+  - [오답 · 함정: 형상 세부] 로봇 시뮬레이션의 핵심이 아닙니다. 정답의 근거: 하위 파이프라인이 기대는 항목을 고릅니다.
+- **C.** Hair grooming support / 헤어 그루밍 지원
+  - [오답 · 함정: 무관] 로봇 시뮬레이션과 관계없습니다. 정답의 근거: 하위 파이프라인이 기대는 항목을 고릅니다.
+- **D.** UsdPhysics bodies, joints / 물리 바디·조인트 ✅
+  - [정답] 물리(UsdPhysics 리지드 바디, 조인트) 항목을 확인해야 합니다. 점검 항목은 하위 파이프라인이 실제로 기대는 데이터에서 고릅니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 하위 파이프라인이 기대는 항목을 고릅니다.  
+  
+왜 그런가요?  
+물리(UsdPhysics 리지드 바디, 조인트)를 각각 확인합니다. 점검 항목은 우리 하위 파이프라인이 실제로 기대는 데이터와 기능(예: 배리언트 전환, 커스텀 데이터)에서 고릅니다.  
+  
+기억 팁: 로봇에겐 관절이 핵심.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 3단계 '지오메트리, 재질, 애니메이션, 물리', 6단계 '열린다 ≠ 호환된다'
+
+</details>
+
+### Q-D4-147 · 4.4 · Intermediate · 분석 · doc-verified
+
+A colleague says 'Flatten keeps every variant so downstream can still choose'. What's wrong?
+
+> 동료가 'Flatten은 모든 배리언트를 남기니 하위 팀이 계속 고를 수 있다'고 말합니다. 무엇이 틀렸습니까?
+
+- **A.** Flatten keeps references only / Flatten은 레퍼런스만 남긴다
+  - [오답 · 함정: 반대] 레퍼런스도 사라집니다. 정답의 근거: Flatten 뒤에는 선택된 배리언트만 남습니다.
+- **B.** Flatten deletes the whole prim / Flatten은 프림 전체를 지운다
+  - [오답 · 함정: 과장] 프림은 남고 배리언트 세트만 사라집니다. 정답의 근거: Flatten 뒤에는 선택된 배리언트만 남습니다.
+- **C.** Only the selected variant remains / 선택된 배리언트만 남는다 ✅
+  - [정답] Stage.Flatten()은 레퍼런스와 배리언트 세트를 없애고 지금 선택된 배리언트의 내용만 남깁니다.
+- **D.** Flatten only works on .usdc / Flatten은 .usdc에서만 동작
+  - [오답 · 함정: 포맷] 포맷과 관계없습니다. 정답의 근거: Flatten 뒤에는 선택된 배리언트만 남습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. Flatten 뒤에는 선택된 배리언트만 남습니다.  
+  
+왜 그런가요?  
+Stage.Flatten()은 모든 아크를 풀어 합성 결과를 한 레이어로 굽습니다. 레퍼런스와 배리언트 세트가 사라지고 지금 선택된 배리언트의 내용만 남습니다.  
+  
+기억 팁: 고른 옷만 남는다.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 5단계 '두 가지 평탄화'
+
+</details>
+
+### Q-D4-148 · 4.4 · Intermediate · 적용 · doc-verified
+
+Before adopting a tool, which question about versions should be answered?
+
+> 툴을 도입하기 전에 버전에 관해 답해야 할 질문은 무엇입니까?
+
+- **A.** How many releases per year / 연간 릴리스 횟수
+  - [오답 · 함정: 빈도] 횟수보다 기준 버전이 중요합니다. 정답의 근거: USD·스키마 버전 기준을 확인합니다.
+- **B.** How old the vendor company is / 벤더 회사 설립 연도
+  - [오답 · 함정: 무관] 회사 연혁은 호환 기준이 아닙니다. 정답의 근거: USD·스키마 버전 기준을 확인합니다.
+- **C.** Which OS version the PM uses / PM이 쓰는 OS 버전
+  - [오답 · 함정: 무관] 개인 환경은 기준이 아닙니다. 정답의 근거: USD·스키마 버전 기준을 확인합니다.
+- **D.** Its USD/schema version / USD·스키마 버전 기준 ✅
+  - [정답] 어떤 USD 버전/스키마 버전 기준인지도 확인합니다. USD·스키마 버전 기준을 확인합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. USD·스키마 버전 기준을 확인합니다.  
+  
+왜 그런가요?  
+이해하지 못하는 커스텀 프로퍼티·메타데이터를 그대로 보존하는지 확인합니다. 어떤 USD 버전/스키마 버전 기준인지도 확인합니다.  
+  
+기억 팁: 몇 년식 규격인가.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 4단계 '커스텀 데이터와 버전'
+
+</details>
+
+### Q-D4-149 · 4.4 · Intermediate · 분석 · doc-verified
+
+Which pair of checklist items best tells you whether a tool fits a layered, variant-driven pipeline?
+
+> 툴이 레이어·배리언트 중심 파이프라인에 맞는지 가장 잘 알려 주는 점검 항목 쌍은 무엇입니까?
+
+- **A.** Splash screen and icon set / 시작 화면과 아이콘 세트
+  - [오답 · 함정: 무관] 흐름 적합성과 관계없습니다. 정답의 근거: 구조 보존과 방향이 핵심입니다.
+- **B.** Composition and direction / 구조 보존과 방향 ✅
+  - [정답] 서브레이어/레퍼런스/배리언트 구조 유지 여부와 import·export·왕복 여부가 레이어 중심 흐름 적합성을 좌우합니다.
+- **C.** Installer size and font / 설치 파일 크기와 글꼴
+  - [오답 · 함정: 무관] 흐름 적합성과 관계없습니다. 정답의 근거: 구조 보존과 방향이 핵심입니다.
+- **D.** Hotkeys and menu colors / 단축키와 메뉴 색상
+  - [오답 · 함정: 무관] 흐름 적합성과 관계없습니다. 정답의 근거: 구조 보존과 방향이 핵심입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 구조 보존과 방향이 핵심입니다.  
+  
+왜 그런가요?  
+가져오기(import)만 되는가, 내보내기(export)도 되는가, 왕복(round trip) 시 무엇이 남는가를 확인합니다. 서브레이어/레퍼런스/배리언트 구조를 유지하는가, 하나로 평탄화(flatten)하는가를 확인합니다.  
+  
+기억 팁: 구조와 방향.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 1단계 '데이터 방향', 2단계 '컴포지션 보존'
+
+</details>
+
+### Q-D4-150 · 4.4 · Advanced · 분석 · 심화 · code-verified
+
+A handoff script compares two flattening calls on a shot whose robot has a 'grip' variant set (selection 'two'). What does this code print?
+
+> 핸드오프 스크립트가 로봇에 'grip' 배리언트 세트(선택 'two')가 있는 샷에서 두 평탄화 호출을 비교합니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf, UsdUtils
+base = Sdf.Layer.CreateAnonymous("base.usda")
+asset = Usd.Stage.Open(base)
+robot = asset.DefinePrim("/Robot")
+grip = robot.GetVariantSets().AddVariantSet("grip")
+for v in ["two", "three"]:
+    grip.AddVariant(v); grip.SetVariantSelection(v)
+    with grip.GetVariantEditContext():
+        asset.DefinePrim(f"/Robot/Finger_{v}")
+grip.SetVariantSelection("two")
+shot = Usd.Stage.CreateInMemory()
+shot.GetRootLayer().subLayerPaths.append(Sdf.Layer.CreateAnonymous("top.usda").identifier)
+shot.GetRootLayer().subLayerPaths.append(base.identifier)
+baked_layer = shot.Flatten(); merged_layer = UsdUtils.FlattenLayerStack(shot)
+baked = baked_layer.GetPrimAtPath("/Robot"); merged = merged_layer.GetPrimAtPath("/Robot")
+print(list(baked.variantSets.keys()), [c.name for c in baked.nameChildren], list(merged.variantSets.keys()))
+```
+
+- **A.** [] ['Finger_two', 'Finger_three'] []
+  - [오답 · 함정: 둘 다 착각] 선택된 배리언트만 남고, FlattenLayerStack은 세트를 유지합니다.
+- **B.** ['grip'] ['Finger_two'] ['grip']
+  - [오답 · 함정: Flatten 유지 착각] Stage.Flatten()은 배리언트 세트를 남기지 않습니다.
+- **C.** [] ['Finger_two'] ['grip'] ✅
+  - [정답] Stage.Flatten()은 배리언트 세트를 없애고 선택된 two의 자식만 남기며, FlattenLayerStack()은 서브레이어만 합쳐 grip 배리언트 세트를 유지합니다.
+- **D.** [] ['Finger_three'] ['grip']
+  - [오답 · 함정: 선택 혼동] 선택은 two였습니다. 정답의 근거: Flatten은 선택만 남기고, FlattenLayerStack은 세트를 지킵니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. Flatten은 선택만 남기고, FlattenLayerStack은 세트를 지킵니다.  
+  
+왜 그런가요?  
+Stage.Flatten()은 아크를 모두 풀어 굽고, FlattenLayerStack()은 서브레이어만 합칩니다. Stage.Flatten()은 레퍼런스와 배리언트 세트가 사라지고 지금 선택된 배리언트의 내용만 남습니다.  
+  
+기억 팁: 통째 굽기 vs 층만 합치기.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 5단계 '두 가지 평탄화', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-151 · 4.4 · Advanced · 분석 · 심화 · code-verified
+
+A cell references a part asset. A tool offers both flatten modes. What does this code print?
+
+> 셀이 부품 에셋을 레퍼런스합니다. 툴이 두 평탄화 방식을 모두 제공합니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf, UsdUtils
+part = Sdf.Layer.CreateAnonymous("part.usda")
+lib = Usd.Stage.Open(part)
+lib.SetDefaultPrim(lib.DefinePrim("/Part")); lib.DefinePrim("/Part/Bolt")
+line = Usd.Stage.CreateInMemory()
+line.DefinePrim("/Cell/Part").GetReferences().AddReference(part.identifier)
+baked = line.Flatten(); merged = UsdUtils.FlattenLayerStack(line)
+print(len(baked.GetPrimAtPath("/Cell/Part").referenceList.prependedItems),
+      len(merged.GetPrimAtPath("/Cell/Part").referenceList.prependedItems),
+      baked.GetPrimAtPath("/Cell/Part/Bolt") is not None)
+```
+
+- **A.** 1 1 True
+  - [오답 · 함정: Flatten 유지 착각] Stage.Flatten()은 레퍼런스를 남기지 않습니다.
+- **B.** 0 1 True ✅
+  - [정답] Stage.Flatten()은 레퍼런스를 풀어 0개로 만들되 내용(Bolt)은 구워 넣고, FlattenLayerStack()은 레퍼런스 1개를 그대로 둡니다.
+- **C.** 0 0 True
+  - [오답 · 함정: 둘 다 제거 착각] FlattenLayerStack은 레퍼런스를 유지합니다.
+- **D.** 0 1 False
+  - [오답 · 함정: 내용 소실 착각] Flatten은 레퍼런스 내용을 구워 넣으므로 Bolt가 남습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. Flatten은 레퍼런스를 굽고, FlattenLayerStack은 남깁니다.  
+  
+왜 그런가요?  
+UsdUtils.FlattenLayerStack()은 서브레이어(레이어 스택)만 한 레이어로 합치고, 레퍼런스·페이로드·배리언트 세트 같은 다른 아크는 그대로 둡니다. Stage.Flatten()은 모든 아크를 풀어 합성 결과를 한 레이어로 굽습니다.  
+  
+기억 팁: 연결을 풀까, 둘까.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 5단계 '두 가지 평탄화'
+
+</details>
+
+### Q-D4-152 · 4.4 · Advanced · 분석 · doc-verified
+
+Write an acceptance plan for a new review tool used by a team that switches variants and stores sss: data. Which plan follows the lesson?
+
+> 배리언트를 전환하고 sss: 데이터를 저장하는 팀이 쓸 새 리뷰 툴의 수용 계획을 세웁니다. 레슨을 따르는 계획은 무엇입니까?
+
+- **A.** Open one sample and look / 샘플 하나를 열어 보기
+  - [오답 · 함정: 관찰 하나] 한 번 열림은 관찰 하나일 뿐입니다. 정답의 근거: 팀이 기대는 기능으로 테스트를 고릅니다.
+- **B.** Variants, sss: data, direction / 배리언트·sss:·방향 시험 ✅
+  - [정답] 점검 항목은 하위 파이프라인이 실제로 기대는 데이터와 기능(배리언트 전환, 커스텀 데이터)에서 고르고, 데이터 방향도 확인합니다.
+- **C.** Trust the vendor's USD logo / 벤더의 USD 로고를 신뢰
+  - [오답 · 함정: 권위] 'USD 지원'은 너무 모호합니다. 정답의 근거: 팀이 기대는 기능으로 테스트를 고릅니다.
+- **D.** Test hair and film grain only / 헤어와 필름 그레인만 시험
+  - [오답 · 함정: 엉뚱한 항목] 팀이 기대는 기능이 아닙니다. 정답의 근거: 팀이 기대는 기능으로 테스트를 고릅니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 팀이 기대는 기능으로 테스트를 고릅니다.  
+  
+왜 그런가요?  
+점검 항목은 우리 하위 파이프라인이 실제로 기대는 데이터와 기능(예: 배리언트 전환, 커스텀 데이터)에서 고릅니다. 파일을 한 번 열어 화면에 보였다는 것은 '관찰 하나'일 뿐입니다.  
+  
+기억 팁: 우리 점검표로 시험.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 6단계 '열린다 ≠ 호환된다'
+
+</details>
+
+### Q-D4-153 · 4.4 · Advanced · 분석 · doc-verified
+
+Tool A imports USD and exports flattened USD. Tool B imports and exports while keeping sublayers and variants, but drops unknown metadata. Your pipeline needs variants and sss: metadata. Which conclusion is right?
+
+> 툴 A는 USD를 가져오고 평탄화된 USD로 내보냅니다. 툴 B는 서브레이어·배리언트를 유지하며 가져오고 내보내지만 모르는 메타데이터를 버립니다. 파이프라인에는 배리언트와 sss: 메타데이터가 필요합니다. 맞는 결론은 무엇입니까?
+
+- **A.** Both pass; both support USD / 둘 다 합격, 둘 다 USD 지원
+  - [오답 · 함정: 모호한 지원] 'USD 지원'만으로는 판단할 수 없습니다. 정답의 근거: 필요 항목 하나라도 빠지면 불합격입니다.
+- **B.** A passes; it exports USD / A 합격, USD를 내보낸다
+  - [오답 · 함정: 방향만] 평탄화로 배리언트를 잃습니다. 정답의 근거: 필요 항목 하나라도 빠지면 불합격입니다.
+- **C.** B passes; it keeps layers / B 합격, 레이어를 유지한다
+  - [오답 · 함정: 구조만] 커스텀 데이터 보존 항목에서 실패합니다. 정답의 근거: 필요 항목 하나라도 빠지면 불합격입니다.
+- **D.** Neither passes as-is / 그대로는 둘 다 불합격 ✅
+  - [정답] A는 평탄화로 배리언트를 잃고, B는 커스텀 메타데이터를 보존하지 못합니다. 항목별 기준으로 보면 둘 다 그대로는 통과하지 못합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 필요 항목 하나라도 빠지면 불합격입니다.  
+  
+왜 그런가요?  
+서브레이어/레퍼런스/배리언트 구조를 유지하는가, 하나로 평탄화(flatten)하는가를 확인합니다. 이해하지 못하는 커스텀 프로퍼티·메타데이터를 그대로 보존하는지 확인합니다.  
+  
+기억 팁: 점검표 전 항목 통과해야.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 2단계 '컴포지션 보존', 4단계 '커스텀 데이터와 버전'
+
+</details>
+
+### Q-D4-154 · 4.5 · Beginner · 이해 · doc-verified
+
+A partner insists interoperability means 'every bit of data round-trips perfectly'. How does the lesson define it?
+
+> 협력사가 상호운용성이란 '모든 데이터가 완벽히 왕복되는 것'이라고 주장합니다. 레슨은 어떻게 정의합니까?
+
+- **A.** All tools share one file format / 모든 툴이 한 파일 포맷 공유
+  - [오답 · 함정: 포맷 통일] 포맷 통일이 정의가 아닙니다. 정답의 근거: 필요한 데이터가 살아남는 것입니다.
+- **B.** Every byte round-trips unchanged / 모든 바이트가 그대로 왕복
+  - [오답 · 함정: 완벽 왕복] 완벽한 왕복을 요구하지 않습니다. 정답의 근거: 필요한 데이터가 살아남는 것입니다.
+- **C.** Needed data survives per consumer / 소비자별 필요 데이터가 살아남음 ✅
+  - [정답] 상호운용성은 모든 데이터의 완벽한 왕복이 아니라, 소비자마다 필요한 데이터가 살아남는 것입니다.
+- **D.** Data is converted once, forever / 데이터를 한 번만 영구 변환
+  - [오답 · 함정: 일회 변환] 소비자마다 기준이 다릅니다. 정답의 근거: 필요한 데이터가 살아남는 것입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 필요한 데이터가 살아남는 것입니다.  
+  
+왜 그런가요?  
+상호운용성은 모든 데이터의 완벽한 왕복이 아니라, 소비자마다 필요한 데이터가 살아남는 것입니다. 각 경계에서 '무엇이 반드시 살아남아야 하는가'를 정하는 것에서 시작합니다.  
+  
+기억 팁: 통역은 핵심을 옮긴다.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 1단계 '상호운용성이란', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-155 · 4.5 · Beginner · 기억 · doc-verified
+
+A converter spec has a row 'gearbox_asm (assembly, 14 parts) → ?'. Following the lesson's mapping example, what goes in the USD column?
+
+> 변환기 명세서에 'gearbox_asm(어셈블리, 파트 14개) → ?' 행이 있습니다. 레슨의 매핑 예시대로라면 USD 칸에는 무엇이 들어갑니까?
+
+- **A.** A texture asset / 텍스처 에셋 파일
+  - [오답 · 함정: 무관] 어셈블리는 구조입니다. 정답의 근거: 어셈블리 → Xform 계층입니다.
+- **B.** A single Mesh prim / Mesh 프림 하나
+  - [오답 · 함정: 파트 혼동] Mesh는 파트에 대응합니다. 정답의 근거: 어셈블리 → Xform 계층입니다.
+- **C.** A joint prim only / 조인트 프림 하나
+  - [오답 · 함정: 조인트 혼동] 조인트는 따로 대응합니다. 정답의 근거: 어셈블리 → Xform 계층입니다.
+- **D.** An Xform hierarchy / Xform 계층 ✅
+  - [정답] 예: 어셈블리 → Xform 계층, 파트 → Mesh, 조인트 → UsdPhysics 조인트 프림입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 어셈블리 → Xform 계층입니다.  
+  
+왜 그런가요?  
+개념 데이터 매핑(Conceptual Data Mapping)은 원본 툴의 개념을 USD 개념에 대응시키는 작업입니다. 예: 어셈블리 → Xform 계층, 파트 → Mesh, 조인트 → UsdPhysics 조인트 프림.  
+  
+기억 팁: 묶음 = Xform.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 2단계 '개념 데이터 매핑'
+
+</details>
+
+### Q-D4-156 · 4.5 · Beginner · 기억 · doc-verified
+
+A converter team is writing the first-stage script that pulls data out of CAD. What should that stage prioritize?
+
+> 변환팀이 CAD에서 데이터를 꺼내는 첫 단계 스크립트를 작성합니다. 이 단계는 무엇을 우선해야 합니까?
+
+- **A.** Source fidelity, units recorded / 원본 충실, 단위 기록 ✅
+  - [정답] 1단계(추출)는 원본 데이터를 최대한 충실하게 USD로 옮기고, 원본 단위·구조를 유지하며 metersPerUnit, upAxis를 정확히 기록합니다.
+- **B.** Simplify meshes for each consumer / 소비자별 메시 단순화
+  - [오답 · 함정: 변환 단계] 그것은 2단계 변환입니다. 정답의 근거: 추출 = 원본 충실 + 단위 기록입니다.
+- **C.** Rename everything to house style / 모든 이름을 사내 스타일로
+  - [오답 · 함정: 변환 단계] 이름 정리는 2단계입니다. 정답의 근거: 추출 = 원본 충실 + 단위 기록입니다.
+- **D.** Drop data nobody needs today / 오늘 필요 없는 데이터 삭제
+  - [오답 · 함정: 변환 단계] 불필요 데이터 제거는 2단계입니다. 정답의 근거: 추출 = 원본 충실 + 단위 기록입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 추출 = 원본 충실 + 단위 기록입니다.  
+  
+왜 그런가요?  
+1단계 추출은 원본에 충실하게(단위 기록 포함), 2단계 변환은 소비자에 맞게 합니다. 1단계(추출)는 원본 데이터를 최대한 충실하게 USD로 옮깁니다. 원본 단위·구조를 유지하고 metersPerUnit, upAxis를 정확히 기록합니다.  
+  
+기억 팁: 먼저 받아 적기.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 3단계 '2단계 교환 패턴', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-157 · 4.5 · Beginner · 기억 · doc-verified
+
+Which tasks belong to phase 2 (transform)?
+
+> 2단계(변환)에 속하는 작업은 무엇입니까?
+
+- **A.** Unit fixes, decimation, renaming / 단위 변환·단순화·이름 정리 ✅
+  - [정답] 2단계(변환)는 소비자별 요구에 맞게 단위/축 변환, 폴리곤 단순화, 이름 정리, 불필요 데이터 제거 등을 합니다.
+- **B.** Recording the source units only / 원본 단위만 기록
+  - [오답 · 함정: 추출 단계] 단위 기록은 1단계입니다. 정답의 근거: 변환 = 소비자 맞춤 작업입니다.
+- **C.** Keeping the source structure as is / 원본 구조를 그대로 유지
+  - [오답 · 함정: 추출 단계] 원본 유지는 1단계입니다. 정답의 근거: 변환 = 소비자 맞춤 작업입니다.
+- **D.** Copying CAD data with full fidelity / CAD 데이터를 충실히 복사
+  - [오답 · 함정: 추출 단계] 충실한 복사는 1단계입니다. 정답의 근거: 변환 = 소비자 맞춤 작업입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 변환 = 소비자 맞춤 작업입니다.  
+  
+왜 그런가요?  
+2단계(변환)는 소비자별 요구에 맞게 단위/축 변환, 폴리곤 단순화, 이름 정리, 불필요 데이터 제거 등을 합니다.  
+  
+기억 팁: 듣는 사람에 맞게 다듬기.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 3단계 '2단계 교환 패턴'
+
+</details>
+
+### Q-D4-158 · 4.5 · Beginner · 이해 · doc-verified
+
+In the interpreter analogy, why does keeping a written record of the original speech help?
+
+> 통역사 비유에서 원문 기록을 남기면 왜 도움이 됩니까?
+
+- **A.** You can re-interpret for others / 다시 통역할 수 있다 ✅
+  - [정답] 원문 기록이 있으니 다른 사람에게도 다시 통역할 수 있습니다. 원본 충실 데이터가 있으면 다른 소비자용 변환을 다시 만들 수 있습니다.
+- **B.** It makes the speech shorter / 연설이 짧아진다
+  - [오답 · 함정: 분량] 비유의 요점이 아닙니다. 정답의 근거: 원본 기록 = 재변환 가능성입니다.
+- **C.** It replaces the interpreter / 통역사가 필요 없어진다
+  - [오답 · 함정: 대체] 통역(변환)은 여전히 필요합니다. 정답의 근거: 원본 기록 = 재변환 가능성입니다.
+- **D.** It guarantees every pun survives / 모든 말장난이 살아남는다
+  - [오답 · 함정: 완벽 왕복] 완벽히 옮기지 못해도 됩니다. 정답의 근거: 원본 기록 = 재변환 가능성입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 원본 기록 = 재변환 가능성입니다.  
+  
+왜 그런가요?  
+먼저 원문을 정확히 받아 적고(추출), 듣는 사람에 맞게 다듬어(변환) 전달합니다. 원문 기록이 있으니 다른 사람에게도 다시 통역할 수 있습니다. 원본 충실 데이터가 남아 있어 다른 소비자용 변환을 다시 만들 수 있습니다.  
+  
+기억 팁: 받아 적은 원문은 재활용된다.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 3단계 '2단계 교환 패턴', 쉬운 비유: 통역사
+
+</details>
+
+### Q-D4-159 · 4.5 · Beginner · 기억 · doc-verified
+
+Which implementation lets another format be read as if it were USD?
+
+> 다른 포맷을 USD처럼 읽게 해 주는 구현 방식은 무엇입니까?
+
+- **A.** A session layer / 세션 레이어 하나
+  - [오답 · 함정: 레이어] 임시 편집 레이어입니다. 정답의 근거: 다른 포맷을 USD처럼 = 파일 포맷 플러그인입니다.
+- **B.** A Hydra render delegate / Hydra 렌더 델리게이트
+  - [오답 · 함정: 렌더] 렌더러 연결부입니다. 정답의 근거: 다른 포맷을 USD처럼 = 파일 포맷 플러그인입니다.
+- **C.** A population mask / population mask 설정
+  - [오답 · 함정: 로딩] 불러올 경로 제한 기능입니다. 정답의 근거: 다른 포맷을 USD처럼 = 파일 포맷 플러그인입니다.
+- **D.** An Sdf file format plugin / Sdf 파일 포맷 플러그인 ✅
+  - [정답] 구현 방식에는 내보내기/가져오기 플러그인, 독립 변환기, 다른 포맷을 USD처럼 읽게 해 주는 파일 포맷 플러그인(Sdf file format plugin)이 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 다른 포맷을 USD처럼 = 파일 포맷 플러그인입니다.  
+  
+왜 그런가요?  
+구현 방식은 내보내기/가져오기 플러그인, 독립 변환기, 또는 다른 포맷을 USD처럼 읽게 해주는 파일 포맷 플러그인(Sdf file format plugin) 등이 있습니다.  
+  
+기억 팁: 포맷 번역기.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 6단계 '구현 방식'
+
+</details>
+
+### Q-D4-160 · 4.5 · Beginner · 기억 · doc-verified
+
+What does 'conceptual data mapping' refer to?
+
+> 'conceptual data mapping'은 무엇을 가리킵니까?
+
+- **A.** Drawing a map of the factory / 공장 지도를 그리는 것
+  - [오답 · 함정: 직역] 지도를 그리는 것이 아닙니다. 정답의 근거: 개념 매핑 = 원본 개념 → USD 개념입니다.
+- **B.** Pairing source and USD ideas / 원본·USD 개념 대응 ✅
+  - [정답] conceptual data mapping은 원본 개념을 USD 개념에 대응시키는 것입니다.
+- **C.** Mapping textures onto meshes / 텍스처를 메시에 입히기
+  - [오답 · 함정: UV 혼동] 텍스처 매핑이 아닙니다. 정답의 근거: 개념 매핑 = 원본 개념 → USD 개념입니다.
+- **D.** Planning a network diagram / 네트워크 구성도 계획
+  - [오답 · 함정: 무관] 네트워크와 관계없습니다. 정답의 근거: 개념 매핑 = 원본 개념 → USD 개념입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 개념 매핑 = 원본 개념 → USD 개념입니다.  
+  
+왜 그런가요?  
+conceptual data mapping은 원본 개념을 USD 개념에 대응시키기입니다. 개념 데이터 매핑으로 원본 툴의 개념(파트, 어셈블리, 조인트)을 USD 개념에 대응시킵니다.  
+  
+기억 팁: 단어장 만들기.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 시험 영어, 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-161 · 4.5 · Beginner · 이해 · doc-verified
+
+Is the two-phase exchange pattern a mandatory rule for every tool?
+
+> 2단계 교환 패턴은 모든 툴에 필수인 규칙입니까?
+
+- **A.** Only for renderers / 렌더러에만 해당
+  - [오답 · 함정: 범위 오해] 렌더러 전용 개념이 아닙니다. 정답의 근거: 패턴이지 규칙이 아닙니다.
+- **B.** Yes; USD enforces it / 그렇다, USD가 강제
+  - [오답 · 함정: 강제 오해] USD가 강제하지 않습니다. 정답의 근거: 패턴이지 규칙이 아닙니다.
+- **C.** Yes, for CAD only / CAD에서만 필수
+  - [오답 · 함정: 범위 오해] 필수 규칙이 아닙니다. 정답의 근거: 패턴이지 규칙이 아닙니다.
+- **D.** No; a useful pattern / 아니다, 유용한 패턴 ✅
+  - [정답] 2단계 패턴은 유용한 패턴이지 모든 툴에 필수인 규칙은 아닙니다. 패턴이지 규칙이 아닙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 패턴이지 규칙이 아닙니다.  
+  
+왜 그런가요?  
+2단계 패턴은 유용한 '패턴'이지 모든 툴에 필수인 '규칙'은 아닙니다. 또한 소비자마다 수용 기준이 다릅니다.  
+  
+기억 팁: 권장 레시피, 법은 아님.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 4단계 '패턴이지 규칙은 아니다, 소비자마다 기준이 다르다'
+
+</details>
+
+### Q-D4-162 · 4.5 · Intermediate · 분석 · doc-verified
+
+A millimeter CAD robot (reach 500) is referenced into a meters stage without conversion. What will reviewers see?
+
+> 밀리미터 CAD 로봇(도달 거리 500)을 변환 없이 미터 스테이지에 레퍼런스합니다. 리뷰어는 무엇을 보게 됩니까?
+
+- **A.** A correctly sized robot / 크기가 맞는 로봇
+  - [오답 · 함정: 자동 변환] 레퍼런스는 단위를 자동으로 바꾸지 않습니다. 정답의 근거: 단위를 빠뜨리면 1000배 차이가 납니다.
+- **B.** A robot 1000x too large / 1000배 큰 로봇 ✅
+  - [정답] 단위 변환 없이 미터 단위 스테이지에 가져오면 500을 500 m로 읽어 로봇이 1000배 크게 보입니다.
+- **C.** A robot 1000x too small / 1000배 작은 로봇
+  - [오답 · 함정: 방향 혼동] 500을 500 m로 읽으므로 커집니다. 정답의 근거: 단위를 빠뜨리면 1000배 차이가 납니다.
+- **D.** No robot; the load fails / 로드 실패로 로봇 없음
+  - [오답 · 함정: 실패 착각] 로드는 되고 크기만 틀립니다. 정답의 근거: 단위를 빠뜨리면 1000배 차이가 납니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 단위를 빠뜨리면 1000배 차이가 납니다.  
+  
+왜 그런가요?  
+밀리미터로 만든 CAD 모델은 500(= 0.5 m)처럼 숫자가 큽니다. 이것을 단위 변환 없이 미터 단위 스테이지에 가져오면 500을 500 m로 읽어 로봇이 1000배 크게 보입니다.  
+  
+기억 팁: mm를 m로 읽으면 거인.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 5단계 '단위를 빠뜨리면 생기는 일'
+
+</details>
+
+### Q-D4-163 · 4.5 · Intermediate · 적용 · doc-verified
+
+A customer only needs a visual design review of a robot cell. Which acceptance criterion fits that consumer?
+
+> 고객이 로봇 셀의 시각 디자인 리뷰만 필요로 합니다. 이 소비자에게 맞는 수용 기준은 무엇입니까?
+
+- **A.** Joints, mass, and colliders / 조인트·질량·충돌체
+  - [오답 · 함정: 시뮬레이션용] 그것은 시뮬레이션 소비자의 기준입니다. 정답의 근거: 소비자마다 기준이 다릅니다.
+- **B.** Right geometry, materials / 형상과 재질 정확성 ✅
+  - [정답] 고객 시각화 리뷰용이라면 편집 가능한 왕복이 필요 없고 형상·재질만 맞으면 될 수 있습니다.
+- **C.** Full editable round trip / 편집 가능한 완전 왕복
+  - [오답 · 함정: 과잉] 시각 리뷰에는 필요 없습니다. 정답의 근거: 소비자마다 기준이 다릅니다.
+- **D.** Original CAD history tree / 원본 CAD 이력 트리
+  - [오답 · 함정: 과잉] 리뷰에 필요한 데이터가 아닙니다. 정답의 근거: 소비자마다 기준이 다릅니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 소비자마다 기준이 다릅니다.  
+  
+왜 그런가요?  
+소비자마다 수용 기준이 다릅니다. 고객 시각화 리뷰용이라면 편집 가능한 왕복이 필요 없고 형상·재질만 맞으면 될 수 있습니다. 시뮬레이션용이라면 조인트·질량·충돌체가 필수입니다.  
+  
+기억 팁: 보는 사람 = 겉모습.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 4단계 '패턴이지 규칙은 아니다, 소비자마다 기준이 다르다'
+
+</details>
+
+### Q-D4-164 · 4.5 · Intermediate · 적용 · doc-verified
+
+A simulation team receives a converted robot. Which data must survive for them?
+
+> 시뮬레이션팀이 변환된 로봇을 받습니다. 이 팀에게 반드시 살아남아야 할 데이터는 무엇입니까?
+
+- **A.** Joints, mass, colliders / 조인트·질량·충돌체 ✅
+  - [정답] 시뮬레이션용이라면 조인트·질량·충돌체가 필수입니다. 시뮬레이션 = 조인트·질량·충돌체입니다.
+- **B.** Only shading networks / 셰이딩 네트워크만
+  - [오답 · 함정: 시각용] 시각 리뷰 쪽 관심사입니다. 정답의 근거: 시뮬레이션 = 조인트·질량·충돌체입니다.
+- **C.** Only preview images / 미리보기 이미지만
+  - [오답 · 함정: 시각용] 시뮬레이션에 쓸 수 없습니다. 정답의 근거: 시뮬레이션 = 조인트·질량·충돌체입니다.
+- **D.** Only the CAD file name / CAD 파일 이름만
+  - [오답 · 함정: 메타] 물리 데이터가 필요합니다. 정답의 근거: 시뮬레이션 = 조인트·질량·충돌체입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 시뮬레이션 = 조인트·질량·충돌체입니다.  
+  
+왜 그런가요?  
+고객 시각화 리뷰용이라면 형상·재질만 맞으면 될 수 있습니다. 시뮬레이션용이라면 조인트·질량·충돌체가 필수입니다.  
+  
+기억 팁: 움직이려면 관절과 무게.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 4단계 '패턴이지 규칙은 아니다, 소비자마다 기준이 다르다'
+
+</details>
+
+### Q-D4-165 · 4.5 · Intermediate · 분석 · doc-verified
+
+A converter goes straight from CAD to a decimated, meter-scaled sim asset with no faithful intermediate. A new VR consumer appears. What problem arises?
+
+> 변환기가 충실한 중간본 없이 CAD에서 바로 단순화·미터 변환된 시뮬레이션 에셋을 만듭니다. 새 VR 소비자가 생겼습니다. 어떤 문제가 생깁니까?
+
+- **A.** Decimation increases detail / 단순화가 디테일을 늘린다
+  - [오답 · 함정: 오해] 단순화는 디테일을 줄입니다. 정답의 근거: 원본 충실 추출본이 재변환의 기반입니다.
+- **B.** VR can't read any USD / VR은 USD를 못 읽는다
+  - [오답 · 함정: 기술 부정] 근거 없는 주장입니다. 정답의 근거: 원본 충실 추출본이 재변환의 기반입니다.
+- **C.** No faithful base to redo / 충실한 원본이 없음 ✅
+  - [정답] 2단계로 나누면 원본 충실 데이터가 남아 있어 다른 소비자용 변환을 다시 만들 수 있습니다. 바로 변환하면 그 기반이 없습니다.
+- **D.** Meters are illegal in VR / VR에서 미터는 금지
+  - [오답 · 함정: 무관] 근거 없는 주장입니다. 정답의 근거: 원본 충실 추출본이 재변환의 기반입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 원본 충실 추출본이 재변환의 기반입니다.  
+  
+왜 그런가요?  
+1단계 추출은 원본에 충실하게(단위 기록 포함), 2단계 변환은 소비자에 맞게 합니다. 이렇게 나누면 원본 충실 데이터가 남아 있어 다른 소비자용 변환을 다시 만들 수 있습니다.  
+  
+기억 팁: 원문 기록이 없으면 재통역 불가.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 3단계 '2단계 교환 패턴', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-166 · 4.5 · Intermediate · 적용 · doc-verified
+
+A CAD robot has parts, an assembly tree, and revolute joints. Which mapping matches the lesson's example?
+
+> CAD 로봇에 파트, 어셈블리 트리, 회전 조인트가 있습니다. 레슨 예시와 맞는 매핑은 무엇입니까?
+
+- **A.** Mesh, Mesh tree, attributes / Mesh·Mesh 계층·어트리뷰트
+  - [오답 · 함정: 조인트 누락] 조인트는 조인트 프림에 대응합니다. 정답의 근거: 파트=Mesh, 어셈블리=Xform, 조인트=조인트 프림입니다.
+- **B.** Xform, Mesh tree, joint prims / Xform·Mesh 계층·조인트 프림
+  - [오답 · 함정: 뒤바뀜] 파트와 어셈블리 대응이 뒤바뀌었습니다. 정답의 근거: 파트=Mesh, 어셈블리=Xform, 조인트=조인트 프림입니다.
+- **C.** Mesh, Xform tree, joint prims / Mesh·Xform 계층·조인트 프림 ✅
+  - [정답] 어셈블리 → Xform 계층, 파트 → Mesh, 조인트 → UsdPhysics 조인트 프림입니다.
+- **D.** Texture, Xform, materials / 텍스처·Xform·재질
+  - [오답 · 함정: 엉뚱함] 파트와 조인트 대응이 틀렸습니다. 정답의 근거: 파트=Mesh, 어셈블리=Xform, 조인트=조인트 프림입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 파트=Mesh, 어셈블리=Xform, 조인트=조인트 프림입니다.  
+  
+왜 그런가요?  
+개념 데이터 매핑(Conceptual Data Mapping)은 원본 툴의 개념(CAD의 파트·어셈블리·조인트·재질)을 USD 개념(프림 계층, 스키마, 프로퍼티)에 대응시키는 작업입니다. 예: 어셈블리 → Xform 계층, 파트 → Mesh, 조인트 → UsdPhysics 조인트 프림.  
+  
+기억 팁: 부품·묶음·관절.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 2단계 '개념 데이터 매핑'
+
+</details>
+
+### Q-D4-167 · 4.5 · Intermediate · 분석 · doc-verified
+
+A TD expects that referencing a millimeter asset into a meter stage will rescale it automatically. What does the lesson say?
+
+> TD가 밀리미터 에셋을 미터 스테이지에 레퍼런스하면 자동으로 스케일이 맞춰질 거라 기대합니다. 레슨은 무엇이라고 합니까?
+
+- **A.** Only payloads convert units / 페이로드만 단위를 변환
+  - [오답 · 함정: 아크 혼동] 어떤 아크도 단위를 바꾸지 않습니다. 정답의 근거: 단위는 직접 기록하고 맞춥니다.
+- **B.** References always convert units / 레퍼런스는 항상 단위를 변환
+  - [오답 · 함정: 자동 변환] 자동 변환은 없습니다. 정답의 근거: 단위는 직접 기록하고 맞춥니다.
+- **C.** References don't convert units / 레퍼런스는 단위 불변 ✅
+  - [정답] 레퍼런스를 통해 가져와도 단위는 자동으로 바뀌지 않습니다. 1단계에서 원본 단위를 기록하고 2단계에서 맞춥니다.
+- **D.** Units don't matter in USD / USD에서 단위는 무의미
+  - [오답 · 함정: 무시] 단위가 틀리면 크기가 1000배 달라집니다. 정답의 근거: 단위는 직접 기록하고 맞춥니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 단위는 직접 기록하고 맞춥니다.  
+  
+왜 그런가요?  
+그래서 1단계 추출에서 원본 단위(metersPerUnit = 0.001)를 정확히 기록하고, 2단계에서 맞춥니다. 레퍼런스를 통해 가져와도 단위는 자동으로 바뀌지 않습니다.  
+  
+기억 팁: 레퍼런스는 자를 바꾸지 않는다.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 5단계 '단위를 빠뜨리면 생기는 일'
+
+</details>
+
+### Q-D4-168 · 4.5 · Intermediate · 적용 · doc-verified
+
+Before building a CAD-to-USD converter, which question should the team answer first?
+
+> CAD→USD 변환기를 만들기 전에 팀이 먼저 답해야 할 질문은 무엇입니까?
+
+- **A.** What must survive at each boundary? / 경계별로 남길 것은? ✅
+  - [정답] 상호운용성은 각 경계에서 '무엇이 반드시 살아남아야 하는가'를 정하는 것에서 시작합니다.
+- **B.** Which logo goes on the converter? / 변환기에 어떤 로고를 넣나?
+  - [오답 · 함정: 무관] 데이터 요구와 관계없습니다. 정답의 근거: 경계별 생존 데이터부터 정합니다.
+- **C.** Can every byte round-trip? / 모든 바이트가 왕복되나?
+  - [오답 · 함정: 완벽 왕복] 완벽한 왕복이 목표가 아닙니다. 정답의 근거: 경계별 생존 데이터부터 정합니다.
+- **D.** Which renderer is the fastest? / 어떤 렌더러가 가장 빠른가?
+  - [오답 · 함정: 렌더] 변환 설계의 첫 질문이 아닙니다. 정답의 근거: 경계별 생존 데이터부터 정합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 경계별 생존 데이터부터 정합니다.  
+  
+왜 그런가요?  
+상호운용성은 '다른 툴 사이에서 필요한 데이터가 살아남는 것'입니다. 모든 데이터를 완벽히 왕복시키는 것이 아니라, 각 경계에서 '무엇이 반드시 살아남아야 하는가'를 정하는 것에서 시작합니다.  
+  
+기억 팁: 꼭 전할 말부터.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 1단계 '상호운용성이란'
+
+</details>
+
+### Q-D4-169 · 4.5 · Intermediate · 분석 · doc-verified
+
+A simple viewer only needs to read one proprietary scan format as USD, with no export. Must the team build a full two-phase pipeline?
+
+> 단순 뷰어가 독자 스캔 포맷 하나를 USD처럼 읽기만 하면 되고 내보내기는 없습니다. 팀이 완전한 2단계 파이프라인을 꼭 만들어야 합니까?
+
+- **A.** Yes; USD requires two phases / 그렇다, USD가 2단계를 요구
+  - [오답 · 함정: 강제 오해] USD가 요구하지 않습니다. 정답의 근거: 상황에 맞게 패턴을 적용합니다.
+- **B.** No; a pattern, not a rule / 아니다, 패턴일 뿐 ✅
+  - [정답] 2단계 패턴은 유용한 패턴이지 모든 툴에 필수인 규칙은 아닙니다. 파일 포맷 플러그인으로 읽기만 해도 될 수 있습니다.
+- **C.** Yes; viewers need round trips / 그렇다, 뷰어는 왕복이 필요
+  - [오답 · 함정: 과잉] 읽기 전용 뷰어에 왕복은 필요 없습니다. 정답의 근거: 상황에 맞게 패턴을 적용합니다.
+- **D.** No; scans can't become USD / 아니다, 스캔은 USD가 될 수 없다
+  - [오답 · 함정: 부정] 파일 포맷 플러그인 등으로 가능합니다. 정답의 근거: 상황에 맞게 패턴을 적용합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 상황에 맞게 패턴을 적용합니다.  
+  
+왜 그런가요?  
+2단계 패턴은 유용한 '패턴'이지 모든 툴에 필수인 '규칙'은 아닙니다. 구현 방식은 다른 포맷을 USD처럼 읽게 해주는 파일 포맷 플러그인(Sdf file format plugin) 등이 있습니다.  
+  
+기억 팁: 필요한 만큼만.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 4단계 '패턴이지 규칙은 아니다, 소비자마다 기준이 다르다', 6단계 '구현 방식'
+
+</details>
+
+### Q-D4-170 · 4.5 · Intermediate · 이해 · doc-verified
+
+Which pair correctly describes 'extract' vs 'transform'?
+
+> 'extract'와 'transform'을 바르게 설명한 쌍은 무엇입니까?
+
+- **A.** Compress vs decompress / 압축 vs 압축 해제
+  - [오답 · 함정: 직역] 압축과 관계없습니다. 정답의 근거: 추출 = 충실, 변환 = 맞춤입니다.
+- **B.** Faithful vs consumer-fit / 충실 vs 맞춤 ✅
+  - [정답] extract / transform은 추출(원본 충실) / 변환(소비자 맞춤)입니다.
+- **C.** Render vs composite / 렌더 vs 합성
+  - [오답 · 함정: 무관] 렌더링 용어가 아닙니다. 정답의 근거: 추출 = 충실, 변환 = 맞춤입니다.
+- **D.** Upload vs download / 업로드 vs 다운로드
+  - [오답 · 함정: 무관] 전송 방향이 아닙니다. 정답의 근거: 추출 = 충실, 변환 = 맞춤입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 추출 = 충실, 변환 = 맞춤입니다.  
+  
+왜 그런가요?  
+extract / transform은 추출(원본 충실) / 변환(소비자 맞춤)입니다. 1단계 추출은 원본에 충실하게(단위 기록 포함), 2단계 변환은 소비자에 맞게 합니다.  
+  
+기억 팁: 받아 적기 vs 다듬기.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 시험 영어, 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-171 · 4.5 · Advanced · 분석 · 심화 · code-verified
+
+A millimeter extract is referenced into a meters sim stage, then a script converts the reach for the sim team. What does this code print?
+
+> 밀리미터 추출본을 미터 시뮬레이션 스테이지에 레퍼런스한 뒤 스크립트가 시뮬레이션팀용으로 도달 거리를 변환합니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+import tempfile, os
+from pxr import Usd, UsdGeom, Sdf
+d = tempfile.mkdtemp()
+cad = Usd.Stage.CreateNew(os.path.join(d, "robot_extract.usda"))
+UsdGeom.SetStageMetersPerUnit(cad, UsdGeom.LinearUnits.millimeters)
+root = UsdGeom.Xform.Define(cad, "/Robot"); cad.SetDefaultPrim(root.GetPrim())
+root.GetPrim().CreateAttribute("reach", Sdf.ValueTypeNames.Double).Set(500.0); cad.Save()
+sim = Usd.Stage.CreateInMemory(); UsdGeom.SetStageMetersPerUnit(sim, UsdGeom.LinearUnits.meters)
+sim.DefinePrim("/Cell/Robot").GetReferences().AddReference(os.path.join(d, "robot_extract.usda"))
+reach = sim.GetAttributeAtPath("/Cell/Robot.reach").Get()
+src = UsdGeom.GetStageMetersPerUnit(Usd.Stage.Open(os.path.join(d, "robot_extract.usda")))
+dst = UsdGeom.GetStageMetersPerUnit(sim)
+print(reach, src, dst, reach * src / dst)
+```
+
+- **A.** 500.0 0.001 1.0 500000.0
+  - [오답 · 함정: 방향 혼동] mm → m는 곱하기 0.001입니다. 정답의 근거: 기록된 원본 단위로 2단계에서 맞춥니다.
+- **B.** 0.5 0.001 1.0 0.5
+  - [오답 · 함정: 자동 변환] 레퍼런스는 단위를 자동으로 바꾸지 않아 값은 500입니다.
+- **C.** 500.0 1.0 1.0 500.0
+  - [오답 · 함정: 단위 무시] 추출 단계에서 0.001을 기록했습니다. 정답의 근거: 기록된 원본 단위로 2단계에서 맞춥니다.
+- **D.** 500.0 0.001 1.0 0.5 ✅
+  - [정답] 레퍼런스로 가져와도 값은 500 그대로이고, 원본 단위 0.001을 기록해 두었기 때문에 2단계에서 0.5 m로 맞출 수 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 기록된 원본 단위로 2단계에서 맞춥니다.  
+  
+왜 그런가요?  
+1단계 추출에서 원본 단위(metersPerUnit = 0.001)를 정확히 기록하고, 2단계에서 맞춥니다. 레퍼런스를 통해 가져와도 단위는 자동으로 바뀌지 않습니다.  
+  
+기억 팁: 기록이 있어야 맞출 수 있다.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 3단계 '2단계 교환 패턴', 5단계 '단위를 빠뜨리면 생기는 일'
+
+</details>
+
+### Q-D4-172 · 4.5 · Advanced · 분석 · doc-verified
+
+Design an exchange for one CAD source feeding both a client visual review and a physics simulator. Which design follows the lesson?
+
+> 하나의 CAD 원본이 고객 시각 리뷰와 물리 시뮬레이터 둘 다에 공급되는 교환을 설계합니다. 레슨을 따르는 설계는 무엇입니까?
+
+- **A.** One sim asset reused for review / 시뮬레이션 에셋 하나를 리뷰에도 재사용
+  - [오답 · 함정: 단일 변환] 소비자마다 기준이 달라 하나로 맞추기 어렵습니다. 정답의 근거: 추출은 하나, 변환은 소비자별입니다.
+- **B.** One faithful extract, two transforms / 추출 하나, 변환 둘 ✅
+  - [정답] 원본 충실 추출본 하나를 남기고, 시각 리뷰용(형상·재질, 단순화)과 시뮬레이션용(조인트·질량·충돌체, 미터)으로 각각 변환합니다.
+- **C.** Two separate CAD exports by hand / 손으로 CAD를 두 번 따로 내보내기
+  - [오답 · 함정: 중복] 충실한 공통 원본이 없어 일관성이 깨집니다. 정답의 근거: 추출은 하나, 변환은 소비자별입니다.
+- **D.** Full round trip for both consumers / 두 소비자 모두 완전 왕복
+  - [오답 · 함정: 과잉] 완벽한 왕복은 필요하지 않습니다. 정답의 근거: 추출은 하나, 변환은 소비자별입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 추출은 하나, 변환은 소비자별입니다.  
+  
+왜 그런가요?  
+1단계 추출은 원본에 충실하게(단위 기록 포함), 2단계 변환은 소비자에 맞게 합니다. 고객 시각화 리뷰용이라면 형상·재질만 맞으면 될 수 있습니다. 시뮬레이션용이라면 조인트·질량·충돌체가 필수입니다.  
+  
+기억 팁: 원문 하나, 통역 둘.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 4단계 '패턴이지 규칙은 아니다, 소비자마다 기준이 다르다', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-173 · 4.5 · Advanced · 분석 · doc-verified
+
+An extract records metersPerUnit = 0.001 and upAxis = Z, keeps CAD names, and maps joints to joint prims. A reviewer says it 'isn't consumer-ready'. Is that a flaw?
+
+> 추출본이 metersPerUnit = 0.001, upAxis = Z를 기록하고 CAD 이름을 유지하며 조인트를 조인트 프림으로 매핑했습니다. 리뷰어가 '소비자용으로 준비되지 않았다'고 합니다. 결함입니까?
+
+- **A.** Yes; joints should be dropped / 그렇다, 조인트는 버려야
+  - [오답 · 함정: 데이터 손실] 조인트는 시뮬레이션에 필수일 수 있습니다. 정답의 근거: 추출은 충실, 맞춤은 변환 단계입니다.
+- **B.** Yes; extracts must be in meters / 그렇다, 추출본은 미터여야
+  - [오답 · 함정: 단계 혼동] 추출본은 원본 단위를 유지합니다. 정답의 근거: 추출은 충실, 맞춤은 변환 단계입니다.
+- **C.** Yes; CAD names must be removed / 그렇다, CAD 이름은 지워야
+  - [오답 · 함정: 단계 혼동] 이름 정리는 2단계 작업입니다. 정답의 근거: 추출은 충실, 맞춤은 변환 단계입니다.
+- **D.** No; consumer fit is phase 2 / 아니다, 소비자 맞춤은 2단계 ✅
+  - [정답] 1단계 추출은 원본 단위·구조를 유지하고 단위를 기록하는 것이 목표입니다. 이름 정리·단위 변환 같은 소비자 맞춤은 2단계에서 합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 추출은 충실, 맞춤은 변환 단계입니다.  
+  
+왜 그런가요?  
+1단계(추출)는 원본 데이터를 최대한 충실하게 USD로 옮깁니다. 원본 단위·구조를 유지하고 metersPerUnit, upAxis를 정확히 기록합니다. 2단계(변환)는 소비자별 요구에 맞게 단위/축 변환, 폴리곤 단순화, 이름 정리 등을 합니다.  
+  
+기억 팁: 받아 적은 원문은 원문 그대로.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 3단계 '2단계 교환 패턴'
+
+</details>
+
+### Q-D4-174 · 4.5 · Advanced · 분석 · doc-verified
+
+Three teams propose integrations: (1) an exporter plugin in their DCC, (2) a standalone converter, (3) a plugin that lets USD read their format directly. Which statement is right?
+
+> 세 팀이 통합 방식을 제안합니다: (1) DCC 내 내보내기 플러그인, (2) 독립 변환기, (3) USD가 자기 포맷을 직접 읽게 하는 플러그인. 맞는 진술은 무엇입니까?
+
+- **A.** Only (1); USD can't read others / (1)만 맞다, USD는 남의 포맷 불가
+  - [오답 · 함정: 부정] 파일 포맷 플러그인으로 읽을 수 있습니다. 정답의 근거: 세 가지 구현 방식이 모두 가능합니다.
+- **B.** Only (2); plugins are banned / (2)만 맞다, 플러그인 금지
+  - [오답 · 함정: 금지 오해] 플러그인도 유효한 방식입니다. 정답의 근거: 세 가지 구현 방식이 모두 가능합니다.
+- **C.** Only (3); converters lose data / (3)만 맞다, 변환기는 손실
+  - [오답 · 함정: 단정] 변환기도 유효합니다. 정답의 근거: 세 가지 구현 방식이 모두 가능합니다.
+- **D.** All three are valid options / 셋 다 유효한 방식 ✅
+  - [정답] 구현 방식은 내보내기/가져오기 플러그인, 독립 변환기, 또는 다른 포맷을 USD처럼 읽게 해주는 파일 포맷 플러그인 등이 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 세 가지 구현 방식이 모두 가능합니다.  
+  
+왜 그런가요?  
+구현 방식은 내보내기/가져오기 플러그인, 독립 변환기, 또는 다른 포맷을 USD처럼 읽게 해주는 파일 포맷 플러그인(Sdf file format plugin) 등이 있습니다.  
+  
+기억 팁: 길은 여러 개.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 6단계 '구현 방식'
+
+</details>
+
+### Q-D4-175 · 4.6 · Beginner · 이해 · doc-verified
+
+In one sentence, how do payloads and instancing differ?
+
+> 페이로드와 인스턴싱의 차이를 한 문장으로 하면 무엇입니까?
+
+- **A.** Payloads share, instancing loads / 페이로드는 공유, 인스턴싱은 로드
+  - [오답 · 함정: 뒤바뀜] 역할이 뒤바뀌었습니다. 정답의 근거: 로드 제어 vs 공유입니다.
+- **B.** Both only reduce file size / 둘 다 파일 크기만 줄임
+  - [오답 · 함정: 동일시] 두 기능은 다른 문제를 풉니다. 정답의 근거: 로드 제어 vs 공유입니다.
+- **C.** What to load vs sharing loaded / 로드 결정 vs 공유 ✅
+  - [정답] 페이로드는 '무엇을 로드할지' 제어하고, 인스턴싱은 '로드된 것을 공유'합니다.
+- **D.** Both are rendering settings / 둘 다 렌더링 설정
+  - [오답 · 함정: 렌더] 둘 다 씬 구성 기능입니다. 정답의 근거: 로드 제어 vs 공유입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 로드 제어 vs 공유입니다.  
+  
+왜 그런가요?  
+페이로드는 '무엇을 로드할지' 제어하고, 인스턴싱은 '로드된 것을 공유'합니다. 페이로드와 인스턴싱이 같은 문제를 푼다고 생각하는 것은 흔한 실수입니다.  
+  
+기억 팁: 서고 vs 돌려 보기.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-176 · 4.6 · Beginner · 기억 · doc-verified
+
+What must be set on prims referencing the same asset so they share a prototype?
+
+> 같은 에셋을 레퍼런스하는 프림들이 프로토타입을 공유하려면 무엇을 지정해야 합니까?
+
+- **A.** kind = assembly set / kind = assembly 지정
+  - [오답 · 함정: kind] 모델 계층 분류일 뿐입니다. 정답의 근거: 공유하려면 instanceable = true입니다.
+- **B.** active = false on it / active = false 지정
+  - [오답 · 함정: 비활성] 프림을 비활성화할 뿐입니다. 정답의 근거: 공유하려면 instanceable = true입니다.
+- **C.** instanceable = true ✅
+  - [정답] 같은 에셋을 레퍼런스하는 프림에 instanceable = true를 지정해야 프로토타입을 공유합니다.
+- **D.** hidden = true on it / hidden = true 지정
+  - [오답 · 함정: 숨김] 표시 힌트일 뿐입니다. 정답의 근거: 공유하려면 instanceable = true입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 공유하려면 instanceable = true입니다.  
+  
+왜 그런가요?  
+같은 에셋을 레퍼런스하는 프림에 instanceable = true를 지정해야 프로토타입을 공유합니다. instanceable은 인스턴싱을 켜는 프림 메타데이터입니다.  
+  
+기억 팁: 공유 스위치.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 핵심 먼저: 3줄 요약, 시험 영어
+
+</details>
+
+### Q-D4-177 · 4.6 · Beginner · 기억 · doc-verified
+
+What is a 'prototype' in scenegraph instancing?
+
+> 씬그래프 인스턴싱에서 'prototype'은 무엇입니까?
+
+- **A.** One structure all share / 공유되는 하나의 구조 ✅
+  - [정답] prototype은 인스턴스들이 공유하는 하나의 구조입니다. prototype = 공유되는 하나의 구조입니다.
+- **B.** A draft model before approval / 승인 전 시제품 모델
+  - [오답 · 함정: 일상 의미] 시제품이라는 뜻이 아닙니다. 정답의 근거: prototype = 공유되는 하나의 구조입니다.
+- **C.** The first layer in a stack / 스택의 첫 레이어
+  - [오답 · 함정: 레이어] 레이어가 아닙니다. 정답의 근거: prototype = 공유되는 하나의 구조입니다.
+- **D.** A copy made per instance / 인스턴스마다 만든 사본
+  - [오답 · 함정: 반대] 사본이 아니라 공유 구조입니다. 정답의 근거: prototype = 공유되는 하나의 구조입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. prototype = 공유되는 하나의 구조입니다.  
+  
+왜 그런가요?  
+prototype은 인스턴스들이 공유하는 하나의 구조입니다. 컴포지션이 동일한 프림들은 하나의 프로토타입(prototype)을 공유합니다.  
+  
+기억 팁: 원본 한 권.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 2단계 '인스턴싱: 로드된 것을 공유', 시험 영어
+
+</details>
+
+### Q-D4-178 · 4.6 · Beginner · 기억 · doc-verified
+
+What is an 'instance proxy'?
+
+> 'instance proxy'는 무엇입니까?
+
+- **A.** The editable instance root / 편집 가능한 인스턴스 루트
+  - [오답 · 함정: 루트 혼동] 루트는 프록시가 아닙니다. 정답의 근거: instance proxy = 읽기 전용 자식입니다.
+- **B.** A network proxy for USD files / USD 파일용 네트워크 프록시
+  - [오답 · 함정: 네트워크] 네트워크 용어가 아닙니다. 정답의 근거: instance proxy = 읽기 전용 자식입니다.
+- **C.** A low-res stand-in mesh / 저해상도 대체 메시
+  - [오답 · 함정: 프록시 형상] 대체 형상을 뜻하지 않습니다. 정답의 근거: instance proxy = 읽기 전용 자식입니다.
+- **D.** Read-only prim in instance / 인스턴스 아래 읽기 전용 프림 ✅
+  - [정답] instance proxy는 인스턴스 아래의 읽기 전용 프림입니다. 개별 편집할 수 없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. instance proxy = 읽기 전용 자식입니다.  
+  
+왜 그런가요?  
+instance proxy는 인스턴스 아래의 읽기 전용 프림입니다. 인스턴스 아래 자식은 인스턴스 프록시라서 개별 편집할 수 없고 기본 Traverse()에도 나오지 않습니다.  
+  
+기억 팁: 돌려 보는 책엔 메모 금지.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 시험 영어, 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-179 · 4.6 · Beginner · 이해 · doc-verified
+
+In the library analogy, what corresponds to 5,000 students sharing one textbook's contents?
+
+> 도서관 비유에서 학생 5,000명이 교과서 한 권의 내용을 공유하는 것은 무엇에 해당합니까?
+
+- **A.** Payload arcs / 페이로드
+  - [오답 · 함정: 서고] 서고에 두고 요청 시 꺼내는 것이 페이로드입니다. 정답의 근거: 돌려 보기 = 인스턴싱입니다.
+- **B.** Instancing / 인스턴싱 ✅
+  - [정답] 같은 교과서 5,000권은 한 권을 여러 사람이 돌려 보듯 내용을 공유합니다(인스턴싱).
+- **C.** Sublayer stack / 서브레이어
+  - [오답 · 함정: 무관] 비유에 없는 요소입니다. 정답의 근거: 돌려 보기 = 인스턴싱입니다.
+- **D.** Variant sets / 배리언트
+  - [오답 · 함정: 무관] 비유에 없는 요소입니다. 정답의 근거: 돌려 보기 = 인스턴싱입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 돌려 보기 = 인스턴싱입니다.  
+  
+왜 그런가요?  
+도서관은 인기 없는 책을 서고에 두고 요청할 때만 꺼냅니다(페이로드). 같은 교과서 5,000권은 한 권을 여러 사람이 돌려 보듯 내용을 공유합니다(인스턴싱).  
+  
+기억 팁: 한 권을 함께 본다.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 쉬운 비유: 도서관의 복사본과 대출
+
+</details>
+
+### Q-D4-180 · 4.6 · Beginner · 기억 · doc-verified
+
+For a million bolts that are simple copies, which schema fits best?
+
+> 단순 복제인 볼트 100만 개에 가장 알맞은 스키마는 무엇입니까?
+
+- **A.** UsdGeomPointInstancer ✅
+  - [정답] 수만~수백만 개의 단순 복제는 배열로 위치를 저장하는 포인트 인스턴서(UsdGeomPointInstancer)가 적합합니다.
+- **B.** One payload per bolt prim / 볼트 프림마다 페이로드를 하나씩 붙임
+  - [오답 · 함정: 페이로드] 개별 페이로드는 대량 복제에 무겁습니다. 정답의 근거: 대량 단순 복제 = PointInstancer입니다.
+- **C.** One sublayer per bolt file / 볼트 파일마다 서브레이어를 하나씩 추가
+  - [오답 · 함정: 레이어] 레이어를 늘리면 무거워집니다. 정답의 근거: 대량 단순 복제 = PointInstancer입니다.
+- **D.** A variant set per bolt / 볼트마다 배리언트 세트를 하나씩 만듦
+  - [오답 · 함정: 배리언트] 배리언트는 복제 수단이 아닙니다. 정답의 근거: 대량 단순 복제 = PointInstancer입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 대량 단순 복제 = PointInstancer입니다.  
+  
+왜 그런가요?  
+수만~수백만 개의 단순 복제(나무, 볼트, 파티클)는 배열로 위치를 저장하는 포인트 인스턴서(UsdGeomPointInstancer)가 적합합니다.  
+  
+기억 팁: 점마다 하나씩.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 6단계 '포인트 인스턴서와 조합'
+
+</details>
+
+### Q-D4-181 · 4.6 · Beginner · 이해 · doc-verified
+
+Can each instanceable rack in a warehouse have its own position?
+
+> 창고의 instanceable 선반마다 자기 위치를 가질 수 있습니까?
+
+- **A.** Only the first rack can move / 첫 선반만 움직일 수 있음
+  - [오답 · 함정: 제약 오해] 그런 제약은 없습니다. 정답의 근거: 루트는 각자 위치를 가집니다.
+- **B.** No; all share one position / 아니다, 모두 한 위치를 공유
+  - [오답 · 함정: 공유 과대] 공유되는 것은 내부 구조입니다. 정답의 근거: 루트는 각자 위치를 가집니다.
+- **C.** Yes; each root has a transform / 그렇다, 루트마다 위치 가짐 ✅
+  - [정답] 인스턴스 루트(instanceable 프림 자체)는 각자의 위치(transform)를 가지며, 배리언트 선택 같은 오피니언도 작성할 수 있습니다.
+- **D.** Only if instancing is off / 인스턴싱을 끄면만 가능
+  - [오답 · 함정: 제약 오해] 인스턴싱 중에도 루트는 각자 위치를 가집니다. 정답의 근거: 루트는 각자 위치를 가집니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 루트는 각자 위치를 가집니다.  
+  
+왜 그런가요?  
+인스턴스 루트(instanceable 프림 자체)는 각자의 위치(transform)를 가지며, 배리언트 선택 같은 오피니언도 작성할 수 있습니다.  
+  
+기억 팁: 책은 같아도 책상 위치는 각자.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 3단계 '인스턴스 루트는 각자 다를 수 있다'
+
+</details>
+
+### Q-D4-182 · 4.6 · Beginner · 이해 · doc-verified
+
+What problem do payloads solve in a huge scene?
+
+> 거대한 씬에서 페이로드는 어떤 문제를 풉니까?
+
+- **A.** Making renders look identical / 렌더를 똑같이 보이게
+  - [오답 · 함정: 렌더] 시각화 조건 문제입니다. 정답의 근거: 페이로드 = 로드할 것 제어입니다.
+- **B.** Sharing identical structures / 동일한 구조를 공유
+  - [오답 · 함정: 인스턴싱] 공유는 인스턴싱의 역할입니다. 정답의 근거: 페이로드 = 로드할 것 제어입니다.
+- **C.** Keeping unneeded parts unloaded / 불필요한 부분 안 올림 ✅
+  - [정답] 페이로드는 무엇을 로드할지 제어해 필요 없는 부분을 아예 메모리에 올리지 않습니다.
+- **D.** Stopping teams overwriting / 팀 간 덮어쓰기 방지
+  - [오답 · 함정: 프로세스] 소유권 규칙의 영역입니다. 정답의 근거: 페이로드 = 로드할 것 제어입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 페이로드 = 로드할 것 제어입니다.  
+  
+왜 그런가요?  
+페이로드는 '무엇을 로드할지' 제어합니다. 필요 없는 부분을 아예 메모리에 올리지 않습니다.  
+  
+기억 팁: 서고에 넣어 둔다.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 1단계 '페이로드: 무엇을 로드할지'
+
+</details>
+
+### Q-D4-183 · 4.6 · Intermediate · 분석 · doc-verified
+
+A team references the same rack asset 5,000 times but sees no memory saving. What did they likely forget?
+
+> 팀이 같은 선반 에셋을 5,000번 레퍼런스했는데 메모리 절감이 없습니다. 무엇을 빠뜨렸을 가능성이 큽니까?
+
+- **A.** Marking them instanceable / instanceable 지정 ✅
+  - [정답] 레퍼런스만 쓰고 instanceable을 지정하지 않으면 구조가 공유되지 않습니다. '레퍼런스 = 자동 공유'가 아닙니다.
+- **B.** Using many more sublayers / 서브레이어를 더 많이 쓰기
+  - [오답 · 함정: 레이어] 레이어는 공유를 만들지 않습니다. 정답의 근거: 레퍼런스만으로는 공유되지 않습니다.
+- **C.** Turning on a payload arc / 페이로드 아크를 켜기
+  - [오답 · 함정: 페이로드] 페이로드는 로드 여부를 제어할 뿐입니다. 정답의 근거: 레퍼런스만으로는 공유되지 않습니다.
+- **D.** Renaming every rack prim / 모든 선반 이름 바꾸기
+  - [오답 · 함정: 이름] 이름은 공유와 관계없습니다. 정답의 근거: 레퍼런스만으로는 공유되지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 레퍼런스만으로는 공유되지 않습니다.  
+  
+왜 그런가요?  
+레퍼런스만 쓰고 instanceable을 지정하지 않으면 구조가 공유되지 않습니다. '레퍼런스 = 자동 공유'가 아닙니다.  
+  
+기억 팁: 같은 책도 각자 사면 공유가 아니다.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 5단계 '레퍼런스 ≠ 자동 공유'
+
+</details>
+
+### Q-D4-184 · 4.6 · Intermediate · 적용 · doc-verified
+
+Only Rack_0420's inner shelf must be painted red; all 5,000 racks are instanced. What should be done?
+
+> Rack_0420의 내부 선반만 빨갛게 칠해야 하는데 선반 5,000개가 모두 인스턴스입니다. 어떻게 해야 합니까?
+
+- **A.** De-instance it or pick a variant / 인스턴싱 해제나 다른 배리언트 ✅
+  - [정답] 특정 선반 하나의 내부 부품만 바꾸려면 그 프림의 instanceable을 해제하거나 배리언트를 다르게 선택해야 합니다.
+- **B.** Edit the instance proxy directly / 인스턴스 프록시를 직접 편집
+  - [오답 · 함정: 프록시 편집] 인스턴스 프록시는 개별 편집할 수 없습니다. 정답의 근거: 하나만 바꾸려면 인스턴싱 해제나 배리언트입니다.
+- **C.** Edit the shared prototype / 공유 프로토타입을 편집
+  - [오답 · 함정: 전체 변경] 5,000개가 모두 바뀝니다. 정답의 근거: 하나만 바꾸려면 인스턴싱 해제나 배리언트입니다.
+- **D.** Add a sublayer per rack / 선반마다 서브레이어 추가
+  - [오답 · 함정: 레이어] 프록시 편집 제약을 풀지 못합니다. 정답의 근거: 하나만 바꾸려면 인스턴싱 해제나 배리언트입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 하나만 바꾸려면 인스턴싱 해제나 배리언트입니다.  
+  
+왜 그런가요?  
+인스턴스 루트 아래 자식들은 '인스턴스 프록시'로, 개별 편집이 불가능합니다. 특정 선반 하나의 내부 부품만 바꾸려면 그 프림의 instanceable을 해제하거나 배리언트를 다르게 선택해야 합니다.  
+  
+기억 팁: 메모하려면 내 책을 따로.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 4단계 '인스턴스 프록시는 편집할 수 없다', 쉬운 비유: 도서관의 복사본과 대출
+
+</details>
+
+### Q-D4-185 · 4.6 · Intermediate · 분석 · doc-verified
+
+A QA script using stage.Traverse() reports that no instanced rack contains any shelves. Why?
+
+> stage.Traverse()를 쓰는 QA 스크립트가 인스턴스 선반 안에 선반판이 하나도 없다고 보고합니다. 이유는 무엇입니까?
+
+- **A.** Shelves need a payload / 선반판마다 페이로드가 꼭 필요함
+  - [오답 · 함정: 페이로드] 페이로드와 관계없습니다. 정답의 근거: 기본 Traverse()는 인스턴스 내부를 돌지 않습니다.
+- **B.** Instancing deletes children / 인스턴싱이 자식 프림을 지워 버림
+  - [오답 · 함정: 삭제 오해] 자식은 공유될 뿐 지워지지 않습니다. 정답의 근거: 기본 Traverse()는 인스턴스 내부를 돌지 않습니다.
+- **C.** The racks failed to load / 선반 에셋이 아예 로드되지 않았음
+  - [오답 · 함정: 로드] 증상은 순회 방식 때문입니다. 정답의 근거: 기본 Traverse()는 인스턴스 내부를 돌지 않습니다.
+- **D.** Traverse() skips proxies / Traverse()가 프록시 생략 ✅
+  - [정답] 기본 Traverse()는 인스턴스 프록시를 따라 내려가지 않으므로 스크립트가 인스턴스 내부를 찾지 못할 수 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 기본 Traverse()는 인스턴스 내부를 돌지 않습니다.  
+  
+왜 그런가요?  
+또 기본 Traverse()는 인스턴스 프록시를 따라 내려가지 않으므로, 스크립트가 인스턴스 내부를 찾지 못할 수 있습니다.  
+  
+기억 팁: 돌려 보는 책은 목록에 안 뜬다.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 4단계 '인스턴스 프록시는 편집할 수 없다'
+
+</details>
+
+### Q-D4-186 · 4.6 · Intermediate · 분석 · doc-verified
+
+All racks are instanceable, but half select size='tall' and half 'short'. How many prototypes should you expect?
+
+> 모든 선반이 instanceable인데 절반은 size='tall', 절반은 'short'를 선택합니다. 프로토타입은 몇 개를 예상해야 합니까?
+
+- **A.** Zero; variants block it / 0개, 배리언트가 막음
+  - [오답 · 함정: 금지 오해] 배리언트가 있어도 인스턴싱됩니다. 정답의 근거: 컴포지션 종류마다 프로토타입이 생깁니다.
+- **B.** One shared by all racks / 모든 선반이 하나 공유
+  - [오답 · 함정: 단일] 컴포지션이 다르면 따로 생깁니다. 정답의 근거: 컴포지션 종류마다 프로토타입이 생깁니다.
+- **C.** One per rack instance / 선반마다 하나씩
+  - [오답 · 함정: 공유 없음] 같은 선택끼리는 공유합니다. 정답의 근거: 컴포지션 종류마다 프로토타입이 생깁니다.
+- **D.** Two, one per choice / 두 개, 선택마다 하나 ✅
+  - [정답] 배리언트 선택이 다르면 컴포지션이 달라지므로 별도 프로토타입이 생깁니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 컴포지션 종류마다 프로토타입이 생깁니다.  
+  
+왜 그런가요?  
+인스턴스 루트(instanceable 프림 자체)는 배리언트 선택 같은 오피니언도 작성할 수 있습니다. 배리언트 선택이 다르면 컴포지션이 달라지므로 별도 프로토타입이 생깁니다.  
+  
+기억 팁: 판본이 둘이면 원본도 둘.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 3단계 '인스턴스 루트는 각자 다를 수 있다'
+
+</details>
+
+### Q-D4-187 · 4.6 · Intermediate · 적용 · doc-verified
+
+A city scene has 2,000 identical buildings that should be unloaded until needed, and shared when loaded. Which combination fits?
+
+> 도시 씬에 똑같은 건물 2,000채가 있고, 필요할 때까지 언로드하고 로드되면 공유해야 합니다. 어떤 조합이 맞습니까?
+
+- **A.** Payloads only, no instancing / 페이로드만, 인스턴싱 없음
+  - [오답 · 함정: 공유 누락] 로드된 뒤 공유가 안 됩니다. 정답의 근거: 두 기능은 함께 쓸 수 있습니다.
+- **B.** Instances with payloads inside / 페이로드를 품은 인스턴스 ✅
+  - [정답] 페이로드와 인스턴싱은 함께 쓸 수 있습니다(인스턴스 안에 페이로드). 효과는 실제 규모의 대표 씬에서 측정합니다.
+- **C.** Instancing only, no payloads / 인스턴싱만, 페이로드 없음
+  - [오답 · 함정: 로드 제어 누락] 필요할 때까지 미루지 못합니다. 정답의 근거: 두 기능은 함께 쓸 수 있습니다.
+- **D.** One sublayer per building / 건물마다 서브레이어
+  - [오답 · 함정: 레이어] 로드 제어도 공유도 안 됩니다. 정답의 근거: 두 기능은 함께 쓸 수 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 두 기능은 함께 쓸 수 있습니다.  
+  
+왜 그런가요?  
+페이로드와 인스턴싱은 함께 쓸 수 있으며(인스턴스 안에 페이로드), 효과는 실제 규모의 대표 씬에서 측정해야 합니다.  
+  
+기억 팁: 서고에 두되, 꺼내면 돌려 보기.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 6단계 '포인트 인스턴서와 조합'
+
+</details>
+
+### Q-D4-188 · 4.6 · Intermediate · 분석 · doc-verified
+
+A lead claims payloads and instancing are two names for the same optimization. Why is that wrong?
+
+> 리드가 페이로드와 인스턴싱은 같은 최적화의 두 이름이라고 주장합니다. 왜 틀렸습니까?
+
+- **A.** Neither exists in OpenUSD / 둘 다 OpenUSD에 없다
+  - [오답 · 함정: 부정] 둘 다 핵심 기능입니다. 정답의 근거: 로드 제어와 공유는 다른 문제입니다.
+- **B.** Payloads are only for textures / 페이로드는 텍스처 전용
+  - [오답 · 함정: 범위 오해] 페이로드는 씬 일부의 로드를 제어합니다. 정답의 근거: 로드 제어와 공유는 다른 문제입니다.
+- **C.** Instancing is only for lights / 인스턴싱은 조명 전용
+  - [오답 · 함정: 범위 오해] 반복 에셋 전반에 씁니다. 정답의 근거: 로드 제어와 공유는 다른 문제입니다.
+- **D.** They solve different problems / 서로 다른 문제를 푼다 ✅
+  - [정답] 페이로드는 무엇을 로드할지 제어하고, 인스턴싱은 로드된 것을 공유합니다. 같은 문제를 푼다고 생각하는 것은 흔한 실수입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 로드 제어와 공유는 다른 문제입니다.  
+  
+왜 그런가요?  
+페이로드는 '무엇을 로드할지' 제어하고, 인스턴싱은 '로드된 것을 공유'합니다.  
+  
+기억 팁: 서고와 돌려 보기는 다르다.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-189 · 4.6 · Intermediate · 적용 · doc-verified
+
+A forest needs 300,000 simple trees, while a plant needs 5,000 detailed robot cells with editable roots. Which pairing fits?
+
+> 숲에는 단순한 나무 30만 그루가, 공장에는 루트를 편집할 수 있는 정밀 로봇 셀 5,000개가 필요합니다. 어떤 짝이 맞습니까?
+
+- **A.** Trees: instancing; cells: PointInstancer / 나무: 인스턴싱, 셀: 포인트 인스턴서
+  - [오답 · 함정: 뒤바뀜] 짝이 뒤바뀌었습니다. 정답의 근거: 단순 대량 = 포인트 인스턴서, 복잡 반복 = 인스턴싱입니다.
+- **B.** Trees: PointInstancer; cells: instancing / 나무: 포인트 인스턴서, 셀: 인스턴싱 ✅
+  - [정답] 수만~수백만 개의 단순 복제는 포인트 인스턴서, 각자 위치와 오피니언을 가진 복잡한 반복 에셋은 씬그래프 인스턴싱이 맞습니다.
+- **C.** Both: one payload per item / 둘 다 항목마다 페이로드
+  - [오답 · 함정: 페이로드] 공유가 되지 않습니다. 정답의 근거: 단순 대량 = 포인트 인스턴서, 복잡 반복 = 인스턴싱입니다.
+- **D.** Both: plain references only / 둘 다 일반 레퍼런스만
+  - [오답 · 함정: 공유 누락] instanceable 없이 공유되지 않습니다. 정답의 근거: 단순 대량 = 포인트 인스턴서, 복잡 반복 = 인스턴싱입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 단순 대량 = 포인트 인스턴서, 복잡 반복 = 인스턴싱입니다.  
+  
+왜 그런가요?  
+수만~수백만 개의 단순 복제(나무, 볼트, 파티클)는 배열로 위치를 저장하는 포인트 인스턴서(UsdGeomPointInstancer)가 적합합니다. 인스턴스 루트(instanceable 프림 자체)는 각자의 위치(transform)를 가지며, 배리언트 선택 같은 오피니언도 작성할 수 있습니다.  
+  
+기억 팁: 점 배열 vs 공유 구조.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 3단계 '인스턴스 루트는 각자 다를 수 있다', 6단계 '포인트 인스턴서와 조합'
+
+</details>
+
+### Q-D4-190 · 4.6 · Intermediate · 분석 · doc-verified
+
+After enabling instancing on a test scene of 10 racks, the team reports a 70% gain and wants to ship. What does the lesson add?
+
+> 선반 10개짜리 시험 씬에 인스턴싱을 켜고 70% 개선을 보고한 팀이 바로 적용하려 합니다. 레슨은 무엇을 덧붙입니까?
+
+- **A.** Disable it to be safe / 안전하게 끈다
+  - [오답 · 함정: 과잉 반응] 근거 없이 되돌리는 것입니다. 정답의 근거: 효과는 대표 씬에서 확인합니다.
+- **B.** Ship; small tests are enough / 적용, 작은 시험으로 충분
+  - [오답 · 함정: 일반화] 작은 씬 결과는 보장되지 않습니다. 정답의 근거: 효과는 대표 씬에서 확인합니다.
+- **C.** Measure on a real-scale scene / 실제 규모 대표 씬에서 측정 ✅
+  - [정답] 페이로드와 인스턴싱의 효과는 실제 규모의 대표 씬에서 측정해야 합니다. 효과는 대표 씬에서 확인합니다.
+- **D.** Add payloads everywhere too / 페이로드도 전부 추가
+  - [오답 · 함정: 일괄 적용] 측정 없이 기능을 더하는 것입니다. 정답의 근거: 효과는 대표 씬에서 확인합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 효과는 대표 씬에서 확인합니다.  
+  
+왜 그런가요?  
+페이로드와 인스턴싱은 함께 쓸 수 있으며(인스턴스 안에 페이로드), 효과는 실제 규모의 대표 씬에서 측정해야 합니다.  
+  
+기억 팁: 실전 크기로 재측정.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 6단계 '포인트 인스턴서와 조합'
+
+</details>
+
+### Q-D4-191 · 4.6 · Advanced · 분석 · 심화 · code-verified
+
+Four racks reference one asset. The script counts prototypes before and after marking them instanceable, then after one rack picks a different variant. What does this code print?
+
+> 선반 4개가 에셋 하나를 레퍼런스합니다. 스크립트가 instanceable 지정 전후, 그리고 한 선반이 다른 배리언트를 고른 뒤 프로토타입 수를 셉니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+rack = Sdf.Layer.CreateAnonymous("rack.usda")
+lib = Usd.Stage.Open(rack)
+root = lib.DefinePrim("/Rack"); lib.SetDefaultPrim(root)
+size = root.GetVariantSets().AddVariantSet("size")
+for v in ["short", "tall"]:
+    size.AddVariant(v); size.SetVariantSelection(v)
+    with size.GetVariantEditContext():
+        lib.DefinePrim(f"/Rack/Shelf_{v}")
+size.SetVariantSelection("short")
+store = Usd.Stage.CreateInMemory()
+for i in range(4):
+    store.DefinePrim(f"/Store/Rack_{i}").GetReferences().AddReference(rack.identifier)
+counts = [len(store.GetPrototypes())]
+for i in range(4):
+    store.GetPrimAtPath(f"/Store/Rack_{i}").SetInstanceable(True)
+counts.append(len(store.GetPrototypes()))
+store.GetPrimAtPath("/Store/Rack_3").GetVariantSets().GetVariantSet("size").SetVariantSelection("tall")
+counts.append(len(store.GetPrototypes()))
+print(*counts)
+```
+
+- **A.** 0 1 1
+  - [오답 · 함정: 배리언트 무시] 배리언트 선택이 다르면 별도 프로토타입이 생깁니다.
+- **B.** 4 1 2
+  - [오답 · 함정: 레퍼런스 = 공유 착각] 레퍼런스만으로는 프로토타입이 생기지 않습니다.
+- **C.** 0 1 2 ✅
+  - [정답] 레퍼런스만 하면 공유되지 않아 0개, instanceable 지정 후 1개, 한 선반의 배리언트가 달라지면 컴포지션이 달라져 2개가 됩니다.
+- **D.** 0 4 4
+  - [오답 · 함정: 공유 없음 착각] 같은 컴포지션끼리는 하나를 공유합니다. 정답의 근거: instanceable과 컴포지션 동일성이 공유를 정합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. instanceable과 컴포지션 동일성이 공유를 정합니다.  
+  
+왜 그런가요?  
+레퍼런스만 쓰고 instanceable을 지정하지 않으면 구조가 공유되지 않습니다. 배리언트 선택이 다르면 컴포지션이 달라지므로 별도 프로토타입이 생깁니다.  
+  
+기억 팁: 스위치 → 공유, 판본 차이 → 원본 추가.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 3단계 '인스턴스 루트는 각자 다를 수 있다', 5단계 '레퍼런스 ≠ 자동 공유'
+
+</details>
+
+### Q-D4-192 · 4.6 · Advanced · 분석 · 심화 · code-verified
+
+A QA script counts prims with the default traversal and with instance proxies included, then checks one child. What does this code print?
+
+> QA 스크립트가 기본 순회와 인스턴스 프록시를 포함한 순회로 프림 수를 세고, 자식 하나를 확인합니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+unit = Sdf.Layer.CreateAnonymous("unit.usda")
+lib = Usd.Stage.Open(unit)
+lib.SetDefaultPrim(lib.DefinePrim("/Unit")); lib.DefinePrim("/Unit/Shelf")
+hall = Usd.Stage.CreateInMemory()
+for i in range(4):
+    bay = hall.DefinePrim(f"/Hall/Bay_{i}")
+    bay.GetReferences().AddReference(unit.identifier)
+    bay.SetInstanceable(True)
+plain = len(list(hall.Traverse()))
+deep = len(list(hall.Traverse(Usd.TraverseInstanceProxies())))
+print(plain, deep, hall.GetPrimAtPath("/Hall/Bay_0/Shelf").IsInstanceProxy())
+```
+
+- **A.** 5 9 True ✅
+  - [정답] 기본 Traverse()는 /Hall과 인스턴스 루트 4개만 돌아 5개이고, 프록시를 포함하면 각 선반판 4개가 더해져 9개입니다. 자식은 인스턴스 프록시입니다.
+- **B.** 9 9 True
+  - [오답 · 함정: 프록시 포함 착각] 기본 Traverse()는 인스턴스 프록시를 따라 내려가지 않습니다.
+- **C.** 5 5 False
+  - [오답 · 함정: 자식 없음 착각] 프록시 순회를 켜면 자식이 보입니다. 정답의 근거: 기본 순회는 인스턴스 내부를 건너뜁니다.
+- **D.** 5 9 False
+  - [오답 · 함정: 프록시 판정 착각] 인스턴스 아래 자식은 인스턴스 프록시입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 기본 순회는 인스턴스 내부를 건너뜁니다.  
+  
+왜 그런가요?  
+인스턴스 아래 자식은 인스턴스 프록시라서 개별 편집할 수 없고 기본 Traverse()에도 나오지 않습니다.  
+  
+기억 팁: 목록에 안 뜨는 공유본.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 4단계 '인스턴스 프록시는 편집할 수 없다', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-193 · 4.6 · Advanced · 분석 · doc-verified
+
+A warehouse twin has 5,000 identical racks (each needing its own position), 1 million bolts, and remote zones rarely viewed. Which plan matches the lesson?
+
+> 창고 트윈에 각자 위치가 필요한 똑같은 선반 5,000개, 볼트 100만 개, 거의 보지 않는 원격 구역이 있습니다. 레슨에 맞는 계획은 무엇입니까?
+
+- **A.** Reference racks without instanceable / instanceable 없이 선반 레퍼런스
+  - [오답 · 함정: 공유 누락] 레퍼런스만으로는 공유되지 않습니다. 정답의 근거: 문제마다 맞는 도구를 고릅니다.
+- **B.** Payload everything; nothing else / 모두 페이로드, 다른 것 없음
+  - [오답 · 함정: 단일 처방] 공유와 대량 복제 문제가 남습니다. 정답의 근거: 문제마다 맞는 도구를 고릅니다.
+- **C.** Instance, PointInstancer, payloads / 인스턴싱·포인트 인스턴서·페이로드 ✅
+  - [정답] 반복 선반은 instanceable로 공유하고, 단순 대량 볼트는 포인트 인스턴서, 거의 안 보는 구역은 페이로드로 로드를 미룹니다.
+- **D.** Make each bolt an instanceable prim / 볼트마다 instanceable 프림
+  - [오답 · 함정: 과도한 프림] 100만 개 단순 복제는 포인트 인스턴서가 적합합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 문제마다 맞는 도구를 고릅니다.  
+  
+왜 그런가요?  
+같은 에셋을 레퍼런스하는 프림에 instanceable = true를 지정해야 프로토타입을 공유합니다. 수만~수백만 개의 단순 복제(나무, 볼트, 파티클)는 포인트 인스턴서(UsdGeomPointInstancer)가 적합합니다. 페이로드는 '무엇을 로드할지' 제어합니다.  
+  
+기억 팁: 공유·점 배열·서고.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 6단계 '포인트 인스턴서와 조합', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-194 · 4.6 · Advanced · 분석 · 심화 · code-verified
+
+A script tries to author an attribute on a shelf under an instanced rack. What does this code print?
+
+> 스크립트가 인스턴스 선반 아래 선반판에 어트리뷰트를 작성하려 합니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+unit = Sdf.Layer.CreateAnonymous("unit.usda")
+lib = Usd.Stage.Open(unit)
+lib.SetDefaultPrim(lib.DefinePrim("/Unit")); lib.DefinePrim("/Unit/Board")
+depot = Usd.Stage.CreateInMemory()
+rack = depot.DefinePrim("/Depot/Rack_0420")
+rack.GetReferences().AddReference(unit.identifier)
+rack.SetInstanceable(True)
+board = depot.GetPrimAtPath("/Depot/Rack_0420/Board")
+try:
+    board.CreateAttribute("paint", Sdf.ValueTypeNames.String).Set("red")
+    result = "edited"
+except Exception:
+    result = "blocked"
+print(result, board.IsInstanceProxy())
+```
+
+- **A.** edited True
+  - [오답 · 함정: 편집 가능 착각] 인스턴스 프록시는 개별 편집할 수 없습니다. 정답의 근거: 인스턴스 프록시는 편집할 수 없습니다.
+- **B.** blocked True ✅
+  - [정답] 인스턴스 프록시에는 오피니언을 작성할 수 없어 오류가 나고(blocked), 해당 프림은 인스턴스 프록시로 확인됩니다.
+- **C.** edited False
+  - [오답 · 함정: 프록시 아님 착각] 인스턴스 아래 자식은 프록시입니다. 정답의 근거: 인스턴스 프록시는 편집할 수 없습니다.
+- **D.** blocked False
+  - [오답 · 함정: 판정 착각] IsInstanceProxy()는 True입니다. 정답의 근거: 인스턴스 프록시는 편집할 수 없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 인스턴스 프록시는 편집할 수 없습니다.  
+  
+왜 그런가요?  
+인스턴스 루트 아래 자식들은 '인스턴스 프록시'로, 개별 편집이 불가능합니다. 특정 선반 하나의 내부 부품만 바꾸려면 그 프림의 instanceable을 해제하거나 배리언트를 다르게 선택해야 합니다.  
+  
+기억 팁: 공유본엔 메모 금지.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 4단계 '인스턴스 프록시는 편집할 수 없다'
+
+</details>
+
+### Q-D4-195 · 4.7 · Beginner · 기억 · doc-verified
+
+A robotics firm's OpenUSD adoption case lists the current problem, proposed change, expected result, and cost. Which two elements are still missing?
+
+> 한 로봇 회사의 OpenUSD 도입 사례에 현재 문제, 제안 변경, 기대 결과, 비용이 들어 있습니다. 아직 빠진 두 요소는 무엇입니까?
+
+- **A.** Logo design and slogan / 로고 디자인과 슬로건
+  - [오답 · 함정: 홍보물] 홍보 요소는 여섯 요소에 들지 않습니다. 정답의 근거: 여섯 요소: 문제·변경·결과·비용·증거·대안입니다.
+- **B.** Acceptance evidence, fallback / 수용 증거와 대안 ✅
+  - [정답] 도입 사례는 현재 문제(기준값), 제안 변경, 기대 결과, 비용, 수용 증거, 대안의 여섯 요소로 이루어집니다. 남은 둘은 수용 증거와 대안입니다.
+- **C.** Render images and a demo / 렌더 이미지와 데모
+  - [오답 · 함정: 이미지] 멋진 렌더 이미지는 사례의 증거가 아닙니다. 정답의 근거: 여섯 요소: 문제·변경·결과·비용·증거·대안입니다.
+- **D.** Team photos and staff job titles / 팀 사진과 직함
+  - [오답 · 함정: 무관] 팀 소개는 의사결정 근거가 아닙니다. 정답의 근거: 여섯 요소: 문제·변경·결과·비용·증거·대안입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 여섯 요소: 문제·변경·결과·비용·증거·대안입니다.  
+  
+왜 그런가요?  
+도입 사례 = 현재 문제(기준값), 제안 변경, 기대 결과, 비용, 수용 증거, 대안의 여섯 요소입니다. 목록에 없는 두 가지는 성공 판단 기준(수용 증거)과 실패 시 계획(대안)입니다.  
+  
+기억 팁: 문·변·결·비·증·대.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-196 · 4.7 · Beginner · 기억 · doc-verified
+
+Before piloting layered cell assembly, an engineer records that layout changes currently take 3 days on average. What is this number called in the adoption case?
+
+> 레이어 기반 셀 조립을 시범 운영하기 전에 엔지니어가 레이아웃 변경 반영에 현재 평균 3일이 걸린다고 기록했습니다. 도입 사례에서 이 수치를 무엇이라고 합니까?
+
+- **A.** The success target / 성공 목표치
+  - [오답 · 함정: 목표 혼동] 3일은 목표가 아니라 지금 측정한 값입니다. 정답의 근거: 변경 전 측정값 = 기준값입니다.
+- **B.** The fallback plan / 대안 계획
+  - [오답 · 함정: 대안 혼동] 대안은 기준 미달 시 되돌리기·축소 계획입니다. 정답의 근거: 변경 전 측정값 = 기준값입니다.
+- **C.** The license cost / 라이선스 비용
+  - [오답 · 함정: 비용 혼동] 비용은 라이선스·변환기·교육 등입니다. 정답의 근거: 변경 전 측정값 = 기준값입니다.
+- **D.** The baseline / 기준값 ✅
+  - [정답] 변경 전에 측정한 현재 수준을 기준값(baseline)이라고 합니다. 현재 문제 요소에서 기준값을 측정해 제시합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 변경 전 측정값 = 기준값입니다.  
+  
+왜 그런가요?  
+현재 문제: 지금 무엇이 문제인가? 기준값(baseline)을 측정해 제시합니다. 평균 3일은 변경 전에 잰 현재 수준이므로 기준값입니다.  
+  
+기억 팁: 시작 몸무게.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 1단계 '현재 문제와 기준값', 시험 영어
+
+</details>
+
+### Q-D4-197 · 4.7 · Beginner · 이해 · doc-verified
+
+A manager announces, 'We converted 1,000 files to USD, so the pilot succeeded.' What kind of figure is this?
+
+> 관리자가 'USD 파일 1,000개를 변환했으니 파일럿은 성공'이라고 발표했습니다. 이 수치는 어떤 종류입니까?
+
+- **A.** Activity, not outcome / 결과가 아닌 활동 수치 ✅
+  - [정답] '변환된 파일 수'는 활동 수치이며, 목표로 한 지연이 줄었다는 증거가 아닙니다.
+- **B.** A verified outcome metric / 검증된 결과 지표
+  - [오답 · 함정: 결과 혼동] 파일 수는 지연 감소를 보여 주지 않습니다. 정답의 근거: 파일 수는 활동 수치입니다.
+- **C.** A measured baseline value / 측정된 기준값
+  - [오답 · 함정: 기준값 혼동] 기준값은 변경 전 현재 수준입니다. 정답의 근거: 파일 수는 활동 수치입니다.
+- **D.** A complete acceptance test / 완료된 수용 테스트 결과
+  - [오답 · 함정: 증거 혼동] 수용 증거는 결과 기준으로 정합니다. 정답의 근거: 파일 수는 활동 수치입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 파일 수는 활동 수치입니다.  
+  
+왜 그런가요?  
+'변환된 파일 수', '교육 이수 인원' 같은 활동 수치도 목표로 한 지연이 줄었다는 증거가 아닙니다. 핸드오프 시간처럼 결과를 측정해야 합니다.  
+  
+기억 팁: 헬스장 30번은 증거가 아니다.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 4단계 '이미지와 활동 수치는 증거가 아니다'
+
+</details>
+
+### Q-D4-198 · 4.7 · Beginner · 이해 · doc-verified
+
+In the diet-plan analogy, what does 'I went to the gym 30 times' correspond to?
+
+> 다이어트 계획서 비유에서 '헬스장에 30번 갔다'는 무엇에 해당합니까?
+
+- **A.** The starting weight / 시작 몸무게
+  - [오답 · 함정: 기준값] 시작 몸무게는 기준값에 해당합니다. 정답의 근거: 헬스장 방문 횟수 = 활동 수치입니다.
+- **B.** An activity count / 활동 수치 ✅
+  - [정답] '운동복을 샀다'나 '헬스장에 30번 갔다'는 다이어트 성공의 증거가 아닙니다. 도입 사례의 활동 수치에 해당합니다.
+- **C.** The fallback diet / 바꿀 식단 계획
+  - [오답 · 함정: 대안] 식단 변경 계획은 대안에 해당합니다. 정답의 근거: 헬스장 방문 횟수 = 활동 수치입니다.
+- **D.** The weight target / 목표 몸무게
+  - [오답 · 함정: 목표] 목표 몸무게는 기대 결과에 해당합니다. 정답의 근거: 헬스장 방문 횟수 = 활동 수치입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 헬스장 방문 횟수 = 활동 수치입니다.  
+  
+왜 그런가요?  
+'운동복을 샀다'나 '헬스장에 30번 갔다'는 다이어트 성공의 증거가 아닙니다. 몸무게 변화라는 결과를 봐야 하듯, 도입 사례도 결과를 측정합니다.  
+  
+기억 팁: 운동복은 증거가 아니다.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 쉬운 비유: 다이어트 계획서
+
+</details>
+
+### Q-D4-199 · 4.7 · Beginner · 기억 · doc-verified
+
+A plant's proposal lists converter development, tool licenses, and training hours. Which element of the adoption case is this?
+
+> 한 공장의 제안서에 변환기 개발, 툴 라이선스, 교육 시간이 나열되어 있습니다. 도입 사례의 어떤 요소입니까?
+
+- **A.** Cost / 비용 ✅
+  - [정답] 비용 요소에는 툴 라이선스, 변환기 개발, 교육, 유지보수가 들어갑니다.
+- **B.** Expected result / 기대 결과
+  - [오답 · 함정: 결과] 기대 결과는 좋아질 지표와 측정 방법입니다. 정답의 근거: 라이선스·변환기·교육 = 비용입니다.
+- **C.** Acceptance evidence / 수용 증거
+  - [오답 · 함정: 증거] 수용 증거는 성공 판단 기준입니다. 정답의 근거: 라이선스·변환기·교육 = 비용입니다.
+- **D.** Baseline / 기준값
+  - [오답 · 함정: 기준값] 기준값은 변경 전 측정값입니다. 정답의 근거: 라이선스·변환기·교육 = 비용입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 라이선스·변환기·교육 = 비용입니다.  
+  
+왜 그런가요?  
+비용: 툴 라이선스, 변환기 개발, 교육, 유지보수. 제안서의 세 항목은 모두 도입에 드는 비용입니다.  
+  
+기억 팁: 돈과 시간은 비용 칸.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 3단계 '비용, 수용 증거, 대안'
+
+</details>
+
+### Q-D4-200 · 4.7 · Beginner · 기억 · doc-verified
+
+A proposal says, 'If the pilot line does not reach one day, we shrink the scope to one cell or roll back.' Which element is this?
+
+> 제안서에 '파일럿 라인이 1일에 못 미치면 범위를 셀 하나로 줄이거나 되돌린다'고 적혀 있습니다. 어떤 요소입니까?
+
+- **A.** Baseline / 기준값
+  - [오답 · 함정: 기준값] 기준값은 변경 전 측정값입니다. 정답의 근거: 미달 시 되돌리기·축소 = 대안입니다.
+- **B.** Fallback plan / 대안 ✅
+  - [정답] 대안(fallback)은 기준을 충족하지 못하면 어떻게 되돌리거나 축소하는지를 정한 계획입니다.
+- **C.** Proposed change / 제안 변경
+  - [오답 · 함정: 변경] 제안 변경은 적용할 기능과 범위입니다. 정답의 근거: 미달 시 되돌리기·축소 = 대안입니다.
+- **D.** Cost estimate / 비용 추정
+  - [오답 · 함정: 비용] 비용은 라이선스·교육 등입니다. 정답의 근거: 미달 시 되돌리기·축소 = 대안입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 미달 시 되돌리기·축소 = 대안입니다.  
+  
+왜 그런가요?  
+대안(fallback): 기준을 충족하지 못하면 어떻게 되돌리거나 축소하는가. 범위 축소와 되돌리기를 미리 정해 둔 문장이므로 대안입니다.  
+  
+기억 팁: 안 되면 식단을 바꾼다.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 3단계 '비용, 수용 증거, 대안'
+
+</details>
+
+### Q-D4-201 · 4.7 · Beginner · 이해 · doc-verified
+
+A vendor presents a single stunning render of a factory twin as its whole adoption case. What is the problem?
+
+> 벤더가 공장 트윈의 멋진 렌더 이미지 한 장을 도입 사례 전부로 제시했습니다. 무엇이 문제입니까?
+
+- **A.** Nothing; it proves value / 문제없음, 가치 증명됨
+  - [오답 · 함정: 과신] 이미지는 결과를 증명하지 못합니다. 정답의 근거: 렌더 이미지는 사례가 아닙니다.
+- **B.** Renders must be animated / 렌더는 애니메이션이어야 함
+  - [오답 · 함정: 형식] 형식이 아니라 증거가 문제입니다. 정답의 근거: 렌더 이미지는 사례가 아닙니다.
+- **C.** It needs more renders / 렌더가 더 많아야 함
+  - [오답 · 함정: 양] 이미지를 늘려도 증거가 되지 않습니다. 정답의 근거: 렌더 이미지는 사례가 아닙니다.
+- **D.** An image is not evidence / 이미지는 증거가 아님 ✅
+  - [정답] 멋진 렌더 이미지 한 장은 사례가 아닙니다. 결과를 측정한 수치가 있어야 합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 렌더 이미지는 사례가 아닙니다.  
+  
+왜 그런가요?  
+멋진 렌더 이미지 한 장은 사례가 아닙니다. 렌더 이미지나 활동 수치가 아니라 핸드오프 시간, 재작업 건수 같은 결과를 측정합니다.  
+  
+기억 팁: 사진보다 체중계.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 4단계 '이미지와 활동 수치는 증거가 아니다', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-202 · 4.7 · Beginner · 이해 · doc-verified
+
+A proposal states, 'If the pilot line reflects layout changes in one day or less, we call it a success.' Which element is this?
+
+> 제안서에 '파일럿 라인에서 레이아웃 변경을 1일 이하로 반영하면 성공으로 본다'고 적혀 있습니다. 어떤 요소입니까?
+
+- **A.** Cost breakdown / 비용 내역
+  - [오답 · 함정: 비용] 비용은 라이선스·교육 등입니다. 정답의 근거: 성공 판단 기준 = 수용 증거입니다.
+- **B.** Baseline measurement / 기준값 측정
+  - [오답 · 함정: 기준값] 기준값은 변경 전 현재 수준입니다. 정답의 근거: 성공 판단 기준 = 수용 증거입니다.
+- **C.** Proposed change / 제안 변경
+  - [오답 · 함정: 변경] 제안 변경은 기능과 적용 범위입니다. 정답의 근거: 성공 판단 기준 = 수용 증거입니다.
+- **D.** Acceptance evidence / 수용 증거 ✅
+  - [정답] 수용 증거는 어떤 결과가 나오면 성공으로 판단하는지를 미리 정한 것입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 성공 판단 기준 = 수용 증거입니다.  
+  
+왜 그런가요?  
+수용 증거: 어떤 결과가 나오면 성공으로 판단하는가. 레슨 예시도 '수용 증거: 파일럿 1라인에서 1일 이하면 성공'입니다.  
+  
+기억 팁: 합격선을 먼저 긋는다.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 3단계 '비용, 수용 증거, 대안', 그림으로 보기
+
+</details>
+
+### Q-D4-203 · 4.7 · Intermediate · 적용 · doc-verified
+
+A team adopted per-team layers to cut handoff delays between design and simulation. Which metric should the adoption case report?
+
+> 한 팀이 설계와 시뮬레이션 사이 핸드오프 지연을 줄이려고 팀별 레이어를 도입했습니다. 도입 사례는 어떤 지표를 보고해야 합니까?
+
+- **A.** Staff who finished training / 교육 이수 인원
+  - [오답 · 함정: 활동] 교육 이수 인원은 활동 수치입니다. 정답의 근거: 목표와 같은 결과 지표를 잽니다.
+- **B.** Number of layers created / 생성한 레이어 수
+  - [오답 · 함정: 활동] 레이어 수는 활동 수치입니다. 정답의 근거: 목표와 같은 결과 지표를 잽니다.
+- **C.** Average handoff time / 평균 핸드오프 시간 ✅
+  - [정답] 목표가 핸드오프 지연 감소이므로 핸드오프 시간이라는 결과를 측정해야 합니다.
+- **D.** Files converted to USD / USD로 변환한 파일 수
+  - [오답 · 함정: 활동] 변환 파일 수는 활동 수치입니다. 정답의 근거: 목표와 같은 결과 지표를 잽니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 목표와 같은 결과 지표를 잽니다.  
+  
+왜 그런가요?  
+렌더 이미지나 활동 수치가 아니라 핸드오프 시간, 재작업 건수 같은 결과를 측정합니다. 레이어 수·교육 인원·변환 파일 수는 모두 활동 수치입니다.  
+  
+기억 팁: 줄이려던 그것을 잰다.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-204 · 4.7 · Intermediate · 분석 · doc-verified
+
+A pilot cut layout updates from 3 days to 2, but the agreed target was 1 day. What should the team do?
+
+> 파일럿에서 레이아웃 반영이 3일에서 2일로 줄었지만 합의한 목표는 1일이었습니다. 팀은 어떻게 해야 합니까?
+
+- **A.** Show training counts as success / 교육 인원을 성공으로 제시
+  - [오답 · 함정: 활동 수치] 활동 수치로 성공을 주장하는 것입니다. 정답의 근거: 미달이면 정직 보고 + 정해 둔 대안입니다.
+- **B.** Redefine the baseline as 2 days / 기준값을 2일로 다시 정함
+  - [오답 · 함정: 사후 변경] 기준값을 사후에 바꾸면 신뢰가 무너집니다. 정답의 근거: 미달이면 정직 보고 + 정해 둔 대안입니다.
+- **C.** Report honestly; apply fallback / 정직하게 보고하고 대안 적용 ✅
+  - [정답] 목표에 못 미치면 미리 정한 기준과 대안 계획에 따라 결정하고, 측정값을 있는 그대로 보고합니다.
+- **D.** Hide the result until it improves / 개선될 때까지 결과 숨김
+  - [오답 · 함정: 은폐] 결과를 숨기면 사례의 신뢰가 무너집니다. 정답의 근거: 미달이면 정직 보고 + 정해 둔 대안입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 미달이면 정직 보고 + 정해 둔 대안입니다.  
+  
+왜 그런가요?  
+사례를 쓸 때 미리 정한 기준과 대안 계획(되돌리기, 범위 축소, 다른 방법 시험)에 따라 결정하고, 측정값을 있는 그대로 정직하게 보고합니다.  
+  
+기억 팁: 못 빼도 체중계 숫자는 그대로.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 5단계 '파일럿이 목표에 못 미쳤을 때'
+
+</details>
+
+### Q-D4-205 · 4.7 · Intermediate · 분석 · doc-verified
+
+After a pilot misses its goal, a lead quietly rewrites the recorded baseline so the improvement looks larger. Why is this harmful?
+
+> 파일럿이 목표에 못 미치자 담당자가 기록된 기준값을 몰래 고쳐 개선 폭이 커 보이게 했습니다. 왜 해롭습니까?
+
+- **A.** It destroys the case's trust / 사례의 신뢰가 무너짐 ✅
+  - [정답] 나중에 기준값을 바꾸는 것은 사례의 신뢰를 무너뜨립니다. 기준값은 사후에 바꾸지 않습니다.
+- **B.** Baselines must be in hours / 기준값은 시간 단위여야 함
+  - [오답 · 함정: 단위] 단위가 문제가 아닙니다. 정답의 근거: 기준값은 사후에 바꾸지 않습니다.
+- **C.** It only changes the cost / 비용만 바뀔 뿐임
+  - [오답 · 함정: 축소] 비용과 관계없는 신뢰 문제입니다. 정답의 근거: 기준값은 사후에 바꾸지 않습니다.
+- **D.** It is fine if documented later / 나중에 기록하면 괜찮음
+  - [오답 · 함정: 합리화] 사후 기준 변경은 기록해도 정당화되지 않습니다. 정답의 근거: 기준값은 사후에 바꾸지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 기준값은 사후에 바꾸지 않습니다.  
+  
+왜 그런가요?  
+결과를 숨기거나, 활동 수치로 성공을 주장하거나, 나중에 기준값을 바꾸는 것은 사례의 신뢰를 무너뜨립니다. 목표에 못 미치면 미리 정한 기준과 대안에 따라 결정하고, 기준값을 사후에 바꾸지 않습니다.  
+  
+기억 팁: 시작 몸무게를 고쳐 적지 않는다.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 5단계 '파일럿이 목표에 못 미쳤을 때', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-206 · 4.7 · Intermediate · 적용 · doc-verified
+
+Which line best fits the 'proposed change' element, naming an OpenUSD feature and the scope it applies to?
+
+> OpenUSD 기능과 적용 범위를 밝히는 '제안 변경' 요소에 가장 알맞은 문장은 무엇입니까?
+
+- **A.** Hire more modelers / 모델러 추가 채용
+  - [오답 · 함정: 인력] 기능과 범위를 밝히지 않습니다. 정답의 근거: 제안 변경 = 기능 + 범위입니다.
+- **B.** Buy faster workstations / 더 빠른 워크스테이션 구매
+  - [오답 · 함정: 하드웨어] OpenUSD 기능 적용이 아닙니다. 정답의 근거: 제안 변경 = 기능 + 범위입니다.
+- **C.** Team layers + referenced cells / 팀 레이어 + 레퍼런스 조립 ✅
+  - [정답] 제안 변경은 어떤 OpenUSD 기능을 어떤 범위에 적용하는지 밝힙니다. 레슨 예시는 팀별 레이어 + 레퍼런스 기반 셀 조립입니다.
+- **D.** Render nicer marketing images / 더 멋진 마케팅 이미지 렌더
+  - [오답 · 함정: 홍보] 이미지는 변경 제안이 아닙니다. 정답의 근거: 제안 변경 = 기능 + 범위입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 제안 변경 = 기능 + 범위입니다.  
+  
+왜 그런가요?  
+제안 변경: 어떤 OpenUSD 기능을 어떤 범위에 적용하는가(예: 팀별 레이어 + 레퍼런스 기반 셀 조립).  
+  
+기억 팁: 무엇을 어디에.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 2단계 '제안 변경과 기대 결과'
+
+</details>
+
+### Q-D4-207 · 4.7 · Intermediate · 분석 · doc-verified
+
+An adoption case says only, 'Collaboration will improve.' What does its expected-result element still need?
+
+> 도입 사례에 '협업이 좋아질 것'이라고만 적혀 있습니다. 기대 결과 요소에 아직 무엇이 필요합니까?
+
+- **A.** A vendor logo on every slide / 슬라이드마다 벤더 로고
+  - [오답 · 함정: 홍보] 로고는 측정과 무관합니다. 정답의 근거: 기대 결과에는 지표와 측정법이 필요합니다.
+- **B.** A bigger render budget / 더 큰 렌더 예산
+  - [오답 · 함정: 예산] 예산은 기대 결과가 아닙니다. 정답의 근거: 기대 결과에는 지표와 측정법이 필요합니다.
+- **C.** A list of attendees / 참석자 명단
+  - [오답 · 함정: 무관] 참석자는 결과 지표가 아닙니다. 정답의 근거: 기대 결과에는 지표와 측정법이 필요합니다.
+- **D.** A metric and a way to measure / 지표와 측정 방법 ✅
+  - [정답] 기대 결과는 어떤 지표가 얼마나 좋아질지, 어떻게 측정할지를 밝혀야 합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 기대 결과에는 지표와 측정법이 필요합니다.  
+  
+왜 그런가요?  
+기대 결과: 어떤 지표가 얼마나 좋아질 것인가, 어떻게 측정할 것인가. '협업 개선'만으로는 측정할 수 없습니다.  
+  
+기억 팁: 얼마나, 어떻게 잴지.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 2단계 '제안 변경과 기대 결과'
+
+</details>
+
+### Q-D4-208 · 4.7 · Intermediate · 적용 · doc-verified
+
+A pilot moves one assembly line to USD-based cell layouts. Which fallback plan is sound?
+
+> 파일럿에서 조립 라인 하나를 USD 기반 셀 레이아웃으로 옮깁니다. 타당한 대안 계획은 무엇입니까?
+
+- **A.** Revert the line or narrow scope / 해당 라인 되돌리기 또는 축소 ✅
+  - [정답] 대안은 기준을 충족하지 못하면 어떻게 되돌리거나 축소하는지를 정합니다. 대안 = 되돌리기 또는 축소입니다.
+- **B.** No plan; the pilot can't fail / 계획 없음, 실패할 리 없음
+  - [오답 · 함정: 생략] 실패 시 대안을 생략하는 실수입니다. 정답의 근거: 대안 = 되돌리기 또는 축소입니다.
+- **C.** Move all lines at once anyway / 어쨌든 전 라인 일괄 전환
+  - [오답 · 함정: 확대] 미달인데 범위를 넓히는 것입니다. 정답의 근거: 대안 = 되돌리기 또는 축소입니다.
+- **D.** Lower the target afterward / 나중에 목표를 낮춤
+  - [오답 · 함정: 사후 변경] 기준을 사후에 바꾸면 신뢰가 무너집니다. 정답의 근거: 대안 = 되돌리기 또는 축소입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 대안 = 되돌리기 또는 축소입니다.  
+  
+왜 그런가요?  
+대안(fallback): 기준을 충족하지 못하면 어떻게 되돌리거나 축소하는가. 라인을 원래 방식으로 되돌리거나 범위를 줄이는 계획이 타당합니다.  
+  
+기억 팁: 안 되면 돌아갈 길.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 3단계 '비용, 수용 증거, 대안'
+
+</details>
+
+### Q-D4-209 · 4.7 · Intermediate · 분석 · doc-verified
+
+Proposal A has all six elements with a 3-day baseline. Proposal B has a 40-slide render reel and '200 staff trained.' Which is more credible?
+
+> 제안 A는 기준값 3일과 여섯 요소를 모두 갖췄습니다. 제안 B는 렌더 슬라이드 40장과 '200명 교육 이수'를 내세웁니다. 어느 쪽이 더 믿을 만합니까?
+
+- **A.** Equal; both show effort / 같음, 둘 다 노력을 보임
+  - [오답 · 함정: 노력] 노력이 아니라 결과로 판단합니다. 정답의 근거: 여섯 요소 + 결과 측정이 신뢰를 만듭니다.
+- **B.** B; it has more slides / B, 슬라이드가 많음
+  - [오답 · 함정: 양] 슬라이드 수는 증거가 아닙니다. 정답의 근거: 여섯 요소 + 결과 측정이 신뢰를 만듭니다.
+- **C.** B; training proves value / B, 교육이 가치를 증명
+  - [오답 · 함정: 활동 수치] 교육 이수 인원은 활동 수치입니다. 정답의 근거: 여섯 요소 + 결과 측정이 신뢰를 만듭니다.
+- **D.** A; it measures outcomes / A, 결과를 측정함 ✅
+  - [정답] A는 여섯 요소와 측정된 기준값을 갖춰 결과를 판단할 수 있습니다. 여섯 요소 + 결과 측정이 신뢰를 만듭니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 여섯 요소 + 결과 측정이 신뢰를 만듭니다.  
+  
+왜 그런가요?  
+도입 사례 = 현재 문제(기준값), 제안 변경, 기대 결과, 비용, 수용 증거, 대안의 여섯 요소입니다. 렌더 이미지나 활동 수치가 아니라 핸드오프 시간, 재작업 건수 같은 결과를 측정합니다.  
+  
+기억 팁: 슬라이드 수보다 체중계.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-210 · 4.7 · Intermediate · 적용 · doc-verified
+
+A team plans to show how much handoff time improved after moving to OpenUSD layers. When must they measure the baseline?
+
+> OpenUSD 레이어로 바꾼 뒤 핸드오프 시간이 얼마나 줄었는지 보여 주려 합니다. 기준값은 언제 측정해야 합니까?
+
+- **A.** Before the change starts / 변경을 시작하기 전 ✅
+  - [정답] baseline은 변경 전에 측정한 기준값입니다. 변경 후에 재면 비교 기준이 없습니다.
+- **B.** After the pilot ends / 파일럿이 끝난 뒤
+  - [오답 · 함정: 사후 측정] 변경 후에는 이전 수준을 잴 수 없습니다. 정답의 근거: 기준값은 변경 전에 잽니다.
+- **C.** Only if results are good / 결과가 좋을 때만
+  - [오답 · 함정: 선택 보고] 결과에 따라 재는 값이 아닙니다. 정답의 근거: 기준값은 변경 전에 잽니다.
+- **D.** Whenever the vendor asks / 벤더가 요청할 때마다
+  - [오답 · 함정: 외부 기준] 시점이 정해져 있어야 합니다. 정답의 근거: 기준값은 변경 전에 잽니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 기준값은 변경 전에 잽니다.  
+  
+왜 그런가요?  
+baseline = 변경 전에 측정한 기준값. 현재 문제 요소에서 기준값(baseline)을 측정해 제시합니다.  
+  
+기억 팁: 다이어트 전 체중계.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 1단계 '현재 문제와 기준값', 시험 영어
+
+</details>
+
+### Q-D4-211 · 4.7 · Advanced · 분석 · doc-verified
+
+A case reads: 'Layout updates take 3 days (measured). We will use team layers and referenced cells, aiming for 1 day or less per change ticket. Cost: converter and training. If the pilot line reaches 1 day or less, it succeeds.' What is missing?
+
+> 사례 내용: '레이아웃 반영 3일(측정). 팀 레이어와 레퍼런스 셀을 적용해 변경 건당 1일 이하 목표. 비용: 변환기, 교육. 파일럿 라인이 1일 이하면 성공.' 무엇이 빠졌습니까?
+
+- **A.** A measured baseline / 측정된 기준값
+  - [오답 · 함정: 기준값] 3일(측정)이 기준값입니다. 정답의 근거: 여섯 요소 중 대안이 없습니다.
+- **B.** A fallback plan / 대안 계획 ✅
+  - [정답] 기준값·제안 변경·기대 결과·비용·수용 증거는 있지만, 미달 시 되돌리거나 축소할 대안이 없습니다.
+- **C.** An expected result / 기대 결과
+  - [오답 · 함정: 결과] 1일 이하 목표가 기대 결과입니다. 정답의 근거: 여섯 요소 중 대안이 없습니다.
+- **D.** A cost estimate / 비용 추정
+  - [오답 · 함정: 비용] 변환기와 교육이 비용입니다. 정답의 근거: 여섯 요소 중 대안이 없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 여섯 요소 중 대안이 없습니다.  
+  
+왜 그런가요?  
+도입 사례 = 현재 문제(기준값), 제안 변경, 기대 결과, 비용, 수용 증거, 대안의 여섯 요소입니다. 대안(fallback): 기준을 충족하지 못하면 어떻게 되돌리거나 축소하는가.  
+  
+기억 팁: 여섯 칸을 하나씩 짚는다.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 3단계 '비용, 수용 증거, 대안', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-212 · 4.7 · Advanced · 분석 · doc-verified
+
+Pilot result: handoff fell from 3 days to 1.5, versus a 1-day target. The predefined fallback is to narrow scope to the cell team that met the target. Which response follows the lesson?
+
+> 파일럿 결과 핸드오프가 3일에서 1.5일로 줄었고 목표는 1일이었습니다. 미리 정한 대안은 목표를 달성한 셀 팀으로 범위를 줄이는 것입니다. 레슨에 맞는 대응은 무엇입니까?
+
+- **A.** Narrow scope as planned, report 1.5 / 계획대로 축소·정직 보고 ✅
+  - [정답] 미리 정한 기준과 대안 계획에 따라 범위를 줄이고, 1.5일이라는 측정값을 그대로 보고합니다.
+- **B.** Declare success by files converted / 변환 파일 수로 성공 선언
+  - [오답 · 함정: 활동 수치] 활동 수치로 성공을 주장하면 신뢰가 무너집니다. 정답의 근거: 정해 둔 대안 + 정직한 보고입니다.
+- **C.** Change the baseline to 2 days / 기준값을 2일로 수정
+  - [오답 · 함정: 사후 변경] 기준값을 사후에 바꾸면 안 됩니다. 정답의 근거: 정해 둔 대안 + 정직한 보고입니다.
+- **D.** Drop the metric, show renders / 지표 빼고 렌더만 제시
+  - [오답 · 함정: 은폐] 결과를 숨기고 이미지로 대신하는 것입니다. 정답의 근거: 정해 둔 대안 + 정직한 보고입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 정해 둔 대안 + 정직한 보고입니다.  
+  
+왜 그런가요?  
+사례를 쓸 때 미리 정한 기준과 대안 계획(되돌리기, 범위 축소, 다른 방법 시험)에 따라 결정하고, 측정값을 있는 그대로 정직하게 보고합니다. 결과를 숨기거나, 활동 수치로 성공을 주장하거나, 나중에 기준값을 바꾸는 것은 사례의 신뢰를 무너뜨립니다.  
+  
+기억 팁: 계획대로, 숫자는 그대로.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 5단계 '파일럿이 목표에 못 미쳤을 때'
+
+</details>
+
+### Q-D4-213 · 4.7 · Advanced · 분석 · doc-verified
+
+A director asks why '95% of staff completed USD training' cannot serve as acceptance evidence for a goal of reducing rework. What is the best answer?
+
+> 임원이 재작업 감소가 목표인데 왜 '직원 95% USD 교육 이수'를 수용 증거로 쓸 수 없는지 묻습니다. 가장 좋은 답은 무엇입니까?
+
+- **A.** Rework can't be measured at all / 재작업은 아예 측정 불가
+  - [오답 · 함정: 측정 포기] 재작업 건수는 측정할 결과입니다. 정답의 근거: 교육 인원은 활동, 재작업 건수가 결과입니다.
+- **B.** Training must reach 100% first / 교육이 먼저 100%여야 함
+  - [오답 · 함정: 비율] 비율을 높여도 활동 수치입니다. 정답의 근거: 교육 인원은 활동, 재작업 건수가 결과입니다.
+- **C.** Activity isn't reduced rework / 활동 ≠ 재작업 감소 ✅
+  - [정답] 교육 이수 인원은 활동 수치이며, 목표로 한 재작업이 줄었다는 증거가 아닙니다.
+- **D.** Evidence must be a render image / 증거는 렌더 이미지여야 함
+  - [오답 · 함정: 이미지] 이미지는 증거가 아닙니다. 정답의 근거: 교육 인원은 활동, 재작업 건수가 결과입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 교육 인원은 활동, 재작업 건수가 결과입니다.  
+  
+왜 그런가요?  
+'변환된 파일 수', '교육 이수 인원' 같은 활동 수치도 목표로 한 지연이 줄었다는 증거가 아닙니다. 렌더 이미지나 활동 수치가 아니라 핸드오프 시간, 재작업 건수 같은 결과를 측정합니다.  
+  
+기억 팁: 출석부가 아니라 성적표.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 4단계 '이미지와 활동 수치는 증거가 아니다', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-214 · 4.7 · Advanced · 분석 · doc-verified
+
+From a pilot report aimed at fewer rework cycles, which figure qualifies as outcome evidence?
+
+> 재작업 감소를 목표로 한 파일럿 보고서에서 결과 증거로 인정되는 수치는 무엇입니까?
+
+- **A.** 300 files converted to USD / USD 파일 300개 변환
+  - [오답 · 함정: 활동] 변환 파일 수는 활동 수치입니다. 정답의 근거: 목표와 직결된 결과만 증거입니다.
+- **B.** Avoidable rework fell 12→4 / 회피 가능 재작업 감소 ✅
+  - [정답] 회피 가능한 재작업 건수의 감소는 목표와 직결된 결과 지표입니다. 목표와 직결된 결과만 증거입니다.
+- **C.** 40 staff finished training / 교육 이수 40명
+  - [오답 · 함정: 활동] 교육 이수 인원은 활동 수치입니다. 정답의 근거: 목표와 직결된 결과만 증거입니다.
+- **D.** A new render of the cell / 셀의 새 렌더 이미지
+  - [오답 · 함정: 이미지] 렌더 이미지는 증거가 아닙니다. 정답의 근거: 목표와 직결된 결과만 증거입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 목표와 직결된 결과만 증거입니다.  
+  
+왜 그런가요?  
+멋진 렌더 이미지 한 장은 사례가 아닙니다. 핸드오프 시간, 회피 가능한 재작업 건수처럼 '결과'를 측정해야 합니다.  
+  
+기억 팁: 줄이려던 숫자가 줄었나.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 4단계 '이미지와 활동 수치는 증거가 아니다'
+
+</details>
+
+### Q-D4-215 · 4.8 · Beginner · 기억 · doc-verified
+
+A new hire believes NVIDIA invented USD. Where did USD actually originate?
+
+> 신입 직원이 USD를 NVIDIA가 발명했다고 믿고 있습니다. USD는 실제로 어디서 시작되었습니까?
+
+- **A.** Apple
+  - [오답 · 함정: 회원사 혼동] Apple은 AOUSD 창립 회원일 뿐입니다. 정답의 근거: USD의 출발은 Pixar입니다.
+- **B.** NVIDIA
+  - [오답 · 함정: 흔한 오해] NVIDIA는 AOUSD 창립 회원이지만 USD를 처음 만들지 않았습니다.
+- **C.** Pixar ✅
+  - [정답] USD는 Pixar가 영화 제작 파이프라인을 위해 만들었습니다. USD의 출발은 Pixar입니다.
+- **D.** Autodesk
+  - [오답 · 함정: 회원사 혼동] Autodesk도 AOUSD 창립 회원일 뿐입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. USD의 출발은 Pixar입니다.  
+  
+왜 그런가요?  
+USD는 Pixar가 영화 제작용으로 만들어 2016년에 오픈소스로 공개했습니다. NVIDIA나 Apple이 만든 독점 포맷이 아닙니다.  
+  
+기억 팁: 영화 스튜디오에서 왔다.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-216 · 4.8 · Beginner · 기억 · doc-verified
+
+A timeline slide for trainees must mark when Pixar released USD as open source. Which year goes there?
+
+> 교육생용 연표 슬라이드에 Pixar가 USD를 오픈소스로 공개한 해를 표시해야 합니다. 어느 해입니까?
+
+- **A.** 2020 / 2020년
+  - [오답 · 함정: 근거 없음] 레슨이 제시한 공개 연도가 아닙니다. 정답의 근거: 오픈소스 공개는 2016년입니다.
+- **B.** 2023 / 2023년
+  - [오답 · 함정: AOUSD 혼동] 2023년은 AOUSD 설립 연도입니다. 정답의 근거: 오픈소스 공개는 2016년입니다.
+- **C.** 2012 / 2012년
+  - [오답 · 함정: 근거 없음] 레슨이 제시한 공개 연도가 아닙니다. 정답의 근거: 오픈소스 공개는 2016년입니다.
+- **D.** 2016 / 2016년 ✅
+  - [정답] USD는 2016년에 오픈소스로 공개되었습니다. 오픈소스 공개는 2016년입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 오픈소스 공개는 2016년입니다.  
+  
+왜 그런가요?  
+USD는 Pixar에서 영화 제작 파이프라인을 위해 개발되었고 2016년에 오픈소스로 공개되었습니다. 2023년은 AOUSD 설립 연도이니 혼동하지 마세요.  
+  
+기억 팁: 2016 공개, 2023 연합.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-217 · 4.8 · Beginner · 기억 · doc-verified
+
+A trainee asks in which year the Alliance for OpenUSD was formed. What is the correct answer?
+
+> 교육생이 Alliance for OpenUSD가 몇 년에 결성되었는지 묻습니다. 정답은 무엇입니까?
+
+- **A.** 2019 / 2019년
+  - [오답 · 함정: 근거 없음] 레슨이 제시한 설립 연도가 아닙니다. 정답의 근거: AOUSD 설립은 2023년입니다.
+- **B.** 2016 / 2016년
+  - [오답 · 함정: 공개 연도 혼동] 2016년은 USD 오픈소스 공개 연도입니다.
+- **C.** 2023 / 2023년 ✅
+  - [정답] AOUSD는 2023년 Pixar, Adobe, Apple, Autodesk, NVIDIA가 설립했습니다.
+- **D.** 2021 / 2021년
+  - [오답 · 함정: 근거 없음] 레슨이 제시한 설립 연도가 아닙니다. 정답의 근거: AOUSD 설립은 2023년입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. AOUSD 설립은 2023년입니다.  
+  
+왜 그런가요?  
+AOUSD는 2023년 Pixar, Adobe, Apple, Autodesk, NVIDIA가 세운 단체로, OpenUSD 사양을 문서화하고 표준화합니다.  
+  
+기억 팁: 2016 공개, 2023 연합.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-218 · 4.8 · Beginner · 기억 · doc-verified
+
+An onboarding quiz asks which group lists the founding members of AOUSD. Which is correct?
+
+> 온보딩 퀴즈가 AOUSD 창립 회원을 바르게 나열한 것을 묻습니다. 무엇이 맞습니까?
+
+- **A.** Linux Foundation staff only / 리눅스 재단 직원만
+  - [오답 · 함정: 소속 혼동] 리눅스 재단 계열은 상위 조직일 뿐입니다. 정답의 근거: 창립 회원은 다섯 회사입니다.
+- **B.** Pixar, Google, Meta, Sony, and Intel / Pixar, Google, Meta, Sony, Intel 등
+  - [오답 · 함정: 구성 혼동] 레슨이 말하는 창립 회원 구성이 아닙니다. 정답의 근거: 창립 회원은 다섯 회사입니다.
+- **C.** Only NVIDIA and Pixar / NVIDIA와 Pixar만
+  - [오답 · 함정: 축소] 다섯 회사가 함께 세웠습니다. 정답의 근거: 창립 회원은 다섯 회사입니다.
+- **D.** Pixar, Adobe, Apple, Autodesk, NVIDIA ✅
+  - [정답] AOUSD는 Pixar, Adobe, Apple, Autodesk, NVIDIA가 세웠습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 창립 회원은 다섯 회사입니다.  
+  
+왜 그런가요?  
+AOUSD는 2023년 Pixar, Adobe, Apple, Autodesk, NVIDIA가 세운 단체로, OpenUSD 사양을 문서화하고 표준화합니다.  
+  
+기억 팁: P·A·A·A·N 다섯.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-219 · 4.8 · Beginner · 기억 · doc-verified
+
+A briefing note must state which organization AOUSD operates under. Which is correct?
+
+> 브리핑 문서에 AOUSD가 어느 조직 산하에 있는지 적어야 합니다. 무엇이 맞습니까?
+
+- **A.** Khronos Group consortium / Khronos Group 컨소시엄
+  - [오답 · 함정: 다른 단체] 레슨이 말하는 상위 조직이 아닙니다. 정답의 근거: AOUSD는 JDF 산하입니다.
+- **B.** Joint Development Foundation / JDF(리눅스 재단 계열) ✅
+  - [정답] AOUSD는 리눅스 재단 계열의 Joint Development Foundation 산하에 있습니다.
+- **C.** An ISO technical committee / ISO 기술 위원회
+  - [오답 · 함정: 표준 기구 혼동] 레슨이 말하는 상위 조직이 아닙니다. 정답의 근거: AOUSD는 JDF 산하입니다.
+- **D.** Pixar's internal R&D / Pixar 내부 연구 조직
+  - [오답 · 함정: 출발 혼동] Pixar는 회원사이지 상위 조직이 아닙니다. 정답의 근거: AOUSD는 JDF 산하입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. AOUSD는 JDF 산하입니다.  
+  
+왜 그런가요?  
+AOUSD(Alliance for OpenUSD)는 2023년에 설립된 단체로, 리눅스 재단 계열의 Joint Development Foundation 산하에 있습니다.  
+  
+기억 팁: 리눅스 재단 가족.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 2단계 'AOUSD'
+
+</details>
+
+### Q-D4-220 · 4.8 · Beginner · 이해 · doc-verified
+
+A trainee summarizes what AOUSD actually does day to day. Which summary is accurate?
+
+> 교육생이 AOUSD가 실제로 하는 일을 요약합니다. 정확한 요약은 무엇입니까?
+
+- **A.** Document and standardize spec / 사양 문서화·표준화 ✅
+  - [정답] AOUSD는 OpenUSD 사양을 문서화하고 표준화해 상호운용성을 높입니다.
+- **B.** Certify each vendor's product / 각 벤더 제품 인증
+  - [오답 · 함정: 인증 기관 오해] AOUSD는 제품 인증 기관이 아닙니다. 정답의 근거: AOUSD = 사양 문서화·표준화입니다.
+- **C.** Sell OpenUSD licenses / OpenUSD 라이선스 판매
+  - [오답 · 함정: 상업화 오해] OpenUSD는 오픈소스입니다. 정답의 근거: AOUSD = 사양 문서화·표준화입니다.
+- **D.** Build one official viewer / 공식 뷰어 하나 개발
+  - [오답 · 함정: 제품 오해] 목표는 사양 표준화입니다. 정답의 근거: AOUSD = 사양 문서화·표준화입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. AOUSD = 사양 문서화·표준화입니다.  
+  
+왜 그런가요?  
+OpenUSD의 사양(specification)을 문서화하고 표준화하여 여러 산업과 툴 간 상호운용성을 높이는 것이 목표입니다.  
+  
+기억 팁: 규격을 쓰는 곳.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 2단계 'AOUSD'
+
+</details>
+
+### Q-D4-221 · 4.8 · Beginner · 이해 · doc-verified
+
+In the USB analogy, what does checking a charger's own spec sheet correspond to?
+
+> USB 비유에서 충전기 자체의 제품 사양을 확인하는 것은 무엇에 해당합니까?
+
+- **A.** Trusting member status / 회원사 지위 신뢰
+  - [오답 · 함정: 회원 신뢰] 회원사 제품이라고 모든 기능이 되지 않습니다. 정답의 근거: 제품 사양 확인 = 버전별 테스트입니다.
+- **B.** Joining the standards body / 표준화 단체에 가입
+  - [오답 · 함정: 회원 혼동] 가입이 기능을 보장하지 않습니다. 정답의 근거: 제품 사양 확인 = 버전별 테스트입니다.
+- **C.** Reading the USB logo / USB 로고 확인
+  - [오답 · 함정: 로고] 로고만으로 기능을 알 수 없습니다. 정답의 근거: 제품 사양 확인 = 버전별 테스트입니다.
+- **D.** Testing each product version / 제품·버전별 테스트 ✅
+  - [정답] 충전기 지원 여부를 제품 사양으로 확인하듯, 툴도 제품·버전별로 확인해야 합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 제품 사양 확인 = 버전별 테스트입니다.  
+  
+왜 그런가요?  
+USB 규격을 만드는 단체가 있어도, 내가 산 충전기가 고속 충전을 지원하는지는 그 제품 사양을 봐야 압니다. 규격 단체 회원사 제품이라고 모든 기능이 되는 것은 아닙니다.  
+  
+기억 팁: 충전기 뒷면을 본다.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 쉬운 비유: 표준 규격과 개별 제품
+
+</details>
+
+### Q-D4-222 · 4.8 · Beginner · 기억 · doc-verified
+
+A trainee needs official API docs and toolset references for OpenUSD. Which resource fits?
+
+> 교육생에게 OpenUSD 공식 API 문서와 툴셋 참고 자료가 필요합니다. 어떤 자원이 알맞습니까?
+
+- **A.** A vendor's sales deck / 벤더 영업 프레젠테이션
+  - [오답 · 함정: 영업 자료] API 참고 문서가 아닙니다. 정답의 근거: 공식 문서는 openusd.org입니다.
+- **B.** A random video comment / 출처 없는 영상 댓글 모음
+  - [오답 · 함정: 비공식] 공식 참고 자료가 아닙니다. 정답의 근거: 공식 문서는 openusd.org입니다.
+- **C.** openusd.org documentation / openusd.org 문서 ✅
+  - [정답] openusd.org 공식 문서에 API, 스펙, 툴셋이 있습니다. 공식 문서는 openusd.org입니다.
+- **D.** An unofficial social post / 비공식 SNS 게시물 캡처
+  - [오답 · 함정: 비공식] 공식 참고 자료가 아닙니다. 정답의 근거: 공식 문서는 openusd.org입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 공식 문서는 openusd.org입니다.  
+  
+왜 그런가요?  
+커뮤니티 자원으로 오픈소스 저장소와 openusd.org 공식 문서(API, 스펙, 툴셋), NVIDIA Learn OpenUSD 커리큘럼, 포럼과 커뮤니티 토론이 있습니다.  
+  
+기억 팁: API는 openusd.org.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 3단계 '커뮤니티 자원'
+
+</details>
+
+### Q-D4-223 · 4.8 · Intermediate · 적용 · doc-verified
+
+A vendor tells a robotics team, 'We are an AOUSD member, so our tool supports everything in your pipeline.' What should the team do?
+
+> 벤더가 로봇 팀에 '우리는 AOUSD 회원이니 귀사 파이프라인의 모든 기능을 지원한다'고 말합니다. 팀은 어떻게 해야 합니까?
+
+- **A.** Skip testing; trust membership / 테스트 생략, 회원사 신뢰
+  - [오답 · 함정: 회원 신뢰] 회원 자격은 기능 보장이 아닙니다. 정답의 근거: 회원사여도 버전별 테스트가 필요합니다.
+- **B.** Run version acceptance tests / 버전별 수용 테스트 실행 ✅
+  - [정답] AOUSD 회원이라는 사실이 특정 제품 버전의 기능 지원을 보장하지 않으므로 수용 테스트가 필요합니다.
+- **C.** Ask AOUSD to certify it / AOUSD에 인증 요청
+  - [오답 · 함정: 인증 기관 오해] AOUSD는 제품 인증 기관이 아닙니다. 정답의 근거: 회원사여도 버전별 테스트가 필요합니다.
+- **D.** Drop OpenUSD entirely / OpenUSD를 아예 포기
+  - [오답 · 함정: 과잉 반응] 검증하면 될 일입니다. 정답의 근거: 회원사여도 버전별 테스트가 필요합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 회원사여도 버전별 테스트가 필요합니다.  
+  
+왜 그런가요?  
+AOUSD 회원이라는 사실이 특정 제품 버전의 기능 지원을 보장하지는 않습니다. 제품·버전별 수용 테스트와 벤더 지원 계약은 여전히 필요합니다.  
+  
+기억 팁: 회원증보다 테스트 결과.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 4단계 '회원사 = 기능 보장이 아니다', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-224 · 4.8 · Intermediate · 분석 · doc-verified
+
+A plant upgrades its DCC tool to a new version. The team lead says AOUSD's standard means no integration checks are needed. Why is this wrong?
+
+> 공장이 DCC 툴을 새 버전으로 올립니다. 팀장은 AOUSD 표준이 있으니 통합 확인이 필요 없다고 말합니다. 왜 틀렸습니까?
+
+- **A.** AOUSD bans tool upgrades / AOUSD가 업그레이드 금지
+  - [오답 · 함정: 규제 오해] AOUSD는 업그레이드를 막지 않습니다. 정답의 근거: 표준은 개별 통합 검증을 대신하지 않습니다.
+- **B.** Standards don't replace tests / 표준은 통합 검증을 대신 못 함 ✅
+  - [정답] 표준화는 장기적인 상호운용성의 기반이지, 개별 통합 검증을 대신하지 않습니다.
+- **C.** USD files can't be versioned / USD 파일은 버전 관리 불가
+  - [오답 · 함정: 사실 오류] 관계없는 주장입니다. 정답의 근거: 표준은 개별 통합 검증을 대신하지 않습니다.
+- **D.** Only NVIDIA tools are standard / NVIDIA 툴만 표준임
+  - [오답 · 함정: 독점 오해] USD는 독점 포맷이 아닙니다. 정답의 근거: 표준은 개별 통합 검증을 대신하지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 표준은 개별 통합 검증을 대신하지 않습니다.  
+  
+왜 그런가요?  
+표준화는 장기적인 상호운용성의 기반이지, 개별 통합 검증을 대신하지 않습니다. 새 버전마다 수용 테스트가 필요합니다.  
+  
+기억 팁: 규격이 있어도 꽂아 본다.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 4단계 '회원사 = 기능 보장이 아니다'
+
+</details>
+
+### Q-D4-225 · 4.8 · Intermediate · 분석 · doc-verified
+
+A procurement memo calls OpenUSD risky because it is 'an NVIDIA proprietary format.' What is the correction?
+
+> 구매 검토 문서가 OpenUSD를 'NVIDIA 독점 포맷'이라서 위험하다고 적었습니다. 바른 정정은 무엇입니까?
+
+- **A.** It's open source from Pixar / Pixar 출신 오픈소스임 ✅
+  - [정답] USD는 Pixar가 만들어 2016년에 오픈소스로 공개했으며, 독점 포맷이 아닙니다.
+- **B.** It's an Apple-only format / Apple 전용 포맷임
+  - [오답 · 함정: 다른 독점 오해] Apple 전용도 아닙니다. 정답의 근거: USD는 Pixar의 오픈소스입니다.
+- **C.** It requires an NVIDIA GPU / NVIDIA GPU가 필수임
+  - [오답 · 함정: 하드웨어 오해] 포맷이 특정 GPU를 요구하지 않습니다. 정답의 근거: USD는 Pixar의 오픈소스입니다.
+- **D.** It's owned by AOUSD members / AOUSD 회원사 소유임
+  - [오답 · 함정: 소유 오해] AOUSD는 사양을 표준화할 뿐입니다. 정답의 근거: USD는 Pixar의 오픈소스입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. USD는 Pixar의 오픈소스입니다.  
+  
+왜 그런가요?  
+USD는 Pixar에서 영화 제작 파이프라인을 위해 개발되었고 2016년에 오픈소스로 공개되었습니다. NVIDIA나 Apple이 만든 독점 포맷이 아니므로 누구나 도입할 수 있습니다.  
+  
+기억 팁: 누구나 쓸 수 있는 공개 소스.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 1단계 'USD의 출발'
+
+</details>
+
+### Q-D4-226 · 4.8 · Intermediate · 적용 · doc-verified
+
+Besides checking AOUSD membership, what should a robotics firm secure before using a tool in production?
+
+> AOUSD 회원 여부 확인 외에, 로봇 회사가 툴을 운영에 쓰기 전에 확보해야 할 것은 무엇입니까?
+
+- **A.** AOUSD product certificate / AOUSD 제품 인증서
+  - [오답 · 함정: 인증 기관 오해] AOUSD는 제품 인증서를 주지 않습니다. 정답의 근거: 운영에는 벤더 지원 계약이 필요합니다.
+- **B.** Vendor support agreement / 벤더 지원 계약 ✅
+  - [정답] 제품·버전별 수용 테스트와 벤더 지원 계약은 여전히 필요합니다. 운영에는 벤더 지원 계약이 필요합니다.
+- **C.** A Pixar endorsement / Pixar 보증서
+  - [오답 · 함정: 출발 혼동] Pixar가 개별 툴을 보증하지 않습니다. 정답의 근거: 운영에는 벤더 지원 계약이 필요합니다.
+- **D.** A Linux Foundation badge / 리눅스 재단 배지
+  - [오답 · 함정: 소속 혼동] 상위 조직 배지는 지원이 아닙니다. 정답의 근거: 운영에는 벤더 지원 계약이 필요합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 운영에는 벤더 지원 계약이 필요합니다.  
+  
+왜 그런가요?  
+어떤 회사가 AOUSD 회원이라고 해서 모든 기능을 지원한다는 보장은 없습니다. 제품·버전별 수용 테스트와 벤더 지원 계약은 여전히 필요합니다.  
+  
+기억 팁: 보증서는 회사에서.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 4단계 '회원사 = 기능 보장이 아니다', 시험 영어
+
+</details>
+
+### Q-D4-227 · 4.8 · Intermediate · 이해 · doc-verified
+
+AOUSD publishes a document that defines how OpenUSD should behave, independent of any one tool. In exam English, what is it called?
+
+> AOUSD가 특정 툴과 상관없이 OpenUSD가 어떻게 동작해야 하는지 정의하는 문서를 발행합니다. 시험 영어로 무엇이라고 합니까?
+
+- **A.** A render benchmark / 렌더 벤치마크
+  - [오답 · 함정: 성능 혼동] 성능 측정 문서가 아닙니다. 정답의 근거: 표준 문서 = specification입니다.
+- **B.** A vendor support plan / 벤더 지원 계획
+  - [오답 · 함정: 지원 혼동] 벤더 지원은 제품 회사의 지원입니다. 정답의 근거: 표준 문서 = specification입니다.
+- **C.** A product roadmap / 제품 로드맵
+  - [오답 · 함정: 제품 혼동] 특정 제품 계획이 아닙니다. 정답의 근거: 표준 문서 = specification입니다.
+- **D.** A specification / 사양 ✅
+  - [정답] specification은 사양, 즉 표준 문서입니다. 표준 문서 = specification입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 표준 문서 = specification입니다.  
+  
+왜 그런가요?  
+specification = 사양(표준 문서). AOUSD는 OpenUSD의 사양(specification)을 문서화하고 표준화합니다.  
+  
+기억 팁: spec은 규격서.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 2단계 'AOUSD', 시험 영어
+
+</details>
+
+### Q-D4-228 · 4.8 · Intermediate · 이해 · doc-verified
+
+Over the long term, what does AOUSD standardization mainly offer a company using several tools?
+
+> 여러 툴을 쓰는 회사에 AOUSD 표준화가 장기적으로 주는 주된 이점은 무엇입니까?
+
+- **A.** Basis for interoperability / 상호운용성의 기반 ✅
+  - [정답] 표준화는 장기적인 상호운용성의 기반입니다. 표준화 = 장기 상호운용성의 기반입니다.
+- **B.** Guaranteed bug-free tools / 버그 없는 툴 보장
+  - [오답 · 함정: 보장 오해] 표준이 제품 품질을 보장하지 않습니다. 정답의 근거: 표준화 = 장기 상호운용성의 기반입니다.
+- **C.** Free vendor support / 무료 벤더 지원
+  - [오답 · 함정: 지원 오해] 벤더 지원 계약은 따로 필요합니다. 정답의 근거: 표준화 = 장기 상호운용성의 기반입니다.
+- **D.** Automatic certification / 자동 제품 인증
+  - [오답 · 함정: 인증 오해] AOUSD는 제품 인증 기관이 아닙니다. 정답의 근거: 표준화 = 장기 상호운용성의 기반입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 표준화 = 장기 상호운용성의 기반입니다.  
+  
+왜 그런가요?  
+표준화는 장기적인 상호운용성의 기반이지, 개별 통합 검증을 대신하지 않습니다.  
+  
+기억 팁: 길게 보면 서로 맞물린다.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 4단계 '회원사 = 기능 보장이 아니다'
+
+</details>
+
+### Q-D4-229 · 4.8 · Intermediate · 적용 · doc-verified
+
+A trainee wants a structured learning path rather than raw API pages. Which community resource fits best?
+
+> 교육생이 API 페이지 대신 체계적인 학습 과정을 원합니다. 가장 알맞은 커뮤니티 자원은 무엇입니까?
+
+- **A.** NVIDIA Learn OpenUSD / Learn OpenUSD 과정 ✅
+  - [정답] NVIDIA Learn OpenUSD 커리큘럼은 체계적인 학습 과정을 제공합니다.
+- **B.** The bug tracker only / 오픈소스 저장소의 버그 트래커만
+  - [오답 · 함정: 용도 혼동] 버그 트래커는 학습 과정이 아닙니다. 정답의 근거: 학습 과정은 Learn OpenUSD입니다.
+- **C.** A vendor price list / 벤더 제품 가격표 PDF
+  - [오답 · 함정: 무관] 가격표는 학습 자원이 아닙니다. 정답의 근거: 학습 과정은 Learn OpenUSD입니다.
+- **D.** AOUSD meeting minutes / AOUSD 정기 회의록 모음
+  - [오답 · 함정: 용도 혼동] 회의록은 학습 과정이 아닙니다. 정답의 근거: 학습 과정은 Learn OpenUSD입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 학습 과정은 Learn OpenUSD입니다.  
+  
+왜 그런가요?  
+커뮤니티 자원으로 오픈소스 저장소와 openusd.org 공식 문서(API, 스펙, 툴셋), NVIDIA Learn OpenUSD 커리큘럼, 포럼과 커뮤니티 토론이 있습니다.  
+  
+기억 팁: 배우려면 커리큘럼.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 3단계 '커뮤니티 자원'
+
+</details>
+
+### Q-D4-230 · 4.8 · Intermediate · 이해 · doc-verified
+
+Why can any company adopt USD without buying a proprietary license from NVIDIA or Apple?
+
+> 어떤 회사든 NVIDIA나 Apple의 독점 라이선스를 사지 않고 USD를 도입할 수 있는 이유는 무엇입니까?
+
+- **A.** It is open source / 오픈소스이기 때문 ✅
+  - [정답] USD는 2016년에 오픈소스로 공개되어 누구나 도입할 수 있습니다. 오픈소스라 누구나 씁니다.
+- **B.** Apple pays the fees / Apple이 비용을 냄
+  - [오답 · 함정: 사실 오류] 그런 사실은 없습니다. 정답의 근거: 오픈소스라 누구나 씁니다.
+- **C.** NVIDIA waived a patent / NVIDIA가 특허 포기
+  - [오답 · 함정: 출발 혼동] USD는 NVIDIA가 만든 포맷이 아닙니다. 정답의 근거: 오픈소스라 누구나 씁니다.
+- **D.** AOUSD sells it cheaply / AOUSD가 싸게 판매
+  - [오답 · 함정: 상업화 오해] AOUSD는 판매 단체가 아닙니다. 정답의 근거: 오픈소스라 누구나 씁니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 오픈소스라 누구나 씁니다.  
+  
+왜 그런가요?  
+NVIDIA나 Apple이 만든 독점 포맷이 아니므로 누구나 도입할 수 있습니다. open source = 소스 코드가 공개된.  
+  
+기억 팁: 공개 소스는 누구나.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 1단계 'USD의 출발', 시험 영어
+
+</details>
+
+### Q-D4-231 · 4.8 · Advanced · 분석 · doc-verified
+
+Statements for a tool review: (1) USD began at Pixar. (2) AOUSD membership guarantees feature support. (3) AOUSD documents the spec. (4) Acceptance tests are still needed. Which are correct?
+
+> 툴 검토용 진술: (1) USD는 Pixar에서 시작했다. (2) AOUSD 회원이면 기능 지원이 보장된다. (3) AOUSD는 사양을 문서화한다. (4) 수용 테스트는 여전히 필요하다. 옳은 것은?
+
+- **A.** 2 and 4 only / 2, 4만
+  - [오답 · 함정: 혼합 오류] (2)는 틀리고 (1)·(3)도 맞습니다. 정답의 근거: 회원 = 보장만 틀렸습니다.
+- **B.** 1, 2, and 3 / 1, 2, 3
+  - [오답 · 함정: 회원 보장 오해] (2)는 틀리고 (4)는 맞습니다. 정답의 근거: 회원 = 보장만 틀렸습니다.
+- **C.** 1, 3, and 4 / 1, 3, 4 ✅
+  - [정답] (2)만 틀립니다. 회원 자격은 특정 제품 버전의 기능 지원을 보장하지 않습니다.
+- **D.** All four / 네 개 모두
+  - [오답 · 함정: 회원 보장 오해] (2)는 틀린 진술입니다. 정답의 근거: 회원 = 보장만 틀렸습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 회원 = 보장만 틀렸습니다.  
+  
+왜 그런가요?  
+USD는 Pixar가 영화 제작용으로 만들어 2016년에 오픈소스로 공개했습니다. AOUSD는 OpenUSD 사양을 문서화하고 표준화합니다. AOUSD 회원이라는 사실이 특정 제품 버전의 기능 지원을 보장하지는 않습니다.  
+  
+기억 팁: 하나씩 참·거짓.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-232 · 4.8 · Advanced · 분석 · doc-verified
+
+Vendor X (an AOUSD member) and vendor Y (not a member) both claim to support variant sets in your pipeline. What is the best evaluation approach?
+
+> 벤더 X(AOUSD 회원)와 벤더 Y(비회원)가 모두 귀사 파이프라인의 배리언트 세트를 지원한다고 주장합니다. 가장 좋은 평가 방법은 무엇입니까?
+
+- **A.** Pick X; membership is enough / X 선택, 회원사면 그걸로 충분
+  - [오답 · 함정: 회원 신뢰] 회원 자격은 기능 보장이 아닙니다. 정답의 근거: 회원 여부보다 직접 테스트입니다.
+- **B.** Test both on your own assets / 둘 다 자사 에셋으로 테스트 ✅
+  - [정답] 회원 여부와 관계없이 제품·버전별 수용 테스트로 확인해야 합니다. 회원 여부보다 직접 테스트입니다.
+- **C.** Reject Y; non-members can't / Y 탈락, 비회원은 불가
+  - [오답 · 함정: 배제 오해] USD는 오픈소스라 누구나 구현합니다. 정답의 근거: 회원 여부보다 직접 테스트입니다.
+- **D.** Ask AOUSD which is better / AOUSD에 우열을 문의
+  - [오답 · 함정: 인증 기관 오해] AOUSD는 제품을 평가·인증하지 않습니다. 정답의 근거: 회원 여부보다 직접 테스트입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 회원 여부보다 직접 테스트입니다.  
+  
+왜 그런가요?  
+AOUSD 회원이라는 사실이 특정 제품 버전의 기능 지원을 보장하지는 않습니다. 제품·버전별 수용 테스트와 벤더 지원 계약은 여전히 필요합니다.  
+  
+기억 팁: 둘 다 꽂아 본다.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 4단계 '회원사 = 기능 보장이 아니다', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-233 · 4.8 · Advanced · 분석 · doc-verified
+
+A training slide claims: 'USD was created by NVIDIA in 2023, and AOUSD certifies compatible products.' How many factual errors does it contain?
+
+> 교육 슬라이드에 'USD는 2023년 NVIDIA가 만들었고, AOUSD가 호환 제품을 인증한다'고 적혀 있습니다. 사실 오류는 몇 개입니까?
+
+- **A.** Three errors / 세 개 ✅
+  - [정답] 만든 곳(Pixar), 시기(2016년 공개, 2023년은 AOUSD 설립), 역할(AOUSD는 사양 표준화)이 모두 틀렸습니다.
+- **B.** Only one error / 한 개뿐
+  - [오답 · 함정: 부분 점검] 제작 주체만 틀린 것이 아닙니다. 정답의 근거: 주체·연도·역할이 모두 틀렸습니다.
+- **C.** Exactly two errors / 정확히 두 개
+  - [오답 · 함정: 부분 점검] AOUSD 역할도 틀렸습니다. 정답의 근거: 주체·연도·역할이 모두 틀렸습니다.
+- **D.** No errors at all / 오류 없음
+  - [오답 · 함정: 전부 수용] 세 부분 모두 틀렸습니다. 정답의 근거: 주체·연도·역할이 모두 틀렸습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 주체·연도·역할이 모두 틀렸습니다.  
+  
+왜 그런가요?  
+USD는 Pixar가 영화 제작용으로 만들어 2016년에 오픈소스로 공개했습니다. AOUSD는 2023년에 세운 단체로, OpenUSD 사양을 문서화하고 표준화합니다.  
+  
+기억 팁: 누가, 언제, 무엇을.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-234 · 4.8 · Advanced · 분석 · doc-verified
+
+A manager's plan: 'Adopt OpenUSD because AOUSD standardization supports long-term interoperability; skip per-version tests since all tools follow the spec.' Which part is wrong?
+
+> 관리자 계획: 'AOUSD 표준화가 장기 상호운용성을 뒷받침하니 OpenUSD를 도입하고, 모든 툴이 사양을 따르니 버전별 테스트는 생략한다.' 어느 부분이 틀렸습니까?
+
+- **A.** Citing long-term interop / 장기 상호운용성 언급
+  - [오답 · 함정: 맞는 부분] 이 부분은 레슨과 일치합니다. 정답의 근거: 테스트 생략이 틀렸습니다.
+- **B.** Skipping per-version tests / 버전별 테스트 생략 부분 ✅
+  - [정답] 표준화는 장기 상호운용성의 기반이지만 개별 통합 검증을 대신하지 않습니다.
+- **C.** Choosing OpenUSD at all / OpenUSD 선택 자체
+  - [오답 · 함정: 맞는 부분] 도입 결정 자체는 문제가 아닙니다. 정답의 근거: 테스트 생략이 틀렸습니다.
+- **D.** Mentioning AOUSD's spec / AOUSD 사양 언급
+  - [오답 · 함정: 맞는 부분] AOUSD는 실제로 사양을 표준화합니다. 정답의 근거: 테스트 생략이 틀렸습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 테스트 생략이 틀렸습니다.  
+  
+왜 그런가요?  
+표준화는 장기적인 상호운용성의 기반이지, 개별 통합 검증을 대신하지 않습니다. 제품·버전별 수용 테스트와 벤더 지원 계약은 여전히 필요합니다.  
+  
+기억 팁: 규격은 기반, 검증은 따로.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 4단계 '회원사 = 기능 보장이 아니다'
 
 </details>
 
