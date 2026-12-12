@@ -17,7 +17,7 @@
       "difficulty": "Beginner",
       "estimatedMinutes": 40,
       "prerequisiteLessonIds": [],
-      "summaryEn": "A layer is a document that stores opinions (authored values), usually one USD file. A stage is the composed result of a root layer and every layer it brings in; viewers and simulators always show a stage. Prims are the objects in the scene, organized as a hierarchy and found by paths such as /World/Robot/Base. Properties hold a prim's data: attributes store typed values and relationships point to other objects. One prim can receive opinions from many layers, so the number of files says nothing about the number of objects.",
+      "summaryEn": "A layer is a document that stores opinions (authored values), usually one USD file. A stage is the composed result of a root layer and every layer it brings in; viewers and simulators always show a stage. Prims are the objects in the scene, organized as a hierarchy and found by paths such as /World/Robot/Base. Properties hold a prim's data: attributes store typed values and relationships point to other objects. One prim can receive opinions from many layers, so the number of files says nothing about the number of objects.\n\nApplied reasoning: In a robot cell, the vendor layer can define geometry while the layout layer authors placement. The composed stage presents both contributions at a single prim path. A session layer is useful for temporary opinions; it is not the same as the root layer.",
       "keyPointsEn": [
         "Layer = a document of opinions, usually one .usda/.usdc file (anonymous in-memory layers also exist).",
         "Stage = the composed result of a root layer and all layers it brings in (UsdStage).",
@@ -165,7 +165,7 @@
       "prerequisiteLessonIds": [
         "L-D1-01"
       ],
-      "summaryEn": "Attributes hold typed values (which can vary over time). Relationships hold paths that target other prims or properties, such as a material binding or the bodies of a physics joint.",
+      "summaryEn": "Attributes hold typed values (which can vary over time). Relationships hold paths that target other prims or properties, such as a material binding or the bodies of a physics joint.\n\nApplied reasoning: For a robot joint, mass is a typed attribute and body0/body1 are relationships to the connected bodies. Relationships participate in namespace mapping; ordinary strings do not carry the same targeting semantics.",
       "keyPointsEn": [
         "Attributes have a value type (double, float3, token, asset, string, arrays...) and may have a default and time samples.",
         "Relationships store target paths; they are not time-sampled.",
@@ -293,7 +293,7 @@
       "prerequisiteLessonIds": [
         "L-D1-02"
       ],
-      "summaryEn": "USDA is human-readable text, USDC is the compact binary 'crate' format, .usd can hold either encoding, and USDZ is an uncompressed zip package for delivering a self-contained asset. Choose a format by use case and confirm the recipient supports it; the encoding never changes which opinion wins.",
+      "summaryEn": "USDA is human-readable text, USDC is the compact binary 'crate' format, .usd can hold either encoding, and USDZ is an uncompressed zip package for delivering a self-contained asset. Choose a format by use case and confirm the recipient supports it; the encoding never changes which opinion wins.\n\nApplied reasoning: Use readable USDA for reviewing small overrides, USDC for large binary geometry, and USDZ for delivery when the receiving tool supports it. Changing the encoding does not change composition strength.",
       "keyPointsEn": [
         ".usda: ASCII text, easy to read, diff and hand-edit; larger and slower for big data.",
         ".usdc: binary crate format, compact and fast to load, good for large geometry.",
@@ -420,7 +420,7 @@
       "prerequisiteLessonIds": [
         "L-D1-03"
       ],
-      "summaryEn": "OpenUSD ships schema families for geometry (UsdGeom), shading (UsdShade), lights (UsdLux), cameras (UsdGeomCamera), skeletal animation (UsdSkel) and physics (UsdPhysics). USD describes data; it does not run simulation or animation. A receiving application needs the matching schema support and a runtime to reproduce behavior.",
+      "summaryEn": "OpenUSD ships schema families for geometry (UsdGeom), shading (UsdShade), lights (UsdLux), cameras (UsdGeomCamera), skeletal animation (UsdSkel) and physics (UsdPhysics). USD describes data; it does not run simulation or animation. A receiving application needs the matching schema support and a runtime to reproduce behavior.\n\nApplied reasoning: A USD stage can describe joint limits, masses and collision geometry. A compatible simulation runtime must interpret those descriptions and compute motion. A successful visual import is not proof of physics support.",
       "keyPointsEn": [
         "UsdGeom: meshes, xforms, primitives, points, curves, cameras.",
         "UsdShade: materials, shaders and bindings; UsdLux: lights.",
@@ -542,7 +542,7 @@
       "prerequisiteLessonIds": [
         "L-D1-04"
       ],
-      "summaryEn": "Typed (IsA) schemas define what a prim is, such as Mesh or Xform, and a prim has one type. API schemas add a named bundle of properties and behavior to a suitable prim without changing its type, such as PhysicsRigidBodyAPI or MaterialBindingAPI. Schemas give data agreed meaning; encoding alone does not.",
+      "summaryEn": "Typed (IsA) schemas define what a prim is, such as Mesh or Xform, and a prim has one type. API schemas add a named bundle of properties and behavior to a suitable prim without changing its type, such as PhysicsRigidBodyAPI or MaterialBindingAPI. Schemas give data agreed meaning; encoding alone does not.\n\nApplied reasoning: A Cube can retain its type name while acquiring applied physics API schemas. Schema definitions provide agreed property names and fallbacks; a consuming application still needs an implementation for the behavior.",
       "keyPointsEn": [
         "A prim's typeName comes from an IsA schema (e.g. Mesh, Xform, Camera, Material).",
         "API schemas are applied through the apiSchemas metadata and do not change the prim type.",
@@ -678,7 +678,7 @@
       "prerequisiteLessonIds": [
         "L-D1-05"
       ],
-      "summaryEn": "An attribute can hold a default value (time-independent) and time samples (values at numeric time codes). Querying at the Default time code reads the default; querying at a numeric time uses time samples, interpolating between them when the type and stage settings allow. A stronger layer's default can mask weaker time samples.",
+      "summaryEn": "An attribute can hold a default value (time-independent) and time samples (values at numeric time codes). Querying at the Default time code reads the default; querying at a numeric time uses time samples, interpolating between them when the type and stage settings allow. A stronger layer's default can mask weaker time samples.\n\nApplied reasoning: For linear interpolation between 0.4 at time code 0 and 0.8 at time code 24, the value at 12 is 0.6. Default is a separate query, not frame zero. A stronger default may mask weaker samples.",
       "keyPointsEn": [
         "Default is not frame 0: it is a separate, time-independent value read with Usd.TimeCode.Default().",
         "At a numeric time, samples win over the default within the same layer; with no samples, the default is returned.",
@@ -814,7 +814,7 @@
       "prerequisiteLessonIds": [
         "L-D1-06"
       ],
-      "summaryEn": "Metadata describes layers, prims and properties (for example defaultPrim, upAxis, metersPerUnit, kind, documentation, customData). Metadata is not time-sampled, and some fields affect composition or interpretation. Use agreed keys in customData for project annotations, and use time-sampled attributes for values that change over time.",
+      "summaryEn": "Metadata describes layers, prims and properties (for example defaultPrim, upAxis, metersPerUnit, kind, documentation, customData). Metadata is not time-sampled, and some fields affect composition or interpretation. Use agreed keys in customData for project annotations, and use time-sampled attributes for values that change over time.\n\nApplied reasoning: The stage metadata metersPerUnit and upAxis records interpretation conventions, not an automatic conversion operation. Use time-sampled attributes for changing sensor values and documented customData for project annotations.",
       "keyPointsEn": [
         "Layer metadata: defaultPrim, upAxis, metersPerUnit, timeCodesPerSecond, startTimeCode, endTimeCode, subLayers.",
         "Prim metadata: kind, specifier, active, instanceable, apiSchemas, variant selections, customData, assetInfo.",
@@ -947,7 +947,7 @@
       "prerequisiteLessonIds": [
         "L-D1-07"
       ],
-      "summaryEn": "Composition combines opinions from many layers into one stage. Sublayers combine layers that describe the same paths, references bring an asset in under a destination prim, payloads are references with load control, and variant sets let you choose between named alternatives. Inherits and specializes broadcast opinions from class-like prims. Arcs can be combined.",
+      "summaryEn": "Composition combines opinions from many layers into one stage. Sublayers combine layers that describe the same paths, references bring an asset in under a destination prim, payloads are references with load control, and variant sets let you choose between named alternatives. Inherits and specializes broadcast opinions from class-like prims. Arcs can be combined.\n\nApplied reasoning: A robot cell can combine team sublayers, repeated robot references, payloads for heavy detail, and gripper variant sets. Choose each arc according to its role; these mechanisms can coexist in the same composed scene.",
       "keyPointsEn": [
         "Sublayers: stack whole layers whose opinions apply to the same prim paths.",
         "References: compose a prim (often an asset's defaultPrim) under a new path; reusable many times.",
@@ -1083,7 +1083,7 @@
       "prerequisiteLessonIds": [
         "L-D2-01"
       ],
-      "summaryEn": "Translate a requirement into a structure: several placements of one asset -> references; optional heavy detail -> payloads; selectable styles or configurations -> variant sets; parallel department work on the same paths -> sublayers; shared edits broadcast to many prims -> inherits.",
+      "summaryEn": "Translate a requirement into a structure: several placements of one asset -> references; optional heavy detail -> payloads; selectable styles or configurations -> variant sets; parallel department work on the same paths -> sublayers; shared edits broadcast to many prims -> inherits.\n\nApplied reasoning: A reusable asset at multiple placements suggests references; optional heavy content suggests payloads; named alternatives suggest variant sets. A workflow may require all three rather than one universal arc.",
       "keyPointsEn": [
         "Many placements of the same asset: references (optionally instanceable).",
         "Load-on-demand heavy data: payloads.",
@@ -1206,7 +1206,7 @@
       "prerequisiteLessonIds": [
         "L-D2-03"
       ],
-      "summaryEn": "A reference composes a target prim (an asset's defaultPrim or an explicit prim path) under a destination prim. A payload is a reference that also acts as a load-control boundary. Stages load all payloads on open unless a load policy such as Usd.Stage.LoadNone is used. Author required identity (kind, assetInfo, bounding info) outside the payload so it remains available when the payload is unloaded.",
+      "summaryEn": "A reference composes a target prim (an asset's defaultPrim or an explicit prim path) under a destination prim. A payload is a reference that also acts as a load-control boundary. Stages load all payloads on open unless a load policy such as Usd.Stage.LoadNone is used. Author required identity (kind, assetInfo, bounding info) outside the payload so it remains available when the payload is unloaded.\n\nApplied reasoning: A robot asset can keep identity information outside its payload, so it remains available when the heavy content is unloaded. Choose LoadNone for a suitable large scene and load required paths as needed.",
       "keyPointsEn": [
         "Reference syntax: references = @./asset.usd@</PrimPath>; omit the prim path to use defaultPrim.",
         "Internal references target a prim in the same layer stack: references = </Path>.",
@@ -1334,7 +1334,7 @@
       "prerequisiteLessonIds": [
         "L-D2-04"
       ],
-      "summaryEn": "When several opinions exist for the same property, exactly one wins: the strongest. Values are never merged or averaged. Strength comes from structure, not from file names or save times. Inside a layer stack the order is session layer, root layer, then sublayers in listed order (earlier is stronger). Across composition arcs the order is LIVRPS: Local, Inherits, VariantSets, References, Payloads, Specializes. Newer OpenUSD versions add Relocates between VariantSets and References (LIVERPS).",
+      "summaryEn": "When several opinions exist for the same property, exactly one wins: the strongest. Values are never merged or averaged. Strength comes from structure, not from file names or save times. Inside a layer stack the order is session layer, root layer, then sublayers in listed order (earlier is stronger). Across composition arcs the order is LIVRPS: Local, Inherits, VariantSets, References, Payloads, Specializes. Newer OpenUSD versions add Relocates between VariantSets and References (LIVERPS).\n\nApplied reasoning: When a locally authored value conflicts with a value introduced through a reference at the same prim, the local opinion normally wins. Compare composition strength in context; a filename or file encoding does not make an opinion stronger.",
       "keyPointsEn": [
         "Strongest opinion wins; values are not merged, summed or averaged.",
         "Layer stack: session > root > first sublayer > later sublayers.",
@@ -1483,7 +1483,7 @@
       "prerequisiteLessonIds": [
         "L-D2-02"
       ],
-      "summaryEn": "When an authored value does not appear, diagnose instead of adding more layers: identify the prim path, the intended source layer and the expected value, then check layer participation, payload loading, variant selection, stronger opinions, the edit target, the requested time, and whether the prim is active.",
+      "summaryEn": "When an authored value does not appear, diagnose instead of adding more layers: identify the prim path, the intended source layer and the expected value, then check layer participation, payload loading, variant selection, stronger opinions, the edit target, the requested time, and whether the prim is active.\n\nApplied reasoning: If a placement change is missing, confirm the prim path, edit target, participating layers, payload state and variant selection. Inspect the resolved value and its contributing opinions before adding another override.",
       "keyPointsEn": [
         "Is the layer actually part of the stage (layer stack or arc)? Is the asset path resolving?",
         "Is the opinion inside an unloaded payload or an unselected variant?",
@@ -1604,7 +1604,7 @@
       "prerequisiteLessonIds": [
         "L-D2-07"
       ],
-      "summaryEn": "Separate contributions by ownership so teams author into their own layers instead of overwriting each other's source files; composition combines the results. Overrides (over) express sparse changes without redefining the asset. Composition does not resolve conflicting intent: teams must still agree which result is intended.",
+      "summaryEn": "Separate contributions by ownership so teams author into their own layers instead of overwriting each other's source files; composition combines the results. Overrides (over) express sparse changes without redefining the asset. Composition does not resolve conflicting intent: teams must still agree which result is intended.\n\nApplied reasoning: Keep vendor geometry separate from scene-specific placement. Author sparse overrides into the correct edit target. Separate ownership prevents accidental overwrites but does not decide which conflicting intent is correct.",
       "keyPointsEn": [
         "Give each team/department its own layer and edit target.",
         "Use 'over' specs for sparse overrides that only change what is needed.",
@@ -1728,7 +1728,7 @@
       "prerequisiteLessonIds": [
         "L-D2-05"
       ],
-      "summaryEn": "A variant set is a named group of alternatives (variants) on a prim; exactly one variant per set can be selected at a time, and the selection is itself an opinion that can be overridden. Keep shared content outside the variants and put only the differences inside to avoid duplication.",
+      "summaryEn": "A variant set is a named group of alternatives (variants) on a prim; exactly one variant per set can be selected at a time, and the selection is itself an opinion that can be overridden. Keep shared content outside the variants and put only the differences inside to avoid duplication.\n\nApplied reasoning: Keep the robot body outside a gripper variant set and author only the configuration differences inside each variant. Selection is itself an opinion; changing it may change composed descendants.",
       "keyPointsEn": [
         "A prim can have several variant sets (e.g. gripper, color, lod).",
         "Each set has one selection; selections are metadata opinions and follow strength rules.",
@@ -1855,7 +1855,7 @@
       "prerequisiteLessonIds": [
         "L-D2-06"
       ],
-      "summaryEn": "Map each team's responsibilities (which paths it authors, its inputs and its outputs) before organizing layers. Then give each workstream its own sublayer, ordered by which contributions should win. Sublayers represent concurrent workstreams, not a history of edits.",
+      "summaryEn": "Map each team's responsibilities (which paths it authors, its inputs and its outputs) before organizing layers. Then give each workstream its own sublayer, ordered by which contributions should win. Sublayers represent concurrent workstreams, not a history of edits.\n\nApplied reasoning: Start by assigning ownership of prim paths and properties to teams. A shared prim can receive distinct opinions from layout and simulation layers. Use layer strength to resolve intended conflicts and version control for edit history.",
       "keyPointsEn": [
         "Start with responsibilities: who authors which prim paths and properties, what they consume and publish.",
         "One sublayer per workstream (e.g. layout, animation, lighting, simulation setup).",
@@ -1975,7 +1975,7 @@
       "prerequisiteLessonIds": [
         "L-D3-01"
       ],
-      "summaryEn": "A useful workflow diagram shows producers, artifacts, consumers and checks, labels what data moves across each arrow, and names who owns each publication boundary. Data flow (who hands what to whom) is a different relationship from composition (which layer references which).",
+      "summaryEn": "A useful workflow diagram shows producers, artifacts, consumers and checks, labels what data moves across each arrow, and names who owns each publication boundary. Data flow (who hands what to whom) is a different relationship from composition (which layer references which).\n\nApplied reasoning: A data-flow diagram identifies producer, artifact, validation, consumer and publication boundary. A composition diagram instead shows which layer references another. Do not confuse delivery direction with dependency direction.",
       "keyPointsEn": [
         "Nodes: producers (teams/tools), artifacts (layers, packages), consumers, validation checks.",
         "Edges: label what moves (geometry, materials, physics, units) and in which direction.",
@@ -2080,7 +2080,7 @@
       "prerequisiteLessonIds": [
         "L-D3-02"
       ],
-      "summaryEn": "Treat public prim paths as an interface that downstream layers depend on. Distinguish asset identity (what it is), scene placement (where an instance lives) and release identifier (which version). Renaming a file and renaming a prim path are different changes: downstream overrides target prim paths, so renaming a prim can orphan them.",
+      "summaryEn": "Treat public prim paths as an interface that downstream layers depend on. Distinguish asset identity (what it is), scene placement (where an instance lives) and release identifier (which version). Renaming a file and renaming a prim path are different changes: downstream overrides target prim paths, so renaming a prim can orphan them.\n\nApplied reasoning: A downstream override depends on a stable public prim path. Changing a filename can break asset resolution; changing a prim path can break overrides and relationship targets. Record release identifiers separately from placement paths.",
       "keyPointsEn": [
         "Downstream overrides are keyed by prim path; changing a public path breaks them silently.",
         "Asset identity (e.g. 'GripperTwoFinger'), placement path (/Cell/Robot_03/Gripper) and release id (v1.4.0) are separate concerns.",
@@ -2198,7 +2198,7 @@
       "prerequisiteLessonIds": [
         "L-D3-03"
       ],
-      "summaryEn": "Record exactly which asset revisions and dependencies produced a deliverable. A 'latest approved' pointer is convenient for daily work, but reproducing a reviewed scene requires pinned versions. A floating filename or a layer stack alone is not a reproducibility or approval record.",
+      "summaryEn": "Record exactly which asset revisions and dependencies produced a deliverable. A 'latest approved' pointer is convenient for daily work, but reproducing a reviewed scene requires pinned versions. A floating filename or a layer stack alone is not a reproducibility or approval record.\n\nApplied reasoning: A floating latest pointer can change after a customer review. Reproducing that review requires retained pinned versions, dependency identifiers and relevant resolver and tool configuration. Collecting dependencies is not itself version pinning.",
       "keyPointsEn": [
         "Pinned versions (explicit release paths or resolver-pinned identifiers) make a scene reproducible.",
         "'latest' pointers are convenient but change over time.",
@@ -2323,7 +2323,7 @@
       "prerequisiteLessonIds": [
         "L-D3-04"
       ],
-      "summaryEn": "First check whether an existing schema already covers the need. If one tool needs extra data, a documented, namespaced custom property may be enough. When several consumers must share the same semantics, a custom (possibly codeless) schema may be justified, but it adds maintenance and does not make other applications understand the data automatically.",
+      "summaryEn": "First check whether an existing schema already covers the need. If one tool needs extra data, a documented, namespaced custom property may be enough. When several consumers must share the same semantics, a custom (possibly codeless) schema may be justified, but it adds maintenance and does not make other applications understand the data automatically.\n\nApplied reasoning: Check standard schemas first. A typed custom attribute with a documented namespace may satisfy a single consumer; shared semantics may justify a custom schema. Schema registration does not implement application behavior automatically.",
       "keyPointsEn": [
         "Step 1: search existing schemas (UsdGeom, UsdPhysics, UsdShade, UsdSkel, UsdLux, etc.).",
         "Custom properties: namespaced (e.g. sss:maxPayloadKg), documented, quick to add.",
@@ -2447,7 +2447,7 @@
       "prerequisiteLessonIds": [
         "L-D3-05"
       ],
-      "summaryEn": "For each downstream task, list what it depends on: layers, textures, asset versions and application assumptions (units, up axis, schema support). When an input changes, rerun the checks that depend on it. Parallel work does not keep an earlier approval valid after upstream topology changes.",
+      "summaryEn": "For each downstream task, list what it depends on: layers, textures, asset versions and application assumptions (units, up axis, schema support). When an input changes, rerun the checks that depend on it. Parallel work does not keep an earlier approval valid after upstream topology changes.\n\nApplied reasoning: An upstream topology change can invalidate collision or skinning approvals. Track input versions, notify consumers, and rerun affected checks when adopting the new release. Keep approvals tied to the inputs actually tested.",
       "keyPointsEn": [
         "Dependencies include layers, textures/materials, specific versions and tool/plugin assumptions.",
         "A handoff should state what is delivered, what is guaranteed and what checks passed.",
@@ -2560,7 +2560,7 @@
       "prerequisiteLessonIds": [
         "L-D3-06"
       ],
-      "summaryEn": "An asset guideline is a contract covering units (metersPerUnit), up axis, public structure (defaultPrim, kind, stable paths), schemas used, dependencies and how they are packaged, configuration choices (variant sets), release identification and acceptable variation. Validate assets automatically and test in a clean environment: opening on the author's machine is not proof of portability.",
+      "summaryEn": "An asset guideline is a contract covering units (metersPerUnit), up axis, public structure (defaultPrim, kind, stable paths), schemas used, dependencies and how they are packaged, configuration choices (variant sets), release identification and acceptable variation. Validate assets automatically and test in a clean environment: opening on the author's machine is not proof of portability.\n\nApplied reasoning: A useful asset contract defines public paths, units, axis, allowed schemas and dependencies as testable acceptance criteria. Validate in a clean environment and perform consumer-specific checks; a valid USD file is not necessarily a valid delivery.",
       "keyPointsEn": [
         "Units and axis: metersPerUnit, upAxis declared on every layer that defines geometry.",
         "Structure: defaultPrim, root prim kind, stable public paths, naming rules.",
@@ -2687,7 +2687,7 @@
       "prerequisiteLessonIds": [
         "L-D3-07"
       ],
-      "summaryEn": "State the measured cost before choosing a feature. Match payloads/load policies to loading problems, instancing to repetition (memory and scene-graph size), and ownership or layer changes to overwrite problems. A feature that targets a different bottleneck will not help: switching references to payloads does not fix a slow approval queue.",
+      "summaryEn": "State the measured cost before choosing a feature. Match payloads/load policies to loading problems, instancing to repetition (memory and scene-graph size), and ownership or layer changes to overwrite problems. A feature that targets a different bottleneck will not help: switching references to payloads does not fix a slow approval queue.\n\nApplied reasoning: Measure the bottleneck before choosing a feature. Payloads address selective loading, instancing addresses repeated structure, and approval delays require a process solution. Re-measure on representative scenes under comparable conditions.",
       "keyPointsEn": [
         "Measure first: open time, memory, frame time, review turnaround, rework count.",
         "Slow opening / huge working set -> payloads + load policy / population masks.",
@@ -2813,7 +2813,7 @@
       "prerequisiteLessonIds": [
         "L-D3-08"
       ],
-      "summaryEn": "Connect each OpenUSD capability to an observable outcome for a specific stakeholder, state the assumptions and remaining integration work, and frame adoption as a testable pilot claim. Activity counts (files exported, people trained) are not outcomes.",
+      "summaryEn": "Connect each OpenUSD capability to an observable outcome for a specific stakeholder, state the assumptions and remaining integration work, and frame adoption as a testable pilot claim. Activity counts (files exported, people trained) are not outcomes.\n\nApplied reasoning: Translate capabilities into measurable outcomes for each stakeholder. For example, test whether layered edits reduce rework in a pilot. State assumptions and costs; conversion counts alone do not demonstrate a business outcome.",
       "keyPointsEn": [
         "Capability -> outcome: e.g. layered non-destructive editing -> fewer overwrite conflicts for parallel teams.",
         "Different stakeholders value different outcomes (engineers, reviewers, managers, customers).",
@@ -2918,7 +2918,7 @@
       "prerequisiteLessonIds": [
         "L-D4-01"
       ],
-      "summaryEn": "Hydra is OpenUSD's rendering framework. It sits between scene data and renderers. A scene delegate (UsdImaging for USD stages) provides scene information, the render index tracks changes and manages what will be drawn, and a render delegate (for example HdStorm, the real-time delegate used by usdview) produces images. Because of this split, an application integrates once and switches renderers by swapping delegates. A render delegate only reads scene data; it does not author opinions into layers.",
+      "summaryEn": "Hydra is OpenUSD's rendering framework. It sits between scene data and renderers. A scene delegate (UsdImaging for USD stages) provides scene information, the render index tracks changes and manages what will be drawn, and a render delegate (for example HdStorm, the real-time delegate used by usdview) produces images. Because of this split, an application integrates once and switches renderers by swapping delegates. A render delegate only reads scene data; it does not author opinions into layers.\n\nApplied reasoning: Hydra connects scene data to renderer integration. A renderer change does not by itself author opinions into the scene. Classic delegate terminology and newer scene-index architecture should be distinguished when reading implementation documentation.",
       "keyPointsEn": [
         "Hydra sits between scene data and renderers.",
         "Three parts: scene delegate (UsdImaging for USD), render index, render delegate.",
@@ -3059,7 +3059,7 @@
       "prerequisiteLessonIds": [
         "L-D4-02"
       ],
-      "summaryEn": "For comparable reviews, align the whole rendering setup: render delegate and version, renderer settings, color management, camera, lighting and scene state (variant selections, loaded payloads, time code). Architectural compatibility through Hydra does not guarantee identical images, and a shared filename is not a full rendering contract.",
+      "summaryEn": "For comparable reviews, align the whole rendering setup: render delegate and version, renderer settings, color management, camera, lighting and scene state (variant selections, loaded payloads, time code). Architectural compatibility through Hydra does not guarantee identical images, and a shared filename is not a full rendering contract.\n\nApplied reasoning: Interactive visualization emphasizes responsive review, while offline rendering can emphasize image quality. To compare results, align camera, time, scene state, color management and renderer settings. Hydra compatibility does not imply identical images.",
       "keyPointsEn": [
         "Same scene file + different delegate/settings can produce different images.",
         "Specify: delegate, renderer settings, color management, camera, lighting, time code.",
@@ -3162,7 +3162,7 @@
       "prerequisiteLessonIds": [
         "L-D4-03"
       ],
-      "summaryEn": "Replace a vague 'supports USD' claim with a feature-based acceptance plan: data direction (import/export), composition preservation (layers, references, variants), geometry, materials, animation, physics, custom data and versions. Flattening bakes the selected variant and removes alternatives; check that tools preserve properties they do not interpret.",
+      "summaryEn": "Replace a vague 'supports USD' claim with a feature-based acceptance plan: data direction (import/export), composition preservation (layers, references, variants), geometry, materials, animation, physics, custom data and versions. Flattening bakes the selected variant and removes alternatives; check that tools preserve properties they do not interpret.\n\nApplied reasoning: Test import, export and round-trip preservation against the required features. Stage.Flatten resolves original composition arcs and selected alternatives, but can create internal references to preserve scenegraph instancing. FlattenLayerStack is a different operation.",
       "keyPointsEn": [
         "Test import and export separately; round trips may lose structure.",
         "Does the tool preserve composition (sublayers, references, variants) or flatten it?",
@@ -3289,7 +3289,7 @@
       "prerequisiteLessonIds": [
         "L-D4-04"
       ],
-      "summaryEn": "Identify which data must survive each boundary and define acceptance criteria per consumer. A common two-phase pattern first extracts source data faithfully into USD (conceptual mapping), then applies consumer-specific transforms (units, axis, simplification). A visualization exchange need not be an editable round trip, and two-phase export is a useful pattern rather than a universal requirement.",
+      "summaryEn": "Identify which data must survive each boundary and define acceptance criteria per consumer. A common two-phase pattern first extracts source data faithfully into USD (conceptual mapping), then applies consumer-specific transforms (units, axis, simplification). A visualization exchange need not be an editable round trip, and two-phase export is a useful pattern rather than a universal requirement.\n\nApplied reasoning: Map source concepts to USD schemas and properties, then perform consumer-specific transformations. For example, 500 mm must become 0.5 m in a metre-based representation. Merely changing units metadata does not convert numeric values.",
       "keyPointsEn": [
         "Conceptual data mapping: map source concepts (parts, assemblies, joints, materials) to USD concepts (prims, schemas, properties).",
         "Phase 1 (extract): faithful translation into USD, preserving source structure and units metadata.",
@@ -3410,7 +3410,7 @@
       "prerequisiteLessonIds": [
         "L-D4-05"
       ],
-      "summaryEn": "Payloads control what loads; scenegraph instancing shares the composed structure of repeated assets (instanceable prims with identical composition share a prototype). They can coexist. References alone do not guarantee sharing. Instance roots keep their own transforms and can still be overridden, but descendants (instance proxies) cannot be edited directly. Measure benefits on representative scenes.",
+      "summaryEn": "Payloads control what loads; scenegraph instancing shares the composed structure of repeated assets (instanceable prims with identical composition share a prototype). They can coexist. References alone do not guarantee sharing. Instance roots keep their own transforms and can still be overridden, but descendants (instance proxies) cannot be edited directly. Measure benefits on representative scenes.\n\nApplied reasoning: A payload determines which content is loaded; instancing shares compatible composed structure among repeated instances. Instance roots can vary in placement, while instance proxy descendants cannot be individually edited. Measure actual results.",
       "keyPointsEn": [
         "instanceable = true on a prim with composition arcs lets identical prims share a prototype.",
         "Only instance roots are individually editable (e.g. transform, variant selection); descendants are instance proxies and read-only.",
@@ -3529,7 +3529,7 @@
       "prerequisiteLessonIds": [
         "L-D4-06"
       ],
-      "summaryEn": "A credible adoption case records the current problem, the proposed change, the expected result, cost, acceptance evidence and a fallback plan. Measure outcomes such as handoff time or avoidable rework. One attractive render or activity counts are not evidence that the target delay improved.",
+      "summaryEn": "A credible adoption case records the current problem, the proposed change, the expected result, cost, acceptance evidence and a fallback plan. Measure outcomes such as handoff time or avoidable rework. One attractive render or activity counts are not evidence that the target delay improved.\n\nApplied reasoning: Define a baseline, a scoped change, expected outcomes, costs, acceptance criteria and fallback before the pilot. If results miss the target, report the measured result and use the predefined decision process rather than redefining success.",
       "keyPointsEn": [
         "Problem: what hurts today, with a baseline measurement.",
         "Change: what OpenUSD capability is applied, in what scope.",
@@ -3642,7 +3642,7 @@
       "prerequisiteLessonIds": [
         "L-D4-07"
       ],
-      "summaryEn": "USD was developed at Pixar and open-sourced in 2016. The Alliance for OpenUSD (AOUSD), founded in 2023 by Pixar, Adobe, Apple, Autodesk and NVIDIA under the Joint Development Foundation (part of the Linux Foundation family), works on standardization and interoperability. Open-source code, documentation and forums support implementation and learning, but alliance participation does not replace product- and version-specific acceptance tests or vendor support agreements.",
+      "summaryEn": "USD was developed at Pixar and open-sourced in 2016. The Alliance for OpenUSD (AOUSD), founded in 2023 by Pixar, Adobe, Apple, Autodesk and NVIDIA under the Joint Development Foundation (part of the Linux Foundation family), works on standardization and interoperability. Open-source code, documentation and forums support implementation and learning, but alliance participation does not replace product- and version-specific acceptance tests or vendor support agreements.\n\nApplied reasoning: AOUSD develops common specifications and standardization. The OpenUSD implementation and individual applications implement capabilities at different versions. Membership in a standards organization is not evidence of product-level feature support.",
       "keyPointsEn": [
         "Origin: Pixar; open-sourced in 2016.",
         "AOUSD: founded 2023 (Pixar, Adobe, Apple, Autodesk, NVIDIA) under the Joint Development Foundation.",
