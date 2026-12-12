@@ -258,7 +258,7 @@ An inspector wants to temporarily recolor a robot red during a design review wit
 
 </details>
 
-### Q-D1-091 · 1.1 · Intermediate · 이해 · doc-verified
+### Q-D1-091 · 1.1 · Beginner · 이해 · doc-verified
 
 A teammate says, 'An opinion is the final value you see on the stage.' What is wrong with this statement?
 
@@ -575,7 +575,7 @@ A supplier sends robot.usda (shape only). Your layout.usda places that robot, an
 
 </details>
 
-### Q-D1-102 · 1.1 · Intermediate · 이해 · doc-verified
+### Q-D1-102 · 1.1 · Beginner · 이해 · doc-verified
 
 Which pair correctly matches each term with its everyday analogy from the lesson?
 
@@ -1017,7 +1017,7 @@ A tool saved "/Kit/Looks/Chrome" into a string attribute named lookPath. After /
   - [오답 · 함정: token이면 해결] token도 글자일 뿐 경로를 다시 매핑하지 않습니다.
 - **B.** String attributes are deleted by references / 레퍼런스가 문자열 어트리뷰트를 지워 버린다
   - [오답 · 함정: 문자열 삭제] 값은 그대로 따라옵니다. 문제는 경로가 옛 위치를 가리킨다는 것입니다.
-- **C.** The string kept /Kit/... and was not remapped / 문자열이 옛 경로로 남았다 ✅
+- **C.** The string kept /Kit/... and was not remapped / 문자열이 옛 경로 /Kit/...로 남았다 ✅
   - [정답] 문자열은 단순한 글자라 레퍼런스해도 경로가 바뀌지 않습니다. 릴레이션십이었다면 /Cell/Kit_02/...로 바뀌었습니다.
 - **D.** References never bring materials along / 레퍼런스는 재질을 절대 가져오지 않는다
   - [오답 · 함정: 재질 누락] 레퍼런스는 /Kit 아래 재질도 함께 가져옵니다. 경로가 옛 이름일 뿐입니다.
@@ -1063,7 +1063,7 @@ An asset /Arm has rel camera = </Arm/Cam> and rel table = </Lab/Table>. It is re
 
 </details>
 
-### Q-D1-119 · 1.2 · Intermediate · 이해 · doc-verified
+### Q-D1-119 · 1.2 · Beginner · 이해 · doc-verified
 
 Which pair correctly contrasts attributes and relationships?
 
@@ -1392,7 +1392,7 @@ A reviewer suggests replacing every material:binding relationship with a string 
 
 ### Q-D1-130 · 1.2 · Intermediate · 적용 · doc-verified
 
-A gripper must store its maximum payload in kilograms for a custom tool. Which declaration fits best?
+A gripper must store its maximum carrying load in kilograms for a custom tool. Which declaration fits best?
 
 > 커스텀 도구를 위해 그리퍼의 최대 적재 하중을 킬로그램으로 저장해야 합니다. 가장 알맞은 선언은 무엇입니까?
 
@@ -1526,7 +1526,7 @@ A robot asset rooted at /Bot binds its tires to /Bot/Looks/Rubber and its logo t
   - [오답 · 함정: 바인딩 충돌] 두 바인딩은 서로 다른 프림의 릴레이션십입니다. 서로 덮어쓰지 않습니다.
 - **C.** Some scenes loaded an older USD version / 일부 씬이 옛 USD 버전을 로드했다
   - [오답 · 함정: 버전 탓] 버전과 관계없이, 범위 밖 타깃은 그 경로가 있는 씬에서만 유효합니다.
-- **D.** Only scenes containing /Brand/Looks/Logo find it / 그 경로가 있는 씬만 로고를 찾는다 ✅
+- **D.** Only scenes containing /Brand/Looks/Logo find it / /Brand/Looks/Logo가 있는 씬만 찾는다 ✅
   - [정답] 로고 타깃은 레퍼런스 범위(/Bot) 밖이라 다시 매핑되지 않습니다. 그 경로가 있는 씬에서만 연결됩니다.
 
 <details><summary>종합 해설</summary>
@@ -2857,9 +2857,9 @@ Which relationships connect a USD physics joint prim to the two bodies it joins?
 
 - **A.** material:binding on each body / 각 바디의 material:binding
   - [오답 · 함정: 재질 바인딩] material:binding은 재질 연결용입니다. 물리 조인트 연결이 아닙니다.
-- **B.** physics:body0 and physics:body1 / physics:body0과 body1 ✅
+- **B.** physics:body0 and physics:body1 / physics:body0과 physics:body1 ✅
   - [정답] 조인트 프림은 physics:body0/body1 릴레이션십으로 두 바디를 가리킵니다.
-- **C.** xformOp:rotateXYZ on the mesh / 메시에 있는 xformOp:rotateXYZ
+- **C.** xformOp:rotateXYZ on the mesh / 메시에 작성된 xformOp:rotateXYZ 값
   - [오답 · 함정: 회전 어트리뷰트] 회전 값은 어트리뷰트입니다. 조인트의 연결 대상을 가리키지 않습니다.
 - **D.** A string path typed on each mesh / 각 메시에 적은 문자열 경로
   - [오답 · 함정: 문자열 경로] 연결은 릴레이션십으로 표현합니다. 메시 쪽 문자열이 아닙니다.
@@ -3017,7 +3017,7 @@ A reviewer finds a robot where each joint's limits were written as custom attrib
 
 </details>
 
-### Q-D1-186 · 1.4 · Intermediate · 이해 · doc-verified
+### Q-D1-186 · 1.4 · Beginner · 이해 · doc-verified
 
 Which statement correctly contrasts UsdSkel joints with UsdPhysics joints?
 
@@ -3353,7 +3353,7 @@ API 스키마는 프림의 타입을 바꾸지 않고 기능을 추가합니다.
 
 </details>
 
-### Q-D1-198 · 1.5 · Intermediate · 이해 · doc-verified
+### Q-D1-198 · 1.5 · Beginner · 이해 · doc-verified
 
 How is an API schema recorded on a prim in a .usda file?
 
@@ -3540,9 +3540,9 @@ prim.GetTypeName()은 타입 이름을, prim.GetAppliedSchemas()는 적용된 AP
 
 ### Q-D1-204 · 1.5 · Beginner · 기억 · doc-verified
 
-In exam English, what does 'fallback value' mean?
+A study card lists 'fallback value' under exam English. Which meaning belongs on the back of the card?
 
-> 시험 영어에서 'fallback value'는 무엇을 뜻합니까?
+> 학습 카드의 시험 영어 칸에 'fallback value'가 있습니다. 카드 뒷면에 적을 뜻은 무엇입니까?
 
 - **A.** The previous value before an edit / 마지막 편집 직전에 있던 이전 값
   - [오답 · 함정: 되돌리기] 편집 기록과 관계없습니다. 스키마에 정의된 값입니다.
@@ -3790,7 +3790,7 @@ Python에서 prim.GetTypeName()은 타입 이름을, prim.GetAppliedSchemas()는
 
 </details>
 
-### Q-D1-213 · 1.5 · Intermediate · 이해 · doc-verified
+### Q-D1-213 · 1.5 · Beginner · 이해 · doc-verified
 
 Which pairing correctly matches each schema kind to what it does?
 
@@ -4610,11 +4610,11 @@ A tool must read a value that never changes over time, regardless of any animati
 
 > 어떤 툴이 애니메이션과 관계없이 시간에 따라 변하지 않는 값을 읽어야 합니다. 어떤 시간으로 질의해야 합니까?
 
-- **A.** The stage's endTimeCode / 스테이지의 마지막 endTimeCode
+- **A.** The stage's endTimeCode / 스테이지의 마지막 프레임 endTimeCode
   - [오답 · 함정: 마지막 시간] 마지막 재생 시간도 시간이 있는 질의입니다. 정답의 근거: 시간과 무관한 값은 Default 시간으로 질의합니다.
 - **B.** Usd.TimeCode(0)
   - [오답 · 함정: 기본값 = 0프레임] 0프레임은 시간이 있는 질의입니다. 샘플이 있으면 그 값이 나옵니다.
-- **C.** Usd.TimeCode.Default() / Default 타임코드 ✅
+- **C.** Usd.TimeCode.Default() ✅
   - [정답] 기본값은 Usd.TimeCode.Default()로 질의하는 시간과 무관한 값입니다.
 - **D.** Time 1, the first frame / 재생 첫 프레임인 시간 1
   - [오답 · 함정: 첫 프레임] 어떤 프레임도 Default 시간이 아닙니다. 정답의 근거: 시간과 무관한 값은 Default 시간으로 질의합니다.
@@ -5309,7 +5309,7 @@ active = false로 지정한 프림은 그 아래 자식까지 스테이지에서
 
 </details>
 
-### Q-D1-265 · 1.7 · Intermediate · 이해 · doc-verified
+### Q-D1-265 · 1.7 · Beginner · 이해 · doc-verified
 
 On a prim, where is the list of applied API schemas recorded?
 
@@ -5669,7 +5669,7 @@ How does a payload differ from a reference?
 
 </details>
 
-### Q-D2-084 · 2.1 · Intermediate · 이해 · doc-verified
+### Q-D2-084 · 2.1 · Beginner · 이해 · doc-verified
 
 What does the Relocates arc do?
 
@@ -5781,7 +5781,7 @@ A lead insists every requirement in a project must be solved with exactly one ar
 
 </details>
 
-### Q-D2-088 · 2.1 · Intermediate · 이해 · doc-verified
+### Q-D2-088 · 2.1 · Beginner · 이해 · doc-verified
 
 A gripper asset offers 'suction' and 'twoFinger' options that users switch between. Which arc provides this?
 
@@ -6129,7 +6129,7 @@ A team puts the whole robot asset into the shot's subLayers to place it at /Cell
 
 </details>
 
-### Q-D2-100 · 2.1 · Intermediate · 이해 · doc-verified
+### Q-D2-100 · 2.1 · Beginner · 이해 · doc-verified
 
 Which pairing of arc and its job is correct?
 
@@ -6491,7 +6491,7 @@ A robot asset is referenced with maxSpeed = 1.5, and the selected variant 'safe'
 
 ### Q-D2-112 · 2.2 · Intermediate · 분석 · doc-verified
 
-A prim inherits color = gray from a class and its selected variant sets color = green. No local value exists. Which color wins and why?
+A prim inherits color = gray from a class and its selected variant gives color = green. No local value exists. Which color wins and why?
 
 > 프림이 클래스에서 color = gray를 인헤릿하고 선택된 배리언트는 color = green을 정합니다. 로컬 값은 없습니다. 어느 색이 왜 이깁니까?
 
@@ -6545,7 +6545,7 @@ L 로컬(Local)은 지금 레이어 스택에 직접 적은 값이며, 아크로
 
 </details>
 
-### Q-D2-114 · 2.2 · Intermediate · 이해 · doc-verified
+### Q-D2-114 · 2.2 · Beginner · 이해 · doc-verified
 
 What changes when LIVRPS is written as LIVERPS?
 
@@ -6927,7 +6927,7 @@ L 로컬(Local)은 지금 레이어 스택에 직접 적은 값이며, 아크로
 
 ### Q-D2-127 · 2.2 · Intermediate · 분석 · doc-verified
 
-In a shot, an asset's own internal sublayer sets torque = 8, and the shot's selected variant sets torque = 5. No local value exists. What is torque?
+In a shot, an asset's own internal sublayer sets torque = 8, and the shot's selected variant gives torque = 5. No local value exists. What is torque?
 
 > 샷에서 에셋 내부의 서브레이어가 torque = 8을 정하고, 샷의 선택된 배리언트가 torque = 5를 정합니다. 로컬 값은 없습니다. torque는 무엇입니까?
 
@@ -7294,7 +7294,7 @@ Requirement: '30 robots in a cell; each can choose a gripper; high-res meshes lo
 
 </details>
 
-### Q-D2-139 · 2.3 · Intermediate · 이해 · doc-verified
+### Q-D2-139 · 2.3 · Beginner · 이해 · doc-verified
 
 What is the recommended first step when an exam scenario asks 'which arc best meets the requirement'?
 
@@ -8116,11 +8116,11 @@ With payloads unloaded, layout artists cannot tell which unit is a pump or a val
 
 - **A.** Move everything inside the payload / 모든 것을 페이로드 안으로 옮긴다
   - [오답 · 함정: 전부 안] 식별 정보까지 안에 넣으면 언로드 시 정체를 알 수 없습니다.
-- **B.** Keep name, kind, assetInfo outside / 식별 정보를 바깥에 ✅
+- **B.** Keep name, kind, assetInfo outside / name·kind·assetInfo는 바깥에 ✅
   - [정답] 언로드해도 정체를 알 수 있도록 식별 정보는 페이로드 바깥에, 무거운 메시는 안에 둡니다.
 - **C.** Always load every payload / 모든 페이로드를 항상 로드한다
   - [오답 · 함정: 항상 로드] 그러면 페이로드를 쓰는 이유가 사라집니다. 정답의 근거: 식별 정보는 바깥, 무거운 메시는 안입니다.
-- **D.** Put the mesh in customData / 메시를 customData에 넣는다
+- **D.** Put the mesh in customData / 메시 데이터를 전부 customData에 넣는다
   - [오답 · 함정: customData] customData는 메시를 담는 곳이 아닙니다.
 
 <details><summary>종합 해설</summary>
@@ -8304,11 +8304,11 @@ A store layout references shelf.usda</Shelf> at /Store/Aisle3/Shelf. Where does 
 
 - **A.** At the stage root, renamed / 이름이 바뀐 채 스테이지 루트
   - [오답 · 함정: 루트] 루트로 올라가지 않습니다. 정답의 근거: 레퍼런스는 지정한 위치로 가져옵니다.
-- **B.** At /Shelf, its original path / 원래 경로인 /Shelf
+- **B.** At /Shelf, its original path / 원래 경로인 /Shelf 그대로
   - [오답 · 함정: 원래 경로] 원래 경로가 아니라 레퍼런스를 적은 위치로 가져옵니다.
-- **C.** Under /Store/Aisle3/Shelf / 레퍼런스를 가진 프림 아래 ✅
+- **C.** Under /Store/Aisle3/Shelf / /Store/Aisle3/Shelf 아래 ✅
   - [정답] 레퍼런스는 대상 프림을 지정한 위치로 가져와 합성하므로 레퍼런스를 가진 프림 아래에 나타납니다.
-- **D.** Nowhere until it is loaded / 로드하기 전엔 어디에도 없다
+- **D.** Nowhere until it is loaded / 로드하기 전엔 스테이지 어디에도 없다
   - [오답 · 함정: 로드 필요] 로드 제어는 페이로드의 특징입니다. 레퍼런스는 바로 합성됩니다.
 
 <details><summary>종합 해설</summary>
@@ -8464,7 +8464,7 @@ Usd.Stage.Open(path, Usd.Stage.LoadNone)은 페이로드를 로드하지 않고 
 
 </details>
 
-### Q-D2-179 · 2.4 · Intermediate · 이해 · doc-verified
+### Q-D2-179 · 2.4 · Beginner · 이해 · doc-verified
 
 Which statement correctly compares references and payloads?
 
@@ -8672,9 +8672,9 @@ A layout artist must move Robot_01 in a shot. What is the non-destructive way to
 
 - **A.** Copy the asset and move the copy / 에셋을 복사해 사본을 옮긴다
   - [오답 · 함정: 사본] 사본은 원본 업데이트를 받지 못합니다. 정답의 근거: 자기 레이어에 over로 필요한 부분만 씁니다.
-- **B.** Edit the robot asset file directly / 로봇 에셋 파일을 직접 고친다
+- **B.** Edit the robot asset file directly / 로봇 에셋의 원본 파일을 직접 고친다
   - [오답 · 함정: 원본 수정] 원본 에셋 파일을 직접 수정하는 것은 흔한 실수입니다.
-- **C.** An over in layout.usda for position / 내 레이어에 위치만 over ✅
+- **C.** An over in layout.usda for position / layout.usda에 위치만 over ✅
   - [정답] 에셋 파일을 열어 수정하는 대신 layout.usda에 over로 필요한 부분만 작성합니다.
 - **D.** Flatten the shot, then edit / 샷을 평탄화한 뒤 고친다
   - [오답 · 함정: 평탄화] 평탄화하면 레이어 구분이 사라져 협업 구조가 깨집니다.
@@ -9229,7 +9229,7 @@ A producer says: 'We kept both teams' files, so the conflict over the conveyor s
 
 </details>
 
-### Q-D2-204 · 2.5 · Intermediate · 이해 · doc-verified
+### Q-D2-204 · 2.5 · Beginner · 이해 · doc-verified
 
 Why should a script check its edit target before writing opinions?
 
@@ -11290,13 +11290,13 @@ A studio adds a 'fx' department whose smoke settings must lose to lighting but b
 
 > 스튜디오가 'fx' 부서를 추가합니다. 연기 설정은 조명에는 지고 레이아웃은 이겨야 합니다. 현재 목록은 [lighting.usda, layout.usda]입니다. fx.usda는 어디에 둡니까?
 
-- **A.** Between lighting.usda and layout.usda / 조명과 레이아웃 사이 ✅
+- **A.** Between lighting.usda and layout.usda / lighting.usda와 layout.usda 사이 ✅
   - [정답] 충돌 시 이겨야 할 작업을 앞에 두므로 조명보다 뒤, 레이아웃보다 앞인 가운데에 둡니다.
-- **B.** At the front, before lighting.usda / 맨 앞, lighting.usda보다 앞
+- **B.** At the front, before lighting.usda / 목록 맨 앞, 즉 lighting.usda보다 더 앞쪽
   - [오답 · 함정: 가장 강함] 그러면 조명까지 이기게 됩니다. 정답의 근거: 강도 요구에 맞게 위치를 고릅니다.
-- **C.** At the end, after layout.usda / 맨 끝, layout.usda보다 뒤
+- **C.** At the end, after layout.usda / 목록 맨 끝, layout.usda보다 뒤쪽
   - [오답 · 함정: 가장 약함] 그러면 레이아웃에도 지게 됩니다. 정답의 근거: 강도 요구에 맞게 위치를 고릅니다.
-- **D.** Merged into lighting.usda itself / lighting.usda 안에 합침
+- **D.** Merged into lighting.usda itself / lighting.usda 파일 안에 그대로 합침
   - [오답 · 함정: 합치기] 워크스트림마다 서브레이어를 하나씩 둡니다. 정답의 근거: 강도 요구에 맞게 위치를 고릅니다.
 
 <details><summary>종합 해설</summary>
@@ -11883,7 +11883,7 @@ Which arrow label is most useful between a conversion tool and a simulation team
 
 ### Q-D3-107 · 3.2 · Intermediate · 분석 · doc-verified
 
-A broken joint setup slipped past a handoff stage that had no owner and no check. According to the lesson, what typically happens next?
+A broken joint setup slipped past a handoff step that had no owner and no check. According to the lesson, what typically happens next?
 
 > 소유자도 검사도 없는 인계 단계를 통해 잘못된 조인트 설정이 넘어갔습니다. 레슨에 따르면 보통 어떻게 됩니까?
 
@@ -12363,13 +12363,13 @@ To tidy a shared drive, someone moves conveyor.usd to conveyor_belt.usd; every p
 
 > 공유 드라이브 정리 중 누군가 conveyor.usd를 conveyor_belt.usd로 바꿨고 안의 프림은 모두 그대로입니다. 어떤 의존 대상이 실패합니까?
 
-- **A.** References pointing at conveyor.usd / 옛 파일을 가리키는 레퍼런스 ✅
+- **A.** References pointing at conveyor.usd / conveyor.usd를 가리키는 레퍼런스 ✅
   - [정답] 파일 이름을 바꾸면 그 파일을 가리키는 레퍼런스/서브레이어의 에셋 경로가 깨집니다.
-- **B.** Overrides keyed on the prim paths / 프림 경로를 키로 쓴 오버라이드
+- **B.** Overrides keyed on the prim paths / 프림 경로를 키로 쓴 오버라이드 전부
   - [오답 · 함정: 경로 혼동] 프림 경로는 그대로라 경로 기반 오버라이드는 영향받지 않습니다.
-- **C.** Relationship targets inside the asset / 에셋 안의 릴레이션십 타깃
+- **C.** Relationship targets inside the asset / 에셋 안에 있는 릴레이션십 타깃들
   - [오답 · 함정: 타깃] 프림 경로가 같으면 타깃도 유효합니다. 정답의 근거: 파일 이름 변경은 에셋 경로를 깨뜨립니다.
-- **D.** Nothing, since USD tracks files itself / USD가 파일을 추적하므로 없음
+- **D.** Nothing, since USD tracks files itself / USD가 파일을 알아서 추적하므로 실패 없음
   - [오답 · 함정: 자동 추적] USD는 바뀐 파일 이름을 찾아 주지 않습니다. 정답의 근거: 파일 이름 변경은 에셋 경로를 깨뜨립니다.
 
 <details><summary>종합 해설</summary>
@@ -13161,11 +13161,11 @@ One reviewer says 'pinned paths are inconvenient, let's use latest everywhere, e
 
 </details>
 
-### Q-D3-152 · 3.4 · Intermediate · 이해 · doc-verified
+### Q-D3-152 · 3.4 · Beginner · 이해 · doc-verified
 
 Which pair correctly describes floating vs pinned references?
 
-> 유동 참조와 고정 참조를 바르게 설명한 쌍은 무엇입니까?
+> 유동 레퍼런스와 고정 레퍼런스를 바르게 설명한 쌍은 무엇입니까?
 
 - **A.** Floating is local; pinned is remote / 유동은 로컬, 고정은 원격
   - [오답 · 함정: 위치] 저장 위치 구분이 아닙니다. 정답의 근거: 유동 = 최신 추종, 고정 = 특정 버전입니다.
@@ -13849,7 +13849,7 @@ USDA에서 custom 키워드는 그 프로퍼티가 프림의 스키마에 정의
 
 ### Q-D3-175 · 3.5 · Advanced · 분석 · 심화 · code-verified
 
-Only one crate got a custom payload limit. A second, untouched Cube is queried. What does this code print?
+Only one crate got a custom load limit. A second, untouched Cube is queried. What does this code print?
 
 > 상자 하나에만 커스텀 적재 한계를 작성했습니다. 손대지 않은 두 번째 Cube를 조회합니다. 다음 코드는 무엇을 출력합니까?
 
@@ -15484,7 +15484,7 @@ A forest scene needs two million identical pebbles. Which representation fits be
 
 > 숲 씬에 똑같은 자갈 200만 개가 필요합니다. 어떤 표현이 가장 알맞습니까?
 
-- **A.** A PointInstancer / PointInstancer ✅
+- **A.** A PointInstancer / PointInstancer 사용 ✅
   - [정답] 매우 많은 단순 복제는 PointInstancer가 알맞습니다. 대량의 복제를 배열 데이터로 표현합니다.
 - **B.** Two million payloads / 자갈 수만큼 페이로드 200만 개
   - [오답 · 함정: 페이로드] 개별 페이로드는 대량 복제에 너무 무겁습니다. 정답의 근거: 초대량 단순 복제 = PointInstancer입니다.
@@ -15534,7 +15534,7 @@ A studio enabled payloads, instancing, and masks everywhere but never measured. 
 
 </details>
 
-### Q-D3-233 · 3.8 · Intermediate · 이해 · doc-verified
+### Q-D3-233 · 3.8 · Beginner · 이해 · doc-verified
 
 In an exam option, 'the bottleneck is human review' appears. What does bottleneck mean here?
 
@@ -16342,9 +16342,9 @@ Opening a stage in usdview, a trainee sees a fast interactive viewport. Which bu
 
 - **A.** Render Index tool / 렌더 인덱스 도구
   - [오답 · 함정: 인덱스] 렌더 인덱스는 변경 관리 목록입니다. 정답의 근거: usdview의 실시간 델리게이트 = Storm입니다.
-- **B.** UsdImaging layer / UsdImaging 계층
+- **B.** UsdImaging layer / UsdImaging 변환 계층
   - [오답 · 함정: 씬 델리게이트] UsdImaging은 씬 델리게이트 역할입니다.
-- **C.** Storm (HdStorm) / Storm(HdStorm) ✅
+- **C.** Storm (HdStorm) ✅
   - [정답] OpenUSD에는 실시간 렌더 델리게이트인 Storm(HdStorm)이 포함되어 있고, usdview가 이를 사용합니다.
 - **D.** HdTiny delegate / HdTiny 델리게이트
   - [오답 · 함정: 예제] HdTiny는 구현 예제입니다. 정답의 근거: usdview의 실시간 델리게이트 = Storm입니다.
@@ -18184,7 +18184,7 @@ A converter spec has a row 'gearbox_asm (assembly, 14 parts) → ?'. Following t
 
 ### Q-D4-156 · 4.5 · Beginner · 기억 · doc-verified
 
-A converter team is writing the first-stage script that pulls data out of CAD. What should that stage prioritize?
+A converter team is writing the first-step script that pulls data out of CAD. What should that step prioritize?
 
 > 변환팀이 CAD에서 데이터를 꺼내는 첫 단계 스크립트를 작성합니다. 이 단계는 무엇을 우선해야 합니까?
 
@@ -18574,7 +18574,7 @@ A simple viewer only needs to read one proprietary scan format as USD, with no e
 
 </details>
 
-### Q-D4-170 · 4.5 · Intermediate · 이해 · doc-verified
+### Q-D4-170 · 4.5 · Beginner · 이해 · doc-verified
 
 Which pair correctly describes 'extract' vs 'transform'?
 
@@ -20104,7 +20104,7 @@ USB 규격을 만드는 단체가 있어도, 내가 산 충전기가 고속 충�
 
 ### Q-D4-222 · 4.8 · Beginner · 기억 · doc-verified
 
-A trainee needs official API docs and toolset references for OpenUSD. Which resource fits?
+A trainee needs official API docs and toolset guides for OpenUSD. Which resource fits?
 
 > 교육생에게 OpenUSD 공식 API 문서와 툴셋 참고 자료가 필요합니다. 어떤 자원이 알맞습니까?
 
@@ -20242,7 +20242,7 @@ Besides checking AOUSD membership, what should a robotics firm secure before usi
 
 </details>
 
-### Q-D4-227 · 4.8 · Intermediate · 이해 · doc-verified
+### Q-D4-227 · 4.8 · Beginner · 이해 · doc-verified
 
 AOUSD publishes a document that defines how OpenUSD should behave, independent of any one tool. In exam English, what is it called?
 
@@ -20270,7 +20270,7 @@ specification = 사양(표준 문서). AOUSD는 OpenUSD의 사양(specification)
 
 </details>
 
-### Q-D4-228 · 4.8 · Intermediate · 이해 · doc-verified
+### Q-D4-228 · 4.8 · Beginner · 이해 · doc-verified
 
 Over the long term, what does AOUSD standardization mainly offer a company using several tools?
 
@@ -20326,7 +20326,7 @@ A trainee wants a structured learning path rather than raw API pages. Which comm
 
 </details>
 
-### Q-D4-230 · 4.8 · Intermediate · 이해 · doc-verified
+### Q-D4-230 · 4.8 · Beginner · 이해 · doc-verified
 
 Why can any company adopt USD without buying a proprietary license from NVIDIA or Apple?
 
@@ -20362,9 +20362,9 @@ Statements for a tool review: (1) USD began at Pixar. (2) AOUSD membership guara
 
 - **A.** 2 and 4 only / 2, 4만
   - [오답 · 함정: 혼합 오류] (2)는 틀리고 (1)·(3)도 맞습니다. 정답의 근거: 회원 = 보장만 틀렸습니다.
-- **B.** 1, 2, and 3 / 1, 2, 3
+- **B.** 1, 2, and 3 / 1, 2, 3번
   - [오답 · 함정: 회원 보장 오해] (2)는 틀리고 (4)는 맞습니다. 정답의 근거: 회원 = 보장만 틀렸습니다.
-- **C.** 1, 3, and 4 / 1, 3, 4 ✅
+- **C.** 1, 3, and 4 / 1, 3, 4번 ✅
   - [정답] (2)만 틀립니다. 회원 자격은 특정 제품 버전의 기능 지원을 보장하지 않습니다.
 - **D.** All four / 네 개 모두
   - [오답 · 함정: 회원 보장 오해] (2)는 틀린 진술입니다. 정답의 근거: 회원 = 보장만 틀렸습니다.
