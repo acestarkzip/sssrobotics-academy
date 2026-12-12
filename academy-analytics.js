@@ -102,7 +102,7 @@
     updateUI();
   }
   function settingsCard() {
-    return '<details class="settings-info-row"><summary id="academyAnalyticsTitle"><span>개인정보 및 이용 통계</span></summary><div class="settings-info-body"><p id="academyAnalyticsStatus" class="academy-analytics-status" role="status">'+consentStatus()+'</p><p>Google Analytics로 방문·설치 감지·이용 시간·학습 활동 및 문항별 정오답 여부를 선택적으로 수집합니다. 동의하지 않아도 학습할 수 있습니다.</p><div class="academy-analytics-choices"><button type="button" id="academyAnalyticsAllow" aria-pressed="'+selectedChoice('granted')+'" '+(!configured||privacyBlocked?'disabled':'')+' onclick="AcademyAnalytics.consent(\'granted\')">허용</button><button type="button" id="academyAnalyticsDeny" aria-pressed="'+selectedChoice('denied')+'" '+(denyDisabled()?'disabled':'')+' onclick="AcademyAnalytics.consent(\'denied\')">허용 안 함</button></div><p>설정에서 언제든 변경할 수 있습니다. 이메일, 노트, 검색어, 번역 원문, 선택한 답안은 직접 전송하지 않습니다. 브라우저 식별 쿠키가 사용될 수 있으며 이미 전송된 기록은 소급 삭제되지 않습니다.</p><p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a></p></div></details>';
+    return '<details class="settings-info-row"><summary id="academyAnalyticsTitle"><span>개인정보 및 이용 통계</span></summary><div class="settings-info-body"><p id="academyAnalyticsStatus" class="academy-analytics-status" role="status">'+consentStatus()+'</p><p>Google Analytics로 방문·설치 감지·이용 시간·학습 활동 및 문항별 정오답 여부를 선택적으로 수집합니다. 동의하지 않아도 학습할 수 있습니다.</p><div class="academy-analytics-choices"><button type="button" id="academyAnalyticsAllow" aria-pressed="'+selectedChoice('granted')+'" '+(!configured||privacyBlocked?'disabled':'')+' onclick="AcademyAnalytics.consent(\'granted\')">허용</button><button type="button" id="academyAnalyticsDeny" aria-pressed="'+selectedChoice('denied')+'" '+(denyDisabled()?'disabled':'')+' onclick="AcademyAnalytics.consent(\'denied\')">허용 안 함</button></div><p>설정에서 언제든 변경할 수 있습니다. 이메일, 노트, 검색어, 번역 원문, 선택한 답안은 직접 전송하지 않습니다. 브라우저 식별 쿠키가 사용될 수 있으며 이미 전송된 기록은 소급 삭제되지 않습니다.</p><button type="button" class="academy-preview-link" onclick="AcademyAnalytics.previewNotice()">동의 안내 미리보기 <span aria-hidden="true">›</span></button><p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a></p></div></details>';
   }
   // First-visit bilingual notice. Analytics remains optional and the existing choice is preserved.
   const suppressedViews = new Set(['settings','bankSession','legacyQuestion','legacyMock']);
@@ -140,25 +140,36 @@
   function renderNotice(dialog) {
     const t = noticeCopy[noticeLanguage];
     dialog.lang = noticeLanguage;
-    dialog.innerHTML = '<div class="academy-consent-head"><span class="academy-consent-brand">SSS ROBOTICS ACADEMY</span><div class="academy-consent-languages" role="group" aria-label="Language / 언어"><button type="button" data-notice-lang="en" lang="en" aria-pressed="'+(noticeLanguage==='en')+'">EN</button><button type="button" data-notice-lang="ko" lang="ko" aria-label="한국어" aria-pressed="'+(noticeLanguage==='ko')+'">KO</button></div></div><h2 id="academyAnalyticsNoticeTitle" tabindex="-1">'+t.title+'</h2><div class="academy-consent-copy"><p>'+t.intro+'</p><p>'+t.purpose+'</p><p>'+t.optional+'</p><details><summary>'+t.details+'</summary><p>'+t.data+'</p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">'+t.privacy+'</a></details></div><div class="academy-consent-actions"><button class="academy-consent-decline" type="button" data-analytics-choice="denied">'+t.decline+'</button><button class="academy-consent-accept" type="button" data-analytics-choice="granted">'+t.accept+'</button></div>';
+    const isPreview = dialog.dataset.preview === 'true';
+    const previewLabel = noticeLanguage === 'en' ? 'Preview only · Your consent settings will not change.' : '미리보기 전용 · 실제 동의 설정은 변경되지 않습니다.';
+    dialog.innerHTML = (isPreview ? '<p class="academy-consent-preview-label" role="status">'+previewLabel+'</p>' : '') + '<div class="academy-consent-head"><span class="academy-consent-brand">SSS ROBOTICS ACADEMY</span><div class="academy-consent-languages" role="group" aria-label="Language / 언어"><button type="button" data-notice-lang="en" lang="en" aria-pressed="'+(noticeLanguage==='en')+'">EN</button><button type="button" data-notice-lang="ko" lang="ko" aria-label="한국어" aria-pressed="'+(noticeLanguage==='ko')+'">KO</button></div></div><h2 id="academyAnalyticsNoticeTitle" tabindex="-1">'+t.title+'</h2><div class="academy-consent-copy"><p>'+t.intro+'</p><p>'+t.purpose+'</p><p>'+t.optional+'</p><details><summary>'+t.details+'</summary><p>'+t.data+'</p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">'+t.privacy+'</a></details></div><div class="academy-consent-actions"><button class="academy-consent-decline" type="button" data-analytics-choice="denied">'+t.decline+'</button><button class="academy-consent-accept" type="button" data-analytics-choice="granted">'+t.accept+'</button></div>';
     dialog.querySelectorAll('[data-notice-lang]').forEach(button => button.addEventListener('click', () => {
       noticeLanguage = button.dataset.noticeLang === 'ko' ? 'ko' : 'en';
       renderNotice(dialog);
       dialog.querySelector('[data-notice-lang="'+noticeLanguage+'"]')?.focus({preventScroll:true});
     }));
     dialog.querySelectorAll('[data-analytics-choice]').forEach(button => button.addEventListener('click', () => {
-      dismissedForPage = true;
-      consent(button.dataset.analyticsChoice);
+      if (!isPreview) {
+        dismissedForPage = true;
+        consent(button.dataset.analyticsChoice);
+      }
       removeNotice();
     }));
   }
   function notice() {
+    if (document.getElementById('academyAnalyticsNotice')?.dataset.preview === 'true') return;
     if (!configured || privacyBlocked || choice() || dismissedForPage || suppressedViews.has(history.state?.view) || document.querySelector('.quiz-session')) {
       removeNotice();
       return;
     }
+    openNotice(false);
+  }
+  function previewNotice() { openNotice(true); }
+  function openNotice(preview) {
     if (document.getElementById('academyAnalyticsNotice') || !document.getElementById('app') || document.querySelector('dialog[open]')) return;
+    noticeLanguage = 'en';
     const dialog = document.createElement('dialog');
+    dialog.dataset.preview = String(preview);
     dialog.id = 'academyAnalyticsNotice';
     dialog.className = 'academy-study-consent';
     dialog.setAttribute('aria-labelledby','academyAnalyticsNoticeTitle');
@@ -166,7 +177,7 @@
     dialog.addEventListener('cancel', event => {
       event.preventDefault();
       // Escape dismisses this invitation without granting or recording consent.
-      dismissedForPage = true;
+      if (!preview) dismissedForPage = true;
       removeNotice();
     });
     document.body.append(dialog);
@@ -189,5 +200,5 @@
     window.addEventListener('storage', e => { if (e.key === consentKey || e.key === null || e.key === 'sss-academy-reset-epoch') { if (enabled()) start(); else window['ga-disable-' + MEASUREMENT_ID] = true; updateUI(); } });
     window.matchMedia?.('(display-mode: standalone)')?.addEventListener?.('change',detectLaunch);
   }
-  window.AcademyAnalytics = Object.freeze({init,route,track,consent,settingsCard});
+  window.AcademyAnalytics = Object.freeze({init,route,track,consent,settingsCard,previewNotice});
 })();
