@@ -1,4 +1,4 @@
-# 연습 문제 확장분(700) 미리보기 (535문항)
+# 연습 문제 확장분(700) 미리보기 (598문항)
 
 > 자동 생성 문서입니다(`build_practice_700.py`). 직접 수정하지 마세요.
 
@@ -15716,5 +15716,1793 @@ Measurements show: opening takes 4 minutes mostly loading unseen robots; memory 
 
 </details>
 
-## D4 (0문항)
+## D4 (63문항)
+
+### Q-D4-070 · 4.1 · Beginner · 이해 · doc-verified
+
+A champion pitches OpenUSD to leadership by reading out a list of features. What does the lesson say to do instead?
+
+> 도입 추진자가 기능 목록을 읽어 주며 경영진에게 OpenUSD를 제안합니다. 레슨은 대신 무엇을 하라고 합니까?
+
+- **A.** Promise it makes everything faster / 모든 것이 빨라진다고 약속
+  - [오답 · 함정: 과장] 무조건 빨라진다는 단정은 흔한 실수입니다. 정답의 근거: 기능이 아니라 이해관계자별 결과로 말합니다.
+- **B.** Read the list more slowly / 목록을 더 천천히 읽기
+  - [오답 · 함정: 전달 속도] 속도가 아니라 내용이 문제입니다. 정답의 근거: 기능이 아니라 이해관계자별 결과로 말합니다.
+- **C.** Show only the file format specs / 파일 포맷 사양만 보여 주기
+  - [오답 · 함정: 기술 세부] 사양은 결과를 말해 주지 않습니다. 정답의 근거: 기능이 아니라 이해관계자별 결과로 말합니다.
+- **D.** Say who gets which visible result / 누구에게 생길 결과로 ✅
+  - [정답] 도입을 제안할 때는 기능 목록이 아니라 누구에게 어떤 관찰 가능한 결과가 생기는가로 설명해야 합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 기능이 아니라 이해관계자별 결과로 말합니다.  
+  
+왜 그런가요?  
+효과는 기능이 아니라 이해관계자별 관찰 가능한 결과로 말합니다. OpenUSD 도입을 제안할 때는 '기능 목록'이 아니라 '누구에게 어떤 관찰 가능한 결과가 생기는가'로 설명해야 합니다.  
+  
+기억 팁: 77kWh 대신 주유비.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 1단계 '기능이 아니라 결과로', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-071 · 4.1 · Beginner · 기억 · doc-verified
+
+Which benefit statement is aimed at engineers?
+
+> 다음 중 엔지니어를 겨냥한 효과 문장은 무엇입니까?
+
+- **A.** Less dependence on a single vendor / 특정 벤더 종속 감소
+  - [오답 · 함정: 관리자용] 벤더 종속 감소는 관리자에게 맞는 결과입니다. 정답의 근거: 엔지니어 = 덮어쓰기 충돌 감소입니다.
+- **B.** Fewer overwrite conflicts / 덮어쓰기 충돌 감소 ✅
+  - [정답] 레이어 기반 비파괴 편집은 여러 엔지니어가 동시에 작업해도 덮어쓰기 충돌이 줄어드는 결과로 말합니다.
+- **C.** Memory savings for repeated equipment / 반복 설비의 메모리 절감
+  - [오답 · 함정: 시뮬레이션용] 시뮬레이션 담당에게 맞는 결과입니다. 정답의 근거: 엔지니어 = 덮어쓰기 충돌 감소입니다.
+- **D.** Fewer conversion steps between tools / 툴 간 변환 단계 감소
+  - [오답 · 함정: 파이프라인용] 파이프라인 담당에게 맞는 결과입니다. 정답의 근거: 엔지니어 = 덮어쓰기 충돌 감소입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 엔지니어 = 덮어쓰기 충돌 감소입니다.  
+  
+왜 그런가요?  
+레이어 기반 비파괴 편집은 여러 엔지니어가 동시에 작업해도 덮어쓰기 충돌이 줄어드는 결과(엔지니어)로 말합니다.  
+  
+기억 팁: 엔지니어는 충돌을 싫어한다.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 2단계 '엔지니어와 시뮬레이션 담당'
+
+</details>
+
+### Q-D4-072 · 4.1 · Beginner · 기억 · doc-verified
+
+For a manager, which outcome of standards-based data does the lesson highlight?
+
+> 관리자에게 레슨이 강조하는 표준 기반 데이터의 결과는 무엇입니까?
+
+- **A.** Reduced vendor lock-in / 특정 벤더 종속 감소 ✅
+  - [정답] 표준 기반 데이터는 특정 벤더 종속 감소(관리자)로 말합니다. 관리자 = 벤더 종속 감소입니다.
+- **B.** Fewer overwrite conflicts / 덮어쓰기 충돌 감소
+  - [오답 · 함정: 엔지니어용] 엔지니어에게 맞는 결과입니다. 정답의 근거: 관리자 = 벤더 종속 감소입니다.
+- **C.** Lower memory for repeats / 반복 배치 메모리 절감
+  - [오답 · 함정: 시뮬레이션용] 시뮬레이션 담당에게 맞는 결과입니다. 정답의 근거: 관리자 = 벤더 종속 감소입니다.
+- **D.** Fewer tool conversions / 툴 간 변환 감소
+  - [오답 · 함정: 파이프라인용] 파이프라인 담당에게 맞는 결과입니다. 정답의 근거: 관리자 = 벤더 종속 감소입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 관리자 = 벤더 종속 감소입니다.  
+  
+왜 그런가요?  
+표준 기반 데이터는 특정 벤더 종속 감소(관리자)로 말합니다. 듣는 사람(이해관계자)마다 관심 있는 결과가 다릅니다.  
+  
+기억 팁: 관리자는 묶이는 걸 싫어한다.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 1단계 '기능이 아니라 결과로', 3단계 '파이프라인 담당과 관리자'
+
+</details>
+
+### Q-D4-073 · 4.1 · Beginner · 기억 · doc-verified
+
+'We converted 1,000 USD files this quarter.' What kind of metric is this?
+
+> '이번 분기에 USD 파일 1,000개를 변환했다.' 이것은 어떤 종류의 지표입니까?
+
+- **A.** An activity metric / 활동 지표 ✅
+  - [정답] 'USD 파일 1,000개 변환' 같은 활동 지표는 결과(outcome)가 아닙니다.
+- **B.** An outcome metric / 결과 지표
+  - [오답 · 함정: 결과 혼동] 작업량은 개선된 결과가 아닙니다. 정답의 근거: 작업량은 활동 지표입니다.
+- **C.** A proven ROI figure / 입증된 투자 수익
+  - [오답 · 함정: 과장] 작업량은 수익을 증명하지 않습니다. 정답의 근거: 작업량은 활동 지표입니다.
+- **D.** A risk assumption / 위험 가정
+  - [오답 · 함정: 가정 혼동] 가정이 아니라 수행한 작업량입니다. 정답의 근거: 작업량은 활동 지표입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 작업량은 활동 지표입니다.  
+  
+왜 그런가요?  
+'USD 파일 1,000개 변환', '직원 30명 교육 완료' 같은 활동 지표는 결과(outcome)가 아닙니다. activity metric은 활동 지표(변환 파일 수, 교육 인원 등)입니다.  
+  
+기억 팁: 얼마나 했나 ≠ 무엇이 나아졌나.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 5단계 '효과는 검증할 가설', 시험 영어
+
+</details>
+
+### Q-D4-074 · 4.1 · Beginner · 이해 · doc-verified
+
+Should an adoption proposal present its benefits as proven facts?
+
+> 도입 제안서는 효과를 증명된 사실로 제시해야 합니까?
+
+- **A.** Yes, if a vendor said so / 벤더가 말했다면 그렇다
+  - [오답 · 함정: 권위] 벤더 주장도 검증이 필요합니다. 정답의 근거: 효과는 검증할 가설입니다.
+- **B.** Yes; doubts weaken the pitch / 그렇다, 의심은 설득을 약화
+  - [오답 · 함정: 과장] 가정을 숨기면 신뢰를 잃습니다. 정답의 근거: 효과는 검증할 가설입니다.
+- **C.** No; as hypotheses to be tested / 아니다, 검증할 가설로 ✅
+  - [정답] 도입 효과는 증명된 사실이 아니라 검증할 가설입니다. 측정 목표·범위·가정을 갖춘 형태로 제안합니다.
+- **D.** Only for small companies / 작은 회사에만 해당
+  - [오답 · 함정: 규모] 규모와 관계없이 가설입니다. 정답의 근거: 효과는 검증할 가설입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 효과는 검증할 가설입니다.  
+  
+왜 그런가요?  
+도입 효과는 '증명된 사실'이 아니라 '검증할 가설'입니다. "파일럿 프로젝트에서 핸드오프 시간을 X% 줄일 수 있는지 확인한다"처럼 테스트 가능한 형태로 제안합니다.  
+  
+기억 팁: 약속 말고 실험 계획.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 5단계 '효과는 검증할 가설'
+
+</details>
+
+### Q-D4-075 · 4.1 · Beginner · 이해 · doc-verified
+
+In the electric-car analogy, why does '77 kWh battery' fail to persuade parents?
+
+> 전기차 비유에서 '배터리 77kWh'가 부모님을 설득하지 못하는 이유는 무엇입니까?
+
+- **A.** Batteries are illegal / 배터리는 불법이다
+  - [오답 · 함정: 무관] 비유의 요점이 아닙니다. 정답의 근거: 듣는 사람의 결과와 전제를 말합니다.
+- **B.** The number is too small / 숫자가 너무 작다
+  - [오답 · 함정: 숫자] 크기가 아니라 관점이 문제입니다. 정답의 근거: 듣는 사람의 결과와 전제를 말합니다.
+- **C.** Parents dislike all cars / 부모님은 차를 싫어한다
+  - [오답 · 함정: 무관] 비유의 요점이 아닙니다. 정답의 근거: 듣는 사람의 결과와 전제를 말합니다.
+- **D.** Feature, not their result / 그들의 결과가 아님 ✅
+  - [정답] 듣는 사람에게 생기는 결과와 전제(주유비 15만 원 → 5만 원, 충전기 설치 가정)를 말해야 설득됩니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 듣는 사람의 결과와 전제를 말합니다.  
+  
+왜 그런가요?  
+부모님께 전기차를 권할 때 '배터리 용량 77kWh'라고 말하면 와닿지 않습니다. '한 달 주유비가 15만 원에서 5만 원으로 준다(집에 충전기를 단다는 가정)'처럼 듣는 사람에게 생기는 결과와 전제를 말해야 설득됩니다.  
+  
+기억 팁: 사양 말고 지갑 이야기.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 쉬운 비유: 전기차를 권할 때
+
+</details>
+
+### Q-D4-076 · 4.1 · Beginner · 기억 · doc-verified
+
+In adoption discussions, who counts as a 'stakeholder'?
+
+> 도입 논의에서 'stakeholder'에 해당하는 사람은 누구입니까?
+
+- **A.** Only external customers / 외부 고객만
+  - [오답 · 함정: 범위 축소] 내부 구성원도 포함됩니다. 정답의 근거: stakeholder = 영향받거나 결정하는 사람들입니다.
+- **B.** Only the company's shareholders / 회사 주주만
+  - [오답 · 함정: 직역] 주주만 뜻하지 않습니다. 정답의 근거: stakeholder = 영향받거나 결정하는 사람들입니다.
+- **C.** Only the USD file authors / USD 파일 작성자만
+  - [오답 · 함정: 범위 축소] 관리자 등도 포함됩니다. 정답의 근거: stakeholder = 영향받거나 결정하는 사람들입니다.
+- **D.** Everyone affected by it / 영향받는 모든 사람 ✅
+  - [정답] stakeholder는 이해관계자(엔지니어, 관리자 등)로, 도입에 영향을 받거나 결정하는 사람입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. stakeholder = 영향받거나 결정하는 사람들입니다.  
+  
+왜 그런가요?  
+stakeholder는 이해관계자(엔지니어, 관리자 등)입니다. 듣는 사람(이해관계자)마다 관심 있는 결과가 다릅니다.  
+  
+기억 팁: 이해가 걸린 모든 사람.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 1단계 '기능이 아니라 결과로', 시험 영어
+
+</details>
+
+### Q-D4-077 · 4.1 · Beginner · 기억 · doc-verified
+
+Which benefit statement best fits a pipeline lead?
+
+> 파이프라인 담당에게 가장 맞는 효과 문장은 무엇입니까?
+
+- **A.** Less vendor dependence / 벤더 종속 감소
+  - [오답 · 함정: 관리자용] 관리자에게 맞는 결과입니다. 정답의 근거: 파이프라인 = 변환·재작업 감소입니다.
+- **B.** Fewer conversions, rework / 변환 단계와 재작업 감소 ✅
+  - [정답] 공통 씬 기술은 툴 간 변환 단계와 재작업 감소(파이프라인 담당)로 말합니다.
+- **C.** Memory saved on repeats / 반복 배치 메모리 절감
+  - [오답 · 함정: 시뮬레이션용] 시뮬레이션 담당에게 맞는 결과입니다. 정답의 근거: 파이프라인 = 변환·재작업 감소입니다.
+- **D.** Fewer overwrite clashes / 덮어쓰기 충돌 감소
+  - [오답 · 함정: 엔지니어용] 엔지니어에게 맞는 결과입니다. 정답의 근거: 파이프라인 = 변환·재작업 감소입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 파이프라인 = 변환·재작업 감소입니다.  
+  
+왜 그런가요?  
+공통 씬 기술은 툴 간 변환 단계와 재작업 감소(파이프라인 담당)로 말합니다.  
+  
+기억 팁: 파이프라인은 변환을 싫어한다.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 3단계 '파이프라인 담당과 관리자'
+
+</details>
+
+### Q-D4-078 · 4.1 · Intermediate · 적용 · doc-verified
+
+A simulation lead manages a plant with 400 identical robot cells. Which benefit statement speaks to them?
+
+> 시뮬레이션 담당이 똑같은 로봇 셀 400개가 있는 공장을 관리합니다. 그에게 와닿는 효과 문장은 무엇입니까?
+
+- **A.** Reduced lock-in to one vendor / 한 벤더 종속 감소
+  - [오답 · 함정: 관리자용] 관리자에게 맞는 결과입니다. 정답의 근거: 반복 설비 = 메모리 절감과 일괄 업데이트입니다.
+- **B.** USD supports many file formats / USD는 여러 파일 포맷을 지원
+  - [오답 · 함정: 기능 나열] 기능이지 결과가 아닙니다. 정답의 근거: 반복 설비 = 메모리 절감과 일괄 업데이트입니다.
+- **C.** Less memory, one-shot updates / 메모리 절감·일괄 업데이트 ✅
+  - [정답] 레퍼런스/인스턴싱은 동일 설비 반복 배치 시 메모리 절감과 일괄 업데이트(시뮬레이션 담당)로 말합니다.
+- **D.** We trained 30 people on USD / 직원 30명에게 USD 교육
+  - [오답 · 함정: 활동 지표] 활동 지표는 결과가 아닙니다. 정답의 근거: 반복 설비 = 메모리 절감과 일괄 업데이트입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 반복 설비 = 메모리 절감과 일괄 업데이트입니다.  
+  
+왜 그런가요?  
+레퍼런스/인스턴싱은 동일 설비 반복 배치 시 메모리 절감과 일괄 업데이트(시뮬레이션 담당)로 말합니다.  
+  
+기억 팁: 같은 셀 400개 = 인스턴싱 이야기.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 2단계 '엔지니어와 시뮬레이션 담당'
+
+</details>
+
+### Q-D4-079 · 4.1 · Intermediate · 분석 · doc-verified
+
+A proposal says 'USD will cut handoff time by 40%' with no mention of tool support, training, or converters. What is missing?
+
+> 제안서에 'USD가 핸드오프 시간을 40% 줄인다'고만 있고 툴 지원, 교육, 변환기 언급이 없습니다. 무엇이 빠졌습니까?
+
+- **A.** A bigger percentage target / 더 큰 백분율 목표
+  - [오답 · 함정: 목표 과장] 목표를 키우면 더 과장됩니다. 정답의 근거: 전제와 남은 작업을 함께 적습니다.
+- **B.** Premises and remaining work / 전제와 남은 통합 작업 ✅
+  - [정답] 전제(툴 지원, 교육)와 남은 통합 작업(변환기, 검증 스크립트 등)을 빼면 과장된 약속이 됩니다.
+- **C.** A longer list of features / 더 긴 기능 목록
+  - [오답 · 함정: 기능 나열] 기능 목록은 결과 설명이 아닙니다. 정답의 근거: 전제와 남은 작업을 함께 적습니다.
+- **D.** The logo of the USD project / USD 프로젝트 로고
+  - [오답 · 함정: 무관] 신뢰와 관계없습니다. 정답의 근거: 전제와 남은 작업을 함께 적습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 전제와 남은 작업을 함께 적습니다.  
+  
+왜 그런가요?  
+함께 적어야 할 것은 전제(각 툴이 필요한 기능을 지원하는가, 교육이 필요한가)와 남은 통합 작업(변환기, 검증 스크립트 등)입니다. 이것을 빼면 과장된 약속이 됩니다.  
+  
+기억 팁: 충전기 설치 가정을 빼면 과장.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 4단계 '전제와 남은 작업도 함께'
+
+</details>
+
+### Q-D4-080 · 4.1 · Intermediate · 적용 · doc-verified
+
+Which benefit sentence contains all three elements the lesson asks for?
+
+> 다음 효과 문장 중 레슨이 요구하는 세 요소를 모두 갖춘 것은 무엇입니까?
+
+- **A.** USD will make our team much faster / USD로 팀이 훨씬 빨라진다
+  - [오답 · 함정: 단정] 목표·범위·가정이 모두 없습니다. 정답의 근거: 목표 + 범위 + 가정입니다.
+- **B.** Rework 14→5, one line, if layers load / 재작업 14→5·1개 라인·가정 ✅
+  - [정답] 좋은 효과 문장은 ① 측정 가능한 목표, ② 범위, ③ 가정을 함께 적습니다.
+- **C.** We will convert 1,000 files this year / 올해 파일 1,000개를 변환한다
+  - [오답 · 함정: 활동 지표] 활동 지표는 결과가 아닙니다. 정답의 근거: 목표 + 범위 + 가정입니다.
+- **D.** Rework will drop across all sites / 모든 현장에서 재작업이 준다
+  - [오답 · 함정: 범위 과장] 측정 목표와 가정이 없고 범위가 과합니다. 정답의 근거: 목표 + 범위 + 가정입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 목표 + 범위 + 가정입니다.  
+  
+왜 그런가요?  
+효과를 약속할 때는 ① 측정 가능한 목표(예: 스프린트당 덮어쓰기 재작업 14건 → 5건), ② 범위(한 개 파일럿 라인), ③ 가정(예: 우리 시뮬레이션 도구가 팀별 레이어를 읽을 수 있다)을 함께 적습니다.  
+  
+기억 팁: 숫자·범위·조건.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 6단계 '좋은 효과 문장의 세 요소'
+
+</details>
+
+### Q-D4-081 · 4.1 · Intermediate · 분석 · doc-verified
+
+A quarterly report lists 'trained 30 staff' and 'converted 1,000 files' as the success of USD adoption. Why is this weak evidence?
+
+> 분기 보고서가 '직원 30명 교육', '파일 1,000개 변환'을 USD 도입 성과로 내세웁니다. 왜 약한 증거입니까?
+
+- **A.** Those are activities, not outcomes / 활동이지 결과가 아니다 ✅
+  - [정답] 변환 파일 수, 교육 인원 같은 활동 지표는 결과가 아닙니다. 무엇이 개선됐는지 보여 줘야 합니다.
+- **B.** The numbers are too large to trust / 숫자가 너무 커서 믿기 어렵다
+  - [오답 · 함정: 숫자 크기] 크기가 아니라 지표 종류가 문제입니다. 정답의 근거: 성과는 결과 지표로 보여 줍니다.
+- **C.** Training is never useful / 교육은 쓸모가 없다
+  - [오답 · 함정: 부정] 교육은 전제일 수 있지만 결과는 아닙니다. 정답의 근거: 성과는 결과 지표로 보여 줍니다.
+- **D.** File counts can't be measured / 파일 수는 셀 수 없다
+  - [오답 · 함정: 측정 불가] 셀 수 있지만 결과가 아닙니다. 정답의 근거: 성과는 결과 지표로 보여 줍니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 성과는 결과 지표로 보여 줍니다.  
+  
+왜 그런가요?  
+'USD 파일 1,000개 변환', '직원 30명 교육 완료' 같은 활동 지표는 결과(outcome)가 아닙니다. activity metric은 활동 지표(변환 파일 수, 교육 인원 등)입니다.  
+  
+기억 팁: 한 일 ≠ 나아진 것.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 5단계 '효과는 검증할 가설', 시험 영어
+
+</details>
+
+### Q-D4-082 · 4.1 · Intermediate · 적용 · doc-verified
+
+Leadership asks for a low-risk way to test whether USD reduces handoff time. What form should the proposal take?
+
+> 경영진이 USD가 핸드오프 시간을 줄이는지 위험 적게 시험할 방법을 묻습니다. 제안서는 어떤 형태여야 합니까?
+
+- **A.** A slide deck of USD features / USD 기능 소개 슬라이드
+  - [오답 · 함정: 기능 나열] 기능 목록은 시험 계획이 아닙니다. 정답의 근거: 작은 범위의 파일럿으로 가설을 시험합니다.
+- **B.** Company-wide rollout on day one / 첫날부터 전사 도입
+  - [오답 · 함정: 전면 도입] 가설 검증 없이 범위를 키우는 것입니다. 정답의 근거: 작은 범위의 파일럿으로 가설을 시험합니다.
+- **C.** A pilot that tests a stated target / 목표를 시험하는 파일럿 ✅
+  - [정답] "파일럿 프로젝트에서 핸드오프 시간을 X% 줄일 수 있는지 확인한다"처럼 테스트 가능한 형태로 제안합니다.
+- **D.** A promise that it always works / 항상 효과가 있다는 약속
+  - [오답 · 함정: 단정] 효과는 검증할 가설입니다. 정답의 근거: 작은 범위의 파일럿으로 가설을 시험합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 작은 범위의 파일럿으로 가설을 시험합니다.  
+  
+왜 그런가요?  
+도입 효과는 '증명된 사실'이 아니라 '검증할 가설'입니다. "파일럿 프로젝트에서 핸드오프 시간을 X% 줄일 수 있는지 확인한다"처럼 테스트 가능한 형태로 제안합니다.  
+  
+기억 팁: 작게 시험하고 키운다.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 5단계 '효과는 검증할 가설'
+
+</details>
+
+### Q-D4-083 · 4.1 · Intermediate · 분석 · doc-verified
+
+A proposal states its assumption ('our sim tool reads team layers') and notes the target may change if it is false. Why does the lesson favor this?
+
+> 제안서가 가정('우리 시뮬레이션 도구가 팀별 레이어를 읽는다')을 밝히고, 틀리면 목표가 바뀔 수 있다고 적었습니다. 레슨이 이를 선호하는 이유는 무엇입니까?
+
+- **A.** It hides weak points from leaders / 약점을 경영진에게 숨긴다
+  - [오답 · 함정: 반대] 오히려 드러내는 것입니다. 정답의 근거: 가정 공개가 신뢰를 만듭니다.
+- **B.** It guarantees the target is met / 목표 달성을 보장한다
+  - [오답 · 함정: 보장] 가정을 적는다고 보장되지 않습니다. 정답의 근거: 가정 공개가 신뢰를 만듭니다.
+- **C.** It removes the need for a pilot / 파일럿이 필요 없어진다
+  - [오답 · 함정: 검증 생략] 가정은 파일럿으로 확인합니다. 정답의 근거: 가정 공개가 신뢰를 만듭니다.
+- **D.** Open assumptions build trust / 가정 공개가 신뢰를 만듦 ✅
+  - [정답] 가정이 틀리면 목표도 달라질 수 있다는 점을 숨기지 않는 것이 신뢰를 만듭니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 가정 공개가 신뢰를 만듭니다.  
+  
+왜 그런가요?  
+③ 가정(예: 우리 시뮬레이션 도구가 팀별 레이어를 읽을 수 있다)을 함께 적습니다. 가정이 틀리면 목표도 달라질 수 있다는 점을 숨기지 않는 것이 신뢰를 만듭니다.  
+  
+기억 팁: 조건을 밝혀야 믿는다.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 6단계 '좋은 효과 문장의 세 요소'
+
+</details>
+
+### Q-D4-084 · 4.1 · Intermediate · 적용 · doc-verified
+
+The same OpenUSD rollout is being pitched separately to an engineer and to a CFO. How should the messages differ?
+
+> 같은 OpenUSD 도입을 엔지니어와 CFO에게 따로 제안합니다. 메시지는 어떻게 달라야 합니까?
+
+- **A.** Skip the CFO; only engineers decide / CFO는 생략, 엔지니어만 결정
+  - [오답 · 함정: 청중 누락] 관리자도 이해관계자입니다. 정답의 근거: 청중별로 결과를 맞춥니다.
+- **B.** Identical slides for both audiences / 두 청중에게 같은 슬라이드
+  - [오답 · 함정: 획일화] 관심 결과가 다릅니다. 정답의 근거: 청중별로 결과를 맞춥니다.
+- **C.** Technical specs for both of them / 둘 다에게 기술 사양
+  - [오답 · 함정: 기능 나열] 사양은 결과가 아닙니다. 정답의 근거: 청중별로 결과를 맞춥니다.
+- **D.** Each hears the outcome they care about / 각자 관심 있는 결과를 들려준다 ✅
+  - [정답] 듣는 사람(이해관계자)마다 관심 있는 결과가 다르므로, 엔지니어에게는 충돌 감소, 관리자에게는 벤더 종속 감소처럼 맞춰 말합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 청중별로 결과를 맞춥니다.  
+  
+왜 그런가요?  
+듣는 사람(이해관계자)마다 관심 있는 결과가 다릅니다. 레이어 기반 비파괴 편집은 덮어쓰기 충돌 감소(엔지니어), 표준 기반 데이터는 특정 벤더 종속 감소(관리자)로 말합니다.  
+  
+기억 팁: 같은 차, 다른 설명.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 1단계 '기능이 아니라 결과로', 2단계 '엔지니어와 시뮬레이션 담당', 3단계 '파이프라인 담당과 관리자'
+
+</details>
+
+### Q-D4-085 · 4.1 · Intermediate · 분석 · doc-verified
+
+Which statement is an observable outcome rather than a feature?
+
+> 다음 중 기능이 아니라 관찰 가능한 결과에 해당하는 문장은 무엇입니까?
+
+- **A.** Hydra can host several renderers / Hydra는 여러 렌더러를 연결
+  - [오답 · 함정: 기능] 기능 설명입니다. 정답의 근거: 결과는 측정 가능한 변화입니다.
+- **B.** USD supports layers and references / USD는 레이어와 레퍼런스를 지원
+  - [오답 · 함정: 기능] 기능 설명입니다. 정답의 근거: 결과는 측정 가능한 변화입니다.
+- **C.** USD has a binary crate file format / USD에는 바이너리 크레이트 포맷이 있음
+  - [오답 · 함정: 기능] 기능 설명입니다. 정답의 근거: 결과는 측정 가능한 변화입니다.
+- **D.** Rework fell from 14 to 5 / 덮어쓰기 재작업이 14건에서 5건으로 ✅
+  - [정답] observable outcome은 관찰 가능한 결과입니다. 재작업 건수 감소는 측정 가능한 결과입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 결과는 측정 가능한 변화입니다.  
+  
+왜 그런가요?  
+observable outcome은 관찰 가능한 결과입니다. 효과는 기능이 아니라 이해관계자별 관찰 가능한 결과로 말합니다.  
+  
+기억 팁: 무엇이 실제로 줄었나.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 시험 영어, 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-086 · 4.1 · Intermediate · 적용 · doc-verified
+
+A pitch to the pipeline team claims savings but forgets that three converters and a validation script still need to be built. Which part of the lesson's guidance was ignored?
+
+> 파이프라인팀 대상 제안이 절감 효과를 주장하지만 변환기 세 개와 검증 스크립트를 아직 만들어야 한다는 점을 빠뜨렸습니다. 레슨의 어떤 지침을 무시했습니까?
+
+- **A.** List more USD features / USD 기능을 더 나열
+  - [오답 · 함정: 기능 나열] 기능 나열은 지침이 아닙니다. 정답의 근거: 남은 작업을 빼면 과장입니다.
+- **B.** Use bigger fonts on slides / 슬라이드 글자를 크게
+  - [오답 · 함정: 형식] 형식 문제가 아닙니다. 정답의 근거: 남은 작업을 빼면 과장입니다.
+- **C.** State the remaining work / 남은 통합 작업을 적기 ✅
+  - [정답] 남은 통합 작업(변환기, 검증 스크립트 등)을 빼면 과장된 약속이 됩니다.
+- **D.** Avoid mentioning any numbers / 숫자 언급을 피하기
+  - [오답 · 함정: 반대] 측정 가능한 목표가 필요합니다. 정답의 근거: 남은 작업을 빼면 과장입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 남은 작업을 빼면 과장입니다.  
+  
+왜 그런가요?  
+함께 적어야 할 것은 전제(각 툴이 필요한 기능을 지원하는가, 교육이 필요한가)와 남은 통합 작업(변환기, 검증 스크립트 등)입니다. 이것을 빼면 과장된 약속이 됩니다.  
+  
+기억 팁: 아직 할 일도 적는다.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 4단계 '전제와 남은 작업도 함께'
+
+</details>
+
+### Q-D4-087 · 4.1 · Advanced · 분석 · doc-verified
+
+Rewrite check: 'USD makes simulation faster.' Which revision best follows the lesson?
+
+> 고쳐 쓰기 점검: 'USD는 시뮬레이션을 빠르게 한다.' 레슨을 가장 잘 따른 수정안은 무엇입니까?
+
+- **A.** Pilot: −30% cell memory, if supported / 파일럿 셀 메모리 30%↓, 지원 가정 ✅
+  - [정답] 이해관계자(시뮬레이션 담당)의 관찰 가능한 결과를 측정 목표·범위(파일럿)·가정과 함께 적었습니다.
+- **B.** USD is the industry standard, so it's fast / USD는 업계 표준이라 빠르다
+  - [오답 · 함정: 권위] 결과·범위·가정이 없습니다. 정답의 근거: 결과·목표·범위·가정을 모두 담습니다.
+- **C.** We will convert every sim asset to USD / 모든 시뮬레이션 에셋을 USD로 변환한다
+  - [오답 · 함정: 활동] 활동 계획이지 결과가 아닙니다. 정답의 근거: 결과·목표·범위·가정을 모두 담습니다.
+- **D.** USD will make simulation 10x faster everywhere / USD로 모든 곳에서 10배 빨라진다
+  - [오답 · 함정: 과장] 범위와 가정 없는 과장입니다. 정답의 근거: 결과·목표·범위·가정을 모두 담습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 결과·목표·범위·가정을 모두 담습니다.  
+  
+왜 그런가요?  
+효과는 기능이 아니라 이해관계자별 관찰 가능한 결과로 말합니다. 효과를 약속할 때는 ① 측정 가능한 목표, ② 범위(한 개 파일럿 라인), ③ 가정을 함께 적습니다.  
+  
+기억 팁: 누구·얼마나·어디서·어떤 조건.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 6단계 '좋은 효과 문장의 세 요소', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-088 · 4.1 · Advanced · 분석 · doc-verified
+
+A pilot's assumption turns out false: the sim tool can't read team layers. What should the proposer do, per the lesson?
+
+> 파일럿의 가정이 틀렸습니다. 시뮬레이션 도구가 팀별 레이어를 읽지 못합니다. 레슨에 따르면 제안자는 어떻게 해야 합니까?
+
+- **A.** Keep the original target silently / 원래 목표를 조용히 유지
+  - [오답 · 함정: 은폐] 가정 실패를 숨기면 신뢰를 잃습니다. 정답의 근거: 가정 실패는 공개하고 목표를 고칩니다.
+- **B.** Say so openly and revise the target / 공개하고 목표를 수정 ✅
+  - [정답] 가정이 틀리면 목표도 달라질 수 있다는 점을 숨기지 않는 것이 신뢰를 만듭니다. 결과를 알리고 목표를 다시 세웁니다.
+- **C.** Report activity counts instead / 대신 활동 지표를 보고
+  - [오답 · 함정: 지표 바꿔치기] 활동 지표는 결과가 아닙니다. 정답의 근거: 가정 실패는 공개하고 목표를 고칩니다.
+- **D.** Declare USD a total failure / USD가 완전히 실패했다고 선언
+  - [오답 · 함정: 과잉 일반화] 가정 하나가 틀린 것이지 전체 판단은 아닙니다. 정답의 근거: 가정 실패는 공개하고 목표를 고칩니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 가정 실패는 공개하고 목표를 고칩니다.  
+  
+왜 그런가요?  
+도입 효과는 '증명된 사실'이 아니라 '검증할 가설'입니다. 가정이 틀리면 목표도 달라질 수 있다는 점을 숨기지 않는 것이 신뢰를 만듭니다.  
+  
+기억 팁: 실험 결과를 정직하게.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 5단계 '효과는 검증할 가설', 6단계 '좋은 효과 문장의 세 요소'
+
+</details>
+
+### Q-D4-089 · 4.1 · Advanced · 분석 · doc-verified
+
+Match each audience to the best benefit: (1) engineers, (2) simulation, (3) pipeline, (4) managers.
+
+> 청중과 가장 맞는 효과를 연결하십시오: (1) 엔지니어, (2) 시뮬레이션, (3) 파이프라인, (4) 관리자.
+
+- **A.** Conversions, lock-in, conflicts, memory / 변환, 벤더 종속, 충돌, 메모리
+  - [오답 · 함정: 뒤섞임] 모든 짝이 어긋났습니다. 정답의 근거: 청중마다 맞는 결과가 있습니다.
+- **B.** Lock-in, conversions, memory, conflicts / 벤더 종속, 변환, 메모리, 충돌
+  - [오답 · 함정: 역순] 순서가 뒤바뀌었습니다. 정답의 근거: 청중마다 맞는 결과가 있습니다.
+- **C.** Memory, conflicts, lock-in, conversions / 메모리, 충돌, 벤더 종속, 변환
+  - [오답 · 함정: 뒤섞임] 엔지니어와 시뮬레이션이 바뀌었습니다. 정답의 근거: 청중마다 맞는 결과가 있습니다.
+- **D.** Conflicts, memory, conversions, lock-in / 충돌, 메모리, 변환, 벤더 종속 ✅
+  - [정답] 엔지니어는 덮어쓰기 충돌 감소, 시뮬레이션은 메모리 절감, 파이프라인은 변환·재작업 감소, 관리자는 벤더 종속 감소입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 청중마다 맞는 결과가 있습니다.  
+  
+왜 그런가요?  
+레이어 기반 비파괴 편집은 덮어쓰기 충돌 감소(엔지니어), 레퍼런스/인스턴싱은 메모리 절감(시뮬레이션 담당), 공통 씬 기술은 변환·재작업 감소(파이프라인 담당), 표준 기반 데이터는 벤더 종속 감소(관리자)입니다.  
+  
+기억 팁: 충돌·메모리·변환·종속.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 2단계 '엔지니어와 시뮬레이션 담당', 3단계 '파이프라인 담당과 관리자'
+
+</details>
+
+### Q-D4-090 · 4.1 · Advanced · 분석 · doc-verified
+
+Two proposals compete. A: 'Train 30 staff and convert 1,000 files.' B: 'On one pilot line, cut handoff time 20%, assuming our DCC exports layers.' Which is stronger and why?
+
+> 두 제안이 경쟁합니다. A: '직원 30명 교육, 파일 1,000개 변환.' B: '파일럿 1개 라인에서 핸드오프 시간 20% 단축, DCC가 레이어를 내보낸다는 가정.' 어느 쪽이 더 강하며 이유는 무엇입니까?
+
+- **A.** A: bigger numbers mean more value / A: 숫자가 커서 가치가 크다
+  - [오답 · 함정: 숫자 착각] 활동량은 결과가 아닙니다. 정답의 근거: 결과·범위·가정을 갖춘 가설이 강합니다.
+- **B.** B: testable, scoped, with premise / B: 범위·전제 있는 결과 ✅
+  - [정답] B는 측정 가능한 목표, 범위, 가정을 갖춘 검증할 가설이고, A는 활동 지표만 나열합니다.
+- **C.** A: training always guarantees results / A: 교육은 항상 결과를 보장
+  - [오답 · 함정: 보장] 교육은 전제일 뿐입니다. 정답의 근거: 결과·범위·가정을 갖춘 가설이 강합니다.
+- **D.** Neither; never state assumptions / 둘 다 아님, 가정은 밝히지 말 것
+  - [오답 · 함정: 반대] 가정을 밝히는 것이 신뢰를 만듭니다. 정답의 근거: 결과·범위·가정을 갖춘 가설이 강합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 결과·범위·가정을 갖춘 가설이 강합니다.  
+  
+왜 그런가요?  
+'USD 파일 1,000개 변환', '직원 30명 교육 완료' 같은 활동 지표는 결과(outcome)가 아닙니다. 효과를 약속할 때는 ① 측정 가능한 목표, ② 범위(한 개 파일럿 라인), ③ 가정을 함께 적습니다.  
+  
+기억 팁: 한 일 vs 시험할 결과.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 5단계 '효과는 검증할 가설', 6단계 '좋은 효과 문장의 세 요소'
+
+</details>
+
+### Q-D4-091 · 4.2 · Beginner · 기억 · doc-verified
+
+A new hire asks what Hydra is. Which answer is accurate?
+
+> 신입이 Hydra가 무엇인지 묻습니다. 정확한 답은 무엇입니까?
+
+- **A.** A single real-time renderer / 실시간 렌더러 하나의 이름
+  - [오답 · 함정: 렌더러 이름] Hydra는 렌더러 하나가 아니라 구조입니다. 정답의 근거: Hydra = 렌더링 프레임워크입니다.
+- **B.** A rendering framework / 렌더링 프레임워크 ✅
+  - [정답] Hydra는 장면 데이터와 그림을 그리는 렌더러 사이를 이어 주는 OpenUSD의 렌더링 프레임워크입니다.
+- **C.** A USD text file format / USD 텍스트 파일 포맷 종류
+  - [오답 · 함정: 포맷] 파일 포맷이 아닙니다. 정답의 근거: Hydra = 렌더링 프레임워크입니다.
+- **D.** A layer composition rule / 레이어 합성 규칙 중 하나
+  - [오답 · 함정: 합성] 합성 규칙이 아닙니다. 정답의 근거: Hydra = 렌더링 프레임워크입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. Hydra = 렌더링 프레임워크입니다.  
+  
+왜 그런가요?  
+Hydra는 '장면 데이터'와 '그림을 그리는 렌더러' 사이를 이어 주는 OpenUSD의 렌더링 프레임워크입니다. Hydra와 Storm은 다릅니다. Hydra는 구조(프레임워크), Storm은 그 위에서 동작하는 렌더 델리게이트 하나입니다.  
+  
+기억 팁: 구조 = Hydra.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 5단계 '시험 포인트 세 가지', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-092 · 4.2 · Beginner · 기억 · doc-verified
+
+Opening a stage in usdview, a trainee sees a fast interactive viewport. Which bundled delegate is drawing it?
+
+> 교육생이 usdview로 스테이지를 열자 빠른 대화형 뷰포트가 보입니다. 이 화면을 그리는 기본 포함 델리게이트는 무엇입니까?
+
+- **A.** Render Index tool / 렌더 인덱스 도구
+  - [오답 · 함정: 인덱스] 렌더 인덱스는 변경 관리 목록입니다. 정답의 근거: usdview의 실시간 델리게이트 = Storm입니다.
+- **B.** UsdImaging layer / UsdImaging 계층
+  - [오답 · 함정: 씬 델리게이트] UsdImaging은 씬 델리게이트 역할입니다.
+- **C.** Storm (HdStorm) / Storm(HdStorm) ✅
+  - [정답] OpenUSD에는 실시간 렌더 델리게이트인 Storm(HdStorm)이 포함되어 있고, usdview가 이를 사용합니다.
+- **D.** HdTiny delegate / HdTiny 델리게이트
+  - [오답 · 함정: 예제] HdTiny는 구현 예제입니다. 정답의 근거: usdview의 실시간 델리게이트 = Storm입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. usdview의 실시간 델리게이트 = Storm입니다.  
+  
+왜 그런가요?  
+OpenUSD에는 실시간 렌더 델리게이트인 Storm(HdStorm)이 포함되어 있고, usdview가 이를 사용합니다. 구현 예제인 HdEmbree, HdTiny도 들어 있습니다.  
+  
+기억 팁: usdview 화면 = Storm.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계 'OpenUSD에 들어 있는 렌더 델리게이트'
+
+</details>
+
+### Q-D4-093 · 4.2 · Beginner · 기억 · doc-verified
+
+Which Hydra part tracks what changed and manages what to draw?
+
+> Hydra에서 무엇이 바뀌었는지 추적하고 그릴 대상을 관리하는 부분은 무엇입니까?
+
+- **A.** Render index / 렌더 인덱스 ✅
+  - [정답] 렌더 인덱스는 무엇이 바뀌었는지 추적하고, 그릴 대상을 관리하는 목록입니다. 비유로는 인쇄 대기열입니다.
+- **B.** Scene delegate / 씬 델리게이트
+  - [오답 · 함정: 공급] 씬 델리게이트는 장면 정보를 넘겨줍니다. 정답의 근거: 변경 추적·대상 관리 = 렌더 인덱스입니다.
+- **C.** Render delegate / 렌더 델리게이트
+  - [오답 · 함정: 그리기] 렌더 델리게이트는 실제 이미지를 만듭니다. 정답의 근거: 변경 추적·대상 관리 = 렌더 인덱스입니다.
+- **D.** Session layer / 세션 레이어
+  - [오답 · 함정: 레이어] 세션 레이어는 Hydra 구성 요소가 아닙니다. 정답의 근거: 변경 추적·대상 관리 = 렌더 인덱스입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 변경 추적·대상 관리 = 렌더 인덱스입니다.  
+  
+왜 그런가요?  
+렌더 인덱스(Render Index): 무엇이 바뀌었는지 추적하고, 그릴 대상을 관리하는 목록입니다. 비유로는 '인쇄 대기열'입니다.  
+  
+기억 팁: 인쇄 대기열.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'
+
+</details>
+
+### Q-D4-094 · 4.2 · Beginner · 기억 · doc-verified
+
+For a USD stage, which component plays the scene delegate role?
+
+> USD 스테이지에서 씬 델리게이트 역할을 하는 구성 요소는 무엇입니까?
+
+- **A.** usdview app / usdview 앱
+  - [오답 · 함정: 앱] usdview는 Hydra를 쓰는 뷰어 앱입니다. 정답의 근거: USD 스테이지의 씬 델리게이트 = UsdImaging입니다.
+- **B.** HdStorm delegate / HdStorm 델리게이트
+  - [오답 · 함정: 렌더 델리게이트] HdStorm은 렌더 델리게이트입니다. 정답의 근거: USD 스테이지의 씬 델리게이트 = UsdImaging입니다.
+- **C.** UsdImaging ✅
+  - [정답] 씬 델리게이트는 장면 정보를 Hydra가 이해하는 형태로 넘겨주며, USD 스테이지는 UsdImaging이 이 역할을 합니다.
+- **D.** HdEmbree delegate / HdEmbree 델리게이트
+  - [오답 · 함정: 예제 델리게이트] HdEmbree는 렌더 델리게이트 구현 예제입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. USD 스테이지의 씬 델리게이트 = UsdImaging입니다.  
+  
+왜 그런가요?  
+씬 델리게이트(Scene Delegate): 장면 정보를 Hydra가 이해하는 형태로 넘겨줍니다. USD 스테이지는 UsdImaging이 이 역할을 합니다.  
+  
+기억 팁: 문서를 인쇄용 데이터로.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'
+
+</details>
+
+### Q-D4-095 · 4.2 · Beginner · 이해 · doc-verified
+
+In the printer analogy, what is the render delegate?
+
+> 프린터 비유에서 렌더 델리게이트는 무엇에 해당합니까?
+
+- **A.** The printer driver / 프린터 드라이버 ✅
+  - [정답] Hydra에서는 렌더 델리게이트가 프린터 드라이버 역할입니다. 앱은 인쇄 기능을 한 번만 만들고 프린터 회사는 드라이버만 만듭니다.
+- **B.** The print queue / 인쇄 대기열 목록
+  - [오답 · 함정: 인덱스] 인쇄 대기열은 렌더 인덱스입니다. 정답의 근거: 렌더 델리게이트 = 프린터 드라이버입니다.
+- **C.** The source document / 원본 문서
+  - [오답 · 함정: 데이터] 원본 문서는 USD 장면입니다. 정답의 근거: 렌더 델리게이트 = 프린터 드라이버입니다.
+- **D.** The office desk / 사무실 책상
+  - [오답 · 함정: 무관] 비유에 없는 요소입니다. 정답의 근거: 렌더 델리게이트 = 프린터 드라이버입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 렌더 델리게이트 = 프린터 드라이버입니다.  
+  
+왜 그런가요?  
+Hydra에서는 렌더 델리게이트가 이 '프린터 드라이버' 역할입니다. 그리고 인쇄를 한다고 원본 문서가 바뀌지 않듯, 렌더링을 한다고 USD 레이어가 바뀌지 않습니다.  
+  
+기억 팁: 드라이버만 바꾸면 다른 프린터.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 쉬운 비유: 문서와 프린터 드라이버
+
+</details>
+
+### Q-D4-096 · 4.2 · Beginner · 이해 · doc-verified
+
+A reviewer switches from Storm to a path tracer. Does the USD file change?
+
+> 리뷰어가 Storm에서 패스 트레이서로 바꿉니다. USD 파일이 바뀝니까?
+
+- **A.** No; delegates only read / 아니다, 델리게이트는 읽기만 ✅
+  - [정답] 렌더 델리게이트는 데이터를 읽기만 합니다. 렌더러를 바꿔도 USD 파일 내용은 바뀌지 않습니다.
+- **B.** Yes; materials get rewritten / 그렇다, 재질이 다시 쓰인다
+  - [오답 · 함정: 재작성] 델리게이트는 오피니언을 쓰지 않습니다. 정답의 근거: 렌더러 교체는 USD 데이터 변경이 아닙니다.
+- **C.** Yes; a new layer is added / 그렇다, 새 레이어가 추가된다
+  - [오답 · 함정: 레이어 추가] 렌더러 교체는 데이터 변경이 아닙니다. 정답의 근거: 렌더러 교체는 USD 데이터 변경이 아닙니다.
+- **D.** Only its file size changes / 파일 크기만 바뀐다
+  - [오답 · 함정: 크기] 파일은 그대로입니다. 정답의 근거: 렌더러 교체는 USD 데이터 변경이 아닙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 렌더러 교체는 USD 데이터 변경이 아닙니다.  
+  
+왜 그런가요?  
+렌더 델리게이트는 데이터를 읽기만 합니다. 렌더러를 바꿔도 USD 파일 내용은 바뀌지 않습니다.  
+  
+기억 팁: 인쇄해도 원본은 그대로.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-097 · 4.2 · Beginner · 기억 · doc-verified
+
+Which two examples of render delegate implementations ship with OpenUSD besides Storm?
+
+> Storm 외에 OpenUSD에 들어 있는 렌더 델리게이트 구현 예제 두 가지는 무엇입니까?
+
+- **A.** UsdImaging and Sdf / UsdImaging과 Sdf
+  - [오답 · 함정: 계층 혼동] UsdImaging은 씬 델리게이트, Sdf는 데이터 계층입니다.
+- **B.** HdEmbree and HdTiny / HdEmbree와 HdTiny ✅
+  - [정답] OpenUSD에는 Storm 외에 구현 예제인 HdEmbree, HdTiny도 들어 있습니다.
+- **C.** usdview and usdcat / usdview와 usdcat
+  - [오답 · 함정: 도구 혼동] 둘은 명령줄·뷰어 도구입니다. 정답의 근거: 예제 델리게이트 = HdEmbree, HdTiny입니다.
+- **D.** UsdGeom and UsdShade / UsdGeom과 UsdShade
+  - [오답 · 함정: 스키마 혼동] 둘은 스키마 모듈입니다. 정답의 근거: 예제 델리게이트 = HdEmbree, HdTiny입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 예제 델리게이트 = HdEmbree, HdTiny입니다.  
+  
+왜 그런가요?  
+OpenUSD에는 실시간 렌더 델리게이트인 Storm(HdStorm)이 포함되어 있고, usdview가 이를 사용합니다. 구현 예제인 HdEmbree, HdTiny도 들어 있습니다.  
+  
+기억 팁: Hd로 시작하는 예제들.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계 'OpenUSD에 들어 있는 렌더 델리게이트'
+
+</details>
+
+### Q-D4-098 · 4.2 · Beginner · 기억 · doc-verified
+
+What does it mean that a render delegate 'consumes scene data'?
+
+> 렌더 델리게이트가 'consumes scene data'한다는 말은 무슨 뜻입니까?
+
+- **A.** It compresses the data on disk / 디스크의 데이터를 압축한다
+  - [오답 · 함정: 압축] 압축과 관계없습니다. 정답의 근거: consume = 읽어 사용, 수정 안 함입니다.
+- **B.** It deletes the data after use / 사용 후 데이터를 지운다
+  - [오답 · 함정: 직역] 소모해서 없앤다는 뜻이 아닙니다. 정답의 근거: consume = 읽어 사용, 수정 안 함입니다.
+- **C.** It writes results into layers / 결과를 레이어에 써 넣는다
+  - [오답 · 함정: 쓰기] 델리게이트는 레이어에 쓰지 않습니다. 정답의 근거: consume = 읽어 사용, 수정 안 함입니다.
+- **D.** It reads but never modifies / 읽기만 하고 수정 안 함 ✅
+  - [정답] consume scene data는 장면 데이터를 읽어 사용한다(수정하지 않음)는 뜻입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. consume = 읽어 사용, 수정 안 함입니다.  
+  
+왜 그런가요?  
+consume scene data는 장면 데이터를 읽어 사용하다(수정하지 않음)라는 뜻입니다. 렌더 델리게이트는 데이터를 읽기만 합니다.  
+  
+기억 팁: 먹는 게 아니라 읽는 것.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 시험 영어, 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-099 · 4.2 · Intermediate · 분석 · doc-verified
+
+A vendor slide says 'Our app supports Storm, the Hydra framework'. What is wrong with this phrasing?
+
+> 벤더 슬라이드에 '우리 앱은 Hydra 프레임워크인 Storm을 지원한다'고 적혀 있습니다. 이 표현의 문제는 무엇입니까?
+
+- **A.** Storm is one delegate, not Hydra / Storm은 델리게이트 하나일 뿐 ✅
+  - [정답] Hydra는 구조(프레임워크)이고 Storm은 그 위에서 동작하는 렌더 델리게이트 하나입니다.
+- **B.** Storm is a file format, not a renderer / Storm은 렌더러가 아니라 파일 포맷
+  - [오답 · 함정: 포맷] Storm은 실시간 렌더 델리게이트입니다. 정답의 근거: Hydra(구조)와 Storm(델리게이트)을 구분합니다.
+- **C.** Hydra is only for offline rendering / Hydra는 오프라인 렌더링 전용
+  - [오답 · 함정: 범위 오해] Hydra는 실시간·고품질 모두 연결합니다. 정답의 근거: Hydra(구조)와 Storm(델리게이트)을 구분합니다.
+- **D.** Storm writes USD layers on render / Storm은 렌더할 때 USD 레이어를 씀
+  - [오답 · 함정: 쓰기 오해] 델리게이트는 읽기만 합니다. 정답의 근거: Hydra(구조)와 Storm(델리게이트)을 구분합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. Hydra(구조)와 Storm(델리게이트)을 구분합니다.  
+  
+왜 그런가요?  
+Hydra와 Storm은 다릅니다. Hydra는 구조(프레임워크), Storm은 그 위에서 동작하는 렌더 델리게이트 하나입니다.  
+  
+기억 팁: 도로 vs 차 한 대.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 5단계 '시험 포인트 세 가지'
+
+</details>
+
+### Q-D4-100 · 4.2 · Intermediate · 적용 · doc-verified
+
+Put the Hydra data flow in order, starting from the USD stage.
+
+> USD 스테이지에서 시작해 Hydra 데이터 흐름을 순서대로 놓으십시오.
+
+- **A.** Index → scene deleg → render deleg / 인덱스 → 씬 델리게이트 → 렌더 델리게이트
+  - [오답 · 함정: 순서 혼동] 씬 델리게이트가 먼저 정보를 넘깁니다. 정답의 근거: 공급 → 관리 → 그리기 순서입니다.
+- **B.** Render deleg → index → scene deleg / 렌더 델리게이트 → 인덱스 → 씬 델리게이트
+  - [오답 · 함정: 역순] 흐름이 거꾸로입니다. 정답의 근거: 공급 → 관리 → 그리기 순서입니다.
+- **C.** Scene deleg → index → render deleg / 씬 델리게이트 → 인덱스 → 렌더 델리게이트 ✅
+  - [정답] 스테이지 → 씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트 → 이미지 순서입니다.
+- **D.** Scene deleg → render deleg → index / 씬 델리게이트 → 렌더 델리게이트 → 인덱스
+  - [오답 · 함정: 순서 혼동] 인덱스가 렌더 델리게이트보다 앞입니다. 정답의 근거: 공급 → 관리 → 그리기 순서입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 공급 → 관리 → 그리기 순서입니다.  
+  
+왜 그런가요?  
+세 부분으로 나뉩니다. 씬 델리게이트(데이터 공급) → 렌더 인덱스(변경 관리) → 렌더 델리게이트(실제 그리기).  
+  
+기억 팁: 변환 → 대기열 → 드라이버.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-101 · 4.2 · Intermediate · 분석 · doc-verified
+
+A plugin developer wants their render delegate to write a 'last rendered' timestamp back into the stage's layers. What does the lesson say about this flow?
+
+> 플러그인 개발자가 렌더 델리게이트에서 '마지막 렌더 시각'을 스테이지 레이어에 다시 써 넣으려 합니다. 레슨은 이 흐름에 대해 무엇이라고 합니까?
+
+- **A.** Delegates should always write back / 델리게이트는 항상 되써야 한다
+  - [오답 · 함정: 쓰기 오해] 델리게이트는 레이어에 오피니언을 쓰지 않습니다. 정답의 근거: Hydra 흐름은 스테이지에서 이미지로 한 방향입니다.
+- **B.** Data flows one way, not back / 데이터는 한 방향, 되돌아가지 않음 ✅
+  - [정답] 화살표는 한 방향입니다. 렌더 델리게이트에서 스테이지 쪽으로 무언가를 다시 써 넣지 않습니다.
+- **C.** The render index stores layer edits / 렌더 인덱스가 레이어 편집을 저장
+  - [오답 · 함정: 인덱스 오해] 인덱스는 변경 추적 목록입니다. 정답의 근거: Hydra 흐름은 스테이지에서 이미지로 한 방향입니다.
+- **D.** UsdImaging saves renders as layers / UsdImaging이 렌더를 레이어로 저장
+  - [오답 · 함정: 역할 혼동] UsdImaging은 장면 정보를 공급합니다. 정답의 근거: Hydra 흐름은 스테이지에서 이미지로 한 방향입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. Hydra 흐름은 스테이지에서 이미지로 한 방향입니다.  
+  
+왜 그런가요?  
+화살표는 한 방향입니다. 렌더 델리게이트에서 스테이지 쪽으로 무언가를 다시 써 넣지 않습니다. 렌더 델리게이트는 레이어에 오피니언을 쓰지 않습니다.  
+  
+기억 팁: 드라이버는 원본을 고치지 않는다.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 3단계 '데이터가 흐르는 방향', 5단계 '시험 포인트 세 가지'
+
+</details>
+
+### Q-D4-102 · 4.2 · Intermediate · 분석 · doc-verified
+
+Two renderers are both 'Hydra compatible', yet the same robot looks different in each. Why?
+
+> 두 렌더러가 모두 'Hydra 호환'인데 같은 로봇이 서로 다르게 보입니다. 이유는 무엇입니까?
+
+- **A.** One is not really using Hydra / 하나는 사실 Hydra를 쓰지 않음
+  - [오답 · 함정: 근거 없음] 둘 다 호환이라는 전제와 맞지 않습니다. 정답의 근거: 호환성은 같은 이미지를 보장하지 않습니다.
+- **B.** One renderer edited the USD file / 한 렌더러가 USD 파일을 수정함
+  - [오답 · 함정: 쓰기 오해] 델리게이트는 데이터를 읽기만 합니다. 정답의 근거: 호환성은 같은 이미지를 보장하지 않습니다.
+- **C.** Hydra randomizes colors each run / Hydra가 실행마다 색을 무작위화
+  - [오답 · 함정: 무작위] 그런 동작은 없습니다. 정답의 근거: 호환성은 같은 이미지를 보장하지 않습니다.
+- **D.** Compatible ≠ identical images / 호환 ≠ 같은 이미지 ✅
+  - [정답] 'Hydra 호환'은 데이터를 주고받을 수 있다는 뜻이지, 모든 렌더러가 똑같은 이미지를 만든다는 뜻이 아닙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 호환성은 같은 이미지를 보장하지 않습니다.  
+  
+왜 그런가요?  
+'Hydra 호환'은 데이터를 주고받을 수 있다는 뜻이지, 모든 렌더러가 똑같은 이미지를 만든다는 뜻이 아닙니다.  
+  
+기억 팁: 같은 문서, 다른 프린터 색감.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 5단계 '시험 포인트 세 가지'
+
+</details>
+
+### Q-D4-103 · 4.2 · Intermediate · 적용 · doc-verified
+
+An app supports Hydra. A user wants to view the same scene with a different renderer. What do they change?
+
+> 앱이 Hydra를 지원합니다. 사용자가 같은 장면을 다른 렌더러로 보고 싶어 합니다. 무엇을 바꿉니까?
+
+- **A.** The USD file's contents / USD 파일 내용
+  - [오답 · 함정: 데이터 수정] 렌더러 교체에 데이터 수정은 필요 없습니다. 정답의 근거: 델리게이트만 바꾸면 됩니다.
+- **B.** Just the render delegate / 렌더 델리게이트만 ✅
+  - [정답] Hydra를 지원하는 앱에서는 델리게이트만 바꿔 같은 장면을 다른 렌더러로 볼 수 있습니다.
+- **C.** The scene delegate code / 씬 델리게이트 코드
+  - [오답 · 함정: 공급 측] 공급 측은 그대로 둡니다. 정답의 근거: 델리게이트만 바꾸면 됩니다.
+- **D.** Every layer's file format / 모든 레이어의 파일 포맷
+  - [오답 · 함정: 포맷] 포맷과 관계없습니다. 정답의 근거: 델리게이트만 바꾸면 됩니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 델리게이트만 바꾸면 됩니다.  
+  
+왜 그런가요?  
+여러 상용·오픈소스 렌더러도 자체 Hydra 렌더 델리게이트를 제공하므로, Hydra를 지원하는 앱에서는 델리게이트만 바꿔 같은 장면을 다른 렌더러로 볼 수 있습니다. swap delegates는 델리게이트를 바꾸다라는 뜻입니다.  
+  
+기억 팁: 드라이버만 교체.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계 'OpenUSD에 들어 있는 렌더 델리게이트', 시험 영어
+
+</details>
+
+### Q-D4-104 · 4.2 · Intermediate · 분석 · doc-verified
+
+Why does Hydra reduce integration work for apps and renderers?
+
+> Hydra가 앱과 렌더러의 통합 작업을 줄이는 이유는 무엇입니까?
+
+- **A.** It removes the need for any renderer / 렌더러가 아예 필요 없어진다
+  - [오답 · 함정: 대체] Hydra는 렌더러를 연결하는 구조입니다. 정답의 근거: 공통 연결 구조가 조합 수를 줄입니다.
+- **B.** It makes all renderers identical / 모든 렌더러를 똑같이 만든다
+  - [오답 · 함정: 동일화] 렌더러마다 결과는 다를 수 있습니다. 정답의 근거: 공통 연결 구조가 조합 수를 줄입니다.
+- **C.** One shared link in between / 중간의 공통 연결 구조 ✅
+  - [정답] 앱마다 렌더러마다 연결 코드를 따로 만들면 일이 끝없이 늘어납니다. Hydra는 그 사이에 공통 연결 구조를 둡니다.
+- **D.** It converts USD into one image format / USD를 한 이미지 포맷으로 변환
+  - [오답 · 함정: 변환] 변환 도구가 아닙니다. 정답의 근거: 공통 연결 구조가 조합 수를 줄입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 공통 연결 구조가 조합 수를 줄입니다.  
+  
+왜 그런가요?  
+앱마다 렌더러마다 연결 코드를 따로 만들면 일이 끝없이 늘어납니다. Hydra는 그 사이에 공통 연결 구조를 두어 이 문제를 줄입니다.  
+  
+기억 팁: 드라이버 표준 덕분.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 1단계 '렌더러란 무엇이고, 왜 Hydra가 필요한가'
+
+</details>
+
+### Q-D4-105 · 4.2 · Intermediate · 적용 · doc-verified
+
+A robotics team needs a sensor-simulation renderer to view their USD stage. Where does that renderer plug into Hydra?
+
+> 로보틱스 팀이 센서 시뮬레이션용 렌더러로 USD 스테이지를 봐야 합니다. 그 렌더러는 Hydra의 어디에 연결됩니까?
+
+- **A.** As a new USD layer / 새 USD 레이어로
+  - [오답 · 함정: 레이어] 렌더러는 레이어가 아닙니다. 정답의 근거: 렌더러는 렌더 델리게이트로 연결됩니다.
+- **B.** As the scene delegate / 씬 델리게이트로
+  - [오답 · 함정: 공급 측] 씬 델리게이트는 장면 정보를 넘기는 쪽입니다. 정답의 근거: 렌더러는 렌더 델리게이트로 연결됩니다.
+- **C.** As the render index / 렌더 인덱스로
+  - [오답 · 함정: 관리 측] 렌더 인덱스는 변경 관리 목록입니다. 정답의 근거: 렌더러는 렌더 델리게이트로 연결됩니다.
+- **D.** As a render delegate / 렌더 델리게이트로 ✅
+  - [정답] Storm, 고품질 렌더러, 센서 시뮬레이션용 렌더러 등은 렌더 델리게이트 자리에 연결됩니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 렌더러는 렌더 델리게이트로 연결됩니다.  
+  
+왜 그런가요?  
+[렌더 델리게이트] Storm(실시간 미리보기), 고품질 렌더러, 센서 시뮬레이션용 렌더러 등. 렌더 델리게이트(Render Delegate): 렌더 인덱스와 씬 델리게이트의 정보를 받아 실제 이미지를 만드는 렌더러 연결부입니다.  
+  
+기억 팁: 그리는 쪽 = 렌더 델리게이트.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'
+
+</details>
+
+### Q-D4-106 · 4.2 · Intermediate · 분석 · doc-verified
+
+A trainee reads about a 'Scene Index' in recent OpenUSD and worries the exam requires it. What does the lesson say?
+
+> 교육생이 최신 OpenUSD의 '씬 인덱스'에 대해 읽고 시험에 필요할까 걱정합니다. 레슨은 무엇이라고 합니까?
+
+- **A.** Out of scope; 3 parts suffice / 범위 밖, 세 부분이면 충분 ✅
+  - [정답] 최신 OpenUSD는 내부적으로 씬 인덱스라는 구조도 사용하지만 이 과정에서는 다루지 않으며, 세 부분과 데이터 흐름을 이해하면 충분합니다.
+- **B.** It replaces render delegates fully / 렌더 델리게이트를 완전히 대체
+  - [오답 · 함정: 대체 오해] 레슨은 그렇게 설명하지 않습니다. 정답의 근거: 시험 대비는 세 부분과 흐름입니다.
+- **C.** It is the same thing as Storm / Storm과 같은 것이다
+  - [오답 · 함정: 혼동] 씬 인덱스는 Storm이 아닙니다. 정답의 근거: 시험 대비는 세 부분과 흐름입니다.
+- **D.** It must be memorized in detail / 자세히 외워야 한다
+  - [오답 · 함정: 범위 과장] 이 과정의 범위 밖입니다. 정답의 근거: 시험 대비는 세 부분과 흐름입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 시험 대비는 세 부분과 흐름입니다.  
+  
+왜 그런가요?  
+최신 OpenUSD는 내부적으로 씬 인덱스(Scene Index)라는 구조도 사용합니다. 이 과정에서는 다루지 않으며, 시험 대비로는 위의 세 부분과 데이터 흐름을 이해하면 충분합니다.  
+  
+기억 팁: 핵심 셋에 집중.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 더 알아보기
+
+</details>
+
+### Q-D4-107 · 4.2 · Intermediate · 적용 · doc-verified
+
+A manager asks, 'What exactly is a renderer?' Which explanation matches the lesson?
+
+> 매니저가 '렌더러가 정확히 뭔가요?'라고 묻습니다. 레슨과 맞는 설명은 무엇입니까?
+
+- **A.** Turns 3D scenes into images / 3D 장면 데이터를 이미지로 만듦 ✅
+  - [정답] 렌더러는 3D 장면 데이터를 받아 화면에 보이는 이미지로 만드는 프로그램입니다.
+- **B.** Composes layers into a stage / 레이어를 합성해 스테이지를 만듦
+  - [오답 · 함정: 합성] 합성은 USD 코어의 역할입니다. 정답의 근거: 렌더러 = 장면 데이터 → 이미지입니다.
+- **C.** Stores versions of USD files / USD 파일 버전을 보관함
+  - [오답 · 함정: 버전 관리] 버전 관리 도구가 아닙니다. 정답의 근거: 렌더러 = 장면 데이터 → 이미지입니다.
+- **D.** Converts CAD files into USD / CAD 파일을 USD로 변환함
+  - [오답 · 함정: 변환] 변환기가 아닙니다. 정답의 근거: 렌더러 = 장면 데이터 → 이미지입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 렌더러 = 장면 데이터 → 이미지입니다.  
+  
+왜 그런가요?  
+렌더러(Renderer)는 3D 장면 데이터를 받아 화면에 보이는 이미지로 만드는 프로그램입니다. 빠르게 미리 보는 실시간 렌더러도 있고, 시간이 걸려도 사진처럼 만드는 고품질 렌더러도 있습니다.  
+  
+기억 팁: 데이터 → 그림.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 1단계 '렌더러란 무엇이고, 왜 Hydra가 필요한가'
+
+</details>
+
+### Q-D4-108 · 4.2 · Advanced · 분석 · doc-verified
+
+Three claims about Hydra are posted on a team wiki page. Which trio of claims is entirely right?
+
+> 팀 위키에 Hydra에 관한 주장 세 개가 올라와 있습니다. 세 주장이 모두 옳은 묶음은 무엇입니까?
+
+- **A.** Framework; one-way; read-only / 프레임워크·한 방향·읽기 전용 ✅
+  - [정답] Hydra는 프레임워크이고, 데이터는 스테이지에서 이미지로 한 방향으로 흐르며, 렌더 델리게이트는 데이터를 읽기만 합니다.
+- **B.** Renderer; one-way; read-only / 렌더러 이름·한 방향·읽기 전용
+  - [오답 · 함정: 정의 오류] Hydra는 렌더러 하나의 이름이 아닙니다. 정답의 근거: 구조·한 방향·읽기 전용입니다.
+- **C.** Framework; two-way; read-only / 프레임워크·양방향·읽기 전용
+  - [오답 · 함정: 흐름 오류] 데이터는 되돌아가지 않습니다. 정답의 근거: 구조·한 방향·읽기 전용입니다.
+- **D.** Framework; one-way; writes layers / 프레임워크·한 방향·레이어 기록
+  - [오답 · 함정: 쓰기 오류] 델리게이트는 레이어에 쓰지 않습니다. 정답의 근거: 구조·한 방향·읽기 전용입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 구조·한 방향·읽기 전용입니다.  
+  
+왜 그런가요?  
+Hydra는 '장면 데이터'와 '그림을 그리는 렌더러' 사이를 이어 주는 OpenUSD의 렌더링 프레임워크입니다. 화살표는 한 방향입니다. 렌더 델리게이트는 데이터를 읽기만 합니다.  
+  
+기억 팁: 구조, 일방통행, 읽기만.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 3단계 '데이터가 흐르는 방향', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-109 · 4.2 · Advanced · 분석 · doc-verified
+
+A team lead claims: 'Switching from Storm to our path tracer will change our approved USD materials, so we must re-approve the files.' What is the flaw?
+
+> 팀 리드가 'Storm에서 패스 트레이서로 바꾸면 승인된 USD 재질이 바뀌므로 파일을 다시 승인해야 한다'고 주장합니다. 결함은 무엇입니까?
+
+- **A.** Materials are stored in the renderer / 재질은 렌더러 안에 저장됨
+  - [오답 · 함정: 저장 위치 오해] 재질은 USD 레이어에 있습니다. 정답의 근거: 데이터 승인과 이미지 결과를 구분합니다.
+- **B.** Path tracers can't read USD at all / 패스 트레이서는 USD를 못 읽음
+  - [오답 · 함정: 호환 부정] Hydra 델리게이트라면 데이터를 받습니다. 정답의 근거: 데이터 승인과 이미지 결과를 구분합니다.
+- **C.** Storm is required for approval / 승인에는 Storm이 필수
+  - [오답 · 함정: 규칙 오해] 그런 규칙은 없습니다. 정답의 근거: 데이터 승인과 이미지 결과를 구분합니다.
+- **D.** Files are unchanged; images may differ / 파일 불변, 이미지만 차이 ✅
+  - [정답] 렌더러 교체는 USD 데이터 변경이 아닙니다. 다만 렌더러마다 해석이 달라 이미지는 다를 수 있으므로 이미지 리뷰는 별도로 봅니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 데이터 승인과 이미지 결과를 구분합니다.  
+  
+왜 그런가요?  
+렌더 델리게이트는 레이어에 오피니언을 쓰지 않습니다. 렌더러 교체는 USD 데이터 변경이 아닙니다. 'Hydra 호환'은 데이터를 주고받을 수 있다는 뜻이지, 모든 렌더러가 똑같은 이미지를 만든다는 뜻이 아닙니다.  
+  
+기억 팁: 파일은 그대로, 사진은 달라질 수 있다.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 5단계 '시험 포인트 세 가지'
+
+</details>
+
+### Q-D4-110 · 4.2 · Advanced · 분석 · doc-verified
+
+Map each printer-analogy element to Hydra: document-to-print-data step, print queue, printer driver.
+
+> 프린터 비유의 요소를 Hydra에 대응시키십시오: 문서를 인쇄용 데이터로 바꾸는 단계, 인쇄 대기열, 프린터 드라이버.
+
+- **A.** Render index, scene deleg, render deleg / 렌더 인덱스, 씬 델리게이트, 렌더 델리게이트
+  - [오답 · 함정: 앞 뒤바뀜] 앞의 두 개가 바뀌었습니다. 정답의 근거: 변환·대기열·드라이버 = 씬·인덱스·렌더입니다.
+- **B.** Render deleg, render index, scene deleg / 렌더 델리게이트, 렌더 인덱스, 씬 델리게이트
+  - [오답 · 함정: 양끝 뒤바뀜] 처음과 끝이 바뀌었습니다. 정답의 근거: 변환·대기열·드라이버 = 씬·인덱스·렌더입니다.
+- **C.** Scene deleg, render index, render deleg / 씬 델리게이트, 렌더 인덱스, 렌더 델리게이트 ✅
+  - [정답] 인쇄용 데이터로 바꾸는 단계는 씬 델리게이트, 인쇄 대기열은 렌더 인덱스, 프린터 드라이버는 렌더 델리게이트입니다.
+- **D.** Scene deleg, render deleg, render index / 씬 델리게이트, 렌더 델리게이트, 렌더 인덱스
+  - [오답 · 함정: 뒤 뒤바뀜] 뒤의 두 개가 바뀌었습니다. 정답의 근거: 변환·대기열·드라이버 = 씬·인덱스·렌더입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 변환·대기열·드라이버 = 씬·인덱스·렌더입니다.  
+  
+왜 그런가요?  
+씬 델리게이트는 비유로 '문서를 인쇄용 데이터로 바꾸는 단계'입니다. 렌더 인덱스는 비유로 '인쇄 대기열'입니다. 렌더 델리게이트는 비유로 '프린터 드라이버'입니다.  
+  
+기억 팁: 변환 → 대기열 → 드라이버.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분', 쉬운 비유: 문서와 프린터 드라이버
+
+</details>
+
+### Q-D4-111 · 4.2 · Advanced · 분석 · doc-verified
+
+A studio evaluates a new renderer. It ships a Hydra render delegate. Which expectation is justified?
+
+> 스튜디오가 새 렌더러를 평가합니다. 그 렌더러는 Hydra 렌더 델리게이트를 제공합니다. 정당한 기대는 무엇입니까?
+
+- **A.** It will rewrite our USD files / USD 파일을 다시 쓸 것이다
+  - [오답 · 함정: 쓰기 오해] 델리게이트는 읽기만 합니다. 정답의 근거: 데이터는 같고, 이미지는 검토합니다.
+- **B.** Pixel-identical output to Storm / Storm과 픽셀 단위로 같은 결과
+  - [오답 · 함정: 동일 이미지] 렌더러마다 재질·조명 해석이 다를 수 있습니다. 정답의 근거: 데이터는 같고, 이미지는 검토합니다.
+- **C.** Same data; review images / 같은 데이터, 이미지는 검토 ✅
+  - [정답] Hydra를 지원하는 앱에서는 델리게이트만 바꿔 같은 장면을 볼 수 있지만, 호환이 같은 이미지를 뜻하지는 않으므로 결과는 따로 검토합니다.
+- **D.** It needs its own scene format / 자체 장면 포맷이 필요하다
+  - [오답 · 함정: 포맷] 같은 USD 데이터를 받습니다. 정답의 근거: 데이터는 같고, 이미지는 검토합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 데이터는 같고, 이미지는 검토합니다.  
+  
+왜 그런가요?  
+Hydra를 지원하는 앱에서는 델리게이트만 바꿔 같은 장면을 다른 렌더러로 볼 수 있습니다. 'Hydra 호환'은 데이터를 주고받을 수 있다는 뜻이지, 모든 렌더러가 똑같은 이미지를 만든다는 뜻이 아닙니다.  
+  
+기억 팁: 연결은 보장, 그림은 확인.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계 'OpenUSD에 들어 있는 렌더 델리게이트', 5단계 '시험 포인트 세 가지'
+
+</details>
+
+### Q-D4-112 · 4.3 · Beginner · 이해 · doc-verified
+
+During a remote review, the client's screenshot of plant.usd doesn't match the studio's. Could both really be opening the exact same file?
+
+> 원격 리뷰 중 고객의 plant.usd 스크린샷이 스튜디오 것과 다릅니다. 둘이 정말 똑같은 파일을 열고 있을 수 있습니까?
+
+- **A.** No; same file means same image / 아니다, 같은 파일은 같은 이미지
+  - [오답 · 함정: 단정] 같은 파일이면 같은 이미지라는 생각은 흔한 실수입니다. 정답의 근거: 같은 파일이라도 조건이 다르면 이미지가 다릅니다.
+- **B.** Yes; settings and state can differ / 그렇다, 설정·상태가 다를 수 있다 ✅
+  - [정답] 같은 USD 파일이라도 렌더러, 설정, 색 관리, 카메라, 조명, 씬 상태가 다르면 이미지가 다릅니다.
+- **C.** Only if the file is corrupted / 파일이 손상된 경우만
+  - [오답 · 함정: 손상] 손상 없이도 조건이 다르면 달라집니다. 정답의 근거: 같은 파일이라도 조건이 다르면 이미지가 다릅니다.
+- **D.** Only on different operating systems / 운영체제가 다를 때만
+  - [오답 · 함정: OS] 운영체제보다 렌더링 조건이 핵심입니다. 정답의 근거: 같은 파일이라도 조건이 다르면 이미지가 다릅니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 같은 파일이라도 조건이 다르면 이미지가 다릅니다.  
+  
+왜 그런가요?  
+같은 USD 파일이라도 렌더러, 설정, 색 관리, 카메라, 조명, 씬 상태가 다르면 이미지가 다릅니다.  
+  
+기억 팁: 같은 레시피, 다른 오븐.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-113 · 4.3 · Beginner · 기억 · doc-verified
+
+Which settings belong to the 'renderer' part of a rendering contract?
+
+> 렌더링 계약의 '렌더러' 항목에 속하는 설정은 무엇입니까?
+
+- **A.** Variant picks and timecode / 배리언트 선택과 타임코드
+  - [오답 · 함정: 씬 상태] 그것은 씬 상태 항목입니다. 정답의 근거: 렌더러 항목 = 델리게이트·버전·설정입니다.
+- **B.** Delegate, version, samples / 델리게이트·버전·샘플 수 ✅
+  - [정답] 렌더 델리게이트와 버전을 맞추고, 렌더러 설정(샘플 수, 해상도 등)도 맞춥니다.
+- **C.** Color space and display / 색 공간과 디스플레이 변환
+  - [오답 · 함정: 색 관리] 그것은 색 관리 항목입니다. 정답의 근거: 렌더러 항목 = 델리게이트·버전·설정입니다.
+- **D.** Camera prim and lights / 카메라 프림과 조명 레이어
+  - [오답 · 함정: 카메라·조명] 그것은 카메라·조명 항목입니다. 정답의 근거: 렌더러 항목 = 델리게이트·버전·설정입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 렌더러 항목 = 델리게이트·버전·설정입니다.  
+  
+왜 그런가요?  
+렌더 델리게이트와 버전(Storm vs 패스 트레이서)을 맞춥니다. 렌더러 설정(샘플 수, 해상도 등)도 맞춥니다.  
+  
+기억 팁: 오븐 종류와 온도.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 1단계 '렌더러와 렌더러 설정'
+
+</details>
+
+### Q-D4-114 · 4.3 · Beginner · 기억 · doc-verified
+
+What does 'color management' cover in a review setup?
+
+> 리뷰 설정에서 'color management'는 무엇을 다룹니까?
+
+- **A.** Choosing paint colors for props / 프롭 페인트 색 고르기
+  - [오답 · 함정: 일상 의미] 재질 색 선택이 아닙니다. 정답의 근거: 색 관리 = 색 공간·디스플레이 변환입니다.
+- **B.** Color space and display transform / 색 공간·디스플레이 변환 ✅
+  - [정답] color management는 색 공간과 디스플레이 변환 관리입니다. 색 관리 = 색 공간·디스플레이 변환입니다.
+- **C.** Sorting layers by color tags / 색 태그로 레이어 정렬
+  - [오답 · 함정: 정렬] 레이어 정렬과 관계없습니다. 정답의 근거: 색 관리 = 색 공간·디스플레이 변환입니다.
+- **D.** Limiting the number of lights / 조명 개수 제한하기
+  - [오답 · 함정: 조명] 조명 수 제한이 아닙니다. 정답의 근거: 색 관리 = 색 공간·디스플레이 변환입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 색 관리 = 색 공간·디스플레이 변환입니다.  
+  
+왜 그런가요?  
+color management는 색 공간과 디스플레이 변환 관리입니다. 컬러 매니지먼트(색 공간, 디스플레이 변환)를 맞춥니다.  
+  
+기억 팁: 같은 모니터 보정.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 2단계 '색 관리, 카메라, 조명', 시험 영어
+
+</details>
+
+### Q-D4-115 · 4.3 · Beginner · 기억 · doc-verified
+
+Which items make up the 'scene state' that reviewers must match?
+
+> 리뷰어가 맞춰야 하는 '씬 상태'를 이루는 항목은 무엇입니까?
+
+- **A.** Focal length only / 초점 거리 하나만
+  - [오답 · 함정: 카메라] 카메라 항목의 일부입니다. 정답의 근거: 씬 상태 = 배리언트·페이로드·타임코드·세션 오버라이드입니다.
+- **B.** Samples and output resolution / 렌더 샘플 수와 출력 해상도
+  - [오답 · 함정: 렌더러 설정] 렌더러 설정 항목입니다. 정답의 근거: 씬 상태 = 배리언트·페이로드·타임코드·세션 오버라이드입니다.
+- **C.** Color space and LUTs / 색 공간과 LUT
+  - [오답 · 함정: 색 관리] 색 관리 항목입니다. 정답의 근거: 씬 상태 = 배리언트·페이로드·타임코드·세션 오버라이드입니다.
+- **D.** Variants, payloads, timecode / 배리언트·페이로드·타임코드 ✅
+  - [정답] 씬 상태는 배리언트 선택, 페이로드 로드 여부, 타임코드, 세션 레이어 오버라이드입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 씬 상태 = 배리언트·페이로드·타임코드·세션 오버라이드입니다.  
+  
+왜 그런가요?  
+씬 상태(배리언트 선택, 페이로드 로드 여부, 타임코드, 세션 레이어 오버라이드)도 맞춰야 합니다.  
+  
+기억 팁: 같은 장면, 같은 순간.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 3단계 '씬 상태'
+
+</details>
+
+### Q-D4-116 · 4.3 · Beginner · 이해 · doc-verified
+
+Does supporting Hydra guarantee that every renderer shows identical materials?
+
+> Hydra를 지원하면 모든 렌더러가 같은 재질을 보여 준다고 보장됩니까?
+
+- **A.** Only for real-time renderers / 실시간 렌더러에만 해당
+  - [오답 · 함정: 범위] 렌더러 종류와 무관하게 보장되지 않습니다. 정답의 근거: 호환성 ≠ 같은 이미지입니다.
+- **B.** Yes; Hydra unifies all shading / 그렇다, Hydra가 셰이딩을 통일
+  - [오답 · 함정: 통일 오해] Hydra는 연결 구조일 뿐입니다. 정답의 근거: 호환성 ≠ 같은 이미지입니다.
+- **C.** Yes, if both use the same GPU / 같은 GPU를 쓰면 그렇다
+  - [오답 · 함정: 하드웨어] GPU가 같아도 해석은 다를 수 있습니다. 정답의 근거: 호환성 ≠ 같은 이미지입니다.
+- **D.** No; interpretation can differ / 아니다, 해석이 다를 수 있다 ✅
+  - [정답] Hydra 덕분에 여러 렌더러가 같은 데이터를 받을 수 있지만, 렌더러마다 재질 해석, 조명 계산 방식이 다를 수 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 호환성 ≠ 같은 이미지입니다.  
+  
+왜 그런가요?  
+Hydra 덕분에 여러 렌더러가 같은 데이터를 받을 수 있지만, '아키텍처 호환성 = 동일한 이미지'는 아닙니다. 렌더러마다 재질 해석, 조명 계산 방식이 다를 수 있습니다.  
+  
+기억 팁: 같은 악보, 다른 연주.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 4단계 'Hydra 호환 ≠ 같은 이미지'
+
+</details>
+
+### Q-D4-117 · 4.3 · Beginner · 이해 · doc-verified
+
+In the same-recipe-different-kitchen analogy, what must be matched to compare two dishes fairly?
+
+> 같은 레시피, 다른 주방 비유에서 두 요리를 공정하게 비교하려면 무엇을 맞춰야 합니까?
+
+- **A.** The price of food / 음식 가격
+  - [오답 · 함정: 무관] 비유의 요점이 아닙니다. 정답의 근거: 데이터가 같아도 조건을 맞춰야 비교됩니다.
+- **B.** Only the recipe text / 레시피 글자만
+  - [오답 · 함정: 데이터만] 레시피(데이터)가 같아도 결과가 다릅니다. 정답의 근거: 데이터가 같아도 조건을 맞춰야 비교됩니다.
+- **C.** The chefs' names / 요리사 이름
+  - [오답 · 함정: 무관] 비유의 요점이 아닙니다. 정답의 근거: 데이터가 같아도 조건을 맞춰야 비교됩니다.
+- **D.** The kitchen conditions / 주방 조건 ✅
+  - [정답] 오븐 종류, 온도, 조리 시간, 접시 조명이 다르면 요리가 달라 보이므로 주방 조건을 맞춰야 합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 데이터가 같아도 조건을 맞춰야 비교됩니다.  
+  
+왜 그런가요?  
+같은 레시피라도 오븐 종류, 온도, 조리 시간, 접시 조명이 다르면 사진 속 요리가 달라 보입니다. 두 요리를 공정하게 비교하려면 주방 조건을 맞춰야 합니다.  
+  
+기억 팁: 오븐·온도·조명을 맞춘다.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 쉬운 비유: 같은 요리법, 다른 주방
+
+</details>
+
+### Q-D4-118 · 4.3 · Beginner · 기억 · doc-verified
+
+What is the 'rendering contract' in this lesson?
+
+> 이 레슨에서 '렌더링 계약'은 무엇입니까?
+
+- **A.** Agreed conditions for comparison / 비교를 위한 합의 조건 ✅
+  - [정답] 이미지를 비교 가능하게 만드는 합의된 조건 전체를 렌더링 계약이라고 부를 수 있습니다.
+- **B.** A legal license for a renderer / 렌더러의 법적 라이선스
+  - [오답 · 함정: 법률] 법적 계약이 아닙니다. 정답의 근거: 렌더링 계약 = 비교 가능성을 위한 합의 조건입니다.
+- **C.** A price quote for render farm time / 렌더 팜 시간 견적서
+  - [오답 · 함정: 비용] 비용 계약이 아닙니다. 정답의 근거: 렌더링 계약 = 비교 가능성을 위한 합의 조건입니다.
+- **D.** A rule that only Storm may be used / Storm만 쓰라는 규칙
+  - [오답 · 함정: 도구 고정] 특정 렌더러 강제가 아닙니다. 정답의 근거: 렌더링 계약 = 비교 가능성을 위한 합의 조건입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 렌더링 계약 = 비교 가능성을 위한 합의 조건입니다.  
+  
+왜 그런가요?  
+리뷰용 카메라·조명·배리언트 선택을 별도의 리뷰 레이어로 만들고, 렌더러 설정을 문서화해 함께 공유하면 재현성이 높아집니다. 이렇게 이미지를 비교 가능하게 만드는 합의된 조건 전체를 렌더링 계약이라고 부를 수 있습니다.  
+  
+기억 팁: 조건 합의서.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 5단계 '렌더링 계약 만들기'
+
+</details>
+
+### Q-D4-119 · 4.3 · Beginner · 기억 · doc-verified
+
+A memo asks for a 'comparable review' between two studios. What does that require?
+
+> 메모가 두 스튜디오 간 'comparable review'를 요청합니다. 무엇이 필요합니까?
+
+- **A.** Matched-condition images / 같은 조건의 이미지 ✅
+  - [정답] comparable review는 비교 가능한 리뷰이며, 렌더러·설정·색 관리·카메라·조명·씬 상태를 맞춰야 합니다.
+- **B.** The two cheapest renderers / 가장 싼 렌더러 두 개
+  - [오답 · 함정: 비용] 비용은 비교 가능성과 무관합니다. 정답의 근거: 비교 가능한 리뷰 = 조건을 맞춘 리뷰입니다.
+- **C.** Images at any resolution / 아무 해상도의 이미지
+  - [오답 · 함정: 조건 무시] 해상도도 맞춰야 할 설정입니다. 정답의 근거: 비교 가능한 리뷰 = 조건을 맞춘 리뷰입니다.
+- **D.** One studio's opinion only / 한 스튜디오 판단만
+  - [오답 · 함정: 일방] 조건을 맞춘 이미지 비교가 필요합니다. 정답의 근거: 비교 가능한 리뷰 = 조건을 맞춘 리뷰입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 비교 가능한 리뷰 = 조건을 맞춘 리뷰입니다.  
+  
+왜 그런가요?  
+comparable review는 비교 가능한 리뷰입니다. 같은 USD 파일이라도 렌더러, 설정, 색 관리, 카메라, 조명, 씬 상태가 다르면 이미지가 다릅니다.  
+  
+기억 팁: 같은 조건이라야 비교.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 시험 영어, 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-120 · 4.3 · Intermediate · 분석 · doc-verified
+
+Renderer, settings, and camera all match, yet one reviewer sees the robot arm raised and the other sees it lowered. What is the likely cause?
+
+> 렌더러·설정·카메라가 모두 같은데 한 리뷰어는 로봇팔이 올라가 있고 다른 리뷰어는 내려가 있습니다. 가능성이 큰 원인은 무엇입니까?
+
+- **A.** Different color spaces / 서로 다른 색 공간
+  - [오답 · 함정: 색 관리] 색 공간은 자세를 바꾸지 않습니다. 정답의 근거: 자세 차이는 타임코드부터 확인합니다.
+- **B.** Different timecodes / 서로 다른 타임코드 ✅
+  - [정답] 두 리뷰어가 서로 다른 타임코드를 보고 있으면 로봇팔이 한쪽은 올라가 있고 한쪽은 내려가 있습니다.
+- **C.** Different sample counts / 서로 다른 샘플 수
+  - [오답 · 함정: 렌더러 설정] 샘플 수는 노이즈와 관련됩니다. 정답의 근거: 자세 차이는 타임코드부터 확인합니다.
+- **D.** Different file formats / 서로 다른 파일 포맷
+  - [오답 · 함정: 포맷] 같은 파일을 열었습니다. 정답의 근거: 자세 차이는 타임코드부터 확인합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 자세 차이는 타임코드부터 확인합니다.  
+  
+왜 그런가요?  
+씬 상태(배리언트 선택, 페이로드 로드 여부, 타임코드, 세션 레이어 오버라이드)도 맞춰야 합니다. 예를 들어 두 리뷰어가 서로 다른 타임코드를 보고 있으면 로봇팔이 한쪽은 올라가 있고 한쪽은 내려가 있습니다.  
+  
+기억 팁: 같은 순간을 보고 있나.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 3단계 '씬 상태'
+
+</details>
+
+### Q-D4-121 · 4.3 · Intermediate · 적용 · doc-verified
+
+A client and the studio keep disagreeing about the look of a cell. What does the lesson recommend sharing?
+
+> 고객과 스튜디오가 셀 모습을 두고 계속 판단이 엇갈립니다. 레슨은 무엇을 공유하라고 권합니까?
+
+- **A.** A flattened copy of the cell only / 셀의 평탄화 사본만
+  - [오답 · 함정: 평탄화] 조건이 공유되지 않습니다. 정답의 근거: 리뷰 레이어 + 렌더러 설정 문서를 공유합니다.
+- **B.** Screenshots without any settings / 설정 없는 스크린샷
+  - [오답 · 함정: 결과만] 조건 없이 결과만 주면 재현할 수 없습니다. 정답의 근거: 리뷰 레이어 + 렌더러 설정 문서를 공유합니다.
+- **C.** A review layer plus renderer notes / 리뷰 레이어·설정 문서 ✅
+  - [정답] 리뷰용 카메라·조명·배리언트 선택을 별도의 리뷰 레이어로 만들고, 렌더러 설정을 문서화해 함께 공유하면 재현성이 높아집니다.
+- **D.** A promise to use better monitors / 더 좋은 모니터 약속
+  - [오답 · 함정: 장비] 조건 합의가 아닙니다. 정답의 근거: 리뷰 레이어 + 렌더러 설정 문서를 공유합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 리뷰 레이어 + 렌더러 설정 문서를 공유합니다.  
+  
+왜 그런가요?  
+리뷰용 카메라·조명·배리언트 선택을 리뷰 레이어로 묶고 렌더러 설정을 문서화해 공유합니다. 리뷰용 카메라·조명·배리언트 선택을 별도의 리뷰 레이어로 만들고, 렌더러 설정을 문서화해 함께 공유하면 재현성이 높아집니다.  
+  
+기억 팁: 조건을 파일로 묶어 보낸다.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 5단계 '렌더링 계약 만들기', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-122 · 4.3 · Intermediate · 분석 · doc-verified
+
+One reviewer sees the gripper's 'damaged' look; another sees 'clean'. Same renderer, camera, and frame. Which mismatch should be checked?
+
+> 한 리뷰어는 그리퍼의 'damaged' 모습을, 다른 리뷰어는 'clean'을 봅니다. 렌더러·카메라·프레임은 같습니다. 어떤 불일치를 확인해야 합니까?
+
+- **A.** Display transform / 디스플레이 변환
+  - [오답 · 함정: 색 관리] 색 변환은 모습 종류를 바꾸지 않습니다. 정답의 근거: 모습 종류 차이는 배리언트 선택을 봅니다.
+- **B.** Variant selection / 배리언트 선택 ✅
+  - [정답] 씬 상태에는 배리언트 선택이 포함되며, 배리언트 선택/페이로드 로드 상태를 맞추지 않는 것은 흔한 실수입니다.
+- **C.** Sample count / 렌더 샘플 수
+  - [오답 · 함정: 렌더러 설정] 샘플 수는 다른 배리언트를 만들지 않습니다. 정답의 근거: 모습 종류 차이는 배리언트 선택을 봅니다.
+- **D.** Focal length / 카메라 초점 거리
+  - [오답 · 함정: 카메라] 카메라는 같다고 했습니다. 정답의 근거: 모습 종류 차이는 배리언트 선택을 봅니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 모습 종류 차이는 배리언트 선택을 봅니다.  
+  
+왜 그런가요?  
+씬 상태(배리언트 선택, 페이로드 로드 여부, 타임코드, 세션 레이어 오버라이드)도 맞춰야 합니다.  
+  
+기억 팁: 어느 옷을 입혔나.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 3단계 '씬 상태'
+
+</details>
+
+### Q-D4-123 · 4.3 · Intermediate · 적용 · doc-verified
+
+A shot looks washed out on one machine and saturated on another, with identical renderer settings. Which contract item is likely mismatched?
+
+> 렌더러 설정이 같은데 한 장비에서는 색이 바래 보이고 다른 장비에서는 진하게 보입니다. 어떤 계약 항목이 어긋났을 가능성이 큽니까?
+
+- **A.** Color management / 색 관리 ✅
+  - [정답] 컬러 매니지먼트(색 공간, 디스플레이 변환)가 다르면 같은 렌더도 다르게 보입니다.
+- **B.** Payload load state / 페이로드 로드 상태
+  - [오답 · 함정: 씬 상태] 로드 상태는 색감을 바꾸지 않습니다. 정답의 근거: 색감 차이는 색 관리부터 봅니다.
+- **C.** Variant selections / 배리언트 선택 상태
+  - [오답 · 함정: 씬 상태] 증상이 색감 차이입니다. 정답의 근거: 색감 차이는 색 관리부터 봅니다.
+- **D.** Camera prim choice / 카메라 프림 선택
+  - [오답 · 함정: 카메라] 카메라는 구도를 바꿉니다. 정답의 근거: 색감 차이는 색 관리부터 봅니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 색감 차이는 색 관리부터 봅니다.  
+  
+왜 그런가요?  
+컬러 매니지먼트(색 공간, 디스플레이 변환)를 맞춥니다. color management는 색 공간과 디스플레이 변환 관리입니다.  
+  
+기억 팁: 모니터 보정이 같은가.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 2단계 '색 관리, 카메라, 조명', 시험 영어
+
+</details>
+
+### Q-D4-124 · 4.3 · Intermediate · 분석 · doc-verified
+
+A lead says 'Both studios use Hydra, so our images will match automatically'. What is the error?
+
+> 리드가 '두 스튜디오 모두 Hydra를 쓰니 이미지가 자동으로 같을 것'이라고 합니다. 오류는 무엇입니까?
+
+- **A.** Images match only on Mondays / 이미지는 월요일에만 같다
+  - [오답 · 함정: 무관] 근거 없는 주장입니다. 정답의 근거: 호환성과 동일 이미지를 구분합니다.
+- **B.** Hydra works only in one studio / Hydra는 한 스튜디오에서만 동작
+  - [오답 · 함정: 제약 오해] 그런 제약은 없습니다. 정답의 근거: 호환성과 동일 이미지를 구분합니다.
+- **C.** Hydra edits files to match / Hydra가 파일을 고쳐 맞춘다
+  - [오답 · 함정: 쓰기 오해] Hydra는 데이터를 수정하지 않습니다. 정답의 근거: 호환성과 동일 이미지를 구분합니다.
+- **D.** Compatibility ≠ identical images / 호환성 ≠ 같은 이미지 ✅
+  - [정답] Hydra로 여러 렌더러가 같은 데이터를 받을 수 있지만, 아키텍처 호환성이 같은 이미지를 뜻하지는 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 호환성과 동일 이미지를 구분합니다.  
+  
+왜 그런가요?  
+Hydra로 여러 렌더러가 같은 데이터를 받을 수 있지만, 아키텍처 호환성이 같은 이미지를 뜻하지는 않습니다. 렌더러마다 재질 해석, 조명 계산 방식이 다를 수 있습니다.  
+  
+기억 팁: 같은 통로, 다른 해석.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 4단계 'Hydra 호환 ≠ 같은 이미지', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D4-125 · 4.3 · Intermediate · 적용 · doc-verified
+
+One reviewer's machine never loaded the conveyor payload, so the conveyor is missing in their render. Which part of the contract covers this?
+
+> 한 리뷰어 장비에서는 컨베이어 페이로드를 로드하지 않아 렌더에서 컨베이어가 빠졌습니다. 계약의 어느 부분이 이를 다룹니까?
+
+- **A.** Renderer settings / 렌더러 설정
+  - [오답 · 함정: 렌더러] 로드 여부는 렌더러 설정이 아닙니다. 정답의 근거: 페이로드 로드 여부 = 씬 상태입니다.
+- **B.** Color management / 색 관리 항목
+  - [오답 · 함정: 색 관리] 색 관리는 물체 존재를 바꾸지 않습니다. 정답의 근거: 페이로드 로드 여부 = 씬 상태입니다.
+- **C.** Scene state / 씬 상태 ✅
+  - [정답] 씬 상태에는 페이로드 로드 여부가 포함됩니다. 배리언트 선택/페이로드 로드 상태를 맞추지 않는 것은 흔한 실수입니다.
+- **D.** Camera and lights / 카메라와 조명
+  - [오답 · 함정: 카메라·조명] 물체 누락 원인이 아닙니다. 정답의 근거: 페이로드 로드 여부 = 씬 상태입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 페이로드 로드 여부 = 씬 상태입니다.  
+  
+왜 그런가요?  
+씬 상태(배리언트 선택, 페이로드 로드 여부, 타임코드, 세션 레이어 오버라이드)도 맞춰야 합니다.  
+  
+기억 팁: 불 꺼진 방은 안 보인다.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 3단계 '씬 상태'
+
+</details>
+
+### Q-D4-126 · 4.3 · Intermediate · 분석 · doc-verified
+
+A reviewer has a local session-layer override that hides a guard rail. Another reviewer doesn't. Which item explains the image difference?
+
+> 한 리뷰어에게는 안전 난간을 숨기는 로컬 세션 레이어 오버라이드가 있고 다른 리뷰어에게는 없습니다. 이미지 차이를 설명하는 항목은 무엇입니까?
+
+- **A.** Sample count / 렌더 샘플 수
+  - [오답 · 함정: 렌더러 설정] 샘플 수는 물체를 숨기지 않습니다. 정답의 근거: 세션 오버라이드도 씬 상태입니다.
+- **B.** Renderer version mismatch / 렌더러 버전 불일치 문제
+  - [오답 · 함정: 렌더러] 숨김은 렌더러 버전 문제가 아닙니다. 정답의 근거: 세션 오버라이드도 씬 상태입니다.
+- **C.** Display transform / 디스플레이 변환
+  - [오답 · 함정: 색 관리] 색 변환은 물체를 숨기지 않습니다. 정답의 근거: 세션 오버라이드도 씬 상태입니다.
+- **D.** Session-layer overrides / 세션 레이어 오버라이드 ✅
+  - [정답] 씬 상태에는 세션 레이어 오버라이드가 포함되므로 리뷰어마다 다르면 이미지가 달라집니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 세션 오버라이드도 씬 상태입니다.  
+  
+왜 그런가요?  
+씬 상태(배리언트 선택, 페이로드 로드 여부, 타임코드, 세션 레이어 오버라이드)도 맞춰야 합니다.  
+  
+기억 팁: 개인 메모가 화면을 바꾼다.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 3단계 '씬 상태'
+
+</details>
+
+### Q-D4-127 · 4.3 · Intermediate · 적용 · doc-verified
+
+Two vendors compare renders, but one uses the shot camera and the other a free viewport camera with a different focal length. Which contract item fixes this?
+
+> 두 벤더가 렌더를 비교하는데 한쪽은 샷 카메라를, 다른 쪽은 초점 거리가 다른 자유 뷰포트 카메라를 씁니다. 어떤 계약 항목이 이를 바로잡습니까?
+
+- **A.** Payload state / 페이로드 상태
+  - [오답 · 함정: 씬 상태] 카메라 차이가 원인입니다. 정답의 근거: 같은 카메라 프림과 초점 거리를 씁니다.
+- **B.** Camera choice / 카메라 지정 ✅
+  - [정답] 카메라(어떤 카메라 프림, 초점 거리)와 조명(어떤 조명 레이어 사용)도 맞춥니다.
+- **C.** Color space / 색 공간 설정
+  - [오답 · 함정: 색 관리] 구도 차이는 색과 무관합니다. 정답의 근거: 같은 카메라 프림과 초점 거리를 씁니다.
+- **D.** Sample count / 샘플 수 설정
+  - [오답 · 함정: 렌더러 설정] 구도 차이는 샘플과 무관합니다. 정답의 근거: 같은 카메라 프림과 초점 거리를 씁니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 같은 카메라 프림과 초점 거리를 씁니다.  
+  
+왜 그런가요?  
+카메라(어떤 카메라 프림, 초점 거리)와 조명(어떤 조명 레이어 사용)도 맞춥니다.  
+  
+기억 팁: 같은 눈으로 본다.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 2단계 '색 관리, 카메라, 조명'
+
+</details>
+
+### Q-D4-128 · 4.3 · Intermediate · 분석 · doc-verified
+
+Studio A uses Storm and Studio B uses a path tracer; both claim the other's materials are 'wrong'. What does the lesson suggest first?
+
+> A 스튜디오는 Storm, B 스튜디오는 패스 트레이서를 쓰며 서로 상대 재질이 '틀렸다'고 합니다. 레슨은 먼저 무엇을 제안합니까?
+
+- **A.** Agree on delegate and version / 델리게이트와 버전을 합의 ✅
+  - [정답] 렌더 델리게이트와 버전(Storm vs 패스 트레이서)을 맞춥니다. 렌더러마다 재질 해석이 다를 수 있습니다.
+- **B.** Rewrite all materials at once / 모든 재질을 즉시 다시 작성
+  - [오답 · 함정: 성급함] 조건을 맞추기 전에는 원인을 알 수 없습니다. 정답의 근거: 먼저 렌더러 조건을 맞춥니다.
+- **C.** Declare Storm always correct / Storm이 항상 옳다고 선언
+  - [오답 · 함정: 권위] 어느 쪽이 옳다는 문제가 아닙니다. 정답의 근거: 먼저 렌더러 조건을 맞춥니다.
+- **D.** Stop reviewing together / 공동 리뷰를 중단
+  - [오답 · 함정: 회피] 조건을 맞추면 비교할 수 있습니다. 정답의 근거: 먼저 렌더러 조건을 맞춥니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 먼저 렌더러 조건을 맞춥니다.  
+  
+왜 그런가요?  
+렌더 델리게이트와 버전(Storm vs 패스 트레이서)을 맞춥니다. 렌더러 설정(샘플 수, 해상도 등)도 맞춥니다. 렌더러마다 재질 해석, 조명 계산 방식이 다를 수 있습니다.  
+  
+기억 팁: 같은 오븐부터.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 1단계 '렌더러와 렌더러 설정', 4단계 'Hydra 호환 ≠ 같은 이미지'
+
+</details>
+
+### Q-D4-129 · 4.3 · Advanced · 분석 · 심화 · code-verified
+
+Two reviewers query the same animated arm at the frames they happen to be viewing. What does this code print?
+
+> 두 리뷰어가 각자 보고 있는 프레임에서 같은 애니메이션 팔을 조회합니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+review = Usd.Stage.CreateInMemory()
+lift = review.DefinePrim("/Cell/Arm").CreateAttribute("lift", Sdf.ValueTypeNames.Double)
+lift.Set(0.0, 1); lift.Set(90.0, 48)
+reviewer_a_frame, reviewer_b_frame = 1, 48
+print(lift.Get(reviewer_a_frame), lift.Get(reviewer_b_frame))
+```
+
+- **A.** 0.0 0.0
+  - [오답 · 함정: 첫 값 착각] 타임코드 48에서는 90이 나옵니다. 정답의 근거: 타임코드가 다르면 자세가 다릅니다.
+- **B.** 90.0 90.0
+  - [오답 · 함정: 최종값 착각] 타임코드 1에서는 첫 샘플 값이 나옵니다. 정답의 근거: 타임코드가 다르면 자세가 다릅니다.
+- **C.** 0.0 90.0 ✅
+  - [정답] 같은 파일이라도 타임코드 1과 48에서는 팔 각도가 0과 90으로 다릅니다. 씬 상태의 타임코드를 맞춰야 비교할 수 있습니다.
+- **D.** 45.0 45.0
+  - [오답 · 함정: 평균 착각] 각 리뷰어는 자기 프레임의 값을 봅니다. 정답의 근거: 타임코드가 다르면 자세가 다릅니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 타임코드가 다르면 자세가 다릅니다.  
+  
+왜 그런가요?  
+두 리뷰어가 서로 다른 타임코드를 보고 있으면 로봇팔이 한쪽은 올라가 있고 한쪽은 내려가 있습니다.  
+  
+기억 팁: 같은 영상, 다른 장면.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 3단계 '씬 상태'
+
+</details>
+
+### Q-D4-130 · 4.3 · Advanced · 분석 · 심화 · code-verified
+
+A reviewer switches a finish variant in their session layer only. What does this code print?
+
+> 리뷰어가 자기 세션 레이어에서만 마감 배리언트를 바꿉니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+look = Usd.Stage.CreateInMemory()
+arm = look.DefinePrim("/Cell/Arm")
+finish = arm.GetVariantSets().AddVariantSet("finish")
+for name, rough in [("matte", 0.9), ("gloss", 0.1)]:
+    finish.AddVariant(name); finish.SetVariantSelection(name)
+    with finish.GetVariantEditContext():
+        arm.CreateAttribute("rough", Sdf.ValueTypeNames.Double).Set(rough)
+finish.SetVariantSelection("matte")
+look.SetEditTarget(look.GetSessionLayer())
+arm.GetVariantSets().GetVariantSet("finish").SetVariantSelection("gloss")
+print(arm.GetAttribute("rough").Get(), look.GetRootLayer().GetPrimAtPath("/Cell/Arm").variantSelections["finish"])
+```
+
+- **A.** 0.1 gloss
+  - [오답 · 함정: 루트 변경 착각] 세션 레이어에서 바꾼 선택은 루트 레이어를 바꾸지 않습니다.
+- **B.** 0.9 matte
+  - [오답 · 함정: 세션 무시] 세션 레이어의 선택이 이 스테이지에서 더 강합니다.
+- **C.** 0.1 matte ✅
+  - [정답] 세션 레이어의 gloss 선택이 이 리뷰어 화면에서 이겨 거칠기 0.1이 보이지만, 공유 루트 레이어에는 matte가 그대로 남습니다. 리뷰어마다 씬 상태가 달라질 수 있습니다.
+- **D.** 0.9 gloss
+  - [오답 · 함정: 둘 다 반대] 보이는 값과 저장된 선택이 모두 틀렸습니다. 정답의 근거: 세션 오버라이드는 그 리뷰어 화면만 바꿉니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 세션 오버라이드는 그 리뷰어 화면만 바꿉니다.  
+  
+왜 그런가요?  
+씬 상태(배리언트 선택, 페이로드 로드 여부, 타임코드, 세션 레이어 오버라이드)도 맞춰야 합니다.  
+  
+기억 팁: 내 화면만 바뀐 옷.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 3단계 '씬 상태'
+
+</details>
+
+### Q-D4-131 · 4.3 · Advanced · 분석 · doc-verified
+
+A review package contains: the USD file and a screenshot. Which additions turn it into a rendering contract?
+
+> 리뷰 패키지에 USD 파일과 스크린샷만 있습니다. 렌더링 계약이 되려면 무엇을 더해야 합니까?
+
+- **A.** The reviewer's GPU model name / 리뷰어 GPU 모델명
+  - [오답 · 함정: 하드웨어] GPU 정보만으로는 계약이 되지 않습니다. 정답의 근거: 조건을 리뷰 레이어와 문서로 묶습니다.
+- **B.** A higher-resolution screenshot / 더 고해상도 스크린샷
+  - [오답 · 함정: 결과만] 결과만으로는 조건을 재현할 수 없습니다. 정답의 근거: 조건을 리뷰 레이어와 문서로 묶습니다.
+- **C.** A flattened copy of the file / 파일의 평탄화 사본
+  - [오답 · 함정: 평탄화] 평탄화는 조건 공유가 아닙니다. 정답의 근거: 조건을 리뷰 레이어와 문서로 묶습니다.
+- **D.** Review layer + settings notes / 리뷰 레이어·설정 문서 ✅
+  - [정답] 리뷰용 카메라·조명·배리언트 선택을 리뷰 레이어로 묶고, 렌더러 설정과 색 관리 조건을 문서화해 함께 공유해야 비교 가능한 이미지가 됩니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 조건을 리뷰 레이어와 문서로 묶습니다.  
+  
+왜 그런가요?  
+리뷰용 카메라·조명·배리언트 선택을 별도의 리뷰 레이어로 만들고, 렌더러 설정을 문서화해 함께 공유하면 재현성이 높아집니다. 이렇게 이미지를 비교 가능하게 만드는 합의된 조건 전체를 렌더링 계약이라고 부를 수 있습니다.  
+  
+기억 팁: 레시피 + 주방 조건표.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 5단계 '렌더링 계약 만들기'
+
+</details>
+
+### Q-D4-132 · 4.3 · Advanced · 분석 · doc-verified
+
+Two images differ. Facts: same delegate and version; same samples; same color space; different camera prims; one has a payload unloaded. Which items must be aligned?
+
+> 두 이미지가 다릅니다. 사실: 델리게이트·버전 같음, 샘플 수 같음, 색 공간 같음, 카메라 프림 다름, 한쪽은 페이로드 언로드. 무엇을 맞춰야 합니까?
+
+- **A.** Renderer and its version / 렌더러와 그 버전
+  - [오답 · 함정: 이미 같음] 델리게이트와 버전은 이미 같습니다. 정답의 근거: 다른 항목만 골라 맞춥니다.
+- **B.** Camera and payload load state / 카메라·로드 상태 ✅
+  - [정답] 렌더러·설정·색 관리는 이미 같으므로 남은 차이인 카메라와 씬 상태(페이로드 로드 여부)를 맞춥니다.
+- **C.** Color space and samples / 색 공간과 샘플 수
+  - [오답 · 함정: 이미 같음] 둘 다 이미 같습니다. 정답의 근거: 다른 항목만 골라 맞춥니다.
+- **D.** Nothing; differences are random / 없음, 차이는 무작위
+  - [오답 · 함정: 포기] 원인이 되는 차이가 분명히 있습니다. 정답의 근거: 다른 항목만 골라 맞춥니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 다른 항목만 골라 맞춥니다.  
+  
+왜 그런가요?  
+카메라(어떤 카메라 프림, 초점 거리)와 조명(어떤 조명 레이어 사용)도 맞춥니다. 씬 상태(배리언트 선택, 페이로드 로드 여부, 타임코드, 세션 레이어 오버라이드)도 맞춰야 합니다.  
+  
+기억 팁: 같은 건 두고 다른 것만.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 2단계 '색 관리, 카메라, 조명', 3단계 '씬 상태'
+
+</details>
 
