@@ -1,4 +1,4 @@
-# 연습 문제 추가분 미리보기 (53문항)
+# 연습 문제 추가분 미리보기 (77문항)
 
 > 자동 생성 문서입니다(`build_practice_extra.py`). 직접 수정하지 마세요.
 
@@ -1591,7 +1591,695 @@ An artist's color opinion sits inside the 'damaged' variant of the robot, but th
 
 </details>
 
-## D3 (0문항)
+## D3 (24문항)
+
+### Q-D3-049 · 3.1 · Beginner · 이해 · doc-verified
+
+A studio is about to design the layer stack for a new robot-cell pipeline. What should be settled before any layers are drawn?
+
+> 한 스튜디오가 새 로봇 셀 파이프라인의 레이어 스택을 설계하려 합니다. 레이어를 그리기 전에 무엇을 먼저 정해야 합니까?
+
+- **A.** Which renderer the final review will use / 최종 리뷰에서 쓸 렌더러 종류
+  - [오답 · 함정: 렌더러부터] 렌더러는 시각화 단계의 선택입니다. 레이어를 나누는 기준은 팀별 책임입니다.
+- **B.** How many sublayers the final shot will have / 최종 샷에 들어갈 서브레이어 개수
+  - [오답 · 함정: 개수부터] 레이어 개수는 책임을 정한 뒤에 따라오는 결과입니다. 숫자부터 정하면 누가 무엇을 쓰는지 불분명해집니다.
+- **C.** Which file format each team prefers to save / 팀마다 선호하는 저장 포맷
+  - [오답 · 함정: 포맷부터] 포맷은 강도나 책임과 관계가 없습니다. 워크스트림 설계의 출발점이 아닙니다.
+- **D.** Which team writes which paths and properties / 팀별 담당 경로·프로퍼티 ✅
+  - [정답] 레이어 구조보다 각 팀이 무엇을 책임지는지가 먼저입니다. 어떤 팀이 어떤 프림 경로와 프로퍼티를 작성하는지 답이 있어야 레이어를 나눌 수 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 레이어보다 팀별 책임(경로·프로퍼티)을 먼저 정합니다.  
+  
+왜 그런가요?  
+워크스트림은 한 팀이나 역할이 책임지는 작업 흐름입니다. 어떤 팀이 어떤 프림 경로와 프로퍼티를 작성하는지, 무엇을 입력으로 받고 무엇을 퍼블리시하는지 정해야 레이어를 나눌 수 있습니다.  
+  
+기억 팁: 책임 먼저, 레이어는 나중.  
+  
+다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 2단계 '책임 정의'
+
+</details>
+
+### Q-D3-050 · 3.1 · Intermediate · 적용 · doc-verified
+
+The physics-setup team and the sensor team both need to write values on /Cell/Robot_01. What is the recommended structure?
+
+> 물리 설정 팀과 센서 팀이 모두 /Cell/Robot_01에 값을 써야 합니다. 권장되는 구조는 무엇입니까?
+
+- **A.** Both teams editing one shared file / 두 팀이 공유 파일 하나를 함께 편집
+  - [오답 · 함정: 한 파일 공유] 한 파일을 함께 고치면 서로의 작업을 덮어쓰기 쉽습니다. 레이어를 나누는 이유가 사라집니다.
+- **B.** A sublayer each, namespaced properties / 팀별 서브레이어와 네임스페이스 ✅
+  - [정답] 같은 프림이라도 팀마다 서브레이어를 하나씩 두고, physics:나 sensor: 같은 네임스페이스로 누가 어떤 프로퍼티를 쓰는지 미리 합의합니다.
+- **C.** A private copy of the asset per team / 팀마다 에셋의 개인 사본
+  - [오답 · 함정: 사본 분리] 사본을 따로 만들면 두 결과가 하나로 합쳐지지 않습니다. 같은 프림에 오피니언을 겹치는 구조가 아닙니다.
+- **D.** Taking turns, one team per week / 일주일씩 번갈아 한 팀만 작업
+  - [오답 · 함정: 순번제] 순번제는 병렬 작업을 막을 뿐입니다. 레이어 분리로 두 팀이 동시에 작업할 수 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 팀별 서브레이어 + 네임스페이스 합의입니다.  
+  
+왜 그런가요?  
+두 팀이 같은 프림을 써야 할 때도 원칙은 같습니다. 팀마다 서브레이어를 하나씩 두고, 프로퍼티 이름 앞에 네임스페이스(예: physics:..., sensor:...)를 붙여 미리 합의합니다. 사본이나 공유 파일은 해결책이 아닙니다.  
+  
+기억 팁: 같은 프림도 팀별 레이어 + 이름 앞머리 구분.  
+  
+다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 4단계 '같은 프림을 두 팀이 함께 쓸 때'
+
+</details>
+
+### Q-D3-051 · 3.1 · Advanced · 분석 · doc-verified
+
+After three months, a shot stacks 41 sublayers named fix_001 to fix_041, one added per change request. Nobody can say who owns what. What is the root problem?
+
+> 석 달이 지나자 한 샷에 fix_001부터 fix_041까지 서브레이어 41개가 쌓였습니다. 변경 요청마다 하나씩 추가한 것입니다. 누가 무엇을 책임지는지 아무도 모릅니다. 근본 문제는 무엇입니까?
+
+- **A.** The newest fix should be listed last / 가장 최근 수정을 마지막에 두어야 했다
+  - [오답 · 함정: 순서 문제] 순서를 바꿔도 41개의 레이어가 남습니다. 문제는 레이어를 이력 기록에 쓴 것입니다.
+- **B.** The layers should have been .usdc files / 레이어를 .usdc로 저장했어야 했다
+  - [오답 · 함정: 포맷 문제] 포맷을 바꿔도 레이어 수와 책임 문제는 그대로입니다. 구조 설계의 문제입니다.
+- **C.** Version history mistaken for workstreams / 버전 이력을 워크스트림으로 착각 ✅
+  - [정답] 수정마다 레이어를 추가하는 것은 워크스트림 구조와 버전 이력을 혼동한 것입니다. 레이어는 워크스트림마다 하나, 이력은 Git이나 에셋 관리 시스템으로 다룹니다.
+- **D.** Each fix needs its own payload instead / 수정마다 페이로드로 바꿔야 했다
+  - [오답 · 함정: 아크 문제] 페이로드는 로딩 제어 수단입니다. 변경 이력을 관리하는 도구가 아닙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 이력은 버전 관리 도구로, 레이어는 워크스트림마다 하나.  
+  
+왜 그런가요?  
+흔한 실수는 수정할 때마다 서브레이어를 하나씩 추가하는 것입니다. 이것은 워크스트림 구조와 버전 이력을 혼동한 것으로, 레이어가 수십 개로 늘어나 책임이 흐려집니다. 이력은 Git이나 에셋 관리 시스템으로 다룹니다.  
+  
+기억 팁: 레이어 = 팀, 이력 = 버전 관리.  
+  
+다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 5단계 '흔한 실수: 수정마다 레이어 추가'
+
+</details>
+
+### Q-D3-052 · 3.2 · Beginner · 이해 · doc-verified
+
+On a workflow diagram for a robot cell, which of these is a consumer?
+
+> 로봇 셀 워크플로 다이어그램에서 다음 중 소비자(Consumer)는 무엇입니까?
+
+- **A.** The simulator reading the cell / 셀 파일을 읽는 시뮬레이터 ✅
+  - [정답] 소비자는 시뮬레이터, 리뷰 툴, 고객사처럼 산출물을 받아 쓰는 쪽입니다. 퍼블리시된 셀을 읽는 시뮬레이터가 소비자입니다.
+- **B.** The CAD team exporting the robot / 로봇을 내보내는 CAD 팀
+  - [오답 · 함정: 생산자 = 소비자] CAD 팀은 산출물을 만드는 생산자입니다. 다이어그램에서 화살표가 시작되는 쪽입니다.
+- **C.** The cell_layout.usda file itself / cell_layout.usda 파일 자체
+  - [오답 · 함정: 산출물 = 소비자] 파일은 생산자와 소비자 사이를 오가는 산출물입니다. 받아 쓰는 주체가 아닙니다.
+- **D.** The usdchecker validation step / usdchecker 검증 단계
+  - [오답 · 함정: 검사 = 소비자] usdchecker는 산출물을 넘기기 전 거치는 검사 단계입니다. 결과물을 소비하는 쪽은 아닙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 산출물을 받아 쓰는 시뮬레이터가 소비자입니다.  
+  
+왜 그런가요?  
+워크플로 다이어그램에는 생산자(CAD 팀, 변환 툴), 산출물(robot_asset.usd, delivery.usdz), 소비자(시뮬레이터, 리뷰 툴, 고객사), 검사(usdchecker, 리뷰 승인)가 들어갑니다.  
+  
+기억 팁: 만드는 쪽 = 생산자, 받는 쪽 = 소비자.  
+  
+다시 볼 곳: 레슨 「워크플로 다이어그램」 1단계 '생산자, 산출물, 소비자'
+
+</details>
+
+### Q-D3-053 · 3.2 · Intermediate · 적용 · doc-verified
+
+A client received a USDZ with textures missing. On the workflow diagram, the packaging step has no owner and no check. What change does the diagram suggest?
+
+> 고객이 받은 USDZ에 텍스처가 빠져 있었습니다. 워크플로 다이어그램을 보니 패키징 단계에 소유자도 검사도 없습니다. 다이어그램이 시사하는 변경은 무엇입니까?
+
+- **A.** Draw one 'USD' box for the whole flow / 전체 흐름을 'USD' 상자 하나로 그린다
+  - [오답 · 함정: 단순화] 상자 하나로는 누가 무엇을 책임지는지 더 안 보입니다. 오히려 나쁜 다이어그램의 예입니다.
+- **B.** Ask the client to find the textures / 고객에게 텍스처를 찾아 달라고 요청
+  - [오답 · 함정: 소비자에게 전가] 빠진 파일은 보내는 쪽의 책임입니다. 고객은 원본 경로에 접근할 수도 없습니다.
+- **C.** Remove the packaging step entirely / 패키징 단계를 아예 없앤다
+  - [오답 · 함정: 단계 삭제] 파이프라인 밖으로 보내려면 묶음 단계가 필요합니다. 없애는 대신 책임과 검사를 붙여야 합니다.
+- **D.** Owner and dependency check at packaging / 패키징에 소유자와 의존성 검사 지정 ✅
+  - [정답] 소유자와 검사가 없는 단계에서 생긴 문제는 아무도 고치지 않습니다. 패키징 단계에 소유자를 정하고 그곳에 의존성 검사를 둡니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 문제 단계에 소유자와 검사를 붙입니다.  
+  
+왜 그런가요?  
+다이어그램에는 누가 산출물을 확정하고 책임지는지(퍼블리시 경계와 소유자)를 표시합니다. 고객이 받은 USDZ에 텍스처가 빠졌다면 패키징 단계에 소유자를 정하고 그곳에 의존성 검사를 둡니다.  
+  
+기억 팁: 주인 없는 단계 = 고장 나도 아무도 안 고친다.  
+  
+다시 볼 곳: 레슨 「워크플로 다이어그램」 3단계 '퍼블리시 경계와 소유자'
+
+</details>
+
+### Q-D3-054 · 3.2 · Intermediate · 분석 · doc-verified
+
+The CAD export step upstream switches its output units next sprint. Following the arrows on the workflow diagram, who should be told first and recheck?
+
+> 상위의 CAD 내보내기 단계가 다음 스프린트에 출력 단위를 바꿉니다. 워크플로 다이어그램의 화살표를 따라갈 때 누구에게 먼저 알리고 다시 검사해야 합니까?
+
+- **A.** Nobody, since units convert by themselves / 아무도 없다. 단위는 자동 변환된다
+  - [오답 · 함정: 자동 변환] USD는 단위를 자동으로 변환해 주지 않습니다. 받는 쪽이 확인하지 않으면 크기가 어긋납니다.
+- **B.** The final client at the very end / 맨 끝의 최종 고객
+  - [오답 · 함정: 끝부터 알림] 최종 고객은 여러 단계를 거친 뒤에야 영향을 받습니다. 중간 단계가 먼저 깨집니다.
+- **C.** The next consumer downstream / 화살표 바로 다음 소비자 ✅
+  - [정답] 상위 단계가 바뀌면 화살표를 따라 바로 다음 소비자가 가장 먼저 영향을 받습니다. 그 소비자에게 먼저 알리고 다시 검사합니다.
+- **D.** Only the team that drew the diagram / 다이어그램을 그린 팀만
+  - [오답 · 함정: 작성자에게만] 다이어그램 작성자는 영향을 받는 쪽이 아닐 수 있습니다. 데이터를 받는 소비자가 확인해야 합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 바로 다음 소비자가 가장 먼저 영향을 받습니다.  
+  
+왜 그런가요?  
+다이어그램의 화살표는 데이터가 누구에게서 누구에게로 이동하는지 보여 줍니다. 상위 단계가 바뀌면 화살표를 따라 바로 다음 소비자가 가장 먼저 영향을 받으므로, 그 소비자에게 먼저 알리고 다시 검사합니다.  
+  
+기억 팁: 바뀌면 화살표 한 칸 아래부터.  
+  
+다시 볼 곳: 레슨 「워크플로 다이어그램」 3단계 '퍼블리시 경계와 소유자'
+
+</details>
+
+### Q-D3-055 · 3.3 · Beginner · 이해 · doc-verified
+
+A gripper asset is named GripperTwoFinger and is placed at /Cell/Robot_03/Gripper. Which description of these two names is correct?
+
+> 그리퍼 에셋의 이름은 GripperTwoFinger이고 /Cell/Robot_03/Gripper에 배치되어 있습니다. 두 이름에 대한 설명으로 옳은 것은 무엇입니까?
+
+- **A.** Identity, then scene placement / 앞은 정체성, 뒤는 씬 배치 ✅
+  - [정답] 에셋 정체성은 이것이 무엇인가(GripperTwoFinger)이고, 씬 배치는 씬 어디에 놓였는가(/Cell/Robot_03/Gripper)입니다.
+- **B.** Both are release identifiers / 둘 다 릴리스 식별자
+  - [오답 · 함정: 이름 = 버전] 릴리스 식별자는 v1.4.0처럼 어떤 버전인지를 나타냅니다. 두 이름 모두 버전 정보가 아닙니다.
+- **C.** Placement, then identity / 앞은 배치, 뒤는 정체성
+  - [오답 · 함정: 순서 뒤바뀜] 경로는 위치를 나타내고 에셋 이름은 무엇인지를 나타냅니다. 둘의 역할이 반대로 적혔습니다.
+- **D.** They must always be the same string / 둘은 항상 같은 문자열이어야 한다
+  - [오답 · 함정: 이름 일치 강제] 정체성과 배치는 다른 정보라 이름이 달라도 됩니다. 같은 에셋이 여러 위치에 놓일 수도 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 에셋 이름은 정체성, 경로는 배치입니다.  
+  
+왜 그런가요?  
+세 가지 이름을 구분합니다. 에셋 정체성(identity)은 이것이 무엇인가, 씬 배치(placement)는 씬 어디에 놓였는가, 릴리스 식별자(release)는 어떤 버전인가이며 버전은 assetInfo나 버전 관리 시스템에 기록합니다.  
+  
+기억 팁: 무엇(정체성) · 어디(배치) · 몇 번째(릴리스).  
+  
+다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 2단계 '세 가지 이름을 구분하기'
+
+</details>
+
+### Q-D3-056 · 3.3 · Intermediate · 적용 · 심화 · code-verified
+
+A converter checks CAD part names before turning them into prim names. What does the code print?
+
+> 변환기가 CAD 부품 이름을 프림 이름으로 바꾸기 전에 검사합니다. 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Sdf
+names = ["Arm-Link 2", "Arm_Link_2", "2nd_Arm"]
+print(*[Sdf.Path.IsValidIdentifier(n) for n in names])
+```
+
+- **A.** True True False
+  - [오답 · 함정: 하이픈 허용] 프림 이름에는 공백과 하이픈을 쓸 수 없습니다. 'Arm-Link 2'는 유효하지 않습니다.
+- **B.** False True False ✅
+  - [정답] 프림 이름은 영문자, 숫자, 밑줄만 쓰고 숫자로 시작하지 않아야 합니다. 공백과 하이픈이 있는 이름과 숫자로 시작하는 이름은 False입니다.
+- **C.** False True True
+  - [오답 · 함정: 숫자 시작 허용] 프림 이름은 숫자로 시작할 수 없습니다. '2nd_Arm'은 유효하지 않습니다.
+- **D.** False False False
+  - [오답 · 함정: 밑줄 불가] 밑줄은 프림 이름에 쓸 수 있습니다. 'Arm_Link_2'는 유효한 이름입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 밑줄 이름만 유효합니다.  
+  
+왜 그런가요?  
+프림 이름은 영문자, 숫자, 밑줄을 사용하고(공백·하이픈 불가) 숫자로 시작하지 않는 것이 규칙입니다. 그래서 CAD 이름 'Arm-Link 2'는 Arm_Link_2처럼 바꿔야 합니다.  
+  
+기억 팁: 영문·숫자·밑줄, 숫자로 시작 금지.  
+  
+다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 4단계 '프림 이름 규칙'
+
+</details>
+
+### Q-D3-057 · 3.3 · Intermediate · 분석 · doc-verified
+
+The asset file robot.usd is renamed to robot_arm.usd on disk, but no prim inside it is renamed. What breaks?
+
+> 디스크에서 에셋 파일 robot.usd를 robot_arm.usd로 이름을 바꿨지만 그 안의 프림 이름은 바꾸지 않았습니다. 무엇이 깨집니까?
+
+- **A.** Relationship targets inside the asset / 에셋 내부의 릴레이션십 타깃
+  - [오답 · 함정: 타깃 = 파일 경로] 릴레이션십 타깃은 프림 경로입니다. 파일 이름이 바뀌어도 에셋 안의 경로는 그대로입니다.
+- **B.** Path-based overrides on its prims / 그 프림에 대한 경로 기반 오버라이드
+  - [오답 · 함정: 파일 = 프림 경로] 프림 경로를 바꿔야 경로 기반 오버라이드가 깨집니다. 여기서는 프림 이름이 그대로입니다.
+- **C.** Nothing, as USD tracks renamed files / 아무것도 안 깨진다. USD가 추적한다
+  - [오답 · 함정: 자동 추적] USD는 바뀐 파일 이름을 추적하지 않습니다. 옛 경로를 가리키는 레퍼런스는 파일을 찾지 못합니다.
+- **D.** Asset paths of references to the file / 그 파일을 가리키는 레퍼런스의 에셋 경로 ✅
+  - [정답] 파일 이름을 바꾸면 그 파일을 가리키는 레퍼런스나 서브레이어의 에셋 경로가 깨집니다. 프림 경로는 그대로라 경로 기반 오버라이드는 영향이 없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 파일 이름 변경은 에셋 경로를 깨뜨립니다.  
+  
+왜 그런가요?  
+파일 이름 변경과 프림 경로 변경은 다른 영향을 줍니다. 파일 이름을 바꾸면 그 파일을 가리키는 레퍼런스/서브레이어의 에셋 경로가 깨지고, 프림 경로를 바꾸면 경로 기반 오버라이드와 릴레이션십 타깃이 깨집니다.  
+  
+기억 팁: 파일 이름 → 에셋 경로, 프림 이름 → 오버라이드·타깃.  
+  
+다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 3단계 '파일 이름 변경 vs 프림 경로 변경'
+
+</details>
+
+### Q-D3-058 · 3.4 · Beginner · 이해 · doc-verified
+
+Which of these counts as a proper approval record for a robot asset?
+
+> 다음 중 로봇 에셋의 승인 기록으로 알맞은 것은 무엇입니까?
+
+- **A.** A file renamed to robot_approved.usd / robot_approved.usd로 바꾼 파일 이름
+  - [오답 · 함정: 이름 = 승인] 파일 이름에 _approved를 붙이는 것은 승인 기록이 아닙니다. 누가 어떤 버전을 승인했는지 알 수 없습니다.
+- **B.** Who approved which version, and when / 누가 어떤 버전을 언제 승인했는지 ✅
+  - [정답] 승인 기록에는 누가, 언제, 어떤 버전을 승인했는지가 남아야 합니다. 이 정보가 있어야 나중에 같은 상태를 확인할 수 있습니다.
+- **C.** A green thumbnail in the asset folder / 에셋 폴더 안의 초록색 썸네일
+  - [오답 · 함정: 표시 = 기록] 썸네일 색은 사람이 정한 표시일 뿐입니다. 승인자와 버전, 시점이 남지 않습니다.
+- **D.** A chat message saying 'looks fine' / '괜찮아 보여요'라는 채팅 메시지
+  - [오답 · 함정: 대화 = 기록] 채팅은 어떤 버전을 보고 한 말인지 남지 않습니다. 정식 승인 기록으로 쓰기 어렵습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 누가·언제·어떤 버전을 승인했는지가 기록입니다.  
+  
+왜 그런가요?  
+OpenUSD의 에셋 해석기를 커스터마이즈하면 논리적 식별자를 특정 버전으로 매핑할 수도 있습니다. 승인 기록도 마찬가지로, 파일 이름에 _approved를 붙이는 것은 기록이 아니며 누가, 언제, 어떤 버전을 승인했는지가 남아야 합니다.  
+  
+기억 팁: 승인 = 사람 + 시점 + 버전.  
+  
+다시 볼 곳: 레슨 「버전 관리와 재현성」 5단계 '에셋 해석기와 승인 기록'
+
+</details>
+
+### Q-D3-059 · 3.4 · Intermediate · 분석 · doc-verified
+
+To reproduce last quarter's delivery, the team saved the layer-stack structure of the shot but not which version of each file was used. Can they reproduce it?
+
+> 지난 분기 납품을 재현하려 합니다. 팀은 샷의 레이어 스택 구조는 저장했지만 각 파일이 어떤 버전이었는지는 남기지 않았습니다. 재현할 수 있습니까?
+
+- **A.** No; a version manifest is needed / 없다. 버전 매니페스트가 필요하다 ✅
+  - [정답] 레이어 스택 구조만으로는 각 파일의 버전을 알 수 없습니다. 모든 에셋과 의존성(텍스처 포함)의 정확한 버전 목록이 있어야 재현할 수 있습니다.
+- **B.** Yes; the structure alone is enough / 있다. 구조만으로 충분하다
+  - [오답 · 함정: 구조 = 재현] 같은 구조라도 그 안의 파일 내용은 바뀌었을 수 있습니다. 버전 정보가 없으면 다른 장면이 열립니다.
+- **C.** Yes, if they open it with latest paths / latest 경로로 열면 가능하다
+  - [오답 · 함정: 최신 = 과거] latest 같은 유동 경로는 시간이 지나면 다른 내용을 가리킵니다. 과거 상태를 재현하는 방법과 반대입니다.
+- **D.** Only textures need version records / 텍스처만 버전을 기록하면 된다
+  - [오답 · 함정: 일부만 기록] 레이어와 에셋, 텍스처 모두의 버전이 필요합니다. 일부만 기록하면 재현이 불완전합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 구조만으로는 재현할 수 없고 버전 매니페스트가 필요합니다.  
+  
+왜 그런가요?  
+레이어 스택 구조만 저장해도 각 파일이 어떤 버전이었는지 모르면 재현이 불가능합니다. 리뷰나 납품 시점에는 이 결과물을 만든 모든 에셋과 의존성(텍스처 포함)의 정확한 버전 목록(매니페스트)을 기록해야 합니다.  
+  
+기억 팁: 재현 = 구조 + 버전 목록.  
+  
+다시 볼 곳: 레슨 「버전 관리와 재현성」 3단계 '구조만으로는 재현할 수 없다'
+
+</details>
+
+### Q-D3-060 · 3.4 · Advanced · 적용 · 심화 · code-verified
+
+cell.usda sublayers ./mesh.usda, which exists, and ./lights_missing.usda, which does not. The team collects dependencies for a version manifest. What does the code print?
+
+> cell.usda는 실제로 있는 ./mesh.usda와 존재하지 않는 ./lights_missing.usda를 서브레이어로 둡니다. 팀이 버전 매니페스트를 만들려고 의존성을 모읍니다. 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Sdf, UsdUtils
+Sdf.Layer.CreateNew("mesh.usda").Save()
+cell = Sdf.Layer.CreateNew("cell.usda")
+cell.subLayerPaths = ["./mesh.usda", "./lights_missing.usda"]
+cell.Save()
+layers, assets, unresolved = UsdUtils.ComputeAllDependencies("cell.usda")
+print(len(layers), len(assets), len(unresolved))
+```
+
+- **A.** 1 0 1
+  - [오답 · 함정: 시작 파일 제외] ComputeAllDependencies는 시작 파일 자체도 레이어 목록에 넣습니다. 그래서 레이어는 2개입니다.
+- **B.** 3 0 0
+  - [오답 · 함정: 없는 파일도 레이어] 존재하지 않는 파일은 레이어로 열 수 없습니다. 따로 미해결 경로 목록에 담깁니다.
+- **C.** 2 0 1 ✅
+  - [정답] 레이어 목록에는 cell.usda와 mesh.usda 두 개가 들어갑니다. 텍스처 같은 에셋은 없고, 찾지 못한 lights_missing.usda는 미해결 목록에 1개로 들어갑니다.
+- **D.** 2 1 0
+  - [오답 · 함정: 미해결 = 에셋] 찾지 못한 경로는 에셋 목록이 아니라 미해결 목록으로 돌려줍니다. 에셋 목록은 비어 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 레이어 2, 에셋 0, 미해결 1입니다.  
+  
+왜 그런가요?  
+UsdUtils.ComputeAllDependencies(파일 경로)는 그 파일이 서브레이어·레퍼런스·페이로드로 연결한 레이어, 텍스처 같은 에셋, 그리고 찾지 못한 경로를 한 번에 돌려줍니다. 이 결과를 정확한 버전 정보와 함께 기록하면 재현 가능한 매니페스트가 됩니다.  
+  
+기억 팁: 매니페스트는 손 말고 ComputeAllDependencies로.  
+  
+다시 볼 곳: 레슨 「버전 관리와 재현성」 4단계 '의존성 목록을 자동으로 모으기'
+
+</details>
+
+### Q-D3-061 · 3.5 · Beginner · 적용 · doc-verified
+
+Only one in-house planning tool reads a robot's maximum lifting capacity; no other tool needs it. Which approach is usually enough?
+
+> 로봇의 최대 가반 하중 값은 사내 계획 툴 하나만 읽고 다른 툴은 필요하지 않습니다. 보통 어떤 방법이면 충분합니까?
+
+- **A.** A separate .usdz package just for it / 그 값만 담은 별도 .usdz 패키지
+  - [오답 · 함정: 패키지 = 확장] .usdz는 전달용 묶음입니다. 프로퍼티 하나를 추가하는 방법이 아닙니다.
+- **B.** A new codeless schema shipped to all / 모두에게 배포하는 새 코드리스 스키마
+  - [오답 · 함정: 항상 스키마] 여러 소비자가 같은 의미로 읽을 때 스키마를 고려합니다. 툴 하나만 쓰는 값에는 유지보수 부담이 큽니다.
+- **C.** Renaming the robot prim to include it / 그 값을 넣어 로봇 프림 이름을 바꿈
+  - [오답 · 함정: 이름에 값] 값을 프림 이름에 넣으면 경로가 바뀌어 다른 팀의 오버라이드가 깨집니다. 데이터는 프로퍼티에 담습니다.
+- **D.** A namespaced custom property, documented / 네임스페이스 붙인 커스텀 프로퍼티 ✅
+  - [정답] 특정 툴 한 곳에서만 쓰는 데이터라면 sss:maxPayloadKg처럼 네임스페이스를 붙인 커스텀 프로퍼티와 문서화로 충분할 수 있습니다. 빠르고 가볍습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 툴 하나만 쓰는 값은 네임스페이스 커스텀 프로퍼티로 충분합니다.  
+  
+왜 그런가요?  
+특정 툴 한 곳에서만 쓰는 데이터라면 네임스페이스를 붙인 커스텀 프로퍼티(예: sss:maxPayloadKg)와 문서화로 충분할 수 있습니다. 다만 타입·기본값·검증 규칙은 강제되지 않습니다.  
+  
+기억 팁: 툴 하나 = 커스텀 프로퍼티, 여럿 = 스키마 검토.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 2단계 '커스텀 프로퍼티: 빠르고 가볍다'
+
+</details>
+
+### Q-D3-062 · 3.5 · Intermediate · 적용 · doc-verified
+
+A team is about to invent the property sss:linkMassKg for robot links. What should they do first?
+
+> 한 팀이 로봇 링크에 쓸 sss:linkMassKg 프로퍼티를 새로 만들려고 합니다. 먼저 무엇을 해야 합니까?
+
+- **A.** Store mass in customData on each link / 링크마다 customData에 질량 기록
+  - [오답 · 함정: 메모로 대체] customData는 툴이 계산에 쓰지 않는 기록용입니다. 물리 엔진이 읽어야 하는 질량에는 맞지 않습니다.
+- **B.** Write a C++ schema plugin right away / 바로 C++ 스키마 플러그인을 작성
+  - [오답 · 함정: 스키마부터] 커스텀 스키마는 유지보수 책임이 큽니다. 기존 표준에 있는 개념이라면 만들 필요가 없습니다.
+- **C.** Check UsdPhysics for an existing mass / UsdPhysics의 질량부터 확인 ✅
+  - [정답] 기존 스키마에 해당 개념이 있는지 먼저 찾습니다. UsdPhysics에는 이미 질량이 있고, 표준을 쓰면 다른 툴과의 호환성이 가장 좋습니다.
+- **D.** Ask each tool vendor for a new field / 툴 공급사마다 새 필드를 요청
+  - [오답 · 함정: 공급사 의존] 표준에 이미 있는 개념을 공급사마다 따로 만들면 호환성이 나빠집니다. 먼저 기존 스키마를 확인합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 먼저 기존 스키마(UsdPhysics)를 찾습니다.  
+  
+왜 그런가요?  
+확장하기 전에 이미 UsdPhysics(질량, 조인트), UsdGeom(바운드, 가시성), UsdShade 등에 해당 개념이 있는지 먼저 찾습니다. 표준을 쓰면 다른 툴과의 호환성이 가장 좋습니다.  
+  
+기억 팁: 새로 만들기 전에 표준부터 검색.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 1단계 '기존 스키마부터 확인'
+
+</details>
+
+### Q-D3-063 · 3.5 · Intermediate · 분석 · doc-verified
+
+A team publishes a codeless custom schema and expects a partner's viewer to understand its properties automatically. What is missing from that expectation?
+
+> 한 팀이 코드리스 커스텀 스키마를 배포하고, 협력사의 뷰어가 그 프로퍼티를 자동으로 이해할 것이라 기대합니다. 이 기대에서 빠진 것은 무엇입니까?
+
+- **A.** Codeless schemas only work in .usdc / 코드리스 스키마는 .usdc에서만 동작
+  - [오답 · 함정: 포맷 조건] 코드리스 여부는 C++ 코드 필요 여부일 뿐입니다. 파일 포맷과는 관계가 없습니다.
+- **B.** Consumers must install and support it / 소비자마다 설치하고 해석을 구현해야 한다 ✅
+  - [정답] 스키마를 만들었다고 다른 앱이 자동으로 의미를 이해하지는 않습니다. 각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현해야 합니다.
+- **C.** The schema must be renamed to UsdGeom / 스키마 이름을 UsdGeom으로 바꿔야 한다
+  - [오답 · 함정: 이름 = 지원] 표준 이름을 흉내 낸다고 지원이 생기지 않습니다. 오히려 표준과 충돌할 수 있습니다.
+- **D.** Nothing; schemas spread automatically / 없다. 스키마는 자동으로 퍼진다
+  - [오답 · 함정: 자동 전파] 스키마는 설치된 곳에서만 인식됩니다. 배포와 버전 관리라는 유지보수 책임도 따릅니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 각 소비자가 플러그인을 설치하고 해석을 구현해야 합니다.  
+  
+왜 그런가요?  
+스키마를 만들면 배포·버전 관리·문서화 등 유지보수 책임이 생깁니다. 또 스키마를 만들었다고 다른 애플리케이션이 자동으로 그 의미를 이해하지는 않으며, 각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현해야 합니다.  
+  
+기억 팁: 스키마 배포 ≠ 자동 지원.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 4단계 '스키마에는 책임이 따른다'
+
+</details>
+
+### Q-D3-064 · 3.6 · Beginner · 기억 · doc-verified
+
+Which of these is an asset dependency rather than a layer dependency?
+
+> 다음 중 레이어 의존성이 아니라 에셋 의존성에 해당하는 것은 무엇입니까?
+
+- **A.** A texture or MDL shader file / 텍스처나 MDL 셰이더 파일 ✅
+  - [정답] 에셋 의존성은 텍스처, MDL/셰이더 파일 같은 것입니다. 레이어 의존성은 서브레이어, 레퍼런스, 페이로드로 연결된 USD 파일입니다.
+- **B.** A referenced robot.usd file / 레퍼런스한 robot.usd 파일
+  - [오답 · 함정: 레퍼런스 = 에셋] 레퍼런스로 연결한 USD 파일은 레이어 의존성입니다. 텍스처 같은 에셋과 구분합니다.
+- **C.** A sublayered lighting.usda file / 서브레이어한 lighting.usda 파일
+  - [오답 · 함정: 서브레이어 = 에셋] 서브레이어로 쌓은 파일도 레이어 의존성입니다. 같은 레이어 스택에 들어가는 USD 레이어입니다.
+- **D.** A payloaded heavy_mesh.usdc file / 페이로드한 heavy_mesh.usdc 파일
+  - [오답 · 함정: 페이로드 = 에셋] 페이로드로 연결한 파일 역시 레이어 의존성입니다. 포맷이 바이너리여도 마찬가지입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 텍스처·셰이더 파일이 에셋 의존성입니다.  
+  
+왜 그런가요?  
+의존성은 네 종류입니다. 레이어 의존성(서브레이어·레퍼런스·페이로드로 연결된 파일), 에셋 의존성(텍스처, MDL/셰이더 파일), 버전 의존성(어떤 릴리스 기준인가), 애플리케이션 가정(단위, 축, 필요한 스키마·플러그인, 렌더러)입니다.  
+  
+기억 팁: USD 파일 = 레이어 의존성, 그 밖의 파일 = 에셋 의존성.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 2단계 '의존성의 네 종류'
+
+</details>
+
+### Q-D3-065 · 3.6 · Intermediate · 분석 · doc-verified
+
+In robot asset v1.4, the arm mesh's topology changed. Which earlier approvals may no longer hold and need rechecking?
+
+> 로봇 에셋 v1.4에서 팔 메시의 토폴로지가 바뀌었습니다. 예전 승인 중 더 이상 유효하지 않아 다시 검사해야 할 수 있는 것은 무엇입니까?
+
+- **A.** Only the scene's lighting setup / 장면의 조명 설정만
+  - [오답 · 함정: 조명만 영향] 조명은 메시 정점 구조에 직접 기대지 않습니다. UV나 스키닝처럼 정점에 묶인 데이터가 먼저 깨집니다.
+- **B.** None, as the work was done in parallel / 없다. 각 팀이 병렬로 작업했기 때문
+  - [오답 · 함정: 병렬 = 유효] 병렬 작업을 했다고 예전 승인이 새 입력에 적용되지 않습니다. 입력이 바뀌면 관련 검사를 다시 실행합니다.
+- **C.** Only the file name and folder location / 파일 이름과 폴더 위치만
+  - [오답 · 함정: 이름만 확인] 파일 이름은 토폴로지와 관계가 없습니다. 메시 구조에 기대는 데이터가 영향을 받습니다.
+- **D.** UVs, skinning, colliders, sensor mounts / UV·스키닝·충돌체·센서 마운트 ✅
+  - [정답] 토폴로지(정점 구조)가 바뀌면 그 메시에 맞춰 작성된 UV, 스키닝, 충돌체, 센서 마운트 오프셋 검사가 다시 필요할 수 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 정점 구조에 기대는 UV·스키닝·충돌체·센서 마운트를 다시 검사합니다.  
+  
+왜 그런가요?  
+상위 에셋이 바뀌었는데 하위 승인이 그대로 유효하다고 착각하는 것이 가장 흔한 함정입니다. 메시 토폴로지가 바뀌면 UV, 스키닝, 충돌체, 센서 마운트 오프셋 검사가 다시 필요할 수 있습니다.  
+  
+기억 팁: 입력이 바뀌면 승인도 다시.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 3단계 '가장 흔한 함정: 예전 승인이 그대로 유효하다는 착각'
+
+</details>
+
+### Q-D3-066 · 3.6 · Advanced · 적용 · doc-verified
+
+The asset team will rename materials when moving the robot from v1.3 to v1.4. Twelve shots use the robot. Which plan follows a sound handoff procedure?
+
+> 에셋 팀이 로봇을 v1.3에서 v1.4로 올리면서 재질 이름을 바꿉니다. 이 로봇을 쓰는 샷은 12개입니다. 올바른 핸드오프 절차를 따르는 계획은 무엇입니까?
+
+- **A.** Switch all 12 shots silently overnight / 12개 샷을 밤사이 몰래 일괄 전환
+  - [오답 · 함정: 몰래 일괄 교체] 몰래 바꾸면 준비되지 않은 샷이 갑자기 깨집니다. 피해야 할 방법으로 꼽힙니다.
+- **B.** Announce, pin, recheck when migrating / 공지, 버전 고정, 전환 시 재검사 ✅
+  - [정답] 바뀌는 내용을 미리 공지하고, 각 샷은 쓰는 버전을 고정해 갑자기 깨지지 않게 합니다. 샷을 v1.4로 옮길 때 재질 바인딩 같은 영향받는 검사를 다시 실행합니다.
+- **C.** Ban material renames forever / 재질 이름 변경을 영원히 금지
+  - [오답 · 함정: 변경 금지] 이름 변경을 영원히 막는 것은 좋은 방법이 아닙니다. 절차를 지키며 바꾸는 것이 원칙입니다.
+- **D.** Keep v1.3 approvals valid for v1.4 / v1.3 승인을 v1.4에도 유효로 유지
+  - [오답 · 함정: 승인 유지] 입력이 바뀌면 예전 승인은 자동으로 유지되지 않습니다. 영향받는 검사를 다시 실행해야 합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 공지 → 버전 고정 → 전환 시 재검사입니다.  
+  
+왜 그런가요?  
+상위 에셋이 바뀔 때는 세 가지를 지킵니다. ① 바뀌는 내용을 미리 공지합니다. ② 각 샷은 사용하는 버전을 고정(pin)해 둡니다. ③ 샷을 새 버전으로 옮길 때 영향받는 검사(재질 바인딩, 렌더 확인 등)를 다시 실행합니다.  
+  
+기억 팁: 공지·고정·재검사.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 4단계 '상위 에셋이 바뀔 때의 핸드오프 절차'
+
+</details>
+
+### Q-D3-067 · 3.7 · Beginner · 기억 · doc-verified
+
+In an asset guideline treated as a contract, which item is a tolerance?
+
+> 계약으로 쓰는 에셋 가이드라인에서 허용 오차(tolerance)에 해당하는 항목은 무엇입니까?
+
+- **A.** The release version label / 릴리스 버전 표기
+  - [오답 · 함정: 릴리스 = 오차] 버전 표기는 릴리스 식별 항목입니다. 에셋이 지켜야 할 수치 한계가 아닙니다.
+- **B.** The defaultPrim name / defaultPrim 이름
+  - [오답 · 함정: 공개 구조 = 오차] defaultPrim은 공개 구조 항목입니다. 수치 한계가 아니라 레퍼런스 대상을 정하는 값입니다.
+- **C.** A maximum polygon count / 최대 폴리곤 수 ✅
+  - [정답] 허용 오차는 폴리곤 수, 크기 범위처럼 에셋이 지켜야 할 수치 한계입니다. 수치라서 자동 검사로 확인할 수 있습니다.
+- **D.** The allowed variant sets / 허용되는 배리언트 세트
+  - [오답 · 함정: 구성 = 오차] 배리언트 세트 목록은 구성 선택 항목입니다. 수치로 재는 한계와는 다릅니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 폴리곤 수 한도는 허용 오차입니다.  
+  
+왜 그런가요?  
+가이드라인 항목에는 단위·축, 공개 구조, 스키마, 의존성, 구성 선택, 릴리스 식별, 허용 오차가 있습니다. 허용 오차(tolerance)는 폴리곤 수, 크기 범위처럼 에셋이 지켜야 할 수치 한계입니다.  
+  
+기억 팁: 숫자로 재는 한계 = 허용 오차.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 3단계 '계약 항목 3: 릴리스 식별과 허용 오차'
+
+</details>
+
+### Q-D3-068 · 3.7 · Intermediate · 기억 · doc-verified
+
+An asset guideline forgets to specify the up axis, and a delivered layer does not author upAxis. Which axis will tools assume?
+
+> 에셋 가이드라인에 업 축 규정이 빠져 있고, 납품된 레이어에도 upAxis가 작성되지 않았습니다. 툴은 어떤 축으로 가정합니까?
+
+- **A.** Y, the fallback / 폴백 값 Y ✅
+  - [정답] upAxis를 작성하지 않으면 폴백은 Y입니다. Z-up 데이터라면 로봇이 누워 보일 수 있어 가이드라인에 명시해야 합니다.
+- **B.** Z, as robotics uses Z-up / 로보틱스는 Z-up이라 Z
+  - [오답 · 함정: 분야 = 기본값] 분야의 관행이 폴백을 바꾸지 않습니다. 작성하지 않으면 Y로 해석됩니다.
+- **C.** X, the first axis / 첫 번째 축인 X
+  - [오답 · 함정: 첫 축 = 기본값] X는 업 축 폴백이 아닙니다. 업 축 폴백은 Y입니다.
+- **D.** Loading stops with an error / 로딩이 오류로 멈춘다
+  - [오답 · 함정: 미작성 = 오류] 작성하지 않아도 오류 없이 폴백으로 해석됩니다. 그래서 가이드라인과 자동 검사가 필요합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 작성하지 않으면 Y가 폴백입니다.  
+  
+왜 그런가요?  
+가이드라인의 단위와 축 항목은 metersPerUnit, upAxis를 명시합니다. 작성하지 않으면 각각 0.01, Y가 폴백이므로 의도와 다를 수 있습니다.  
+  
+기억 팁: 단위 0.01, 축 Y가 기본.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 1단계 '계약 항목 1: 단위·축과 공개 구조'
+
+</details>
+
+### Q-D3-069 · 3.7 · Intermediate · 분석 · doc-verified
+
+A new robot asset opens perfectly on its author's workstation, so the author marks it as portable. Why is that not enough evidence?
+
+> 새 로봇 에셋이 작성자 PC에서 완벽하게 열리자 작성자가 이식성 확인 완료로 표시했습니다. 이것이 충분한 증거가 아닌 이유는 무엇입니까?
+
+- **A.** The author must be on the AOUSD board / 작성자가 AOUSD 이사회 소속이어야 한다
+  - [오답 · 함정: 권위 = 검증] 누가 만들었는지는 검증을 대신하지 못합니다. 이식성은 환경을 바꿔 확인합니다.
+- **B.** Workstations always render too dark / 작업용 PC는 늘 너무 어둡게 렌더한다
+  - [오답 · 함정: 렌더 품질] 렌더 밝기는 이식성과 관계가 없습니다. 문제는 그 PC에만 있는 경로와 플러그인입니다.
+- **C.** Portability is only tested in .usdz form / 이식성은 .usdz 형태에서만 검사한다
+  - [오답 · 함정: 포맷 조건] 포맷과 관계없이 깨끗한 환경에서 열어 봐야 합니다. .usdz만 검사 대상인 것은 아닙니다.
+- **D.** Local paths or plugins may hide problems / 로컬 경로나 플러그인이 문제를 가릴 수 있다 ✅
+  - [정답] 작성자 PC에만 있는 절대 경로 텍스처나 플러그인 덕분에 열렸을 수 있습니다. 깨끗한 환경에서 열어 보고 자동 검사를 돌려야 합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 작성자 PC에서 열린다는 것은 이식성의 증거가 아닙니다.  
+  
+왜 그런가요?  
+계약은 usdchecker(또는 UsdValidation) 같은 자동 검사와, 작성자의 로컬 경로·플러그인·환경변수가 없는 '깨끗한 환경'에서 열어 보기로 검증해야 의미가 있습니다. 작성자 PC에서 잘 열린다는 것은 이식성의 증거가 아닙니다.  
+  
+기억 팁: 내 PC에서 된다 ≠ 어디서나 된다.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 4단계 '계약은 검증되어야 의미가 있다'
+
+</details>
+
+### Q-D3-070 · 3.8 · Beginner · 기억 · doc-verified
+
+A plant scene needs 200,000 identical simple bolts. Which feature is the usual fit for that many simple copies?
+
+> 공장 장면에 똑같은 단순 볼트 200,000개가 필요합니다. 이렇게 매우 많은 단순 복제에 보통 알맞은 기능은 무엇입니까?
+
+- **A.** PointInstancer ✅
+  - [정답] 같은 물체가 수천 개 반복되면 인스턴싱을 쓰고, 매우 많은 단순 복제에는 PointInstancer가 알맞습니다.
+- **B.** One sublayer per bolt / 볼트마다 서브레이어 하나
+  - [오답 · 함정: 레이어 = 복제] 서브레이어 20만 개는 관리할 수 없고 메모리도 줄지 않습니다. 복제에 쓰는 구조가 아닙니다.
+- **C.** A variant set per bolt / 볼트마다 배리언트 세트
+  - [오답 · 함정: 대안 = 복제] 배리언트는 대안 선택 기능입니다. 같은 물체를 대량으로 복제하는 문제를 풀지 않습니다.
+- **D.** customData on each bolt / 볼트마다 customData
+  - [오답 · 함정: 기록 = 최적화] customData는 자유 기록입니다. 대량 복제의 메모리 문제와 관계가 없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 매우 많은 단순 복제는 PointInstancer입니다.  
+  
+왜 그런가요?  
+같은 물체(선반, 로봇, 부품)가 수천 개 반복되어 메모리와 씬 그래프가 비대하면 인스턴싱(instanceable 레퍼런스)을 씁니다. 매우 많은 단순 복제는 PointInstancer가 알맞습니다.  
+  
+기억 팁: 수천 = 인스턴싱, 수십만 단순 = PointInstancer.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 3단계 '같은 물체 수천 개 → 인스턴싱'
+
+</details>
+
+### Q-D3-071 · 3.8 · Intermediate · 적용 · doc-verified
+
+Opening the full plant scene takes four minutes and runs out of memory, but each artist only works on one cell at a time. Which approach fits this measured bottleneck?
+
+> 공장 전체 장면을 여는 데 4분이 걸리고 메모리가 부족하지만, 아티스트는 한 번에 셀 하나만 작업합니다. 측정된 병목에 맞는 방법은 무엇입니까?
+
+- **A.** Converting every layer to .usda / 모든 레이어를 .usda 텍스트로 변환
+  - [오답 · 함정: 텍스트 = 빠름] .usda는 대용량에서 더 크고 느립니다. 오히려 로딩이 나빠질 수 있습니다.
+- **B.** Stricter reviewer approval rules / 더 엄격한 리뷰어 승인 규칙 도입
+  - [오답 · 함정: 프로세스로 해결] 승인 절차는 사람과 프로세스 병목의 해결책입니다. 로딩 시간과 메모리에는 효과가 없습니다.
+- **C.** Payloads plus a LoadNone policy / 페이로드와 LoadNone 로드 정책 ✅
+  - [정답] 열기가 느리고 메모리가 부족하면 페이로드와 로드 정책(LoadNone 후 필요한 부분만 로드), 스테이지 population mask를 씁니다.
+- **D.** Adding a sublayer for each artist / 아티스트마다 서브레이어 추가
+  - [오답 · 함정: 레이어 = 속도] 레이어를 늘려도 전체 데이터는 그대로 로드됩니다. 메모리 문제를 풀지 못합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 로딩·메모리 병목에는 페이로드와 로드 정책입니다.  
+  
+왜 그런가요?  
+먼저 측정해서 병목이 어디인지 확인합니다. 씬을 여는 데 오래 걸리고 메모리가 부족하면 페이로드 + 로드 정책(LoadNone 후 필요한 부분만 로드), 스테이지 population mask를 씁니다.  
+  
+기억 팁: 느리게 열림 = 페이로드 + LoadNone.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 2단계 '열기가 느리고 메모리 부족 → 페이로드'
+
+</details>
+
+### Q-D3-072 · 3.8 · Advanced · 분석 · doc-verified
+
+A team enabled instancing on a 20-robot test scene, saw memory drop 40 %, and declared the problem solved for the 3,000-robot plant. What should happen next?
+
+> 한 팀이 로봇 20대짜리 테스트 장면에 인스턴싱을 적용해 메모리가 40% 줄자, 로봇 3,000대 공장의 문제도 해결됐다고 선언했습니다. 다음에 무엇을 해야 합니까?
+
+- **A.** Ship it; 40 % scales up linearly / 출시한다. 40%는 그대로 커진다
+  - [오답 · 함정: 선형 확장 가정] 작은 씬의 결과가 큰 씬에서 같은 비율로 나온다는 보장이 없습니다. 실제 규모에서 확인해야 합니다.
+- **B.** Re-measure on a representative scene / 실제 규모에 가까운 씬에서 재측정 ✅
+  - [정답] 변경 후에는 실제 규모와 비슷한 대표 씬에서 다시 측정해 효과를 확인합니다. 작은 테스트 씬의 개선이 실제 씬에서도 나타난다는 보장은 없습니다.
+- **C.** Switch everything to payloads too / 모두 페이로드로도 바꾼다
+  - [오답 · 함정: 기능 추가] 측정 없이 기능을 더하는 것은 막연한 기대입니다. 먼저 실제 씬에서 병목을 다시 확인합니다.
+- **D.** Flatten the plant into one layer / 공장을 레이어 하나로 평탄화
+  - [오답 · 함정: 평탄화 = 최적화] 평탄화는 인스턴싱과 로드 제어 같은 구조를 없앨 수 있습니다. 검증 단계도 아닙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 대표 씬에서 다시 측정해 효과를 확인합니다.  
+  
+왜 그런가요?  
+측정 기반 병목 해결의 마지막 단계는 변경 후 대표성 있는 씬(실제 규모와 비슷한 씬)에서 다시 측정하는 것입니다. 작은 테스트 씬에서의 개선이 실제 씬에서도 나타난다는 보장은 없습니다.  
+  
+기억 팁: 작은 씬 성공 ≠ 큰 씬 성공.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 6단계 '대표 씬에서 다시 측정'
+
+</details>
 
 ## D4 (0문항)
 
