@@ -485,8 +485,13 @@ test('Consent preview opens even without analytics eligibility and never changes
   await expect(preview).toBeVisible();
   await expect(preview).toHaveAttribute('data-preview', 'true');
   await expect(preview.locator('h2')).toHaveText('Before you start');
+  await expect(preview.locator('[data-notice-lang="ko"]')).toHaveText('KR');
+  await expect(preview.locator('.academy-consent-decline')).toHaveCSS('text-decoration-line','none');
+  await expect(preview.locator('.academy-consent-copy summary')).toHaveCSS('text-decoration-line','none');
   await preview.locator('[data-notice-lang="ko"]').click();
   await expect(preview.locator('h2')).toHaveText('시작하기 전에');
+  await expect(preview.locator('.academy-consent-decline')).toHaveCSS('text-decoration-line','none');
+  await expect(preview.locator('.academy-consent-copy summary')).toHaveCSS('text-decoration-line','none');
   await preview.locator('[data-analytics-choice="granted"]').click();
   await expect(preview).toHaveCount(0);
   expect(await page.evaluate(() => localStorage.getItem('sss-academy-analytics-consent-v1'))).toBe(before);
