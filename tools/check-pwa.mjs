@@ -21,3 +21,15 @@ const settingsBrowser=context('Android','Linux',5,false);settingsBrowser.nodes.s
 console.log('PASS: installation prompt hidden in installed settings');
 
 version='rc-2026.12.12.3';await reopened.check();assert.equal(updateNodes.pwaReload.hidden,false);version='release-2026.12.14.1';await reopened.check();assert.equal(updateNodes.pwaReload.hidden,false);assert.match(updateNodes.pwaUpdateText.textContent,/release-2026/);console.log('PASS: RC and release build prefixes');
+
+
+for(const [ua,p,t,button] of [['Android KAKAOTALK','Linux',5,/Chrome으로 열고 설치/],['Android; wv)','Linux',5,/Chrome으로 열고 설치/],['iPhone KAKAOTALK','iPhone',5,/Safari 설치 안내/]]){
+  const c=context(ua,p,t);Object.assign(c.nodes,{pwaQuickGuide:{hidden:true},pwaQuickGuideText:{textContent:''},pwaHomeHint:{hidden:false,textContent:''}});
+  assert.match(c.api.homeCard(),button);assert.match(c.api.installPage(),/외부 브라우저에서 설치/);assert.match(c.api.installPage(),/설치 주소 복사/);assert.doesNotMatch(c.api.installPage(),/id="pwaNativeCard"/);
+  await c.api.startInstall();assert.equal(c.nodes.pwaQuickGuide.hidden,false);assert.equal(c.nodes.pwaHomeHint.hidden,true);c.api.refresh();assert.equal(c.nodes.pwaHomeHint.hidden,true);c.api.closeGuide();assert.equal(c.nodes.pwaHomeHint.hidden,false);
+}
+const compact=context('Android Chrome','Linux',5);Object.assign(compact.nodes,{pwaNativeCard:{hidden:true},pwaPageInstall:{hidden:true},pwaInstallStatus:{textContent:'',hidden:true}});
+await compact.api.init();assert.match(compact.api.installPage(),/id="pwaNativeCard" class="card pwa-action-card" hidden/);assert.equal(compact.nodes.pwaNativeCard.hidden,true);
+compact.handlers.beforeinstallprompt({preventDefault(){},prompt:async()=>{},userChoice:Promise.resolve({outcome:'accepted'})});assert.equal(compact.nodes.pwaNativeCard.hidden,false);assert.equal(compact.nodes.pwaPageInstall.hidden,false);
+assert.match(context('Windows','Win32',0).api.installPage(),/pwa-qr-desktop/);
+assert.match(html,/\.pwa-action-card\[hidden\]/);console.log('PASS: in-app handoff guidance, no duplicate visible instructions, conditional native card and desktop QR preservation');
