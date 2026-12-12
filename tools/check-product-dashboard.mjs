@@ -43,3 +43,9 @@ vm.runInContext(html.slice(html.indexOf('function productReviewPriority('),html.
 assert.equal(ctx.productReviewPriority({bankWrong:['Q1']},{a:'A'}).kind,'wrong');
 assert.equal(ctx.productReviewPriority({bankHistory:[{scores:{a:{correct:2,total:5}}}]},{a:'A'}).domain,'a');
 assert.equal(ctx.productReviewPriority({}, {a:'A'}).kind,'lesson');
+
+vm.runInContext(html.slice(html.indexOf('function productExamQuick('),html.indexOf('function bankScreen(')),ctx);
+assert.ok(ctx.productExamQuick({qs:[1,2],answers:{0:'a'},flags:[1]}).includes('미응답 1개 이동'));
+assert.ok(ctx.productExamQuick({qs:[1],answers:{0:'a'},flags:[]}).includes('disabled'));
+assert.ok(html.includes("m.timed?productExamQuick(m)"));
+assert.ok(html.includes('02 · 첫 레슨 학습'));
