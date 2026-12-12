@@ -341,3 +341,19 @@ for(const length of [12,300,301,500,501,2000,2001,2954,4000,4001]){
 }
 console.log('PASS: long English selections, separate highlight limit, visible limit notice and selection cleanup');
 }
+
+const focusedBank=extract('function bankScreen()','function pendingIndex(');
+const focusedMock=extract('function mockScreen()','function pickMock');
+const focusedLegacy=extract('function question(){','function dayNum(');
+for(const page of [focusedBank,focusedMock,focusedLegacy]){
+ assert.equal((page.match(/class="quiz-actionbar(?: |")/g)||[]).length,1);
+ assert(page.includes('class="quiz-content"'));
+}
+assert(focusedBank.includes('onclick="submitBank()"'));
+assert(focusedMock.includes('onclick="submitMock()"'));
+assert(focusedLegacy.includes("document.getElementById('legacyNext').disabled=false"));
+assert(!focusedLegacy.includes('onclick="pos++;question()"'));
+assert(html.includes('body:has(.quiz-session)>nav,body:has(.quiz-session) #scrollToTop,body:has(.quiz-session) .footer-note'));
+assert(html.includes('.quiz-actionbar{bottom:0;left:0;right:0;transform:none;width:100%'));
+assert(html.includes('calc(10px + env(safe-area-inset-bottom))'));
+console.log('PASS: single quiz footer across three modes, global chrome hidden, early submit retained, legacy next enabled only after response');
