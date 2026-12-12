@@ -156,3 +156,16 @@ const old=archived.find(q=>restore.questionRevision(q)!==restore.questionRevisio
 const now=Date.now(),qs=[old,unchanged],session={id:'prior-test',qs,orders:qs.map(q=>q.options),answers:{0:old.answer},pos:0,timed:false,started:now,end:0,source:'bank',flags:[]};
 const draft=restore.serializeBank(session);assert(draft);assert.equal(restore.restoreBankDraft(draft,[...live.values()]),null);assert.equal(restore.restoreBankDraft(draft,restore.priorRevisionPool(draft,[...live.values()],archived)).answers[0],old.answer);
 console.log('PASS: all 850 active questions, no Python output blocks, stable keys and mixed prior/current draft restoration');
+
+const domainRender=html.slice(html.indexOf('function renderLessonList('),html.indexOf('let highlightSelection=',html.indexOf('function renderLessonList(')));
+const domainNodes={lessonList:{innerHTML:''},lessonSearchCount:{textContent:''}};
+const renderDomain=new Function('document','library','groupVisibleLessons','lessonDomainInfo','domainNames','esc','lessonRow',domainRender+';return renderLessonList')({getElementById:id=>domainNodes[id]},lessonsForGroup,group,{D1:['기초',27,'OpenUSD Fundamentals'],D2:['합성',26,'Composition']},{},String,(l,i)=>'<div>lesson '+i+'</div>');
+renderDomain('all','');
+assert.equal((domainNodes.lessonList.innerHTML.match(/class="library-domain-group"/g)||[]).length,2);
+assert.match(domainNodes.lessonList.innerHTML,/<header class="library-domain-title">[\s\S]*?시험 비중 27%[\s\S]*?<\/header><div class="card library-domain">/);
+assert.match(domainNodes.lessonList.innerHTML,/읽기 완료 진도/);
+assert.equal(domainNodes.lessonSearchCount.textContent,'3 / 3개 레슨');
+renderDomain('todo','Layer');
+assert.equal((domainNodes.lessonList.innerHTML.match(/class="library-domain-group"/g)||[]).length,1);
+assert.match(domainNodes.lessonList.innerHTML,/lesson 1/);
+console.log('PASS: external lesson domain headings, preserved progress, filter and original indices');
