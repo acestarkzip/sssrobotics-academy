@@ -70,10 +70,18 @@ for q in all_q:
     if any(re.search(r'all of the above|none of the above', t) for t in texts): errors.append(f"{q['id']}: all/none of the above")
     # Code outputs, file extensions and asset paths are deliberate minimal pairs; check prose options only.
     prose = lambda t: len(t.split()) >= 4 and not re.search(r"[@\[\]()]|Sdf\.|Usd\.|^[\d.\s-]+$|^None", t)
+    # 5차(2026-12-12): code-output items rewritten as prose keep their value pairs ("2.0 at 20, 3.0 at 40",
+    # "Composed 2.0; root layer 1.0", "Before: ... After: ..."). Two-part answers and options that differ only in
+    # numbers are deliberate minimal pairs as well.
+    two_part = lambda t: bool(re.search(r"\d", t)) and bool(re.search(r"[;,/:]| then ", t))
+    _prose = prose
+    prose = lambda t: _prose(t) and not two_part(t) and not re.search(r"\b(yes|no)\b.*\b(yes|no)\b|\b(before|after)\b.*\b(after|before)\b", t)
     for i in range(4):
         for j in range(i + 1, 4):
             if difflib.SequenceMatcher(None, texts[i], texts[j]).ratio() >= 0.85:
-                if prose(texts[i]) and prose(texts[j]):
+                ti, tj = re.findall(r"\w+", texts[i]), re.findall(r"\w+", texts[j])
+                swapped = sorted(ti) == sorted(tj) or [w for w in ti if w not in ("yes", "no")] == [w for w in tj if w not in ("yes", "no")]
+                if prose(texts[i]) and prose(texts[j]) and not swapped:
                     errors.append(f"{q['id']}: near-duplicate options {q['options'][i]['id']}/{q['options'][j]['id']}")
                 else:
                     minimal_pairs.add(q['id'])
