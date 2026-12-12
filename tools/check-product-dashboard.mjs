@@ -139,7 +139,11 @@ console.log('PASS: study status, official headings, cram pagination and flashcar
 
 const swipe=new Function(html.slice(html.indexOf('function flashSwipeDirection('),html.indexOf('function bindFlashGesture('))+';return flashSwipeDirection')();
 assert.equal(swipe(70,4),1);assert.equal(swipe(-70,4),-1);assert.equal(swipe(15,5),0);assert.equal(swipe(60,90),0);
-const help=new Function('esc','library',html.slice(html.indexOf('const questionHintByLesson='),html.indexOf('function bankScreen()'))+';return questionHelpMarkup')(String,[]);
+const explanationSource=html.slice(html.indexOf('function stableQuestionExplanation('),html.indexOf('function libraryLesson('));
+const explain=new Function(explanationSource+';return stableQuestionExplanation')();
+assert.equal(explain({answer:'B',explanationKo:'정답: B. 예시'}),'정답: 예시');
+assert.equal(explain({answer:'B',explanationKo:'그대로 유지'}),'그대로 유지');
+const help=new Function('esc','library',explanationSource+html.slice(html.indexOf('const questionHintByLesson='),html.indexOf('function bankScreen()'))+';return questionHelpMarkup')(String,[]);
 assert.equal(help({lessonIds:['L-D1-01'],explanationKo:'SECRET'},true),'');
 assert(!help({lessonIds:['L-D1-01'],explanationKo:'SECRET'},false).includes('SECRET'));
 assert(help({lessonIds:['L-D1-01'],explanationKo:'SECRET'},false,true).includes('SECRET'));
@@ -148,7 +152,9 @@ console.log('PASS: gesture direction, practice-only hints and no premature expla
 const activePacks=['questions.json','questions.extra.json','questions.mock.json','questions.mock.expansion.json'].map(f=>JSON.parse(readFileSync('content/associate-v2/'+f,'utf8')).questions);
 const live=new Map([...activePacks[0],...activePacks[1],...activePacks[3],...activePacks[2]].map(q=>[q.id,q]));
 const archived=JSON.parse(readFileSync('content/associate-v2/questions.previous-20261212.json','utf8')).questions;
-assert.equal(live.size,850);assert.equal(archived.length,125);assert.equal([...live.values()].filter(q=>q.code?.language==='python').length,0);
+assert.equal(live.size,850);
+for(const q of live.values())assert(!/^\s*(?:정답\s*[:：]\s*|정답은\s*)[A-D](?=\s|[.．):：]|$)/u.test(explain(q)),q.id+' stale answer letter');
+assert(help({lessonIds:['L-D1-01'],answer:'B',explanationKo:'정답: B. 예시'},false,true).includes('정답: 예시'));assert.equal(archived.length,125);assert.equal([...live.values()].filter(q=>q.code?.language==='python').length,0);
 assert(archived.every(q=>live.get(q.id)?.answer===q.answer));
 const revisionSrc=html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'));
 const restore=new Function(revisionSrc+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
