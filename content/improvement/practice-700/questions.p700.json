@@ -14673,6 +14673,3156 @@
         ],
         "reviewedOn": "2026-12-11"
       }
+    },
+    {
+      "id": "Q-D2-131",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "A warehouse needs forty identical shelving units placed at different paths. Which arc best meets this requirement?",
+      "stemKo": "창고에 똑같은 선반 유닛 40개를 서로 다른 경로에 배치해야 합니다. 이 요구사항에 가장 맞는 아크는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Variant set",
+          "textKo": "배리언트 세트",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 대안] 배리언트 세트는 대안 중 하나를 고릅니다. 여러 위치에 배치하지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "Sublayer",
+          "textKo": "서브레이어",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 서브레이어 배치] 서브레이어는 같은 경로에 오피니언을 겹칠 뿐 한 에셋을 여러 경로에 놓지 못합니다."
+        },
+        {
+          "id": "C",
+          "text": "Specializes",
+          "textKo": "스페셜라이즈",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 기본값] 스페셜라이즈는 덮어쓸 수 있는 기본값을 줍니다. 배치 아크가 아닙니다."
+        },
+        {
+          "id": "D",
+          "text": "Reference",
+          "textKo": "레퍼런스",
+          "correct": true,
+          "explanationKo": "[정답] 같은 에셋을 여러 위치에 배치하라는 요구는 레퍼런스입니다. 반복이 많으면 instanceable 레퍼런스도 고려합니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 여러 위치 배치 = 레퍼런스입니다.\n\n왜 그런가요?\n\"같은 에셋을 여러 위치에 배치\"하라는 요구는 레퍼런스입니다. 반복이 많다면 instanceable 레퍼런스를 고려합니다.\n\n기억 팁: 배치 = 레퍼런스.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 1단계 '같은 에셋을 여러 위치에 배치 → 레퍼런스'",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-132",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "A city-block scan is huge; artists want to open the scene fast and bring the scan in only when needed. Which arc?",
+      "stemKo": "도시 블록 스캔이 거대합니다. 아티스트는 장면을 빨리 열고 스캔은 필요할 때만 가져오려 합니다. 어떤 아크입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Payload",
+          "textKo": "페이로드",
+          "correct": true,
+          "explanationKo": "[정답] 무거운 디테일을 선택적으로 로드하라는 요구는 페이로드이며, 스테이지를 열 때 로드 여부를 정할 수 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "Reference",
+          "textKo": "레퍼런스",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레퍼런스 = 선택 로드] 레퍼런스는 항상 합성됩니다. 로드를 미루는 기능이 없습니다."
+        },
+        {
+          "id": "C",
+          "text": "Inherits",
+          "textKo": "인헤릿",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 전파] 인헤릿은 클래스 오피니언 전파용입니다. 정답의 근거: 선택적 로드 = 페이로드입니다."
+        },
+        {
+          "id": "D",
+          "text": "Sublayer",
+          "textKo": "서브레이어",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어 추가] 서브레이어도 스택에 들어가면 함께 합성됩니다. 정답의 근거: 선택적 로드 = 페이로드입니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 선택적 로드 = 페이로드입니다.\n\n왜 그런가요?\n\"무거운 디테일을 선택적으로 로드\"하라는 요구는 페이로드입니다. 스테이지를 열 때 로드 여부를 정할 수 있습니다.\n\n기억 팁: selectively load = 페이로드.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 2단계 '무거운 디테일을 선택적으로 로드 → 페이로드'",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-133",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "A forklift asset must offer three battery-pack options that users switch between. Which arc?",
+      "stemKo": "지게차 에셋이 사용자가 바꿔 고를 수 있는 배터리 팩 옵션 세 가지를 제공해야 합니다. 어떤 아크입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Three file copies",
+          "textKo": "파일 복사본 셋",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 파일 복사] 배리언트를 써야 할 곳에 파일 복사본을 여러 개 만드는 것은 흔한 실수입니다."
+        },
+        {
+          "id": "B",
+          "text": "Variant set",
+          "textKo": "배리언트 세트",
+          "correct": true,
+          "explanationKo": "[정답] 여러 대안 중 선택하라는 요구는 배리언트 세트입니다. 파일 복사본보다 관리가 쉽습니다."
+        },
+        {
+          "id": "C",
+          "text": "Payload arc",
+          "textKo": "페이로드 아크",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 로드 = 선택] 페이로드는 로드 여부만 제어합니다. 대안을 고르지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "Inherits arc",
+          "textKo": "인헤릿 아크",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 전파 = 선택] 인헤릿은 일괄 전파용입니다. 대안 선택이 아닙니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 대안 선택 = 배리언트 세트입니다.\n\n왜 그런가요?\n\"색상/모듈/LOD 등 여러 대안 중 선택\"하라는 요구는 배리언트 세트입니다. 대안을 각각 다른 파일로 복사해 두는 것보다 관리가 쉽습니다.\n\n기억 팁: 옵션 고르기 = 배리언트.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 3단계 '여러 대안 중 선택 → 배리언트 세트'",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-134",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Layout, physics, and lighting teams all edit /Factory/Line1 at the same time, each in their own file. Which arc organizes this?",
+      "stemKo": "레이아웃, 물리, 조명 팀이 동시에 각자 파일에서 /Factory/Line1을 편집합니다. 이를 정리하는 아크는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Variant set",
+          "textKo": "배리언트 세트",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 대안] 배리언트는 하나만 고르는 장치라 세 팀의 작업을 동시에 반영하지 못합니다."
+        },
+        {
+          "id": "B",
+          "text": "Reference arc",
+          "textKo": "레퍼런스 아크",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 가져오기] 레퍼런스는 다른 프림을 가져와 배치합니다. 같은 경로에서 팀별 분업을 정리하지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "Sublayer",
+          "textKo": "서브레이어",
+          "correct": true,
+          "explanationKo": "[정답] 여러 팀이 같은 씬 경로에 각자 작업하라는 요구는 서브레이어(팀별 레이어)입니다."
+        },
+        {
+          "id": "D",
+          "text": "Payload arc",
+          "textKo": "페이로드 아크",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 로드 제어] 페이로드는 로드 제어용입니다. 분업 구조가 아닙니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 팀별 분업, 같은 경로 = 서브레이어입니다.\n\n왜 그런가요?\n\"여러 팀이 같은 씬 경로에 각자 작업\"하라는 요구는 서브레이어(팀별 레이어)입니다. 팀마다 자기 레이어에만 쓰고, 씬 파일이 레이어들을 쌓습니다.\n\n기억 팁: 분업 = 서브레이어.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 4단계 '여러 팀이 같은 씬 경로에 각자 작업 → 서브레이어'",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-135",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Every pallet in a scene should receive a new label color from one edit. Which arc?",
+      "stemKo": "장면의 모든 팔레트가 한 번의 수정으로 새 라벨 색을 받아야 합니다. 어떤 아크입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Variant",
+          "textKo": "배리언트",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 선택] 배리언트는 프림마다 선택해야 해 한 번 수정이 되지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "Payload",
+          "textKo": "페이로드",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 로드] 페이로드는 로드 제어용입니다. 일괄 전파를 하지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "Sublayer",
+          "textKo": "서브레이어",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어 추가] 서브레이어는 같은 경로에 겹칠 뿐, 여러 프림에 전파하지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "Inherits",
+          "textKo": "인헤릿",
+          "correct": true,
+          "explanationKo": "[정답] 모든 같은 종류 프림에 한 번에 수정 사항을 전파하라는 요구는 인헤릿(클래스 프림)입니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 일괄 전파 = 인헤릿입니다.\n\n왜 그런가요?\n\"모든 같은 종류 프림에 한 번에 수정 사항 전파\"는 인헤릿(클래스 프림)입니다.\n\n기억 팁: broadcast a change = 인헤릿.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 5단계 '일괄 전파는 인헤릿, 덮어쓸 수 있는 기본값은 스페셜라이즈'",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-136",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A team wants a default paint for all bolts that any layer, variant, or reference can override. They used Inherits, and now some overrides from references do not win. Which arc fits better?",
+      "stemKo": "팀이 어떤 레이어·배리언트·레퍼런스든 덮어쓸 수 있는 볼트 기본 색을 원했습니다. 인헤릿을 썼더니 레퍼런스의 일부 오버라이드가 이기지 못합니다. 더 맞는 아크는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Payload",
+          "textKo": "페이로드",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 로드 제어] 페이로드는 로드 제어용이며 기본값 아크가 아닙니다."
+        },
+        {
+          "id": "B",
+          "text": "Specializes",
+          "textKo": "스페셜라이즈",
+          "correct": true,
+          "explanationKo": "[정답] 스페셜라이즈는 가장 약한 아크라 다른 어떤 오피니언도 그 기본값을 이길 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "Stronger inherits",
+          "textKo": "더 강한 인헤릿",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 강도 조정] 인헤릿은 이미 V·R보다 강해 오히려 덮어쓰기를 막습니다."
+        },
+        {
+          "id": "D",
+          "text": "Sublayer stack",
+          "textKo": "서브레이어 스택",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어] 서브레이어는 여러 프림에 기본값을 전파하지 않습니다. 정답의 근거: 덮어쓸 수 있는 기본값 = 스페셜라이즈입니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 덮어쓸 수 있는 기본값 = 스페셜라이즈입니다.\n\n왜 그런가요?\n\"기본값은 제공하되 어디서든 덮어쓸 수 있게\"는 스페셜라이즈입니다. 가장 약한 기본값이 필요할 때 인헤릿을 쓰면 의도보다 강한 오피니언이 됩니다.\n\n기억 팁: 추천값 = 스페셜라이즈.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 5단계 '일괄 전파는 인헤릿, 덮어쓸 수 있는 기본값은 스페셜라이즈'",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-137",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A planner tries to place a conveyor at both /Line/A and /Line/B by adding conveyor.usd to the shot's subLayers twice. Why does this fail?",
+      "stemKo": "플래너가 컨베이어를 /Line/A와 /Line/B 두 곳에 두려고 conveyor.usd를 샷의 subLayers에 두 번 넣습니다. 왜 실패합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Sublayers can't place at two paths",
+          "textKo": "서브레이어는 두 경로 배치 불가",
+          "correct": true,
+          "explanationKo": "[정답] 서브레이어는 같은 경로에 오피니언을 겹칠 뿐, 한 에셋을 /A, /B 두 경로에 놓을 수 없습니다. 레퍼런스가 맞습니다."
+        },
+        {
+          "id": "B",
+          "text": "The file must be .usdz first",
+          "textKo": "파일을 먼저 .usdz로 바꿔야 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 포맷] 포맷은 배치 경로와 관계없습니다. 정답의 근거: 여러 위치 배치는 서브레이어가 아니라 레퍼런스입니다."
+        },
+        {
+          "id": "C",
+          "text": "Two sublayers always average out",
+          "textKo": "서브레이어 둘은 항상 평균 낸다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 평균] 오피니언은 평균 내지 않습니다. 핵심은 경로입니다. 정답의 근거: 여러 위치 배치는 서브레이어가 아니라 레퍼런스입니다."
+        },
+        {
+          "id": "D",
+          "text": "Sublayers only accept one file",
+          "textKo": "서브레이어는 파일 하나만 받는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 개수 제한] 여러 파일을 서브레이어할 수 있습니다. 문제는 경로입니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 여러 위치 배치는 서브레이어가 아니라 레퍼런스입니다.\n\n왜 그런가요?\n서브레이어는 같은 경로에 오피니언을 겹칠 뿐, 한 에셋을 /A, /B 두 경로에 놓을 수 없습니다. 같은 에셋을 여러 위치에 배치하려면 레퍼런스를 씁니다.\n\n기억 팁: 겹치기로는 분신이 안 된다.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 1단계 '같은 에셋을 여러 위치에 배치 → 레퍼런스'",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-138",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Requirement: '30 robots in a cell; each can choose a gripper; high-res meshes load only on demand.' Which arc set fits?",
+      "stemKo": "요구사항: '셀에 로봇 30대, 각자 그리퍼 선택 가능, 고해상도 메시는 필요할 때만 로드.' 맞는 아크 묶음은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Reference only, for everything",
+          "textKo": "모든 것을 레퍼런스 하나로",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 단일 아크] 레퍼런스만으로는 대안 선택과 로드 제어를 할 수 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "Sublayer + inherits + specializes",
+          "textKo": "서브레이어 + 인헤릿 + 스페셜라이즈",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 엉뚱한 조합] 세 요구사항 중 어느 것도 이 조합과 맞지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "Reference + variant set + payload",
+          "textKo": "레퍼런스 + 배리언트 세트 + 페이로드",
+          "correct": true,
+          "explanationKo": "[정답] 배치는 레퍼런스, 그리퍼 선택은 배리언트 세트, 선택적 로드는 페이로드입니다. 요구사항이 여러 개면 조합합니다."
+        },
+        {
+          "id": "D",
+          "text": "Payload + sublayer + file copies",
+          "textKo": "페이로드 + 서브레이어 + 파일 복사본",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 복사] 그리퍼마다 파일을 복사하는 것은 배리언트보다 관리가 어렵습니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 요구사항마다 아크를 골라 조합합니다.\n\n왜 그런가요?\n여러 요구사항이 동시에 있으면 아크를 조합합니다. 예: '로봇 30대를 배치하고, 각 로봇은 그리퍼 종류를 고를 수 있으며, 고해상도 메시는 필요할 때만 로드' → 레퍼런스 + 배리언트 세트 + 페이로드.\n\n기억 팁: 배치·선택·로드.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 6단계 '요구사항이 여러 개면 조합'",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-139",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "What is the recommended first step when an exam scenario asks 'which arc best meets the requirement'?",
+      "stemKo": "시험 시나리오가 '요구사항에 가장 맞는 아크는?'이라고 물을 때 권장되는 첫 단계는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Choose the arc with fewest files",
+          "textKo": "파일 수가 가장 적은 아크를 고른다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 파일 수] 파일 수는 아크 선택 기준이 아닙니다. 정답의 근거: 먼저 요구사항의 동사를 찾습니다."
+        },
+        {
+          "id": "B",
+          "text": "Pick the strongest arc in LIVRPS",
+          "textKo": "LIVRPS에서 가장 강한 아크를 고른다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 강도 기준] 강도는 충돌 해결 규칙입니다. 요구사항에 맞는 아크를 고르는 기준이 아닙니다."
+        },
+        {
+          "id": "C",
+          "text": "Always start with a sublayer",
+          "textKo": "항상 서브레이어부터 시작한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 서브레이어 만능] 모든 문제를 서브레이어로 풀려는 것은 흔한 실수입니다."
+        },
+        {
+          "id": "D",
+          "text": "Find the requirement's key verb",
+          "textKo": "요구사항의 핵심 동사를 찾는다",
+          "correct": true,
+          "explanationKo": "[정답] 배치, 선택적 로드, 대안 선택, 분업, 일괄 전파, 덮어쓸 수 있는 기본값 같은 핵심 동사를 먼저 찾습니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 먼저 요구사항의 동사를 찾습니다.\n\n왜 그런가요?\n요구사항의 핵심 동사(배치, 선택적 로드, 대안 선택, 분업, 일괄 전파, 덮어쓸 수 있는 기본값)를 먼저 찾습니다. 키워드마다 맞는 아크가 정해져 있습니다.\n\n기억 팁: 공구 이름보다 할 일을 먼저.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 핵심 먼저: 3줄 요약",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-140",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A robot model has LOD0, LOD1, and LOD2 versions, and each shot picks one. Which arc should hold them?",
+      "stemKo": "로봇 모델에 LOD0, LOD1, LOD2 버전이 있고 샷마다 하나를 고릅니다. 어떤 아크에 담아야 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Inherits from LOD2",
+          "textKo": "LOD2에서 인헤릿",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 인헤릿] 인헤릿은 전파 장치입니다. 대안 선택이 아닙니다. 정답의 근거: LOD 선택 = 배리언트 세트입니다."
+        },
+        {
+          "id": "B",
+          "text": "Three payloads loaded together",
+          "textKo": "함께 로드한 페이로드 셋",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 페이로드 셋] 셋을 함께 로드하면 하나만 고르는 요구와 맞지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "A sublayer per LOD",
+          "textKo": "LOD마다 서브레이어",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 서브레이어] 서브레이어는 모두 겹쳐서 하나만 고를 수 없습니다."
+        },
+        {
+          "id": "D",
+          "text": "A variant set",
+          "textKo": "배리언트 세트",
+          "correct": true,
+          "explanationKo": "[정답] LOD처럼 여러 대안 중 하나를 고르는 요구는 배리언트 세트입니다. LOD 선택 = 배리언트 세트입니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. LOD 선택 = 배리언트 세트입니다.\n\n왜 그런가요?\n\"색상/모듈/LOD 등 여러 대안 중 선택\"하라는 요구는 배리언트 세트입니다.\n\n기억 팁: LOD 고르기 = 배리언트.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 3단계 '여러 대안 중 선택 → 배리언트 세트'",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-141",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A team made 'robot_red.usd', 'robot_blue.usd', and 'robot_green.usd' as full copies. Every geometry fix now must be applied three times. What should they have used?",
+      "stemKo": "팀이 'robot_red.usd', 'robot_blue.usd', 'robot_green.usd'를 통째로 복사해 만들었습니다. 이제 지오메트리 수정을 세 번씩 해야 합니다. 무엇을 썼어야 했습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "One asset, color variant set",
+          "textKo": "에셋 하나 + 색 배리언트",
+          "correct": true,
+          "explanationKo": "[정답] 대안을 각각 다른 파일로 복사해 두는 것보다 배리언트 세트로 관리하는 편이 쉽습니다."
+        },
+        {
+          "id": "B",
+          "text": "Three payloads, one per color",
+          "textKo": "색마다 페이로드를 하나씩 두기",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 페이로드] 페이로드는 로드 제어용이라 대안 선택 문제를 풀지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "A sublayer for each copy",
+          "textKo": "복사본마다 서브레이어 하나씩",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 서브레이어] 복사본을 쌓아도 같은 수정을 여러 번 해야 하는 문제는 남습니다."
+        },
+        {
+          "id": "D",
+          "text": "A relocate per color",
+          "textKo": "색마다 리로케이트를 하나씩",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 리로케이트] 리로케이트는 경로를 옮겨 보이게 할 뿐입니다. 정답의 근거: 대안은 복사본이 아니라 배리언트로 둡니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 대안은 복사본이 아니라 배리언트로 둡니다.\n\n왜 그런가요?\n\"색상/모듈/LOD 등 여러 대안 중 선택\"하라는 요구는 배리언트 세트입니다. 대안을 각각 다른 파일로 복사해 두는 것보다 관리가 쉽습니다.\n\n기억 팁: 복사 세 벌 대신 메뉴 하나.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 3단계 '여러 대안 중 선택 → 배리언트 세트'",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-142",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A class prim is used to broadcast a default; one robot is meant to override it with a referenced value. What does this code print?",
+      "stemKo": "기본값을 전파하려고 클래스 프림을 썼고, 한 로봇은 레퍼런스 값으로 덮어쓰려 합니다. 다음 코드는 무엇을 출력합니까?",
+      "code": {
+        "language": "python",
+        "source": "from pxr import Usd, Sdf\npaint_src = Sdf.Layer.CreateAnonymous()\nps = Usd.Stage.Open(paint_src)\nps.DefinePrim(\"/Bot\").CreateAttribute(\"paint\", Sdf.ValueTypeNames.String).Set(\"orange\")\nps.SetDefaultPrim(ps.GetPrimAtPath(\"/Bot\"))\ncell = Usd.Stage.CreateInMemory()\ncell.CreateClassPrim(\"/_Paint\").CreateAttribute(\"paint\", Sdf.ValueTypeNames.String).Set(\"gray\")\nbot = cell.DefinePrim(\"/Cell/Bot\")\nbot.GetInherits().AddInherit(\"/_Paint\")\nbot.GetReferences().AddReference(paint_src.identifier)\nprint(bot.GetAttribute(\"paint\").Get())"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "orange",
+          "textKo": "orange",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레퍼런스 우선] 인헤릿은 레퍼런스보다 강합니다. 레퍼런스 값이 이기지 못합니다."
+        },
+        {
+          "id": "B",
+          "text": "gray",
+          "textKo": "gray",
+          "correct": true,
+          "explanationKo": "[정답] 인헤릿(I)은 레퍼런스(R)보다 강해 클래스의 gray가 이깁니다. 덮어쓸 수 있는 기본값이 필요했다면 스페셜라이즈가 맞습니다."
+        },
+        {
+          "id": "C",
+          "text": "None",
+          "textKo": "None",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 클래스 무시] 클래스 프림의 오피니언은 인헤릿으로 전파됩니다. 정답의 근거: 인헤릿은 레퍼런스보다 강합니다."
+        },
+        {
+          "id": "D",
+          "text": "gray orange",
+          "textKo": "gray orange",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 둘 다 출력] 어트리뷰트 값은 하나로 정해집니다. 정답의 근거: 인헤릿은 레퍼런스보다 강합니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 인헤릿은 레퍼런스보다 강합니다.\n\n왜 그런가요?\n가장 약한 기본값이 필요할 때 인헤릿을 사용하면 의도보다 강한 오피니언이 됩니다. 스페셜라이즈는 가장 약한 아크라서 다른 어떤 오피니언도 이 기본값을 이길 수 있습니다.\n\n기억 팁: 기본값인데 너무 셌다.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 5단계 '일괄 전파는 인헤릿, 덮어쓸 수 있는 기본값은 스페셜라이즈'",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "scope:advanced",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-143",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A digital-twin plan says: 'Place 500 identical racks; let QA swap rack versions per shot; keep each rack's scan unloaded until inspected; give all racks one editable default color that anything can override.' Which arc set fits all four?",
+      "stemKo": "디지털 트윈 계획: '같은 랙 500개 배치, QA가 샷마다 랙 버전 교체, 각 랙의 스캔은 검사 전까지 언로드, 모든 랙에 무엇이든 덮어쓸 수 있는 기본 색 하나.' 네 가지 모두에 맞는 아크 묶음은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Reference, payload, payload, inherits",
+          "textKo": "레퍼런스, 페이로드, 페이로드, 인헤릿",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 페이로드 선택] 페이로드는 대안 선택을 하지 않습니다. 정답의 근거: 요구사항 넷 = 아크 넷의 조합입니다."
+        },
+        {
+          "id": "B",
+          "text": "Reference, variant, payload, inherits",
+          "textKo": "레퍼런스, 배리언트, 페이로드, 인헤릿",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 인헤릿 기본값] 인헤릿은 강해서 '무엇이든 덮어쓸 수 있는' 기본값과 맞지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "Sublayer, variant, payload, specializes",
+          "textKo": "서브레이어, 배리언트, 페이로드, 스페셜라이즈",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 서브레이어 배치] 서브레이어로는 한 에셋을 500개 경로에 놓을 수 없습니다."
+        },
+        {
+          "id": "D",
+          "text": "Reference, variant, payload, specializes",
+          "textKo": "레퍼런스, 배리언트, 페이로드, 스페셜라이즈",
+          "correct": true,
+          "explanationKo": "[정답] 배치는 레퍼런스, 버전 교체는 배리언트, 선택적 로드는 페이로드, 덮어쓸 수 있는 기본값은 스페셜라이즈입니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 요구사항 넷 = 아크 넷의 조합입니다.\n\n왜 그런가요?\n키워드마다 맞는 아크가 정해져 있습니다: 여러 위치 배치는 레퍼런스, 대안 선택은 배리언트 세트, 필요할 때만 로드는 페이로드, 덮어쓸 수 있는 기본값은 스페셜라이즈입니다.\n\n기억 팁: 동사 넷, 공구 넷.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 1단계 '같은 에셋을 여러 위치에 배치 → 레퍼런스', 2단계 '무거운 디테일을 선택적으로 로드 → 페이로드', 5단계 '일괄 전파는 인헤릿, 덮어쓸 수 있는 기본값은 스페셜라이즈'",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-144",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "What is a class prim, as used with the Inherits arc?",
+      "stemKo": "인헤릿 아크와 함께 쓰는 클래스 프림이란 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A prim whose type is always Mesh",
+          "textKo": "타입이 항상 Mesh인 프림",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 타입] 클래스 프림은 타입과 관계없이 class 지정자로 정의합니다."
+        },
+        {
+          "id": "B",
+          "text": "A shared, unrendered opinion holder",
+          "textKo": "렌더 안 되는 공유용 프림",
+          "correct": true,
+          "explanationKo": "[정답] 클래스 프림은 class 지정자로 정의된, 직접 렌더되지 않는 공유 오피니언용 프림입니다."
+        },
+        {
+          "id": "C",
+          "text": "A prim that loads only on demand",
+          "textKo": "필요할 때만 로드되는 프림",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 페이로드] 필요할 때 로드는 페이로드의 특징입니다. 정답의 근거: 클래스 프림은 공유 오피니언을 담는 렌더되지 않는 프림입니다."
+        },
+        {
+          "id": "D",
+          "text": "The root prim found in every layer",
+          "textKo": "모든 레이어에 있는 루트 프림",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 루트] 클래스 프림이 루트 프림을 뜻하지는 않습니다. 정답의 근거: 클래스 프림은 공유 오피니언을 담는 렌더되지 않는 프림입니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 클래스 프림은 공유 오피니언을 담는 렌더되지 않는 프림입니다.\n\n왜 그런가요?\nClass prim은 class 지정자로 정의된, 직접 렌더되지 않는 공유 오피니언용 프림입니다. 인헤릿으로 여러 프림에 오피니언을 전파합니다.\n\n기억 팁: class = 공용 서식, 직접 쓰지 않음.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 핵심 용어",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-145",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "A scene repeats the same bolt asset 20,000 times. Besides referencing it, what should the team consider?",
+      "stemKo": "장면에 같은 볼트 에셋이 2만 번 반복됩니다. 레퍼런스 외에 팀이 고려해야 할 것은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Copying the file 20,000 times",
+          "textKo": "파일을 2만 번 복사해 두기",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 파일 복사] 복사는 관리와 메모리 비용만 늘립니다. 정답의 근거: 반복이 많으면 instanceable 레퍼런스입니다."
+        },
+        {
+          "id": "B",
+          "text": "A sublayer per bolt",
+          "textKo": "볼트마다 서브레이어를 하나씩",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 서브레이어] 서브레이어는 같은 경로를 겹칠 뿐이며 반복 배치에 맞지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "A variant per bolt",
+          "textKo": "볼트마다 배리언트를 하나씩",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 배리언트] 배리언트는 대안 선택용입니다. 반복 비용을 줄이지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "Instanceable references",
+          "textKo": "instanceable 지정",
+          "correct": true,
+          "explanationKo": "[정답] 반복이 많다면 instanceable 레퍼런스를 고려합니다. 반복이 많으면 instanceable 레퍼런스입니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 반복이 많으면 instanceable 레퍼런스입니다.\n\n왜 그런가요?\n\"같은 에셋을 여러 위치에 배치\"하라는 요구는 레퍼런스입니다. 반복이 많다면 instanceable 레퍼런스를 고려합니다.\n\n기억 팁: 많이 반복 = 공유.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 1단계 '같은 에셋을 여러 위치에 배치 → 레퍼런스'",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-146",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "In an exam scenario, which arc does the phrase 'selectively load' point to?",
+      "stemKo": "시험 시나리오에서 'selectively load'라는 표현은 어떤 아크를 가리킵니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Inherits",
+          "textKo": "인헤릿",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 전파] 인헤릿은 broadcast a change에 해당합니다."
+        },
+        {
+          "id": "B",
+          "text": "Specializes",
+          "textKo": "스페셜라이즈",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 기본값] 스페셜라이즈는 덮어쓸 수 있는 기본값입니다. 로드와 관계없습니다."
+        },
+        {
+          "id": "C",
+          "text": "Payload",
+          "textKo": "페이로드",
+          "correct": true,
+          "explanationKo": "[정답] selectively load는 선택적으로 로드한다는 뜻으로, 페이로드에 해당합니다."
+        },
+        {
+          "id": "D",
+          "text": "Sublayer",
+          "textKo": "서브레이어",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 분업] 서브레이어는 팀별 분업에 해당합니다. 정답의 근거: selectively load = 페이로드입니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. selectively load = 페이로드입니다.\n\n왜 그런가요?\n시험 영어 selectively load는 선택적으로 로드하다(페이로드), broadcast a change는 변경을 한꺼번에 전파하다(인헤릿)입니다.\n\n기억 팁: load가 보이면 payload.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 2단계 '무거운 디테일을 선택적으로 로드 → 페이로드'",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-147",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "In an exam scenario, which arc does 'broadcast a change to all similar prims' point to?",
+      "stemKo": "시험 시나리오에서 'broadcast a change to all similar prims'는 어떤 아크를 가리킵니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Reference",
+          "textKo": "레퍼런스",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 배치] 레퍼런스는 여러 위치 배치에 해당합니다. 정답의 근거: broadcast = 인헤릿입니다."
+        },
+        {
+          "id": "B",
+          "text": "Payload",
+          "textKo": "페이로드",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 로드] 페이로드는 selectively load에 해당합니다. 정답의 근거: broadcast = 인헤릿입니다."
+        },
+        {
+          "id": "C",
+          "text": "Variant set",
+          "textKo": "배리언트 세트",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 선택] 배리언트 세트는 대안 중 선택입니다. 정답의 근거: broadcast = 인헤릿입니다."
+        },
+        {
+          "id": "D",
+          "text": "Inherits",
+          "textKo": "인헤릿",
+          "correct": true,
+          "explanationKo": "[정답] broadcast a change는 변경을 한꺼번에 전파한다는 뜻으로, 클래스 프림을 쓰는 인헤릿입니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. broadcast = 인헤릿입니다.\n\n왜 그런가요?\n\"모든 같은 종류 프림에 한 번에 수정 사항 전파\"는 인헤릿(클래스 프림)입니다.\n\n기억 팁: broadcast = 방송 = 인헤릿.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 5단계 '일괄 전파는 인헤릿, 덮어쓸 수 있는 기본값은 스페셜라이즈'",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-148",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Why is Specializes the right choice for 'a default that anything can override'?",
+      "stemKo": "'무엇이든 덮어쓸 수 있는 기본값'에 스페셜라이즈가 맞는 이유는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It loads only on demand",
+          "textKo": "필요할 때만 로드되어서",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 페이로드] 로드 제어는 페이로드의 특징입니다. 정답의 근거: 가장 약해서 무엇이든 이깁니다."
+        },
+        {
+          "id": "B",
+          "text": "It is the strongest arc",
+          "textKo": "가장 강한 아크라서",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 가장 강함] 가장 강하면 오히려 덮어쓰기가 어려워집니다. 정답의 근거: 가장 약해서 무엇이든 이깁니다."
+        },
+        {
+          "id": "C",
+          "text": "It is the weakest arc",
+          "textKo": "가장 약한 아크라서",
+          "correct": true,
+          "explanationKo": "[정답] 스페셜라이즈는 가장 약한 아크라서 다른 어떤 오피니언도 이 기본값을 이길 수 있습니다."
+        },
+        {
+          "id": "D",
+          "text": "It copies values to each prim",
+          "textKo": "값을 프림마다 복사해서",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 복사] 스페셜라이즈는 값을 복사하지 않고 합성합니다. 정답의 근거: 가장 약해서 무엇이든 이깁니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 가장 약해서 무엇이든 이깁니다.\n\n왜 그런가요?\n\"기본값은 제공하되 어디서든 덮어쓸 수 있게\"는 스페셜라이즈입니다. 스페셜라이즈는 가장 약한 아크라서 다른 어떤 오피니언도 이 기본값을 이길 수 있습니다.\n\n기억 팁: 가장 약한 추천값.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 5단계 '일괄 전파는 인헤릿, 덮어쓸 수 있는 기본값은 스페셜라이즈'",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-149",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A sim team, a look-dev team, and a layout team share a robot cell. Each robot should also offer two sensor packs. Which combination fits?",
+      "stemKo": "시뮬레이션 팀, 룩데브 팀, 레이아웃 팀이 로봇 셀을 공유합니다. 각 로봇은 센서 팩 두 종류도 제공해야 합니다. 어떤 조합이 맞습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Team sublayers + a sensor variant set",
+          "textKo": "팀별 서브레이어 + 센서 배리언트 세트",
+          "correct": true,
+          "explanationKo": "[정답] 같은 경로에서 팀별 분업은 서브레이어, 센서 팩 선택은 배리언트 세트입니다."
+        },
+        {
+          "id": "B",
+          "text": "Team payloads + sensor sublayers",
+          "textKo": "팀별 페이로드 + 센서 서브레이어",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 역할 혼동] 페이로드는 분업 구조가 아니고, 서브레이어는 대안 선택을 못 합니다."
+        },
+        {
+          "id": "C",
+          "text": "One shared file + sensor file copies",
+          "textKo": "공유 파일 하나 + 센서 파일 복사본",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 단일 파일] 한 파일을 함께 고치면 충돌하고, 복사본은 관리가 어렵습니다."
+        },
+        {
+          "id": "D",
+          "text": "Team inherits + sensor references",
+          "textKo": "팀별 인헤릿 + 센서 레퍼런스",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 인헤릿 분업] 인헤릿은 일괄 전파용이라 팀 분업 구조가 아닙니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 분업은 서브레이어, 선택은 배리언트입니다.\n\n왜 그런가요?\n\"여러 팀이 같은 씬 경로에 각자 작업\"은 서브레이어, \"여러 대안 중 선택\"은 배리언트 세트입니다. 요구사항이 여러 개면 아크를 조합합니다.\n\n기억 팁: 분업 + 옵션.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 3단계 '여러 대안 중 선택 → 배리언트 세트', 4단계 '여러 팀이 같은 씬 경로에 각자 작업 → 서브레이어'",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-150",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A reviewer opens a large factory and finds every heavy machine already loaded, though the plan said 'load on demand'. The machines were brought in with references. What is the fix?",
+      "stemKo": "리뷰어가 큰 공장을 열었더니 계획은 '필요할 때 로드'였는데 무거운 기계가 이미 모두 로드되어 있습니다. 기계는 레퍼런스로 들여왔습니다. 해결책은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Bring heavy parts in as payloads",
+          "textKo": "무거운 부분을 페이로드로 들인다",
+          "correct": true,
+          "explanationKo": "[정답] 페이로드는 스테이지를 열 때 로드 여부를 정할 수 있습니다. 레퍼런스는 항상 합성됩니다."
+        },
+        {
+          "id": "B",
+          "text": "Switch the references to sublayers",
+          "textKo": "레퍼런스를 서브레이어로 바꾼다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 서브레이어] 서브레이어도 로드 제어가 없습니다. 정답의 근거: 필요할 때 로드는 페이로드입니다."
+        },
+        {
+          "id": "C",
+          "text": "Add a variant named unloaded",
+          "textKo": "unloaded라는 배리언트를 추가한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 배리언트] 배리언트는 대안 선택이며 로드 제어 장치가 아닙니다."
+        },
+        {
+          "id": "D",
+          "text": "Mark the machines as class prims",
+          "textKo": "기계를 클래스 프림으로 표시한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 클래스] 클래스 프림은 공유 오피니언용이며 로드를 미루지 않습니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 필요할 때 로드는 페이로드입니다.\n\n왜 그런가요?\n\"무거운 디테일을 선택적으로 로드\"하라는 요구는 페이로드입니다. 스테이지를 열 때 로드 여부를 정할 수 있습니다.\n\n기억 팁: 무거우면 페이로드.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 2단계 '무거운 디테일을 선택적으로 로드 → 페이로드'",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-151",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "All robot arms should share a standard joint-limit opinion that the lead can change once for everyone, and that local edits can still beat. Which arc fits?",
+      "stemKo": "모든 로봇 팔이 리드가 한 번에 바꿀 수 있는 표준 조인트 한계 오피니언을 공유하고, 로컬 편집은 여전히 이길 수 있어야 합니다. 어떤 아크가 맞습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A payload for each arm",
+          "textKo": "팔마다 페이로드를 하나씩",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 로드] 페이로드는 로드 제어용입니다. 정답의 근거: 일괄 전파는 인헤릿입니다."
+        },
+        {
+          "id": "B",
+          "text": "Inherit from a class",
+          "textKo": "클래스 프림에서 인헤릿",
+          "correct": true,
+          "explanationKo": "[정답] 모든 같은 종류 프림에 한 번에 전파하는 요구는 인헤릿입니다. 로컬 오피니언은 인헤릿보다 강하므로 이길 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "A sublayer for each arm",
+          "textKo": "팔마다 서브레이어를 하나씩",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어] 팔마다 레이어를 두면 한 번에 바꾸는 효과가 없습니다."
+        },
+        {
+          "id": "D",
+          "text": "A variant for each arm",
+          "textKo": "팔마다 배리언트를 하나씩",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 선택] 배리언트는 대안을 고르는 장치입니다. 정답의 근거: 일괄 전파는 인헤릿입니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 일괄 전파는 인헤릿입니다.\n\n왜 그런가요?\n\"모든 같은 종류 프림에 한 번에 수정 사항 전파\"는 인헤릿(클래스 프림)입니다. 로컬은 LIVRPS에서 인헤릿보다 강합니다.\n\n기억 팁: 회사 표준 = 인헤릿.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 5단계 '일괄 전파는 인헤릿, 덮어쓸 수 있는 기본값은 스페셜라이즈', 핵심 용어",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-152",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A layout team keeps all departments in one shared file and edit conflicts happen daily. Which change best fits the arc guidance?",
+      "stemKo": "레이아웃 팀이 모든 부서를 공유 파일 하나에 두어 매일 편집 충돌이 납니다. 아크 지침에 가장 맞는 변경은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Load each department as a payload",
+          "textKo": "부서마다 페이로드로 로드한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 페이로드] 로드 제어는 편집 충돌을 해결하지 않습니다. 정답의 근거: 분업은 팀별 서브레이어입니다."
+        },
+        {
+          "id": "B",
+          "text": "Turn each department into a variant",
+          "textKo": "부서마다 배리언트로 만든다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 배리언트] 배리언트는 하나만 선택되므로 모든 부서 작업을 함께 반영하지 못합니다."
+        },
+        {
+          "id": "C",
+          "text": "Give each team its own sublayer",
+          "textKo": "팀마다 자기 서브레이어를 준다",
+          "correct": true,
+          "explanationKo": "[정답] 여러 팀이 같은 씬 경로에 각자 작업하라는 요구는 서브레이어입니다. 팀마다 자기 레이어에만 씁니다."
+        },
+        {
+          "id": "D",
+          "text": "Make one class prim per team",
+          "textKo": "팀마다 클래스 프림을 만든다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 클래스] 클래스는 공유 오피니언용입니다. 분업 구조가 아닙니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 분업은 팀별 서브레이어입니다.\n\n왜 그런가요?\n\"여러 팀이 같은 씬 경로에 각자 작업\"하라는 요구는 서브레이어(팀별 레이어)입니다. 팀마다 자기 레이어에만 쓰고, 씬 파일이 레이어들을 쌓습니다.\n\n기억 팁: 각자 필름 한 장.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 4단계 '여러 팀이 같은 씬 경로에 각자 작업 → 서브레이어'",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-153",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A requirement lists 'place many', 'choose options', and 'load later'. Why should the answer usually include more than one arc?",
+      "stemKo": "요구사항에 '많이 배치', '옵션 선택', '나중에 로드'가 있습니다. 답에 보통 아크가 둘 이상 들어가야 하는 이유는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "One arc can never be used alone",
+          "textKo": "아크는 절대 혼자 쓸 수 없다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 단독 불가] 요구가 하나면 아크 하나로 충분합니다. 정답의 근거: 요구사항이 여러 개면 아크를 조합합니다."
+        },
+        {
+          "id": "B",
+          "text": "USD requires at least two arcs per prim",
+          "textKo": "USD는 프림마다 아크 둘 이상을 요구한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 필수 개수] 그런 규칙은 없습니다. 요구사항에 따라 조합합니다."
+        },
+        {
+          "id": "C",
+          "text": "Each verb maps to a different arc",
+          "textKo": "동사마다 맞는 아크가 다르다",
+          "correct": true,
+          "explanationKo": "[정답] 키워드마다 맞는 아크가 정해져 있어, 요구사항이 여러 개면 아크를 조합합니다."
+        },
+        {
+          "id": "D",
+          "text": "More arcs always make files smaller",
+          "textKo": "아크가 많을수록 파일이 작아진다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 용량] 아크 개수는 파일 크기와 관계없습니다. 정답의 근거: 요구사항이 여러 개면 아크를 조합합니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 요구사항이 여러 개면 아크를 조합합니다.\n\n왜 그런가요?\n키워드마다 맞는 아크가 정해져 있습니다. 여러 요구사항이 동시에 있으면 아크를 조합합니다.\n\n기억 팁: 동사 셋 → 공구 셋.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 핵심 먼저: 3줄 요약",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-154",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A tablet asset offers LOD variants and a shot switches its selection. What does this code print?",
+      "stemKo": "태블릿 에셋이 LOD 배리언트를 제공하고 샷이 선택을 바꿉니다. 다음 코드는 무엇을 출력합니까?",
+      "code": {
+        "language": "python",
+        "source": "from pxr import Usd, Sdf\nkiosk = Usd.Stage.CreateInMemory()\ntab = kiosk.DefinePrim(\"/Kiosk/Tablet\")\nlod = tab.GetVariantSets().AddVariantSet(\"lod\")\nfor name, faces in [(\"low\", 200), (\"high\", 20000)]:\n    lod.AddVariant(name)\n    lod.SetVariantSelection(name)\n    with lod.GetVariantEditContext():\n        tab.CreateAttribute(\"faceCount\", Sdf.ValueTypeNames.Int).Set(faces)\nlod.SetVariantSelection(\"low\")\nfirst = tab.GetAttribute(\"faceCount\").Get()\nlod.SetVariantSelection(\"high\")\nprint(first, tab.GetAttribute(\"faceCount\").Get())"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "20200 20200",
+          "textKo": "20200 20200",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 합산] 대안의 값을 더하지 않습니다. 선택된 하나만 보입니다. 정답의 근거: 배리언트 선택을 바꾸면 결과가 바뀝니다."
+        },
+        {
+          "id": "B",
+          "text": "20000 20000",
+          "textKo": "20000 20000",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 마지막 작성 고정] 선택을 바꾸기 전에는 low 대안의 값이 보입니다."
+        },
+        {
+          "id": "C",
+          "text": "200 200",
+          "textKo": "200 200",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 선택 무시] 선택을 high로 바꾸면 그 대안의 값으로 바뀝니다."
+        },
+        {
+          "id": "D",
+          "text": "200 20000",
+          "textKo": "200 20000",
+          "correct": true,
+          "explanationKo": "[정답] 배리언트 세트는 이름 붙은 대안 중 하나를 선택하며, 선택만 바꾸면 같은 프림이 다른 값을 보여 줍니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 배리언트 선택을 바꾸면 결과가 바뀝니다.\n\n왜 그런가요?\n\"색상/모듈/LOD 등 여러 대안 중 선택\"하라는 요구는 배리언트 세트입니다. 선택만 바꾸면 같은 에셋이 다른 모습이 됩니다.\n\n기억 팁: 메뉴만 바꾸면 접시가 바뀐다.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 3단계 '여러 대안 중 선택 → 배리언트 세트'",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "scope:advanced",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-155",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A team modeled 'all chairs share a default color that any shot can override' with Inherits. A shot's referenced chair asset carries red, but chairs still show the class color. Which redesign fixes it with the least change?",
+      "stemKo": "팀이 '모든 의자가 어떤 샷에서든 덮어쓸 수 있는 기본 색을 공유'를 인헤릿으로 만들었습니다. 샷에서 레퍼런스한 의자 에셋은 red를 가지는데 의자는 여전히 클래스 색입니다. 가장 적은 변경으로 고치는 재설계는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Add a variant named red to the class",
+          "textKo": "클래스에 red 배리언트를 추가한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 배리언트] 의자마다 선택해야 하고, 기본값 강도 문제도 남습니다."
+        },
+        {
+          "id": "B",
+          "text": "Move the class into a payload",
+          "textKo": "클래스를 페이로드 안으로 옮긴다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 페이로드] 페이로드는 로드 제어용이며 강도 문제를 의도대로 풀지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "Change the Inherits arc to Specializes",
+          "textKo": "인헤릿 아크를 스페셜라이즈로 바꾼다",
+          "correct": true,
+          "explanationKo": "[정답] 스페셜라이즈는 가장 약한 아크라 레퍼런스의 red가 기본값을 이깁니다. 덮어쓸 수 있는 기본값은 스페셜라이즈입니다."
+        },
+        {
+          "id": "D",
+          "text": "Sublayer the chair asset instead",
+          "textKo": "의자 에셋을 대신 서브레이어한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 서브레이어] 서브레이어는 여러 위치 배치를 못 하며 강도 설계를 바꾸지 않습니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 덮어쓸 수 있는 기본값은 스페셜라이즈입니다.\n\n왜 그런가요?\n가장 약한 기본값이 필요할 때 인헤릿을 사용하면 의도보다 강한 오피니언이 됩니다. 스페셜라이즈는 가장 약한 아크라서 다른 어떤 오피니언도 이 기본값을 이길 수 있습니다.\n\n기억 팁: 기본값은 가장 약하게.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 5단계 '일괄 전파는 인헤릿, 덮어쓸 수 있는 기본값은 스페셜라이즈'",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-156",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "Which requirement-to-arc mapping contains an error?",
+      "stemKo": "요구사항과 아크의 짝 중 오류가 있는 것은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Place one asset at two paths: sublayer",
+          "textKo": "한 에셋을 두 경로에 배치: 서브레이어",
+          "correct": true,
+          "explanationKo": "[정답] 서브레이어는 같은 경로에 오피니언을 겹칠 뿐 한 에셋을 두 경로에 놓을 수 없습니다. 여러 위치 배치는 레퍼런스입니다."
+        },
+        {
+          "id": "B",
+          "text": "Pick one of three gripper types: variant set",
+          "textKo": "그리퍼 세 종류 중 선택: 배리언트 세트",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 정상 짝] 대안 선택은 배리언트 세트가 맞습니다. 오류가 아닙니다."
+        },
+        {
+          "id": "C",
+          "text": "Load a dense scan on demand: payload",
+          "textKo": "촘촘한 스캔을 필요할 때 로드: 페이로드",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 정상 짝] 선택적 로드는 페이로드가 맞습니다. 정답의 근거: 여러 위치 배치를 서브레이어로 짝지은 것이 오류입니다."
+        },
+        {
+          "id": "D",
+          "text": "Broadcast one fix to all pallets: inherits",
+          "textKo": "한 수정을 모든 팔레트에 전파: 인헤릿",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 정상 짝] 일괄 전파는 인헤릿이 맞습니다. 정답의 근거: 여러 위치 배치를 서브레이어로 짝지은 것이 오류입니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 여러 위치 배치를 서브레이어로 짝지은 것이 오류입니다.\n\n왜 그런가요?\n서브레이어는 같은 경로에 오피니언을 겹칠 뿐, 한 에셋을 /A, /B 두 경로에 놓을 수 없습니다. 여러 위치 배치는 레퍼런스, 대안 선택은 배리언트, 선택적 로드는 페이로드, 일괄 전파는 인헤릿입니다.\n\n기억 팁: 배치는 레퍼런스.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 1단계 '같은 에셋을 여러 위치에 배치 → 레퍼런스'",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-157",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "In the 'library book and storage locker' analogy, what corresponds to a payload?",
+      "stemKo": "'도서관 책과 창고 보관함' 비유에서 페이로드에 해당하는 것은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The library's opening hours",
+          "textKo": "도서관이 문 여는 운영 시간",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 무관] 비유에서 로드 제어와 관계없는 요소입니다. 정답의 근거: 페이로드 = 필요할 때 여는 보관함입니다."
+        },
+        {
+          "id": "B",
+          "text": "A book already open on the desk",
+          "textKo": "책상에 이미 펼쳐 둔 책 한 권",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레퍼런스와 혼동] 바로 펼쳐 두는 책은 레퍼런스입니다. 정답의 근거: 페이로드 = 필요할 때 여는 보관함입니다."
+        },
+        {
+          "id": "C",
+          "text": "A photocopy of the whole library",
+          "textKo": "도서관 전체를 복사한 사본",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 복사] 컴포지션은 원본을 복사하지 않습니다. 정답의 근거: 페이로드 = 필요할 때 여는 보관함입니다."
+        },
+        {
+          "id": "D",
+          "text": "A locker key; fetch when needed",
+          "textKo": "열쇠만 두고 필요할 때 꺼냄",
+          "correct": true,
+          "explanationKo": "[정답] 페이로드는 창고 보관함 열쇠만 책상에 두고 필요할 때만 꺼내 오는 것에 해당합니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 페이로드 = 필요할 때 여는 보관함입니다.\n\n왜 그런가요?\n레퍼런스는 도서관 책을 내 책상으로 가져와 바로 펼쳐 두는 것이고, 페이로드는 창고 보관함 열쇠만 책상에 두고 필요할 때만 꺼내 오는 것입니다.\n\n기억 팁: 열쇠만 들고 다니기.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 쉬운 비유: 도서관 책과 창고 보관함",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-158",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "A script opens a factory with Usd.Stage.Open(path) and no other argument, and memory spikes as every heavy machine arrives at once. What explains this?",
+      "stemKo": "스크립트가 다른 인자 없이 Usd.Stage.Open(path)로 공장을 열자, 무거운 기계가 한꺼번에 들어와 메모리가 치솟습니다. 이유는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It loads all payloads by default",
+          "textKo": "기본으로 모든 페이로드를 로드한다",
+          "correct": true,
+          "explanationKo": "[정답] Usd.Stage.Open(path)는 기본적으로 모든 페이로드를 로드합니다."
+        },
+        {
+          "id": "B",
+          "text": "It loads no payloads by default",
+          "textKo": "기본으로 페이로드를 하나도 안 로드한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 기본 = 언로드] 페이로드는 기본적으로 로드되지 않는다고 생각하는 것은 흔한 오해입니다."
+        },
+        {
+          "id": "C",
+          "text": "It loads only the first payload",
+          "textKo": "첫 번째 페이로드만 로드한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 첫 번째만] 기본 정책은 전부 로드입니다. 정답의 근거: 기본은 모두 로드입니다."
+        },
+        {
+          "id": "D",
+          "text": "References turned into payloads",
+          "textKo": "레퍼런스가 페이로드로 바뀌었다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 자동 변환] 아크 종류는 저절로 바뀌지 않습니다. 원인은 기본 로드 정책입니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 기본은 모두 로드입니다.\n\n왜 그런가요?\nUsd.Stage.Open(path)는 기본적으로 모든 페이로드를 로드합니다. 로드하지 않으려면 Usd.Stage.LoadNone을 줍니다.\n\n기억 팁: 기본 = LoadAll.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 4단계 '코드로 로드 제어하기'",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-159",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "A nightly validator only checks prim names and kinds, and must never pull heavy geometry into memory. How should it open each file?",
+      "stemKo": "야간 검사기는 프림 이름과 kind만 확인하며, 무거운 지오메트리를 절대 메모리에 올리면 안 됩니다. 각 파일을 어떻게 열어야 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Usd.Stage.Open(path, Usd.Stage.LoadAll)",
+          "textKo": "Usd.Stage.Open(path, Usd.Stage.LoadAll)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: LoadAll] LoadAll은 모든 페이로드를 로드합니다. 기본 동작과 같습니다."
+        },
+        {
+          "id": "B",
+          "text": "Usd.Stage.Open(path, Usd.Stage.LoadNone)",
+          "textKo": "Usd.Stage.Open(path, Usd.Stage.LoadNone)",
+          "correct": true,
+          "explanationKo": "[정답] Usd.Stage.Open(path, Usd.Stage.LoadNone)은 페이로드를 로드하지 않고 엽니다."
+        },
+        {
+          "id": "C",
+          "text": "Usd.Stage.CreateNew(path, LoadNone)",
+          "textKo": "Usd.Stage.CreateNew(path, LoadNone)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 새로 만들기] CreateNew는 새 레이어를 만듭니다. 기존 파일을 여는 호출이 아닙니다."
+        },
+        {
+          "id": "D",
+          "text": "Usd.Stage.Open(path).Unload()",
+          "textKo": "Usd.Stage.Open(path).Unload()",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 열고 내리기] 인자 없는 Unload는 없으며, 열 때 이미 모두 로드됩니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. LoadNone으로 열면 페이로드를 로드하지 않습니다.\n\n왜 그런가요?\nUsd.Stage.Open(path, Usd.Stage.LoadNone)은 페이로드를 로드하지 않고 엽니다. 이후 stage.Load(경로)로 필요한 것만 로드합니다.\n\n기억 팁: None = 아무것도 안 싣고 출발.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 4단계 '코드로 로드 제어하기'",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-160",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "A shot writes references = @./cart.usda@</Cart>. What does the </Cart> part do?",
+      "stemKo": "샷에 references = @./cart.usda@</Cart>라고 적혀 있습니다. </Cart> 부분은 무엇을 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Creates a relationship to /Cart",
+          "textKo": "/Cart로 가는 릴레이션십을 만든다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 릴레이션십] 레퍼런스는 rel이 아니라 합성 아크입니다. 정답의 근거: </프림 경로>는 가져올 대상 프림입니다."
+        },
+        {
+          "id": "B",
+          "text": "Renames the shot's prim to Cart",
+          "textKo": "샷의 프림 이름을 Cart로 바꾼다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름 변경] 샷 쪽 프림 이름은 바뀌지 않습니다. 가져올 대상을 고르는 부분입니다."
+        },
+        {
+          "id": "C",
+          "text": "Sets the file's defaultPrim",
+          "textKo": "그 파일의 defaultPrim을 정한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: defaultPrim 작성] 레퍼런스는 대상 파일을 수정하지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "Names which prim to bring in",
+          "textKo": "가져올 프림을 지정한다",
+          "correct": true,
+          "explanationKo": "[정답] 레퍼런스는 파일과 프림 경로를 지정하며, </Cart>는 그 파일에서 가져올 프림입니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. </프림 경로>는 가져올 대상 프림입니다.\n\n왜 그런가요?\nreferences = @./robot.usda@</Robot> 처럼 파일과 프림 경로를 지정하며, 프림 경로를 생략하면 대상 레이어의 defaultPrim이 사용됩니다.\n\n기억 팁: @파일@</프림> = 어느 책의 몇 쪽.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 1단계 '레퍼런스: 프림을 지정한 위치로 가져오기'",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-161",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "An asset librarian rejects any published asset file that does not declare a defaultPrim. Which problem does this rule prevent?",
+      "stemKo": "에셋 관리자가 defaultPrim을 선언하지 않은 게시 에셋 파일을 모두 반려합니다. 이 규칙은 어떤 문제를 막습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Assets becoming payloads",
+          "textKo": "에셋이 페이로드로 바뀌는 문제",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 페이로드] defaultPrim은 아크 종류를 바꾸지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "Files loading too slowly",
+          "textKo": "파일 로딩이 너무 느려지는 문제",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 속도] defaultPrim은 로드 속도와 관계없습니다. 정답의 근거: defaultPrim이 있어야 경로 없는 레퍼런스가 해석됩니다."
+        },
+        {
+          "id": "C",
+          "text": "Path-less references failing",
+          "textKo": "경로 없는 레퍼런스 실패",
+          "correct": true,
+          "explanationKo": "[정답] 프림 경로를 생략하면 대상 레이어의 defaultPrim이 사용되므로, 지정해 두면 경로 없이도 레퍼런스가 해석됩니다."
+        },
+        {
+          "id": "D",
+          "text": "Unauthorized edits to the file",
+          "textKo": "허가 없는 파일 편집 문제",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 잠금] defaultPrim은 권한이나 잠금과 관계없습니다. 정답의 근거: defaultPrim이 있어야 경로 없는 레퍼런스가 해석됩니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. defaultPrim이 있어야 경로 없는 레퍼런스가 해석됩니다.\n\n왜 그런가요?\n프림 경로를 생략하면 대상 레이어의 defaultPrim이 사용됩니다. 그래서 에셋 파일에는 defaultPrim을 지정하는 것이 좋은 습관입니다.\n\n기억 팁: 대표 출입문을 달아 두자.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 1단계 '레퍼런스: 프림을 지정한 위치로 가져오기'",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-162",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "A colleague describes a payload as 'a stronger reference that also loads lazily'. Which part of that description is wrong?",
+      "stemKo": "동료가 페이로드를 '나중에 로드되기도 하는 더 강한 레퍼런스'라고 설명합니다. 이 설명에서 틀린 부분은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "'Stronger'; it is weaker",
+          "textKo": "'더 강한'. 실제로는 더 약하다",
+          "correct": true,
+          "explanationKo": "[정답] 강도 순서에서 페이로드(P)는 레퍼런스(R)보다 약합니다. P는 R보다 약합니다."
+        },
+        {
+          "id": "B",
+          "text": "'Loads lazily'; it never loads",
+          "textKo": "'나중에 로드'. 절대 안 로드된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 로드 안 됨] 페이로드는 로드할 수 있고 기본은 로드입니다. 틀린 부분은 강도 설명입니다."
+        },
+        {
+          "id": "C",
+          "text": "'Reference'; it is a variant",
+          "textKo": "'레퍼런스'. 사실은 배리언트다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 배리언트] 페이로드는 로드 제어가 되는 레퍼런스이며 배리언트가 아닙니다."
+        },
+        {
+          "id": "D",
+          "text": "Nothing; it is fully correct",
+          "textKo": "없다. 모두 맞는 설명이다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 모두 맞음] 강도 순서에서 P는 R보다 약하므로 '더 강한'은 틀립니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. P는 R보다 약합니다.\n\n왜 그런가요?\n페이로드는 로딩 제어 수단일 뿐입니다. 강도 순서에서 페이로드(P)는 레퍼런스(R)보다 약합니다.\n\n기억 팁: R 다음이 P.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 6단계 '주의: 페이로드는 만능이 아니다'",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-163",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "/Line/Press shows up empty in the viewer and the log shows a composition warning. The layout layer references vendor_press.usda with no prim path; that file holds /Press and /Spare but declares no defaultPrim. What explains the empty prim?",
+      "stemKo": "/Line/Press가 뷰어에서 비어 있고 로그에 컴포지션 경고가 있습니다. 레이아웃 레이어가 프림 경로 없이 vendor_press.usda를 레퍼런스하며, 그 파일에는 /Press와 /Spare가 있지만 defaultPrim 선언이 없습니다. 빈 프림의 원인은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The first root prim is used",
+          "textKo": "첫 번째 루트 프림을 쓴다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 첫 프림 추정] USD는 대상을 추정하지 않습니다. 해석되지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "No target, so it is unresolved",
+          "textKo": "대상이 없어 해석 안 됨",
+          "correct": true,
+          "explanationKo": "[정답] 어느 프림을 가져올지 정할 수 없어 레퍼런스는 해석되지 않고 컴포지션 오류(경고)가 기록됩니다."
+        },
+        {
+          "id": "C",
+          "text": "All root prims are merged in",
+          "textKo": "모든 루트 프림을 합쳐 가져온다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 전부] 여러 프림을 한 번에 합쳐 가져오지 않습니다. 정답의 근거: defaultPrim이 없으면 경로 없는 레퍼런스는 해석되지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "The stage refuses to open",
+          "textKo": "스테이지가 열리지 않는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 열기 실패] 스테이지는 열립니다. 그 레퍼런스만 해석되지 않습니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. defaultPrim이 없으면 경로 없는 레퍼런스는 해석되지 않습니다.\n\n왜 그런가요?\n프림 경로를 생략했는데 대상에 defaultPrim이 없으면 레퍼런스는 해석되지 않고 컴포지션 오류(경고)가 기록되며, 그 프림에는 아무것도 합성되지 않습니다.\n\n기억 팁: 대표 출입문이 없으면 못 들어간다.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 2단계 'defaultPrim이 없는 파일을 경로 없이 레퍼런스하면'",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-164",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "You cannot edit a vendor's file that lacks a defaultPrim, but you still need its /Press prim. How should you reference it?",
+      "stemKo": "defaultPrim이 없는 공급사 파일을 고칠 수 없지만 그 파일의 /Press 프림이 필요합니다. 어떻게 레퍼런스해야 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Reference it as a payload instead",
+          "textKo": "대신 페이로드로 가져온다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 페이로드] 페이로드도 대상 프림이 필요하다는 점은 같습니다. 정답의 근거: 프림 경로를 직접 적으면 해결됩니다."
+        },
+        {
+          "id": "B",
+          "text": "Rename press.usda to press.usdz",
+          "textKo": "press.usda를 press.usdz로 이름 변경",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 포맷] 포맷이나 이름은 대상 프림 지정 문제를 풀지 않습니다. 정답의 근거: 프림 경로를 직접 적으면 해결됩니다."
+        },
+        {
+          "id": "C",
+          "text": "Add the path: @./press.usda@</Press>",
+          "textKo": "경로 추가: @./press.usda@</Press>",
+          "correct": true,
+          "explanationKo": "[정답] 에셋 파일에 defaultPrim을 지정하거나, 레퍼런스에 프림 경로를 직접 적어 해결합니다."
+        },
+        {
+          "id": "D",
+          "text": "Sublayer the vendor file",
+          "textKo": "공급사 파일을 서브레이어한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 서브레이어] 서브레이어는 /Press를 원하는 경로로 가져오지 못합니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 프림 경로를 직접 적으면 해결됩니다.\n\n왜 그런가요?\n에셋 파일에 defaultPrim을 지정하거나, 레퍼런스에 </Robot>처럼 프림 경로를 직접 적어 해결합니다. 파일을 고칠 수 없다면 경로를 적는 쪽입니다.\n\n기억 팁: 출입문이 없으면 방 번호를 적는다.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 2단계 'defaultPrim이 없는 파일을 경로 없이 레퍼런스하면'",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-165",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A reviewer must open a 2,000-robot factory and inspect only Robot_07 in full detail. What is the right sequence?",
+      "stemKo": "리뷰어가 로봇 2,000대가 있는 공장을 열고 Robot_07만 자세히 봐야 합니다. 올바른 순서는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Convert all payloads to references",
+          "textKo": "페이로드를 모두 레퍼런스로 바꾼다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레퍼런스화] 레퍼런스는 로드 제어가 없어 모두 로드됩니다. 정답의 근거: LoadNone으로 열고 필요한 것만 Load합니다."
+        },
+        {
+          "id": "B",
+          "text": "Open normally, then Unload the rest",
+          "textKo": "기본으로 연 뒤 나머지를 Unload",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 다 열고 내리기] 기본 열기는 모든 페이로드를 먼저 로드하므로 메모리를 한꺼번에 씁니다."
+        },
+        {
+          "id": "C",
+          "text": "Flatten the factory, then open",
+          "textKo": "공장을 평탄화한 뒤 연다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 평탄화] 평탄화는 로드 제어를 없애 오히려 전부 싣습니다. 정답의 근거: LoadNone으로 열고 필요한 것만 Load합니다."
+        },
+        {
+          "id": "D",
+          "text": "LoadNone, then Load Robot_07",
+          "textKo": "LoadNone 후 필요한 것만",
+          "correct": true,
+          "explanationKo": "[정답] 페이로드를 로드하지 않고 연 뒤 stage.Load로 필요한 것만 로드하면 필요한 부분만 메모리에 올립니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. LoadNone으로 열고 필요한 것만 Load합니다.\n\n왜 그런가요?\nUsd.Stage.Open(path, Usd.Stage.LoadNone)은 페이로드를 로드하지 않고 엽니다. 이후 stage.Load('/Cell/Robot_07')로 필요한 것만 로드합니다.\n\n기억 팁: 빈 트럭으로 출발, 필요한 짐만 싣기.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 4단계 '코드로 로드 제어하기'",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-166",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "After stage.Unload('/Cell/Robot_07'), a script still finds /Cell/Robot_07 but not its heavy mesh child. Is this a bug?",
+      "stemKo": "stage.Unload('/Cell/Robot_07') 후 스크립트가 /Cell/Robot_07은 찾지만 무거운 메시 자식은 찾지 못합니다. 버그입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Yes; the prim itself should vanish",
+          "textKo": "그렇다. 프림 자체도 사라져야 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 프림 삭제] 페이로드를 가진 프림 자체는 남는 것이 정상입니다."
+        },
+        {
+          "id": "B",
+          "text": "No; only payload children disappear",
+          "textKo": "아니다. 페이로드 자식만 사라진다",
+          "correct": true,
+          "explanationKo": "[정답] 언로드하면 페이로드가 가져온 자식 프림만 사라지며 페이로드를 가진 프림 자체는 남습니다."
+        },
+        {
+          "id": "C",
+          "text": "Yes; Unload should delete the file",
+          "textKo": "그렇다. Unload는 파일을 지워야 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 파일 삭제] Unload는 메모리에서 내릴 뿐 파일을 지우지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "No; Unload hides only materials",
+          "textKo": "아니다. Unload는 재질만 숨긴다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 재질만] 재질이 아니라 페이로드가 가져온 자식 프림이 빠집니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 언로드 후에도 페이로드를 가진 프림은 남습니다.\n\n왜 그런가요?\nstage.Unload(경로)로 다시 내리면 페이로드가 가져온 자식 프림만 사라지며 페이로드를 가진 프림 자체는 남습니다.\n\n기억 팁: 보관함은 닫아도 열쇠 고리는 남는다.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 4단계 '코드로 로드 제어하기'",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-167",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "With payloads unloaded, layout artists cannot tell which unit is a pump or a valve. What design change helps most?",
+      "stemKo": "페이로드를 언로드하면 레이아웃 아티스트가 어느 유닛이 펌프이고 밸브인지 알 수 없습니다. 가장 도움이 되는 설계 변경은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Move everything inside the payload",
+          "textKo": "모든 것을 페이로드 안으로 옮긴다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 전부 안] 식별 정보까지 안에 넣으면 언로드 시 정체를 알 수 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "Keep name, kind, assetInfo outside",
+          "textKo": "식별 정보를 바깥에",
+          "correct": true,
+          "explanationKo": "[정답] 언로드해도 정체를 알 수 있도록 식별 정보는 페이로드 바깥에, 무거운 메시는 안에 둡니다."
+        },
+        {
+          "id": "C",
+          "text": "Always load every payload",
+          "textKo": "모든 페이로드를 항상 로드한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 항상 로드] 그러면 페이로드를 쓰는 이유가 사라집니다. 정답의 근거: 식별 정보는 바깥, 무거운 메시는 안입니다."
+        },
+        {
+          "id": "D",
+          "text": "Put the mesh in customData",
+          "textKo": "메시를 customData에 넣는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: customData] customData는 메시를 담는 곳이 아닙니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 식별 정보는 바깥, 무거운 메시는 안입니다.\n\n왜 그런가요?\n페이로드를 언로드해도 '이것이 무엇인지' 알 수 있도록, 이름·kind·assetInfo·간단한 바운딩 정보 같은 식별 정보는 페이로드 '바깥'에 두고 무거운 메시는 '안'에 둡니다.\n\n기억 팁: 상자 겉에 이름표.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 5단계 '설계 팁: 식별 정보는 바깥, 무거운 메시는 안'",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-168",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A cell file payloads a heavy robot, and the stage is opened without loading payloads. What does this code print?",
+      "stemKo": "셀 파일이 무거운 로봇을 페이로드로 가져오고, 스테이지는 페이로드 없이 열립니다. 다음 코드는 무엇을 출력합니까?",
+      "code": {
+        "language": "python",
+        "source": "import os, tempfile\nfrom pxr import Usd\nwork = tempfile.mkdtemp()\nheavy_path = os.path.join(work, \"robot_heavy.usda\")\nheavy = Usd.Stage.CreateNew(heavy_path)\nheavy.DefinePrim(\"/Robot/HiResMesh\")\nheavy.SetDefaultPrim(heavy.GetPrimAtPath(\"/Robot\"))\nheavy.Save()\ncell_path = os.path.join(work, \"cell.usda\")\ncell = Usd.Stage.CreateNew(cell_path)\ncell.DefinePrim(\"/Cell/Robot_07\").GetPayloads().AddPayload(heavy_path)\ncell.Save()\nreview = Usd.Stage.Open(cell_path, Usd.Stage.LoadNone)\nholder = review.GetPrimAtPath(\"/Cell/Robot_07\").IsValid()\nbefore = review.GetPrimAtPath(\"/Cell/Robot_07/HiResMesh\").IsValid()\nreview.Load(\"/Cell/Robot_07\")\nprint(holder, before, review.GetPrimAtPath(\"/Cell/Robot_07/HiResMesh\").IsValid())"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "True False True",
+          "textKo": "True False True",
+          "correct": true,
+          "explanationKo": "[정답] LoadNone으로 열면 페이로드를 가진 프림은 있지만 그 안의 자식은 없고, stage.Load 후에는 자식이 나타납니다."
+        },
+        {
+          "id": "B",
+          "text": "False False True",
+          "textKo": "False False True",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 프림 자체 없음] 페이로드를 가진 프림 자체는 로드 전에도 스테이지에 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "True True True",
+          "textKo": "True True True",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 기본 로드] LoadNone이므로 로드 전에는 페이로드 안의 자식이 보이지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "True False False",
+          "textKo": "True False False",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: Load 무시] stage.Load로 해당 경로의 페이로드가 로드되어 자식이 나타납니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. LoadNone이면 자식은 Load 후에 나타납니다.\n\n왜 그런가요?\nUsd.Stage.Open(path, Usd.Stage.LoadNone)은 페이로드를 로드하지 않고 엽니다. 로드하기 전에는 페이로드 안의 자식 프림이 스테이지에 보이지 않습니다.\n\n기억 팁: 보관함은 열쇠를 돌려야 열린다.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 4단계 '코드로 로드 제어하기'",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "scope:advanced",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-169",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A manager proposes converting every reference in the studio, including tiny bolts and labels, into payloads 'for performance', and also expects this to fix broken absolute paths. What is the best assessment?",
+      "stemKo": "관리자가 작은 볼트와 라벨까지 스튜디오의 모든 레퍼런스를 '성능을 위해' 페이로드로 바꾸자고 하며, 이것으로 깨진 절대 경로도 해결될 것으로 기대합니다. 가장 알맞은 평가는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Both goals are met by payloads",
+          "textKo": "두 목표 모두 페이로드로 달성된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 페이로드 만능] 모든 레퍼런스를 페이로드로 바꾸면 성능이 좋아진다는 생각은 오해입니다."
+        },
+        {
+          "id": "B",
+          "text": "Neither goal follows from that change",
+          "textKo": "두 목표 모두 그 변경으로 얻지 못한다",
+          "correct": true,
+          "explanationKo": "[정답] 작은 에셋은 레퍼런스로 충분하고, 페이로드는 깨진 절대 경로 같은 이식성 문제를 대신 해결해 주지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "Performance improves; paths are fixed later",
+          "textKo": "성능은 좋아지고 경로는 나중에 고쳐진다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 자동 수정] 페이로드는 경로를 고치지 않습니다. 정답의 근거: 페이로드는 만능이 아닙니다."
+        },
+        {
+          "id": "D",
+          "text": "Paths are fixed; performance is unchanged",
+          "textKo": "경로는 고쳐지고 성능은 그대로다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 경로 수정] 페이로드는 경로 문제를 풀지 않습니다. 정답의 근거: 페이로드는 만능이 아닙니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 페이로드는 만능이 아닙니다.\n\n왜 그런가요?\n모든 레퍼런스를 페이로드로 바꿀 필요는 없습니다. 작은 에셋은 레퍼런스로 충분합니다. 또 페이로드는 로딩 제어 수단일 뿐, 깨진 절대 경로 같은 이식성 문제나 로드 정책 결정을 대신해 주지 않습니다.\n\n기억 팁: 페이로드 = 로드 스위치, 수리 도구 아님.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 6단계 '주의: 페이로드는 만능이 아니다'",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-170",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "What does the term 'working set' mean when discussing payloads?",
+      "stemKo": "페이로드를 다룰 때 'working set'이라는 용어는 무엇을 뜻합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Every file stored on the server",
+          "textKo": "서버에 저장된 모든 파일",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 전체 파일] 저장된 전체가 아니라 지금 메모리에 올라온 범위입니다."
+        },
+        {
+          "id": "B",
+          "text": "Scene data now loaded in memory",
+          "textKo": "지금 로드된 데이터 범위",
+          "correct": true,
+          "explanationKo": "[정답] Working set은 현재 로드되어 메모리에 있는 씬 데이터 범위입니다. 페이로드로 이 범위를 조절합니다."
+        },
+        {
+          "id": "C",
+          "text": "The team members editing a shot",
+          "textKo": "샷을 편집하는 팀원들",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 사람] 사람 집단을 뜻하지 않습니다. 정답의 근거: working set = 지금 로드된 범위입니다."
+        },
+        {
+          "id": "D",
+          "text": "The list of variant selections",
+          "textKo": "배리언트 선택 목록",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 배리언트] 배리언트 선택과는 별개의 개념입니다. 정답의 근거: working set = 지금 로드된 범위입니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. working set = 지금 로드된 범위입니다.\n\n왜 그런가요?\nWorking set은 현재 로드되어 메모리에 있는 씬 데이터 범위입니다. 페이로드를 쓰면 거대한 씬에서 필요한 부분만 메모리에 올릴 수 있습니다.\n\n기억 팁: 작업대 위에 올린 것만.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 3단계 '페이로드: 로드 제어가 가능한 레퍼런스', 핵심 용어",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-171",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "What are the two load policies used when opening a stage with payloads?",
+      "stemKo": "페이로드가 있는 스테이지를 열 때 쓰는 두 가지 로드 정책은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "LoadAll and LoadNone",
+          "textKo": "LoadAll과 LoadNone",
+          "correct": true,
+          "explanationKo": "[정답] Load policy는 스테이지를 열 때 페이로드 로드 여부를 정하며 LoadAll과 LoadNone이 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "LoadFast and LoadSlow",
+          "textKo": "LoadFast와 LoadSlow",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 속도] 속도로 나뉜 정책 이름은 없습니다. 정답의 근거: 로드 정책은 LoadAll / LoadNone입니다."
+        },
+        {
+          "id": "C",
+          "text": "LoadText and LoadBinary",
+          "textKo": "LoadText와 LoadBinary",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 포맷] 포맷별 로드 정책이 아닙니다. 정답의 근거: 로드 정책은 LoadAll / LoadNone입니다."
+        },
+        {
+          "id": "D",
+          "text": "LoadLocal and LoadRemote",
+          "textKo": "LoadLocal과 LoadRemote",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 위치] 파일 위치에 따른 정책이 아닙니다. 정답의 근거: 로드 정책은 LoadAll / LoadNone입니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 로드 정책은 LoadAll / LoadNone입니다.\n\n왜 그런가요?\nLoad policy는 스테이지를 열 때 페이로드 로드 여부(LoadAll / LoadNone)입니다. 기본은 모두 로드입니다.\n\n기억 팁: All 또는 None.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 핵심 용어",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-172",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "A layer defines /Library/Sign and another prim in the same layer stack references it. What is this called?",
+      "stemKo": "레이어가 /Library/Sign을 정의하고 같은 레이어 스택의 다른 프림이 그것을 레퍼런스합니다. 이것을 무엇이라고 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "An internal reference",
+          "textKo": "내부 레퍼런스",
+          "correct": true,
+          "explanationKo": "[정답] Internal reference는 같은 레이어 스택 안의 프림을 레퍼런스하는 것입니다."
+        },
+        {
+          "id": "B",
+          "text": "A payload reference",
+          "textKo": "페이로드 아크",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 페이로드] 페이로드는 로드 제어가 되는 레퍼런스입니다. 같은 스택 안인지와는 다른 이야기입니다."
+        },
+        {
+          "id": "C",
+          "text": "A sublayer stack",
+          "textKo": "서브레이어 스택",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 서브레이어] 서브레이어는 레이어 전체를 쌓는 방식입니다. 정답의 근거: 같은 스택 안 레퍼런스 = 내부 레퍼런스입니다."
+        },
+        {
+          "id": "D",
+          "text": "A relationship target",
+          "textKo": "릴레이션십",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: rel] 릴레이션십은 대상을 가리킬 뿐 합성하지 않습니다. 정답의 근거: 같은 스택 안 레퍼런스 = 내부 레퍼런스입니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 같은 스택 안 레퍼런스 = 내부 레퍼런스입니다.\n\n왜 그런가요?\nInternal reference는 같은 레이어 스택 안의 프림을 레퍼런스하는 것입니다. 레퍼런스는 다른 레이어의 프림(또는 같은 레이어 내부 프림)을 지정한 위치로 가져와 합성합니다.\n\n기억 팁: 같은 집 안에서 가져오기.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 1단계 '레퍼런스: 프림을 지정한 위치로 가져오기', 핵심 용어",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-173",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "A store layout references shelf.usda</Shelf> at /Store/Aisle3/Shelf. Where does the shelf's content appear?",
+      "stemKo": "매장 레이아웃이 /Store/Aisle3/Shelf에서 shelf.usda</Shelf>를 레퍼런스합니다. 선반 내용은 어디에 나타납니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "At the stage root, renamed",
+          "textKo": "이름이 바뀐 채 스테이지 루트",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 루트] 루트로 올라가지 않습니다. 정답의 근거: 레퍼런스는 지정한 위치로 가져옵니다."
+        },
+        {
+          "id": "B",
+          "text": "At /Shelf, its original path",
+          "textKo": "원래 경로인 /Shelf",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 원래 경로] 원래 경로가 아니라 레퍼런스를 적은 위치로 가져옵니다."
+        },
+        {
+          "id": "C",
+          "text": "Under /Store/Aisle3/Shelf",
+          "textKo": "레퍼런스를 가진 프림 아래",
+          "correct": true,
+          "explanationKo": "[정답] 레퍼런스는 대상 프림을 지정한 위치로 가져와 합성하므로 레퍼런스를 가진 프림 아래에 나타납니다."
+        },
+        {
+          "id": "D",
+          "text": "Nowhere until it is loaded",
+          "textKo": "로드하기 전엔 어디에도 없다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 로드 필요] 로드 제어는 페이로드의 특징입니다. 레퍼런스는 바로 합성됩니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 레퍼런스는 지정한 위치로 가져옵니다.\n\n왜 그런가요?\n레퍼런스(Reference)는 다른 레이어의 프림(또는 같은 레이어 내부 프림)을 지정한 위치로 가져와 합성합니다.\n\n기억 팁: 책을 내 책상으로.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 1단계 '레퍼런스: 프림을 지정한 위치로 가져오기'",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-174",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "In exam English, what does 'unresolved reference' describe?",
+      "stemKo": "시험 영어에서 'unresolved reference'는 무엇을 설명합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A reference stronger than local",
+          "textKo": "로컬보다 강한 레퍼런스",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 강도] 강도와 관계없습니다. 정답의 근거: unresolved = 대상을 찾지 못함입니다."
+        },
+        {
+          "id": "B",
+          "text": "A reference that is not yet saved",
+          "textKo": "아직 저장되지 않은 레퍼런스",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 미저장] 저장 여부와 관계없습니다. 대상을 찾았는지가 기준입니다."
+        },
+        {
+          "id": "C",
+          "text": "A reference whose target is missing",
+          "textKo": "대상을 찾지 못한 레퍼런스",
+          "correct": true,
+          "explanationKo": "[정답] unresolved reference는 대상을 찾지 못해 해석되지 않은 레퍼런스입니다."
+        },
+        {
+          "id": "D",
+          "text": "A reference written as text",
+          "textKo": "텍스트로 적은 레퍼런스",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 포맷] 포맷과 관계없습니다. 정답의 근거: unresolved = 대상을 찾지 못함입니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. unresolved = 대상을 찾지 못함입니다.\n\n왜 그런가요?\nunresolved reference는 해석되지 않은 레퍼런스(대상을 찾지 못함)입니다. 경로 없는 레퍼런스에서 defaultPrim이 없을 때가 대표 예입니다.\n\n기억 팁: 주소 불명 택배.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 시험 영어",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-175",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A scene uses 300 tiny warning labels. A colleague wants to make each one a payload. What is the better choice?",
+      "stemKo": "장면에 작은 경고 라벨 300개가 쓰입니다. 동료가 각각을 페이로드로 만들자고 합니다. 더 나은 선택은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Flatten all labels into one",
+          "textKo": "라벨을 하나로 평탄화",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 평탄화] 평탄화하면 재사용과 수정 전파가 사라집니다. 정답의 근거: 작은 에셋은 레퍼런스로 충분합니다."
+        },
+        {
+          "id": "B",
+          "text": "Make them payloads for speed",
+          "textKo": "속도를 위해 페이로드로",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 페이로드 만능] 작은 에셋을 페이로드로 바꾼다고 성능이 좋아지지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "Sublayer each label file",
+          "textKo": "라벨 파일마다 서브레이어",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 서브레이어] 서브레이어로는 라벨을 여러 위치에 놓을 수 없습니다."
+        },
+        {
+          "id": "D",
+          "text": "Plain references suffice",
+          "textKo": "레퍼런스로 충분하다",
+          "correct": true,
+          "explanationKo": "[정답] 모든 레퍼런스를 페이로드로 바꿀 필요는 없으며, 작은 에셋은 레퍼런스로 충분합니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 작은 에셋은 레퍼런스로 충분합니다.\n\n왜 그런가요?\n모든 레퍼런스를 페이로드로 바꿀 필요는 없습니다. 작은 에셋은 레퍼런스로 충분합니다.\n\n기억 팁: 가벼운 건 바로 꺼내 두기.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 6단계 '주의: 페이로드는 만능이 아니다'",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-176",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "After moving a project to a new server, payloads point to old absolute paths and fail. A lead says 'payloads will sort this out because they load lazily'. What is correct?",
+      "stemKo": "프로젝트를 새 서버로 옮긴 뒤 페이로드가 옛 절대 경로를 가리켜 실패합니다. 리드가 '페이로드는 나중에 로드되니 알아서 해결될 것'이라고 합니다. 맞는 것은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "LoadNone makes the paths valid",
+          "textKo": "LoadNone이 경로를 유효하게 만든다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 정책 변경] 로드 정책은 경로 유효성과 관계없습니다. 정답의 근거: 경로 문제는 페이로드와 별개로 고칩니다."
+        },
+        {
+          "id": "B",
+          "text": "Correct; lazy loading repairs paths",
+          "textKo": "맞다. 지연 로드가 경로를 고친다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 자동 복구] 로드 시점을 늦춰도 잘못된 경로는 그대로입니다. 정답의 근거: 경로 문제는 페이로드와 별개로 고칩니다."
+        },
+        {
+          "id": "C",
+          "text": "Converting to references fixes it",
+          "textKo": "레퍼런스로 바꾸면 해결된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 아크 변경] 레퍼런스도 같은 경로 문제를 겪습니다. 정답의 근거: 경로 문제는 페이로드와 별개로 고칩니다."
+        },
+        {
+          "id": "D",
+          "text": "Paths must be fixed separately",
+          "textKo": "경로는 따로 고쳐야 한다",
+          "correct": true,
+          "explanationKo": "[정답] 페이로드는 로딩 제어 수단일 뿐, 깨진 절대 경로 같은 이식성 문제를 대신 해결해 주지 않습니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 경로 문제는 페이로드와 별개로 고칩니다.\n\n왜 그런가요?\n페이로드는 로딩 제어 수단일 뿐, 깨진 절대 경로 같은 이식성 문제나 로드 정책 결정을 대신해 주지 않습니다.\n\n기억 팁: 보관함 열쇠가 있어도 주소가 틀리면 못 간다.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 6단계 '주의: 페이로드는 만능이 아니다'",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-177",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A layout artist needs approximate sizes of machines while their payloads are unloaded, to avoid collisions in planning. What should the asset provide outside the payload?",
+      "stemKo": "레이아웃 아티스트가 계획 중 충돌을 피하려고 페이로드가 언로드된 상태에서도 기계의 대략적 크기를 알아야 합니다. 에셋은 페이로드 바깥에 무엇을 두어야 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "All texture files",
+          "textKo": "모든 텍스처 파일",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 텍스처 바깥] 무거운 데이터는 안에 두어야 언로드의 이점이 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "The full high-res mesh",
+          "textKo": "고해상도 메시 전체",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 메시 바깥] 무거운 메시는 페이로드 안에 둡니다. 정답의 근거: 바운딩 같은 가벼운 정보는 바깥에 둡니다."
+        },
+        {
+          "id": "C",
+          "text": "Simple bounding information",
+          "textKo": "간단한 바운딩 정보",
+          "correct": true,
+          "explanationKo": "[정답] 이름·kind·assetInfo·간단한 바운딩 정보 같은 식별 정보는 페이로드 바깥에 둡니다."
+        },
+        {
+          "id": "D",
+          "text": "Nothing; sizes need loading",
+          "textKo": "없음. 크기는 로드해야 안다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 전부 안] 식별 정보까지 안에 넣으면 언로드 시 정체와 크기를 알 수 없습니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 바운딩 같은 가벼운 정보는 바깥에 둡니다.\n\n왜 그런가요?\n페이로드를 언로드해도 '이것이 무엇인지' 알 수 있도록, 이름·kind·assetInfo·간단한 바운딩 정보 같은 식별 정보는 페이로드 '바깥'에 두고 무거운 메시는 '안'에 둡니다.\n\n기억 팁: 상자 겉에 크기 표시.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 5단계 '설계 팁: 식별 정보는 바깥, 무거운 메시는 안'",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-178",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A team switched a script from Usd.Stage.Open(path) to Usd.Stage.Open(path, Usd.Stage.LoadNone), and now its mesh checks report 'no meshes'. What is the most likely cause?",
+      "stemKo": "팀이 스크립트를 Usd.Stage.Open(path)에서 Usd.Stage.Open(path, Usd.Stage.LoadNone)으로 바꾸자 메시 검사가 '메시 없음'을 보고합니다. 가장 가능성 높은 원인은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Meshes moved to the session layer",
+          "textKo": "메시가 세션 레이어로 옮겨졌다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 세션] 세션 레이어와 관계없습니다. 정답의 근거: LoadNone이면 페이로드 안은 Load 전까지 보이지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "LoadNone deletes meshes from files",
+          "textKo": "LoadNone이 파일에서 메시를 지운다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 삭제] 로드 정책은 파일을 수정하지 않습니다. 정답의 근거: LoadNone이면 페이로드 안은 Load 전까지 보이지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "Meshes in payloads aren't loaded yet",
+          "textKo": "페이로드 안 메시가 아직 미로드",
+          "correct": true,
+          "explanationKo": "[정답] LoadNone으로 열면 페이로드 안의 자식 프림이 로드 전에는 스테이지에 보이지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "LoadNone converts meshes to points",
+          "textKo": "LoadNone이 메시를 포인트로 바꾼다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 변환] 로드 정책은 데이터 형식을 바꾸지 않습니다. 정답의 근거: LoadNone이면 페이로드 안은 Load 전까지 보이지 않습니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. LoadNone이면 페이로드 안은 Load 전까지 보이지 않습니다.\n\n왜 그런가요?\nUsd.Stage.Open(path, Usd.Stage.LoadNone)은 페이로드를 로드하지 않고 엽니다. 로드하기 전에는 페이로드 안의 자식 프림이 스테이지에 보이지 않습니다.\n\n기억 팁: 열쇠를 안 돌렸으니 상자 속은 안 보인다.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 4단계 '코드로 로드 제어하기'",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-179",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which statement correctly compares references and payloads?",
+      "stemKo": "레퍼런스와 페이로드를 올바르게 비교한 설명은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Both compose; payloads add load control",
+          "textKo": "둘 다 합성, 페이로드는 로드 제어 추가",
+          "correct": true,
+          "explanationKo": "[정답] 레퍼런스는 프림을 가져와 합성하고, 페이로드는 로드 제어가 가능한 레퍼런스입니다."
+        },
+        {
+          "id": "B",
+          "text": "Only references can use defaultPrim",
+          "textKo": "레퍼런스만 defaultPrim을 쓴다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: defaultPrim] defaultPrim은 경로 없이 레퍼런스/페이로드할 때 모두 사용됩니다."
+        },
+        {
+          "id": "C",
+          "text": "Payloads are stronger than references",
+          "textKo": "페이로드가 레퍼런스보다 강하다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 강도] 강도 순서에서 페이로드는 레퍼런스보다 약합니다. 정답의 근거: 페이로드 = 로드 제어가 되는 레퍼런스입니다."
+        },
+        {
+          "id": "D",
+          "text": "References load only on request",
+          "textKo": "레퍼런스는 요청할 때만 로드된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 역할 뒤바뀜] 로드 제어는 페이로드의 특징입니다. 정답의 근거: 페이로드 = 로드 제어가 되는 레퍼런스입니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 페이로드 = 로드 제어가 되는 레퍼런스입니다.\n\n왜 그런가요?\n페이로드는 '로드 제어가 가능한 레퍼런스'로, 열 때 불러올지 말지 정할 수 있습니다. defaultPrim은 프림 경로 없이 레퍼런스/페이로드할 때 사용되는 대상입니다.\n\n기억 팁: 같은 가져오기, 스위치 하나 더.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 3단계 '페이로드: 로드 제어가 가능한 레퍼런스', 핵심 용어",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-180",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A reviewer loads a robot's payload, inspects it, then unloads it. What does this code print?",
+      "stemKo": "리뷰어가 로봇 페이로드를 로드해 살펴본 뒤 언로드합니다. 다음 코드는 무엇을 출력합니까?",
+      "code": {
+        "language": "python",
+        "source": "import os, tempfile\nfrom pxr import Usd\nfolder = tempfile.mkdtemp()\ndetail = os.path.join(folder, \"agv_detail.usda\")\nd = Usd.Stage.CreateNew(detail)\nd.DefinePrim(\"/AGV/Chassis\")\nd.SetDefaultPrim(d.GetPrimAtPath(\"/AGV\"))\nd.Save()\nfloor_file = os.path.join(folder, \"floor.usda\")\nf = Usd.Stage.CreateNew(floor_file)\nf.DefinePrim(\"/Floor/AGV_3\").GetPayloads().AddPayload(detail)\nf.Save()\nfloor = Usd.Stage.Open(floor_file)\nfloor.Unload(\"/Floor/AGV_3\")\nprint(floor.GetPrimAtPath(\"/Floor/AGV_3\").IsValid(), floor.GetPrimAtPath(\"/Floor/AGV_3/Chassis\").IsValid())"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "True False",
+          "textKo": "True False",
+          "correct": true,
+          "explanationKo": "[정답] 언로드하면 페이로드가 가져온 자식 프림만 사라지고, 페이로드를 가진 프림 자체는 남습니다."
+        },
+        {
+          "id": "B",
+          "text": "False False",
+          "textKo": "False False",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 프림 삭제] 페이로드를 가진 프림 자체는 언로드 후에도 남습니다."
+        },
+        {
+          "id": "C",
+          "text": "True True",
+          "textKo": "True True",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: Unload 무시] Unload로 페이로드가 가져온 자식은 사라집니다."
+        },
+        {
+          "id": "D",
+          "text": "False True",
+          "textKo": "False True",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 정반대] 남는 쪽과 사라지는 쪽이 뒤바뀌었습니다. 정답의 근거: 언로드는 페이로드 자식만 내립니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 언로드는 페이로드 자식만 내립니다.\n\n왜 그런가요?\nstage.Unload(경로)로 다시 내리면 페이로드가 가져온 자식 프림만 사라지며 페이로드를 가진 프림 자체는 남습니다.\n\n기억 팁: 보관함 문을 닫아도 보관함 이름표는 남는다.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 4단계 '코드로 로드 제어하기'",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "scope:advanced",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-181",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A vendor file has no defaultPrim, so the shot references it two ways. What does this code print?",
+      "stemKo": "공급사 파일에 defaultPrim이 없어 샷이 두 가지 방식으로 레퍼런스합니다. 다음 코드는 무엇을 출력합니까?",
+      "code": {
+        "language": "python",
+        "source": "from pxr import Usd, Sdf\nvendor = Sdf.Layer.CreateAnonymous()\nvs = Usd.Stage.Open(vendor)\nvs.DefinePrim(\"/Press\").CreateAttribute(\"stations\", Sdf.ValueTypeNames.Int).Set(4)\nvs.DefinePrim(\"/Spare\")\nshot = Usd.Stage.CreateInMemory()\nloose = shot.DefinePrim(\"/Line/PressA\")\nloose.GetReferences().AddReference(vendor.identifier)\nexact = shot.DefinePrim(\"/Line/PressB\")\nexact.GetReferences().AddReference(vendor.identifier, \"/Press\")\nprint(loose.GetAttribute(\"stations\").IsValid(), exact.GetAttribute(\"stations\").Get())"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "True None",
+          "textKo": "True None",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 정반대] 두 방식의 결과가 뒤바뀌었습니다. 정답의 근거: defaultPrim이 없으면 프림 경로를 직접 적어야 합니다."
+        },
+        {
+          "id": "B",
+          "text": "True 4",
+          "textKo": "True 4",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 첫 프림 추정] defaultPrim이 없으면 경로 없는 레퍼런스는 아무것도 합성하지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "False None",
+          "textKo": "False None",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 경로 무시] 프림 경로를 직접 적으면 defaultPrim 없이도 해석됩니다."
+        },
+        {
+          "id": "D",
+          "text": "False 4",
+          "textKo": "False 4",
+          "correct": true,
+          "explanationKo": "[정답] 경로 없는 레퍼런스는 대상을 정할 수 없어 해석되지 않고, 프림 경로를 직접 적은 레퍼런스는 /Press의 값 4를 가져옵니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. defaultPrim이 없으면 프림 경로를 직접 적어야 합니다.\n\n왜 그런가요?\n프림 경로를 생략했는데 defaultPrim이 없으면 레퍼런스는 해석되지 않습니다. 에셋 파일에 defaultPrim을 지정하거나, 레퍼런스에 </Robot>처럼 프림 경로를 직접 적어 해결합니다.\n\n기억 팁: 출입문이 없으면 방 번호로.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 2단계 'defaultPrim이 없는 파일을 경로 없이 레퍼런스하면'",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "scope:advanced",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-182",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A team packs a pump's name, kind, assetInfo, and mesh all inside one payload. In a LoadNone review session, planners see only unnamed empty prims. Which redesign best fixes this while keeping memory low?",
+      "stemKo": "팀이 펌프의 이름·kind·assetInfo·메시를 모두 페이로드 하나 안에 넣었습니다. LoadNone 리뷰 세션에서 플래너에게는 이름 없는 빈 프림만 보입니다. 메모리를 낮게 유지하면서 가장 잘 고치는 재설계는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Store identity data in the mesh file name",
+          "textKo": "식별 정보를 메시 파일 이름에 담는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 파일 이름] 파일 이름은 툴이 kind나 assetInfo로 읽는 정보가 아닙니다."
+        },
+        {
+          "id": "B",
+          "text": "Switch the session to LoadAll",
+          "textKo": "세션을 LoadAll로 바꾼다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 전부 로드] 정체는 보이지만 모든 메시가 메모리에 올라가 목적과 어긋납니다."
+        },
+        {
+          "id": "C",
+          "text": "Replace the payload with a reference",
+          "textKo": "페이로드를 레퍼런스로 바꾼다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레퍼런스화] 레퍼런스는 항상 합성되어 메모리를 줄이지 못합니다."
+        },
+        {
+          "id": "D",
+          "text": "Move identity data out; keep mesh inside",
+          "textKo": "식별 정보는 밖으로, 메시는 안에",
+          "correct": true,
+          "explanationKo": "[정답] 식별 정보는 페이로드 바깥에 두고 무거운 메시는 안에 두면, 언로드해도 정체를 알 수 있고 메모리도 아낍니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 식별 정보는 바깥, 무거운 메시는 안입니다.\n\n왜 그런가요?\n식별 정보까지 페이로드 안에 넣으면 언로드 시 정체를 알 수 없습니다. 이름·kind·assetInfo·간단한 바운딩 정보는 페이로드 '바깥'에 두고 무거운 메시는 '안'에 둡니다.\n\n기억 팁: 상자 겉 이름표, 속은 무거운 짐.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 5단계 '설계 팁: 식별 정보는 바깥, 무거운 메시는 안'",
+      "sourceIds": [
+        "R10",
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "practice-700",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
     }
   ]
 }
