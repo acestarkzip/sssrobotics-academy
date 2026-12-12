@@ -10,8 +10,8 @@ assert.equal(rows[6].pct,50);
 assert.equal(rows[6].total,40);
 assert.equal(rows[0].pct,null);
 assert.equal(ctx.productDailyAccuracy([],'invalid').length,0);
-assert.ok(html.includes('recentAccuracy(h)+productAccuracyChart(h)'));
-assert.ok(html.includes('savedBankCard()+productHomeActivity()'));
+assert.ok(html.includes('examFocusReadiness()+productAccuracyChart(h)'));
+assert.ok(html.includes('savedBankCard()+examFocusHome()'));
 assert.ok(html.includes('+productWorkspaceTiles()+'));
 console.log('PASS: actual-record weighted accuracy and product integrations');
 
@@ -22,7 +22,7 @@ assert.equal(ctx.productPeriodStats(history,'2026-12-12',7).correct,20);
 assert.equal(ctx.productPeriodStats(history,'2026-12-12',30).total,60);
 assert.equal(ctx.productPeriodStats([],'2026-12-12',30).sessions,0);
 assert.ok(html.includes('+productPeriodPanel()+'));
-assert.ok(html.includes('+productNextStudy()'));
+assert.ok(html.includes('+examFocusSmart()'));
 console.log('PASS: period analytics and recommendation integration');
 
 vm.runInContext(html.slice(html.indexOf('function productReadiness('),html.indexOf('function productReadinessPanel(')),ctx);
@@ -31,7 +31,7 @@ assert.equal(readiness.covered,2);
 assert.equal(readiness.weak.d,'a');
 assert.equal(readiness.rows[2].pct,null);
 assert.equal(ctx.productReadiness([],{a:'A'}).weak,null);
-assert.ok(html.includes('+productReadinessPanel()+'));
+assert.ok(html.includes('+examFocusReadiness()+'));
 
 vm.runInContext(html.slice(html.indexOf('function productSearchMatches('),html.indexOf('function productSearchRender(')),ctx);
 assert.equal(ctx.productSearchMatches('stage 레이어',['Stage','레이어 구성']),true);
@@ -55,7 +55,7 @@ assert.equal(ctx.academyCourse().lessons,'content/associate-v2/lessons.json');
 assert.equal(ctx.academyCourse('unknown'),null);
 assert.equal(ctx.academyCourse('__proto__'),null);
 assert.ok(html.includes('readQuestionPack(academyCourse().questions,200)'));
-assert.ok(html.includes('+productCoursePanel()'));
+assert.ok(html.includes('+examFocusHome()+'));
 
 vm.runInContext(html.slice(html.indexOf('function productResultSummary('),html.indexOf('function renderBankResult(')),ctx);
 const polishQ={answer:'A',options:[{id:'A'},{id:'B'}]};
@@ -82,3 +82,10 @@ assert.ok(html.includes('아카데미 이용 안내</h2><button class="wide" onc
 const release=JSON.parse(readFileSync('release.json','utf8'));
 assert.match(release.build,/^beta-\d{4}\.\d{2}\.\d{2}\.\d+$/);
 assert.ok(html.includes("ACADEMY_BUILD='"+release.build+"'"));
+
+vm.runInContext(html.slice(html.indexOf('function examFocusStats('),html.indexOf('async function startExamFocusReview(')),ctx);
+const date='2026-12-12',ls=['D1','D2','D3','D4'].map(d=>({id:d,domainId:d}));
+const empty=ctx.examFocusStats({},ls,date);assert.equal(empty.weighted,null);assert.equal(empty.covered,0);assert.equal(empty.done,0);
+const scores=Object.fromEntries(ls.map(l=>[l.domainId,{correct:8,total:10}]));const x=ctx.examFocusStats({libraryDone:['D1'],bankHistory:[{date,total:40,correct:32,scores},{date:'2026-12-01',total:40,correct:40,scores}]},ls,date);assert.equal(x.weighted,80);assert.equal(x.total,40);assert.equal(x.done,1);
+const practice=Array.from({length:20},(_,i)=>({id:'Q'+i,domainId:i<10?'D1':'D2'}));const queue=ctx.examFocusQueue(practice,practice,['Q0','Q1','Q2','Q3','Q4','Q5','Q6'],empty.ranked);assert.equal(queue.length,10);assert.equal(new Set(queue.map(q=>q.id)).size,10);assert.equal(queue.filter(q=>['Q0','Q1','Q2','Q3','Q4','Q5','Q6'].includes(q.id)).length,6);
+console.log('PASS: readiness evidence thresholds, recent weighted accuracy, unique mixed review');
