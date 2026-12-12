@@ -72,3 +72,13 @@ assert.equal(ctx.productGuideItems().length,7);
 assert.ok(ctx.productGuideItems().every(x=>x[3].length===3));
 assert.ok(html.includes("case 'guide':productGuidePage()"));
 assert.ok(html.includes('onclick="productGuidePage()"'));
+
+assert.ok(html.includes('JSON.stringify(l.keyTerms||[])'));
+assert.ok(html.includes('JSON.stringify(l.examPhrasesKo||[])'));
+assert.ok(html.includes('5문항 이상 제출한 영역'));
+assert.ok(html.includes('누적 제출 기준이며 반복 응시도 포함됩니다'));
+assert.ok(html.includes('그림으로 보는 이용 가이드'));
+assert.ok(html.includes('아카데미 이용 안내</h2><button class="wide" onclick="productGuidePage()"'));
+const release=JSON.parse(readFileSync('release.json','utf8'));
+assert.match(release.build,/^beta-\d{4}\.\d{2}\.\d{2}\.\d+$/);
+assert.ok(html.includes("ACADEMY_BUILD='"+release.build+"'"));
