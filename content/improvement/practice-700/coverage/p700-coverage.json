@@ -10680,5 +10680,1888 @@
     "elsewhere": []
    }
   ]
+ },
+ {
+  "id": "Q-D3-157",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "기존 스키마 우선",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "먼저 UsdPhysics, UsdGeom 같은 기존 스키마에 이미 있는지 찾습니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P2",
+    "snippet": "【핵심 먼저: 3줄 요약】 ① 먼저 UsdPhysics, UsdGeom 같은 기존 스키마에 이미 있는지 찾습니다. ② 한 툴만 쓰는 데이터는 네임스페이스를 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "UsdPhysics\\(질량, 조인트\\), UsdGeom\\(바운드, 가시성\\), UsdShade 등에 해당 개념이 있는지 먼저 찾습니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P4",
+    "snippet": "1단계. 기존 스키마부터 확인 이미 UsdPhysics(질량, 조인트), UsdGeom(바운드, 가시성), UsdShade 등에 해당 개념이 있는지 먼저 찾습니다. 표준을 쓰면 다른 툴과의 호환성이 가장 좋",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-158",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "기존 스키마 우선",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "표준을 쓰면 다른 툴과의 호환성이 가장 좋습니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P4",
+    "snippet": "e 등에 해당 개념이 있는지 먼저 찾습니다. 표준을 쓰면 다른 툴과의 호환성이 가장 좋습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-159",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "custom 키워드",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "custom 키워드는 그 프로퍼티가 프림의 스키마에 정의되지 않은 것이라는 표시",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P5",
+    "snippet": "검증 규칙이 강제되지 않습니다. USDA에서 custom 키워드는 그 프로퍼티가 프림의 스키마에 정의되지 않은 것이라는 표시입니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "custom property = 스키마에 없는, 직접 추가한 프로퍼티",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P10",
+    "snippet": "【시험 영어】 custom property = 스키마에 없는, 직접 추가한 프로퍼티 codeless schema = C++ 코드",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-160",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "커스텀 프로퍼티",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "한 툴만 쓰는 데이터는 네임스페이스를 붙인 커스텀 프로퍼티로 충분할 수 있습니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P2",
+    "snippet": "은 기존 스키마에 이미 있는지 찾습니다. ② 한 툴만 쓰는 데이터는 네임스페이스를 붙인 커스텀 프로퍼티로 충분할 수 있습니다. ③ 여러 소비자가 같은 의미로 읽어야 하면",
+    "elsewhere": []
+   },
+   {
+    "needle": "네임스페이스를 붙인 커스텀 프로퍼티\\(예: sss:maxPayloadKg\\)와 문서화로 충분할 수 있습니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P5",
+    "snippet": "볍다 특정 툴 한 곳에서만 쓰는 데이터라면, 네임스페이스를 붙인 커스텀 프로퍼티(예: sss:maxPayloadKg)와 문서화로 충분할 수 있습니다. 빠르고 가볍지만, 타입·기본값·검증 규칙이",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-161",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "코드리스 스키마",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "C\\+\\+ 코드 없이 생성된 정의 파일만으로 동작하는 코드리스\\(codeless\\) 스키마 방식",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P6",
+    "snippet": " 형태로 기존 프림에 적용할 수도 있습니다. C++ 코드 없이 생성된 정의 파일만으로 동작하는 코드리스(codeless) 스키마 방식도 있습니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "codeless schema = C\\+\\+ 코드 없이 정의 파일만으로 동작하는 스키마",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P10",
+    "snippet": "y = 스키마에 없는, 직접 추가한 프로퍼티 codeless schema = C++ 코드 없이 정의 파일만으로 동작하는 스키마 namespace = 이름 앞에 붙이는 구분",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-162",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "비유",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "잠깐 쓸 메모는 포스트잇\\(커스텀 프로퍼티\\)이면 됩니다. 여러 부서가 같은 칸을 같은 뜻으로 채워야 하면 사내 양식\\(커스텀 스키마\\)",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P3",
+    "snippet": "유: 메모장, 사내 양식, 국가 표준 서식】 잠깐 쓸 메모는 포스트잇(커스텀 프로퍼티)이면 됩니다. 여러 부서가 같은 칸을 같은 뜻으로 채워야 하면 사내 양식(커스텀 스키마)을 만듭니다. 그런데 이미 국가 표준 서식(기",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-163",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "네임스페이스",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "namespace = 이름 앞에 붙이는 구분자\\(sss:, physics:\\)",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P10",
+    "snippet": " 코드 없이 정의 파일만으로 동작하는 스키마 namespace = 이름 앞에 붙이는 구분자(sss:, physics:)",
+    "elsewhere": []
+   },
+   {
+    "needle": "네임스페이스를 붙인 커스텀 프로퍼티\\(예: sss:maxPayloadKg\\)와 문서화로 충분할 수 있습니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P5",
+    "snippet": "볍다 특정 툴 한 곳에서만 쓰는 데이터라면, 네임스페이스를 붙인 커스텀 프로퍼티(예: sss:maxPayloadKg)와 문서화로 충분할 수 있습니다. 빠르고 가볍지만, 타입·기본값·검증 규칙이",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-164",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "커스텀 프로퍼티",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "빠르고 가볍지만, 타입·기본값·검증 규칙이 강제되지 않습니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P5",
+    "snippet": "oadKg)와 문서화로 충분할 수 있습니다. 빠르고 가볍지만, 타입·기본값·검증 규칙이 강제되지 않습니다. USDA에서 custom 키워드는 그 프로",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-165",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "커스텀 스키마",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "여러 소비자\\(시뮬레이터, 검증 툴, 리뷰 툴\\)가 같은 의미로 데이터를 읽어야 한다면 커스텀 스키마를 고려",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P6",
+    "snippet": " 커스텀 스키마: 여러 소비자가 같은 의미로 여러 소비자(시뮬레이터, 검증 툴, 리뷰 툴)가 같은 의미로 데이터를 읽어야 한다면 커스텀 스키마를 고려합니다. 프로퍼티 이름·타입·폴백 값이 정의되",
+    "elsewhere": []
+   },
+   {
+    "needle": "프로퍼티 이름·타입·폴백 값이 정의되고, API 스키마 형태로 기존 프림에 적용할 수도 있습니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P6",
+    "snippet": " 읽어야 한다면 커스텀 스키마를 고려합니다. 프로퍼티 이름·타입·폴백 값이 정의되고, API 스키마 형태로 기존 프림에 적용할 수도 있습니다. C++ 코드 없이 생성된 정의 파일만으로 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-166",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "스키마의 한계",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "다른 애플리케이션이 자동으로 그 의미를 이해하지는 않습니다. 각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현해야 합니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P7",
+    "snippet": "이 생깁니다. 또한 스키마를 만들었다고 해서 다른 애플리케이션이 자동으로 그 의미를 이해하지는 않습니다. 각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현해야 합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-167",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "스키마 책임",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "스키마를 만들면 배포·버전 관리·문서화 등 유지보수 책임이 생깁니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P7",
+    "snippet": "4단계. 스키마에는 책임이 따른다 스키마를 만들면 배포·버전 관리·문서화 등 유지보수 책임이 생깁니다. 또한 스키마를 만들었다고 해서 다른 애플리",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-168",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "네임스페이스",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "네임스페이스를 붙인 커스텀 프로퍼티\\(예: sss:maxPayloadKg\\)와 문서화로 충분할 수 있습니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P5",
+    "snippet": "볍다 특정 툴 한 곳에서만 쓰는 데이터라면, 네임스페이스를 붙인 커스텀 프로퍼티(예: sss:maxPayloadKg)와 문서화로 충분할 수 있습니다. 빠르고 가볍지만, 타입·기본값·검증 규칙이",
+    "elsewhere": []
+   },
+   {
+    "needle": "namespace = 이름 앞에 붙이는 구분자\\(sss:, physics:\\)",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P10",
+    "snippet": " 코드 없이 정의 파일만으로 동작하는 스키마 namespace = 이름 앞에 붙이는 구분자(sss:, physics:)",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-169",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "선택 기준",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "빠르고 가볍지만, 타입·기본값·검증 규칙이 강제되지 않습니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P5",
+    "snippet": "oadKg)와 문서화로 충분할 수 있습니다. 빠르고 가볍지만, 타입·기본값·검증 규칙이 강제되지 않습니다. USDA에서 custom 키워드는 그 프로",
+    "elsewhere": []
+   },
+   {
+    "needle": "여러 소비자\\(시뮬레이터, 검증 툴, 리뷰 툴\\)가 같은 의미로 데이터를 읽어야 한다면 커스텀 스키마를 고려",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P6",
+    "snippet": " 커스텀 스키마: 여러 소비자가 같은 의미로 여러 소비자(시뮬레이터, 검증 툴, 리뷰 툴)가 같은 의미로 데이터를 읽어야 한다면 커스텀 스키마를 고려합니다. 프로퍼티 이름·타입·폴백 값이 정의되",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-170",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "커스텀 스키마",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "프로퍼티 이름·타입·폴백 값이 정의되고, API 스키마 형태로 기존 프림에 적용할 수도 있습니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P6",
+    "snippet": " 읽어야 한다면 커스텀 스키마를 고려합니다. 프로퍼티 이름·타입·폴백 값이 정의되고, API 스키마 형태로 기존 프림에 적용할 수도 있습니다. C++ 코드 없이 생성된 정의 파일만으로 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-171",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "기존 스키마 우선",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "먼저 UsdPhysics, UsdGeom 같은 기존 스키마에 이미 있는지 찾습니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P2",
+    "snippet": "【핵심 먼저: 3줄 요약】 ① 먼저 UsdPhysics, UsdGeom 같은 기존 스키마에 이미 있는지 찾습니다. ② 한 툴만 쓰는 데이터는 네임스페이스를 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "UsdPhysics\\(질량, 조인트\\), UsdGeom\\(바운드, 가시성\\), UsdShade 등에 해당 개념이 있는지 먼저 찾습니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P4",
+    "snippet": "1단계. 기존 스키마부터 확인 이미 UsdPhysics(질량, 조인트), UsdGeom(바운드, 가시성), UsdShade 등에 해당 개념이 있는지 먼저 찾습니다. 표준을 쓰면 다른 툴과의 호환성이 가장 좋",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-172",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "코드리스 스키마",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "C\\+\\+ 코드 없이 생성된 정의 파일만으로 동작하는 코드리스\\(codeless\\) 스키마 방식",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P6",
+    "snippet": " 형태로 기존 프림에 적용할 수도 있습니다. C++ 코드 없이 생성된 정의 파일만으로 동작하는 코드리스(codeless) 스키마 방식도 있습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-173",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "네임스페이스",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "namespace = 이름 앞에 붙이는 구분자\\(sss:, physics:\\)",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P10",
+    "snippet": " 코드 없이 정의 파일만으로 동작하는 스키마 namespace = 이름 앞에 붙이는 구분자(sss:, physics:)",
+    "elsewhere": []
+   },
+   {
+    "needle": "한 툴만 쓰는 데이터는 네임스페이스를 붙인 커스텀 프로퍼티로 충분할 수 있습니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P2",
+    "snippet": "은 기존 스키마에 이미 있는지 찾습니다. ② 한 툴만 쓰는 데이터는 네임스페이스를 붙인 커스텀 프로퍼티로 충분할 수 있습니다. ③ 여러 소비자가 같은 의미로 읽어야 하면",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-174",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "custom 키워드",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "custom 키워드는 그 프로퍼티가 프림의 스키마에 정의되지 않은 것이라는 표시",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P5",
+    "snippet": "검증 규칙이 강제되지 않습니다. USDA에서 custom 키워드는 그 프로퍼티가 프림의 스키마에 정의되지 않은 것이라는 표시입니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "namespace = 이름 앞에 붙이는 구분자\\(sss:, physics:\\)",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P10",
+    "snippet": " 코드 없이 정의 파일만으로 동작하는 스키마 namespace = 이름 앞에 붙이는 구분자(sss:, physics:)",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-175",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "선택 기준",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "빠르고 가볍지만, 타입·기본값·검증 규칙이 강제되지 않습니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P5",
+    "snippet": "oadKg)와 문서화로 충분할 수 있습니다. 빠르고 가볍지만, 타입·기본값·검증 규칙이 강제되지 않습니다. USDA에서 custom 키워드는 그 프로",
+    "elsewhere": []
+   },
+   {
+    "needle": "프로퍼티 이름·타입·폴백 값이 정의되고, API 스키마 형태로 기존 프림에 적용할 수도 있습니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P6",
+    "snippet": " 읽어야 한다면 커스텀 스키마를 고려합니다. 프로퍼티 이름·타입·폴백 값이 정의되고, API 스키마 형태로 기존 프림에 적용할 수도 있습니다. C++ 코드 없이 생성된 정의 파일만으로 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-176",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "결정 순서",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "먼저 UsdPhysics, UsdGeom 같은 기존 스키마에 이미 있는지 찾습니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P2",
+    "snippet": "【핵심 먼저: 3줄 요약】 ① 먼저 UsdPhysics, UsdGeom 같은 기존 스키마에 이미 있는지 찾습니다. ② 한 툴만 쓰는 데이터는 네임스페이스를 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "한 툴만 쓰는 데이터는 네임스페이스를 붙인 커스텀 프로퍼티로 충분할 수 있습니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P2",
+    "snippet": "은 기존 스키마에 이미 있는지 찾습니다. ② 한 툴만 쓰는 데이터는 네임스페이스를 붙인 커스텀 프로퍼티로 충분할 수 있습니다. ③ 여러 소비자가 같은 의미로 읽어야 하면",
+    "elsewhere": []
+   },
+   {
+    "needle": "여러 소비자\\(시뮬레이터, 검증 툴, 리뷰 툴\\)가 같은 의미로 데이터를 읽어야 한다면 커스텀 스키마를 고려",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P6",
+    "snippet": " 커스텀 스키마: 여러 소비자가 같은 의미로 여러 소비자(시뮬레이터, 검증 툴, 리뷰 툴)가 같은 의미로 데이터를 읽어야 한다면 커스텀 스키마를 고려합니다. 프로퍼티 이름·타입·폴백 값이 정의되",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-177",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "스키마의 한계",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "다른 애플리케이션이 자동으로 그 의미를 이해하지는 않습니다. 각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현해야 합니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P7",
+    "snippet": "이 생깁니다. 또한 스키마를 만들었다고 해서 다른 애플리케이션이 자동으로 그 의미를 이해하지는 않습니다. 각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현해야 합니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "스키마를 만들면 배포·버전 관리·문서화 등 유지보수 책임이 생깁니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P7",
+    "snippet": "4단계. 스키마에는 책임이 따른다 스키마를 만들면 배포·버전 관리·문서화 등 유지보수 책임이 생깁니다. 또한 스키마를 만들었다고 해서 다른 애플리",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-178",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "핸드오프",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "핸드오프\\(handoff\\)는 한 팀의 결과물이 다음 팀으로 넘어가는 순간입니다. 여기서 문제가 가장 많이 생깁니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P4",
+    "snippet": "1단계. 핸드오프란 핸드오프(handoff)는 한 팀의 결과물이 다음 팀으로 넘어가는 순간입니다. 여기서 문제가 가장 많이 생깁니다. 좋은 핸드오프에는 '무엇을 넘기는지, 무엇",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-179",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "의존성 종류",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "의존성은 레이어, 에셋, 버전, 애플리케이션 가정의 네 종류입니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P2",
+    "snippet": "며, 문제가 가장 많이 생기는 곳입니다. ② 의존성은 레이어, 에셋, 버전, 애플리케이션 가정의 네 종류입니다. ③ 입력이 바뀌면 예전 승인은 자동으로 유",
+    "elsewhere": []
+   },
+   {
+    "needle": "에셋 의존성은 텍스처, MDL/셰이더 파일 등입니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P5",
+    "snippet": ", 레퍼런스, 페이로드로 연결된 파일입니다. 에셋 의존성은 텍스처, MDL/셰이더 파일 등입니다. 버전 의존성은 어떤 릴리스의 에셋을 기준으",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-180",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "의존성 종류",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "애플리케이션 가정은 단위\\(metersPerUnit\\), 축\\(upAxis\\), 필요한 스키마/플러그인, 렌더러입니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P5",
+    "snippet": " 릴리스의 에셋을 기준으로 작업했는가입니다. 애플리케이션 가정은 단위(metersPerUnit), 축(upAxis), 필요한 스키마/플러그인, 렌더러입니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-181",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "의존성 종류",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "레이어 의존성은 서브레이어, 레퍼런스, 페이로드로 연결된 파일입니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P5",
+    "snippet": "2단계. 의존성의 네 종류 레이어 의존성은 서브레이어, 레퍼런스, 페이로드로 연결된 파일입니다. 에셋 의존성은 텍스처, MDL/셰이더 파일",
+    "elsewhere": []
+   },
+   {
+    "needle": "의존성은 레이어, 에셋, 버전, 애플리케이션 가정의 네 종류입니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P2",
+    "snippet": "며, 문제가 가장 많이 생기는 곳입니다. ② 의존성은 레이어, 에셋, 버전, 애플리케이션 가정의 네 종류입니다. ③ 입력이 바뀌면 예전 승인은 자동으로 유",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-182",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "핸드오프",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "좋은 핸드오프에는 '무엇을 넘기는지, 무엇을 보장하는지, 어떤 검사를 통과했는지'가 명시되어야 합니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P4",
+    "snippet": "입니다. 여기서 문제가 가장 많이 생깁니다. 좋은 핸드오프에는 '무엇을 넘기는지, 무엇을 보장하는지, 어떤 검사를 통과했는지'가 명시되어야 합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-183",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "시험 영어",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "pin a version = 특정 버전에 고정하다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P11",
+    "snippet": "change = 상위(앞 단계) 에셋의 변경 pin a version = 특정 버전에 고정하다",
+    "elsewhere": []
+   },
+   {
+    "needle": "① 바뀌는 내용을 미리 공지합니다. ② 각 샷은 사용하는 버전을 고정\\(pin\\)해 두어, 준비되지 않은 샷이 갑자기 깨지지 않게 합니다. ③ 샷을 v1.4로 옮길 때 그 변경에 영향을 받는 검사",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P7",
+    "snippet": " 재질 이름을 바꿨다면 세 가지를 지킵니다. ① 바뀌는 내용을 미리 공지합니다. ② 각 샷은 사용하는 버전을 고정(pin)해 두어, 준비되지 않은 샷이 갑자기 깨지지 않게 합니다. ③ 샷을 v1.4로 옮길 때 그 변경에 영향을 받는 검사(재질 바인딩, 렌더 확인 등)를 다시 실행합",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-184",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "비유",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "주는 사람과 받는 사람이 '언제, 어느 손으로' 넘길지 미리 맞춰야 합니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P3",
+    "snippet": " 넘기는 구간에서 가장 자주 실수가 납니다. 주는 사람과 받는 사람이 '언제, 어느 손으로' 넘길지 미리 맞춰야 합니다. 그리고 바통이 바뀌었다면 예전 연습 기록은",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-185",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "시험 영어",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "upstream change = 상위\\(앞 단계\\) 에셋의 변경",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P11",
+    "snippet": "영어】 handoff = 팀 간 결과물 인계 upstream change = 상위(앞 단계) 에셋의 변경 pin a version = 특정 버전에 고",
+    "elsewhere": []
+   },
+   {
+    "needle": "상위 에셋이 바뀌었는데 하위 승인이 그대로 유효하다고 착각하는 것이 가장 흔한 함정입니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P6",
+    "snippet": " 함정: 예전 승인이 그대로 유효하다는 착각 상위 에셋이 바뀌었는데 하위 승인이 그대로 유효하다고 착각하는 것이 가장 흔한 함정입니다. 로봇 메시의 토폴로지(정점 구조)가 바뀌면",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-186",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "승인 착각",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "상위 에셋이 바뀌었는데 하위 승인이 그대로 유효하다고 착각하는 것이 가장 흔한 함정입니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P6",
+    "snippet": " 함정: 예전 승인이 그대로 유효하다는 착각 상위 에셋이 바뀌었는데 하위 승인이 그대로 유효하다고 착각하는 것이 가장 흔한 함정입니다. 로봇 메시의 토폴로지(정점 구조)가 바뀌면",
+    "elsewhere": []
+   },
+   {
+    "needle": "토폴로지\\(정점 구조\\)가 바뀌면, 그 메시에 맞춰 작성된 UV, 스키닝, 충돌체, 센서 마운트 오프셋 검사가 다시 필요할 수 있습니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P6",
+    "snippet": "는 것이 가장 흔한 함정입니다. 로봇 메시의 토폴로지(정점 구조)가 바뀌면, 그 메시에 맞춰 작성된 UV, 스키닝, 충돌체, 센서 마운트 오프셋 검사가 다시 필요할 수 있습니다. 병렬 작업을 했다고 해서 예전 승인이 새 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-187",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "변경 절차",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "① 바뀌는 내용을 미리 공지합니다. ② 각 샷은 사용하는 버전을 고정\\(pin\\)해 두어, 준비되지 않은 샷이 갑자기 깨지지 않게 합니다. ③ 샷을 v1.4로 옮길 때 그 변경에 영향을 받는 검사",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P7",
+    "snippet": " 재질 이름을 바꿨다면 세 가지를 지킵니다. ① 바뀌는 내용을 미리 공지합니다. ② 각 샷은 사용하는 버전을 고정(pin)해 두어, 준비되지 않은 샷이 갑자기 깨지지 않게 합니다. ③ 샷을 v1.4로 옮길 때 그 변경에 영향을 받는 검사(재질 바인딩, 렌더 확인 등)를 다시 실행합",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-188",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "의존성 종류",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "레이어 의존성은 서브레이어, 레퍼런스, 페이로드로 연결된 파일입니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P5",
+    "snippet": "2단계. 의존성의 네 종류 레이어 의존성은 서브레이어, 레퍼런스, 페이로드로 연결된 파일입니다. 에셋 의존성은 텍스처, MDL/셰이더 파일",
+    "elsewhere": []
+   },
+   {
+    "needle": "에셋 의존성은 텍스처, MDL/셰이더 파일 등입니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P5",
+    "snippet": ", 레퍼런스, 페이로드로 연결된 파일입니다. 에셋 의존성은 텍스처, MDL/셰이더 파일 등입니다. 버전 의존성은 어떤 릴리스의 에셋을 기준으",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-189",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "의존성 종류",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "애플리케이션 가정은 단위\\(metersPerUnit\\), 축\\(upAxis\\), 필요한 스키마/플러그인, 렌더러입니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P5",
+    "snippet": " 릴리스의 에셋을 기준으로 작업했는가입니다. 애플리케이션 가정은 단위(metersPerUnit), 축(upAxis), 필요한 스키마/플러그인, 렌더러입니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-190",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "승인 착각",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "병렬 작업을 했다고 해서 예전 승인이 새 입력에도 적용되는 것이 아닙니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P6",
+    "snippet": "트 오프셋 검사가 다시 필요할 수 있습니다. 병렬 작업을 했다고 해서 예전 승인이 새 입력에도 적용되는 것이 아닙니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "입력이 바뀌면 관련 검사를 다시 실행하는 것이 원칙입니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P8",
+    "snippet": "영원히 금지하는 것은 좋은 방법이 아닙니다. 입력이 바뀌면 관련 검사를 다시 실행하는 것이 원칙입니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-191",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "변경 절차",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "① 바뀌는 내용을 미리 공지합니다. ② 각 샷은 사용하는 버전을 고정\\(pin\\)해 두어, 준비되지 않은 샷이 갑자기 깨지지 않게 합니다. ③ 샷을 v1.4로 옮길 때 그 변경에 영향을 받는 검사",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P7",
+    "snippet": " 재질 이름을 바꿨다면 세 가지를 지킵니다. ① 바뀌는 내용을 미리 공지합니다. ② 각 샷은 사용하는 버전을 고정(pin)해 두어, 준비되지 않은 샷이 갑자기 깨지지 않게 합니다. ③ 샷을 v1.4로 옮길 때 그 변경에 영향을 받는 검사(재질 바인딩, 렌더 확인 등)를 다시 실행합",
+    "elsewhere": []
+   },
+   {
+    "needle": "pin a version = 특정 버전에 고정하다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P11",
+    "snippet": "change = 상위(앞 단계) 에셋의 변경 pin a version = 특정 버전에 고정하다",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-192",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "피해야 할 방법",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "모든 샷을 몰래 한꺼번에 바꾸거나, 이름 변경을 영원히 금지하는 것은 좋은 방법이 아닙니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P8",
+    "snippet": "5단계. 피해야 할 방법 모든 샷을 몰래 한꺼번에 바꾸거나, 이름 변경을 영원히 금지하는 것은 좋은 방법이 아닙니다. 입력이 바뀌면 관련 검사를 다시 실행하는 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "입력이 바뀌면 관련 검사를 다시 실행하는 것이 원칙입니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P8",
+    "snippet": "영원히 금지하는 것은 좋은 방법이 아닙니다. 입력이 바뀌면 관련 검사를 다시 실행하는 것이 원칙입니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-193",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "의존성 종류",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "버전 의존성은 어떤 릴리스의 에셋을 기준으로 작업했는가입니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P5",
+    "snippet": "성은 텍스처, MDL/셰이더 파일 등입니다. 버전 의존성은 어떤 릴리스의 에셋을 기준으로 작업했는가입니다. 애플리케이션 가정은 단위(metersPer",
+    "elsewhere": []
+   },
+   {
+    "needle": "의존성은 레이어, 에셋, 버전, 애플리케이션 가정의 네 종류입니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P2",
+    "snippet": "며, 문제가 가장 많이 생기는 곳입니다. ② 의존성은 레이어, 에셋, 버전, 애플리케이션 가정의 네 종류입니다. ③ 입력이 바뀌면 예전 승인은 자동으로 유",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-194",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "토폴로지 변경",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "토폴로지\\(정점 구조\\)가 바뀌면, 그 메시에 맞춰 작성된 UV, 스키닝, 충돌체, 센서 마운트 오프셋 검사가 다시 필요할 수 있습니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P6",
+    "snippet": "는 것이 가장 흔한 함정입니다. 로봇 메시의 토폴로지(정점 구조)가 바뀌면, 그 메시에 맞춰 작성된 UV, 스키닝, 충돌체, 센서 마운트 오프셋 검사가 다시 필요할 수 있습니다. 병렬 작업을 했다고 해서 예전 승인이 새 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-195",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "애플리케이션 가정",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "애플리케이션 가정은 단위\\(metersPerUnit\\), 축\\(upAxis\\), 필요한 스키마/플러그인, 렌더러입니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P5",
+    "snippet": " 릴리스의 에셋을 기준으로 작업했는가입니다. 애플리케이션 가정은 단위(metersPerUnit), 축(upAxis), 필요한 스키마/플러그인, 렌더러입니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-196",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "핸드오프",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "좋은 핸드오프에는 '무엇을 넘기는지, 무엇을 보장하는지, 어떤 검사를 통과했는지'가 명시되어야 합니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P4",
+    "snippet": "입니다. 여기서 문제가 가장 많이 생깁니다. 좋은 핸드오프에는 '무엇을 넘기는지, 무엇을 보장하는지, 어떤 검사를 통과했는지'가 명시되어야 합니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "의존성은 레이어, 에셋, 버전, 애플리케이션 가정의 네 종류입니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P2",
+    "snippet": "며, 문제가 가장 많이 생기는 곳입니다. ② 의존성은 레이어, 에셋, 버전, 애플리케이션 가정의 네 종류입니다. ③ 입력이 바뀌면 예전 승인은 자동으로 유",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-197",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "변경 절차",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "① 바뀌는 내용을 미리 공지합니다. ② 각 샷은 사용하는 버전을 고정\\(pin\\)해 두어, 준비되지 않은 샷이 갑자기 깨지지 않게 합니다. ③ 샷을 v1.4로 옮길 때 그 변경에 영향을 받는 검사",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P7",
+    "snippet": " 재질 이름을 바꿨다면 세 가지를 지킵니다. ① 바뀌는 내용을 미리 공지합니다. ② 각 샷은 사용하는 버전을 고정(pin)해 두어, 준비되지 않은 샷이 갑자기 깨지지 않게 합니다. ③ 샷을 v1.4로 옮길 때 그 변경에 영향을 받는 검사(재질 바인딩, 렌더 확인 등)를 다시 실행합",
+    "elsewhere": []
+   },
+   {
+    "needle": "토폴로지\\(정점 구조\\)가 바뀌면, 그 메시에 맞춰 작성된 UV, 스키닝, 충돌체, 센서 마운트 오프셋 검사가 다시 필요할 수 있습니다",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P6",
+    "snippet": "는 것이 가장 흔한 함정입니다. 로봇 메시의 토폴로지(정점 구조)가 바뀌면, 그 메시에 맞춰 작성된 UV, 스키닝, 충돌체, 센서 마운트 오프셋 검사가 다시 필요할 수 있습니다. 병렬 작업을 했다고 해서 예전 승인이 새 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-198",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "계약의 의미",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "가이드라인에는 단위·축, 공개 구조, 스키마, 의존성, 배리언트, 릴리스 식별, 허용 오차를 적습니다",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P2",
+    "snippet": "【핵심 먼저: 3줄 요약】 ① 가이드라인에는 단위·축, 공개 구조, 스키마, 의존성, 배리언트, 릴리스 식별, 허용 오차를 적습니다. ② 계약은 usdchecker 같은 자동 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "계약은 usdchecker 같은 자동 검사와 '깨끗한 환경'에서 열어 보기로 검증되어야 의미가 있습니다",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P2",
+    "snippet": ", 릴리스 식별, 허용 오차를 적습니다. ② 계약은 usdchecker 같은 자동 검사와 '깨끗한 환경'에서 열어 보기로 검증되어야 의미가 있습니다. ③ 계약을 어긴 납품은 접수 단계에서 실패",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-199",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "단위·축",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "metersPerUnit, upAxis를 명시합니다\\(작성하지 않으면 각각 0.01, Y가 폴백\\)",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P4",
+    "snippet": "항목 1: 단위·축과 공개 구조 단위와 축은 metersPerUnit, upAxis를 명시합니다(작성하지 않으면 각각 0.01, Y가 폴백). 공개 구조는 defaultPrim, 루트 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-200",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "계약 항목",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "공개 구조는 defaultPrim, 루트 프림의 kind\\(component 등\\), 안정적인 공개 경로, 명명 규칙입니다",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P4",
+    "snippet": "성하지 않으면 각각 0.01, Y가 폴백). 공개 구조는 defaultPrim, 루트 프림의 kind(component 등), 안정적인 공개 경로, 명명 규칙입니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-201",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "허용 오차",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "tolerance = 허용 오차\\(지켜야 할 수치 한계\\)",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P12",
+    "snippet": "의 로컬 경로·플러그인·환경변수가 없는 환경 tolerance = 허용 오차(지켜야 할 수치 한계)",
+    "elsewhere": []
+   },
+   {
+    "needle": "허용 오차\\(tolerance\\)는 폴리곤 수, 크기 범위처럼 에셋이 지켜야 할 수치 한계입니다. 수치라서 자동 검사로 확인할 수 있습니다",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P6",
+    "snippet": "전 표기 방식(assetInfo 등)입니다. 허용 오차(tolerance)는 폴리곤 수, 크기 범위처럼 에셋이 지켜야 할 수치 한계입니다. 수치라서 자동 검사로 확인할 수 있습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-202",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "깨끗한 환경",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "clean environment = 작성자의 로컬 경로·플러그인·환경변수가 없는 환경",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P12",
+    "snippet": "contract = 에셋 가이드라인 / 계약 clean environment = 작성자의 로컬 경로·플러그인·환경변수가 없는 환경 tolerance = 허용 오차(지켜야 할 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "반드시 '깨끗한 환경'\\(작성자의 로컬 경로·플러그인·환경변수가 없는 곳\\)에서 열어 봐야 합니다",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P7",
+    "snippet": "워크) 같은 자동 검사로 규칙 위반을 찾고, 반드시 '깨끗한 환경'(작성자의 로컬 경로·플러그인·환경변수가 없는 곳)에서 열어 봐야 합니다. 작성자 PC에서 잘 열린다는 것은 이식성의",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-203",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "자동 검사",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "usdchecker\\(또는 최신 UsdValidation 프레임워크\\) 같은 자동 검사로 규칙 위반을 찾고",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P7",
+    "snippet": "4단계. 계약은 검증되어야 의미가 있다 usdchecker(또는 최신 UsdValidation 프레임워크) 같은 자동 검사로 규칙 위반을 찾고, 반드시 '깨끗한 환경'(작성자의 로컬 경로",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-204",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "비유",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "규격에 안 맞으면 접수하지 않고 돌려보냅니다. 협력사 컴퓨터에서 잘 열렸다는 말은 이유가 되지 않습니다",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P3",
+    "snippet": "일 버전 표기'를 적은 납품 규격을 줍니다. 규격에 안 맞으면 접수하지 않고 돌려보냅니다. 협력사 컴퓨터에서 잘 열렸다는 말은 이유가 되지 않습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-205",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "계약 항목",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "의존성은 상대 경로 사용, 텍스처 동봉 방식, 외부 절대 경로 금지입니다",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P5",
+    "snippet": "스키마, 커스텀 프로퍼티 네임스페이스입니다. 의존성은 상대 경로 사용, 텍스처 동봉 방식, 외부 절대 경로 금지입니다. 구성 선택은 허용되는 배리언트 세트와 기본",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-206",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "깨끗한 환경",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "작성자 PC에서 잘 열린다는 것은 이식성의 증거가 아닙니다. 그 PC에만 있는 절대 경로 텍스처나 플러그인 때문에 열렸을 수 있습니다",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P7",
+    "snippet": "환경변수가 없는 곳)에서 열어 봐야 합니다. 작성자 PC에서 잘 열린다는 것은 이식성의 증거가 아닙니다. 그 PC에만 있는 절대 경로 텍스처나 플러그인 때문에 열렸을 수 있습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-207",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "계약 위반 처리",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "접수 단계의 검증은 이 납품을 '실패'로 처리하고, 단위와 축을 제대로 선언해 다시 보내거나 문서로 기록된 변환 절차를 거치도록 요구해야 합니다",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P8",
+    "snippet": "인은 미터·Z-up을 요구한다고 해 봅시다. 접수 단계의 검증은 이 납품을 '실패'로 처리하고, 단위와 축을 제대로 선언해 다시 보내거나 문서로 기록된 변환 절차를 거치도록 요구해야 합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-208",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "몰래 고치지 않기",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "원본을 몰래 고쳐 쓰면 계약이 의미를 잃습니다. USD는 단위와 축을 자동으로 변환해 주지 않습니다",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P9",
+    "snippet": " 도구에서 잘 열렸다는 이유로 받아들이거나, 원본을 몰래 고쳐 쓰면 계약이 의미를 잃습니다. USD는 단위와 축을 자동으로 변환해 주지 않습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-209",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "허용 오차",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "허용 오차\\(tolerance\\)는 폴리곤 수, 크기 범위처럼 에셋이 지켜야 할 수치 한계입니다. 수치라서 자동 검사로 확인할 수 있습니다",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P6",
+    "snippet": "전 표기 방식(assetInfo 등)입니다. 허용 오차(tolerance)는 폴리곤 수, 크기 범위처럼 에셋이 지켜야 할 수치 한계입니다. 수치라서 자동 검사로 확인할 수 있습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-210",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "검증",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "계약은 usdchecker 같은 자동 검사와 '깨끗한 환경'에서 열어 보기로 검증되어야 의미가 있습니다",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P2",
+    "snippet": ", 릴리스 식별, 허용 오차를 적습니다. ② 계약은 usdchecker 같은 자동 검사와 '깨끗한 환경'에서 열어 보기로 검증되어야 의미가 있습니다. ③ 계약을 어긴 납품은 접수 단계에서 실패",
+    "elsewhere": []
+   },
+   {
+    "needle": "usdchecker\\(또는 최신 UsdValidation 프레임워크\\) 같은 자동 검사로 규칙 위반을 찾고",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P7",
+    "snippet": "4단계. 계약은 검증되어야 의미가 있다 usdchecker(또는 최신 UsdValidation 프레임워크) 같은 자동 검사로 규칙 위반을 찾고, 반드시 '깨끗한 환경'(작성자의 로컬 경로",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-211",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "계약 항목",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "구성 선택은 허용되는 배리언트 세트와 기본 선택입니다",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P5",
+    "snippet": "처 동봉 방식, 외부 절대 경로 금지입니다. 구성 선택은 허용되는 배리언트 세트와 기본 선택입니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "가이드라인에는 단위·축, 공개 구조, 스키마, 의존성, 배리언트, 릴리스 식별, 허용 오차를 적습니다",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P2",
+    "snippet": "【핵심 먼저: 3줄 요약】 ① 가이드라인에는 단위·축, 공개 구조, 스키마, 의존성, 배리언트, 릴리스 식별, 허용 오차를 적습니다. ② 계약은 usdchecker 같은 자동 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-212",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "계약 항목",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "스키마는 사용해야/사용하면 안 되는 스키마, 커스텀 프로퍼티 네임스페이스입니다",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P5",
+    "snippet": "계약 항목 2: 스키마, 의존성, 구성 선택 스키마는 사용해야/사용하면 안 되는 스키마, 커스텀 프로퍼티 네임스페이스입니다. 의존성은 상대 경로 사용, 텍스처 동봉 방",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-213",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "계약 항목",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "의존성은 상대 경로 사용, 텍스처 동봉 방식, 외부 절대 경로 금지입니다",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P5",
+    "snippet": "스키마, 커스텀 프로퍼티 네임스페이스입니다. 의존성은 상대 경로 사용, 텍스처 동봉 방식, 외부 절대 경로 금지입니다. 구성 선택은 허용되는 배리언트 세트와 기본",
+    "elsewhere": []
+   },
+   {
+    "needle": "작성자 PC에서 잘 열린다는 것은 이식성의 증거가 아닙니다. 그 PC에만 있는 절대 경로 텍스처나 플러그인 때문에 열렸을 수 있습니다",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P7",
+    "snippet": "환경변수가 없는 곳)에서 열어 봐야 합니다. 작성자 PC에서 잘 열린다는 것은 이식성의 증거가 아닙니다. 그 PC에만 있는 절대 경로 텍스처나 플러그인 때문에 열렸을 수 있습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-214",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "단위·축",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "metersPerUnit, upAxis를 명시합니다\\(작성하지 않으면 각각 0.01, Y가 폴백\\)",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P4",
+    "snippet": "항목 1: 단위·축과 공개 구조 단위와 축은 metersPerUnit, upAxis를 명시합니다(작성하지 않으면 각각 0.01, Y가 폴백). 공개 구조는 defaultPrim, 루트 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-215",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "자동 검사",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "metersPerUnit, upAxis를 명시합니다\\(작성하지 않으면 각각 0.01, Y가 폴백\\)",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P4",
+    "snippet": "항목 1: 단위·축과 공개 구조 단위와 축은 metersPerUnit, upAxis를 명시합니다(작성하지 않으면 각각 0.01, Y가 폴백). 공개 구조는 defaultPrim, 루트 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "계약은 usdchecker 같은 자동 검사와 '깨끗한 환경'에서 열어 보기로 검증되어야 의미가 있습니다",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P2",
+    "snippet": ", 릴리스 식별, 허용 오차를 적습니다. ② 계약은 usdchecker 같은 자동 검사와 '깨끗한 환경'에서 열어 보기로 검증되어야 의미가 있습니다. ③ 계약을 어긴 납품은 접수 단계에서 실패",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-216",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "계약 항목",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "의존성은 상대 경로 사용, 텍스처 동봉 방식, 외부 절대 경로 금지입니다",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P5",
+    "snippet": "스키마, 커스텀 프로퍼티 네임스페이스입니다. 의존성은 상대 경로 사용, 텍스처 동봉 방식, 외부 절대 경로 금지입니다. 구성 선택은 허용되는 배리언트 세트와 기본",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-217",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "계약 위반 처리",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "작성자 PC에서 잘 열린다는 것은 이식성의 증거가 아닙니다. 그 PC에만 있는 절대 경로 텍스처나 플러그인 때문에 열렸을 수 있습니다",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P7",
+    "snippet": "환경변수가 없는 곳)에서 열어 봐야 합니다. 작성자 PC에서 잘 열린다는 것은 이식성의 증거가 아닙니다. 그 PC에만 있는 절대 경로 텍스처나 플러그인 때문에 열렸을 수 있습니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "계약을 어긴 납품은 접수 단계에서 실패로 처리하고 다시 받습니다. USD는 단위와 축을 자동 변환하지 않습니다",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P2",
+    "snippet": "열어 보기로 검증되어야 의미가 있습니다. ③ 계약을 어긴 납품은 접수 단계에서 실패로 처리하고 다시 받습니다. USD는 단위와 축을 자동 변환하지 않습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-218",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "측정 우선",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "'USD 기능을 쓰면 빨라진다'는 막연한 기대 대신, 먼저 병목을 측정하고 그에 맞는 기능을 고르는 것",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P4",
+    "snippet": "1단계. 측정이 먼저 'USD 기능을 쓰면 빨라진다'는 막연한 기대 대신, 먼저 병목을 측정하고 그에 맞는 기능을 고르는 것이 이 과제의 핵심입니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "먼저 측정해서 병목이 어디인지\\(로딩, 반복 메모리, 덮어쓰기, 사람·프로세스\\) 확인합니다",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P2",
+    "snippet": "【핵심 먼저: 3줄 요약】 ① 먼저 측정해서 병목이 어디인지(로딩, 반복 메모리, 덮어쓰기, 사람·프로세스) 확인합니다. ② 병목마다 맞는 해결책이 다릅니다: 페이",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-219",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "병목별 해결책",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "씬을 여는 데 오래 걸리고 메모리가 부족하면 페이로드 \\+ 로드 정책\\(LoadNone 후 필요한 부분만 로드\\), 스테이지 population mask",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P5",
+    "snippet": "계. 열기가 느리고 메모리 부족 → 페이로드 씬을 여는 데 오래 걸리고 메모리가 부족하면 페이로드 + 로드 정책(LoadNone 후 필요한 부분만 로드), 스테이지 population mask를 씁니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-220",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "병목별 해결책",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "같은 물체\\(선반, 로봇, 부품\\)가 수천 개 반복되어 메모리·씬 그래프가 비대하면 인스턴싱\\(instanceable 레퍼런스\\)을 씁니다",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P6",
+    "snippet": "3단계. 같은 물체 수천 개 → 인스턴싱 같은 물체(선반, 로봇, 부품)가 수천 개 반복되어 메모리·씬 그래프가 비대하면 인스턴싱(instanceable 레퍼런스)을 씁니다. 매우 많은 단순 복제는 PointInsta",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-221",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "병목별 해결책",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "매우 많은 단순 복제는 PointInstancer가 알맞습니다",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P6",
+    "snippet": "instanceable 레퍼런스)을 씁니다. 매우 많은 단순 복제는 PointInstancer가 알맞습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-222",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "프로세스 병목",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "리뷰 승인이 늦어서 일정이 지연되면 리뷰 담당자·절차를 정비합니다. 이것은 프로세스 문제입니다",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P7",
+    "snippet": " 레이어 분리, 편집 대상 규칙으로 풉니다. 리뷰 승인이 늦어서 일정이 지연되면 리뷰 담당자·절차를 정비합니다. 이것은 프로세스 문제입니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-223",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "재측정",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "representative scene = 실제 규모와 비슷한 대표 씬",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P12",
+    "snippet": "= 스테이지에 불러올 경로를 제한하는 마스크 representative scene = 실제 규모와 비슷한 대표 씬",
+    "elsewhere": []
+   },
+   {
+    "needle": "변경 후에는 실제 규모와 비슷한 대표 씬에서 다시 측정해 효과를 확인합니다",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P2",
+    "snippet": "인스턴싱, 소유권 규칙, 프로세스 정비. ③ 변경 후에는 실제 규모와 비슷한 대표 씬에서 다시 측정해 효과를 확인합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-224",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "비유",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "먼저 검사로 원인을 찾고, 원인에 맞는 처방을 받고, 나중에 다시 검사해 나았는지 확인합니다",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P3",
+    "snippet": "진료】 아프다고 아무 약이나 먹지 않습니다. 먼저 검사로 원인을 찾고, 원인에 맞는 처방을 받고, 나중에 다시 검사해 나았는지 확인합니다. USD 성능 개선도 측정 → 처방 → 재측",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-225",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "시험 영어",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "population mask = 스테이지에 불러올 경로를 제한하는 마스크",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P12",
+    "snippet": "neck = 병목(가장 느리게 만드는 지점) population mask = 스테이지에 불러올 경로를 제한하는 마스크 representative scene = 실",
+    "elsewhere": []
+   },
+   {
+    "needle": "씬을 여는 데 오래 걸리고 메모리가 부족하면 페이로드 \\+ 로드 정책\\(LoadNone 후 필요한 부분만 로드\\), 스테이지 population mask",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P5",
+    "snippet": "계. 열기가 느리고 메모리 부족 → 페이로드 씬을 여는 데 오래 걸리고 메모리가 부족하면 페이로드 + 로드 정책(LoadNone 후 필요한 부분만 로드), 스테이지 population mask를 씁니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-226",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "프로세스 병목",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "승인 대기열이 느린 문제는 레퍼런스를 페이로드로 바꾼다고 해결되지 않습니다. 병목이 '사람/프로세스'에 있으면 해결책도 프로세스입니다",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P8",
+    "snippet": "5단계. 병목이 사람이면 해결책도 프로세스 승인 대기열이 느린 문제는 레퍼런스를 페이로드로 바꾼다고 해결되지 않습니다. 병목이 '사람/프로세스'에 있으면 해결책도 프로세스입니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-227",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "병목별 해결책",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "여러 팀이 서로의 작업을 덮어써서 재작업이 생기면 소유권 정의, 레이어 분리, 편집 대상 규칙으로 풉니다",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P7",
+    "snippet": "단계. 덮어쓰기와 승인 지연 → 사람과 절차 여러 팀이 서로의 작업을 덮어써서 재작업이 생기면 소유권 정의, 레이어 분리, 편집 대상 규칙으로 풉니다. 리뷰 승인이 늦어서 일정이 지연되면 리뷰 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-228",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "재측정",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "변경 후에는 실제 규모와 비슷한 대표 씬에서 다시 측정해 효과를 확인합니다",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P2",
+    "snippet": "인스턴싱, 소유권 규칙, 프로세스 정비. ③ 변경 후에는 실제 규모와 비슷한 대표 씬에서 다시 측정해 효과를 확인합니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "작은 테스트 씬에서의 개선이 실제 씬에서도 나타난다는 보장은 없습니다",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P9",
+    "snippet": "한 씬)에서 다시 측정해 효과를 확인합니다. 작은 테스트 씬에서의 개선이 실제 씬에서도 나타난다는 보장은 없습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-229",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "병목별 해결책",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "씬을 여는 데 오래 걸리고 메모리가 부족하면 페이로드 \\+ 로드 정책\\(LoadNone 후 필요한 부분만 로드\\), 스테이지 population mask",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P5",
+    "snippet": "계. 열기가 느리고 메모리 부족 → 페이로드 씬을 여는 데 오래 걸리고 메모리가 부족하면 페이로드 + 로드 정책(LoadNone 후 필요한 부분만 로드), 스테이지 population mask를 씁니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-230",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "병목별 해결책",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "병목마다 맞는 해결책이 다릅니다: 페이로드, 인스턴싱, 소유권 규칙, 프로세스 정비",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P2",
+    "snippet": " 덮어쓰기, 사람·프로세스) 확인합니다. ② 병목마다 맞는 해결책이 다릅니다: 페이로드, 인스턴싱, 소유권 규칙, 프로세스 정비. ③ 변경 후에는 실제 규모와 비슷한 대표 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-231",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "병목별 해결책",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "매우 많은 단순 복제는 PointInstancer가 알맞습니다",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P6",
+    "snippet": "instanceable 레퍼런스)을 씁니다. 매우 많은 단순 복제는 PointInstancer가 알맞습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-232",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "측정 우선",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "먼저 측정해서 병목이 어디인지\\(로딩, 반복 메모리, 덮어쓰기, 사람·프로세스\\) 확인합니다",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P2",
+    "snippet": "【핵심 먼저: 3줄 요약】 ① 먼저 측정해서 병목이 어디인지(로딩, 반복 메모리, 덮어쓰기, 사람·프로세스) 확인합니다. ② 병목마다 맞는 해결책이 다릅니다: 페이",
+    "elsewhere": []
+   },
+   {
+    "needle": "'USD 기능을 쓰면 빨라진다'는 막연한 기대 대신, 먼저 병목을 측정하고 그에 맞는 기능을 고르는 것",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P4",
+    "snippet": "1단계. 측정이 먼저 'USD 기능을 쓰면 빨라진다'는 막연한 기대 대신, 먼저 병목을 측정하고 그에 맞는 기능을 고르는 것이 이 과제의 핵심입니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-233",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "시험 영어",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "bottleneck = 병목\\(가장 느리게 만드는 지점\\)",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P12",
+    "snippet": "【시험 영어】 bottleneck = 병목(가장 느리게 만드는 지점) population mask = 스테이지에 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "승인 대기열이 느린 문제는 레퍼런스를 페이로드로 바꾼다고 해결되지 않습니다. 병목이 '사람/프로세스'에 있으면 해결책도 프로세스입니다",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P8",
+    "snippet": "5단계. 병목이 사람이면 해결책도 프로세스 승인 대기열이 느린 문제는 레퍼런스를 페이로드로 바꾼다고 해결되지 않습니다. 병목이 '사람/프로세스'에 있으면 해결책도 프로세스입니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-234",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "인스턴싱",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "같은 물체\\(선반, 로봇, 부품\\)가 수천 개 반복되어 메모리·씬 그래프가 비대하면 인스턴싱\\(instanceable 레퍼런스\\)을 씁니다",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P6",
+    "snippet": "3단계. 같은 물체 수천 개 → 인스턴싱 같은 물체(선반, 로봇, 부품)가 수천 개 반복되어 메모리·씬 그래프가 비대하면 인스턴싱(instanceable 레퍼런스)을 씁니다. 매우 많은 단순 복제는 PointInsta",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-235",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "페이로드 로드",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "씬을 여는 데 오래 걸리고 메모리가 부족하면 페이로드 \\+ 로드 정책\\(LoadNone 후 필요한 부분만 로드\\), 스테이지 population mask",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P5",
+    "snippet": "계. 열기가 느리고 메모리 부족 → 페이로드 씬을 여는 데 오래 걸리고 메모리가 부족하면 페이로드 + 로드 정책(LoadNone 후 필요한 부분만 로드), 스테이지 population mask를 씁니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-236",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "population mask",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "population mask = 스테이지에 불러올 경로를 제한하는 마스크",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P12",
+    "snippet": "neck = 병목(가장 느리게 만드는 지점) population mask = 스테이지에 불러올 경로를 제한하는 마스크 representative scene = 실",
+    "elsewhere": []
+   },
+   {
+    "needle": "씬을 여는 데 오래 걸리고 메모리가 부족하면 페이로드 \\+ 로드 정책\\(LoadNone 후 필요한 부분만 로드\\), 스테이지 population mask",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P5",
+    "snippet": "계. 열기가 느리고 메모리 부족 → 페이로드 씬을 여는 데 오래 걸리고 메모리가 부족하면 페이로드 + 로드 정책(LoadNone 후 필요한 부분만 로드), 스테이지 population mask를 씁니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "Q-D3-237",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "종합",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "병목마다 맞는 해결책이 다릅니다: 페이로드, 인스턴싱, 소유권 규칙, 프로세스 정비",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P2",
+    "snippet": " 덮어쓰기, 사람·프로세스) 확인합니다. ② 병목마다 맞는 해결책이 다릅니다: 페이로드, 인스턴싱, 소유권 규칙, 프로세스 정비. ③ 변경 후에는 실제 규모와 비슷한 대표 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "승인 대기열이 느린 문제는 레퍼런스를 페이로드로 바꾼다고 해결되지 않습니다. 병목이 '사람/프로세스'에 있으면 해결책도 프로세스입니다",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P8",
+    "snippet": "5단계. 병목이 사람이면 해결책도 프로세스 승인 대기열이 느린 문제는 레퍼런스를 페이로드로 바꾼다고 해결되지 않습니다. 병목이 '사람/프로세스'에 있으면 해결책도 프로세스입니다.",
+    "elsewhere": []
+   }
+  ]
  }
 ]

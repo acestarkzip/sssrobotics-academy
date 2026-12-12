@@ -1,4 +1,4 @@
-# 연습 문제 확장분(700) 미리보기 (454문항)
+# 연습 문제 확장분(700) 미리보기 (535문항)
 
 > 자동 생성 문서입니다(`build_practice_700.py`). 직접 수정하지 마세요.
 
@@ -10890,7 +10890,7 @@ print(focus.Get(10), str(focus.GetResolveInfo(10).GetSource()).split("Source")[-
 
 </details>
 
-## D3 (84문항)
+## D3 (165문항)
 
 ### Q-D3-073 · 3.1 · Beginner · 기억 · doc-verified
 
@@ -13330,6 +13330,2389 @@ A pipeline must give artists convenience during production and give clients exac
 기억 팁: 칠판으로 일하고 사진으로 남긴다.  
   
 다시 볼 곳: 레슨 「버전 관리와 재현성」 3단계 '구조만으로는 재현할 수 없다', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D3-157 · 3.5 · Beginner · 이해 · doc-verified
+
+A robotics team needs to store a part's mass in USD. What should they do before inventing anything new?
+
+> 로보틱스 팀이 부품 질량을 USD에 저장해야 합니다. 새로운 것을 만들기 전에 무엇을 해야 합니까?
+
+- **A.** Check existing schemas like UsdPhysics / 기존 스키마부터 확인 ✅
+  - [정답] 먼저 UsdPhysics(질량, 조인트), UsdGeom 같은 기존 스키마에 이미 있는지 찾습니다. 표준을 쓰면 호환성이 가장 좋습니다.
+- **B.** Write a custom schema in C++ right away / 바로 C++로 커스텀 스키마 작성
+  - [오답 · 함정: 성급함] 기존 스키마 확인이 먼저입니다. 정답의 근거: 확장 전에 기존 스키마부터 찾습니다.
+- **C.** Store it in the prim's display name / 프림 표시 이름에 저장
+  - [오답 · 함정: 이름] 이름은 데이터 저장소가 아닙니다. 정답의 근거: 확장 전에 기존 스키마부터 찾습니다.
+- **D.** Add a property simply named mass / 단순히 mass라는 프로퍼티 추가
+  - [오답 · 함정: 네임스페이스 없음] 기존 스키마를 먼저 찾고, 커스텀이면 네임스페이스를 붙입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 확장 전에 기존 스키마부터 찾습니다.  
+  
+왜 그런가요?  
+먼저 UsdPhysics, UsdGeom 같은 기존 스키마에 이미 있는지 찾습니다. 이미 UsdPhysics(질량, 조인트), UsdGeom(바운드, 가시성), UsdShade 등에 해당 개념이 있는지 먼저 찾습니다.  
+  
+기억 팁: 국가 표준 서식부터.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 1단계 '기존 스키마부터 확인', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D3-158 · 3.5 · Beginner · 이해 · doc-verified
+
+Why is using an existing standard schema the preferred first choice?
+
+> 기존 표준 스키마를 쓰는 것이 우선 선택인 이유는 무엇입니까?
+
+- **A.** Best compatibility with other tools / 다른 툴과의 호환성이 가장 좋다 ✅
+  - [정답] 표준을 쓰면 다른 툴과의 호환성이 가장 좋습니다. 표준 = 호환성 최고입니다.
+- **B.** It makes files several times smaller / 파일이 몇 배 작아진다
+  - [오답 · 함정: 크기] 파일 크기가 이유가 아닙니다. 정답의 근거: 표준 = 호환성 최고입니다.
+- **C.** It removes the need for any layers / 레이어가 전혀 필요 없어진다
+  - [오답 · 함정: 레이어] 레이어 구조와 관계없습니다. 정답의 근거: 표준 = 호환성 최고입니다.
+- **D.** It lets you skip documentation forever / 문서화를 영원히 생략할 수 있다
+  - [오답 · 함정: 문서화] 문서화 생략이 이유가 아닙니다. 정답의 근거: 표준 = 호환성 최고입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 표준 = 호환성 최고입니다.  
+  
+왜 그런가요?  
+이미 UsdPhysics(질량, 조인트), UsdGeom(바운드, 가시성), UsdShade 등에 해당 개념이 있는지 먼저 찾습니다. 표준을 쓰면 다른 툴과의 호환성이 가장 좋습니다.  
+  
+기억 팁: 모두가 아는 서식.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 1단계 '기존 스키마부터 확인'
+
+</details>
+
+### Q-D3-159 · 3.5 · Beginner · 기억 · doc-verified
+
+In a .usda file you see 'custom float sss:maxPayloadKg = 25'. What does the custom keyword tell you?
+
+> .usda 파일에서 'custom float sss:maxPayloadKg = 25'를 봅니다. custom 키워드는 무엇을 알려 줍니까?
+
+- **A.** The value was edited by a customer / 고객이 값을 편집했다
+  - [오답 · 함정: 일상 의미] custom은 고객과 관계없습니다. 정답의 근거: custom = 스키마에 없는 프로퍼티입니다.
+- **B.** It isn't defined by the prim's schema / 프림 스키마에 정의되지 않았다 ✅
+  - [정답] USDA에서 custom 키워드는 그 프로퍼티가 프림의 스키마에 정의되지 않은 것이라는 표시입니다.
+- **C.** The value is locked from overrides / 값이 오버라이드로부터 잠겼다
+  - [오답 · 함정: 잠금] 잠금을 뜻하지 않습니다. 정답의 근거: custom = 스키마에 없는 프로퍼티입니다.
+- **D.** The property is hidden in viewers / 뷰어에서 프로퍼티가 숨겨진다
+  - [오답 · 함정: 숨김] 표시 여부와 관계없습니다. 정답의 근거: custom = 스키마에 없는 프로퍼티입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. custom = 스키마에 없는 프로퍼티입니다.  
+  
+왜 그런가요?  
+USDA에서 custom 키워드는 그 프로퍼티가 프림의 스키마에 정의되지 않은 것이라는 표시입니다. custom property는 스키마에 없는, 직접 추가한 프로퍼티입니다.  
+  
+기억 팁: custom = 스키마 밖.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 2단계 '커스텀 프로퍼티: 빠르고 가볍다', 시험 영어
+
+</details>
+
+### Q-D3-160 · 3.5 · Beginner · 기억 · doc-verified
+
+A tool-specific value will be read only by one in-house planner. What is often enough?
+
+> 도구 전용 값을 사내 플래너 하나만 읽습니다. 무엇이면 충분한 경우가 많습니까?
+
+- **A.** A fork of the UsdGeom schema module / UsdGeom 스키마 모듈 포크
+  - [오답 · 함정: 표준 수정] 표준을 고쳐 쓰는 방법은 권장되지 않습니다. 정답의 근거: 한 툴 전용 = 네임스페이스 커스텀 프로퍼티입니다.
+- **B.** A new codeless schema for every value / 값마다 새 코드리스 스키마
+  - [오답 · 함정: 과잉] 한 툴만 쓰면 스키마는 과한 선택입니다. 정답의 근거: 한 툴 전용 = 네임스페이스 커스텀 프로퍼티입니다.
+- **C.** A namespaced custom property + docs / 네임스페이스 커스텀 프로퍼티 ✅
+  - [정답] 특정 툴 한 곳에서만 쓰는 데이터라면 네임스페이스를 붙인 커스텀 프로퍼티(예: sss:maxPayloadKg)와 문서화로 충분할 수 있습니다.
+- **D.** A separate file format for the planner / 플래너 전용 별도 파일 포맷
+  - [오답 · 함정: 포맷] 새 포맷은 필요 없습니다. 정답의 근거: 한 툴 전용 = 네임스페이스 커스텀 프로퍼티입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 한 툴 전용 = 네임스페이스 커스텀 프로퍼티입니다.  
+  
+왜 그런가요?  
+한 툴만 쓰는 데이터는 네임스페이스를 붙인 커스텀 프로퍼티로 충분할 수 있습니다. 네임스페이스를 붙인 커스텀 프로퍼티(예: sss:maxPayloadKg)와 문서화로 충분할 수 있습니다.  
+  
+기억 팁: 잠깐 메모 = 포스트잇.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 2단계 '커스텀 프로퍼티: 빠르고 가볍다', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D3-161 · 3.5 · Beginner · 기억 · doc-verified
+
+A release note says the new SSS schema 'ships codeless'. What does that tell an integrator?
+
+> 릴리스 노트에 새 SSS 스키마가 '코드리스로 배포된다'고 적혀 있습니다. 통합 담당자에게 무엇을 알려 줍니까?
+
+- **A.** It runs from definition files only / 정의 파일만으로 동작하는 스키마 ✅
+  - [정답] 코드리스 스키마는 C++ 코드 없이 생성된 정의 파일만으로 동작하는 스키마입니다.
+- **B.** A schema that stores no properties / 프로퍼티를 저장하지 않는 스키마
+  - [오답 · 함정: 빈 스키마] 프로퍼티를 정의할 수 있습니다. 정답의 근거: codeless = C++ 없이 정의 파일만입니다.
+- **C.** A schema hidden from all applications / 모든 앱에서 숨겨진 스키마
+  - [오답 · 함정: 숨김] 숨김을 뜻하지 않습니다. 정답의 근거: codeless = C++ 없이 정의 파일만입니다.
+- **D.** A schema written in Python by hand / Python으로 손수 작성한 스키마
+  - [오답 · 함정: 언어 혼동] C++ 클래스 없이 정의 데이터로 등록되는 방식입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. codeless = C++ 없이 정의 파일만입니다.  
+  
+왜 그런가요?  
+C++ 코드 없이 생성된 정의 파일만으로 동작하는 코드리스(codeless) 스키마 방식도 있습니다. codeless schema는 C++ 코드 없이 정의 파일만으로 동작하는 스키마입니다.  
+  
+기억 팁: 코드 없는 사내 양식.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 3단계 '커스텀 스키마: 여러 소비자가 같은 의미로', 시험 영어
+
+</details>
+
+### Q-D3-162 · 3.5 · Beginner · 이해 · doc-verified
+
+In the memo-form-standard analogy, what does a company form that every department fills in the same way stand for?
+
+> 메모장·사내 양식·국가 표준 비유에서 모든 부서가 같은 방식으로 채우는 사내 양식은 무엇을 뜻합니까?
+
+- **A.** An existing schema / 이미 있는 기존 스키마
+  - [오답 · 함정: 표준] 국가 표준 서식이 기존 스키마입니다. 정답의 근거: 사내 양식 = 커스텀 스키마입니다.
+- **B.** A sticky-note property / 포스트잇 같은 프로퍼티
+  - [오답 · 함정: 메모] 포스트잇은 커스텀 프로퍼티입니다. 정답의 근거: 사내 양식 = 커스텀 스키마입니다.
+- **C.** A custom schema / 커스텀 스키마 ✅
+  - [정답] 여러 부서가 같은 칸을 같은 뜻으로 채워야 하면 사내 양식(커스텀 스키마)을 만듭니다.
+- **D.** A renamed prim path / 이름을 바꾼 프림 경로
+  - [오답 · 함정: 무관] 비유에 없는 요소입니다. 정답의 근거: 사내 양식 = 커스텀 스키마입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 사내 양식 = 커스텀 스키마입니다.  
+  
+왜 그런가요?  
+잠깐 쓸 메모는 포스트잇(커스텀 프로퍼티)이면 됩니다. 여러 부서가 같은 칸을 같은 뜻으로 채워야 하면 사내 양식(커스텀 스키마)을 만듭니다.  
+  
+기억 팁: 포스트잇 / 사내 양식 / 국가 표준.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 쉬운 비유: 메모장, 사내 양식, 국가 표준 서식
+
+</details>
+
+### Q-D3-163 · 3.5 · Beginner · 기억 · doc-verified
+
+In the property name sss:maxPayloadKg, what is 'sss:'?
+
+> 프로퍼티 이름 sss:maxPayloadKg에서 'sss:'는 무엇입니까?
+
+- **A.** A layer identifier / 레이어 식별자
+  - [오답 · 함정: 레이어] 레이어 경로가 아닙니다. 정답의 근거: 콜론 앞부분은 네임스페이스입니다.
+- **B.** A file extension / 파일 확장자
+  - [오답 · 함정: 확장자] 파일 확장자가 아닙니다. 정답의 근거: 콜론 앞부분은 네임스페이스입니다.
+- **C.** A unit of mass / 질량 단위 표기법
+  - [오답 · 함정: 단위] 단위는 이름 끝 Kg로 표현됐을 뿐입니다. 정답의 근거: 콜론 앞부분은 네임스페이스입니다.
+- **D.** A namespace prefix / 네임스페이스 ✅
+  - [정답] namespace는 이름 앞에 붙이는 구분자(sss:, physics:)이며 이름 충돌을 막습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 콜론 앞부분은 네임스페이스입니다.  
+  
+왜 그런가요?  
+namespace는 이름 앞에 붙이는 구분자(sss:, physics:)입니다. 네임스페이스를 붙인 커스텀 프로퍼티(예: sss:maxPayloadKg)와 문서화로 충분할 수 있습니다.  
+  
+기억 팁: 성(姓)처럼 앞에 붙는 구분자.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 2단계 '커스텀 프로퍼티: 빠르고 가볍다', 시험 영어
+
+</details>
+
+### Q-D3-164 · 3.5 · Beginner · 이해 · doc-verified
+
+What does a custom property NOT give you that a schema would?
+
+> 커스텀 프로퍼티가 스키마와 달리 주지 않는 것은 무엇입니까?
+
+- **A.** The ability to hold any value / 값을 담는 능력
+  - [오답 · 함정: 저장 불가 오해] 커스텀 프로퍼티도 값을 담습니다. 정답의 근거: 커스텀 프로퍼티는 규칙을 강제하지 않습니다.
+- **B.** Enforced type, default, validation / 강제 타입·기본값·검증 ✅
+  - [정답] 커스텀 프로퍼티는 빠르고 가볍지만, 타입·기본값·검증 규칙이 강제되지 않습니다.
+- **C.** A name readable in USDA files / USDA에서 읽을 수 있는 이름
+  - [오답 · 함정: 가독성] 이름은 USDA에 그대로 보입니다. 정답의 근거: 커스텀 프로퍼티는 규칙을 강제하지 않습니다.
+- **D.** Support for overrides in layers / 레이어 오버라이드 지원
+  - [오답 · 함정: 오버라이드] 커스텀 프로퍼티도 오버라이드할 수 있습니다. 정답의 근거: 커스텀 프로퍼티는 규칙을 강제하지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 커스텀 프로퍼티는 규칙을 강제하지 않습니다.  
+  
+왜 그런가요?  
+특정 툴 한 곳에서만 쓰는 데이터라면 네임스페이스를 붙인 커스텀 프로퍼티와 문서화로 충분할 수 있습니다. 빠르고 가볍지만, 타입·기본값·검증 규칙이 강제되지 않습니다.  
+  
+기억 팁: 포스트잇엔 칸 규칙이 없다.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 2단계 '커스텀 프로퍼티: 빠르고 가볍다'
+
+</details>
+
+### Q-D3-165 · 3.5 · Intermediate · 적용 · doc-verified
+
+A simulator, a validation tool, and a review tool must all read 'grip force limit' with the same meaning. Which extension path fits?
+
+> 시뮬레이터, 검증 툴, 리뷰 툴이 모두 '그립 힘 한계'를 같은 의미로 읽어야 합니다. 어떤 확장 방법이 맞습니까?
+
+- **A.** A note in the prim's comment field / 프림 주석 칸의 메모
+  - [오답 · 함정: 주석] 주석은 소비자가 읽을 데이터가 아닙니다. 정답의 근거: 여러 소비자 + 같은 의미 = 커스텀 스키마 고려입니다.
+- **B.** An unnamespaced 'force' property / 네임스페이스 없는 'force' 프로퍼티
+  - [오답 · 함정: 일반 이름] 일반 이름은 충돌하고 의미가 강제되지 않습니다. 정답의 근거: 여러 소비자 + 같은 의미 = 커스텀 스키마 고려입니다.
+- **C.** Consider a custom schema / 커스텀 스키마를 고려 ✅
+  - [정답] 여러 소비자(시뮬레이터, 검증 툴, 리뷰 툴)가 같은 의미로 데이터를 읽어야 한다면 커스텀 스키마를 고려합니다.
+- **D.** A different value per tool's copy / 툴마다 다른 사본에 다른 값
+  - [오답 · 함정: 사본] 같은 의미를 공유하지 못합니다. 정답의 근거: 여러 소비자 + 같은 의미 = 커스텀 스키마 고려입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 여러 소비자 + 같은 의미 = 커스텀 스키마 고려입니다.  
+  
+왜 그런가요?  
+여러 소비자(시뮬레이터, 검증 툴, 리뷰 툴)가 같은 의미로 데이터를 읽어야 한다면 커스텀 스키마를 고려합니다. 프로퍼티 이름·타입·폴백 값이 정의되고, API 스키마 형태로 기존 프림에 적용할 수도 있습니다.  
+  
+기억 팁: 여러 부서 = 사내 양식.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 3단계 '커스텀 스키마: 여러 소비자가 같은 의미로'
+
+</details>
+
+### Q-D3-166 · 3.5 · Intermediate · 분석 · doc-verified
+
+A team publishes a custom schema and expects a partner's viewer to understand it immediately. What will actually happen?
+
+> 팀이 커스텀 스키마를 배포하고 협력사 뷰어가 바로 이해하리라 기대합니다. 실제로는 어떻게 됩니까?
+
+- **A.** The file will refuse to open there / 그곳에서 파일이 열리지 않는다
+  - [오답 · 함정: 열기 실패] 파일은 열릴 수 있지만 의미를 해석하지 못합니다. 정답의 근거: 스키마는 소비자마다 플러그인이 필요합니다.
+- **B.** Every viewer understands it at once / 모든 뷰어가 즉시 의미를 이해한다
+  - [오답 · 함정: 자동 이해] 자동으로 이해하지 않습니다. 정답의 근거: 스키마는 소비자마다 플러그인이 필요합니다.
+- **C.** The viewer needs the plugin and logic / 플러그인과 해석 로직 필요 ✅
+  - [정답] 스키마를 만들었다고 해서 다른 애플리케이션이 자동으로 그 의미를 이해하지는 않습니다. 각 소비자가 플러그인을 설치하고 해석 로직을 구현해야 합니다.
+- **D.** USD converts it to a standard schema / USD가 표준 스키마로 변환한다
+  - [오답 · 함정: 자동 변환] 그런 자동 변환은 없습니다. 정답의 근거: 스키마는 소비자마다 플러그인이 필요합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 스키마는 소비자마다 플러그인이 필요합니다.  
+  
+왜 그런가요?  
+스키마를 만들었다고 해서 다른 애플리케이션이 자동으로 그 의미를 이해하지는 않습니다. 각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현해야 합니다.  
+  
+기억 팁: 양식을 만들어도 읽는 법은 각자 배워야.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 4단계 '스키마에는 책임이 따른다'
+
+</details>
+
+### Q-D3-167 · 3.5 · Intermediate · 분석 · doc-verified
+
+A lead wants five new custom schemas this sprint. What cost does the lesson remind them about?
+
+> 리드가 이번 스프린트에 커스텀 스키마 다섯 개를 새로 만들려 합니다. 레슨이 상기시키는 비용은 무엇입니까?
+
+- **A.** Schemas need a paid license to use / 스키마 사용에 유료 라이선스가 필요
+  - [오답 · 함정: 비용 오해] 라이선스 비용 문제가 아닙니다. 정답의 근거: 스키마에는 유지보수 책임이 따릅니다.
+- **B.** USD limits a stage to one schema / USD는 스테이지당 스키마 하나로 제한
+  - [오답 · 함정: 제한 오해] 그런 제한은 없습니다. 정답의 근거: 스키마에는 유지보수 책임이 따릅니다.
+- **C.** Schemas make files read-only forever / 스키마는 파일을 영구 읽기 전용으로 만든다
+  - [오답 · 함정: 잠금] 그런 효과는 없습니다. 정답의 근거: 스키마에는 유지보수 책임이 따릅니다.
+- **D.** Ongoing upkeep: release, versions, docs / 배포·버전·문서화 유지 책임 ✅
+  - [정답] 스키마를 만들면 배포·버전 관리·문서화 등 유지보수 책임이 생깁니다. 스키마에는 유지보수 책임이 따릅니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 스키마에는 유지보수 책임이 따릅니다.  
+  
+왜 그런가요?  
+스키마를 만들면 배포·버전 관리·문서화 등 유지보수 책임이 생깁니다. 각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현해야 합니다.  
+  
+기억 팁: 양식은 만들면 관리해야.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 4단계 '스키마에는 책임이 따른다'
+
+</details>
+
+### Q-D3-168 · 3.5 · Intermediate · 적용 · doc-verified
+
+A script needs to store 'last calibration date' for one internal tool. Which property name follows the lesson?
+
+> 스크립트가 사내 툴 하나를 위해 '마지막 보정 날짜'를 저장해야 합니다. 레슨을 따르는 프로퍼티 이름은 무엇입니까?
+
+- **A.** sss:lastCalibrationDate ✅
+  - [정답] 커스텀 프로퍼티에는 네임스페이스를 붙여 이름 충돌을 막습니다. 일반 이름만 쓰는 것은 흔한 실수입니다.
+- **B.** calibrationDateValue
+  - [오답 · 함정: 일반 이름] 네임스페이스 없는 일반 이름은 충돌 위험이 큽니다.
+- **C.** lastCalibrationDate
+  - [오답 · 함정: 접두사 없음] 네임스페이스가 없습니다. 정답의 근거: 커스텀 프로퍼티에는 자기 네임스페이스를 붙입니다.
+- **D.** physics:calibrationDate
+  - [오답 · 함정: 엉뚱한 네임스페이스] 표준 영역의 네임스페이스를 빌려 쓰면 혼동됩니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 커스텀 프로퍼티에는 자기 네임스페이스를 붙입니다.  
+  
+왜 그런가요?  
+특정 툴 한 곳에서만 쓰는 데이터라면, 네임스페이스를 붙인 커스텀 프로퍼티(예: sss:maxPayloadKg)와 문서화로 충분할 수 있습니다. namespace는 이름 앞에 붙이는 구분자(sss:, physics:)입니다.  
+  
+기억 팁: 내 성(姓)을 붙인다.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 2단계 '커스텀 프로퍼티: 빠르고 가볍다', 시험 영어
+
+</details>
+
+### Q-D3-169 · 3.5 · Intermediate · 분석 · doc-verified
+
+A team uses custom properties for data shared by three tools, and each tool reads the values with a different type. Which limitation caused this?
+
+> 팀이 세 툴이 공유하는 데이터에 커스텀 프로퍼티를 썼더니 툴마다 값을 다른 타입으로 읽습니다. 어떤 한계 때문입니까?
+
+- **A.** USD stores all values as text / USD는 모든 값을 텍스트로 저장한다
+  - [오답 · 함정: 저장 오해] 값은 타입을 가집니다. 정답의 근거: 공유 데이터에는 강제 규칙이 있는 스키마를 고려합니다.
+- **B.** Schemas can't define types either / 스키마도 타입을 정할 수 없다
+  - [오답 · 함정: 스키마 오해] 스키마는 이름·타입·폴백을 정의합니다. 정답의 근거: 공유 데이터에는 강제 규칙이 있는 스키마를 고려합니다.
+- **C.** Custom props don't enforce types / 커스텀 프로퍼티는 타입을 강제하지 않음 ✅
+  - [정답] 커스텀 프로퍼티는 빠르고 가볍지만 타입·기본값·검증 규칙이 강제되지 않습니다. 여러 소비자라면 스키마를 고려합니다.
+- **D.** Three tools can't share one stage / 세 툴은 한 스테이지를 공유 못 한다
+  - [오답 · 함정: 공유 불가] 공유는 가능합니다. 정답의 근거: 공유 데이터에는 강제 규칙이 있는 스키마를 고려합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 공유 데이터에는 강제 규칙이 있는 스키마를 고려합니다.  
+  
+왜 그런가요?  
+빠르고 가볍지만, 타입·기본값·검증 규칙이 강제되지 않습니다. 여러 소비자(시뮬레이터, 검증 툴, 리뷰 툴)가 같은 의미로 데이터를 읽어야 한다면 커스텀 스키마를 고려합니다.  
+  
+기억 팁: 포스트잇은 칸이 없다.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 2단계 '커스텀 프로퍼티: 빠르고 가볍다', 3단계 '커스텀 스키마: 여러 소비자가 같은 의미로'
+
+</details>
+
+### Q-D3-170 · 3.5 · Intermediate · 적용 · doc-verified
+
+A team wants its new 'safety zone' data added to existing Mesh and Xform prims without changing their types. Which schema form does the lesson mention?
+
+> 팀이 새 '안전 구역' 데이터를 기존 Mesh·Xform 프림의 타입을 바꾸지 않고 붙이고 싶어 합니다. 레슨이 언급한 스키마 형태는 무엇입니까?
+
+- **A.** A copy of each prim per zone / 구역마다 프림 사본 생성
+  - [오답 · 함정: 사본] 사본은 같은 데이터를 공유하지 못합니다. 정답의 근거: 기존 프림에 덧붙이려면 API 스키마 형태입니다.
+- **B.** A new file format for zones / 구역용 새 파일 포맷
+  - [오답 · 함정: 포맷] 포맷을 바꿀 필요가 없습니다. 정답의 근거: 기존 프림에 덧붙이려면 API 스키마 형태입니다.
+- **C.** Renaming every prim to Zone / 모든 프림 이름을 Zone으로 변경
+  - [오답 · 함정: 이름] 이름 변경은 데이터를 붙이는 방법이 아닙니다. 정답의 근거: 기존 프림에 덧붙이려면 API 스키마 형태입니다.
+- **D.** An API schema on the prims / 프림에 적용하는 API 스키마 ✅
+  - [정답] 커스텀 스키마는 API 스키마 형태로 기존 프림에 적용할 수도 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 기존 프림에 덧붙이려면 API 스키마 형태입니다.  
+  
+왜 그런가요?  
+여러 소비자가 같은 의미로 데이터를 읽어야 한다면 커스텀 스키마를 고려합니다. 프로퍼티 이름·타입·폴백 값이 정의되고, API 스키마 형태로 기존 프림에 적용할 수도 있습니다.  
+  
+기억 팁: 타입은 그대로, 기능만 덧붙이기.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 3단계 '커스텀 스키마: 여러 소비자가 같은 의미로'
+
+</details>
+
+### Q-D3-171 · 3.5 · Intermediate · 분석 · doc-verified
+
+A developer defines a custom 'RobotMass' schema without checking UsdPhysics. What mistake did they make?
+
+> 개발자가 UsdPhysics를 확인하지 않고 커스텀 'RobotMass' 스키마를 정의했습니다. 어떤 실수를 했습니까?
+
+- **A.** Documented the schema well / 스키마를 잘 문서화함
+  - [오답 · 함정: 문서화] 문서화는 필요한 일입니다. 정답의 근거: 질량은 UsdPhysics에 이미 있습니다.
+- **B.** Used a namespace on the name / 이름에 네임스페이스를 씀
+  - [오답 · 함정: 네임스페이스] 네임스페이스는 좋은 관행입니다. 정답의 근거: 질량은 UsdPhysics에 이미 있습니다.
+- **C.** Wrote the schema as codeless / 스키마를 코드리스로 만듦
+  - [오답 · 함정: 코드리스] 코드리스 방식 자체는 문제가 아닙니다. 정답의 근거: 질량은 UsdPhysics에 이미 있습니다.
+- **D.** Skipped existing-schema check / 기존 스키마 확인을 건너뜀 ✅
+  - [정답] 질량은 이미 UsdPhysics에 있는 개념입니다. 기존 스키마를 확인하지 않고 바로 커스텀 스키마를 만드는 것은 흔한 실수입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 질량은 UsdPhysics에 이미 있습니다.  
+  
+왜 그런가요?  
+먼저 UsdPhysics, UsdGeom 같은 기존 스키마에 이미 있는지 찾습니다. 이미 UsdPhysics(질량, 조인트), UsdGeom(바운드, 가시성), UsdShade 등에 해당 개념이 있는지 먼저 찾습니다.  
+  
+기억 팁: 있는 서식을 다시 만들지 않는다.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 1단계 '기존 스키마부터 확인', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D3-172 · 3.5 · Intermediate · 적용 · doc-verified
+
+A studio needs a shared schema but has no C++ build pipeline for plugins. Which option does the lesson mention?
+
+> 스튜디오에 공유 스키마가 필요하지만 플러그인용 C++ 빌드 파이프라인이 없습니다. 레슨이 언급한 방법은 무엇입니까?
+
+- **A.** A schema in the file name / 파일 이름 안의 스키마
+  - [오답 · 함정: 이름] 파일 이름은 스키마가 아닙니다. 정답의 근거: C++ 없이도 코드리스 스키마가 가능합니다.
+- **B.** A codeless schema / 코드리스 스키마 ✅
+  - [정답] C++ 코드 없이 생성된 정의 파일만으로 동작하는 코드리스(codeless) 스키마 방식도 있습니다.
+- **C.** An unnamespaced property / 네임스페이스 없는 프로퍼티
+  - [오답 · 함정: 일반 이름] 공유 의미를 강제하지 못합니다. 정답의 근거: C++ 없이도 코드리스 스키마가 가능합니다.
+- **D.** A Hydra render plugin / Hydra 렌더 플러그인
+  - [오답 · 함정: 렌더] 렌더 플러그인은 스키마가 아닙니다. 정답의 근거: C++ 없이도 코드리스 스키마가 가능합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. C++ 없이도 코드리스 스키마가 가능합니다.  
+  
+왜 그런가요?  
+C++ 코드 없이 생성된 정의 파일만으로 동작하는 코드리스(codeless) 스키마 방식도 있습니다.  
+  
+기억 팁: 코드 없이 양식 등록.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 3단계 '커스텀 스키마: 여러 소비자가 같은 의미로'
+
+</details>
+
+### Q-D3-173 · 3.5 · Intermediate · 분석 · doc-verified
+
+Two vendors each add an unnamespaced custom property called 'speed' to the same robot, with different meanings. What problem does the lesson warn about?
+
+> 두 벤더가 같은 로봇에 의미가 다른 네임스페이스 없는 커스텀 프로퍼티 'speed'를 각각 추가합니다. 레슨이 경고하는 문제는 무엇입니까?
+
+- **A.** USD merges both meanings safely / USD가 두 의미를 안전하게 합친다
+  - [오답 · 함정: 자동 병합] USD는 의미를 구분하지 못합니다. 정답의 근거: 커스텀 프로퍼티에는 네임스페이스를 붙입니다.
+- **B.** Speed values can't be overridden / speed 값은 오버라이드할 수 없다
+  - [오답 · 함정: 기능 오해] 오버라이드 가능 여부의 문제가 아닙니다. 정답의 근거: 커스텀 프로퍼티에는 네임스페이스를 붙입니다.
+- **C.** The robot will be deactivated / 로봇이 비활성화된다
+  - [오답 · 함정: 비활성] 그런 일은 생기지 않습니다. 정답의 근거: 커스텀 프로퍼티에는 네임스페이스를 붙입니다.
+- **D.** Name collision without a namespace / 네임스페이스 없이 이름이 충돌 ✅
+  - [정답] 네임스페이스 없이 일반적인 이름(mass, speed)으로 커스텀 프로퍼티를 만들면 이름이 충돌합니다. 네임스페이스는 이를 막습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 커스텀 프로퍼티에는 네임스페이스를 붙입니다.  
+  
+왜 그런가요?  
+namespace는 이름 앞에 붙이는 구분자(sss:, physics:)입니다. 한 툴만 쓰는 데이터는 네임스페이스를 붙인 커스텀 프로퍼티로 충분할 수 있습니다.  
+  
+기억 팁: 성 없는 이름은 겹친다.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 시험 영어, 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D3-174 · 3.5 · Advanced · 분석 · 심화 · code-verified
+
+A pipeline script inspects a crate's authored properties. What does this code print?
+
+> 파이프라인 스크립트가 상자 프림의 작성된 프로퍼티를 검사합니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, UsdGeom, Sdf
+depot = Usd.Stage.CreateInMemory()
+crate = UsdGeom.Cube.Define(depot, "/Depot/Crate")
+limit = crate.GetPrim().CreateAttribute("sss:maxPayloadKg", Sdf.ValueTypeNames.Float)
+limit.Set(25.0)
+crate.GetSizeAttr().Set(2.0)
+print(limit.IsCustom(), crate.GetSizeAttr().IsCustom(), limit.GetNamespace(), limit.GetBaseName())
+```
+
+- **A.** True True sss maxPayloadKg
+  - [오답 · 함정: 작성 = custom] 값을 작성했다고 스키마 프로퍼티가 custom이 되지 않습니다.
+- **B.** False True sss maxPayloadKg
+  - [오답 · 함정: 반대] 스키마 프로퍼티인 size가 custom이 아닙니다. 정답의 근거: 스키마 밖 프로퍼티만 custom입니다.
+- **C.** True False sss maxPayloadKg ✅
+  - [정답] sss:maxPayloadKg는 스키마에 없는 커스텀 프로퍼티라 IsCustom()이 True이고, Cube 스키마의 size는 False입니다. 네임스페이스는 sss, 기본 이름은 maxPayloadKg입니다.
+- **D.** True False maxPayloadKg sss
+  - [오답 · 함정: 순서 혼동] GetNamespace가 콜론 앞, GetBaseName이 뒤를 돌려줍니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 스키마 밖 프로퍼티만 custom입니다.  
+  
+왜 그런가요?  
+USDA에서 custom 키워드는 그 프로퍼티가 프림의 스키마에 정의되지 않은 것이라는 표시입니다. namespace는 이름 앞에 붙이는 구분자(sss:, physics:)입니다.  
+  
+기억 팁: 스키마 안 = custom 아님.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 2단계 '커스텀 프로퍼티: 빠르고 가볍다', 시험 영어
+
+</details>
+
+### Q-D3-175 · 3.5 · Advanced · 분석 · 심화 · code-verified
+
+Only one crate got a custom payload limit. A second, untouched Cube is queried. What does this code print?
+
+> 상자 하나에만 커스텀 적재 한계를 작성했습니다. 손대지 않은 두 번째 Cube를 조회합니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, UsdGeom, Sdf
+yard = Usd.Stage.CreateInMemory()
+first = UsdGeom.Cube.Define(yard, "/Yard/CrateA")
+first.GetPrim().CreateAttribute("sss:maxPayloadKg", Sdf.ValueTypeNames.Float).Set(40.0)
+second = UsdGeom.Cube.Define(yard, "/Yard/CrateB")
+print(second.GetSizeAttr().Get(), second.GetPrim().GetAttribute("sss:maxPayloadKg").IsValid())
+```
+
+- **A.** 2.0 True
+  - [오답 · 함정: 공유 착각] 커스텀 프로퍼티는 다른 프림에 자동으로 생기지 않습니다.
+- **B.** 2.0 False ✅
+  - [정답] Cube 스키마가 정의한 size는 작성하지 않아도 폴백 2.0이 있지만, 커스텀 프로퍼티는 스키마에 없으므로 작성하지 않은 프림에는 존재하지 않습니다.
+- **C.** None False
+  - [오답 · 함정: 폴백 무시] 스키마 프로퍼티에는 폴백 값이 정의되어 있습니다. 정답의 근거: 스키마는 폴백을 주고, 커스텀 프로퍼티는 주지 않습니다.
+- **D.** None True
+  - [오답 · 함정: 둘 다 반대] 스키마는 폴백을 주고 커스텀은 기본값을 강제하지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 스키마는 폴백을 주고, 커스텀 프로퍼티는 주지 않습니다.  
+  
+왜 그런가요?  
+커스텀 프로퍼티는 빠르고 가볍지만, 타입·기본값·검증 규칙이 강제되지 않습니다. 커스텀 스키마는 프로퍼티 이름·타입·폴백 값이 정의됩니다.  
+  
+기억 팁: 양식엔 기본 칸, 포스트잇엔 없음.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 2단계 '커스텀 프로퍼티: 빠르고 가볍다', 3단계 '커스텀 스키마: 여러 소비자가 같은 의미로'
+
+</details>
+
+### Q-D3-176 · 3.5 · Advanced · 분석 · doc-verified
+
+Three proposals: (1) store joint limits in UsdPhysics, (2) store a planner-only flag as sss:skipPlanning, (3) create a schema for a value used by sim, QA, and review. Which assessment matches the lesson?
+
+> 세 제안: (1) 조인트 한계는 UsdPhysics에 저장, (2) 플래너 전용 플래그는 sss:skipPlanning으로 저장, (3) 시뮬레이션·QA·리뷰가 함께 쓰는 값은 스키마 생성. 레슨에 맞는 평가는 무엇입니까?
+
+- **A.** Only (3); always build schemas / (3)만 맞다, 항상 스키마를 만든다
+  - [오답 · 함정: 스키마 만능] 기존 스키마와 커스텀 프로퍼티가 맞는 경우가 있습니다.
+- **B.** All three follow the decision order / 셋 다 결정 순서를 따른다 ✅
+  - [정답] 기존 스키마에 있으면 그대로(1), 한 툴 전용이면 네임스페이스 커스텀 프로퍼티(2), 여러 소비자가 같은 의미로 읽으면 커스텀 스키마(3)를 고려합니다.
+- **C.** Only (2); custom props suffice always / (2)만 맞다, 커스텀으로 늘 충분
+  - [오답 · 함정: 커스텀 만능] 여러 소비자에게는 강제 규칙이 필요할 수 있습니다.
+- **D.** None; USD cannot hold joint limits / 모두 틀렸다, USD는 조인트 한계를 못 담는다
+  - [오답 · 함정: 기능 오해] UsdPhysics에 조인트 개념이 있습니다. 정답의 근거: 기존 → 커스텀 프로퍼티 → 커스텀 스키마 순서입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 기존 → 커스텀 프로퍼티 → 커스텀 스키마 순서입니다.  
+  
+왜 그런가요?  
+먼저 UsdPhysics, UsdGeom 같은 기존 스키마에 이미 있는지 찾습니다. 한 툴만 쓰는 데이터는 네임스페이스를 붙인 커스텀 프로퍼티로 충분할 수 있습니다. 여러 소비자(시뮬레이터, 검증 툴, 리뷰 툴)가 같은 의미로 데이터를 읽어야 한다면 커스텀 스키마를 고려합니다.  
+  
+기억 팁: 표준 → 포스트잇 → 사내 양식.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 3단계 '커스텀 스키마: 여러 소비자가 같은 의미로', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D3-177 · 3.5 · Advanced · 분석 · doc-verified
+
+A team ships a codeless schema to a partner and reports success. The partner's tools ignore the new data. Which follow-up is required?
+
+> 팀이 협력사에 코드리스 스키마를 보내고 성공이라고 보고했습니다. 협력사 툴은 새 데이터를 무시합니다. 어떤 후속 조치가 필요합니까?
+
+- **A.** Install the plugin, add read logic / 플러그인 설치와 해석 로직 구현 ✅
+  - [정답] 스키마를 만들어도 다른 앱이 자동으로 이해하지 않습니다. 각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현해야 합니다.
+- **B.** Rewrite the schema in C++ only / 스키마를 C++로만 다시 작성
+  - [오답 · 함정: 언어] C++ 여부가 아니라 소비자 쪽 준비가 문제입니다. 정답의 근거: 소비자마다 플러그인과 해석 로직이 필요합니다.
+- **C.** Rename the data with physics: / 데이터 이름을 physics:로 바꿈
+  - [오답 · 함정: 네임스페이스 도용] 표준 이름을 빌려도 의미가 생기지 않습니다.
+- **D.** Nothing; schemas work everywhere / 없음, 스키마는 어디서나 동작
+  - [오답 · 함정: 자동 이해] 자동으로 이해하지 않습니다. 정답의 근거: 소비자마다 플러그인과 해석 로직이 필요합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 소비자마다 플러그인과 해석 로직이 필요합니다.  
+  
+왜 그런가요?  
+스키마를 만들었다고 해서 다른 애플리케이션이 자동으로 그 의미를 이해하지는 않습니다. 각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현해야 합니다. 스키마를 만들면 배포·버전 관리·문서화 등 유지보수 책임이 생깁니다.  
+  
+기억 팁: 양식은 받는 쪽도 읽을 줄 알아야.  
+  
+다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 4단계 '스키마에는 책임이 따른다'
+
+</details>
+
+### Q-D3-178 · 3.6 · Beginner · 기억 · doc-verified
+
+Where in a multi-team pipeline do problems occur most often, according to the lesson?
+
+> 레슨에 따르면 여러 팀 파이프라인에서 문제가 가장 많이 생기는 곳은 어디입니까?
+
+- **A.** During the nightly file backup / 야간 파일 백업 도중
+  - [오답 · 함정: 백업] 백업은 레슨의 초점이 아닙니다. 정답의 근거: 핸드오프에서 문제가 가장 많이 생깁니다.
+- **B.** Inside a single artist's session / 한 아티스트의 작업 세션 안
+  - [오답 · 함정: 개인 작업] 레슨이 지목한 곳은 팀 간 인계입니다. 정답의 근거: 핸드오프에서 문제가 가장 많이 생깁니다.
+- **C.** At handoffs between teams / 팀 간 핸드오프 지점 ✅
+  - [정답] 핸드오프는 한 팀의 결과물이 다음 팀으로 넘어가는 순간이며, 여기서 문제가 가장 많이 생깁니다.
+- **D.** When opening the viewer's menu / 뷰어 메뉴를 열 때
+  - [오답 · 함정: UI] UI와 관계없습니다. 정답의 근거: 핸드오프에서 문제가 가장 많이 생깁니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 핸드오프에서 문제가 가장 많이 생깁니다.  
+  
+왜 그런가요?  
+핸드오프(handoff)는 한 팀의 결과물이 다음 팀으로 넘어가는 순간입니다. 여기서 문제가 가장 많이 생깁니다.  
+  
+기억 팁: 바통 구간이 위험.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 1단계 '핸드오프란'
+
+</details>
+
+### Q-D3-179 · 3.6 · Beginner · 기억 · doc-verified
+
+A texture set and an MDL shader file belong to which kind of dependency?
+
+> 텍스처 세트와 MDL 셰이더 파일은 어떤 종류의 의존성에 속합니까?
+
+- **A.** Asset dependency / 에셋 의존성 ✅
+  - [정답] 에셋 의존성은 텍스처, MDL/셰이더 파일 등입니다. 텍스처·셰이더 = 에셋 의존성입니다.
+- **B.** Layer dependency / 레이어 의존성
+  - [오답 · 함정: 레이어] 레이어 의존성은 서브레이어·레퍼런스·페이로드 파일입니다.
+- **C.** Version dependency / 버전 의존성
+  - [오답 · 함정: 버전] 버전 의존성은 기준 릴리스입니다. 정답의 근거: 텍스처·셰이더 = 에셋 의존성입니다.
+- **D.** App assumption / 애플리케이션 가정
+  - [오답 · 함정: 가정] 애플리케이션 가정은 단위·축·플러그인·렌더러입니다. 정답의 근거: 텍스처·셰이더 = 에셋 의존성입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 텍스처·셰이더 = 에셋 의존성입니다.  
+  
+왜 그런가요?  
+의존성은 레이어, 에셋, 버전, 애플리케이션 가정의 네 종류입니다. 에셋 의존성은 텍스처, MDL/셰이더 파일 등입니다.  
+  
+기억 팁: 그림 재료 = 에셋.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 2단계 '의존성의 네 종류', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D3-180 · 3.6 · Beginner · 기억 · doc-verified
+
+metersPerUnit, upAxis, and the required renderer fall into which dependency category?
+
+> metersPerUnit, upAxis, 필요한 렌더러는 어떤 의존성 범주에 속합니까?
+
+- **A.** Asset dependencies / 에셋 의존성
+  - [오답 · 함정: 에셋] 에셋 의존성은 텍스처·셰이더 파일입니다. 정답의 근거: 단위·축·렌더러 = 애플리케이션 가정입니다.
+- **B.** Layer-file dependencies / 레이어 파일 의존성
+  - [오답 · 함정: 레이어] 레이어 의존성은 연결된 파일입니다. 정답의 근거: 단위·축·렌더러 = 애플리케이션 가정입니다.
+- **C.** Application assumptions / 애플리케이션 가정 ✅
+  - [정답] 애플리케이션 가정은 단위(metersPerUnit), 축(upAxis), 필요한 스키마/플러그인, 렌더러입니다.
+- **D.** Version dependencies / 버전 의존성
+  - [오답 · 함정: 버전] 버전 의존성은 기준 릴리스입니다. 정답의 근거: 단위·축·렌더러 = 애플리케이션 가정입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 단위·축·렌더러 = 애플리케이션 가정입니다.  
+  
+왜 그런가요?  
+애플리케이션 가정은 단위(metersPerUnit), 축(upAxis), 필요한 스키마/플러그인, 렌더러입니다.  
+  
+기억 팁: 환경 전제 = 가정.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 2단계 '의존성의 네 종류'
+
+</details>
+
+### Q-D3-181 · 3.6 · Beginner · 기억 · doc-verified
+
+A layout file that a shot pulls in through a reference is which kind of dependency?
+
+> 샷이 레퍼런스로 불러오는 레이아웃 파일은 어떤 종류의 의존성입니까?
+
+- **A.** Version dependency / 버전 의존성
+  - [오답 · 함정: 버전] 기준 릴리스 정보입니다. 정답의 근거: 레퍼런스로 연결된 파일 = 레이어 의존성입니다.
+- **B.** Asset dependency / 에셋 의존성
+  - [오답 · 함정: 에셋] 에셋 의존성은 텍스처·셰이더 같은 비레이어 파일입니다. 정답의 근거: 레퍼런스로 연결된 파일 = 레이어 의존성입니다.
+- **C.** App assumption / 애플리케이션 가정
+  - [오답 · 함정: 가정] 단위·축·플러그인 같은 환경 전제입니다. 정답의 근거: 레퍼런스로 연결된 파일 = 레이어 의존성입니다.
+- **D.** Layer dependency / 레이어 의존성 ✅
+  - [정답] 레이어 의존성은 서브레이어, 레퍼런스, 페이로드로 연결된 파일입니다. 레퍼런스로 연결된 파일 = 레이어 의존성입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 레퍼런스로 연결된 파일 = 레이어 의존성입니다.  
+  
+왜 그런가요?  
+레이어 의존성은 서브레이어, 레퍼런스, 페이로드로 연결된 파일입니다. 의존성은 레이어, 에셋, 버전, 애플리케이션 가정의 네 종류입니다.  
+  
+기억 팁: 합성으로 묶인 파일 = 레이어.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 2단계 '의존성의 네 종류', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D3-182 · 3.6 · Beginner · 이해 · doc-verified
+
+Before sending a lighting rig downstream, a TD drafts the handoff note. Which three items must it spell out?
+
+> 조명 리그를 다음 팀에 보내기 전에 TD가 핸드오프 메모를 씁니다. 반드시 밝혀야 할 세 가지는 무엇입니까?
+
+- **A.** What's passed, guaranteed, checked / 넘기는 것·보장·검사 ✅
+  - [정답] 좋은 핸드오프에는 무엇을 넘기는지, 무엇을 보장하는지, 어떤 검사를 통과했는지가 명시되어야 합니다.
+- **B.** Only the file name and its size on disk / 파일 이름과 크기만
+  - [오답 · 함정: 최소 정보] 보장 범위와 검사 결과가 빠집니다. 정답의 근거: 무엇·보장·검사를 적습니다.
+- **C.** The sender's working hours / 보내는 사람의 근무 시간
+  - [오답 · 함정: 무관] 핸드오프 내용과 관계없습니다. 정답의 근거: 무엇·보장·검사를 적습니다.
+- **D.** A list of rejected ideas / 채택되지 않은 아이디어 목록
+  - [오답 · 함정: 무관] 인계에 필요한 정보가 아닙니다. 정답의 근거: 무엇·보장·검사를 적습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 무엇·보장·검사를 적습니다.  
+  
+왜 그런가요?  
+좋은 핸드오프에는 '무엇을 넘기는지, 무엇을 보장하는지, 어떤 검사를 통과했는지'가 명시되어야 합니다.  
+  
+기억 팁: 바통과 함께 확인서.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 1단계 '핸드오프란'
+
+</details>
+
+### Q-D3-183 · 3.6 · Beginner · 기억 · doc-verified
+
+A shot lead says 'we'll pin the robot to v1.3'. What does that mean?
+
+> 샷 리드가 '로봇을 v1.3에 pin하겠다'고 합니다. 무슨 뜻입니까?
+
+- **A.** Stay on v1.3 until moving / 의도적으로 옮기기 전까지 v1.3 사용 ✅
+  - [정답] pin a version은 특정 버전에 고정한다는 뜻입니다. 준비되지 않은 샷이 갑자기 깨지지 않게 합니다.
+- **B.** Delete every version except v1.3 / v1.3 외 모든 버전 삭제
+  - [오답 · 함정: 삭제] 다른 버전을 지우는 것이 아닙니다. 정답의 근거: pin = 특정 버전에 고정입니다.
+- **C.** Always follow the newest release / 항상 최신 릴리스를 따라감
+  - [오답 · 함정: 반대] 그것은 유동 참조입니다. 정답의 근거: pin = 특정 버전에 고정입니다.
+- **D.** Mark v1.3 as broken in tracking / 추적 시스템에 v1.3을 고장으로 표시
+  - [오답 · 함정: 표시] 고정은 고장 표시가 아닙니다. 정답의 근거: pin = 특정 버전에 고정입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. pin = 특정 버전에 고정입니다.  
+  
+왜 그런가요?  
+pin a version은 특정 버전에 고정하다라는 뜻입니다. 각 샷은 사용하는 버전을 고정(pin)해 두어, 준비되지 않은 샷이 갑자기 깨지지 않게 합니다.  
+  
+기억 팁: 핀으로 꽂아 둔다.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 4단계 '상위 에셋이 바뀔 때의 핸드오프 절차', 시험 영어
+
+</details>
+
+### Q-D3-184 · 3.6 · Beginner · 이해 · doc-verified
+
+In the relay-race analogy, what must the two runners agree on beforehand?
+
+> 이어달리기 비유에서 두 주자가 미리 맞춰야 하는 것은 무엇입니까?
+
+- **A.** Who has the faster shoes / 누구 신발이 더 빠른지
+  - [오답 · 함정: 장비] 비유의 요점이 아닙니다. 정답의 근거: 인계 방식은 미리 합의합니다.
+- **B.** When and which hand to pass / 언제, 어느 손으로 넘길지 ✅
+  - [정답] 주는 사람과 받는 사람이 '언제, 어느 손으로' 넘길지 미리 맞춰야 합니다. 핸드오프도 같습니다.
+- **C.** Which runner gets the medal / 누가 메달을 받을지
+  - [오답 · 함정: 보상] 인계 방식과 관계없습니다. 정답의 근거: 인계 방식은 미리 합의합니다.
+- **D.** How loud to cheer at the end / 결승에서 얼마나 크게 응원할지
+  - [오답 · 함정: 무관] 인계와 관계없습니다. 정답의 근거: 인계 방식은 미리 합의합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 인계 방식은 미리 합의합니다.  
+  
+왜 그런가요?  
+이어달리기는 바통을 넘기는 구간에서 가장 자주 실수가 납니다. 주는 사람과 받는 사람이 '언제, 어느 손으로' 넘길지 미리 맞춰야 합니다.  
+  
+기억 팁: 바통 넘기는 손 맞추기.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 쉬운 비유: 이어달리기 바통
+
+</details>
+
+### Q-D3-185 · 3.6 · Beginner · 기억 · doc-verified
+
+A status report flags an 'upstream change'. What does that refer to?
+
+> 상태 보고서에 'upstream change'가 표시되었습니다. 무엇을 가리킵니까?
+
+- **A.** A change made by the final client / 최종 고객이 만든 변경
+  - [오답 · 함정: 방향 혼동] 고객은 하위(끝) 단계입니다. 정답의 근거: upstream = 앞 단계입니다.
+- **B.** A file uploaded to the cloud / 클라우드에 올린 파일
+  - [오답 · 함정: 일상 의미] 업로드를 뜻하지 않습니다. 정답의 근거: upstream = 앞 단계입니다.
+- **C.** A change in an earlier-stage asset / 앞 단계 에셋의 변경 ✅
+  - [정답] upstream change는 상위(앞 단계) 에셋의 변경입니다. 하위 작업의 검사를 다시 해야 할 수 있습니다.
+- **D.** A newer version of the OS / 운영체제의 새 버전
+  - [오답 · 함정: 무관] 운영체제 업데이트가 아닙니다. 정답의 근거: upstream = 앞 단계입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. upstream = 앞 단계입니다.  
+  
+왜 그런가요?  
+upstream change는 상위(앞 단계) 에셋의 변경입니다. 상위 에셋이 바뀌었는데 하위 승인이 그대로 유효하다고 착각하는 것이 가장 흔한 함정입니다.  
+  
+기억 팁: 물줄기 위쪽의 변화.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 3단계 '가장 흔한 함정: 예전 승인이 그대로 유효하다는 착각', 시험 영어
+
+</details>
+
+### Q-D3-186 · 3.6 · Intermediate · 분석 · doc-verified
+
+The robot mesh's topology changed in v1.4. The rigging team says 'our v1.3 approval still covers it'. What is wrong?
+
+> 로봇 메시 토폴로지가 v1.4에서 바뀌었습니다. 리깅팀은 'v1.3 승인이 여전히 유효하다'고 합니다. 무엇이 잘못입니까?
+
+- **A.** Only the render team must recheck / 렌더팀만 다시 검사하면 됨
+  - [오답 · 함정: 범위 축소] 영향받는 모든 검사를 다시 해야 합니다. 정답의 근거: 입력이 바뀌면 영향받는 검사를 다시 합니다.
+- **B.** Topology changes never affect rigs / 토폴로지 변경은 리그에 영향 없음
+  - [오답 · 함정: 영향 부정] 스키닝은 정점 구조에 의존합니다. 정답의 근거: 입력이 바뀌면 영향받는 검사를 다시 합니다.
+- **C.** Approvals expire only after a year / 승인은 1년 뒤에만 만료됨
+  - [오답 · 함정: 기간] 기간이 아니라 입력 변경이 기준입니다. 정답의 근거: 입력이 바뀌면 영향받는 검사를 다시 합니다.
+- **D.** Old approvals don't carry over / 예전 승인은 이어지지 않음 ✅
+  - [정답] 토폴로지가 바뀌면 UV, 스키닝, 충돌체, 센서 마운트 검사가 다시 필요할 수 있습니다. 예전 승인이 그대로 유효하다는 착각이 가장 흔한 함정입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 입력이 바뀌면 영향받는 검사를 다시 합니다.  
+  
+왜 그런가요?  
+상위 에셋이 바뀌었는데 하위 승인이 그대로 유효하다고 착각하는 것이 가장 흔한 함정입니다. 로봇 메시의 토폴로지(정점 구조)가 바뀌면, 그 메시에 맞춰 작성된 UV, 스키닝, 충돌체, 센서 마운트 오프셋 검사가 다시 필요할 수 있습니다.  
+  
+기억 팁: 바통이 바뀌면 다시 연습.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 3단계 '가장 흔한 함정: 예전 승인이 그대로 유효하다는 착각'
+
+</details>
+
+### Q-D3-187 · 3.6 · Intermediate · 적용 · doc-verified
+
+The asset team will rename materials in robot v1.4. Which plan follows the lesson's three steps?
+
+> 에셋팀이 robot v1.4에서 재질 이름을 바꿀 예정입니다. 레슨의 세 단계를 따르는 계획은 무엇입니까?
+
+- **A.** Swap all shots to v1.4 quietly tonight / 오늘 밤 모든 샷을 몰래 v1.4로 교체
+  - [오답 · 함정: 몰래 교체] 몰래 한꺼번에 바꾸는 것은 피해야 할 방법입니다. 정답의 근거: 공지 → 고정 → 이동 시 재검사입니다.
+- **B.** Announce, pin shots, recheck on move / 공지, 샷 버전 고정, 이동 시 재검사 ✅
+  - [정답] 바뀌는 내용을 미리 공지하고, 각 샷은 버전을 고정하며, v1.4로 옮길 때 영향받는 검사를 다시 실행합니다.
+- **C.** Ban material renames for good / 재질 이름 변경을 영구 금지
+  - [오답 · 함정: 영구 금지] 이름 변경을 영원히 금지하는 것도 좋은 방법이 아닙니다.
+- **D.** Keep v1.3 approvals for v1.4 too / v1.3 승인을 v1.4에도 그대로 적용
+  - [오답 · 함정: 승인 착각] 입력이 바뀌면 검사를 다시 해야 합니다. 정답의 근거: 공지 → 고정 → 이동 시 재검사입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 공지 → 고정 → 이동 시 재검사입니다.  
+  
+왜 그런가요?  
+에셋팀이 v1.3에서 v1.4로 올리며 재질 이름을 바꿨다면 세 가지를 지킵니다. ① 바뀌는 내용을 미리 공지합니다. ② 각 샷은 사용하는 버전을 고정(pin)해 두어, 준비되지 않은 샷이 갑자기 깨지지 않게 합니다. ③ 샷을 v1.4로 옮길 때 그 변경에 영향을 받는 검사(재질 바인딩, 렌더 확인 등)를 다시 실행합니다.  
+  
+기억 팁: 알리고, 꽂고, 옮길 때 다시 본다.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 4단계 '상위 에셋이 바뀔 때의 핸드오프 절차'
+
+</details>
+
+### Q-D3-188 · 3.6 · Intermediate · 분석 · doc-verified
+
+A handoff package includes all layers but the receiving team's renders are missing textures. Which dependency type was overlooked?
+
+> 핸드오프 패키지에 레이어는 모두 들어 있지만 받은 팀 렌더에 텍스처가 빠졌습니다. 어떤 의존성 종류를 놓쳤습니까?
+
+- **A.** Layer dependencies / 레이어 의존성
+  - [오답 · 함정: 레이어] 레이어는 모두 들어 있었습니다. 정답의 근거: 텍스처는 에셋 의존성으로 따로 챙깁니다.
+- **B.** Asset dependencies / 에셋 의존성 ✅
+  - [정답] 텍스처·셰이더 같은 에셋 의존성은 레이어가 아니라 따로 챙겨야 합니다. 비레이어 의존성을 빠뜨리는 것은 흔한 실수입니다.
+- **C.** Version dependencies / 버전 의존성
+  - [오답 · 함정: 버전] 증상은 버전이 아니라 텍스처 누락입니다. 정답의 근거: 텍스처는 에셋 의존성으로 따로 챙깁니다.
+- **D.** Stage population mask / 스테이지 population mask
+  - [오답 · 함정: 무관] 의존성 종류가 아닙니다. 정답의 근거: 텍스처는 에셋 의존성으로 따로 챙깁니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 텍스처는 에셋 의존성으로 따로 챙깁니다.  
+  
+왜 그런가요?  
+레이어 의존성은 서브레이어, 레퍼런스, 페이로드로 연결된 파일입니다. 에셋 의존성은 텍스처, MDL/셰이더 파일 등입니다.  
+  
+기억 팁: 레이어만 챙기면 물감이 빠진다.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 2단계 '의존성의 네 종류'
+
+</details>
+
+### Q-D3-189 · 3.6 · Intermediate · 적용 · doc-verified
+
+A sim team receives a robot that loads fine but falls through the floor because their simulator needs a physics plugin the sender assumed. Which dependency was not communicated?
+
+> 시뮬레이션팀이 받은 로봇은 잘 열리지만, 보낸 쪽이 전제한 물리 플러그인이 없어 바닥을 뚫고 떨어집니다. 어떤 의존성이 전달되지 않았습니까?
+
+- **A.** An application assumption / 애플리케이션 가정 ✅
+  - [정답] 필요한 스키마/플러그인은 애플리케이션 가정에 속하며, 핸드오프 때 명시해야 합니다.
+- **B.** A layer file dependency / 레이어 파일 의존성
+  - [오답 · 함정: 레이어] 파일은 잘 열렸으므로 레이어 문제가 아닙니다. 정답의 근거: 필요한 플러그인 = 애플리케이션 가정입니다.
+- **C.** An asset dependency / 에셋 의존성
+  - [오답 · 함정: 에셋] 텍스처·셰이더 누락 증상이 아닙니다. 정답의 근거: 필요한 플러그인 = 애플리케이션 가정입니다.
+- **D.** A naming convention / 명명 규칙 위반
+  - [오답 · 함정: 이름] 의존성 종류가 아닙니다. 정답의 근거: 필요한 플러그인 = 애플리케이션 가정입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 필요한 플러그인 = 애플리케이션 가정입니다.  
+  
+왜 그런가요?  
+애플리케이션 가정은 단위(metersPerUnit), 축(upAxis), 필요한 스키마/플러그인, 렌더러입니다.  
+  
+기억 팁: 환경 전제도 바통에 적는다.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 2단계 '의존성의 네 종류'
+
+</details>
+
+### Q-D3-190 · 3.6 · Intermediate · 분석 · doc-verified
+
+Two teams worked in parallel on v1.3. Now v1.4 lands. One says 'we worked in parallel, so our approval applies to v1.4'. Why is that wrong?
+
+> 두 팀이 v1.3 기준으로 병렬 작업했습니다. 이제 v1.4가 나왔습니다. 한 팀이 '병렬로 했으니 승인이 v1.4에도 적용된다'고 합니다. 왜 틀렸습니까?
+
+- **A.** Parallel work isn't a new approval / 병렬 작업은 새 승인이 아님 ✅
+  - [정답] 병렬 작업을 했다고 해서 예전 승인이 새 입력에도 적용되는 것이 아닙니다.
+- **B.** Parallel work is forbidden in USD / USD에서 병렬 작업은 금지
+  - [오답 · 함정: 금지 오해] 병렬 작업 자체는 USD의 장점입니다. 정답의 근거: 새 입력에는 새 검사가 필요합니다.
+- **C.** v1.4 automatically re-approves itself / v1.4는 스스로 재승인된다
+  - [오답 · 함정: 자동 승인] 자동 재승인은 없습니다. 정답의 근거: 새 입력에는 새 검사가 필요합니다.
+- **D.** Approvals belong to people, not files / 승인은 파일이 아니라 사람에 속함
+  - [오답 · 함정: 논점 이탈] 핵심은 입력이 바뀌었다는 점입니다. 정답의 근거: 새 입력에는 새 검사가 필요합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 새 입력에는 새 검사가 필요합니다.  
+  
+왜 그런가요?  
+병렬 작업을 했다고 해서 예전 승인이 새 입력에도 적용되는 것이 아닙니다. 입력이 바뀌면 관련 검사를 다시 실행하는 것이 원칙입니다.  
+  
+기억 팁: 옛 확인서는 옛 바통용.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 3단계 '가장 흔한 함정: 예전 승인이 그대로 유효하다는 착각', 5단계 '피해야 할 방법'
+
+</details>
+
+### Q-D3-191 · 3.6 · Intermediate · 적용 · doc-verified
+
+A shot is mid-delivery and not ready for robot v1.4. How does the lesson keep it from breaking when v1.4 is published?
+
+> 한 샷이 납품 직전이라 robot v1.4를 받을 준비가 안 됐습니다. v1.4가 나와도 깨지지 않게 하는 레슨의 방법은 무엇입니까?
+
+- **A.** Copy v1.3 into the shot file / v1.3을 샷 파일에 복사해 넣음
+  - [오답 · 함정: 사본] 사본은 추적과 갱신을 어렵게 합니다. 정답의 근거: 준비 안 된 샷은 버전을 고정합니다.
+- **B.** Point the shot at robot/latest / 샷이 robot/latest를 가리키게 함
+  - [오답 · 함정: 유동] latest는 v1.4를 바로 따라갑니다. 정답의 근거: 준비 안 된 샷은 버전을 고정합니다.
+- **C.** Block the asset team from publishing / 에셋팀의 퍼블리시를 막음
+  - [오답 · 함정: 차단] 상위 작업을 막는 것은 방법이 아닙니다. 정답의 근거: 준비 안 된 샷은 버전을 고정합니다.
+- **D.** Pin the shot to the version it uses / 샷을 사용 중인 버전에 고정 ✅
+  - [정답] 각 샷은 사용하는 버전을 고정(pin)해 두어, 준비되지 않은 샷이 갑자기 깨지지 않게 합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 준비 안 된 샷은 버전을 고정합니다.  
+  
+왜 그런가요?  
+② 각 샷은 사용하는 버전을 고정(pin)해 두어, 준비되지 않은 샷이 갑자기 깨지지 않게 합니다. pin a version은 특정 버전에 고정하다라는 뜻입니다.  
+  
+기억 팁: 핀으로 꽂아 흔들리지 않게.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 4단계 '상위 에셋이 바뀔 때의 핸드오프 절차', 시험 영어
+
+</details>
+
+### Q-D3-192 · 3.6 · Intermediate · 분석 · doc-verified
+
+After repeated breakages, a lead proposes 'no asset may ever be renamed again'. How does the lesson judge this?
+
+> 반복되는 문제 끝에 리드가 '앞으로 어떤 에셋도 이름을 바꿀 수 없다'고 제안합니다. 레슨은 이를 어떻게 평가합니까?
+
+- **A.** The best fix; renames cause all issues / 최선의 해결, 이름 변경이 모든 원인
+  - [오답 · 함정: 영구 금지] 금지는 필요한 변경까지 막습니다. 정답의 근거: 금지 대신 재검사가 원칙입니다.
+- **B.** Not a good approach; re-run checks / 좋은 방법 아님, 검사를 다시 실행 ✅
+  - [정답] 이름 변경을 영원히 금지하는 것은 좋은 방법이 아닙니다. 입력이 바뀌면 관련 검사를 다시 실행하는 것이 원칙입니다.
+- **C.** Fine, if shots also use latest / 샷이 latest를 쓰면 괜찮다
+  - [오답 · 함정: 유동] latest는 갑작스러운 변경을 부릅니다. 정답의 근거: 금지 대신 재검사가 원칙입니다.
+- **D.** Fine, if done quietly at night / 밤에 조용히 하면 괜찮다
+  - [오답 · 함정: 몰래 변경] 몰래 바꾸는 것도 피해야 할 방법입니다. 정답의 근거: 금지 대신 재검사가 원칙입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 금지 대신 재검사가 원칙입니다.  
+  
+왜 그런가요?  
+모든 샷을 몰래 한꺼번에 바꾸거나, 이름 변경을 영원히 금지하는 것은 좋은 방법이 아닙니다. 입력이 바뀌면 관련 검사를 다시 실행하는 것이 원칙입니다.  
+  
+기억 팁: 바통 교체 금지 대신 다시 연습.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 5단계 '피해야 할 방법'
+
+</details>
+
+### Q-D3-193 · 3.6 · Intermediate · 적용 · doc-verified
+
+A layout team built its scene on gripper v2.1.0 while v2.2.0 already exists. Which dependency must the handoff record?
+
+> 레이아웃팀이 gripper v2.1.0을 기준으로 씬을 만들었고 이미 v2.2.0이 나와 있습니다. 핸드오프에 어떤 의존성을 기록해야 합니까?
+
+- **A.** The newest release (v2.2.0) / 가장 최신 릴리스(v2.2.0)
+  - [오답 · 함정: 최신] 실제로 기준이 된 버전을 적어야 합니다. 정답의 근거: 기준 릴리스 = 버전 의존성입니다.
+- **B.** Only the layer file names / 레이어 파일 이름만
+  - [오답 · 함정: 레이어] 어느 릴리스 기준인지가 빠집니다. 정답의 근거: 기준 릴리스 = 버전 의존성입니다.
+- **C.** Version dependency (v2.1.0) / 버전 의존성(v2.1.0) ✅
+  - [정답] 버전 의존성은 어떤 릴리스의 에셋을 기준으로 작업했는가입니다. 받는 쪽이 같은 기준을 알아야 합니다.
+- **D.** The renderer's version only / 렌더러 버전만
+  - [오답 · 함정: 가정] 렌더러는 애플리케이션 가정입니다. 정답의 근거: 기준 릴리스 = 버전 의존성입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 기준 릴리스 = 버전 의존성입니다.  
+  
+왜 그런가요?  
+버전 의존성은 어떤 릴리스의 에셋을 기준으로 작업했는가입니다. 의존성은 레이어, 에셋, 버전, 애플리케이션 가정의 네 종류입니다.  
+  
+기억 팁: 어느 바통으로 뛰었나.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 2단계 '의존성의 네 종류', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D3-194 · 3.6 · Advanced · 분석 · 심화 · code-verified
+
+A UV set was authored for a 4-point shell; upstream then republishes the shell with 6 points. A sanity check compares counts. What does this code print?
+
+> 4개 점 셸에 맞춰 UV 세트를 작성했는데, 상위가 셸을 6개 점으로 다시 퍼블리시합니다. 개수를 비교하는 점검 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, UsdGeom, Gf, Sdf
+plant = Usd.Stage.CreateInMemory()
+shell = UsdGeom.Mesh.Define(plant, "/Robot/Shell")
+shell.GetPointsAttr().Set([Gf.Vec3f(0, 0, 0)] * 4)
+uv = UsdGeom.PrimvarsAPI(shell).CreatePrimvar("st", Sdf.ValueTypeNames.TexCoord2fArray, UsdGeom.Tokens.vertex)
+uv.Set([Gf.Vec2f(0, 0)] * 4)
+def matches(): return len(shell.GetPointsAttr().Get()) == len(uv.Get())
+before = matches()
+shell.GetPointsAttr().Set([Gf.Vec3f(0, 0, 0)] * 6)
+print(before, matches(), len(shell.GetPointsAttr().Get()), len(uv.Get()))
+```
+
+- **A.** True True 6 4
+  - [오답 · 함정: 검사 착각] 개수가 다르므로 점검은 False입니다. 정답의 근거: 토폴로지 변경은 하위 데이터를 무효로 만들 수 있습니다.
+- **B.** True True 6 6
+  - [오답 · 함정: 자동 갱신] UV는 상위 변경에 맞춰 자동으로 늘어나지 않습니다.
+- **C.** True False 6 4 ✅
+  - [정답] 변경 전에는 점 4개와 UV 4개가 맞았지만, 토폴로지가 6개 점으로 바뀌자 기존 UV 4개는 더 이상 맞지 않습니다.
+- **D.** False False 6 4
+  - [오답 · 함정: 처음부터 불일치] 변경 전에는 개수가 맞았습니다. 정답의 근거: 토폴로지 변경은 하위 데이터를 무효로 만들 수 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 토폴로지 변경은 하위 데이터를 무효로 만들 수 있습니다.  
+  
+왜 그런가요?  
+로봇 메시의 토폴로지(정점 구조)가 바뀌면, 그 메시에 맞춰 작성된 UV, 스키닝, 충돌체, 센서 마운트 오프셋 검사가 다시 필요할 수 있습니다.  
+  
+기억 팁: 옷은 체형이 바뀌면 다시 맞춘다.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 3단계 '가장 흔한 함정: 예전 승인이 그대로 유효하다는 착각'
+
+</details>
+
+### Q-D3-195 · 3.6 · Advanced · 분석 · 심화 · code-verified
+
+A receiving team compares the unit and axis assumptions of a vendor stage and its own stage. What does this code print?
+
+> 받는 팀이 벤더 스테이지와 자기 스테이지의 단위·축 가정을 비교합니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, UsdGeom
+vendor = Usd.Stage.CreateInMemory()
+UsdGeom.SetStageMetersPerUnit(vendor, 0.001); UsdGeom.SetStageUpAxis(vendor, UsdGeom.Tokens.y)
+ours = Usd.Stage.CreateInMemory()
+UsdGeom.SetStageMetersPerUnit(ours, 1.0); UsdGeom.SetStageUpAxis(ours, UsdGeom.Tokens.z)
+print(UsdGeom.GetStageMetersPerUnit(vendor), UsdGeom.GetStageUpAxis(vendor), UsdGeom.GetStageMetersPerUnit(ours), UsdGeom.GetStageUpAxis(ours))
+```
+
+- **A.** 0.01 Y 1.0 Z
+  - [오답 · 함정: 폴백 혼동] 벤더는 0.001을 명시했으므로 폴백 0.01이 아닙니다.
+- **B.** 1.0 Z 1.0 Z
+  - [오답 · 함정: 자동 통일] USD는 단위와 축을 자동으로 맞추지 않습니다. 정답의 근거: 단위·축은 애플리케이션 가정으로 확인합니다.
+- **C.** 0.001 Z 1.0 Y
+  - [오답 · 함정: 축 뒤바뀜] 각 스테이지는 작성한 축을 그대로 가집니다. 정답의 근거: 단위·축은 애플리케이션 가정으로 확인합니다.
+- **D.** 0.001 Y 1.0 Z ✅
+  - [정답] 벤더는 밀리미터·Y-up, 받는 쪽은 미터·Z-up입니다. 이런 애플리케이션 가정 차이는 핸드오프에서 명시하고 확인해야 합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 단위·축은 애플리케이션 가정으로 확인합니다.  
+  
+왜 그런가요?  
+애플리케이션 가정은 단위(metersPerUnit), 축(upAxis), 필요한 스키마/플러그인, 렌더러입니다.  
+  
+기억 팁: 자와 방향이 다르면 먼저 맞춘다.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 2단계 '의존성의 네 종류'
+
+</details>
+
+### Q-D3-196 · 3.6 · Advanced · 분석 · doc-verified
+
+A handoff note reads: 'robot.usd attached, looks good'. List what the lesson says is missing.
+
+> 핸드오프 메모에 'robot.usd 첨부, 괜찮아 보임'이라고만 적혀 있습니다. 레슨에 따르면 무엇이 빠졌습니까?
+
+- **A.** A larger preview image / 더 큰 미리보기 이미지
+  - [오답 · 함정: 이미지] 이미지로는 의존성과 검사를 알 수 없습니다. 정답의 근거: 무엇·보장·검사·의존성을 명시합니다.
+- **B.** Nothing; the file is attached already / 없음, 파일이 첨부됨
+  - [오답 · 함정: 파일만] 파일만으로는 보장과 검사 정보가 없습니다. 정답의 근거: 무엇·보장·검사·의존성을 명시합니다.
+- **C.** Only the sender's signature / 보낸 사람 서명만
+  - [오답 · 함정: 서명] 서명보다 내용 정보가 필요합니다. 정답의 근거: 무엇·보장·검사·의존성을 명시합니다.
+- **D.** Guarantees, checks, dependencies / 보장·검사·의존성 ✅
+  - [정답] 좋은 핸드오프에는 무엇을 넘기는지, 무엇을 보장하는지, 어떤 검사를 통과했는지가 명시되어야 하며, 레이어·에셋·버전·애플리케이션 가정을 함께 전달합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 무엇·보장·검사·의존성을 명시합니다.  
+  
+왜 그런가요?  
+좋은 핸드오프에는 '무엇을 넘기는지, 무엇을 보장하는지, 어떤 검사를 통과했는지'가 명시되어야 합니다. 의존성은 레이어, 에셋, 버전, 애플리케이션 가정의 네 종류입니다.  
+  
+기억 팁: 바통 + 확인서 + 재료 목록.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 1단계 '핸드오프란', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D3-197 · 3.6 · Advanced · 분석 · doc-verified
+
+v1.4 changed the robot's mesh topology and material names. Shots are pinned to v1.3. Shot 12 is moving to v1.4 today. Which checks should run?
+
+> v1.4에서 로봇 메시 토폴로지와 재질 이름이 바뀌었습니다. 샷들은 v1.3에 고정되어 있고 오늘 샷 12만 v1.4로 옮깁니다. 어떤 검사를 실행해야 합니까?
+
+- **A.** None; v1.3 approvals transfer / 없음, v1.3 승인이 이어짐
+  - [오답 · 함정: 승인 착각] 입력이 바뀌면 검사를 다시 해야 합니다. 정답의 근거: 옮기는 샷에서 영향받는 검사만 다시 실행합니다.
+- **B.** Every shot now, even pinned ones / 고정된 샷까지 지금 모든 샷
+  - [오답 · 함정: 과잉] 고정된 샷은 옮길 때 검사하면 됩니다. 정답의 근거: 옮기는 샷에서 영향받는 검사만 다시 실행합니다.
+- **C.** Shot 12's affected checks / 샷 12의 영향받는 검사 ✅
+  - [정답] 샷을 v1.4로 옮길 때 그 변경에 영향받는 검사(재질 바인딩, 렌더 확인, 토폴로지에 기대는 UV·충돌체 등)를 다시 실행합니다. 고정된 다른 샷은 옮길 때 검사합니다.
+- **D.** Only a file-size comparison / 파일 크기 비교만
+  - [오답 · 함정: 엉뚱한 검사] 크기 비교로는 바인딩과 토폴로지 영향을 알 수 없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 옮기는 샷에서 영향받는 검사만 다시 실행합니다.  
+  
+왜 그런가요?  
+③ 샷을 v1.4로 옮길 때 그 변경에 영향을 받는 검사(재질 바인딩, 렌더 확인 등)를 다시 실행합니다. 로봇 메시의 토폴로지(정점 구조)가 바뀌면, 그 메시에 맞춰 작성된 UV, 스키닝, 충돌체, 센서 마운트 오프셋 검사가 다시 필요할 수 있습니다.  
+  
+기억 팁: 옮기는 샷만, 영향받는 것만.  
+  
+다시 볼 곳: 레슨 「의존성과 핸드오프」 3단계 '가장 흔한 함정: 예전 승인이 그대로 유효하다는 착각', 4단계 '상위 에셋이 바뀔 때의 핸드오프 절차'
+
+</details>
+
+### Q-D3-198 · 3.7 · Beginner · 이해 · doc-verified
+
+Why does the lesson describe an asset guideline as a 'contract'?
+
+> 레슨이 에셋 가이드라인을 '계약'이라고 설명하는 이유는 무엇입니까?
+
+- **A.** It must be signed by a lawyer / 변호사가 서명해야 해서
+  - [오답 · 함정: 법률 오해] 법적 문서라는 뜻이 아닙니다. 정답의 근거: 가이드라인 = 제작자와 사용자 간 계약입니다.
+- **B.** It binds the makers and the users / 만드는 쪽과 쓰는 쪽의 약속이라서 ✅
+  - [정답] 가이드라인은 만드는 쪽과 쓰는 쪽 사이의 계약서로, 단위·축, 공개 구조, 의존성 등 지켜야 할 항목을 적습니다.
+- **C.** It sets the price of each asset / 에셋 가격을 정해서
+  - [오답 · 함정: 가격] 가격 계약이 아닙니다. 정답의 근거: 가이드라인 = 제작자와 사용자 간 계약입니다.
+- **D.** It is stored inside every USD file / 모든 USD 파일 안에 저장돼서
+  - [오답 · 함정: 저장 위치] 파일 안에 저장된다는 뜻이 아닙니다. 정답의 근거: 가이드라인 = 제작자와 사용자 간 계약입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 가이드라인 = 제작자와 사용자 간 계약입니다.  
+  
+왜 그런가요?  
+가이드라인에는 단위·축, 공개 구조, 스키마, 의존성, 배리언트, 릴리스 식별, 허용 오차를 적습니다. 계약은 usdchecker 같은 자동 검사와 '깨끗한 환경'에서 열어 보기로 검증되어야 의미가 있습니다.  
+  
+기억 팁: 납품 규격서.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D3-199 · 3.7 · Beginner · 기억 · doc-verified
+
+If a layer does not author metersPerUnit or upAxis, which fallback values apply?
+
+> 레이어가 metersPerUnit이나 upAxis를 작성하지 않으면 어떤 폴백 값이 적용됩니까?
+
+- **A.** 1.0 and Z / 1.0과 Z
+  - [오답 · 함정: 직관] 미터·Z-up은 폴백이 아닙니다. 정답의 근거: 폴백은 0.01(센티미터)과 Y입니다.
+- **B.** 0.01 and Y / 0.01과 Y ✅
+  - [정답] metersPerUnit, upAxis를 작성하지 않으면 각각 0.01, Y가 폴백입니다. 그래서 가이드라인에서 명시하게 합니다.
+- **C.** 1.0 and Y / 1.0과 Y
+  - [오답 · 함정: 단위 착각] metersPerUnit 폴백은 0.01입니다. 정답의 근거: 폴백은 0.01(센티미터)과 Y입니다.
+- **D.** 0.01 and Z / 0.01과 Z
+  - [오답 · 함정: 축 착각] upAxis 폴백은 Y입니다. 정답의 근거: 폴백은 0.01(센티미터)과 Y입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 폴백은 0.01(센티미터)과 Y입니다.  
+  
+왜 그런가요?  
+단위와 축은 metersPerUnit, upAxis를 명시합니다(작성하지 않으면 각각 0.01, Y가 폴백).  
+  
+기억 팁: 안 적으면 cm·Y-up.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 1단계 '계약 항목 1: 단위·축과 공개 구조'
+
+</details>
+
+### Q-D3-200 · 3.7 · Beginner · 기억 · doc-verified
+
+During an intake review, one checklist row reads 'defaultPrim set, root kind = component, paths stable, names follow rules'. Which contract section is that row checking?
+
+> 접수 검토 중 체크리스트 한 줄에 'defaultPrim 설정, 루트 kind = component, 경로 안정, 이름 규칙 준수'라고 적혀 있습니다. 이 줄은 어떤 계약 항목을 검사합니까?
+
+- **A.** Public structure / 공개 구조 ✅
+  - [정답] 공개 구조는 defaultPrim, 루트 프림의 kind(component 등), 안정적인 공개 경로, 명명 규칙입니다.
+- **B.** Tolerance limits / 허용 오차
+  - [오답 · 함정: 허용 오차] 허용 오차는 폴리곤 수, 크기 범위 같은 수치 한계입니다.
+- **C.** Dependency rules / 의존성 규칙
+  - [오답 · 함정: 의존성] 의존성은 상대 경로, 텍스처 동봉 규칙입니다. 정답의 근거: 공개 구조 = defaultPrim, kind, 경로, 이름입니다.
+- **D.** Composition choices / 구성 선택
+  - [오답 · 함정: 구성 선택] 구성 선택은 허용 배리언트 세트와 기본 선택입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 공개 구조 = defaultPrim, kind, 경로, 이름입니다.  
+  
+왜 그런가요?  
+공개 구조는 defaultPrim, 루트 프림의 kind(component 등), 안정적인 공개 경로, 명명 규칙입니다.  
+  
+기억 팁: 남이 보는 겉모습 규칙.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 1단계 '계약 항목 1: 단위·축과 공개 구조'
+
+</details>
+
+### Q-D3-201 · 3.7 · Beginner · 기억 · doc-verified
+
+What does 'tolerance' mean in an asset guideline?
+
+> 에셋 가이드라인에서 'tolerance'는 무엇을 뜻합니까?
+
+- **A.** Numeric limits to meet / 에셋이 지켜야 할 수치 한계 ✅
+  - [정답] 허용 오차(tolerance)는 폴리곤 수, 크기 범위처럼 에셋이 지켜야 할 수치 한계이며 자동 검사로 확인할 수 있습니다.
+- **B.** How patient the reviewers are / 리뷰어가 얼마나 참을성 있는지
+  - [오답 · 함정: 일상 의미] 사람의 인내심이 아닙니다. 정답의 근거: tolerance = 수치 한계입니다.
+- **C.** A list of allowed file formats / 허용되는 파일 포맷 목록
+  - [오답 · 함정: 포맷] 포맷 목록이 아닙니다. 정답의 근거: tolerance = 수치 한계입니다.
+- **D.** The delivery deadline in days / 일 단위 납품 마감일
+  - [오답 · 함정: 일정] 일정이 아닙니다. 정답의 근거: tolerance = 수치 한계입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. tolerance = 수치 한계입니다.  
+  
+왜 그런가요?  
+tolerance는 허용 오차(지켜야 할 수치 한계)입니다. 허용 오차(tolerance)는 폴리곤 수, 크기 범위처럼 에셋이 지켜야 할 수치 한계입니다. 수치라서 자동 검사로 확인할 수 있습니다.  
+  
+기억 팁: 숫자로 재는 한계.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 3단계 '계약 항목 3: 릴리스 식별과 허용 오차', 시험 영어
+
+</details>
+
+### Q-D3-202 · 3.7 · Beginner · 기억 · doc-verified
+
+QA wants to open each delivery in a 'clean environment'. What must that test machine NOT have?
+
+> QA가 납품물을 모두 '깨끗한 환경'에서 열어 보려 합니다. 그 시험 장비에 없어야 하는 것은 무엇입니까?
+
+- **A.** A network connection of any kind / 어떤 종류든 네트워크 연결 전부
+  - [오답 · 함정: 오프라인] 네트워크 차단이 핵심이 아닙니다. 정답의 근거: 깨끗한 환경 = 작성자 고유 설정이 없는 곳입니다.
+- **B.** Any installed copy of usd-core / 설치된 usd-core 라이브러리 전부
+  - [오답 · 함정: 도구 제거] USD를 열 도구는 있어야 합니다. 정답의 근거: 깨끗한 환경 = 작성자 고유 설정이 없는 곳입니다.
+- **C.** Author-only paths, plugins, env / 작성자 고유 경로·플러그인·환경변수 ✅
+  - [정답] 깨끗한 환경은 작성자의 로컬 경로·플러그인·환경변수가 없는 환경입니다. 깨끗한 환경 = 작성자 고유 설정이 없는 곳입니다.
+- **D.** A monitor and keyboard attached / 연결된 모니터와 키보드 장치
+  - [오답 · 함정: 하드웨어] 주변 기기와 관계없습니다. 정답의 근거: 깨끗한 환경 = 작성자 고유 설정이 없는 곳입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 깨끗한 환경 = 작성자 고유 설정이 없는 곳입니다.  
+  
+왜 그런가요?  
+clean environment는 작성자의 로컬 경로·플러그인·환경변수가 없는 환경입니다. 반드시 '깨끗한 환경'(작성자의 로컬 경로·플러그인·환경변수가 없는 곳)에서 열어 봐야 합니다.  
+  
+기억 팁: 남의 PC에서도 열리나.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 4단계 '계약은 검증되어야 의미가 있다', 시험 영어
+
+</details>
+
+### Q-D3-203 · 3.7 · Beginner · 기억 · doc-verified
+
+Which automated tool does the lesson name for checking assets against rules?
+
+> 레슨이 규칙 위반 여부를 자동으로 검사하는 도구로 언급한 것은 무엇입니까?
+
+- **A.** usdchecker ✅
+  - [정답] usdchecker(또는 최신 UsdValidation 프레임워크) 같은 자동 검사로 규칙 위반을 찾습니다.
+- **B.** usdresolve
+  - [오답 · 함정: 경로 해석] usdresolve는 에셋 경로가 어디로 해석되는지 보여 주는 도구입니다.
+- **C.** usdrecord
+  - [오답 · 함정: 렌더 기록] usdrecord는 이미지를 렌더해 기록하는 도구입니다.
+- **D.** usdstitch
+  - [오답 · 함정: 병합] usdstitch는 레이어를 합치는 도구입니다. 정답의 근거: 규칙 검사는 usdchecker입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 규칙 검사는 usdchecker입니다.  
+  
+왜 그런가요?  
+usdchecker(또는 최신 UsdValidation 프레임워크) 같은 자동 검사로 규칙 위반을 찾고, 반드시 '깨끗한 환경'에서 열어 봐야 합니다.  
+  
+기억 팁: checker = 검사기.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 4단계 '계약은 검증되어야 의미가 있다'
+
+</details>
+
+### Q-D3-204 · 3.7 · Beginner · 이해 · doc-verified
+
+In the architecture-drawing analogy, what happens to a drawing that doesn't meet the delivery spec?
+
+> 건축 도면 비유에서 납품 규격에 맞지 않는 도면은 어떻게 됩니까?
+
+- **A.** It is printed and filed anyway / 어쨌든 출력해 보관한다
+  - [오답 · 함정: 보관] 규격 미달은 접수되지 않습니다. 정답의 근거: 규격 미달은 돌려보냅니다.
+- **B.** It is fixed quietly by the client / 발주처가 몰래 고친다
+  - [오답 · 함정: 몰래 수정] 몰래 고치면 계약이 의미를 잃습니다. 정답의 근거: 규격 미달은 돌려보냅니다.
+- **C.** It is accepted if it opened fine / 잘 열렸으면 접수한다
+  - [오답 · 함정: 열림 기준] 잘 열렸다는 것은 이유가 되지 않습니다. 정답의 근거: 규격 미달은 돌려보냅니다.
+- **D.** It is returned, not accepted / 접수하지 않고 돌려보낸다 ✅
+  - [정답] 규격에 안 맞으면 접수하지 않고 돌려보냅니다. 협력사 컴퓨터에서 잘 열렸다는 말은 이유가 되지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 규격 미달은 돌려보냅니다.  
+  
+왜 그런가요?  
+건축 회사는 협력사에 납품 규격을 줍니다. 규격에 안 맞으면 접수하지 않고 돌려보냅니다. 협력사 컴퓨터에서 잘 열렸다는 말은 이유가 되지 않습니다.  
+  
+기억 팁: 규격 미달 = 반송.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 쉬운 비유: 건축 도면 납품 규격
+
+</details>
+
+### Q-D3-205 · 3.7 · Beginner · 기억 · doc-verified
+
+Which dependency rules does the lesson list for an asset contract?
+
+> 레슨이 에셋 계약의 의존성 규칙으로 나열한 것은 무엇입니까?
+
+- **A.** Absolute paths to the author's drive / 작성자 드라이브의 절대 경로
+  - [오답 · 함정: 절대 경로] 외부 절대 경로는 금지입니다. 정답의 근거: 상대 경로·동봉, 절대 경로 금지입니다.
+- **B.** Relative paths, bundled textures / 상대 경로, 텍스처 동봉 ✅
+  - [정답] 의존성은 상대 경로 사용, 텍스처 동봉 방식, 외부 절대 경로 금지입니다.
+- **C.** Textures only as web links / 텍스처는 웹 링크로만
+  - [오답 · 함정: 외부 링크] 동봉 방식이 기준입니다. 정답의 근거: 상대 경로·동봉, 절대 경로 금지입니다.
+- **D.** Any path, as long as it opens / 열리기만 하면 어떤 경로든
+  - [오답 · 함정: 열림 기준] 열린다는 것은 이식성의 증거가 아닙니다. 정답의 근거: 상대 경로·동봉, 절대 경로 금지입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 상대 경로·동봉, 절대 경로 금지입니다.  
+  
+왜 그런가요?  
+의존성은 상대 경로 사용, 텍스처 동봉 방식, 외부 절대 경로 금지입니다.  
+  
+기억 팁: 함께 싸서, 상대 주소로.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 2단계 '계약 항목 2: 스키마, 의존성, 구성 선택'
+
+</details>
+
+### Q-D3-206 · 3.7 · Intermediate · 분석 · doc-verified
+
+A vendor says 'it opens perfectly on our workstation' to justify a delivery. Why isn't that proof of portability?
+
+> 벤더가 '우리 워크스테이션에서는 완벽히 열린다'며 납품을 정당화합니다. 왜 이식성의 증거가 아닙니까?
+
+- **A.** Vendors always lie about tests / 벤더는 항상 시험 결과를 속임
+  - [오답 · 함정: 불신] 의도가 아니라 환경 의존성이 문제입니다. 정답의 근거: 작성자 PC는 깨끗한 환경이 아닙니다.
+- **B.** Workstations are too slow to test / 워크스테이션은 시험하기에 너무 느림
+  - [오답 · 함정: 성능] 속도 문제가 아닙니다. 정답의 근거: 작성자 PC는 깨끗한 환경이 아닙니다.
+- **C.** USD files only open on servers / USD 파일은 서버에서만 열림
+  - [오답 · 함정: 오해] 그런 제약은 없습니다. 정답의 근거: 작성자 PC는 깨끗한 환경이 아닙니다.
+- **D.** It may use local paths or plugins / 로컬 경로나 플러그인 덕일 수 있음 ✅
+  - [정답] 작성자 PC에서 잘 열린다는 것은 이식성의 증거가 아닙니다. 그 PC에만 있는 절대 경로 텍스처나 플러그인 때문에 열렸을 수 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 작성자 PC는 깨끗한 환경이 아닙니다.  
+  
+왜 그런가요?  
+작성자 PC에서 잘 열린다는 것은 이식성의 증거가 아닙니다. 그 PC에만 있는 절대 경로 텍스처나 플러그인 때문에 열렸을 수 있습니다.  
+  
+기억 팁: 내 집에서 되면 남의 집에서도?  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 4단계 '계약은 검증되어야 의미가 있다'
+
+</details>
+
+### Q-D3-207 · 3.7 · Intermediate · 적용 · doc-verified
+
+Intake receives a conveyor model authored in millimeters and Y-up, with no metersPerUnit entry, while studio rules demand meters and Z-up. What is the correct intake outcome?
+
+> 접수 단계에 metersPerUnit 항목 없이 밀리미터·Y-up으로 만든 컨베이어 모델이 들어왔고, 스튜디오 규칙은 미터·Z-up을 요구합니다. 올바른 접수 결과는 무엇입니까?
+
+- **A.** Accept it; USD converts units itself / 접수, USD가 단위를 자동 변환
+  - [오답 · 함정: 자동 변환] USD는 단위와 축을 자동 변환하지 않습니다. 정답의 근거: 계약 위반은 실패 처리 후 재전송입니다.
+- **B.** Fail; resend or logged conversion / 실패 처리, 재전송이나 기록된 변환 ✅
+  - [정답] 접수 검증은 납품을 실패로 처리하고, 단위와 축을 제대로 선언해 다시 보내거나 문서로 기록된 변환 절차를 거치도록 요구합니다.
+- **C.** Quietly rescale the original file / 원본을 몰래 스케일 조정
+  - [오답 · 함정: 몰래 수정] 몰래 고치면 계약이 의미를 잃습니다. 정답의 근거: 계약 위반은 실패 처리 후 재전송입니다.
+- **D.** Accept since it opened in their tool / 그쪽 툴에서 열렸으니 접수
+  - [오답 · 함정: 열림 기준] 잘 열렸다는 것은 접수 이유가 아닙니다. 정답의 근거: 계약 위반은 실패 처리 후 재전송입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 계약 위반은 실패 처리 후 재전송입니다.  
+  
+왜 그런가요?  
+접수 단계의 검증은 이 납품을 '실패'로 처리하고, 단위와 축을 제대로 선언해 다시 보내거나 문서로 기록된 변환 절차를 거치도록 요구해야 합니다.  
+  
+기억 팁: 규격 미달은 반송.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 5단계 '계약을 지키지 않은 납품이 들어오면'
+
+</details>
+
+### Q-D3-208 · 3.7 · Intermediate · 분석 · doc-verified
+
+To save time, an integrator silently fixes the scale of every vendor file before use. Why does the lesson object?
+
+> 시간을 아끼려고 통합 담당자가 모든 벤더 파일의 스케일을 사용 전에 몰래 고칩니다. 레슨이 반대하는 이유는 무엇입니까?
+
+- **A.** Vendors own the integrator's PC / 벤더가 통합 담당자 PC를 소유
+  - [오답 · 함정: 무관] 소유권 문제가 아닙니다. 정답의 근거: 몰래 고치면 계약이 무력해집니다.
+- **B.** Scaling breaks every USD file / 스케일 조정은 모든 USD 파일을 깨뜨림
+  - [오답 · 함정: 과장] 파일이 깨진다는 것이 이유가 아닙니다. 정답의 근거: 몰래 고치면 계약이 무력해집니다.
+- **C.** It makes the contract meaningless / 계약이 의미를 잃는다 ✅
+  - [정답] 원본을 몰래 고쳐 쓰면 계약이 의미를 잃습니다. 위반은 접수 단계에서 실패로 처리하고 다시 받아야 합니다.
+- **D.** USD already did the scaling / USD가 이미 스케일을 맞춤
+  - [오답 · 함정: 자동 변환] USD는 단위를 자동 변환하지 않습니다. 정답의 근거: 몰래 고치면 계약이 무력해집니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 몰래 고치면 계약이 무력해집니다.  
+  
+왜 그런가요?  
+협력사 도구에서 잘 열렸다는 이유로 받아들이거나, 원본을 몰래 고쳐 쓰면 계약이 의미를 잃습니다. USD는 단위와 축을 자동으로 변환해 주지 않습니다.  
+  
+기억 팁: 몰래 고침 = 계약 무시.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 6단계 '몰래 고치지 않는다'
+
+</details>
+
+### Q-D3-209 · 3.7 · Intermediate · 적용 · doc-verified
+
+A guideline says 'meshes under 50,000 triangles, height 0.5–2 m'. Which contract item is this, and how is it checked?
+
+> 가이드라인에 '메시는 삼각형 5만 개 미만, 높이 0.5~2m'라고 적혀 있습니다. 어떤 계약 항목이며 어떻게 확인합니까?
+
+- **A.** Tolerance; auto-checked / 허용 오차, 자동 검사로 확인 ✅
+  - [정답] 허용 오차는 폴리곤 수, 크기 범위처럼 수치 한계이며, 수치라서 자동 검사로 확인할 수 있습니다.
+- **B.** Public structure; checked by eye / 공개 구조, 눈으로 확인
+  - [오답 · 함정: 항목 혼동] 공개 구조는 defaultPrim·kind 등입니다.
+- **C.** Release ID; checked in assetInfo / 릴리스 식별, assetInfo로 확인
+  - [오답 · 함정: 항목 혼동] 릴리스 식별은 버전 표기 방식입니다. 정답의 근거: 수치 한계 = 허용 오차, 자동 검사 가능입니다.
+- **D.** Dependencies; checked by zipping / 의존성, 압축해서 확인
+  - [오답 · 함정: 항목 혼동] 의존성은 경로·동봉 규칙입니다. 정답의 근거: 수치 한계 = 허용 오차, 자동 검사 가능입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 수치 한계 = 허용 오차, 자동 검사 가능입니다.  
+  
+왜 그런가요?  
+허용 오차(tolerance)는 폴리곤 수, 크기 범위처럼 에셋이 지켜야 할 수치 한계입니다. 수치라서 자동 검사로 확인할 수 있습니다.  
+  
+기억 팁: 숫자는 기계가 잰다.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 3단계 '계약 항목 3: 릴리스 식별과 허용 오차'
+
+</details>
+
+### Q-D3-210 · 3.7 · Intermediate · 분석 · doc-verified
+
+A studio wrote a thorough guideline but never runs any checks on deliveries. What does the lesson say about this?
+
+> 스튜디오가 꼼꼼한 가이드라인을 썼지만 납품물에 검사를 전혀 실행하지 않습니다. 레슨은 이에 대해 무엇이라고 합니까?
+
+- **A.** Only verified contracts matter / 계약은 검증해야 의미가 있다 ✅
+  - [정답] 계약은 usdchecker 같은 자동 검사와 깨끗한 환경에서 열어 보기로 검증되어야 의미가 있습니다.
+- **B.** Writing it down is enough / 적어 두는 것으로 충분
+  - [오답 · 함정: 문서만] 검증 없는 가이드라인은 흔한 실수입니다. 정답의 근거: 검증 없는 계약은 의미가 없습니다.
+- **C.** Checks are only for big studios / 검사는 큰 스튜디오에만 필요
+  - [오답 · 함정: 규모] 규모와 관계없이 검증이 필요합니다. 정답의 근거: 검증 없는 계약은 의미가 없습니다.
+- **D.** USD checks contracts on open / USD가 열 때 계약을 검사
+  - [오답 · 함정: 자동 검사 오해] USD가 가이드라인을 자동으로 검사하지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 검증 없는 계약은 의미가 없습니다.  
+  
+왜 그런가요?  
+계약은 usdchecker 같은 자동 검사와 '깨끗한 환경'에서 열어 보기로 검증되어야 의미가 있습니다. usdchecker(또는 최신 UsdValidation 프레임워크) 같은 자동 검사로 규칙 위반을 찾습니다.  
+  
+기억 팁: 규격서만 있고 검수대가 없으면 무용.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 4단계 '계약은 검증되어야 의미가 있다', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D3-211 · 3.7 · Intermediate · 적용 · doc-verified
+
+A guideline must state which variant sets an asset may expose and which one is selected by default. Which contract item covers this?
+
+> 가이드라인이 에셋이 노출할 수 있는 배리언트 세트와 기본 선택을 정해야 합니다. 어떤 계약 항목입니까?
+
+- **A.** Unit and axis rules / 단위·축
+  - [오답 · 함정: 항목 혼동] 단위·축은 metersPerUnit, upAxis입니다.
+- **B.** Composition choices / 구성 선택 ✅
+  - [정답] 구성 선택은 허용되는 배리언트 세트와 기본 선택입니다. 배리언트 규칙 = 구성 선택입니다.
+- **C.** Tolerances / 허용 오차
+  - [오답 · 함정: 항목 혼동] 허용 오차는 수치 한계입니다. 정답의 근거: 배리언트 규칙 = 구성 선택입니다.
+- **D.** Release IDs / 릴리스 식별
+  - [오답 · 함정: 항목 혼동] 릴리스 식별은 버전 표기입니다. 정답의 근거: 배리언트 규칙 = 구성 선택입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 배리언트 규칙 = 구성 선택입니다.  
+  
+왜 그런가요?  
+구성 선택은 허용되는 배리언트 세트와 기본 선택입니다. 가이드라인에는 단위·축, 공개 구조, 스키마, 의존성, 배리언트, 릴리스 식별, 허용 오차를 적습니다.  
+  
+기억 팁: 고를 수 있는 메뉴와 기본 메뉴.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 2단계 '계약 항목 2: 스키마, 의존성, 구성 선택', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D3-212 · 3.7 · Intermediate · 적용 · doc-verified
+
+A guideline lists 'must use UsdPhysics for mass; custom data under sss:'. Which contract item is this?
+
+> 가이드라인에 '질량은 UsdPhysics 사용, 커스텀 데이터는 sss: 아래'라고 적혀 있습니다. 어떤 계약 항목입니까?
+
+- **A.** Public structure / 공개 구조
+  - [오답 · 함정: 항목 혼동] 공개 구조는 defaultPrim·kind·경로입니다.
+- **B.** Dependency rules / 의존성 규칙
+  - [오답 · 함정: 항목 혼동] 의존성은 경로·동봉 규칙입니다. 정답의 근거: 스키마·네임스페이스 = 스키마 항목입니다.
+- **C.** Schema rules / 스키마 규칙 ✅
+  - [정답] 스키마 항목은 사용해야/사용하면 안 되는 스키마, 커스텀 프로퍼티 네임스페이스입니다.
+- **D.** Tolerance rules / 허용 오차
+  - [오답 · 함정: 항목 혼동] 허용 오차는 수치 한계입니다. 정답의 근거: 스키마·네임스페이스 = 스키마 항목입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 스키마·네임스페이스 = 스키마 항목입니다.  
+  
+왜 그런가요?  
+스키마는 사용해야/사용하면 안 되는 스키마, 커스텀 프로퍼티 네임스페이스입니다.  
+  
+기억 팁: 어떤 서식을 쓸지.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 2단계 '계약 항목 2: 스키마, 의존성, 구성 선택'
+
+</details>
+
+### Q-D3-213 · 3.7 · Intermediate · 분석 · doc-verified
+
+A delivered asset opens fine for the vendor but shows missing textures for the client. The texture paths read 'D:/vendor/tex/wood.png'. Which rule was broken?
+
+> 납품 에셋이 벤더에게는 잘 열리지만 고객에게는 텍스처가 빠져 보입니다. 텍스처 경로는 'D:/vendor/tex/wood.png'입니다. 어떤 규칙을 어겼습니까?
+
+- **A.** Polygons under a limit / 폴리곤 수 제한
+  - [오답 · 함정: 항목 혼동] 허용 오차 증상이 아닙니다. 정답의 근거: 절대 경로는 작성자 PC에서만 열립니다.
+- **B.** No variant sets allowed at all / 배리언트 세트 금지
+  - [오답 · 함정: 항목 혼동] 배리언트와 관계없는 증상입니다. 정답의 근거: 절대 경로는 작성자 PC에서만 열립니다.
+- **C.** Kind must be assembly / kind는 assembly여야 함
+  - [오답 · 함정: 항목 혼동] kind 규칙과 관계없습니다. 정답의 근거: 절대 경로는 작성자 PC에서만 열립니다.
+- **D.** No external absolute paths / 외부 절대 경로 금지 ✅
+  - [정답] 의존성 규칙은 상대 경로 사용, 텍스처 동봉 방식, 외부 절대 경로 금지입니다. 작성자 PC에만 있는 경로라 고객 환경에서는 찾을 수 없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 절대 경로는 작성자 PC에서만 열립니다.  
+  
+왜 그런가요?  
+의존성은 상대 경로 사용, 텍스처 동봉 방식, 외부 절대 경로 금지입니다. 작성자 PC에서 잘 열린다는 것은 이식성의 증거가 아닙니다. 그 PC에만 있는 절대 경로 텍스처나 플러그인 때문에 열렸을 수 있습니다.  
+  
+기억 팁: D: 드라이브는 내 PC에만.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 2단계 '계약 항목 2: 스키마, 의존성, 구성 선택', 4단계 '계약은 검증되어야 의미가 있다'
+
+</details>
+
+### Q-D3-214 · 3.7 · Advanced · 분석 · 심화 · code-verified
+
+An intake script inspects a vendor stage that authored nothing about units or axes. What does this code print?
+
+> 접수 스크립트가 단위·축을 전혀 작성하지 않은 벤더 스테이지를 검사합니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, UsdGeom
+intake = Usd.Stage.CreateInMemory()
+intake.DefinePrim("/VendorPart", "Xform")
+print(UsdGeom.GetStageMetersPerUnit(intake), UsdGeom.GetStageUpAxis(intake))
+```
+
+- **A.** 1.0 Y
+  - [오답 · 함정: 단위 착각] metersPerUnit 폴백은 0.01입니다. 정답의 근거: 미작성 단위·축은 0.01·Y입니다.
+- **B.** 1.0 Z
+  - [오답 · 함정: 직관] 작성하지 않으면 미터·Z-up이 되지 않습니다. 정답의 근거: 미작성 단위·축은 0.01·Y입니다.
+- **C.** 0.01 Y ✅
+  - [정답] metersPerUnit, upAxis를 작성하지 않으면 각각 0.01, Y가 폴백입니다. 미터·Z-up 계약이라면 실패로 처리됩니다.
+- **D.** None None
+  - [오답 · 함정: 값 없음] 작성하지 않아도 폴백 값이 돌아옵니다. 정답의 근거: 미작성 단위·축은 0.01·Y입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 미작성 단위·축은 0.01·Y입니다.  
+  
+왜 그런가요?  
+단위와 축은 metersPerUnit, upAxis를 명시합니다(작성하지 않으면 각각 0.01, Y가 폴백).  
+  
+기억 팁: 안 적으면 cm·Y.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 1단계 '계약 항목 1: 단위·축과 공개 구조'
+
+</details>
+
+### Q-D3-215 · 3.7 · Advanced · 분석 · 심화 · code-verified
+
+A contract checker requires meters, Z-up, and a defaultPrim. The vendor set Z-up and a defaultPrim only. What does this code print?
+
+> 계약 검사기는 미터, Z-up, defaultPrim을 요구합니다. 벤더는 Z-up과 defaultPrim만 설정했습니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, UsdGeom
+def contract_problems(stage):
+    problems = []
+    if UsdGeom.GetStageMetersPerUnit(stage) != 1.0: problems.append("units")
+    if UsdGeom.GetStageUpAxis(stage) != UsdGeom.Tokens.z: problems.append("axis")
+    if not stage.GetDefaultPrim(): problems.append("defaultPrim")
+    return problems
+delivery = Usd.Stage.CreateInMemory()
+delivery.SetDefaultPrim(delivery.DefinePrim("/Pallet", "Xform"))
+UsdGeom.SetStageUpAxis(delivery, UsdGeom.Tokens.z)
+print(contract_problems(delivery))
+```
+
+- **A.** []
+  - [오답 · 함정: 통과 착각] 작성하지 않은 단위는 1.0이 아니라 0.01입니다.
+- **B.** ['units'] ✅
+  - [정답] metersPerUnit을 작성하지 않아 폴백 0.01이 되므로 단위 검사만 실패합니다. 축과 defaultPrim은 통과합니다.
+- **C.** ['units', 'axis']
+  - [오답 · 함정: 축 실패 착각] Z-up을 설정했으므로 축은 통과합니다. 정답의 근거: 자동 검사가 미작성 단위를 잡아냅니다.
+- **D.** ['defaultPrim']
+  - [오답 · 함정: 기본 프림 착각] defaultPrim은 설정되어 있습니다. 정답의 근거: 자동 검사가 미작성 단위를 잡아냅니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 자동 검사가 미작성 단위를 잡아냅니다.  
+  
+왜 그런가요?  
+단위와 축은 metersPerUnit, upAxis를 명시합니다(작성하지 않으면 각각 0.01, Y가 폴백). 계약은 usdchecker 같은 자동 검사와 '깨끗한 환경'에서 열어 보기로 검증되어야 의미가 있습니다.  
+  
+기억 팁: 적지 않은 단위는 검사에서 걸린다.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 1단계 '계약 항목 1: 단위·축과 공개 구조', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D3-216 · 3.7 · Advanced · 분석 · 심화 · code-verified
+
+An intake rule flags texture paths that are not relative. Two asset attributes are checked. What does this code print?
+
+> 접수 규칙이 상대 경로가 아닌 텍스처 경로를 표시합니다. 두 에셋 어트리뷰트를 검사합니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+dock = Usd.Stage.CreateInMemory()
+look = dock.DefinePrim("/Pallet/Look")
+look.CreateAttribute("albedoA", Sdf.ValueTypeNames.Asset).Set(Sdf.AssetPath("C:/Users/kim/wood.png"))
+look.CreateAttribute("albedoB", Sdf.ValueTypeNames.Asset).Set(Sdf.AssetPath("./textures/wood.png"))
+flagged = [a.GetName() for a in look.GetAttributes()
+           if a.GetTypeName() == Sdf.ValueTypeNames.Asset and not a.Get().path.startswith("./")]
+print(flagged)
+```
+
+- **A.** ['albedoA'] ✅
+  - [정답] albedoA는 작성자 PC의 절대 경로라 표시되고, albedoB는 ./로 시작하는 상대 경로라 통과합니다.
+- **B.** ['albedoB']
+  - [오답 · 함정: 반대] 상대 경로가 규칙에 맞습니다. 정답의 근거: 외부 절대 경로는 접수에서 걸러냅니다.
+- **C.** ['albedoA', 'albedoB']
+  - [오답 · 함정: 모두 실패] 상대 경로는 통과합니다. 정답의 근거: 외부 절대 경로는 접수에서 걸러냅니다.
+- **D.** []
+  - [오답 · 함정: 모두 통과] 절대 경로는 외부 절대 경로 금지 규칙에 걸립니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 외부 절대 경로는 접수에서 걸러냅니다.  
+  
+왜 그런가요?  
+의존성은 상대 경로 사용, 텍스처 동봉 방식, 외부 절대 경로 금지입니다.  
+  
+기억 팁: C: 드라이브 경로 = 반송.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 2단계 '계약 항목 2: 스키마, 의존성, 구성 선택'
+
+</details>
+
+### Q-D3-217 · 3.7 · Advanced · 분석 · doc-verified
+
+A vendor asset passed usdchecker on the vendor's own PC, has no metersPerUnit, and uses absolute texture paths. Which intake decision follows the lesson?
+
+> 벤더 에셋이 벤더 PC에서 usdchecker를 통과했지만 metersPerUnit이 없고 텍스처는 절대 경로입니다. 레슨에 맞는 접수 결정은 무엇입니까?
+
+- **A.** Accept; USD will convert units / 접수, USD가 단위를 변환
+  - [오답 · 함정: 자동 변환] USD는 단위와 축을 자동 변환하지 않습니다. 정답의 근거: 깨끗한 환경 검증 + 위반은 실패 처리입니다.
+- **B.** Accept; usdchecker already passed / 접수, usdchecker를 이미 통과
+  - [오답 · 함정: 부분 검증] 작성자 환경의 통과만으로는 부족합니다. 정답의 근거: 깨끗한 환경 검증 + 위반은 실패 처리입니다.
+- **C.** Accept and fix paths quietly / 접수하고 경로를 몰래 수정
+  - [오답 · 함정: 몰래 수정] 몰래 고치면 계약이 의미를 잃습니다. 정답의 근거: 깨끗한 환경 검증 + 위반은 실패 처리입니다.
+- **D.** Fail it; retest cleanly / 실패 처리, 깨끗한 환경에서 재시험 ✅
+  - [정답] 작성자 PC 통과는 이식성의 증거가 아니며, 단위 미작성과 절대 경로는 계약 위반입니다. 실패 처리 후 다시 받고 깨끗한 환경에서 확인합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 깨끗한 환경 검증 + 위반은 실패 처리입니다.  
+  
+왜 그런가요?  
+작성자 PC에서 잘 열린다는 것은 이식성의 증거가 아닙니다. 계약을 어긴 납품은 접수 단계에서 실패로 처리하고 다시 받습니다. USD는 단위와 축을 자동 변환하지 않습니다.  
+  
+기억 팁: 남의 PC에서, 규격대로.  
+  
+다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 4단계 '계약은 검증되어야 의미가 있다', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D3-218 · 3.8 · Beginner · 이해 · doc-verified
+
+A manager says 'let's turn on every USD performance feature'. What should come first according to the lesson?
+
+> 매니저가 'USD 성능 기능을 전부 켜자'고 합니다. 레슨에 따르면 무엇이 먼저입니까?
+
+- **A.** Buy faster workstations for all / 모두에게 더 빠른 장비 구매
+  - [오답 · 함정: 장비] 원인을 모른 채 투자하는 것입니다. 정답의 근거: 측정이 먼저입니다.
+- **B.** Convert all references to payloads / 모든 레퍼런스를 페이로드로 변환
+  - [오답 · 함정: 일괄 적용] 측정 없이 기능부터 적용하는 것은 흔한 실수입니다.
+- **C.** Measure where the bottleneck is / 병목 위치부터 측정 ✅
+  - [정답] 막연한 기대 대신 먼저 병목을 측정하고 그에 맞는 기능을 고르는 것이 핵심입니다.
+- **D.** Make every prim instanceable / 모든 프림을 instanceable로
+  - [오답 · 함정: 일괄 적용] 병목이 반복 메모리가 아닐 수 있습니다. 정답의 근거: 측정이 먼저입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 측정이 먼저입니다.  
+  
+왜 그런가요?  
+'USD 기능을 쓰면 빨라진다'는 막연한 기대 대신, 먼저 병목을 측정하고 그에 맞는 기능을 고르는 것이 이 과제의 핵심입니다. 먼저 측정해서 병목이 어디인지(로딩, 반복 메모리, 덮어쓰기, 사람·프로세스) 확인합니다.  
+  
+기억 팁: 약보다 검사 먼저.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 1단계 '측정이 먼저', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D3-219 · 3.8 · Beginner · 기억 · doc-verified
+
+A factory scene takes minutes to open and runs out of memory. Which feature set does the lesson match to this?
+
+> 공장 씬을 여는 데 몇 분이 걸리고 메모리가 부족합니다. 레슨이 이 증상에 연결한 기능은 무엇입니까?
+
+- **A.** Ownership rules and layer splits / 소유권 규칙과 레이어 분리
+  - [오답 · 함정: 덮어쓰기용] 덮어쓰기 문제의 해결책입니다. 정답의 근거: 열기 느림·메모리 부족 = 페이로드 계열입니다.
+- **B.** Payloads, LoadNone, population mask / 페이로드·로드 정책·마스크 ✅
+  - [정답] 열기가 오래 걸리고 메모리가 부족하면 페이로드 + 로드 정책(LoadNone 후 필요한 부분만 로드), 스테이지 population mask를 씁니다.
+- **C.** Review process improvements / 리뷰 절차 개선
+  - [오답 · 함정: 프로세스용] 승인 지연의 해결책입니다. 정답의 근거: 열기 느림·메모리 부족 = 페이로드 계열입니다.
+- **D.** A larger fix sublayer on top / 위에 더 큰 fix 서브레이어
+  - [오답 · 함정: 무관] 로딩 병목과 관계없습니다. 정답의 근거: 열기 느림·메모리 부족 = 페이로드 계열입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 열기 느림·메모리 부족 = 페이로드 계열입니다.  
+  
+왜 그런가요?  
+씬을 여는 데 오래 걸리고 메모리가 부족하면 페이로드 + 로드 정책(LoadNone 후 필요한 부분만 로드), 스테이지 population mask를 씁니다.  
+  
+기억 팁: 필요한 방만 불 켜기.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 2단계 '열기가 느리고 메모리 부족 → 페이로드'
+
+</details>
+
+### Q-D3-220 · 3.8 · Beginner · 기억 · doc-verified
+
+A warehouse has the same shelf repeated thousands of times, bloating memory. Which feature fits?
+
+> 창고에 같은 선반이 수천 번 반복되어 메모리가 비대합니다. 어떤 기능이 맞습니까?
+
+- **A.** Renaming each shelf uniquely / 선반마다 고유 이름 부여
+  - [오답 · 함정: 이름] 이름은 메모리를 줄이지 않습니다. 정답의 근거: 같은 물체 반복 = 인스턴싱입니다.
+- **B.** A slower review approval process / 더 느린 리뷰 승인 절차
+  - [오답 · 함정: 프로세스] 반복 메모리 문제와 관계없습니다. 정답의 근거: 같은 물체 반복 = 인스턴싱입니다.
+- **C.** Adding one sublayer per shelf / 선반마다 서브레이어 하나 추가
+  - [오답 · 함정: 레이어 남발] 레이어를 늘리면 오히려 무거워집니다. 정답의 근거: 같은 물체 반복 = 인스턴싱입니다.
+- **D.** Instanceable references / 인스턴싱 사용 ✅
+  - [정답] 같은 물체가 수천 개 반복되어 메모리·씬 그래프가 비대하면 인스턴싱(instanceable 레퍼런스)을 씁니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 같은 물체 반복 = 인스턴싱입니다.  
+  
+왜 그런가요?  
+같은 물체(선반, 로봇, 부품)가 수천 개 반복되어 메모리·씬 그래프가 비대하면 인스턴싱(instanceable 레퍼런스)을 씁니다.  
+  
+기억 팁: 도장 하나로 수천 번.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 3단계 '같은 물체 수천 개 → 인스턴싱'
+
+</details>
+
+### Q-D3-221 · 3.8 · Beginner · 기억 · doc-verified
+
+For a very large number of simple copies, such as gravel or bolts, which tool does the lesson recommend?
+
+> 자갈이나 볼트처럼 매우 많은 단순 복제에는 레슨이 어떤 도구를 권합니까?
+
+- **A.** A review checklist / 리뷰 체크리스트
+  - [오답 · 함정: 프로세스용] 프로세스 도구입니다. 정답의 근거: 대량 단순 복제 = PointInstancer입니다.
+- **B.** A payload per bolt / 볼트마다 페이로드 하나씩
+  - [오답 · 함정: 페이로드] 개별 페이로드는 복제 표현에 무겁습니다. 정답의 근거: 대량 단순 복제 = PointInstancer입니다.
+- **C.** Ownership rules / 소유권 규칙 정의
+  - [오답 · 함정: 덮어쓰기용] 팀 간 덮어쓰기 해결책입니다. 정답의 근거: 대량 단순 복제 = PointInstancer입니다.
+- **D.** PointInstancer ✅
+  - [정답] 매우 많은 단순 복제는 PointInstancer가 알맞습니다. 대량 단순 복제 = PointInstancer입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 대량 단순 복제 = PointInstancer입니다.  
+  
+왜 그런가요?  
+같은 물체가 수천 개 반복되면 인스턴싱(instanceable 레퍼런스)을 씁니다. 매우 많은 단순 복제는 PointInstancer가 알맞습니다.  
+  
+기억 팁: 점마다 복제.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 3단계 '같은 물체 수천 개 → 인스턴싱'
+
+</details>
+
+### Q-D3-222 · 3.8 · Beginner · 이해 · doc-verified
+
+Schedules slip because one supervisor approves every review and is always backlogged. What kind of bottleneck is this?
+
+> 감독 한 명이 모든 리뷰를 승인하느라 늘 밀려 일정이 지연됩니다. 어떤 종류의 병목입니까?
+
+- **A.** A repeated memory bottleneck / 반복 메모리 병목
+  - [오답 · 함정: 메모리] 메모리 증상이 아닙니다. 정답의 근거: 승인 지연 = 프로세스 병목입니다.
+- **B.** A file loading bottleneck / 파일 로딩 속도 병목
+  - [오답 · 함정: 로딩] 파일 열기 문제가 아닙니다. 정답의 근거: 승인 지연 = 프로세스 병목입니다.
+- **C.** A people/process bottleneck / 사람·프로세스 병목 ✅
+  - [정답] 리뷰 승인이 늦어서 일정이 지연되면 리뷰 담당자·절차를 정비합니다. 이것은 프로세스 문제입니다.
+- **D.** A render speed bottleneck / 렌더 속도 병목
+  - [오답 · 함정: 렌더] 렌더러 문제가 아닙니다. 정답의 근거: 승인 지연 = 프로세스 병목입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 승인 지연 = 프로세스 병목입니다.  
+  
+왜 그런가요?  
+리뷰 승인이 늦어서 일정이 지연되면 리뷰 담당자·절차를 정비합니다. 이것은 프로세스 문제입니다.  
+  
+기억 팁: 줄 선 결재함.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 4단계 '덮어쓰기와 승인 지연 → 사람과 절차'
+
+</details>
+
+### Q-D3-223 · 3.8 · Beginner · 기억 · doc-verified
+
+What is a 'representative scene' in performance testing?
+
+> 성능 시험에서 'representative scene'은 무엇입니까?
+
+- **A.** A scene with no geometry at all / 형상이 전혀 없는 씬
+  - [오답 · 함정: 빈 씬] 실제 특성을 반영하지 못합니다. 정답의 근거: 대표 씬 = 실제 규모와 비슷한 씬입니다.
+- **B.** The smallest scene that still opens / 열리는 씬 중 가장 작은 것
+  - [오답 · 함정: 작은 씬] 작은 씬의 결과는 실제 씬을 보장하지 않습니다. 정답의 근거: 대표 씬 = 실제 규모와 비슷한 씬입니다.
+- **C.** A scene chosen by the client's CEO / 고객사 대표가 고른 씬
+  - [오답 · 함정: 선정자] 누가 골랐는지가 기준이 아닙니다. 정답의 근거: 대표 씬 = 실제 규모와 비슷한 씬입니다.
+- **D.** A scene close to real production scale / 실제 규모와 비슷한 대표 씬 ✅
+  - [정답] representative scene은 실제 규모와 비슷한 대표 씬이며, 변경 후 효과는 이런 씬에서 다시 측정합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 대표 씬 = 실제 규모와 비슷한 씬입니다.  
+  
+왜 그런가요?  
+representative scene은 실제 규모와 비슷한 대표 씬입니다. 변경 후에는 실제 규모와 비슷한 대표 씬에서 다시 측정해 효과를 확인합니다.  
+  
+기억 팁: 실전 크기로 다시 잰다.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 시험 영어, 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D3-224 · 3.8 · Beginner · 이해 · doc-verified
+
+In the hospital analogy, what corresponds to 'checking again later whether you recovered'?
+
+> 병원 비유에서 '나중에 다시 검사해 나았는지 확인하는 것'은 무엇에 해당합니까?
+
+- **A.** Turning on every feature at once / 모든 기능을 한꺼번에 켜기
+  - [오답 · 함정: 일괄 처방] 검사 없는 처방에 해당합니다. 정답의 근거: 재검사 = 변경 후 재측정입니다.
+- **B.** Re-measuring after the change / 변경 후 다시 측정 ✅
+  - [정답] 검사로 원인을 찾고, 처방을 받고, 다시 검사해 나았는지 확인하듯 USD 성능 개선도 측정 → 처방 → 재측정 순서입니다.
+- **C.** Skipping measurement entirely / 측정을 완전히 건너뛰기
+  - [오답 · 함정: 검사 생략] 비유와 반대되는 행동입니다. 정답의 근거: 재검사 = 변경 후 재측정입니다.
+- **D.** Testing only on a tiny scene / 아주 작은 씬에서만 시험
+  - [오답 · 함정: 작은 씬] 작은 씬 결과는 실제를 보장하지 않습니다. 정답의 근거: 재검사 = 변경 후 재측정입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 재검사 = 변경 후 재측정입니다.  
+  
+왜 그런가요?  
+아프다고 아무 약이나 먹지 않습니다. 먼저 검사로 원인을 찾고, 원인에 맞는 처방을 받고, 나중에 다시 검사해 나았는지 확인합니다. USD 성능 개선도 측정 → 처방 → 재측정 순서입니다.  
+  
+기억 팁: 검사 → 처방 → 재검사.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 쉬운 비유: 병원 진료
+
+</details>
+
+### Q-D3-225 · 3.8 · Beginner · 기억 · doc-verified
+
+A lead says 'open the factory with a population mask on Bay 7'. What will that mask do?
+
+> 리드가 '7번 구역에 population mask를 걸고 공장을 열라'고 합니다. 그 마스크는 무엇을 합니까?
+
+- **A.** Limit which paths load / 불러올 경로를 제한한다 ✅
+  - [정답] population mask는 스테이지에 불러올 경로를 제한하는 마스크입니다.
+- **B.** Hides prims only in the viewer / 뷰어에서만 프림을 숨긴다
+  - [오답 · 함정: 표시] 표시가 아니라 스테이지 구성 범위를 제한합니다. 정답의 근거: population mask = 불러올 경로 제한입니다.
+- **C.** Encrypts the layer file / 레이어 파일을 암호화한다
+  - [오답 · 함정: 보안] 암호화 기능이 아닙니다. 정답의 근거: population mask = 불러올 경로 제한입니다.
+- **D.** Merges all layers into one / 모든 레이어를 하나로 합친다
+  - [오답 · 함정: 병합] 병합 기능이 아닙니다. 정답의 근거: population mask = 불러올 경로 제한입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. population mask = 불러올 경로 제한입니다.  
+  
+왜 그런가요?  
+population mask는 스테이지에 불러올 경로를 제한하는 마스크입니다. 씬을 여는 데 오래 걸리고 메모리가 부족하면 페이로드 + 로드 정책(LoadNone 후 필요한 부분만 로드), 스테이지 population mask를 씁니다.  
+  
+기억 팁: 필요한 구역만 펼치기.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 2단계 '열기가 느리고 메모리 부족 → 페이로드', 시험 영어
+
+</details>
+
+### Q-D3-226 · 3.8 · Intermediate · 분석 · doc-verified
+
+A TD proposes converting references to payloads to fix a slow approval queue. What does the lesson say?
+
+> TD가 느린 승인 대기열을 고치려고 레퍼런스를 페이로드로 바꾸자고 제안합니다. 레슨은 무엇이라고 합니까?
+
+- **A.** Add a layer for each approver / 승인자마다 레이어 추가
+  - [오답 · 함정: 레이어] 레이어로 승인 속도가 바뀌지 않습니다. 정답의 근거: 프로세스 병목에는 프로세스 해결책입니다.
+- **B.** Payloads speed up all approvals / 페이로드는 모든 승인을 빠르게 한다
+  - [오답 · 함정: 기능 만능] 승인 대기열은 기술 기능으로 풀리지 않습니다. 정답의 근거: 프로세스 병목에는 프로세스 해결책입니다.
+- **C.** Use instancing instead of payloads / 페이로드 대신 인스턴싱 사용
+  - [오답 · 함정: 다른 기능] 어떤 USD 기능도 프로세스 병목을 풀지 않습니다.
+- **D.** It won't help; fix the process / 효과 없음, 절차를 정비 ✅
+  - [정답] 승인 대기열이 느린 문제는 레퍼런스를 페이로드로 바꾼다고 해결되지 않습니다. 병목이 사람/프로세스에 있으면 해결책도 프로세스입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 프로세스 병목에는 프로세스 해결책입니다.  
+  
+왜 그런가요?  
+승인 대기열이 느린 문제는 레퍼런스를 페이로드로 바꾼다고 해결되지 않습니다. 병목이 '사람/프로세스'에 있으면 해결책도 프로세스입니다.  
+  
+기억 팁: 결재 줄은 약으로 안 줄어든다.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 5단계 '병목이 사람이면 해결책도 프로세스'
+
+</details>
+
+### Q-D3-227 · 3.8 · Intermediate · 적용 · doc-verified
+
+Lighting and layout keep overwriting each other, causing rework every week. Which remedies does the lesson match?
+
+> 조명팀과 레이아웃팀이 서로 계속 덮어써서 매주 재작업이 생깁니다. 레슨이 연결한 해결책은 무엇입니까?
+
+- **A.** Ownership and layer rules / 소유권·레이어 분리·편집 대상 규칙 ✅
+  - [정답] 여러 팀이 서로의 작업을 덮어써서 재작업이 생기면 소유권 정의, 레이어 분리, 편집 대상 규칙으로 풉니다.
+- **B.** Payloads with LoadNone on open / 열 때 LoadNone과 페이로드
+  - [오답 · 함정: 로딩용] 로딩 병목의 해결책입니다. 정답의 근거: 덮어쓰기 = 소유권·레이어·편집 대상 규칙입니다.
+- **C.** PointInstancer for every light / 모든 조명에 PointInstancer
+  - [오답 · 함정: 복제용] 대량 복제의 해결책입니다. 정답의 근거: 덮어쓰기 = 소유권·레이어·편집 대상 규칙입니다.
+- **D.** A faster renderer on every PC / 모든 PC에 더 빠른 렌더러
+  - [오답 · 함정: 장비] 덮어쓰기 원인을 풀지 못합니다. 정답의 근거: 덮어쓰기 = 소유권·레이어·편집 대상 규칙입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 덮어쓰기 = 소유권·레이어·편집 대상 규칙입니다.  
+  
+왜 그런가요?  
+여러 팀이 서로의 작업을 덮어써서 재작업이 생기면 소유권 정의, 레이어 분리, 편집 대상 규칙으로 풉니다.  
+  
+기억 팁: 도마를 나누고 이름표를 붙인다.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 4단계 '덮어쓰기와 승인 지연 → 사람과 절차'
+
+</details>
+
+### Q-D3-228 · 3.8 · Intermediate · 분석 · doc-verified
+
+Instancing cut load time by 60% in a 10-prop test scene. The lead wants to declare victory for the 50,000-prop factory. What does the lesson advise?
+
+> 프롭 10개짜리 시험 씬에서 인스턴싱으로 로딩 시간이 60% 줄었습니다. 리드가 프롭 5만 개 공장에도 성공을 선언하려 합니다. 레슨의 조언은 무엇입니까?
+
+- **A.** Remove instancing to be safe / 안전하게 인스턴싱 제거
+  - [오답 · 함정: 과잉 반응] 측정 없이 되돌리는 것도 근거가 없습니다. 정답의 근거: 작은 씬 결과는 대표 씬에서 확인합니다.
+- **B.** Declare success; small tests generalize / 성공 선언, 작은 시험은 일반화됨
+  - [오답 · 함정: 일반화] 작은 씬 결과를 일반화하는 것은 흔한 실수입니다. 정답의 근거: 작은 씬 결과는 대표 씬에서 확인합니다.
+- **C.** Re-measure on a representative scene / 대표 씬에서 다시 측정 ✅
+  - [정답] 작은 테스트 씬에서의 개선이 실제 씬에서도 나타난다는 보장은 없으므로 실제 규모와 비슷한 대표 씬에서 다시 측정합니다.
+- **D.** Test on an even smaller scene / 더 작은 씬에서 시험
+  - [오답 · 함정: 역방향] 규모가 작을수록 대표성이 떨어집니다. 정답의 근거: 작은 씬 결과는 대표 씬에서 확인합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 작은 씬 결과는 대표 씬에서 확인합니다.  
+  
+왜 그런가요?  
+변경 후에는 대표성 있는 씬(실제 규모와 비슷한 씬)에서 다시 측정해 효과를 확인합니다. 작은 테스트 씬에서의 개선이 실제 씬에서도 나타난다는 보장은 없습니다.  
+  
+기억 팁: 실전 크기로 재검사.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 6단계 '대표 씬에서 다시 측정', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D3-229 · 3.8 · Intermediate · 적용 · doc-verified
+
+A reviewer only needs one robot cell out of a giant factory but must open the whole stage. Which combination targets this?
+
+> 리뷰어가 거대한 공장에서 로봇 셀 하나만 보면 되는데 전체 스테이지를 열어야 합니다. 이를 겨냥한 조합은 무엇입니까?
+
+- **A.** A new review approval chain / 새 리뷰 승인 체계
+  - [오답 · 함정: 프로세스] 로딩 범위 문제입니다. 정답의 근거: 필요한 부분만 = LoadNone + 선택 로드입니다.
+- **B.** Instancing every unique robot / 모든 고유 로봇을 인스턴싱
+  - [오답 · 함정: 엉뚱한 기능] 고유 물체는 인스턴싱 대상이 아닙니다. 정답의 근거: 필요한 부분만 = LoadNone + 선택 로드입니다.
+- **C.** LoadNone, then load that cell / LoadNone 후 셀만 로드 ✅
+  - [정답] 페이로드 + 로드 정책(LoadNone 후 필요한 부분만 로드), 스테이지 population mask로 필요한 부분만 엽니다.
+- **D.** A fix layer on the full stage / 전체 스테이지에 fix 레이어
+  - [오답 · 함정: 레이어] 로딩량을 줄이지 않습니다. 정답의 근거: 필요한 부분만 = LoadNone + 선택 로드입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 필요한 부분만 = LoadNone + 선택 로드입니다.  
+  
+왜 그런가요?  
+씬을 여는 데 오래 걸리고 메모리가 부족하면 페이로드 + 로드 정책(LoadNone 후 필요한 부분만 로드), 스테이지 population mask를 씁니다.  
+  
+기억 팁: 보는 방만 불 켜기.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 2단계 '열기가 느리고 메모리 부족 → 페이로드'
+
+</details>
+
+### Q-D3-230 · 3.8 · Intermediate · 분석 · doc-verified
+
+A team listed four complaints: slow opening, duplicated props eating memory, teams overwriting each other, and late approvals. How many different kinds of solution are needed?
+
+> 팀이 네 가지 불만을 냈습니다: 느린 열기, 중복 프롭의 메모리 소모, 팀 간 덮어쓰기, 늦은 승인. 서로 다른 해결책이 몇 종류 필요합니까?
+
+- **A.** Four, one matched to each / 네 가지, 병목마다 하나씩 ✅
+  - [정답] 병목마다 맞는 해결책이 다릅니다: 페이로드, 인스턴싱, 소유권 규칙, 프로세스 정비.
+- **B.** One: payloads fix all four / 하나, 페이로드로 모두 해결
+  - [오답 · 함정: 만능] 페이로드는 로딩 병목에만 맞습니다. 정답의 근거: 병목마다 해결책이 다릅니다.
+- **C.** Two: payloads and instancing / 둘, 페이로드와 인스턴싱
+  - [오답 · 함정: 기술만] 덮어쓰기와 승인은 기술 기능으로 풀리지 않습니다. 정답의 근거: 병목마다 해결책이 다릅니다.
+- **D.** None until hardware is upgraded / 장비 교체 전에는 없음
+  - [오답 · 함정: 장비] 원인별 해결책이 있습니다. 정답의 근거: 병목마다 해결책이 다릅니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 병목마다 해결책이 다릅니다.  
+  
+왜 그런가요?  
+병목마다 맞는 해결책이 다릅니다: 페이로드, 인스턴싱, 소유권 규칙, 프로세스 정비.  
+  
+기억 팁: 증상 넷, 처방 넷.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D3-231 · 3.8 · Intermediate · 적용 · doc-verified
+
+A forest scene needs two million identical pebbles. Which representation fits best?
+
+> 숲 씬에 똑같은 자갈 200만 개가 필요합니다. 어떤 표현이 가장 알맞습니까?
+
+- **A.** A PointInstancer / PointInstancer ✅
+  - [정답] 매우 많은 단순 복제는 PointInstancer가 알맞습니다. 대량의 복제를 배열 데이터로 표현합니다.
+- **B.** Two million payloads / 자갈 수만큼 페이로드 200만 개
+  - [오답 · 함정: 페이로드] 개별 페이로드는 대량 복제에 너무 무겁습니다. 정답의 근거: 초대량 단순 복제 = PointInstancer입니다.
+- **C.** One layer per pebble / 자갈마다 레이어 하나
+  - [오답 · 함정: 레이어] 레이어를 늘리면 오히려 무거워집니다. 정답의 근거: 초대량 단순 복제 = PointInstancer입니다.
+- **D.** Ownership rules only / 소유권 규칙만 정의
+  - [오답 · 함정: 덮어쓰기용] 복제 표현 문제를 풀지 못합니다. 정답의 근거: 초대량 단순 복제 = PointInstancer입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 초대량 단순 복제 = PointInstancer입니다.  
+  
+왜 그런가요?  
+같은 물체가 수천 개 반복되면 인스턴싱을 씁니다. 매우 많은 단순 복제는 PointInstancer가 알맞습니다.  
+  
+기억 팁: 점 배열로 뿌리기.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 3단계 '같은 물체 수천 개 → 인스턴싱'
+
+</details>
+
+### Q-D3-232 · 3.8 · Intermediate · 분석 · doc-verified
+
+A studio enabled payloads, instancing, and masks everywhere but never measured. Load times didn't improve. What went wrong?
+
+> 스튜디오가 측정 없이 페이로드·인스턴싱·마스크를 모두 켰는데 로딩 시간이 나아지지 않았습니다. 무엇이 잘못됐습니까?
+
+- **A.** Too few features were enabled / 켠 기능이 너무 적었다
+  - [오답 · 함정: 더 많이] 기능을 늘리는 것이 답이 아닙니다. 정답의 근거: 측정 → 처방 순서를 지킵니다.
+- **B.** Features came before measurement / 측정보다 기능을 먼저 적용 ✅
+  - [정답] 측정 없이 기능부터 적용하는 것은 흔한 실수입니다. 먼저 측정해서 병목이 어디인지 확인해야 합니다.
+- **C.** USD has no performance features / USD에는 성능 기능이 없다
+  - [오답 · 함정: 부정] 기능은 있지만 병목에 맞아야 합니다. 정답의 근거: 측정 → 처방 순서를 지킵니다.
+- **D.** Load time can never be improved / 로딩 시간은 절대 개선되지 않는다
+  - [오답 · 함정: 포기] 맞는 해결책이면 개선됩니다. 정답의 근거: 측정 → 처방 순서를 지킵니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 측정 → 처방 순서를 지킵니다.  
+  
+왜 그런가요?  
+먼저 측정해서 병목이 어디인지(로딩, 반복 메모리, 덮어쓰기, 사람·프로세스) 확인합니다. 'USD 기능을 쓰면 빨라진다'는 막연한 기대 대신, 먼저 병목을 측정하고 그에 맞는 기능을 고르는 것이 핵심입니다.  
+  
+기억 팁: 검사 없이 약부터 = 실패.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 1단계 '측정이 먼저', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D3-233 · 3.8 · Intermediate · 이해 · doc-verified
+
+In an exam option, 'the bottleneck is human review' appears. What does bottleneck mean here?
+
+> 시험 선택지에 'the bottleneck is human review'가 나옵니다. 여기서 bottleneck은 무슨 뜻입니까?
+
+- **A.** The fastest step in the pipeline / 파이프라인에서 가장 빠른 단계
+  - [오답 · 함정: 반대] 가장 느린 지점입니다. 정답의 근거: bottleneck = 가장 느린 지점입니다.
+- **B.** A broken bottle prim in the scene / 씬 안의 깨진 병 프림
+  - [오답 · 함정: 직역] 물체를 뜻하지 않습니다. 정답의 근거: bottleneck = 가장 느린 지점입니다.
+- **C.** The point slowing everything most / 전체를 가장 느리게 만드는 지점 ✅
+  - [정답] bottleneck은 병목, 즉 전체를 가장 느리게 만드는 지점입니다. 사람·프로세스가 병목이면 해결책도 프로세스입니다.
+- **D.** A file that failed to load / 로드에 실패한 파일 하나
+  - [오답 · 함정: 오해] 실패한 파일을 뜻하지 않습니다. 정답의 근거: bottleneck = 가장 느린 지점입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. bottleneck = 가장 느린 지점입니다.  
+  
+왜 그런가요?  
+bottleneck은 병목(가장 느리게 만드는 지점)입니다. 병목이 '사람/프로세스'에 있으면 해결책도 프로세스입니다.  
+  
+기억 팁: 병 목처럼 좁은 곳.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 5단계 '병목이 사람이면 해결책도 프로세스', 시험 영어
+
+</details>
+
+### Q-D3-234 · 3.8 · Advanced · 분석 · 심화 · code-verified
+
+A warehouse stage references one shelf asset 100 times as instanceable prims. What does this code print?
+
+> 창고 스테이지가 선반 에셋 하나를 instanceable 프림으로 100번 레퍼런스합니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+import tempfile, os
+from pxr import Usd, UsdGeom
+d = tempfile.mkdtemp()
+shelf = Usd.Stage.CreateNew(os.path.join(d, "shelf.usda"))
+shelf.SetDefaultPrim(UsdGeom.Xform.Define(shelf, "/Shelf").GetPrim())
+UsdGeom.Cube.Define(shelf, "/Shelf/Board"); shelf.Save()
+depot = Usd.Stage.CreateInMemory()
+for i in range(100):
+    rack = depot.DefinePrim(f"/Depot/Rack_{i:03d}")
+    rack.GetReferences().AddReference(os.path.join(d, "shelf.usda"))
+    rack.SetInstanceable(True)
+print(len(depot.GetPrototypes()), sum(1 for p in depot.Traverse() if p.IsInstance()))
+```
+
+- **A.** 1 100 ✅
+  - [정답] 같은 에셋을 instanceable로 100번 쓰면 프로토타입은 1개만 공유되고 인스턴스는 100개입니다.
+- **B.** 100 100
+  - [오답 · 함정: 복제 착각] 인스턴싱은 프로토타입을 공유합니다. 정답의 근거: 반복 물체는 프로토타입 하나를 공유합니다.
+- **C.** 1 1
+  - [오답 · 함정: 인스턴스 착각] 인스턴스 프림은 100개 그대로 있습니다. 정답의 근거: 반복 물체는 프로토타입 하나를 공유합니다.
+- **D.** 0 100
+  - [오답 · 함정: 프로토타입 없음] 인스턴스가 있으면 공유 프로토타입이 생깁니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 반복 물체는 프로토타입 하나를 공유합니다.  
+  
+왜 그런가요?  
+같은 물체(선반, 로봇, 부품)가 수천 개 반복되어 메모리·씬 그래프가 비대하면 인스턴싱(instanceable 레퍼런스)을 씁니다.  
+  
+기억 팁: 원본 하나, 도장 백 번.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 3단계 '같은 물체 수천 개 → 인스턴싱'
+
+</details>
+
+### Q-D3-235 · 3.8 · Advanced · 분석 · 심화 · code-verified
+
+A reviewer opens a cell with LoadNone and loads only Robot_1. What does this code print?
+
+> 리뷰어가 LoadNone으로 셀을 열고 Robot_1만 로드합니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+import tempfile, os
+from pxr import Usd, UsdGeom
+d = tempfile.mkdtemp()
+part = Usd.Stage.CreateNew(os.path.join(d, "arm.usda"))
+part.SetDefaultPrim(UsdGeom.Xform.Define(part, "/Arm").GetPrim()); UsdGeom.Cube.Define(part, "/Arm/Link"); part.Save()
+cell = Usd.Stage.CreateNew(os.path.join(d, "cell.usda"))
+for i in range(3):
+    cell.DefinePrim(f"/Cell/Robot_{i}").GetPayloads().AddPayload("./arm.usda")
+cell.Save()
+review = Usd.Stage.Open(os.path.join(d, "cell.usda"), Usd.Stage.LoadNone)
+review.Load("/Cell/Robot_1")
+print(review.GetPrimAtPath("/Cell/Robot_0").IsLoaded(), review.GetPrimAtPath("/Cell/Robot_1/Link").IsValid(), review.GetPrimAtPath("/Cell/Robot_0/Link").IsValid())
+```
+
+- **A.** False True True
+  - [오답 · 함정: 자식 착각] 언로드된 Robot_0의 자식은 구성되지 않습니다.
+- **B.** True True True
+  - [오답 · 함정: 전체 로드] LoadNone은 페이로드를 불러오지 않습니다. 정답의 근거: LoadNone 후 필요한 부분만 로드합니다.
+- **C.** False False False
+  - [오답 · 함정: 로드 무시] Load로 지정한 Robot_1은 내용이 생깁니다.
+- **D.** False True False ✅
+  - [정답] LoadNone으로 열면 페이로드가 모두 언로드되고, Load로 지정한 Robot_1의 내용만 생깁니다. Robot_0은 언로드 상태라 자식이 없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. LoadNone 후 필요한 부분만 로드합니다.  
+  
+왜 그런가요?  
+씬을 여는 데 오래 걸리고 메모리가 부족하면 페이로드 + 로드 정책(LoadNone 후 필요한 부분만 로드), 스테이지 population mask를 씁니다.  
+  
+기억 팁: 필요한 방만 불 켠다.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 2단계 '열기가 느리고 메모리 부족 → 페이로드'
+
+</details>
+
+### Q-D3-236 · 3.8 · Advanced · 분석 · 심화 · code-verified
+
+A layout artist opens a 300-bay warehouse with a population mask on one bay. What does this code print?
+
+> 레이아웃 아티스트가 300개 구역 창고를 한 구역만 담은 population mask로 엽니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+import tempfile, os
+from pxr import Usd
+d = tempfile.mkdtemp()
+site = Usd.Stage.CreateNew(os.path.join(d, "site.usda"))
+for i in range(300):
+    site.DefinePrim(f"/Site/Bay_{i:03d}")
+site.Save()
+focus = Usd.Stage.OpenMasked(os.path.join(d, "site.usda"), Usd.StagePopulationMask().Add("/Site/Bay_007"))
+print(focus.GetPrimAtPath("/Site/Bay_007").IsValid(), focus.GetPrimAtPath("/Site/Bay_008").IsValid())
+```
+
+- **A.** True True
+  - [오답 · 함정: 마스크 무시] 마스크 밖 경로는 스테이지에 구성되지 않습니다. 정답의 근거: population mask는 불러올 경로를 제한합니다.
+- **B.** True False ✅
+  - [정답] population mask는 스테이지에 불러올 경로를 제한하므로 마스크에 넣은 Bay_007만 구성되고 Bay_008은 없습니다.
+- **C.** False False
+  - [오답 · 함정: 전부 제외] 마스크에 넣은 경로는 구성됩니다. 정답의 근거: population mask는 불러올 경로를 제한합니다.
+- **D.** False True
+  - [오답 · 함정: 반대] 마스크가 지정한 구역만 남습니다. 정답의 근거: population mask는 불러올 경로를 제한합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. population mask는 불러올 경로를 제한합니다.  
+  
+왜 그런가요?  
+population mask는 스테이지에 불러올 경로를 제한하는 마스크입니다. 씬을 여는 데 오래 걸리고 메모리가 부족하면 스테이지 population mask를 씁니다.  
+  
+기억 팁: 보는 구역만 펼친다.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 2단계 '열기가 느리고 메모리 부족 → 페이로드', 시험 영어
+
+</details>
+
+### Q-D3-237 · 3.8 · Advanced · 분석 · doc-verified
+
+Measurements show: opening takes 4 minutes mostly loading unseen robots; memory is fine; approvals wait 3 days. Which plan matches the measured bottlenecks?
+
+> 측정 결과: 열기에 4분이 걸리며 대부분 보이지 않는 로봇 로딩, 메모리는 괜찮음, 승인은 3일 대기. 측정된 병목에 맞는 계획은 무엇입니까?
+
+- **A.** Payloads for approvals, too / 승인 문제도 페이로드로 해결
+  - [오답 · 함정: 기술 만능] 프로세스 병목은 프로세스로 풉니다. 정답의 근거: 측정된 병목마다 맞는 처방입니다.
+- **B.** Instancing everything; nothing else / 모두 인스턴싱, 그 밖엔 없음
+  - [오답 · 함정: 엉뚱한 처방] 반복 메모리는 측정상 문제가 아니며 승인 지연도 남습니다.
+- **C.** Payload+LoadNone; fix review process / 페이로드·로드 정책·절차 정비 ✅
+  - [정답] 로딩 병목에는 페이로드와 로드 정책을, 승인 지연에는 리뷰 절차 정비를 씁니다. 메모리는 문제가 없으므로 인스턴싱은 우선순위가 아닙니다.
+- **D.** Ownership rules for loading / 로딩 문제에 소유권 규칙 적용
+  - [오답 · 함정: 엉뚱한 처방] 소유권 규칙은 덮어쓰기 해결책입니다. 정답의 근거: 측정된 병목마다 맞는 처방입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 측정된 병목마다 맞는 처방입니다.  
+  
+왜 그런가요?  
+병목마다 맞는 해결책이 다릅니다: 페이로드, 인스턴싱, 소유권 규칙, 프로세스 정비. 승인 대기열이 느린 문제는 레퍼런스를 페이로드로 바꾼다고 해결되지 않습니다.  
+  
+기억 팁: 증상별 처방, 그리고 재검사.  
+  
+다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 5단계 '병목이 사람이면 해결책도 프로세스', 핵심 먼저: 3줄 요약
 
 </details>
 
