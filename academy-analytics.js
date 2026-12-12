@@ -70,11 +70,21 @@
   function consentStatus() {
     return !configured ? '통계 서비스 준비 중' : privacyBlocked ? '브라우저 개인정보 보호 설정으로 수집 차단됨' : choice()==='granted' ? '이용 통계 허용됨' : choice()==='denied' ? '이용 통계 허용 안 함' : '동의 여부 미선택 · 수집 안 함';
   }
+  function consentHelp() {
+    if (!configured) return '통계 서비스가 준비되면 선택할 수 있습니다.';
+    if (privacyBlocked) {
+      const signals = [navigator.globalPrivacyControl === true ? 'GPC' : '', navigator.doNotTrack === '1' ? 'DNT' : ''].filter(Boolean).join(' · ');
+      return '브라우저의 개인정보 보호 신호('+signals+')를 존중하여 수집하지 않습니다. 이 앱에서 차단을 해제할 수 없습니다. 원하시는 경우 브라우저의 개인정보 보호 설정을 변경한 후 앱을 다시 열어 확인하세요. 기존 동의 기록이 있으면 허용 안 함으로 철회할 수 있습니다.';
+    }
+    return '허용 또는 허용 안 함을 선택하여 언제든 변경할 수 있습니다.';
+  }
   function selectedChoice(value) { return configured && !privacyBlocked && choice()===value; }
   function denyDisabled() { return (!configured || privacyBlocked) && choice()!=='granted'; }
   function updateUI() {
     const status = document.getElementById('academyAnalyticsStatus');
     if (status) status.textContent = consentStatus();
+    const help = document.getElementById('academyAnalyticsHelp');
+    if (help) help.textContent = consentHelp();
     const allow = document.getElementById('academyAnalyticsAllow');
     if (allow) { allow.disabled = !configured || privacyBlocked; allow.setAttribute('aria-pressed', String(selectedChoice('granted'))); }
     const deny = document.getElementById('academyAnalyticsDeny');
@@ -102,7 +112,7 @@
     updateUI();
   }
   function settingsCard() {
-    return '<details class="settings-info-row"><summary id="academyAnalyticsTitle"><span>개인정보 및 이용 통계</span></summary><div class="settings-info-body"><p id="academyAnalyticsStatus" class="academy-analytics-status" role="status">'+consentStatus()+'</p><p>Google Analytics로 방문·설치 감지·이용 시간·학습 활동 및 문항별 정오답 여부를 선택적으로 수집합니다. 동의하지 않아도 학습할 수 있습니다.</p><div class="academy-analytics-choices"><button type="button" id="academyAnalyticsAllow" aria-pressed="'+selectedChoice('granted')+'" '+(!configured||privacyBlocked?'disabled':'')+' onclick="AcademyAnalytics.consent(\'granted\')">허용</button><button type="button" id="academyAnalyticsDeny" aria-pressed="'+selectedChoice('denied')+'" '+(denyDisabled()?'disabled':'')+' onclick="AcademyAnalytics.consent(\'denied\')">허용 안 함</button></div><p>설정에서 언제든 변경할 수 있습니다. 이메일, 노트, 검색어, 번역 원문, 선택한 답안은 직접 전송하지 않습니다. 브라우저 식별 쿠키가 사용될 수 있으며 이미 전송된 기록은 소급 삭제되지 않습니다.</p><button type="button" class="academy-preview-link" onclick="AcademyAnalytics.previewNotice()">동의 안내 미리보기 <span aria-hidden="true">›</span></button><p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a></p></div></details>';
+    return '<details class="settings-info-row"><summary id="academyAnalyticsTitle"><span>개인정보 및 이용 통계</span></summary><div class="settings-info-body"><p id="academyAnalyticsStatus" class="academy-analytics-status" role="status">'+consentStatus()+'</p><p id="academyAnalyticsHelp" class="muted">'+consentHelp()+'</p><p>Google Analytics로 방문·설치 감지·이용 시간·학습 활동 및 문항별 정오답 여부를 선택적으로 수집합니다. 동의하지 않아도 학습할 수 있습니다.</p><div class="academy-analytics-choices"><button type="button" id="academyAnalyticsAllow" aria-pressed="'+selectedChoice('granted')+'" '+(!configured||privacyBlocked?'disabled':'')+' onclick="AcademyAnalytics.consent(\'granted\')">허용</button><button type="button" id="academyAnalyticsDeny" aria-pressed="'+selectedChoice('denied')+'" '+(denyDisabled()?'disabled':'')+' onclick="AcademyAnalytics.consent(\'denied\')">허용 안 함</button></div><p>설정에서 언제든 변경할 수 있습니다. 이메일, 노트, 검색어, 번역 원문, 선택한 답안은 직접 전송하지 않습니다. 브라우저 식별 쿠키가 사용될 수 있으며 이미 전송된 기록은 소급 삭제되지 않습니다.</p><button type="button" class="academy-preview-link" onclick="AcademyAnalytics.previewNotice()">동의 안내 미리보기 <span aria-hidden="true">›</span></button><p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a></p></div></details>';
   }
   // First-visit bilingual notice. Analytics remains optional and the existing choice is preserved.
   const suppressedViews = new Set(['settings','bankSession','legacyQuestion','legacyMock']);
@@ -142,7 +152,7 @@
     dialog.lang = noticeLanguage;
     const isPreview = dialog.dataset.preview === 'true';
     const previewLabel = noticeLanguage === 'en' ? 'Preview only · Your consent settings will not change.' : '미리보기 전용 · 실제 동의 설정은 변경되지 않습니다.';
-    dialog.innerHTML = (isPreview ? '<p class="academy-consent-preview-label" role="status">'+previewLabel+'</p>' : '') + '<div class="academy-consent-head"><span class="academy-consent-brand">SSS ROBOTICS ACADEMY</span><div class="academy-consent-languages" role="group" aria-label="Language / 언어"><button type="button" data-notice-lang="en" lang="en" aria-pressed="'+(noticeLanguage==='en')+'">EN</button><button type="button" data-notice-lang="ko" lang="ko" aria-label="한국어" aria-pressed="'+(noticeLanguage==='ko')+'">KO</button></div></div><h2 id="academyAnalyticsNoticeTitle" tabindex="-1">'+t.title+'</h2><div class="academy-consent-copy"><p>'+t.intro+'</p><p>'+t.purpose+'</p><p>'+t.optional+'</p><details><summary>'+t.details+'</summary><p>'+t.data+'</p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">'+t.privacy+'</a></details></div><div class="academy-consent-actions"><button class="academy-consent-decline" type="button" data-analytics-choice="denied">'+t.decline+'</button><button class="academy-consent-accept" type="button" data-analytics-choice="granted">'+t.accept+'</button></div>';
+    dialog.innerHTML = (isPreview ? '<p class="academy-consent-preview-label" role="status">'+previewLabel+'</p>' : '') + '<div class="academy-consent-head"><span class="academy-consent-brand">SSS ROBOTICS ACADEMY</span><div class="academy-consent-languages" role="group" aria-label="Language / 언어"><button type="button" data-notice-lang="en" lang="en" aria-pressed="'+(noticeLanguage==='en')+'">EN</button><button type="button" data-notice-lang="ko" lang="ko" aria-label="한국어" aria-pressed="'+(noticeLanguage==='ko')+'">KR</button></div></div><h2 id="academyAnalyticsNoticeTitle" tabindex="-1">'+t.title+'</h2><div class="academy-consent-copy"><p>'+t.intro+'</p><p>'+t.purpose+'</p><p>'+t.optional+'</p><details><summary>'+t.details+'</summary><p>'+t.data+'</p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">'+t.privacy+'</a></details></div><div class="academy-consent-actions"><button class="academy-consent-decline" type="button" data-analytics-choice="denied">'+t.decline+'</button><button class="academy-consent-accept" type="button" data-analytics-choice="granted">'+t.accept+'</button></div>';
     dialog.querySelectorAll('[data-notice-lang]').forEach(button => button.addEventListener('click', () => {
       noticeLanguage = button.dataset.noticeLang === 'ko' ? 'ko' : 'en';
       renderNotice(dialog);
