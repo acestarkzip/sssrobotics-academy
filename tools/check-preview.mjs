@@ -172,7 +172,12 @@ const unknownContext=translatorHelpers.wordContext(unknown,lessonData,[]);
 assert.equal(unknownContext.direct,'');assert(translatorHelpers.wordContextMarkup(unknown,unknownContext,true).includes('직접 해설 아님'));
 const translatedExpr={...expr,translation:'검증용 번역'};
 assert.deepEqual(clean({...legacy,expressions:[translatedExpr]}).expressions,[translatedExpr]);
-assert.equal(clean({...legacy,expressions:[{...expr,translation:'x'.repeat(3000)}]}).expressions[0].translation.length,2000);
+assert.equal(clean({...legacy,expressions:[{...expr,translation:'x'.repeat(9000)}]}).expressions[0].translation.length,8000);
+for(const length of [299,300,301,500,501,2000,2001,2954,4000]){
+ const entry={...lessonExpr,text:'A'.repeat(length),source:'A'.repeat(length),translation:'가'.repeat(length)};
+ assert.deepEqual(clean({...legacy,expressions:[entry]}).expressions[0],entry);
+}
+assert.equal(langHelpers.cleanExpressions([{...lessonExpr,text:'A'.repeat(4001)}]).length,0);
 assert(!html.includes('translate.google.com'));assert(html.includes('onclick="installTranslationModel()"'));assert(html.includes('onclick="translateSelectedWord()"'));assert(html.includes('data-lesson-word onclick="showSelectedWord(true)"'));assert(html.includes('if(!x||x.timed||bankRun?.timed||!panel||!out)return'));assert(html.includes('function openSavedExpression(i)'));
 console.log('PASS: in-app translator capability, simulated download and translation, curriculum context, saved translation and exam isolation');
 
@@ -318,3 +323,21 @@ for(const [a,b] of [['function resourceLibrary()','async function openResourceQu
  const page=extract(a,b);assert(page.includes('onclick="routeBack()"'),a);assert(!page.includes('onclick="navigate(home)"'),a);assert(!page.includes('onclick="home()"'),a);
 }
 console.log('PASS: requested study tool order, previous screen controls and awaited home restoration');
+
+{
+// Exercise the real lesson selection handler with DOM-range stubs.
+const source=extract('function lessonWordSelection(','async function copyHighlightedSelection()');
+const test=new Function('document','window','app','highlightSource','closeWordPanel','placeSelectionToolbar','let highlightSelection=null,wordSelection=null;'+source+';return {trackHighlight,read:()=>({highlightSelection,wordSelection})}');
+for(const length of [12,300,301,500,501,2000,2001,2954,4000,4001]){
+ const quote='A'.repeat(length),node={nodeType:1,closest:()=>body},body={dataset:{highlightField:'summaryEn'},contains:x=>x===node},range={startContainer:node,endContainer:node,startOffset:0,toString:()=>quote};
+ const buttons=Array.from({length:3},()=>({hidden:true,addEventListener(){}})),mark={disabled:false,addEventListener(){}},note={hidden:true},toolbar={hidden:true,isConnected:true,querySelectorAll:key=>key==='[data-lesson-word]'?buttons:key==='[data-highlight-action]'?[mark]:[mark,...buttons],querySelector:()=>note};
+ const doc={getElementById:id=>id==='selectionToolbar'?toolbar:id==='highlightAdd'?mark:null,createRange:()=>({selectNodeContents(){},setEnd(){},toString:()=>''})};
+ const sel={rangeCount:1,isCollapsed:false,anchorNode:node,getRangeAt:()=>range};
+ const app={contains:()=>true};
+ const api=test(doc,{getSelection:()=>sel},app,()=>quote,()=>{},t=>{t.hidden=false});
+ api.trackHighlight({id:'L-D1-01'});doc.onselectionchange();
+ assert.equal(toolbar.hidden,false,length);assert(buttons.every(b=>b.hidden===(length>4000)),length);assert.equal(mark.disabled,length>2000);assert.equal(note.hidden,length<=4000);assert.equal(api.read().wordSelection?.text.length,length<=4000?length:undefined);
+ sel.isCollapsed=true;doc.onselectionchange();assert(toolbar.hidden);assert.equal(api.read().wordSelection,null);
+}
+console.log('PASS: long English selections, separate highlight limit, visible limit notice and selection cleanup');
+}
