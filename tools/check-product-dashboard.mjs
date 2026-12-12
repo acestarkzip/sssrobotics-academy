@@ -78,7 +78,7 @@ assert.ok(html.includes('JSON.stringify(l.examPhrasesKo||[])'));
 assert.ok(html.includes('5문항 이상 제출한 영역'));
 assert.ok(html.includes('누적 제출 기준이며 반복 응시도 포함됩니다'));
 assert.ok(html.includes('그림으로 보는 이용 가이드'));
-assert.ok(html.includes('아카데미 이용 안내</h2><button class="wide" onclick="productGuidePage()"'));
+assert.ok(html.includes('데이터 및 앱 정보</h2><button class="wide" onclick="productGuidePage()"'));
 const release=JSON.parse(readFileSync('release.json','utf8'));
 assert.match(release.build,/^beta-\d{4}\.\d{2}\.\d{2}\.\d+$/);
 assert.ok(html.includes("ACADEMY_BUILD='"+release.build+"'"));
@@ -123,3 +123,11 @@ const pageCount=new Function(html.slice(html.indexOf('function cramPageCount('),
 assert.equal(pageCount(0),1);assert.equal(pageCount(6),1);assert.equal(pageCount(7),2);assert.equal(pageCount(43),8);
 assert(html.includes('if(i===0)setupCramNavigator(reader)'));assert(html.includes('.flash-definition{min-height:0;overflow:visible;flex:none}'));
 console.log('PASS: study status, official headings, cram pagination and flashcard layout guards');
+
+const swipe=new Function(html.slice(html.indexOf('function flashSwipeDirection('),html.indexOf('function bindFlashGesture('))+';return flashSwipeDirection')();
+assert.equal(swipe(70,4),1);assert.equal(swipe(-70,4),-1);assert.equal(swipe(15,5),0);assert.equal(swipe(60,90),0);
+const help=new Function('esc','library',html.slice(html.indexOf('const questionHintByLesson='),html.indexOf('function bankScreen()'))+';return questionHelpMarkup')(String,[]);
+assert.equal(help({lessonIds:['L-D1-01'],explanationKo:'SECRET'},true),'');
+assert(!help({lessonIds:['L-D1-01'],explanationKo:'SECRET'},false).includes('SECRET'));
+assert(help({lessonIds:['L-D1-01'],explanationKo:'SECRET'},false,true).includes('SECRET'));
+console.log('PASS: gesture direction, practice-only hints and no premature explanation');
