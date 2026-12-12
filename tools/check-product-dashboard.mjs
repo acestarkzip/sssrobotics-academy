@@ -66,3 +66,9 @@ assert.equal(polish.wrong,1);
 assert.equal(ctx.productResultSummary({qs:[polishQ],answers:{}}).attemptAccuracy,null);
 assert.ok(html.includes("productSearchPage(){routeSub('search')"));
 assert.ok(html.includes("case 'search':await productSearchPage()"));
+
+vm.runInContext(html.slice(html.indexOf('function productGuideItems('),html.indexOf('function productGuidePage(')),ctx);
+assert.equal(ctx.productGuideItems().length,7);
+assert.ok(ctx.productGuideItems().every(x=>x[3].length===3));
+assert.ok(html.includes("case 'guide':productGuidePage()"));
+assert.ok(html.includes('onclick="productGuidePage()"'));
