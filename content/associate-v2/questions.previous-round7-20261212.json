@@ -1,0 +1,245 @@
+{
+  "schemaVersion": "1.1.0",
+  "questions": [
+    {
+      "id": "Q-D3-068",
+      "domainId": "D3",
+      "objectiveId": "3.7",
+      "lessonIds": [
+        "L-D3-07"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "An asset guideline forgets to specify the up axis, and a delivered layer does not author upAxis. Which axis will tools assume?",
+      "stemKo": "에셋 가이드라인에 업 축 규정이 빠져 있고, 납품된 레이어에도 upAxis가 작성되지 않았습니다. 툴은 어떤 축으로 가정합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Y, the fallback",
+          "textKo": "폴백 값 Y",
+          "correct": true,
+          "explanationKo": "[정답] upAxis를 작성하지 않으면 폴백은 Y입니다. Z-up 데이터라면 로봇이 누워 보일 수 있어 가이드라인에 명시해야 합니다."
+        },
+        {
+          "id": "B",
+          "text": "Z, as robotics uses Z-up",
+          "textKo": "로보틱스는 Z-up이라 Z",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 분야 = 기본값] 분야의 관행이 폴백을 바꾸지 않습니다. 작성하지 않으면 Y로 해석됩니다."
+        },
+        {
+          "id": "C",
+          "text": "X, the first axis",
+          "textKo": "첫 번째 축인 X",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 첫 축 = 기본값] X는 업 축 폴백이 아닙니다. 업 축 폴백은 Y입니다."
+        },
+        {
+          "id": "D",
+          "text": "Loading stops with an error",
+          "textKo": "로딩이 오류로 멈춘다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 미작성 = 오류] 작성하지 않아도 오류 없이 폴백으로 해석됩니다. 그래서 가이드라인과 자동 검사가 필요합니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 작성하지 않으면 Y가 폴백입니다.\n\n왜 그런가요?\n가이드라인의 단위와 축 항목은 metersPerUnit, upAxis를 명시합니다. 작성하지 않으면 각각 0.01, Y가 폴백이므로 의도와 다를 수 있습니다.\n\n기억 팁: 단위 0.01, 축 Y가 기본.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 · 복습 키워드: 계약 항목 1: 단위·축과 공개 구조",
+      "sourceIds": [
+        "R15",
+        "R17",
+        "R07"
+      ],
+      "tags": [
+        "practice-extra",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-03-004",
+      "domainId": "D1",
+      "objectiveId": "1.2",
+      "lessonIds": [
+        "L-D1-02"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A schema declares an attribute as 'uniform token axis'. What does 'uniform' tell you about this attribute?",
+      "stemKo": "스키마가 어트리뷰트를 'uniform token axis'로 선언합니다. 'uniform'은 이 어트리뷰트에 대해 무엇을 알려 줍니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Its value is the same on every prim that uses the schema",
+          "textKo": "스키마를 쓰는 모든 프림에서 값이 같다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: uniform = 모든 프림에 공통] 각 프림은 자기 값을 가질 수 있습니다. uniform은 프림 사이가 아니라 시간에 대한 성질입니다."
+        },
+        {
+          "id": "B",
+          "text": "It can only hold one of a fixed list of tokens",
+          "textKo": "정해진 토큰 목록 중 하나만 담을 수 있다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: uniform = 허용 값 목록] 허용 값 목록은 스키마의 다른 정보입니다. uniform은 값이 시간에 따라 변하는지에 관한 표시입니다."
+        },
+        {
+          "id": "C",
+          "text": "It is hidden from tools that do not know the schema",
+          "textKo": "스키마를 모르는 도구에서는 숨겨진다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: uniform = 숨김] uniform은 보이는지 여부와 관계가 없습니다. 스키마를 모르는 도구도 값 자체는 읽을 수 있습니다."
+        },
+        {
+          "id": "D",
+          "text": "Its value is not meant to change over time",
+          "textKo": "값이 시간에 따라 변하지 않는다는 뜻이다",
+          "correct": true,
+          "explanationKo": "[정답] uniform 변형성(variability)은 시간에 따라 변하지 않는 값을 뜻합니다. 그래서 애니메이션하지 않는 설정 값에 쓰입니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. uniform은 '시간에 따라 변하지 않는 값'을 나타내는 변형성 표시입니다.\n\n왜 그런가요?\n어트리뷰트는 기본적으로 타임 샘플로 시간에 따라 변할 수 있지만, uniform이 붙으면 시간에 따라 변하지 않는 값으로 선언됩니다. 축 방향 같은 설정 값이 대표적입니다.\n\n기억 팁: uniform = 시간 불변.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 · 복습 키워드: 어트리뷰트는 시간에 따라 변할 수 있다",
+      "sourceIds": [
+        "R03",
+        "R28"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M3",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-04-039",
+      "domainId": "D3",
+      "objectiveId": "3.7",
+      "lessonIds": [
+        "L-D3-07"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "If a layer does not author upAxis, which axis does UsdGeom use as the fallback?",
+      "stemKo": "레이어에 upAxis가 작성되지 않으면 UsdGeom은 어떤 축을 폴백으로 씁니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Y (Y-up)",
+          "textKo": "Y (Y-up)",
+          "correct": true,
+          "explanationKo": "[정답] upAxis를 작성하지 않으면 폴백은 Y입니다. Z-up 파이프라인이라면 반드시 파일에 명시해야 합니다."
+        },
+        {
+          "id": "B",
+          "text": "Z (Z-up)",
+          "textKo": "Z (Z-up)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 로보틱스는 Z가 기본] 많은 로보틱스 도구가 Z-up을 쓰지만 USD 폴백은 Y입니다."
+        },
+        {
+          "id": "C",
+          "text": "X (X-up)",
+          "textKo": "X (X-up)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 첫 번째 축] X는 upAxis 폴백이 아닙니다. upAxis에는 Y와 Z만 쓰며 폴백은 Y입니다."
+        },
+        {
+          "id": "D",
+          "text": "None; the stage refuses to open",
+          "textKo": "없다. 스테이지가 열리지 않는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 없으면 오류] 축이 없어도 열립니다. 폴백이 조용히 적용되는 것이 위험입니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. upAxis 폴백은 Y입니다.\n\n왜 그런가요?\n가이드라인은 단위와 축을 명시하도록 요구합니다. 작성하지 않으면 metersPerUnit은 0.01, upAxis는 Y가 폴백으로 쓰입니다.\n\n기억 팁: 안 적으면 Y-up, 센티미터.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 · 복습 키워드: 계약 항목 1: 단위·축과 공개 구조",
+      "sourceIds": [
+        "R15",
+        "R17"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M4",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-09-004",
+      "domainId": "D1",
+      "objectiveId": "1.2",
+      "lessonIds": [
+        "L-D1-02"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "What does 'uniform' variability on an attribute mean?",
+      "stemKo": "어트리뷰트에 지정된 'uniform' 변형성(variability)은 무엇을 뜻합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Its value does not change over time",
+          "textKo": "값이 시간에 따라 변하지 않는다",
+          "correct": true,
+          "explanationKo": "[정답] uniform 변형성이 지정된 어트리뷰트는 시간에 따라 변하지 않는 값을 뜻합니다."
+        },
+        {
+          "id": "B",
+          "text": "All prims in the stage share one value",
+          "textKo": "스테이지의 모든 프림이 같은 값을 공유한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: uniform = 공유] uniform은 시간에 대한 성질입니다. 프림 간 공유와 관계없습니다."
+        },
+        {
+          "id": "C",
+          "text": "It may store whole numbers but not decimals",
+          "textKo": "정수는 저장할 수 있지만 소수는 저장할 수 없다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 타입과 혼동] uniform은 값 타입이 아니라 시간에 따라 변할 수 있는지(변화성)를 뜻합니다."
+        },
+        {
+          "id": "D",
+          "text": "It points to another prim, as a relationship does",
+          "textKo": "릴레이션십처럼 다른 프림을 가리킨다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 릴레이션십과 혼동] uniform은 어트리뷰트의 변화성입니다. 다른 프림을 가리키는 것은 릴레이션십입니다."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. uniform 변형성은 시간에 따라 변하지 않는 값을 뜻합니다.\n\n왜 그런가요?\n어트리뷰트는 기본값과 시간별 값(time samples)을 가질 수 있어 애니메이션이 가능합니다. 'uniform' 변형성(variability)이 지정된 어트리뷰트는 시간에 따라 변하지 않는 값을 뜻합니다.\n\n기억 팁: uniform = 시간 불변.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 · 복습 키워드: 어트리뷰트는 시간에 따라 변할 수 있다",
+      "sourceIds": [
+        "R03",
+        "R28"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M9",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    }
+  ]
+}
