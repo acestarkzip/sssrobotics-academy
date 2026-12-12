@@ -472,3 +472,27 @@ test('Settings secondary information rows and blocked analytics controls', async
   await privacy.locator('summary').click();
   await expect(page.locator('#academyAnalyticsAllow')).not.toBeVisible();
 });
+
+test('Consent preview opens even without analytics eligibility and never changes stored consent', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.evaluate(() => window.toggleSettings());
+  const privacy = page.locator('.settings-info-group details').filter({ has: page.locator('#academyAnalyticsTitle') });
+  await privacy.locator('summary').click();
+  const before = await page.evaluate(() => localStorage.getItem('sss-academy-analytics-consent-v1'));
+  const preview = page.locator('#academyAnalyticsNotice');
+  await page.getByRole('button', { name: '동의 안내 미리보기' }).click();
+  await expect(preview).toBeVisible();
+  await expect(preview).toHaveAttribute('data-preview', 'true');
+  await expect(preview.locator('h2')).toHaveText('Before you start');
+  await preview.locator('[data-notice-lang="ko"]').click();
+  await expect(preview.locator('h2')).toHaveText('시작하기 전에');
+  await preview.locator('[data-analytics-choice="granted"]').click();
+  await expect(preview).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('sss-academy-analytics-consent-v1'))).toBe(before);
+  await page.getByRole('button', { name: '동의 안내 미리보기' }).click();
+  await expect(preview.locator('h2')).toHaveText('Before you start');
+  await preview.locator('[data-analytics-choice="denied"]').click();
+  await expect(preview).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('sss-academy-analytics-consent-v1'))).toBe(before);
+});
