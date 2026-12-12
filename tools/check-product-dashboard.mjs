@@ -14,3 +14,13 @@ assert.ok(html.includes('recentAccuracy(h)+productAccuracyChart(h)'));
 assert.ok(html.includes('savedBankCard()+productHomeActivity()'));
 assert.ok(html.includes('+productWorkspaceTiles()+'));
 console.log('PASS: actual-record weighted accuracy and product integrations');
+
+vm.runInContext(html.slice(html.indexOf('function productPeriodStats('),html.indexOf('function productPeriodPanel(')),ctx);
+const history=[{date:'2026-12-12',total:10,correct:8},{date:'2026-12-06',total:30,correct:12},{date:'2026-12-05',total:20,correct:20},{date:'2026-12-13',total:10,correct:10},{date:'2026-12-12',total:1,correct:2}];
+assert.equal(ctx.productPeriodStats(history,'2026-12-12',7).total,40);
+assert.equal(ctx.productPeriodStats(history,'2026-12-12',7).correct,20);
+assert.equal(ctx.productPeriodStats(history,'2026-12-12',30).total,60);
+assert.equal(ctx.productPeriodStats([],'2026-12-12',30).sessions,0);
+assert.ok(html.includes('+productPeriodPanel()+'));
+assert.ok(html.includes('+productNextStudy()'));
+console.log('PASS: period analytics and recommendation integration');
