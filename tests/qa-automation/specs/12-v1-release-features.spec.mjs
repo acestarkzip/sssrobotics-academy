@@ -207,8 +207,8 @@ test.describe('6차 업무 — v1.0.0 추가 개발 기능 정밀 검증 (22a252
     expect(courseAudit.invalid).toBe(null);
     expect(courseAudit.proto).toBe(null);
     expect(courseAudit.lessonsCount).toBe(30);
-    expect(courseAudit.practiceCount).toBe(200);
-    expect(courseAudit.mockPoolCount).toBe(310);
+    expect(courseAudit.practiceCount).toBe(Number(process.env.QA_EXPECTED_PRACTICE || 200));
+    expect(courseAudit.mockPoolCount).toBe(Number(process.env.QA_EXPECTED_TOTAL || 310));
     expect(courseAudit.diagramChecks.every(d => d.loaded)).toBe(true);
     expect(courseAudit.homeImgsOk).toBe(true);
   });

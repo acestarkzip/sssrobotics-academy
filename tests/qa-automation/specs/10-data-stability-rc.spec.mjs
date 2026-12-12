@@ -129,7 +129,7 @@ test.describe('TASK 04 — 데이터 안정성 및 무결성 정밀 검증', () 
     await expect(first).toBeChecked();
     const offlineState = await page.evaluate(() => ({ lessons: library.length, bank: bank.length, checks: (state.resourceChecks || []).length }));
     expect(offlineState.lessons).toBe(30);
-    expect(offlineState.bank).toBe(200);
+    expect(offlineState.bank).toBe(Number(process.env.QA_EXPECTED_PRACTICE || 200));
     expect(offlineState.checks).toBeGreaterThanOrEqual(1);
 
     await context.setOffline(false);

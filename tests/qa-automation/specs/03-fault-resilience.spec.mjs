@@ -90,7 +90,7 @@ test.describe('TASK 04 — 장애 대응 및 복원력 자동 검증', () => {
       return { lessons: library.length, bank: bank.length };
     });
     expect(offlineLoaded.lessons).toBe(30);
-    expect(offlineLoaded.bank).toBe(200);
+    expect(offlineLoaded.bank).toBe(Number(process.env.QA_EXPECTED_PRACTICE || 200));
 
     await context.setOffline(false);
     const onlineStatus = await page.evaluate(async () => (await fetch('release.json', { cache: 'no-store' })).status);

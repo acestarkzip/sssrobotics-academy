@@ -1,0 +1,240 @@
+{
+  "generatedAt": "2026-12-12T00:52:01.659Z",
+  "head": {
+    "ref": "origin/feature/content-850-app-integration-20261212",
+    "sha": "6453b51",
+    "fullSha": "6453b51ffa7bb9633fc5b07c3db54c3cabfa3337",
+    "release": {
+      "build": "beta-2026.12.12.2",
+      "version": "beta-v0.9.13-2026.12.12"
+    },
+    "swCache": "sss-academy-v31",
+    "swPrecacheKB": 4719.3
+  },
+  "ci": {
+    "passed": 11,
+    "total": 11,
+    "results": [
+      {
+        "script": "tools/check-account-sync.mjs",
+        "status": "passed",
+        "output": "PASS: mock OTP/API, isolated key, revision conflict, explicit restore, public key gate, guest preservation hooks and SQL security structure. Live auth/RLS not tested."
+      },
+      {
+        "script": "tools/check-content-expansion.mjs",
+        "status": "passed",
+        "output": "PASS: 850 questions, 10 forms, legacy M1/M2 revisions, saved M10 draft, invalid pack rejection"
+      },
+      {
+        "script": "tools/check-feedback-translation.mjs",
+        "status": "passed",
+        "output": "Exam submission regression checks passed"
+      },
+      {
+        "script": "tools/check-preview.mjs",
+        "status": "passed",
+        "output": "PASS: individual and full wrong-note deletion, save-failure rollback, historical score preservation, bounded retries and load error handling"
+      },
+      {
+        "script": "tools/check-product-activity.mjs",
+        "status": "passed",
+        "output": "PASS: activity and milestone integration"
+      },
+      {
+        "script": "tools/check-product-dashboard.mjs",
+        "status": "passed",
+        "output": "PASS: period analytics and recommendation integration"
+      },
+      {
+        "script": "tools/check-product-layout.mjs",
+        "status": "passed",
+        "output": "PASS: layout guard and toolbar placement"
+      },
+      {
+        "script": "tools/check-pwa.mjs",
+        "status": "passed",
+        "output": "PASS: installation prompt hidden in installed settings"
+      },
+      {
+        "script": "tools/check-question-code.mjs",
+        "status": "passed",
+        "output": "PASS: question code rendering, escaping and five screen integrations"
+      },
+      {
+        "script": "tools/check-release.mjs",
+        "status": "passed",
+        "output": "PASS: standard opaque raster icons and full academy name"
+      },
+      {
+        "script": "tools/check-resource-checklist.mjs",
+        "status": "passed",
+        "output": "PASS: resource entry-point document IDs"
+      }
+    ]
+  },
+  "counts": {
+    "existing85Passed": 85,
+    "existing85Total": 85,
+    "pr41New8Passed": 7,
+    "pr41New8Total": 8,
+    "grandPassed": 92,
+    "grandTotal": 93,
+    "failedTotal": 1,
+    "uniqueFailedIds": [
+      "PQ-08"
+    ]
+  },
+  "perf": {
+    "targetUrl": "http://127.0.0.1:58953/",
+    "measuredAt": "2026-12-12T00:52:01.658Z",
+    "lighthouseCI": {
+      "mobile": {
+        "preset": "mobile",
+        "assertPassed": true,
+        "assertSummary": [],
+        "scores": {
+          "performance": 99,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "fcp": "1.0 s",
+          "lcp": "2.1 s",
+          "tbt": "0 ms",
+          "cls": "0.05",
+          "speedIndex": "1.0 s",
+          "totalBytes": "Total size was 222 KiB"
+        }
+      },
+      "desktop": {
+        "preset": "desktop",
+        "assertPassed": true,
+        "assertSummary": [],
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "fcp": "0.3 s",
+          "lcp": "0.5 s",
+          "tbt": "0 ms",
+          "cls": "0.048",
+          "speedIndex": "0.3 s",
+          "totalBytes": "Total size was 222 KiB"
+        }
+      }
+    },
+    "runtime": {
+      "initialLoad": {
+        "dclMs": 32,
+        "loadMs": 43,
+        "fcpMs": 32
+      },
+      "transitionsMs": {
+        "home_to_road": 96,
+        "road_to_lesson": 262,
+        "lesson_to_bank": 93,
+        "bank_to_wrong": 41,
+        "wrong_to_report": 36,
+        "report_to_settings": 36
+      },
+      "networkAudit": {
+        "totalRequests": 37,
+        "failedRequests": [],
+        "duplicateRequests": []
+      },
+      "slow3gReloadMs": 46,
+      "offlineReloadMs": 26,
+      "offlineContent": {
+        "lessons": 30,
+        "bank": 300
+      }
+    }
+  },
+  "pr41NewResults": [
+    {
+      "id": "PQ-01",
+      "severity": "Critical",
+      "title": "[PQ-01][Critical] 850문항(연습 300 + 모의 550) 전량 로드, 중복 0건 및 코드 문항 렌더링",
+      "status": "passed",
+      "durationMs": 302,
+      "error": ""
+    },
+    {
+      "id": "PQ-02",
+      "severity": "Critical",
+      "title": "[PQ-02][Critical] 모의고사 1~10회(M1~M10) 전체 출제, 55문항·영역 배분 및 채점 검증",
+      "status": "passed",
+      "durationMs": 414,
+      "error": ""
+    },
+    {
+      "id": "PQ-03",
+      "severity": "High",
+      "title": "[PQ-03][High] 시간 만료 자동 제출, 미응답·검토 표시·제출 및 결과 화면 검증",
+      "status": "passed",
+      "durationMs": 330,
+      "error": ""
+    },
+    {
+      "id": "PQ-04",
+      "severity": "Critical",
+      "title": "[PQ-04][Critical] 기존 M1/M2 미제출 드래프트 호환성 + 신규 M10 저장·새로고침·완전 재실행 복원",
+      "status": "passed",
+      "durationMs": 686,
+      "error": ""
+    },
+    {
+      "id": "PQ-05",
+      "severity": "High",
+      "title": "[PQ-05][High] 시험 메뉴 1~10회 전체 UI 노출, 라벨 가독성 및 모바일·PC 증빙 캡처",
+      "status": "passed",
+      "durationMs": 444,
+      "error": ""
+    },
+    {
+      "id": "PQ-06",
+      "severity": "High",
+      "title": "[PQ-06][High] 신규 QM-10 문항 영어 단어장 저장·북마크·오답 등록/삭제·백업 복원",
+      "status": "passed",
+      "durationMs": 304,
+      "error": ""
+    },
+    {
+      "id": "PQ-07",
+      "severity": "Medium",
+      "title": "[PQ-07][Medium] 850문항 로드 후 100회 반복 화면 전환 메모리 안정성 측정",
+      "status": "passed",
+      "durationMs": 289,
+      "error": ""
+    },
+    {
+      "id": "PQ-08",
+      "severity": "Medium",
+      "title": "[PQ-08][Medium] UX 문구 정합성 감사: 850문항·10회 확장 후 구형 문구(\"전용 2회\") 및 버전 갱신 점검",
+      "status": "failed",
+      "durationMs": 409,
+      "error": "Error: PQ-UX-001: 홈 화면 학습 도구에 구형 문구(\"전용 2회\")가 남아 있습니다 (실제는 전용 10회)."
+    }
+  ],
+  "failedCases": [
+    {
+      "id": "PQ-08",
+      "severity": "Medium",
+      "project": "desktop-chromium",
+      "title": "[PQ-08][Medium] UX 문구 정합성 감사: 850문항·10회 확장 후 구형 문구(\"전용 2회\") 및 버전 갱신 점검",
+      "error": "Error: PQ-UX-001: 홈 화면 학습 도구에 구형 문구(\"전용 2회\")가 남아 있습니다 (실제는 전용 10회).",
+      "screenshots": [
+        "qa/pr41-evidence/pr41-pq-08-desktop-chromium-1.png"
+      ]
+    }
+  ],
+  "screenshots": [
+    "qa/pr41-evidence/screens/pq-exam-menu-10forms-1280.png",
+    "qa/pr41-evidence/screens/pq-exam-menu-10forms-390.png",
+    "qa/pr41-evidence/screens/pq-m10-active-390.png"
+  ]
+}
