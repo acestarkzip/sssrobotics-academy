@@ -12,22 +12,32 @@ permissions:
 
 jobs:
   e2e:
+    name: E2E (${{ matrix.browser }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit, firefox]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install Playwright test runner
+          cache: npm
+          cache-dependency-path: tests/e2e/package-lock.json
+      - name: Install locked Playwright dependencies
         working-directory: tests/e2e
-        run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
-      - name: Run Playwright E2E regression suite
+        run: npm ci --no-audit --no-fund
+      - name: Install ${{ matrix.browser }} browser
         working-directory: tests/e2e
-        run: npx playwright test
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Run Playwright E2E suite (${{ matrix.browser }})
+        working-directory: tests/e2e
+        run: npx playwright test --project=${{ matrix.browser }}
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: playwright-e2e-report
+          name: playwright-e2e-report-${{ matrix.browser }}
           path: tests/e2e/playwright-report/
           retention-days: 7

@@ -81,14 +81,25 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     expect(errors).toEqual([]);
   });
 
-  test('TC-03: 레슨 학습, 도식 확인, 학습 노트, 완료 처리 및 새로고침 보존', async ({ page }) => {
+  test('TC-03: 전체 30개 레슨 렌더링, 도식 확인, 학습 노트, 완료 처리 및 새로고침 보존', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto('/');
     await page.locator('nav button[data-tab="road"]').click();
-    await page.locator('#lessonList button.lesson-action').first().click();
-    await expect(page.locator('.concept-figure')).toBeVisible();
+    await expect(page.locator('#lessonList button.lesson-action')).toHaveCount(30);
 
-    // Expand original SVG diagram and verify it loads cleanly
+    // Verify all 30 lessons render title & concept diagram cleanly
+    const all30Ok = await page.evaluate(() => {
+      for (let i = 0; i < 30; i++) {
+        window.libraryLesson(i);
+        if (!document.querySelector('#app h1')?.innerText?.trim()) return `missing-h1-${i}`;
+        if (!document.querySelector('.concept-figure')) return `missing-diagram-${i}`;
+      }
+      window.libraryLesson(0);
+      return 'ok';
+    });
+    expect(all30Ok).toBe('ok');
+
+    // Expand original SVG diagram on Lesson 1 and verify it loads cleanly
     await page.locator('.concept-original summary').first().click();
     await expect.poll(async () => {
       return await page.evaluate(() => {
@@ -111,13 +122,13 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     await expect(page.locator('.lesson-state.complete').first()).toBeVisible();
     await expect(page.locator('#lessonNote')).toHaveValue('Stage는 여러 Layer를 합성한 결과다.');
 
-    // Check progress on Lessons list (1/30 -> 3%)
+    // Check progress on Lessons list (1/30)
     await page.locator('nav button[data-tab="road"]').click();
     await expect(page.locator('.learning-progress')).toContainText('읽기 완료 1개');
     expect(errors).toEqual([]);
   });
 
-  test('TC-04: 연습문제 풀이, 즉시 해설, 언어 전환 및 관련 레슨 복습', async ({ page }) => {
+  test('TC-04: 연습문제 풀이, 즉시 해설, 언어 전환, 번역 패널 및 관련 레슨 복습', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto('/');
     await page.locator('nav button[data-tab="bankMenu"]').click();
@@ -147,6 +158,37 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     const yAfterLang = await page.evaluate(() => window.scrollY);
     expect(Math.abs(yAfterLang - 260)).toBeLessThan(100);
 
+    // Verify serverTranslate() consent, single-chunk & multi-chunk (>500 chars) handling without hitting external network
+    const transAudit = await page.evaluate(async () => {
+      localStorage.setItem('sss-academy-server-translation-consent', 'yes');
+      const origFetch = window.fetch.bind(window);
+      const chunks = [];
+      window.fetch = async (input, init) => {
+        const u = String(input);
+        if (u.includes('sss-academy-translate.acestark-zip.workers.dev/translate')) {
+          const body = JSON.parse(init.body);
+          chunks.push(body.text);
+          return new Response(JSON.stringify({ ok: true, translation: `번역(${chunks.length}): ${body.text.slice(0, 12)}` }), {
+            status: 200,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        }
+        return origFetch(input, init);
+      };
+      try {
+        const shortOut = await window.serverTranslate('Composed stage');
+        const longText = 'OpenUSD composes opinions from layers into a stage. '.repeat(14).trim();
+        const longOut = await window.serverTranslate(longText);
+        return { shortOut, chunkCount: chunks.length, maxChunkLen: Math.max(...chunks.map((c) => c.length)), longOut };
+      } finally {
+        window.fetch = origFetch;
+      }
+    });
+    expect(transAudit.shortOut).toContain('번역(1)');
+    expect(transAudit.chunkCount).toBeGreaterThanOrEqual(3);
+    expect(transAudit.maxChunkLen).toBeLessThanOrEqual(500);
+    expect(transAudit.longOut.split('\n\n').length).toBeGreaterThanOrEqual(2);
+
     // Related lesson review -> Back returns to quiz
     await page.locator('button.related-lesson').first().click();
     await expect(page.locator('#app h1')).toHaveText('관련 레슨 복습');
@@ -156,7 +198,7 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     expect(errors).toEqual([]);
   });
 
-  test('TC-05: 실전 모의고사, 고정 바 간격/충돌 검증, 제출 및 결과 확인', async ({ page }) => {
+  test('TC-05: 실전 모의고사, 통합 집중 푸터 검증, 조기 제출 및 결과 확인', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto('/');
     await page.locator('nav button[data-tab="bankMenu"]').click();
@@ -167,39 +209,42 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     await expect(page.locator('.language-segment')).toHaveCount(0);
     await expect(page.locator('.translation')).toHaveCount(0);
 
-    // Check mobile .quiz-actionbar sits flush above <nav> with ZERO gap bleed
-    const barGap = await page.evaluate(() => {
-      const nav = document.querySelector('nav').getBoundingClientRect();
+    // Focused quiz footer: single bar flush at viewport bottom, global nav & scrollToTop hidden
+    const footerAudit = await page.evaluate(() => {
       const bar = document.querySelector('.quiz-actionbar').getBoundingClientRect();
-      return Math.round(nav.top - bar.bottom);
+      const navDisplay = getComputedStyle(document.querySelector('nav')).display;
+      const topDisplay = getComputedStyle(document.querySelector('#scrollToTop')).display;
+      const footerDisplay = getComputedStyle(document.querySelector('.footer-note')).display;
+      return {
+        barCount: document.querySelectorAll('.quiz-actionbar').length,
+        gapToBottom: Math.round(window.innerHeight - bar.bottom),
+        navDisplay,
+        topDisplay,
+        footerDisplay,
+      };
     });
-    expect(Math.abs(barGap)).toBeLessThanOrEqual(2);
+    expect(footerAudit.barCount).toBe(1);
+    expect(Math.abs(footerAudit.gapToBottom)).toBeLessThanOrEqual(2);
+    expect(footerAudit.navDisplay).toBe('none');
+    expect(footerAudit.topDisplay).toBe('none');
+    expect(footerAudit.footerDisplay).toBe('none');
 
-    // Open navigator, scroll down to trigger #scrollToTop, verify NO collision with .quiz-actionbar
-    await page.locator('.question-navigator summary').click();
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await page.waitForTimeout(250);
-    const collisionCheck = await page.evaluate(() => {
-      const bar = document.querySelector('.quiz-actionbar').getBoundingClientRect();
-      const topBtn = document.querySelector('#scrollToTop');
-      const topR = topBtn.getBoundingClientRect();
-      const hidden = topBtn.hidden || getComputedStyle(topBtn).display === 'none';
-      const overlap =
-        !hidden &&
-        Math.min(topR.bottom, bar.bottom) - Math.max(topR.top, bar.top) > 2 &&
-        Math.min(topR.right, bar.right) - Math.max(topR.left, bar.left) > 2;
-      const help = document.querySelector('.quiz-instructions').getBoundingClientRect();
-      return { hidden, overlap, topBottom: Math.round(topR.bottom), barTop: Math.round(bar.top), helpBottom: Math.round(help.bottom) };
-    });
-    expect(collisionCheck.overlap).toBe(false);
-    expect(collisionCheck.helpBottom).toBeLessThanOrEqual(collisionCheck.barTop + 2);
-
-    // Answer Q1, flag it, submit mock exam
-    await page.evaluate(() => window.scrollTo(0, 0));
+    // Answer Q1, flag it, open navigator, verify bottom controls clear .quiz-actionbar, then submit
     await page.locator('.answer-pick').first().click();
     await page.locator('button.bookmarkcompact', { hasText: /검토/ }).click();
+    await page.locator('.question-navigator summary').click();
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForTimeout(200);
+
+    const clearance = await page.evaluate(() => {
+      const bar = document.querySelector('.quiz-actionbar').getBoundingClientRect();
+      const help = document.querySelector('.quiz-instructions').getBoundingClientRect();
+      return { helpBottom: Math.round(help.bottom), barTop: Math.round(bar.top) };
+    });
+    expect(clearance.helpBottom).toBeLessThanOrEqual(clearance.barTop + 2);
+
     page.once('dialog', (d) => d.accept());
-    await page.locator('#app button', { hasText: /제출 \(/ }).click();
+    await page.locator('.question-navigator button', { hasText: /제출 \(/ }).click();
 
     await expect(page.locator('#app h1')).toHaveText('학습 결과');
     await expect(page.locator('.result-ring strong')).toContainText('%');
@@ -216,7 +261,8 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     await page.locator('button.bookmarkcompact', { hasText: /저장/ }).click();
     await expect(page.locator('button.bookmarkcompact', { hasText: /저장됨/ })).toBeVisible();
 
-    // Verify on Bookmarks page and delete individually
+    // Leave quiz -> go Home -> Bookmarks page -> delete individually
+    await page.locator('.backline button').first().click();
     await page.locator('nav button[data-tab="home"]').click();
     await page.locator('#app button', { hasText: /북마크/ }).first().click();
     await expect(page.locator('#app h1')).toHaveText('저장한 문제');
@@ -270,7 +316,7 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     expect(errors).toEqual([]);
   });
 
-  test('TC-08: 설정 변경(테마·언어·글자크기·시험일정) 및 관리자 피드백 입력 검증', async ({ page }) => {
+  test('TC-08: 설정 변경(테마·언어·글자크기·시험일정) 새로고침 유지 및 피드백 입력 검증', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto('/');
     await page.locator('.settings-trigger').click();
@@ -293,7 +339,7 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     await page.locator('#adminFeedbackForm button', { hasText: '내용 복사' }).click();
     await expect(page.locator('#feedbackStatus')).toContainText('먼저 내용을 입력');
 
-    // Reload and verify all settings persisted
+    // Reload directly on Settings and verify theme & reading size persist
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     await expect(page.locator('html')).toHaveAttribute('data-reading-size', 'large');
@@ -319,7 +365,8 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     await expect(reopened.locator('.quiz-position')).toHaveText('문항 2 / 10');
     await reopened.close();
 
-    // Verify existing/legacy user data preservation across reload (on home, no active quiz overwriting on pagehide)
+    // Leave quiz -> verify existing/legacy user data preservation across reload
+    await page.locator('.backline button').first().click();
     await page.locator('nav button[data-tab="home"]').click();
     await expect(page.locator('.focus-hero')).toBeVisible();
     await page.evaluate(() => {
@@ -357,10 +404,12 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     expect(errors).toEqual([]);
   });
 
-  test('TC-10: 반응형(모바일·태블릿·데스크톱) 오버플로우 없음 및 PWA/오프라인 복구', async ({ browser }) => {
+  test('TC-10: 모바일(320·360·390·430)·태블릿(768)·데스크톱(1280) 반응형 및 PWA/오프라인 복구', async ({ browser }) => {
     for (const vp of [
+      { width: 320, height: 568 },
       { width: 360, height: 800 },
       { width: 390, height: 844 },
+      { width: 430, height: 932 },
       { width: 768, height: 1024 },
       { width: 1280, height: 800 },
     ]) {
@@ -368,12 +417,19 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
       const page = await ctx.newPage();
       await page.goto('/');
       await expect(page.locator('.focus-hero')).toBeVisible();
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-      expect(overflow).toBe(false);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)).toBe(false);
+
+      await page.locator('nav button[data-tab="road"]').click();
+      await expect(page.locator('#app h1')).toHaveText('전체 레슨');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)).toBe(false);
+
+      await page.locator('.settings-trigger').click();
+      await expect(page.locator('#app h1')).toHaveText('설정');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)).toBe(false);
       await ctx.close();
     }
 
-    // Service Worker & Offline reload verification
+    // Service Worker, offline reload & online recovery verification
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const page = await ctx.newPage();
     await page.goto('/');
@@ -389,6 +445,8 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     await page.reload({ waitUntil: 'domcontentloaded' });
     await expect(page.locator('.focus-hero')).toBeVisible();
     await ctx.setOffline(false);
+    await page.evaluate(() => window.dispatchEvent(new Event('online')));
+    await page.waitForTimeout(200);
     await ctx.close();
   });
 });
