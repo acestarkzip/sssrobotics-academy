@@ -37,18 +37,18 @@
         },
         {
           "term": "Stage",
-          "ko": "스테이지",
-          "definitionKo": "여러 레이어를 합쳐 만든 최종 장면. 뷰어와 시뮬레이터에 보이는 것은 항상 스테이지다."
+          "ko": "스테이지(합성된 장면)",
+          "definitionKo": "레이어들의 오피니언을 합성하여 프림과 프로퍼티에 접근하게 하는 장면 객체. 로드 상태와 배리언트 선택 등이 결과에 영향을 준다."
         },
         {
           "term": "Opinion",
-          "ko": "오피니언(의견)",
-          "definitionKo": "레이어에 적힌 값이나 설정 하나. 같은 값에 여러 오피니언이 있으면 가장 강한 것이 최종 값이 된다."
+          "ko": "오피니언(작성된 값·설정)",
+          "definitionKo": "레이어에 작성한 값, 메타데이터 또는 구성 정보. 컴포지션과 값 해소 규칙에 따라 결과에 기여한다."
         },
         {
           "term": "Prim",
-          "ko": "프림",
-          "definitionKo": "장면 속 물체 하나. /World/Robot처럼 경로로 찾으며, 데이터는 프로퍼티에 담는다."
+          "ko": "프림(장면 구성 요소)",
+          "definitionKo": "장면 그래프의 기본 노드. 물체뿐 아니라 그룹, 재질, 조명, 추상 클래스 등도 프림으로 표현하며 경로로 식별한다."
         },
         {
           "term": "Property",
@@ -58,7 +58,7 @@
         {
           "term": "Root layer / Session layer",
           "ko": "루트 레이어 / 세션 레이어",
-          "definitionKo": "루트 레이어는 스테이지를 열 때 시작한 파일. 세션 레이어는 그보다 강하고 기본적으로 저장되지 않는 임시 레이어."
+          "definitionKo": "루트 레이어는 스테이지 구성의 진입점. 세션 레이어는 그보다 강한 임시 오피니언을 담으며 일반 Stage.Save()로는 저장되지 않는다."
         }
       ],
       "codeExamples": [
@@ -183,18 +183,18 @@
         },
         {
           "term": "Relationship",
-          "ko": "릴레이션십",
-          "definitionKo": "다른 프림/프로퍼티 경로를 가리키는 프로퍼티. 시간에 따라 변하지 않음."
+          "ko": "릴레이션십(대상 연결)",
+          "definitionKo": "프림 또는 프로퍼티 경로를 타깃으로 연결하는 프로퍼티. 타깃 목록에는 타임 샘플을 작성하지 않는다."
         },
         {
           "term": "Target path",
-          "ko": "타깃 경로",
-          "definitionKo": "릴레이션십이 가리키는 대상 경로. 컴포지션 시 리맵됨."
+          "ko": "타깃 경로(연결 대상 주소)",
+          "definitionKo": "릴레이션십이 가리키는 프림·프로퍼티 경로. 컴포지션 네임스페이스에 따라 리매핑될 수 있다."
         },
         {
           "term": "Variability (uniform/varying)",
-          "ko": "변형성",
-          "definitionKo": "uniform은 시간에 따라 변하지 않는 어트리뷰트임을 선언."
+          "ko": "시간 변화 가능성(균일/가변)",
+          "definitionKo": "uniform은 값이 시간에 따라 변하지 않을 것으로 기대한다는 선언이며 varying은 시간 변화가 가능함을 뜻한다. USD가 uniform의 타임 샘플 작성을 항상 금지하는 것은 아니다."
         }
       ],
       "codeExamples": [
@@ -312,8 +312,8 @@
         },
         {
           "term": "USDC (Crate)",
-          "ko": "바이너리 USD",
-          "definitionKo": "압축적이고 빠른 바이너리 인코딩."
+          "ko": "바이너리 USD(크레이트)",
+          "definitionKo": "효율적인 저장과 읽기를 위한 USD 바이너리 인코딩. 파일 인코딩 자체는 컴포지션 강도를 바꾸지 않는다."
         },
         {
           "term": "USDZ",
@@ -560,8 +560,8 @@
         },
         {
           "term": "API schema",
-          "ko": "API 스키마",
-          "definitionKo": "타입을 바꾸지 않고 프로퍼티/동작을 추가하는 스키마."
+          "ko": "API 스키마(기능 정의 추가)",
+          "definitionKo": "프림의 타입을 바꾸지 않고 관련 프로퍼티와 의미를 제공하는 스키마. 실제 동작 실행은 이를 지원하는 애플리케이션의 역할이다."
         },
         {
           "term": "apiSchemas",
@@ -570,8 +570,8 @@
         },
         {
           "term": "Fallback value",
-          "ko": "폴백 값",
-          "definitionKo": "값이 작성되지 않았을 때 스키마가 제공하는 기본값."
+          "ko": "폴백 값(스키마 제공 기본값)",
+          "definitionKo": "더 우선하는 작성 값이 없을 때 스키마 정의에서 얻는 값. 레이어에 작성한 Default 값과 구분한다."
         }
       ],
       "codeExamples": [
@@ -692,8 +692,8 @@
       "keyTerms": [
         {
           "term": "Default value",
-          "ko": "기본값",
-          "definitionKo": "시간과 무관한 값. Default 타임코드로 질의."
+          "ko": "기본값(시간 비의존 작성 값)",
+          "definitionKo": "숫자 시간과 별개인 Default 시간에 작성한 값. 강한 기본값은 약한 타임 샘플을 가릴 수 있다."
         },
         {
           "term": "Time sample",
@@ -707,8 +707,8 @@
         },
         {
           "term": "Interpolation (Linear/Held)",
-          "ko": "보간",
-          "definitionKo": "샘플 사이 값을 계산하는 방식."
+          "ko": "보간(선형/유지)",
+          "definitionKo": "Linear는 지원 타입에서 샘플 사이 값을 계산하고 Held는 앞 샘플의 값을 유지한다."
         }
       ],
       "codeExamples": [
@@ -836,8 +836,8 @@
         },
         {
           "term": "kind",
-          "ko": "카인드",
-          "definitionKo": "모델 계층 분류 (component, assembly, group, subcomponent)."
+          "ko": "모델 종류(kind)",
+          "definitionKo": "component, assembly, group 등 모델 계층의 의미를 표시하는 메타데이터. 프림 타입(typeName)과 다르다."
         },
         {
           "term": "customData",
@@ -971,18 +971,18 @@
         },
         {
           "term": "Reference",
-          "ko": "레퍼런스",
-          "definitionKo": "다른 레이어의 프림을 대상 프림 아래로 합성."
+          "ko": "레퍼런스(참조 합성)",
+          "definitionKo": "원본 프림의 오피니언과 하위 구조를 지정된 대상 프림 위치에 합성하는 아크. 외부 또는 내부 참조가 가능하다."
         },
         {
           "term": "Payload",
-          "ko": "페이로드",
-          "definitionKo": "로드 제어가 가능한 레퍼런스."
+          "ko": "페이로드(선택적 로드 참조)",
+          "definitionKo": "참조와 유사하지만 로드·언로드를 제어할 수 있는 컴포지션 아크. 대형 장면의 상세 데이터 관리에 사용한다."
         },
         {
           "term": "Non-destructive editing",
-          "ko": "비파괴 편집",
-          "definitionKo": "원본을 수정하지 않고 더 강한 오피니언으로 결과를 바꾸는 방식."
+          "ko": "비파괴 편집(원본 보존 편집)",
+          "definitionKo": "원본을 직접 수정하지 않고 별도 레이어에 필요한 오피니언을 작성해 합성 결과를 바꾼다."
         }
       ],
       "codeExamples": [
@@ -1106,8 +1106,8 @@
         },
         {
           "term": "Class prim",
-          "ko": "클래스 프림",
-          "definitionKo": "class 지정자로 정의된, 직접 렌더되지 않는 공유 오피니언용 프림."
+          "ko": "클래스 프림(공유 정의)",
+          "definitionKo": "class 지정자로 정의한 추상 프림. 상속 등을 통해 여러 프림에 공유 오피니언을 제공할 수 있다."
         }
       ],
       "codeExamples": [
@@ -1363,8 +1363,8 @@
         },
         {
           "term": "Local opinion",
-          "ko": "로컬 오피니언",
-          "definitionKo": "지금 보고 있는 레이어 스택에 직접 적은 오피니언. 아크로 가져온 어떤 값보다 강하다."
+          "ko": "로컬 오피니언(직접 작성 의견)",
+          "definitionKo": "현재 컴포지션 노드의 레이어 스택에 직접 작성한 오피니언. 같은 노드의 아크 강도 비교에서는 Local이 우선한다."
         },
         {
           "term": "Property stack",
@@ -1501,13 +1501,13 @@
         },
         {
           "term": "Resolve info",
-          "ko": "해석 정보",
-          "definitionKo": "어트리뷰트 값이 기본값/타임 샘플/폴백 중 어디서 왔는지 알려주는 정보."
+          "ko": "값 해소 정보",
+          "definitionKo": "어트리뷰트 값의 해소 출처를 나타내는 정보. 기본값, 타임 샘플, 폴백 등의 출처를 구분하는 데 사용한다."
         },
         {
           "term": "active",
-          "ko": "활성 메타데이터",
-          "definitionKo": "false이면 프림과 하위 계층이 합성 결과에서 비활성화됨."
+          "ko": "활성 여부(active)",
+          "definitionKo": "false이면 해당 프림은 비활성 상태이며 하위 프림이 합성되지 않는다. 단순히 화면에서 숨기는 visibility와 다르다."
         }
       ],
       "codeExamples": [
@@ -1626,8 +1626,8 @@
         },
         {
           "term": "Sparse override",
-          "ko": "희소 오버라이드",
-          "definitionKo": "필요한 값만 덮어쓰는 최소한의 오피니언."
+          "ko": "최소 오버라이드(필요한 값만 덮어쓰기)",
+          "definitionKo": "전체 에셋을 복제하지 않고 변경할 프로퍼티 등 필요한 오피니언만 작성한다."
         },
         {
           "term": "Ownership",
@@ -1752,8 +1752,8 @@
         },
         {
           "term": "Variant selection",
-          "ko": "배리언트 선택",
-          "definitionKo": "세트에서 현재 활성화된 배리언트를 지정하는 메타데이터 오피니언."
+          "ko": "배리언트 선택(대안 선택)",
+          "definitionKo": "배리언트 세트에서 어떤 대안을 합성할지 지정하는 오피니언. 선택이 없으면 대안이 적용되지 않을 수 있다."
         },
         {
           "term": "Variant edit context",
@@ -2226,8 +2226,8 @@
         },
         {
           "term": "Asset resolver (Ar)",
-          "ko": "에셋 해석기",
-          "definitionKo": "에셋 경로를 실제 리소스 위치로 변환하는 OpenUSD 플러그인 계층."
+          "ko": "에셋 경로 해석기",
+          "definitionKo": "에셋 식별자와 해석 컨텍스트를 사용해 접근할 실제 리소스 위치를 결정하는 OpenUSD 계층."
         }
       ],
       "codeExamples": [
@@ -2340,8 +2340,8 @@
         },
         {
           "term": "Namespace",
-          "ko": "네임스페이스",
-          "definitionKo": "sss:maxPayloadKg처럼 콜론으로 구분한 접두사. 이름 충돌 방지."
+          "ko": "네임스페이스(이름 범위)",
+          "definitionKo": "프림 계층 또는 프로퍼티 이름의 범위를 나타낸다. 프로퍼티는 콜론으로 구분한 이름을 통해 충돌을 줄일 수 있다."
         },
         {
           "term": "Custom schema",
@@ -2460,8 +2460,8 @@
       "keyTerms": [
         {
           "term": "Handoff",
-          "ko": "핸드오프",
-          "definitionKo": "결과물이 다음 단계/팀으로 넘어가는 지점."
+          "ko": "인계(핸드오프)",
+          "definitionKo": "검사된 산출물과 필요한 의존성·버전 정보를 다음 담당자에게 넘기는 절차 또는 지점."
         },
         {
           "term": "Dependency",
@@ -2579,8 +2579,8 @@
         },
         {
           "term": "metersPerUnit / upAxis",
-          "ko": "단위 / 업 축",
-          "definitionKo": "장면 단위와 위쪽 축을 정의하는 레이어 메타데이터."
+          "ko": "단위당 미터 수 / 위쪽 축",
+          "definitionKo": "장면의 길이 단위와 위쪽 축을 지정하는 스테이지 메타데이터. 값이나 좌표를 자동 변환하지 않는다."
         },
         {
           "term": "usdchecker",
@@ -2705,8 +2705,8 @@
         },
         {
           "term": "Population mask",
-          "ko": "포퓰레이션 마스크",
-          "definitionKo": "스테이지에 구성할 프림 경로 범위를 제한하는 기능."
+          "ko": "구성 범위 마스크",
+          "definitionKo": "스테이지에서 구성할 프림 경로 범위를 제한하는 기능. 페이로드 로드 정책과 별개다."
         },
         {
           "term": "Point instancing",
@@ -2936,18 +2936,18 @@
         },
         {
           "term": "Render delegate",
-          "ko": "렌더 델리게이트",
-          "definitionKo": "실제로 이미지를 만드는 렌더러 쪽 연결부. 쉽게 말해 Hydra의 '프린터 드라이버'."
+          "ko": "렌더 델리게이트(렌더러 연결부)",
+          "definitionKo": "전통적 Hydra 구조에서 장면 데이터를 받아 실제 렌더러와 연결하는 구성 요소. 장면 레이어를 작성하는 역할이 아니다."
         },
         {
           "term": "Scene delegate",
-          "ko": "씬 델리게이트",
-          "definitionKo": "장면 정보를 Hydra에 넘겨주는 쪽. USD 스테이지는 UsdImaging이 이 역할을 한다."
+          "ko": "씬 델리게이트(장면 데이터 공급부)",
+          "definitionKo": "전통적 Hydra 구조에서 장면 데이터를 렌더 인덱스에 제공하는 인터페이스. USD에서는 UsdImaging이 이 역할을 수행한다."
         },
         {
           "term": "Render index",
-          "ko": "렌더 인덱스",
-          "definitionKo": "무엇이 바뀌었는지 추적하고 그릴 대상을 관리하는 Hydra 내부 목록. 비유하면 '인쇄 대기열'."
+          "ko": "렌더 인덱스(렌더링 대상 관리)",
+          "definitionKo": "전통적 Hydra 구조에서 렌더링 프림과 변경 상태를 관리하는 구성 요소."
         },
         {
           "term": "HdStorm (Storm)",
@@ -3181,18 +3181,18 @@
         },
         {
           "term": "Flatten",
-          "ko": "평탄화",
-          "definitionKo": "합성 결과를 단일 레이어로 굽는 것. 씬그래프 인스턴싱 보존을 위한 내부 레퍼런스가 생성될 수 있습니다."
+          "ko": "평탄화(합성 결과 굽기)",
+          "definitionKo": "Stage.Flatten은 합성 결과를 단일 레이어로 만들며 원래 아크를 해소한다. 씬그래프 인스턴싱 보존용 내부 참조는 생길 수 있다."
         },
         {
           "term": "Round trip",
           "ko": "왕복 변환",
-          "definitionKo": "가져온 뒤 다시 내보낼 때 데이터가 보존되는지 여부."
+          "definitionKo": "가져오기 후 다시 내보내는 과정. 필요한 데이터와 기능이 보존되는지 항목별로 검사한다."
         },
         {
           "term": "Pass-through",
-          "ko": "통과 보존",
-          "definitionKo": "툴이 해석하지 않는 데이터를 손대지 않고 유지하는 것."
+          "ko": "미해석 데이터 보존",
+          "definitionKo": "툴이 해석하지 못하는 데이터를 변경하지 않고 전달·보존하는 방식. 실제 보존 여부는 테스트해야 한다."
         }
       ],
       "codeExamples": [
@@ -3664,8 +3664,8 @@
         },
         {
           "term": "Specification",
-          "ko": "사양",
-          "definitionKo": "구현과 무관하게 동작을 정의하는 표준 문서."
+          "ko": "사양(표준 규격)",
+          "definitionKo": "데이터 형식, 의미 또는 동작에 대한 합의된 규칙. 개별 제품이 실제로 지원하는 기능과 구분한다."
         }
       ],
       "codeExamples": [
