@@ -66,3 +66,5 @@ const draft={id:'m10-draft',ids:m10.map(q=>q.id),orders:m10.map(q=>q.options.map
 assert.equal(ctx.cleanBankDraft(draft)?.form,'M10');
 assert.equal(ctx.cleanBankDraft({...draft,ids:[...draft.ids,'QM-11-001'] }),null);
 console.log('PASS: 850 questions, 10 forms, legacy M1/M2 revisions, saved M10 draft, invalid pack rejection');
+
+{const menu=html.split('async function bankMenu()')[1].split('function weightedMock')[0];const steps=['STEP 01 · 영역별 개념 연습','STEP 02 · 반복 학습 모의고사','STEP 03 · 실전 평가 모의고사','STEP 04 · 결과 분석 및 오답 복습'];let previous=-1;for(const step of steps){const pos=menu.indexOf(step);assert.ok(pos>previous);previous=pos;}assert.ok(menu.includes('onclick="report()"'));assert.ok(menu.includes('onclick="wrong()"'));}
