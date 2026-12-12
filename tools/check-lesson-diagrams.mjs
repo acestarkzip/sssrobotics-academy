@@ -45,3 +45,16 @@ for(const mode of ['ko','en','both']){
 }
 assert(html.includes('dialog.showModal()')&&html.includes('source.cloneNode(true)'));
 console.log('PASS: 30 concept diagrams × 3 language modes, localized content, original SVG fallback, zoom and strength ordering');
+
+const audited=make(esc,registry,()=>({diagrams:'diagrams/'}),()=> 'both');
+const figure=id=>audited.conceptFigureMarkup(lessons.find(l=>l.id===id),'both');
+assert(figure('L-D1-06').includes('0.4')&&figure('L-D1-06').includes('0.6')&&figure('L-D1-06').includes('0.8')&&figure('L-D1-06').includes('not an authored sample'));
+assert(figure('L-D3-02').includes('Dependency: cell.usda → robot.usd'));
+assert(figure('L-D3-05').includes('Yes → reuse it')&&figure('L-D3-05').includes('No → consider a custom schema'));
+assert(figure('L-D4-02').includes('associated with one render delegate')&&figure('L-D4-02').includes('Hydra 2: scene indexes'));
+assert(figure('L-D4-08').includes('not a chronological chain'));
+const hydraSvg=readFileSync('content/associate-v2/diagrams/'+registry['L-D4-02'],'utf8');
+assert(hydraSvg.includes('Selected Render Delegate')&&!hydraSvg.includes('Other delegate'));
+const timeSvg=readFileSync('content/associate-v2/diagrams/'+registry['L-D1-06'],'utf8');
+assert(timeSvg.includes('cy="249" r="7" fill="#fff"')&&timeSvg.includes('Interpolated'));
+console.log('PASS: visual audit regression checks for time, dependency, schema choices, Hydra and ecosystem roles');
