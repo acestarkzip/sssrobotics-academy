@@ -9228,28 +9228,32 @@
           "text": "Nothing, because variants are an internal detail of each asset",
           "textKo": "아무것도. 배리언트는 각 에셋의 내부 사정이다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 배리언트는 계약 밖] 하위 팀이 배리언트를 선택해 쓰므로 공개 구조의 일부입니다. 계약에 포함해야 합니다."
+          "explanationKo": "[오답 · 함정: 배리언트는 계약 밖] 하위 팀이 배리언트를 선택해 쓰므로 공개 구조의 일부입니다. 계약에 포함해야 합니다.",
+          "explanationEn": "Downstream consumers may depend on selecting variants, so public variant interfaces should be documented."
         },
         {
           "id": "B",
           "text": "That variant sets are forbidden, because they break flattening",
           "textKo": "평탄화를 깨뜨리므로 배리언트 세트를 금지한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 평탄화 때문에 금지] 평탄화 시 선택된 배리언트만 남는 것은 알려진 동작입니다. 금지할 이유가 아닙니다."
+          "explanationKo": "[오답 · 함정: 평탄화 때문에 금지] 평탄화 시 선택된 배리언트만 남는 것은 알려진 동작입니다. 금지할 이유가 아닙니다.",
+          "explanationEn": "Stage flattening can remove alternatives, but that does not make variant sets unsuitable for authoring workflows."
         },
         {
           "id": "C",
           "text": "That every asset must offer exactly one variant set",
           "textKo": "모든 에셋이 정확히 하나의 배리언트 세트를 가져야 한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 숫자 고정] 필요한 세트 수는 에셋마다 다릅니다. 계약은 개수가 아니라 허용 세트와 기본 선택을 정합니다."
+          "explanationKo": "[오답 · 함정: 숫자 고정] 필요한 세트 수는 에셋마다 다릅니다. 계약은 개수가 아니라 허용 세트와 기본 선택을 정합니다.",
+          "explanationEn": "The appropriate number of sets depends on the asset's configuration requirements."
         },
         {
           "id": "D",
           "text": "Which variant sets are allowed and what their default selections are",
           "textKo": "허용되는 배리언트 세트와 각 세트의 기본 선택",
           "correct": true,
-          "explanationKo": "[정답] 가이드라인의 '구성 선택' 항목은 허용되는 배리언트 세트와 기본 선택을 정합니다. 쓰는 쪽은 이를 믿고 선택을 바꿀 수 있습니다."
+          "explanationKo": "[정답] 가이드라인의 '구성 선택' 항목은 허용되는 배리언트 세트와 기본 선택을 정합니다. 쓰는 쪽은 이를 믿고 선택을 바꿀 수 있습니다.",
+          "explanationEn": "Document permitted variant sets and default selections so consumers know which configurations are supported."
         }
       ],
       "answer": "D",
@@ -9269,7 +9273,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "An asset guideline should define the supported public variant sets, their allowed configurations and expected default selections. Consumers rely on these choices as part of the asset interface, so validate them before publication. Remember: public configuration is part of the asset contract."
     },
     {
       "id": "QM-03-042",
@@ -9288,28 +9293,32 @@
           "text": "Target asset fetching (caching, location) first, then re-measure",
           "textKo": "먼저 에셋 가져오기(캐시, 저장 위치)를 개선하고 다시 측정한다",
           "correct": true,
-          "explanationKo": "[정답] 측정된 병목은 네트워크 대기입니다. 해결책도 그 병목을 겨냥해야 하고, 변경 후에는 대표 씬에서 다시 측정합니다."
+          "explanationKo": "[정답] 측정된 병목은 네트워크 대기입니다. 해결책도 그 병목을 겨냥해야 하고, 변경 후에는 대표 씬에서 다시 측정합니다.",
+          "explanationEn": "Targeting remote fetching directly addresses the reported 80% of opening time, and remeasurement establishes the effect."
         },
         {
           "id": "B",
           "text": "Convert to .usdc anyway, since binary is always faster",
           "textKo": "바이너리가 항상 빠르니 어쨌든 .usdc로 바꾼다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 일반론으로 결정] 포맷 변환은 파싱 시간을 줄일 수 있지만, 측정된 80%는 다운로드 대기입니다. 핵심 병목을 건드리지 않습니다."
+          "explanationKo": "[오답 · 함정: 일반론으로 결정] 포맷 변환은 파싱 시간을 줄일 수 있지만, 측정된 80%는 다운로드 대기입니다. 핵심 병목을 건드리지 않습니다.",
+          "explanationEn": "USDC may improve parsing or transfer size in some cases, but the evidence does not justify assuming encoding is the main solution."
         },
         {
           "id": "C",
           "text": "Mark every prim instanceable to reduce the data sent",
           "textKo": "보내는 데이터를 줄이려고 모든 프림을 instanceable로 지정한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 인스턴싱 = 만능] 인스턴싱은 반복 구조의 메모리 문제를 다룹니다. 원격 다운로드 대기와는 맞지 않습니다."
+          "explanationKo": "[오답 · 함정: 인스턴싱 = 만능] 인스턴싱은 반복 구조의 메모리 문제를 다룹니다. 원격 다운로드 대기와는 맞지 않습니다.",
+          "explanationEn": "Instancing primarily addresses equivalent repeated scene structures and does not automatically fix remote asset retrieval."
         },
         {
           "id": "D",
           "text": "Split the scene into more sublayers so each file is smaller",
           "textKo": "파일을 작게 만들려고 씬을 더 많은 서브레이어로 나눈다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 파일을 쪼개면 빨라진다] 파일 수가 늘면 요청 수도 늘어날 수 있습니다. 측정 없이 구조를 바꾸는 것은 근거가 없습니다."
+          "explanationKo": "[오답 · 함정: 파일을 쪼개면 빨라진다] 파일 수가 늘면 요청 수도 늘어날 수 있습니다. 측정 없이 구조를 바꾸는 것은 근거가 없습니다.",
+          "explanationEn": "More files can create additional requests; splitting layers without measurement may worsen the bottleneck."
         }
       ],
       "answer": "A",
@@ -9329,7 +9338,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "The profile identifies remote asset fetching as the dominant opening-time bottleneck. Investigate caching, asset placement, network transfer and resolution behavior, then repeat measurements on a representative scene. Binary encoding may help parsing but should not be assumed to fix network waits. Remember: optimize the measured bottleneck."
     },
     {
       "id": "QM-03-043",
@@ -9348,28 +9358,32 @@
           "text": "A lighting artist tuning lights in one scene",
           "textKo": "장면 하나의 조명을 조정하는 조명 아티스트",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 모든 효과는 모두에게 같다] 아티스트의 일상 작업에는 덮어쓰기 감소 같은 효과가 더 직접적입니다."
+          "explanationKo": "[오답 · 함정: 모든 효과는 모두에게 같다] 아티스트의 일상 작업에는 덮어쓰기 감소 같은 효과가 더 직접적입니다.",
+          "explanationEn": "A lighting artist is more directly concerned with authoring efficiency and predictable scene appearance."
         },
         {
           "id": "B",
           "text": "A manager who owns tool contracts",
           "textKo": "도구 전략과 계약을 책임지는 관리자",
           "correct": true,
-          "explanationKo": "[정답] 표준 기반 데이터로 벤더 종속이 줄면, 도구 선택과 계약을 책임지는 관리자가 가장 직접적인 이익을 봅니다."
+          "explanationKo": "[정답] 표준 기반 데이터로 벤더 종속이 줄면, 도구 선택과 계약을 책임지는 관리자가 가장 직접적인 이익을 봅니다.",
+          "explanationEn": "A manager responsible for contracts and tool strategy directly benefits from reduced dependence on one supplier."
         },
         {
           "id": "C",
           "text": "A simulation engineer placing identical racks",
           "textKo": "같은 선반을 반복 배치하는 시뮬레이션 엔지니어",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 반복 배치 = 벤더 문제] 반복 배치에는 레퍼런스·인스턴싱의 메모리 절감이 더 직접적인 효과입니다."
+          "explanationKo": "[오답 · 함정: 반복 배치 = 벤더 문제] 반복 배치에는 레퍼런스·인스턴싱의 메모리 절감이 더 직접적인 효과입니다.",
+          "explanationEn": "A simulation engineer placing repeated racks may benefit more directly from asset reuse and instancing."
         },
         {
           "id": "D",
           "text": "A new trainee learning to read USDA files",
           "textKo": "USDA 파일 읽기를 배우는 신입 교육생",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 학습자 = 의사결정자] 교육생의 관심사는 학습 자료입니다. 벤더 계약과는 거리가 멉니다."
+          "explanationKo": "[오답 · 함정: 학습자 = 의사결정자] 교육생의 관심사는 학습 자료입니다. 벤더 계약과는 거리가 멉니다.",
+          "explanationEn": "A trainee's immediate need is learning the technology, rather than managing vendor contracts."
         }
       ],
       "answer": "B",
@@ -9389,7 +9403,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "A manager responsible for tool selection and vendor contracts is most directly served by reduced vendor dependence. Standards-based scene data may improve flexibility to change compatible tools and reduce switching costs, subject to actual interoperability tests. Remember: connect the benefit to the stakeholder's responsibility."
     },
     {
       "id": "QM-03-044",
@@ -9408,28 +9423,32 @@
           "text": "UsdImaging and the render index",
           "textKo": "UsdImaging과 렌더 인덱스",
           "correct": false,
-          "explanationKo": "[오답 · 함정: Hydra 구성 요소 = 렌더 델리게이트] UsdImaging은 씬 델리게이트, 렌더 인덱스는 변경 관리 구조입니다. 렌더 델리게이트가 아닙니다."
+          "explanationKo": "[오답 · 함정: Hydra 구성 요소 = 렌더 델리게이트] UsdImaging은 씬 델리게이트, 렌더 인덱스는 변경 관리 구조입니다. 렌더 델리게이트가 아닙니다.",
+          "explanationEn": "UsdImaging and the render index provide scene integration and coordination rather than example renderer implementations."
         },
         {
           "id": "B",
           "text": "usdview and usdcat",
           "textKo": "usdview와 usdcat",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 도구 = 델리게이트] 둘은 뷰어와 명령줄 도구입니다. 렌더 델리게이트 구현 예제가 아닙니다."
+          "explanationKo": "[오답 · 함정: 도구 = 델리게이트] 둘은 뷰어와 명령줄 도구입니다. 렌더 델리게이트 구현 예제가 아닙니다.",
+          "explanationEn": "usdview and usdcat are applications or command-line tools, not render delegates."
         },
         {
           "id": "C",
           "text": "HdEmbree and HdTiny",
           "textKo": "HdEmbree와 HdTiny",
           "correct": true,
-          "explanationKo": "[정답] OpenUSD에는 실시간 델리게이트 Storm 외에 구현 예제인 HdEmbree와 HdTiny가 들어 있습니다. 새 델리게이트를 만들 때 참고하기 좋습니다."
+          "explanationKo": "[정답] OpenUSD에는 실시간 델리게이트 Storm 외에 구현 예제인 HdEmbree와 HdTiny가 들어 있습니다. 새 델리게이트를 만들 때 참고하기 좋습니다.",
+          "explanationEn": "HdEmbree and HdTiny are the example implementations identified by the question."
         },
         {
           "id": "D",
           "text": "UsdLux and UsdShade",
           "textKo": "UsdLux와 UsdShade",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 조명·재질 스키마 = 렌더러] 이들은 조명과 재질을 기술하는 스키마 도메인입니다. 렌더링을 수행하지 않습니다."
+          "explanationKo": "[오답 · 함정: 조명·재질 스키마 = 렌더러] 이들은 조명과 재질을 기술하는 스키마 도메인입니다. 렌더링을 수행하지 않습니다.",
+          "explanationEn": "UsdLux and UsdShade define lighting and shading data rather than render-delegate implementations."
         }
       ],
       "answer": "C",
@@ -9448,7 +9467,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "HdEmbree and HdTiny are example renderer implementations historically included in the OpenUSD source tree for studying Hydra render-delegate integration. Their availability in a particular build depends on the release and build options. They illustrate renderer-side integration rather than USD scene-data translation. Remember: distinguish example renderers from Hydra infrastructure."
     },
     {
       "id": "QM-03-045",
@@ -9467,28 +9487,32 @@
           "text": "The review camera, lights and variant selections",
           "textKo": "리뷰용 카메라, 조명, 배리언트 선택",
           "correct": true,
-          "explanationKo": "[정답] 리뷰용 카메라·조명·배리언트 선택을 별도 레이어로 만들어 공유하면 모두가 같은 장면 상태를 봅니다. 렌더러 설정은 문서로 함께 공유합니다."
+          "explanationKo": "[정답] 리뷰용 카메라·조명·배리언트 선택을 별도 레이어로 만들어 공유하면 모두가 같은 장면 상태를 봅니다. 렌더러 설정은 문서로 함께 공유합니다.",
+          "explanationEn": "The review camera, lights and variant selections are appropriate shared scene opinions."
         },
         {
           "id": "B",
           "text": "A flattened copy of every asset in the scene",
           "textKo": "장면의 모든 에셋을 평탄화한 사본",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 평탄화하면 같아진다] 평탄화는 구조를 잃게 합니다. 리뷰 조건을 맞추는 데는 장면 상태만 담은 가벼운 레이어가 맞습니다."
+          "explanationKo": "[오답 · 함정: 평탄화하면 같아진다] 평탄화는 구조를 잃게 합니다. 리뷰 조건을 맞추는 데는 장면 상태만 담은 가벼운 레이어가 맞습니다.",
+          "explanationEn": "Flattening every asset unnecessarily removes authoring structure and is not required for review alignment."
         },
         {
           "id": "C",
           "text": "Each reviewer's personal display preferences",
           "textKo": "리뷰어 각자의 개인 화면 설정",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 개인 설정 공유] 개인 설정을 담으면 오히려 리뷰어마다 다른 조건이 생깁니다. 합의된 조건을 담아야 합니다."
+          "explanationKo": "[오답 · 함정: 개인 설정 공유] 개인 설정을 담으면 오히려 리뷰어마다 다른 조건이 생깁니다. 합의된 조건을 담아야 합니다.",
+          "explanationEn": "Personal display preferences are not a replacement for a common agreed review configuration."
         },
         {
           "id": "D",
           "text": "Only the renderer name, since the renderer decides everything",
           "textKo": "렌더러가 모든 것을 정하므로 렌더러 이름만",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 렌더러만 맞추면 된다] 같은 렌더러라도 카메라, 배리언트 선택, 페이로드 로드 상태가 다르면 결과가 다릅니다."
+          "explanationKo": "[오답 · 함정: 렌더러만 맞추면 된다] 같은 렌더러라도 카메라, 배리언트 선택, 페이로드 로드 상태가 다르면 결과가 다릅니다.",
+          "explanationEn": "The renderer name alone does not establish matching camera, lighting or scene state."
         }
       ],
       "answer": "A",
@@ -9508,7 +9532,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "A review layer can author the agreed camera, lighting and variant selections so all reviewers use a common scene configuration. Document rendering settings, time code, load state and asset versions separately as needed. Remember: share the scene state and the rendering conditions."
     },
     {
       "id": "QM-03-046",
@@ -9527,28 +9552,32 @@
           "text": "A screenshot of today's image and the name of the renderer",
           "textKo": "오늘 이미지의 스크린샷과 렌더러 이름",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 결과 이미지 = 재현] 스크린샷은 결과를 보관할 뿐 같은 화면을 다시 만들 조건을 담지 않습니다."
+          "explanationKo": "[오답 · 함정: 결과 이미지 = 재현] 스크린샷은 결과를 보관할 뿐 같은 화면을 다시 만들 조건을 담지 않습니다.",
+          "explanationEn": "A screenshot records an output but does not preserve all the inputs needed to reproduce it."
         },
         {
           "id": "B",
           "text": "The same viewer application, updated to its latest version",
           "textKo": "같은 뷰어 앱을 최신 버전으로 업데이트해 사용",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 최신이 더 정확하다] 버전이 바뀌면 결과가 달라질 수 있습니다. 재현에는 고정된 버전이 필요합니다."
+          "explanationKo": "[오답 · 함정: 최신이 더 정확하다] 버전이 바뀌면 결과가 달라질 수 있습니다. 재현에는 고정된 버전이 필요합니다.",
+          "explanationEn": "Updating the viewer may change rendering behavior rather than reproduce the approved environment."
         },
         {
           "id": "C",
           "text": "The shot's latest asset paths, so the newest fixes are included",
           "textKo": "최신 수정이 들어가도록 샷의 latest 에셋 경로",
           "correct": false,
-          "explanationKo": "[오답 · 함정: latest로 재현] latest는 시간이 지나면 다른 내용을 가리킵니다. 승인한 장면과 달라집니다."
+          "explanationKo": "[오답 · 함정: latest로 재현] latest는 시간이 지나면 다른 내용을 가리킵니다. 승인한 장면과 달라집니다.",
+          "explanationEn": "Floating latest paths can resolve to different content a month later."
         },
         {
           "id": "D",
           "text": "A review layer, documented settings, pinned versions",
           "textKo": "리뷰 레이어, 렌더러 설정 문서, 고정 버전",
           "correct": true,
-          "explanationKo": "[정답] 장면 상태(리뷰 레이어), 렌더링 조건(설정 문서), 데이터(고정 버전)를 모두 기록해야 같은 화면을 다시 만들 수 있습니다."
+          "explanationKo": "[정답] 장면 상태(리뷰 레이어), 렌더링 조건(설정 문서), 데이터(고정 버전)를 모두 기록해야 같은 화면을 다시 만들 수 있습니다.",
+          "explanationEn": "A review layer, documented settings and pinned versions capture the principal reproducibility requirements."
         }
       ],
       "answer": "D",
@@ -9568,7 +9597,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Record a review layer, exact asset and dependency versions, and documented rendering conditions, including renderer version, color management, time code and load state where relevant. These inputs support reproducibility; exact pixels may additionally depend on hardware, sampling and runtime determinism. Remember: preserve scene state, rendering conditions and versions."
     },
     {
       "id": "QM-03-047",
@@ -9587,28 +9617,32 @@
           "text": "Whether the tool can open a file twice without crashing",
           "textKo": "도구가 파일을 두 번 열어도 멈추지 않는지",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 왕복 = 두 번 열기] 반복해서 여는 것은 안정성 확인일 뿐입니다. 데이터 보존 여부는 알 수 없습니다."
+          "explanationKo": "[오답 · 함정: 왕복 = 두 번 열기] 반복해서 여는 것은 안정성 확인일 뿐입니다. 데이터 보존 여부는 알 수 없습니다.",
+          "explanationEn": "Opening a file repeatedly tests stability, not import-export preservation."
         },
         {
           "id": "B",
           "text": "Whether the tool renders the same image as usdview",
           "textKo": "도구가 usdview와 같은 이미지를 렌더링하는지",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 왕복 = 화면 비교] 이미지 비교는 시각화 검증입니다. 왕복 테스트는 데이터가 남는지를 봅니다."
+          "explanationKo": "[오답 · 함정: 왕복 = 화면 비교] 이미지 비교는 시각화 검증입니다. 왕복 테스트는 데이터가 남는지를 봅니다.",
+          "explanationEn": "A visual comparison is useful for appearance but does not establish preservation of nonvisual or editable scene data."
         },
         {
           "id": "C",
           "text": "What data survives an import followed by an export",
           "textKo": "가져온 뒤 다시 내보낼 때 무엇이 남는지",
           "correct": true,
-          "explanationKo": "[정답] 왕복은 가져오기와 내보내기를 거친 뒤 구조, 커스텀 데이터 등이 그대로 남는지 확인하는 테스트입니다."
+          "explanationKo": "[정답] 왕복은 가져오기와 내보내기를 거친 뒤 구조, 커스텀 데이터 등이 그대로 남는지 확인하는 테스트입니다.",
+          "explanationEn": "Import followed by export tests which required data survives the round trip."
         },
         {
           "id": "D",
           "text": "How fast the tool can upload files to a server and back",
           "textKo": "도구가 서버로 파일을 올리고 받는 속도",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 왕복 = 네트워크 왕복] 여기서 왕복은 네트워크가 아니라 가져오기→내보내기 과정입니다."
+          "explanationKo": "[오답 · 함정: 왕복 = 네트워크 왕복] 여기서 왕복은 네트워크가 아니라 가져오기→내보내기 과정입니다.",
+          "explanationEn": "Network upload and download are unrelated to the data-exchange round trip described here."
         }
       ],
       "answer": "C",
@@ -9628,7 +9662,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "A round-trip test imports data into the candidate tool, exports it again, and compares the resulting data against the required source properties and structures. It can reveal losses in variants, animation, physics or custom attributes that successful viewing alone would not reveal. Remember: test what survives the complete exchange."
     },
     {
       "id": "QM-03-048",
@@ -9647,28 +9682,32 @@
           "text": "Nothing is lost; FlattenLayerStack keeps every layer as a separate file",
           "textKo": "잃는 것이 없다. FlattenLayerStack은 모든 레이어를 별도 파일로 유지한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 레이어 스택 평탄화 = 그대로 유지] FlattenLayerStack은 서브레이어들을 한 레이어로 합칩니다. 팀별 파일 구분은 사라집니다."
+          "explanationKo": "[오답 · 함정: 레이어 스택 평탄화 = 그대로 유지] FlattenLayerStack은 서브레이어들을 한 레이어로 합칩니다. 팀별 파일 구분은 사라집니다.",
+          "explanationEn": "The operation merges layers rather than preserving every team layer as a separate file."
         },
         {
           "id": "B",
           "text": "Variant sets survive, but the per-team sublayers merge into one layer",
           "textKo": "배리언트 세트는 남지만, 팀별 서브레이어는 한 레이어로 합쳐진다",
           "correct": true,
-          "explanationKo": "[정답] FlattenLayerStack은 레이어 스택만 합치고 레퍼런스·페이로드·배리언트 세트는 그대로 둡니다. 배리언트 전환은 되지만 팀별 레이어 분리는 사라집니다."
+          "explanationKo": "[정답] FlattenLayerStack은 레이어 스택만 합치고 레퍼런스·페이로드·배리언트 세트는 그대로 둡니다. 배리언트 전환은 되지만 팀별 레이어 분리는 사라집니다.",
+          "explanationEn": "Variant sets can survive, but the original team-layer separation is lost in the merged output."
         },
         {
           "id": "C",
           "text": "Variant sets are reduced to the current selection, as with Stage.Flatten",
           "textKo": "Stage.Flatten처럼 배리언트 세트가 현재 선택만 남는다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 두 평탄화는 같다] 현재 선택만 남기는 것은 Stage.Flatten입니다. FlattenLayerStack은 배리언트 세트를 유지합니다."
+          "explanationKo": "[오답 · 함정: 두 평탄화는 같다] 현재 선택만 남기는 것은 Stage.Flatten입니다. FlattenLayerStack은 배리언트 세트를 유지합니다.",
+          "explanationEn": "Baking only the selected variant is characteristic of stage flattening, not layer-stack flattening."
         },
         {
           "id": "D",
           "text": "References are resolved and removed, but sublayers stay separate",
           "textKo": "레퍼런스는 풀려서 사라지고, 서브레이어는 따로 남는다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 반대로 동작] FlattenLayerStack은 정반대입니다. 서브레이어를 합치고 레퍼런스는 그대로 둡니다."
+          "explanationKo": "[오답 · 함정: 반대로 동작] FlattenLayerStack은 정반대입니다. 서브레이어를 합치고 레퍼런스는 그대로 둡니다.",
+          "explanationEn": "The operation merges the layer stack while retaining relevant references, rather than doing the reverse."
         }
       ],
       "answer": "B",
@@ -9688,7 +9727,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "UsdUtils.FlattenLayerStack merges the contributing layer stack into one layer while retaining other composition structures such as references and variant sets where applicable. Gripper choices remain available, but the original per-team sublayer boundaries are no longer present in that output. Remember: layer-stack flattening preserves more composition structure than stage flattening."
     },
     {
       "id": "QM-03-049",
@@ -9707,28 +9747,32 @@
           "text": "Assemblies map to Xform hierarchies, parts to Meshes",
           "textKo": "어셈블리는 Xform 계층, 파트는 Mesh로 대응시킨다",
           "correct": true,
-          "explanationKo": "[정답] 개념 데이터 매핑은 원본 툴의 개념(어셈블리, 파트, 조인트, 재질)을 USD 개념(프림 계층, 스키마, 프로퍼티)에 대응시키는 설계입니다."
+          "explanationKo": "[정답] 개념 데이터 매핑은 원본 툴의 개념(어셈블리, 파트, 조인트, 재질)을 USD 개념(프림 계층, 스키마, 프로퍼티)에 대응시키는 설계입니다.",
+          "explanationEn": "The mapping connects CAD assembly and part concepts to suitable USD scene representations."
         },
         {
           "id": "B",
           "text": "The CAD file's extension is renamed from .step to .usd",
           "textKo": "CAD 파일의 확장자를 .step에서 .usd로 바꿔 저장한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 확장자 변경 = 변환] 확장자만 바꾸면 내용이 USD가 되지 않습니다. 개념 대응이 없습니다."
+          "explanationKo": "[오답 · 함정: 확장자 변경 = 변환] 확장자만 바꾸면 내용이 USD가 되지 않습니다. 개념 대응이 없습니다.",
+          "explanationEn": "Renaming a file extension does not convert or semantically map its contents."
         },
         {
           "id": "C",
           "text": "All CAD parts are merged into one triangle mesh",
           "textKo": "모든 CAD 파트를 삼각형 메시 하나로 합친다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 형상만 옮기면 된다] 하나로 합치면 계층과 조인트 같은 개념이 사라집니다. 매핑이 아니라 손실입니다."
+          "explanationKo": "[오답 · 함정: 형상만 옮기면 된다] 하나로 합치면 계층과 조인트 같은 개념이 사라집니다. 매핑이 아니라 손실입니다.",
+          "explanationEn": "Merging all geometry into one mesh may discard the source hierarchy and other relevant concepts."
         },
         {
           "id": "D",
           "text": "The CAD tool's screenshots are attached as textures",
           "textKo": "CAD 도구의 스크린샷을 텍스처로 붙인다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 보이기만 하면 된다] 스크린샷은 데이터가 아닙니다. 구조와 의미가 전달되지 않습니다."
+          "explanationKo": "[오답 · 함정: 보이기만 하면 된다] 스크린샷은 데이터가 아닙니다. 구조와 의미가 전달되지 않습니다.",
+          "explanationEn": "Screenshots do not transfer the underlying editable geometry, hierarchy or semantic data."
         }
       ],
       "answer": "A",
@@ -9748,7 +9792,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Conceptual mapping defines how source concepts correspond to target scene structures and schema semantics. CAD assemblies may map to Xform hierarchies, part geometry to Mesh prims, and joints to appropriate UsdPhysics schemas. Remember: map meaning and structure, not only filenames."
     },
     {
       "id": "QM-03-050",
@@ -9767,28 +9812,32 @@
           "text": "Textures must match the visualization review renders exactly",
           "textKo": "텍스처가 시각화 리뷰 렌더와 정확히 같아야 한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 시각화 기준을 적용] 텍스처 일치는 시각화 소비자의 기준입니다. 물리 시뮬레이션 소비자에게는 조인트·질량·충돌체가 필수입니다."
+          "explanationKo": "[오답 · 함정: 시각화 기준을 적용] 텍스처 일치는 시각화 소비자의 기준입니다. 물리 시뮬레이션 소비자에게는 조인트·질량·충돌체가 필수입니다.",
+          "explanationEn": "Visual texture matching is not a substitute for the required physical scene descriptions."
         },
         {
           "id": "B",
           "text": "The file must allow an editable round trip back to CAD",
           "textKo": "CAD로 되돌아가는 편집 가능한 왕복이 되어야 한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 모든 교환은 왕복] 모든 교환이 편집 가능한 왕복일 필요는 없습니다. 이 소비자의 요구가 아닙니다."
+          "explanationKo": "[오답 · 함정: 모든 교환은 왕복] 모든 교환이 편집 가능한 왕복일 필요는 없습니다. 이 소비자의 요구가 아닙니다.",
+          "explanationEn": "A complete editable CAD round trip is not inherently necessary for this simulation handoff."
         },
         {
           "id": "C",
           "text": "The file must be a single .usdz package",
           "textKo": "파일이 하나의 .usdz 패키지여야 한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 포맷 = 수용 기준] 포맷은 전달 방식일 뿐입니다. 시뮬레이션에 필요한 데이터가 남는지가 기준입니다."
+          "explanationKo": "[오답 · 함정: 포맷 = 수용 기준] 포맷은 전달 방식일 뿐입니다. 시뮬레이션에 필요한 데이터가 남는지가 기준입니다.",
+          "explanationEn": "USDZ is a distribution format, not proof that the required physical data has been preserved."
         },
         {
           "id": "D",
           "text": "Joints, mass and colliders must survive the exchange",
           "textKo": "조인트, 질량, 충돌체가 교환 후에도 남아 있어야 한다",
           "correct": true,
-          "explanationKo": "[정답] 시뮬레이션 소비자에게는 조인트·질량·충돌체가 필수입니다. 소비자마다 반드시 보존되어야 할 데이터가 다릅니다."
+          "explanationKo": "[정답] 시뮬레이션 소비자에게는 조인트·질량·충돌체가 필수입니다. 소비자마다 반드시 보존되어야 할 데이터가 다릅니다.",
+          "explanationEn": "Joints, mass and colliders are central to the stated simulation data requirements."
         }
       ],
       "answer": "D",
@@ -9808,7 +9857,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "The simulation consumer requires the relevant joint descriptions, mass properties and collision geometry to survive exchange, together with any other physical data and conventions required by its runtime. Acceptance criteria should verify these properties and their behavior in the receiving tool. Remember: test the consumer's essential data."
     },
     {
       "id": "QM-03-051",
@@ -9827,28 +9877,32 @@
           "text": "One Xform prim with its own mesh for every bolt",
           "textKo": "볼트마다 메시를 가진 Xform 프림을 하나씩 두기",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 프림을 하나씩] 200만 개 프림은 메모리와 로딩 시간을 크게 늘립니다. 단순 복제가 아주 많을 때는 맞지 않습니다."
+          "explanationKo": "[오답 · 함정: 프림을 하나씩] 200만 개 프림은 메모리와 로딩 시간을 크게 늘립니다. 단순 복제가 아주 많을 때는 맞지 않습니다.",
+          "explanationEn": "Two million independent prim hierarchies can create substantial scenegraph overhead."
         },
         {
           "id": "B",
           "text": "A payload on each bolt, unloaded by default",
           "textKo": "볼트마다 페이로드를 두고 기본은 언로드",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 페이로드로 해결] 페이로드는 무엇을 불러올지 정하는 기능입니다. 보여야 하는 200만 개 복제를 가볍게 만들지는 않습니다."
+          "explanationKo": "[오답 · 함정: 페이로드로 해결] 페이로드는 무엇을 불러올지 정하는 기능입니다. 보여야 하는 200만 개 복제를 가볍게 만들지는 않습니다.",
+          "explanationEn": "Payloads can defer loading but do not provide the compact representation needed for all visible repeated bolts."
         },
         {
           "id": "C",
           "text": "A point instancer with per-copy transform arrays",
           "textKo": "복제마다 변환을 배열로 담는 포인트 인스턴서",
           "correct": true,
-          "explanationKo": "[정답] 포인트 인스턴서는 프로토타입 하나와 위치·방향 배열만으로 아주 많은 단순 복제를 표현하도록 설계되었습니다."
+          "explanationKo": "[정답] 포인트 인스턴서는 프로토타입 하나와 위치·방향 배열만으로 아주 많은 단순 복제를 표현하도록 설계되었습니다.",
+          "explanationEn": "A point instancer uses shared prototypes and compact per-instance arrays to represent the population."
         },
         {
           "id": "D",
           "text": "A variant set with one variant per bolt",
           "textKo": "볼트마다 배리언트 하나씩을 둔 배리언트 세트",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 배리언트로 복제] 배리언트는 대안 중 하나를 고르는 기능입니다. 동시에 수백만 개를 보이게 하는 기능이 아닙니다."
+          "explanationKo": "[오답 · 함정: 배리언트로 복제] 배리언트는 대안 중 하나를 고르는 기능입니다. 동시에 수백만 개를 보이게 하는 기능이 아닙니다.",
+          "explanationEn": "A variant set selects alternatives rather than displaying millions of repeated placements simultaneously."
         }
       ],
       "answer": "C",
@@ -9868,7 +9922,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "UsdGeomPointInstancer is designed to represent very large populations of repeated objects using prototype indices and per-instance position, orientation and scale arrays as needed. It avoids authoring a separate prim hierarchy for each of two million simple bolts. Remember: huge simple populations suggest point instancing."
     },
     {
       "id": "QM-03-052",
@@ -9887,28 +9942,32 @@
           "text": "1, because all racks share one asset",
           "textKo": "1개, 모두 같은 에셋을 쓰므로",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 같은 파일 = 같은 프로토타입] 공유 여부는 파일이 아니라 합성 결과로 정해집니다. 배리언트 선택이 다르면 결과가 다릅니다."
+          "explanationKo": "[오답 · 함정: 같은 파일 = 같은 프로토타입] 공유 여부는 파일이 아니라 합성 결과로 정해집니다. 배리언트 선택이 다르면 결과가 다릅니다.",
+          "explanationEn": "A shared source file does not guarantee one prototype when relevant variant selections differ."
         },
         {
           "id": "B",
           "text": "4, one per instanceable rack",
           "textKo": "4개, instanceable 랙마다 하나",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 인스턴스마다 복사] 같은 결과를 내는 인스턴스는 프로토타입 하나를 공유합니다. 그것이 인스턴싱의 목적입니다."
+          "explanationKo": "[오답 · 함정: 인스턴스마다 복사] 같은 결과를 내는 인스턴스는 프로토타입 하나를 공유합니다. 그것이 인스턴싱의 목적입니다.",
+          "explanationEn": "Equivalent instances can share a prototype, so one per rack is unnecessary."
         },
         {
           "id": "C",
           "text": "0, because a variant disables instancing",
           "textKo": "0개, 배리언트가 인스턴싱을 끄므로",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 배리언트는 인스턴싱 불가] 배리언트 선택은 인스턴싱을 끄지 않습니다. 선택이 다른 인스턴스끼리 다른 프로토타입을 쓸 뿐입니다."
+          "explanationKo": "[오답 · 함정: 배리언트는 인스턴싱 불가] 배리언트 선택은 인스턴싱을 끄지 않습니다. 선택이 다른 인스턴스끼리 다른 프로토타입을 쓸 뿐입니다.",
+          "explanationEn": "A variant selection does not inherently disable native instancing."
         },
         {
           "id": "D",
           "text": "2, one per distinct composed result",
           "textKo": "2개, 서로 다른 합성 결과마다 하나",
           "correct": true,
-          "explanationKo": "[정답] Rack_0~2는 같은 결과라 프로토타입 하나를 공유하고, 배리언트가 다른 Rack_3은 별도 프로토타입을 씁니다."
+          "explanationKo": "[정답] Rack_0~2는 같은 결과라 프로토타입 하나를 공유하고, 배리언트가 다른 Rack_3은 별도 프로토타입을 씁니다.",
+          "explanationEn": "There are two prototype groups in the stated scenario: the common configuration and Rack_3's alternative."
         }
       ],
       "answer": "D",
@@ -9929,7 +9988,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Assuming the other composition conditions are equivalent, the three racks with the same size selection share one prototype, while Rack_3 with a different size selection requires another. Native instancing groups compatible composition configurations rather than simply grouping by source filename. Remember: count distinct instancing configurations."
     },
     {
       "id": "QM-03-053",
@@ -9948,28 +10008,32 @@
           "text": "Without a comparable baseline, the gain may not be the layers'",
           "textKo": "비교 가능한 기준값이 없어 레이어 효과라 단정 못 한다",
           "correct": true,
-          "explanationKo": "[정답] 다른 변화가 함께 일어나면 결과의 원인을 가를 수 없습니다. 같은 조건의 기준값과 비교하거나 영향을 분리해 측정해야 합니다."
+          "explanationKo": "[정답] 다른 변화가 함께 일어나면 결과의 원인을 가를 수 없습니다. 같은 조건의 기준값과 비교하거나 영향을 분리해 측정해야 합니다.",
+          "explanationEn": "The simultaneous staffing change makes the isolated effect of per-team layers uncertain."
         },
         {
           "id": "B",
           "text": "Rework count is only an activity metric, not an outcome",
           "textKo": "재작업 건수는 결과 지표가 아니라 활동 지표일 뿐이다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 재작업 = 활동] 회피 가능한 재작업 건수는 대표적인 결과 지표입니다. 문제는 지표가 아니라 비교 조건입니다."
+          "explanationKo": "[오답 · 함정: 재작업 = 활동] 회피 가능한 재작업 건수는 대표적인 결과 지표입니다. 문제는 지표가 아니라 비교 조건입니다.",
+          "explanationEn": "Rework count can be a valid outcome metric; the weakness concerns attribution and comparability."
         },
         {
           "id": "C",
           "text": "A 40% improvement is too large to be believable",
           "textKo": "40% 개선은 너무 커서 믿을 수 없다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 큰 숫자는 거짓] 숫자의 크기만으로 판단하지 않습니다. 측정 조건이 공정한지를 봅니다."
+          "explanationKo": "[오답 · 함정: 큰 숫자는 거짓] 숫자의 크기만으로 판단하지 않습니다. 측정 조건이 공정한지를 봅니다.",
+          "explanationEn": "The magnitude of an improvement alone does not establish whether the evidence is valid."
         },
         {
           "id": "D",
           "text": "Pilots should report final renders instead of any numbers",
           "textKo": "파일럿은 숫자 대신 최종 렌더 이미지를 보고해야 한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이미지가 더 설득력 있다] 멋진 렌더 이미지는 사례가 아닙니다. 측정된 결과가 필요합니다."
+          "explanationKo": "[오답 · 함정: 이미지가 더 설득력 있다] 멋진 렌더 이미지는 사례가 아닙니다. 측정된 결과가 필요합니다.",
+          "explanationEn": "Rendered images do not measure the claimed reduction in rework."
         }
       ],
       "answer": "A",
@@ -9988,7 +10052,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "The hiring of three experienced engineers is a potential confounding factor. The observed reduction in rework may result from layer separation, staffing changes or both. Use comparable measurements, account for other changes and report limitations before attributing the full improvement to OpenUSD. Remember: correlation is not proof of causation."
     },
     {
       "id": "QM-03-054",
@@ -10007,28 +10072,32 @@
           "text": "2012",
           "textKo": "2012년",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 개발 시작 = 공개] Pixar 내부 사용은 더 일찍 시작되었지만, 오픈소스 공개는 그 뒤입니다."
+          "explanationKo": "[오답 · 함정: 개발 시작 = 공개] Pixar 내부 사용은 더 일찍 시작되었지만, 오픈소스 공개는 그 뒤입니다.",
+          "explanationEn": "Pixar's earlier internal development should not be confused with its public open-source release."
         },
         {
           "id": "B",
           "text": "2016",
           "textKo": "2016년",
           "correct": true,
-          "explanationKo": "[정답] USD는 Pixar가 영화 제작 파이프라인용으로 개발해 2016년에 오픈소스로 공개했습니다."
+          "explanationKo": "[정답] USD는 Pixar가 영화 제작 파이프라인용으로 개발해 2016년에 오픈소스로 공개했습니다.",
+          "explanationEn": "2016 is the year Pixar released USD as open source."
         },
         {
           "id": "C",
           "text": "2020",
           "textKo": "2020년",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 최근 확산 시기 = 공개 연도] 산업 전반으로 확산된 시기와 공개 연도를 혼동한 것입니다."
+          "explanationKo": "[오답 · 함정: 최근 확산 시기 = 공개 연도] 산업 전반으로 확산된 시기와 공개 연도를 혼동한 것입니다.",
+          "explanationEn": "Later industry adoption does not change the original open-source release year."
         },
         {
           "id": "D",
           "text": "2023",
           "textKo": "2023년",
           "correct": false,
-          "explanationKo": "[오답 · 함정: AOUSD 설립 = 공개] 2023년은 AOUSD가 설립된 해입니다. 오픈소스 공개는 그보다 앞섭니다."
+          "explanationKo": "[오답 · 함정: AOUSD 설립 = 공개] 2023년은 AOUSD가 설립된 해입니다. 오픈소스 공개는 그보다 앞섭니다.",
+          "explanationEn": "2023 marks AOUSD's formation, not the original public release of USD."
         }
       ],
       "answer": "B",
@@ -10048,7 +10117,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Pixar released USD as open source in 2016 after developing the technology for its production pipelines. The Alliance for OpenUSD was founded later in 2023. Remember: 2016 open-source release, 2023 alliance."
     },
     {
       "id": "QM-03-055",
@@ -10067,28 +10137,32 @@
           "text": "It certifies individual products as fully USD-compatible",
           "textKo": "개별 제품이 USD와 완전히 호환된다고 인증한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: AOUSD = 제품 인증 기관] AOUSD는 제품 인증 기관이 아닙니다. 제품별 호환성은 여전히 수용 테스트로 확인합니다."
+          "explanationKo": "[오답 · 함정: AOUSD = 제품 인증 기관] AOUSD는 제품 인증 기관이 아닙니다. 제품별 호환성은 여전히 수용 테스트로 확인합니다.",
+          "explanationEn": "Alliance participation does not certify every product as fully compatible with every workflow."
         },
         {
           "id": "B",
           "text": "It sells commercial licenses that are required to use OpenUSD",
           "textKo": "OpenUSD를 쓰는 데 필요한 상용 라이선스를 판매한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 표준 단체 = 라이선스 판매] OpenUSD는 오픈소스입니다. AOUSD가 사용 라이선스를 파는 것이 아닙니다."
+          "explanationKo": "[오답 · 함정: 표준 단체 = 라이선스 판매] OpenUSD는 오픈소스입니다. AOUSD가 사용 라이선스를 파는 것이 아닙니다.",
+          "explanationEn": "OpenUSD is open source; AOUSD is not a vendor selling mandatory commercial usage licenses."
         },
         {
           "id": "C",
           "text": "It documents and standardizes the OpenUSD specification",
           "textKo": "상호운용성을 위해 OpenUSD 사양을 문서화하고 표준화한다",
           "correct": true,
-          "explanationKo": "[정답] AOUSD는 OpenUSD 사양을 문서화·표준화해 여러 산업과 툴 간 상호운용성을 높이는 것이 목표입니다."
+          "explanationKo": "[정답] AOUSD는 OpenUSD 사양을 문서화·표준화해 여러 산업과 툴 간 상호운용성을 높이는 것이 목표입니다.",
+          "explanationEn": "Documenting and standardizing the OpenUSD specification is central to the alliance's interoperability mission."
         },
         {
           "id": "D",
           "text": "It replaces openusd.org as the only place to get the source code",
           "textKo": "소스 코드를 받는 유일한 곳으로 openusd.org를 대체한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 단체 = 배포처] 오픈소스 저장소와 openusd.org 문서는 그대로 커뮤니티 자원입니다."
+          "explanationKo": "[오답 · 함정: 단체 = 배포처] 오픈소스 저장소와 openusd.org 문서는 그대로 커뮤니티 자원입니다.",
+          "explanationEn": "The open-source repository and openusd.org documentation remain important technical resources."
         }
       ],
       "answer": "C",
@@ -10108,7 +10182,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "The Alliance for OpenUSD advances documented specifications and standardization to improve interoperability across independent implementations and industries. Its standards work does not guarantee every product's compatibility with a particular pipeline, so feature-specific acceptance testing remains important. Remember: standardization is not blanket certification."
     },
     {
       "id": "QM-04-001",
