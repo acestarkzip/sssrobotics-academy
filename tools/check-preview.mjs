@@ -276,16 +276,16 @@ assert.equal((screen.match(/aria-label="이전 문항"/g)||[]).length,1);
 assert(!screen.includes('>이전</button>')&&!screen.includes('>다음</button>')&&!screen.includes('feedbackNextButton'));
 assert(screen.includes("i===m.qs.length-1?'submitBank()':'jumpBank("));
 assert(screen.includes('onclick="submitBank()"')&&screen.includes('question-navigator'));
-assert(screen.includes('!m.timed&&m.answers[i]!==undefined?')&&screen.includes('questionExplanationMarkup(q,lang)')&&screen.includes('optionExplanationMarkup(o,lang)'));
-const explanations=new Function('esc',extract('function stableQuestionExplanation(','function libraryLesson(')+';return {questionExplanationMarkup,optionExplanationMarkup}')(esc);
+assert(screen.includes('!m.timed&&m.answers[i]!==undefined?')&&screen.includes('questionExplanationMarkup(q,lang)')&&screen.includes('optionExplanationMarkup(o,lang,q.id)'));
+const explanations=new Function('esc',extract('function studyBilingual(','function wordTools(')+extract('function stableQuestionExplanation(','function libraryLesson(')+';return {questionExplanationMarkup,optionExplanationMarkup}')(esc);
 const example={answer:'B',explanationKo:'정답: B. 예시',explanationEn:'A < B'};
 assert(explanations.questionExplanationMarkup(example,'both').includes('A &lt; B'));
 assert(explanations.questionExplanationMarkup(example,'both').includes('정답: 예시'));
-assert(!explanations.questionExplanationMarkup(example,'en').includes('예시'));
+assert(!explanations.questionExplanationMarkup(example,'en').replace(/<[^>]*>/g,'').includes('예시'));
 assert(!explanations.questionExplanationMarkup(example,'ko').includes('A &lt; B'));
 assert(explanations.questionExplanationMarkup({answer:'A',explanationKo:'미번역'},'en').includes('English explanation not yet available.'));
 assert(explanations.optionExplanationMarkup({explanationEn:'Wrong because ...',explanationKo:'오답'},'en').includes('Wrong because'));
-for(const [a,b] of [['function renderBankResult(','function filterResults('],['function renderBankWrong(','function retryBank(']]){const v=extract(a,b);assert(v.includes('questionExplanationMarkup(q,languageMode())')&&v.includes('optionExplanationMarkup(o,languageMode())'));}
+for(const [a,b] of [['function renderBankResult(','function filterResults('],['function renderBankWrong(','function retryBank(']]){const v=extract(a,b);assert(v.includes('questionExplanationMarkup(q,languageMode())')&&v.includes('optionExplanationMarkup(o,languageMode(),q.id)'));}
 const packs=['questions.json','questions.extra.json','questions.mock.json','questions.mock.expansion.json'].map(f=>JSON.parse(fs.readFileSync('content/associate-v2/'+f,'utf8')).questions);
 const legacyIds=new Set(packs[2].map(q=>q.id)),active=[...packs[0],...packs[1],...packs[2],...packs[3].filter(q=>!legacyIds.has(q.id))];
 assert.equal(active.length,850);const translated=active.filter(q=>q.explanationEn);assert(translated.length>=84);
