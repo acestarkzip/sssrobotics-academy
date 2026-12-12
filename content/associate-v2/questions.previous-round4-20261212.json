@@ -1,0 +1,427 @@
+{
+  "schemaVersion": "1.1.0",
+  "questions": [
+    {
+      "id": "Q-D2-026",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which Python call opens a stage without loading any payloads?",
+      "stemKo": "페이로드(Payload)를 하나도 로드하지 않고 스테이지(Stage)를 여는 Python 호출은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Usd.Stage.Open(path, Usd.Stage.LoadAll)",
+          "textKo": "Usd.Stage.Open(path, Usd.Stage.LoadAll)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름만 보고 고르기] LoadAll은 모든 페이로드를 로드하는 기본 정책입니다. 요구와 정반대입니다."
+        },
+        {
+          "id": "B",
+          "text": "Usd.Stage.Open(path, Usd.Stage.LoadNone)",
+          "textKo": "Usd.Stage.Open(path, Usd.Stage.LoadNone)",
+          "correct": true,
+          "explanationKo": "[정답] LoadNone 정책으로 열면 페이로드를 하나도 불러오지 않습니다. 이후 stage.Load(경로)로 필요한 것만 로드합니다."
+        },
+        {
+          "id": "C",
+          "text": "Sdf.Layer.FindOrOpen(path).Clear()",
+          "textKo": "Sdf.Layer.FindOrOpen(path).Clear()",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 내용을 비우면 가볍다] Clear()는 레이어 내용을 지우는 위험한 호출입니다. 로드 정책과는 관계가 없습니다."
+        },
+        {
+          "id": "D",
+          "text": "Usd.Stage.CreateNew(path)",
+          "textKo": "Usd.Stage.CreateNew(path)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 새로 만들면 빈 상태] CreateNew는 새 파일과 스테이지를 만듭니다. 기존 장면을 여는 함수가 아닙니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. LoadNone 정책으로 엽니다.\n\n왜 그런가요?\nUsd.Stage.Open의 두 번째 인자가 로드 정책입니다. LoadNone으로 가볍게 연 뒤, 작업할 부분만 stage.Load로 불러오는 것이 큰 장면을 다루는 기본 방법입니다.\n\n기억 팁: None = 아무것도 안 싣는다.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 2번째 문단",
+      "sourceIds": [
+        "R10"
+      ],
+      "tags": [
+        "scope:advanced",
+        "skill:적용",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-028",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A stage was opened with Usd.Stage.LoadNone. Which call loads only the payload of /Cell/Robot_07 and its descendants?",
+      "stemKo": "Usd.Stage.LoadNone으로 스테이지(Stage)를 열었습니다. /Cell/Robot_07과 그 하위의 페이로드(Payload)만 로드하는 호출은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "stage.Reload()",
+          "textKo": "stage.Reload()",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 다시 읽기 = 로드] Reload는 레이어를 디스크에서 다시 읽습니다. 어떤 페이로드를 로드할지는 바꾸지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "stage.Flatten()",
+          "textKo": "stage.Flatten()",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 합치면 로드된다] Flatten은 현재 합성 결과를 레이어 하나로 굽는 함수입니다. 로드 제어 기능이 아닙니다."
+        },
+        {
+          "id": "C",
+          "text": "Usd.Stage.Open(path, Usd.Stage.LoadAll)",
+          "textKo": "Usd.Stage.Open(path, Usd.Stage.LoadAll)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 다시 열면 된다] 새 스테이지를 열면서 모든 페이로드를 불러옵니다. '하나만' 로드하라는 요구와 다릅니다."
+        },
+        {
+          "id": "D",
+          "text": "stage.Load(\"/Cell/Robot_07\")",
+          "textKo": "stage.Load(\"/Cell/Robot_07\")",
+          "correct": true,
+          "explanationKo": "[정답] Load(경로)는 그 경로와 하위의 페이로드만 불러옵니다. 반대로 Unload(경로)로 다시 내릴 수 있습니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. stage.Load(\"/Cell/Robot_07\")를 호출합니다.\n\n왜 그런가요?\nLoadNone으로 연 스테이지는 페이로드가 모두 내려진 상태입니다. 여기서 Load(경로)로 필요한 로봇만 올리고, Unload(경로)로 내리면서 메모리에 올라온 범위를 조절합니다.\n\n기억 팁: LoadNone으로 열고, Load로 골라 싣기.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 2번째 문단",
+      "sourceIds": [
+        "R10"
+      ],
+      "tags": [
+        "scope:advanced",
+        "skill:적용",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D2-047",
+      "domainId": "D2",
+      "objectiveId": "2.7",
+      "lessonIds": [
+        "L-D2-07"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Which Python method lists the specs that contribute to an attribute, strongest first?",
+      "stemKo": "어트리뷰트(Attribute)에 기여하는 스펙(Spec)을 강한 순서대로 나열하는 Python 메서드는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "prim.GetPropertyNames()",
+          "textKo": "prim.GetPropertyNames()",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름이 비슷한 메서드] GetPropertyNames는 프림이 가진 프로퍼티 이름 목록입니다. 값의 출처(스펙)는 보여 주지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "attr.GetPropertyStack()",
+          "textKo": "attr.GetPropertyStack()",
+          "correct": true,
+          "explanationKo": "[정답] 기여 프로퍼티 스펙을 강한 순서로 조사하는 API입니다. 첫 스펙이 항상 실제 값의 출처라는 의미는 아닙니다."
+        },
+        {
+          "id": "C",
+          "text": "stage.Flatten()",
+          "textKo": "stage.Flatten()",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 합쳐 보면 알 수 있다] Flatten은 출처 정보를 지운 레이어 하나를 만듭니다. 누가 값을 줬는지 오히려 알 수 없게 됩니다."
+        },
+        {
+          "id": "D",
+          "text": "stage.Reload()",
+          "textKo": "stage.Reload()",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 새로 읽으면 보인다] Reload는 레이어를 디스크에서 다시 읽을 뿐 출처 목록을 보여 주지 않습니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B.\n\n프로퍼티 스택은 기여 스펙을 조사하는 진단 도구입니다. 실제 값 해소에는 질의 시간과 값의 소스도 확인해야 합니다. 함수명 암기는 선택 심화 학습이며 이 문항의 상황형 교체는 후속 작업 대상입니다.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」",
+      "sourceIds": [
+        "R13"
+      ],
+      "tags": [
+        "scope:advanced",
+        "skill:기억",
+        "v2"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "Q-D3-023",
+      "domainId": "D3",
+      "objectiveId": "3.4",
+      "lessonIds": [
+        "L-D3-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which Python utility helps collect the layers and assets that a deliverable depends on, for a version manifest?",
+      "stemKo": "버전 매니페스트를 만들기 위해 결과물이 의존하는 레이어(Layer)와 에셋을 수집하는 데 도움이 되는 Python 유틸리티는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "UsdUtils.FlattenLayerStack",
+          "textKo": "UsdUtils.FlattenLayerStack",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 모으기 = 합치기] FlattenLayerStack은 레이어 스택을 레이어 하나로 합칩니다. 의존 파일 목록을 만들지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "UsdUtils.ComputeAllDependencies",
+          "textKo": "UsdUtils.ComputeAllDependencies",
+          "correct": true,
+          "explanationKo": "[정답] 연결된 레이어, 텍스처 같은 에셋, 찾지 못한 경로를 한 번에 돌려줍니다. 여기에 버전 정보를 붙이면 매니페스트가 됩니다."
+        },
+        {
+          "id": "C",
+          "text": "UsdUtils.ComputeUsdStageStats",
+          "textKo": "UsdUtils.ComputeUsdStageStats",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: Compute로 시작하면 다 같다] 이 함수는 프림 수 같은 스테이지 통계를 계산합니다. 의존 파일 목록은 만들지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "Sdf.Path.IsValidIdentifier",
+          "textKo": "Sdf.Path.IsValidIdentifier",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 검사 함수면 된다] 이 함수는 이름이 프림 이름 규칙에 맞는지만 확인합니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. UsdUtils.ComputeAllDependencies입니다.\n\n왜 그런가요?\n매니페스트를 손으로 만들면 텍스처 같은 파일을 빠뜨리기 쉽습니다. ComputeAllDependencies로 의존 파일을 자동으로 모은 뒤 각 파일의 정확한 버전을 함께 기록하면 재현 가능한 목록이 됩니다.\n\n기억 팁: 의존성 모으기 = ComputeAllDependencies.\n\n다시 볼 곳: 레슨 「버전 관리와 재현성」 【보충: 의존성 목록을 자동으로 모으는 도구】 문단",
+      "sourceIds": [
+        "R15"
+      ],
+      "tags": [
+        "scope:advanced",
+        "skill:기억",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
+    },
+    {
+      "id": "Q-D3-028",
+      "domainId": "D3",
+      "objectiveId": "3.5",
+      "lessonIds": [
+        "L-D3-05"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A script calls prim.CreateAttribute(\"sss:maxPayloadKg\", Sdf.ValueTypeNames.Float) with default arguments for a property that no schema defines, sets 5.0, and exports the layer to USDA. How is the property written?",
+      "stemKo": "스크립트가 어떤 스키마(Schema)에도 정의되지 않은 프로퍼티에 대해 기본 인자로 prim.CreateAttribute(\"sss:maxPayloadKg\", Sdf.ValueTypeNames.Float)를 호출하고 5.0을 설정한 뒤, 레이어(Layer)를 USDA로 내보냅니다. 이 프로퍼티는 어떻게 기록됩니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "As a customData entry: customData = { float sss:maxPayloadKg = 5 }",
+          "textKo": "customData 항목으로: customData = { float sss:maxPayloadKg = 5 }",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 커스텀 = customData] CreateAttribute는 메타데이터가 아니라 어트리뷰트를 만듭니다. customData와는 다른 곳입니다."
+        },
+        {
+          "id": "B",
+          "text": "As custom float sss:maxPayloadKg = 5",
+          "textKo": "custom float sss:maxPayloadKg = 5 로 기록된다",
+          "correct": true,
+          "explanationKo": "[정답] CreateAttribute의 custom 인자는 기본값이 True입니다. 그래서 USDA에 '스키마에 없는 프로퍼티'라는 표시인 custom이 붙습니다."
+        },
+        {
+          "id": "C",
+          "text": "It is not written, because only schema-defined properties are saved",
+          "textKo": "기록되지 않는다. 스키마에 정의된 프로퍼티만 저장되기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 스키마 밖 값은 버려진다] 스키마에 없는 프로퍼티도 정상적으로 저장됩니다."
+        },
+        {
+          "id": "D",
+          "text": "As float sss:maxPayloadKg = 5, with no custom keyword",
+          "textKo": "custom 키워드 없이 float sss:maxPayloadKg = 5",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: custom은 직접 켜야 한다] custom 인자의 기본값이 True라서 따로 지정하지 않아도 custom이 붙습니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. custom float sss:maxPayloadKg = 5로 기록됩니다.\n\n왜 그런가요?\nUSDA의 custom 키워드는 '이 프로퍼티는 스키마가 정의한 것이 아니다'라는 표시입니다. 이름의 sss: 네임스페이스와 함께 보면 팀 전용 커스텀 프로퍼티임을 한눈에 알 수 있습니다.\n\n기억 팁: 스키마 밖 프로퍼티 = custom 표시.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 핵심 용어(Custom Property)와 본문 3번째 문단",
+      "sourceIds": [
+        "R20"
+      ],
+      "tags": [
+        "scope:advanced",
+        "skill:적용",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      }
+    },
+    {
+      "id": "Q-D2-076",
+      "domainId": "D2",
+      "objectiveId": "2.7",
+      "lessonIds": [
+        "L-D2-07"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Which Python call reports whether an attribute's value came from its default or from time samples?",
+      "stemKo": "어트리뷰트 값이 기본값에서 왔는지 타임 샘플에서 왔는지 알려 주는 Python 호출은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "stage.ExportToString()",
+          "textKo": "stage.ExportToString() 호출",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 내보내기 = 진단] ExportToString()은 합쳐진 내용을 텍스트로 내보낼 뿐입니다. 값이 기본값에서 왔는지 샘플에서 왔는지 따로 알려 주지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "attr.GetResolveInfo()",
+          "textKo": "attr.GetResolveInfo()",
+          "correct": true,
+          "explanationKo": "[정답] GetResolveInfo()는 값이 기본값에서 왔는지, 타임 샘플에서 왔는지 같은 출처 종류를 알려 줍니다. 질의 시간 문제를 진단할 때 씁니다."
+        },
+        {
+          "id": "C",
+          "text": "prim.GetTypeName()",
+          "textKo": "prim.GetTypeName() 호출",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 타입 = 출처] GetTypeName()은 프림의 타입 이름만 돌려줍니다. 값의 출처 종류는 알려 주지 않습니다."
+        },
+        {
+          "id": "D",
+          "text": "layer.Export()",
+          "textKo": "layer.Export() 호출",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 저장 = 진단] Export()는 레이어를 파일로 저장합니다. 값이 어디서 왔는지는 보여 주지 않습니다."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 출처 종류는 GetResolveInfo()로 확인합니다.\n\n왜 그런가요?\n진단 도구로는 usdview의 Layer Stack/Composition 패널, Python의 GetPrimStack(), GetPropertyStack(), GetResolveInfo()가 있습니다. GetResolveInfo()는 값이 기본값에서 왔는지 타임 샘플에서 왔는지 같은 출처 종류도 알려 줍니다.\n\n기억 팁: 어디서 왔나(종류) = ResolveInfo.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 · 복습 키워드: 진단 도구",
+      "sourceIds": [
+        "R13",
+        "R11",
+        "R14"
+      ],
+      "tags": [
+        "practice-extra",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-01-010",
+      "domainId": "D1",
+      "objectiveId": "1.5",
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A Sphere prim is defined but its radius is never authored. What do GetRadiusAttr().Get() and HasAuthoredValue() return?",
+      "stemKo": "Sphere 프림을 정의했지만 radius는 한 번도 작성하지 않았습니다. GetRadiusAttr().Get()과 HasAuthoredValue()는 각각 무엇을 돌려줍니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "None and False, because nothing has been authored yet",
+          "textKo": "아직 아무것도 작성하지 않았으므로 None과 False",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 작성 안 함 = 값 없음] 스키마가 정의한 어트리뷰트는 작성하지 않아도 스키마의 폴백 값을 돌려줍니다."
+        },
+        {
+          "id": "B",
+          "text": "1.0 and True, because Define authors the default radius",
+          "textKo": "Define이 기본 반지름을 작성하므로 1.0과 True",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 폴백 = 작성된 값] Define은 반지름을 작성하지 않습니다. 값은 스키마의 폴백에서 오므로 HasAuthoredValue는 False입니다."
+        },
+        {
+          "id": "C",
+          "text": "0.0 and False, because numeric attributes start at zero",
+          "textKo": "숫자 어트리뷰트는 0에서 시작하므로 0.0과 False",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 숫자 기본은 0] 폴백 값은 스키마마다 정해져 있습니다. Sphere의 radius 폴백은 1.0입니다."
+        },
+        {
+          "id": "D",
+          "text": "1.0 and False: the schema fallback, with no authored opinion",
+          "textKo": "1.0과 False: 스키마 폴백이며 작성된 값은 없다",
+          "correct": true,
+          "explanationKo": "[정답] Sphere 스키마는 radius의 폴백을 1.0으로 정합니다. 작성된 오피니언이 없으므로 HasAuthoredValue()는 False입니다."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 작성하지 않은 스키마 어트리뷰트는 폴백 값(1.0)을 돌려주고, 작성 여부는 False입니다.\n\n왜 그런가요?\n스키마는 프로퍼티와 그 폴백 값까지 정의하는 설계도입니다. 그래서 값을 쓰지 않아도 Get()은 폴백을 주고, 실제로 어떤 레이어에 적혔는지는 HasAuthoredValue()로 따로 확인합니다.\n\n기억 팁: 폴백은 '읽을 때만' 생긴다. 파일에는 없다.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 본문 1~2번째 문단",
+      "sourceIds": [
+        "R05",
+        "R32"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M1",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    }
+  ]
+}

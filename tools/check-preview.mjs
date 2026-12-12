@@ -60,7 +60,7 @@ assert(html.includes('class="settings-trigger"'));assert(html.includes('flash-co
 assert(extract('function bankScreen()','function bankBackLabel').includes('정답입니다'));assert(!extract('function mockScreen()','function pickMock').includes('q.explanationKo'));console.log('PASS: feedback placed in bank practice, legacy mock unchanged');
 
 const draftCode=extract('function questionRevision(q)','function persistBankDraft');
-const helpers=new Function(draftCode+'return {cleanBankDraft,serializeBank,restoreBankDraft,questionRevision}')();
+const helpers=new Function(draftCode+'return {cleanBankDraft,serializeBank,restoreBankDraft,questionRevision,priorRevisionPool}')();
 const qs=allQuestions.slice(0,55),now=Date.now(),m={id:'session-test',qs,orders:qs.map(q=>q.options.slice().reverse()),answers:{0:qs[0].options[0].id,4:qs[4].options[2].id},flags:[4,8],pos:4,timed:true,started:now,end:now+3600000,form:'A',source:'bank'};
 const d=helpers.serializeBank(m);assert(d);const restored=helpers.restoreBankDraft(JSON.parse(JSON.stringify(d)),allQuestions);
 assert.deepEqual(restored.qs.map(q=>q.id),qs.map(q=>q.id));assert.deepEqual(restored.orders.map(o=>o.map(x=>x.id)),d.orders);assert.deepEqual(restored.answers,m.answers);assert.deepEqual(restored.flags,m.flags);assert.equal(restored.pos,4);assert.equal(restored.end,m.end);assert.equal(restored.form,'A');assert.deepEqual(clean({...legacy,bankDraft:d}).bankDraft,d);
@@ -218,3 +218,23 @@ reviewSaveOk=false;assert.equal(reviewRemove('bankWrong'),false);assert.deepEqua
 reviewSaveOk=true;assert.equal(reviewRemove('bankWrong'),true);assert.deepEqual(reviewState.bankWrong,[]);assert.equal(reviewRemove('wrong',0),true);assert.deepEqual(reviewState.wrong,[1]);assert.equal(reviewState.total,10);assert.equal(reviewState.right,6);assert.equal(reviewRemove('bankHistory'),false);assert.deepEqual(reviewState.bankDraft,{id:'test'});
 assert(html.includes('onclick="clearBankWrong()"'));assert(html.includes('deleteBankWrong('));assert(html.includes('onclick="clearBasicWrong()"'));assert(html.includes('deleteBasicWrong('));assert(html.includes('shuffle(wrongQuestions()).slice(0,200)'));assert(html.includes('저장된 오답은 유지됩니다.'));
 console.log('PASS: individual and full wrong-note deletion, save-failure rollback, historical score preservation, bounded retries and load error handling');
+
+// GPT R4: restore drafts containing mixed archive generations and current items.
+{
+const read=p=>JSON.parse(fs.readFileSync('content/associate-v2/'+p,'utf8')).questions;
+const a1=read('questions.previous-20261212.json'),a2=read('questions.previous-round4-20261212.json'),current=[...read('questions.json'),...read('questions.extra.json'),...read('questions.mock.json'),...read('questions.mock.expansion.json').filter(q=>!/^QM-0[12]-/.test(q.id))];
+assert.equal(a1.length,125);assert.equal(a2.length,7);assert.equal(current.length,850);
+const old=a1.find(q=>!a2.some(x=>x.id===q.id)),latestOld=a2[0],fresh=current.find(q=>q.id!==old.id&&q.id!==latestOld.id);const mixed=[old,latestOld,fresh];
+const draft={id:'r4-mixed',ids:mixed.map(q=>q.id),revisions:mixed.map(helpers.questionRevision),orders:mixed.map(q=>q.options.map(o=>o.id).reverse()),answers:{0:old.answer,1:latestOld.answer},flags:[1],pos:1,timed:false,started:Date.now(),end:0,source:'bank',form:null};
+const pool=helpers.priorRevisionPool(draft,current,[...a1,...a2]);const restored=helpers.restoreBankDraft(draft,pool);assert(restored);assert.deepEqual(restored.qs.map(helpers.questionRevision),draft.revisions);assert.deepEqual(restored.answers,draft.answers);assert.deepEqual(restored.orders.map(o=>o.map(x=>x.id)),draft.orders);
+const earlier={...latestOld,stem:latestOld.stem+' earlier revision'};const earlierDraft={...draft,ids:[earlier.id],revisions:[helpers.questionRevision(earlier)],orders:[earlier.options.map(o=>o.id)],answers:{},flags:[],pos:0};assert.equal(helpers.priorRevisionPool(earlierDraft,current,[earlier,...a2])[0].stem,earlier.stem);assert.equal(helpers.restoreBankDraft(earlierDraft,helpers.priorRevisionPool(earlierDraft,current,a2)),null);
+console.log('PASS: R4 mixed generations, same-ID archived revisions and fail-closed restore');
+}
+
+// R7: previous translated questions must resolve by exact revision.
+{
+const read=p=>JSON.parse(fs.readFileSync('content/associate-v2/'+p,'utf8')).questions;
+const old=read('questions.previous-round7-20261212.json'),current=[...read('questions.json'),...read('questions.extra.json'),...read('questions.mock.json'),...read('questions.mock.expansion.json').filter(q=>!/^QM-0[12]-/.test(q.id))];
+assert.equal(old.length,4);for(const q of old){const now=current.find(x=>x.id===q.id);assert(now);assert.equal(now.answer,q.answer);assert.notEqual(helpers.questionRevision(now),helpers.questionRevision(q));const d={ids:[q.id],revisions:[helpers.questionRevision(q)]};assert.equal(helpers.questionRevision(helpers.priorRevisionPool(d,current,old)[0]),d.revisions[0]);}
+console.log('PASS: R7 previous translation revisions preserved');
+}
