@@ -78,7 +78,12 @@ assert.ok(html.includes('JSON.stringify(l.examPhrasesKo||[])'));
 assert.ok(html.includes('5문항 이상 제출한 영역'));
 assert.ok(html.includes('누적 제출 기준이며 반복 응시도 포함됩니다'));
 assert.ok(html.includes('그림으로 보는 이용 가이드'));
-assert.ok(html.includes('데이터 및 앱 정보</h2><button class="wide" onclick="productGuidePage()"'));
+// Verify the guide remains accessible inside the settings information group, independent of button styling.
+const settingsInfoGroup=html.slice(html.indexOf('<section class="card settings-info-group">'));
+assert.ok(settingsInfoGroup.startsWith('<section class="card settings-info-group">'));
+const settingsInfoEnd=settingsInfoGroup.indexOf('</section>');
+assert.ok(settingsInfoEnd>0);
+assert.match(settingsInfoGroup.slice(0,settingsInfoEnd), /<button\b[^>]*\bonclick="productGuidePage\(\)"[^>]*>아카데미 이용 가이드<\/button>/);
 const release=JSON.parse(readFileSync('release.json','utf8'));
 assert.match(release.build,/^beta-\d{4}\.\d{2}\.\d{2}\.\d+$/);
 assert.ok(html.includes("ACADEMY_BUILD='"+release.build+"'"));
