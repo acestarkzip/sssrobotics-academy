@@ -6623,28 +6623,32 @@
           "text": "A value authored in a layer, which other layers may contradict",
           "textKo": "레이어에 적힌 값. 다른 레이어는 다른 값을 적을 수 있다",
           "correct": true,
-          "explanationKo": "[정답] 레이어에 적힌 값 하나하나가 오피니언입니다. 같은 프로퍼티에 여러 레이어가 서로 다른 오피니언을 낼 수 있고, 컴포지션이 그중 하나를 고릅니다."
+          "explanationKo": "[정답] 레이어에 적힌 값 하나하나가 오피니언입니다. 같은 프로퍼티에 여러 레이어가 서로 다른 오피니언을 낼 수 있고, 컴포지션이 그중 하나를 고릅니다.",
+          "explanationEn": "An authored value is an opinion even when another layer supplies a conflicting value."
         },
         {
           "id": "B",
           "text": "A reviewer's comment stored in a separate review database",
           "textKo": "별도 리뷰 데이터베이스에 저장해 둔 검토자의 코멘트 기록",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 오피니언 = 사람의 코멘트] 이름 때문에 생기는 오해입니다. 오피니언은 레이어 안에 적힌 데이터 값이지 리뷰 메모가 아닙니다."
+          "explanationKo": "[오답 · 함정: 오피니언 = 사람의 코멘트] 이름 때문에 생기는 오해입니다. 오피니언은 레이어 안에 적힌 데이터 값이지 리뷰 메모가 아닙니다.",
+          "explanationEn": "A review comment outside the USD scene description is not the composition concept of an opinion."
         },
         {
           "id": "C",
           "text": "The final value that the composed stage reports for a property",
           "textKo": "합성된 스테이지가 프로퍼티에 대해 보고하는 최종 값",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 오피니언 = 최종 결과] 최종 값은 여러 오피니언 중 가장 강한 것이 선택된 결과입니다. 오피니언 자체는 선택 전의 후보 값입니다."
+          "explanationKo": "[오답 · 함정: 오피니언 = 최종 결과] 최종 값은 여러 오피니언 중 가장 강한 것이 선택된 결과입니다. 오피니언 자체는 선택 전의 후보 값입니다.",
+          "explanationEn": "The composed value is the result of resolution, not necessarily every authored opinion."
         },
         {
           "id": "D",
           "text": "A prim that exists only in memory and is never saved",
           "textKo": "메모리에만 있고 파일로는 저장되지 않는 임시 프림",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 오피니언 = 임시 데이터] 저장되지 않는 임시 변경은 세션 레이어의 특징입니다. 오피니언은 저장 여부와 관계없는 값의 단위입니다."
+          "explanationKo": "[오답 · 함정: 오피니언 = 임시 데이터] 저장되지 않는 임시 변경은 세션 레이어의 특징입니다. 오피니언은 저장 여부와 관계없는 값의 단위입니다.",
+          "explanationEn": "Opinions can be persistent or temporary; they are not defined by whether a prim is saved."
         }
       ],
       "answer": "A",
@@ -6664,7 +6668,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "An opinion is authored scene-description data in a layer, such as a property value. Multiple layers can author competing opinions, and composition and value resolution determine the resulting value on the stage. Remember: an authored candidate is not necessarily the resolved result."
     },
     {
       "id": "QM-03-002",
@@ -6683,28 +6688,32 @@
           "text": "Yes, because the session layer is the strongest layer and always wins",
           "textKo": "예. 세션 레이어가 가장 강하므로 항상 이긴다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 가장 강함 = 영구 저장] 세션 레이어는 열려 있는 동안 가장 강할 뿐입니다. 파일로 남지 않으면 다시 열었을 때 그 값도 없습니다."
+          "explanationKo": "[오답 · 함정: 가장 강함 = 영구 저장] 세션 레이어는 열려 있는 동안 가장 강할 뿐입니다. 파일로 남지 않으면 다시 열었을 때 그 값도 없습니다.",
+          "explanationEn": "A strong session opinion cannot affect the reopened stage if it was not retained."
         },
         {
           "id": "B",
           "text": "Yes, because saving the root layer also writes the session layer into it",
           "textKo": "예. 루트 레이어를 저장하면 세션 레이어 내용도 함께 기록된다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 저장 = 모든 레이어 합쳐 저장] 루트 레이어 저장은 루트 레이어 자신의 내용만 씁니다. 세션 레이어 내용은 기본적으로 저장되지 않습니다."
+          "explanationKo": "[오답 · 함정: 저장 = 모든 레이어 합쳐 저장] 루트 레이어 저장은 루트 레이어 자신의 내용만 씁니다. 세션 레이어 내용은 기본적으로 저장되지 않습니다.",
+          "explanationEn": "Saving the root layer does not merge session-layer contents into it."
         },
         {
           "id": "C",
           "text": "No, because the session layer is not saved with the root layer by default",
           "textKo": "아니요. 세션 레이어는 기본적으로 루트 레이어와 함께 저장되지 않는다",
           "correct": true,
-          "explanationKo": "[정답] 세션 레이어는 '이번에만 적용할 변경'을 담는 임시 레이어입니다. 루트 레이어를 저장해도 기록되지 않아 다시 열면 로봇이 보입니다."
+          "explanationKo": "[정답] 세션 레이어는 '이번에만 적용할 변경'을 담는 임시 레이어입니다. 루트 레이어를 저장해도 기록되지 않아 다시 열면 로봇이 보입니다.",
+          "explanationEn": "The temporary session visibility opinion is absent on reopening the root layer alone."
         },
         {
           "id": "D",
           "text": "No, because hiding is not an opinion and is never stored in any layer",
           "textKo": "아니요. 숨기기는 오피니언이 아니어서 어느 레이어에도 저장되지 않는다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 숨기기는 데이터가 아니다] 숨기기도 세션 레이어에 적힌 오피니언입니다. 그 레이어가 저장되지 않아서 사라질 뿐입니다."
+          "explanationKo": "[오답 · 함정: 숨기기는 데이터가 아니다] 숨기기도 세션 레이어에 적힌 오피니언입니다. 그 레이어가 저장되지 않아서 사라질 뿐입니다.",
+          "explanationEn": "Visibility can be authored as an attribute opinion; its disappearance here is due to session persistence."
         }
       ],
       "answer": "C",
@@ -6724,7 +6733,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "The robot is visible again, assuming no other hiding opinion exists. Saving the root layer does not automatically persist the anonymous session layer's temporary visibility override. Session opinions can be strong while the stage is open without being permanent. Remember: strength and persistence are separate."
     },
     {
       "id": "QM-03-003",
@@ -6743,28 +6753,32 @@
           "text": "A relationship, so that it can point at different prims over time",
           "textKo": "릴레이션십. 시간에 따라 다른 프림을 가리킬 수 있다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 릴레이션십도 애니메이션된다] 릴레이션십은 타임 샘플을 가질 수 없습니다. 시간에 따라 다른 대상을 가리키게 만들 수 없습니다."
+          "explanationKo": "[오답 · 함정: 릴레이션십도 애니메이션된다] 릴레이션십은 타임 샘플을 가질 수 없습니다. 시간에 따라 다른 대상을 가리키게 만들 수 없습니다.",
+          "explanationEn": "Relationship target lists cannot be time-sampled."
         },
         {
           "id": "B",
           "text": "An attribute, which can have a default value and time samples",
           "textKo": "어트리뷰트. 기본값과 타임 샘플을 모두 가질 수 있다",
           "correct": true,
-          "explanationKo": "[정답] 어트리뷰트는 시간과 무관한 기본값과 특정 시간의 값인 타임 샘플을 가질 수 있어 애니메이션이 가능합니다."
+          "explanationKo": "[정답] 어트리뷰트는 시간과 무관한 기본값과 특정 시간의 값인 타임 샘플을 가질 수 있어 애니메이션이 가능합니다.",
+          "explanationEn": "Attributes support both default values and numeric time samples."
         },
         {
           "id": "C",
           "text": "Both kinds, as long as the stage defines a time code range",
           "textKo": "스테이지에 타임코드 범위만 있으면 두 종류 모두",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 재생 범위가 있으면 모두 가능] 재생 범위 메타데이터는 타임 샘플 가능 여부를 바꾸지 않습니다. 릴레이션십은 여전히 불가능합니다."
+          "explanationKo": "[오답 · 함정: 재생 범위가 있으면 모두 가능] 재생 범위 메타데이터는 타임 샘플 가능 여부를 바꾸지 않습니다. 릴레이션십은 여전히 불가능합니다.",
+          "explanationEn": "The stage playback range does not enable time sampling for relationships."
         },
         {
           "id": "D",
           "text": "Neither; only prim metadata can vary over time",
           "textKo": "둘 다 아니다. 시간에 따라 변하는 것은 프림 메타데이터뿐이다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 메타데이터가 시간 값을 담는다] 메타데이터는 타임 샘플을 가질 수 없습니다. 시간에 따라 변하는 값은 어트리뷰트에 둡니다."
+          "explanationKo": "[오답 · 함정: 메타데이터가 시간 값을 담는다] 메타데이터는 타임 샘플을 가질 수 없습니다. 시간에 따라 변하는 값은 어트리뷰트에 둡니다.",
+          "explanationEn": "Metadata is not time-sampled; attributes are the appropriate data model for animated values."
         }
       ],
       "answer": "B",
@@ -6784,7 +6798,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Attributes can hold typed default values and numeric time samples, allowing values to vary over time. Relationships contain target paths and do not support time samples; metadata is also not time-sampled. Remember: animate attribute values."
     },
     {
       "id": "QM-03-004",
@@ -6803,28 +6818,32 @@
           "text": "Its value is the same on every prim that uses the schema",
           "textKo": "스키마를 쓰는 모든 프림에서 값이 같다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: uniform = 모든 프림에 공통] 각 프림은 자기 값을 가질 수 있습니다. uniform은 프림 사이가 아니라 시간에 대한 성질입니다."
+          "explanationKo": "[오답 · 함정: uniform = 모든 프림에 공통] 각 프림은 자기 값을 가질 수 있습니다. uniform은 프림 사이가 아니라 시간에 대한 성질입니다.",
+          "explanationEn": "Different prims can have different uniform attribute values."
         },
         {
           "id": "B",
           "text": "It can only hold one of a fixed list of tokens",
           "textKo": "정해진 토큰 목록 중 하나만 담을 수 있다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: uniform = 허용 값 목록] 허용 값 목록은 스키마의 다른 정보입니다. uniform은 값이 시간에 따라 변하는지에 관한 표시입니다."
+          "explanationKo": "[오답 · 함정: uniform = 허용 값 목록] 허용 값 목록은 스키마의 다른 정보입니다. uniform은 값이 시간에 따라 변하는지에 관한 표시입니다.",
+          "explanationEn": "Allowed token values are a separate schema constraint from variability."
         },
         {
           "id": "C",
           "text": "It is hidden from tools that do not know the schema",
           "textKo": "스키마를 모르는 도구에서는 숨겨진다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: uniform = 숨김] uniform은 보이는지 여부와 관계가 없습니다. 스키마를 모르는 도구도 값 자체는 읽을 수 있습니다."
+          "explanationKo": "[오답 · 함정: uniform = 숨김] uniform은 보이는지 여부와 관계가 없습니다. 스키마를 모르는 도구도 값 자체는 읽을 수 있습니다.",
+          "explanationEn": "Uniform does not control whether an authored attribute is visible to a tool."
         },
         {
           "id": "D",
           "text": "Its value is intended to remain constant over time",
           "textKo": "값이 시간에 따라 일정하게 유지되도록 의도되었다",
           "correct": true,
-          "explanationKo": "[정답] uniform은 시간 독립적인 값에 대한 작성 의도를 나타냅니다. 값 API가 타임 샘플 작성을 항상 금지하지는 않습니다."
+          "explanationKo": "[정답] uniform은 시간 독립적인 값에 대한 작성 의도를 나타냅니다. 값 API가 타임 샘플 작성을 항상 금지하지는 않습니다.",
+          "explanationEn": "The designation indicates that the value is intended to remain constant over time."
         }
       ],
       "answer": "D",
@@ -6845,7 +6864,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-12"
-      }
+      },
+      "explanationEn": "The uniform variability designation expresses the intention that the attribute remain time-independent. It does not require all prims to share a value, and it is not an absolute API-level prohibition on authored time samples. Consumers should respect the schema's variability contract. Remember: uniform describes time variability."
     },
     {
       "id": "QM-03-005",
@@ -6864,28 +6884,32 @@
           "text": "tool still targets /Tools/Gripper; inner still targets /Robot/Hand",
           "textKo": "tool은 여전히 /Tools/Gripper, inner는 여전히 /Robot/Hand",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 경로는 그대로] 레퍼런스로 가져온 범위 안의 타깃은 새 위치(/Cell/R1 아래)로 다시 매핑됩니다. /Robot/Hand가 그대로 남지 않습니다."
+          "explanationKo": "[오답 · 함정: 경로는 그대로] 레퍼런스로 가져온 범위 안의 타깃은 새 위치(/Cell/R1 아래)로 다시 매핑됩니다. /Robot/Hand가 그대로 남지 않습니다.",
+          "explanationEn": "The internal target is remapped, rather than retaining its original source path."
         },
         {
           "id": "B",
           "text": "tool is remapped to /Cell/R1/Gripper; inner to /Cell/R1/Hand",
           "textKo": "tool은 /Cell/R1/Gripper로, inner는 /Cell/R1/Hand로 다시 매핑",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 모두 새 위치로] /Tools/Gripper는 /Robot 밖이라 레퍼런스 범위에 들어오지 않습니다. 없는 경로를 지어내 매핑하지 않습니다."
+          "explanationKo": "[오답 · 함정: 모두 새 위치로] /Tools/Gripper는 /Robot 밖이라 레퍼런스 범위에 들어오지 않습니다. 없는 경로를 지어내 매핑하지 않습니다.",
+          "explanationEn": "The outside target cannot be mapped by inventing a child path beneath R1."
         },
         {
           "id": "C",
           "text": "tool still targets /Tools/Gripper; inner is remapped to /Cell/R1/Hand",
           "textKo": "tool은 여전히 /Tools/Gripper, inner는 /Cell/R1/Hand로 다시 매핑",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 범위 밖 타깃 유지] 범위 밖 타깃은 그대로 남지 않고 끊어집니다. 셀 스테이지에는 /Tools/Gripper가 없을 수도 있기 때문입니다."
+          "explanationKo": "[오답 · 함정: 범위 밖 타깃 유지] 범위 밖 타깃은 그대로 남지 않고 끊어집니다. 셀 스테이지에는 /Tools/Gripper가 없을 수도 있기 때문입니다.",
+          "explanationEn": "The external target is not preserved by this reference mapping, although the internal target maps correctly."
         },
         {
           "id": "D",
           "text": "tool has no target; inner is remapped to /Cell/R1/Hand",
           "textKo": "tool은 타깃 없음, inner는 /Cell/R1/Hand로 다시 매핑",
           "correct": true,
-          "explanationKo": "[정답] 레퍼런스 범위 안의 타깃(/Robot/Hand)만 /Cell/R1/Hand로 다시 매핑되고, 범위 밖 타깃(/Tools/Gripper)은 끊어져 빈 목록이 됩니다."
+          "explanationKo": "[정답] 레퍼런스 범위 안의 타깃(/Robot/Hand)만 /Cell/R1/Hand로 다시 매핑되고, 범위 밖 타깃(/Tools/Gripper)은 끊어져 빈 목록이 됩니다.",
+          "explanationEn": "The out-of-scope tool target is omitted, and the internal Hand target maps beneath /Cell/R1."
         }
       ],
       "answer": "D",
@@ -6906,7 +6930,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "The inner target maps from /Robot/Hand to /Cell/R1/Hand. The tool target points outside the referenced /Robot subtree and cannot be mapped through this reference; in the stated setup it is omitted from the composed target list. Remember: internal targets follow the referenced namespace."
     },
     {
       "id": "QM-03-006",
@@ -6925,28 +6950,32 @@
           "text": ".usdc",
           "textKo": ".usdc",
           "correct": true,
-          "explanationKo": "[정답] .usdc는 Crate라 불리는 바이너리 포맷입니다. 용량이 작고 로딩이 빨라 대용량 지오메트리나 캐시에 알맞습니다."
+          "explanationKo": "[정답] .usdc는 Crate라 불리는 바이너리 포맷입니다. 용량이 작고 로딩이 빨라 대용량 지오메트리나 캐시에 알맞습니다.",
+          "explanationEn": "USDC is the Crate binary encoding."
         },
         {
           "id": "B",
           "text": ".usda",
           "textKo": ".usda",
           "correct": false,
-          "explanationKo": "[오답 · 함정: a는 archive] .usda는 사람이 읽을 수 있는 텍스트 포맷입니다. 바이너리가 아닙니다."
+          "explanationKo": "[오답 · 함정: a는 archive] .usda는 사람이 읽을 수 있는 텍스트 포맷입니다. 바이너리가 아닙니다.",
+          "explanationEn": "USDA is the human-readable text encoding."
         },
         {
           "id": "C",
           "text": ".usdz",
           "textKo": ".usdz",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 가장 작은 파일 = Crate] .usdz는 여러 파일을 묶은 비압축 zip 패키지입니다. Crate 인코딩 자체를 가리키지 않습니다."
+          "explanationKo": "[오답 · 함정: 가장 작은 파일 = Crate] .usdz는 여러 파일을 묶은 비압축 zip 패키지입니다. Crate 인코딩 자체를 가리키지 않습니다.",
+          "explanationEn": "USDZ is a package that can contain USD layers and other assets, not the Crate encoding itself."
         },
         {
           "id": "D",
           "text": ".usd",
           "textKo": ".usd",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 기본 확장자 = 바이너리] .usd는 텍스트일 수도 바이너리일 수도 있는 범용 확장자입니다. 확장자만으로 Crate라고 할 수 없습니다."
+          "explanationKo": "[오답 · 함정: 기본 확장자 = 바이너리] .usd는 텍스트일 수도 바이너리일 수도 있는 범용 확장자입니다. 확장자만으로 Crate라고 할 수 없습니다.",
+          "explanationEn": "The generic .usd extension does not identify one specific encoding."
         }
       ],
       "answer": "A",
@@ -6966,7 +6995,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "USDC is the binary USD layer encoding known as Crate. It is often suitable for large geometry or cached numerical data, while USDA provides readable text. A generic .usd file may use either encoding. Remember: C stands for Crate."
     },
     {
       "id": "QM-03-007",
@@ -6985,28 +7015,32 @@
           "text": "Opening fails, because one stage cannot mix text and binary layers",
           "textKo": "한 스테이지에 텍스트와 바이너리를 섞을 수 없어 열기가 실패한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 포맷을 통일해야 한다] 포맷은 레이어마다 따로 정할 수 있습니다. 섞어도 컴포지션은 문제없이 동작합니다."
+          "explanationKo": "[오답 · 함정: 포맷을 통일해야 한다] 포맷은 레이어마다 따로 정할 수 있습니다. 섞어도 컴포지션은 문제없이 동작합니다.",
+          "explanationEn": "Mixed USD layer encodings are supported in one composition."
         },
         {
           "id": "B",
           "text": "scan.usdc wins every conflict, because binary layers are stronger",
           "textKo": "바이너리 레이어가 더 강하므로 scan.usdc가 모든 충돌에서 이긴다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 바이너리 = 더 강함] 포맷은 강도와 관계없습니다. 강도는 서브레이어 목록에서의 위치로 정해집니다."
+          "explanationKo": "[오답 · 함정: 바이너리 = 더 강함] 포맷은 강도와 관계없습니다. 강도는 서브레이어 목록에서의 위치로 정해집니다.",
+          "explanationEn": "Binary storage has no inherent strength advantage over text storage."
         },
         {
           "id": "C",
           "text": "Both compose normally; their order in the list decides strength",
           "textKo": "둘 다 정상적으로 합성되며, 강도는 목록 순서로 정해진다",
           "correct": true,
-          "explanationKo": "[정답] 레이어의 인코딩은 컴포지션에 영향을 주지 않습니다. 두 레이어는 평소처럼 합성되고, 목록에서 앞에 있는 쪽이 강합니다."
+          "explanationKo": "[정답] 레이어의 인코딩은 컴포지션에 영향을 주지 않습니다. 두 레이어는 평소처럼 합성되고, 목록에서 앞에 있는 쪽이 강합니다.",
+          "explanationEn": "Both layers participate normally, with strength determined by their authored stack positions."
         },
         {
           "id": "D",
           "text": "scan.usdc is first converted to text, so it loads more slowly",
           "textKo": "scan.usdc를 먼저 텍스트로 변환하므로 더 느리게 로드된다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 텍스트로 통일해서 읽는다] 각 레이어는 자기 포맷 그대로 읽힙니다. 바이너리는 오히려 로딩이 빠른 편입니다."
+          "explanationKo": "[오답 · 함정: 텍스트로 통일해서 읽는다] 각 레이어는 자기 포맷 그대로 읽힙니다. 바이너리는 오히려 로딩이 빠른 편입니다.",
+          "explanationEn": "OpenUSD can read each supported encoding directly without first converting binary data to text."
         }
       ],
       "answer": "C",
@@ -7026,7 +7060,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Text USDA and binary USDC layers can compose together in the same stage. In the stated sublayer list, layout.usda is stronger than scan.usdc for competing local opinions. The storage encoding does not set composition strength. Remember: ordering, not encoding."
     },
     {
       "id": "QM-03-008",
@@ -7045,28 +7080,32 @@
           "text": "UsdShade",
           "textKo": "UsdShade",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 표면 = 셰이딩] UsdShade는 재질, 셰이더, 재질 바인딩을 다룹니다. 형상과 변환은 다른 도메인입니다."
+          "explanationKo": "[오답 · 함정: 표면 = 셰이딩] UsdShade는 재질, 셰이더, 재질 바인딩을 다룹니다. 형상과 변환은 다른 도메인입니다.",
+          "explanationEn": "UsdShade describes materials, shaders and related connections."
         },
         {
           "id": "B",
           "text": "UsdGeom",
           "textKo": "UsdGeom",
           "correct": true,
-          "explanationKo": "[정답] UsdGeom은 메시, 변환(Xform), 기본 도형, 포인트와 커브, 카메라를 담당합니다."
+          "explanationKo": "[정답] UsdGeom은 메시, 변환(Xform), 기본 도형, 포인트와 커브, 카메라를 담당합니다.",
+          "explanationEn": "UsdGeom defines Xform and Mesh as well as other geometric and spatial scene schemas."
         },
         {
           "id": "C",
           "text": "UsdPhysics",
           "textKo": "UsdPhysics",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 위치 = 물리] UsdPhysics는 리지드 바디, 충돌체, 질량, 조인트를 기술합니다. 변환 자체는 UsdGeom의 일입니다."
+          "explanationKo": "[오답 · 함정: 위치 = 물리] UsdPhysics는 리지드 바디, 충돌체, 질량, 조인트를 기술합니다. 변환 자체는 UsdGeom의 일입니다.",
+          "explanationEn": "UsdPhysics describes physical properties and constraints, not the Xform and Mesh typed schemas."
         },
         {
           "id": "D",
           "text": "UsdSkel",
           "textKo": "UsdSkel",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 계층 = 스켈레톤] UsdSkel은 스켈레톤과 스키닝을 다룹니다. 일반 메시와 Xform은 포함하지 않습니다."
+          "explanationKo": "[오답 · 함정: 계층 = 스켈레톤] UsdSkel은 스켈레톤과 스키닝을 다룹니다. 일반 메시와 Xform은 포함하지 않습니다.",
+          "explanationEn": "UsdSkel provides skeletal and skinning data rather than defining general Xform and Mesh types."
         }
       ],
       "answer": "B",
@@ -7086,7 +7125,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Xform and Mesh belong to UsdGeom, the schema domain for geometry, transformations and related scene data. Other domains provide shading, physics and skeletal animation definitions. Remember: Geom covers shapes and transforms."
     },
     {
       "id": "QM-03-009",
@@ -7105,28 +7145,32 @@
           "text": "One renderer read a corrupted copy, because one USD file gives one image",
           "textKo": "USD 파일 하나는 이미지 하나를 만드므로 한쪽이 손상된 사본을 읽었다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 같은 파일 = 같은 이미지] 같은 데이터를 읽어도 렌더러마다 계산 방식이 다를 수 있습니다. 파일 손상을 먼저 가정할 이유는 없습니다."
+          "explanationKo": "[오답 · 함정: 같은 파일 = 같은 이미지] 같은 데이터를 읽어도 렌더러마다 계산 방식이 다를 수 있습니다. 파일 손상을 먼저 가정할 이유는 없습니다.",
+          "explanationEn": "Different rendering results do not establish that one source file is corrupt."
         },
         {
           "id": "B",
           "text": "UsdLux values are suggestions that renderers are not meant to read",
           "textKo": "UsdLux 값은 렌더러가 읽지 않는 참고 사항일 뿐이다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 기술 = 무시해도 되는 메모] UsdLux는 조명을 기술하는 표준 스키마입니다. 렌더러는 이 값을 읽고 자기 방식으로 조명을 계산합니다."
+          "explanationKo": "[오답 · 함정: 기술 = 무시해도 되는 메모] UsdLux는 조명을 기술하는 표준 스키마입니다. 렌더러는 이 값을 읽고 자기 방식으로 조명을 계산합니다.",
+          "explanationEn": "UsdLux defines meaningful lighting properties rather than arbitrary comments to ignore."
         },
         {
           "id": "C",
           "text": "OpenUSD itself computed the lighting twice and saved two results",
           "textKo": "OpenUSD가 조명을 두 번 계산해 두 결과를 저장했다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: USD가 계산을 실행한다] USD는 조명을 기술할 뿐 계산하지 않습니다. 계산은 렌더러(런타임)의 일입니다."
+          "explanationKo": "[오답 · 함정: USD가 계산을 실행한다] USD는 조명을 기술할 뿐 계산하지 않습니다. 계산은 렌더러(런타임)의 일입니다.",
+          "explanationEn": "USD scene description does not itself calculate and store the two rendered lighting results."
         },
         {
           "id": "D",
           "text": "USD describes the light; each renderer computes the result its own way",
           "textKo": "USD는 조명을 기술하고, 결과는 렌더러마다 자기 방식으로 계산한다",
           "correct": true,
-          "explanationKo": "[정답] 기술(description)과 실행(behavior)은 다릅니다. 같은 기술을 받아도 실제 계산은 각 렌더러가 하므로 결과가 다를 수 있습니다."
+          "explanationKo": "[정답] 기술(description)과 실행(behavior)은 다릅니다. 같은 기술을 받아도 실제 계산은 각 렌더러가 하므로 결과가 다를 수 있습니다.",
+          "explanationEn": "Renderers can interpret the same light description using different implementations and settings."
         }
       ],
       "answer": "D",
@@ -7146,7 +7190,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "UsdLux describes the authored light, but the renderer interprets that description and computes the image. Differences in light implementation, shading, exposure or color management may produce different brightness. Compare render conditions before concluding that data is damaged. Remember: description is not execution."
     },
     {
       "id": "QM-03-010",
@@ -7165,28 +7210,32 @@
           "text": "The prims become SssGripperAPI-typed and lose their original types",
           "textKo": "프림의 타입이 SssGripperAPI로 바뀌고 원래 타입을 잃는다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: API 적용 = 타입 변경] API 스키마는 타입을 바꾸지 않습니다. 플러그인 유무와 관계없이 타입은 그대로입니다."
+          "explanationKo": "[오답 · 함정: API 적용 = 타입 변경] API 스키마는 타입을 바꾸지 않습니다. 플러그인 유무와 관계없이 타입은 그대로입니다.",
+          "explanationEn": "Applying an API schema does not replace the prim's typed schema."
         },
         {
           "id": "B",
           "text": "The tool understands the gripper data, because the schema is in the file",
           "textKo": "스키마가 파일에 들어 있으므로 도구가 그리퍼 데이터를 이해한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 파일에 적으면 의미가 전달된다] 파일에는 적용 기록만 있습니다. 의미와 폴백 값은 스키마 정의(플러그인)를 가진 도구만 압니다."
+          "explanationKo": "[오답 · 함정: 파일에 적으면 의미가 전달된다] 파일에는 적용 기록만 있습니다. 의미와 폴백 값은 스키마 정의(플러그인)를 가진 도구만 압니다.",
+          "explanationEn": "The applied-schema identifier alone does not supply its definition or behavior to an unsupported tool."
         },
         {
           "id": "C",
           "text": "The data can still be read, but the tool does not know what it means",
           "textKo": "데이터는 읽을 수 있지만 도구는 그 의미를 모른다",
           "correct": true,
-          "explanationKo": "[정답] 스키마의 가치는 합의된 의미입니다. 정의를 모르는 도구는 값을 일반 데이터로 볼 뿐, 그리퍼에 관한 뜻이나 폴백 값을 알지 못합니다."
+          "explanationKo": "[정답] 스키마의 가치는 합의된 의미입니다. 정의를 모르는 도구는 값을 일반 데이터로 볼 뿐, 그리퍼에 관한 뜻이나 폴백 값을 알지 못합니다.",
+          "explanationEn": "Explicitly authored data may be accessible without the plugin, but the schema's intended meaning and fallbacks may be unavailable."
         },
         {
           "id": "D",
           "text": "The file refuses to open until the partner installs a converter",
           "textKo": "협력사가 변환기를 설치할 때까지 파일이 열리지 않는다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 모르는 스키마 = 열기 실패] 모르는 스키마가 있어도 파일은 보통 열립니다. 문제는 의미가 전달되지 않는다는 점입니다."
+          "explanationKo": "[오답 · 함정: 모르는 스키마 = 열기 실패] 모르는 스키마가 있어도 파일은 보통 열립니다. 문제는 의미가 전달되지 않는다는 점입니다.",
+          "explanationEn": "An unknown schema does not inherently prevent a USD file from opening."
         }
       ],
       "answer": "C",
@@ -7206,7 +7255,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Authored data and the applied-schema identifier can remain readable without the custom schema plugin, but the partner tool may lack the schema-defined properties, fallbacks and intended semantics. Distribute and register the definition and implement relevant consumer support. Remember: schema application is not automatic semantic support."
     },
     {
       "id": "QM-03-011",
@@ -7225,28 +7275,32 @@
           "text": "As CollectionAPI:lidar",
           "textKo": "CollectionAPI:lidar로",
           "correct": true,
-          "explanationKo": "[정답] 다중 적용 API 스키마는 '스키마 이름:인스턴스 이름' 형태로 기록되어, 같은 스키마를 이름만 바꿔 여러 번 적용할 수 있습니다."
+          "explanationKo": "[정답] 다중 적용 API 스키마는 '스키마 이름:인스턴스 이름' 형태로 기록되어, 같은 스키마를 이름만 바꿔 여러 번 적용할 수 있습니다.",
+          "explanationEn": "The identifier includes the actual instance name, CollectionAPI:lidar."
         },
         {
           "id": "B",
           "text": "As CollectionAPI, without the instance name",
           "textKo": "인스턴스 이름 없이 CollectionAPI로",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이름은 버려진다] 인스턴스 이름이 없으면 여러 컬렉션을 구분할 수 없습니다. 다중 적용 스키마는 이름까지 함께 기록합니다."
+          "explanationKo": "[오답 · 함정: 이름은 버려진다] 인스턴스 이름이 없으면 여러 컬렉션을 구분할 수 없습니다. 다중 적용 스키마는 이름까지 함께 기록합니다.",
+          "explanationEn": "Omitting the instance name would not distinguish the different collection applications."
         },
         {
           "id": "C",
           "text": "As CollectionAPI:default, a reserved name",
           "textKo": "예약 이름 CollectionAPI:default로",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 예약 이름으로 바뀐다] 적용할 때 준 인스턴스 이름(lidar)이 그대로 쓰입니다. 'default'로 바꾸는 규칙은 없습니다."
+          "explanationKo": "[오답 · 함정: 예약 이름으로 바뀐다] 적용할 때 준 인스턴스 이름(lidar)이 그대로 쓰입니다. 'default'로 바꾸는 규칙은 없습니다.",
+          "explanationEn": "The specified lidar name is not automatically replaced by default."
         },
         {
           "id": "D",
           "text": "As PhysicsCollisionAPI, a physics alias",
           "textKo": "물리용 별칭 PhysicsCollisionAPI로",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이름이 비슷한 스키마] CollectionAPI(프림 묶음)와 CollisionAPI(충돌체)는 전혀 다른 스키마입니다. 이름이 비슷해 헷갈리기 쉽습니다."
+          "explanationKo": "[오답 · 함정: 이름이 비슷한 스키마] CollectionAPI(프림 묶음)와 CollisionAPI(충돌체)는 전혀 다른 스키마입니다. 이름이 비슷해 헷갈리기 쉽습니다.",
+          "explanationEn": "PhysicsCollisionAPI is a separate schema with different semantics."
         }
       ],
       "answer": "A",
@@ -7267,7 +7321,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "A multiple-apply API schema records its schema identifier together with the instance name. CollectionAPI applied with the name lidar is recorded as CollectionAPI:lidar, allowing separate named collections on one prim. Remember: multiple-apply uses schema:instance."
     },
     {
       "id": "QM-03-012",
@@ -7286,28 +7341,32 @@
           "text": "0.5, halfway between the two samples",
           "textKo": "0.5, 두 샘플의 중간값",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 항상 선형 보간] 선형 보간이라면 0.5가 맞지만, 이 스테이지는 held 방식이라 중간값을 계산하지 않습니다."
+          "explanationKo": "[오답 · 함정: 항상 선형 보간] 선형 보간이라면 0.5가 맞지만, 이 스테이지는 held 방식이라 중간값을 계산하지 않습니다.",
+          "explanationEn": "0.5 would be the midpoint under linear interpolation, not the specified held mode."
         },
         {
           "id": "B",
           "text": "0.0, the earlier sample is held",
           "textKo": "0.0, 앞 샘플 값을 유지",
           "correct": true,
-          "explanationKo": "[정답] held 방식에서는 다음 샘플이 나올 때까지 앞 샘플 값(0.0)을 그대로 유지합니다."
+          "explanationKo": "[정답] held 방식에서는 다음 샘플이 나올 때까지 앞 샘플 값(0.0)을 그대로 유지합니다.",
+          "explanationEn": "The earlier sample of 0.0 is held between times 0 and 10."
         },
         {
           "id": "C",
           "text": "1.0, the next sample is used early",
           "textKo": "1.0, 다음 샘플 값을 미리 사용",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 다음 값을 당겨 씀] held는 앞 값을 유지하는 방식입니다. 다음 샘플을 미리 쓰지 않습니다."
+          "explanationKo": "[오답 · 함정: 다음 값을 당겨 씀] held는 앞 값을 유지하는 방식입니다. 다음 샘플을 미리 쓰지 않습니다.",
+          "explanationEn": "The later value does not take effect before its sample time in held interpolation."
         },
         {
           "id": "D",
           "text": "No value, because 5 has no sample",
           "textKo": "값 없음, 시간 5에는 샘플이 없으므로",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 샘플 시간에만 값이 있음] 샘플 사이 시간에도 항상 값이 나옵니다. 방식(held/linear)에 따라 계산법만 다릅니다."
+          "explanationKo": "[오답 · 함정: 샘플 시간에만 값이 있음] 샘플 사이 시간에도 항상 값이 나옵니다. 방식(held/linear)에 따라 계산법만 다릅니다.",
+          "explanationEn": "A value can resolve at a time without an exact authored sample."
         }
       ],
       "answer": "B",
@@ -7328,7 +7387,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Held interpolation returns the earlier sample until the next sample time is reached. At time 5, the sample at time 0 is held, so the result is 0.0. Linear interpolation would instead produce 0.5. Remember: held means keep the preceding sample."
     },
     {
       "id": "QM-03-013",
@@ -7347,28 +7407,32 @@
           "text": "1.0 at Default, 3.0 at time 20",
           "textKo": "Default에서 1.0, 시간 20에서 3.0",
           "correct": false,
-          "explanationKo": "[오답 · 함정: Default도 샘플을 읽음] Default 시간 조회는 타임 샘플이 아니라 기본값(7.0)을 읽습니다."
+          "explanationKo": "[오답 · 함정: Default도 샘플을 읽음] Default 시간 조회는 타임 샘플이 아니라 기본값(7.0)을 읽습니다.",
+          "explanationEn": "Default time does not read the sample at numeric time zero."
         },
         {
           "id": "B",
           "text": "7.0 at Default, 7.0 at time 20",
           "textKo": "Default에서 7.0, 시간 20에서 7.0",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 범위 밖은 기본값] 샘플이 있으면 마지막 샘플 뒤 시간에도 마지막 샘플 값(3.0)을 유지합니다. 기본값으로 돌아가지 않습니다."
+          "explanationKo": "[오답 · 함정: 범위 밖은 기본값] 샘플이 있으면 마지막 샘플 뒤 시간에도 마지막 샘플 값(3.0)을 유지합니다. 기본값으로 돌아가지 않습니다.",
+          "explanationEn": "Numeric queries beyond the sample range hold the boundary sample rather than reverting to the default."
         },
         {
           "id": "C",
           "text": "7.0 at Default, no value at time 20",
           "textKo": "Default에서 7.0, 시간 20에서 값 없음",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 범위 밖은 값 없음] 마지막 샘플 뒤에도 값이 있습니다. 마지막 샘플 값이 유지됩니다."
+          "explanationKo": "[오답 · 함정: 범위 밖은 값 없음] 마지막 샘플 뒤에도 값이 있습니다. 마지막 샘플 값이 유지됩니다.",
+          "explanationEn": "The last sample supplies a value beyond its time boundary."
         },
         {
           "id": "D",
           "text": "7.0 at Default, 3.0 at time 20",
           "textKo": "Default에서 7.0, 시간 20에서 3.0",
           "correct": true,
-          "explanationKo": "[정답] Default 시간에는 기본값 7.0, 숫자 시간 20에는 타임 샘플이 우선하고 마지막 샘플 뒤라 3.0이 유지됩니다."
+          "explanationKo": "[정답] Default 시간에는 기본값 7.0, 숫자 시간 20에는 타임 샘플이 우선하고 마지막 샘플 뒤라 3.0이 유지됩니다.",
+          "explanationEn": "The default resolves to 7.0 and numeric time 20 resolves to 3.0."
         }
       ],
       "answer": "D",
@@ -7389,7 +7453,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "The Default query returns the separately authored default of 7.0. At numeric time 20, the time-sample sequence supplies the value; beyond its last sample at time 10, the boundary value of 3.0 is held. Remember: default and numeric time are distinct queries."
     },
     {
       "id": "QM-03-014",
@@ -7408,28 +7473,32 @@
           "text": "purpose",
           "textKo": "purpose",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 용도 = 모델 분류] purpose는 렌더링 용도를 나타내는 어트리뷰트입니다. 모델 계층 분류는 다른 필드가 합니다."
+          "explanationKo": "[오답 · 함정: 용도 = 모델 분류] purpose는 렌더링 용도를 나타내는 어트리뷰트입니다. 모델 계층 분류는 다른 필드가 합니다.",
+          "explanationEn": "purpose is an imageable attribute describing intended representation use, not model kind."
         },
         {
           "id": "B",
           "text": "kind",
           "textKo": "kind",
           "correct": true,
-          "explanationKo": "[정답] kind는 component, assembly, group, subcomponent처럼 모델 계층에서의 역할을 나타내는 프림 메타데이터입니다."
+          "explanationKo": "[정답] kind는 component, assembly, group, subcomponent처럼 모델 계층에서의 역할을 나타내는 프림 메타데이터입니다.",
+          "explanationEn": "kind supplies the standard model-hierarchy classification."
         },
         {
           "id": "C",
           "text": "customData",
           "textKo": "customData",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 사용자 정의 키로 분류] customData는 팀이 정한 자유 키-값입니다. 모델 계층의 표준 분류는 kind입니다."
+          "explanationKo": "[오답 · 함정: 사용자 정의 키로 분류] customData는 팀이 정한 자유 키-값입니다. 모델 계층의 표준 분류는 kind입니다.",
+          "explanationEn": "customData is an extensible annotation dictionary, not the standard kind field."
         },
         {
           "id": "D",
           "text": "defaultPrim",
           "textKo": "defaultPrim",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 대표 프림 = 분류] defaultPrim은 레이어 메타데이터로, 경로 없이 레퍼런스할 때 쓸 프림을 정합니다."
+          "explanationKo": "[오답 · 함정: 대표 프림 = 분류] defaultPrim은 레이어 메타데이터로, 경로 없이 레퍼런스할 때 쓸 프림을 정합니다.",
+          "explanationEn": "defaultPrim is layer metadata identifying a default target prim."
         }
       ],
       "answer": "B",
@@ -7449,7 +7518,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "kind is prim metadata that classifies the prim's model-hierarchy role, such as component, assembly or group. It is distinct from rendering purpose and the layer's default reference target. Remember: kind describes model classification."
     },
     {
       "id": "QM-03-015",
@@ -7468,28 +7538,32 @@
           "text": "0.1 m, because one unit is one millimeter",
           "textKo": "0.1 m. 1단위가 1밀리미터이기 때문이다",
           "correct": true,
-          "explanationKo": "[정답] metersPerUnit = 0.001은 1단위가 0.001 m, 즉 1 mm라는 뜻입니다. 100단위 × 0.001 m = 0.1 m입니다."
+          "explanationKo": "[정답] metersPerUnit = 0.001은 1단위가 0.001 m, 즉 1 mm라는 뜻입니다. 100단위 × 0.001 m = 0.1 m입니다.",
+          "explanationEn": "Each unit represents one millimeter, so 100 units equal 0.1 meters."
         },
         {
           "id": "B",
           "text": "100 m, because USD values are always in meters",
           "textKo": "100 m. USD 값은 항상 미터이기 때문이다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 단위는 항상 미터] 단위는 metersPerUnit이 정합니다. 작성하지 않으면 폴백은 0.01(센티미터)이고, 미터가 기본이 아닙니다."
+          "explanationKo": "[오답 · 함정: 단위는 항상 미터] 단위는 metersPerUnit이 정합니다. 작성하지 않으면 폴백은 0.01(센티미터)이고, 미터가 기본이 아닙니다.",
+          "explanationEn": "USD length values are not universally interpreted as meters."
         },
         {
           "id": "C",
           "text": "1 m, because the fallback unit is the centimeter",
           "textKo": "1 m. 폴백 단위가 센티미터이기 때문이다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 작성된 값보다 폴백 우선] 폴백 0.01은 metersPerUnit이 없을 때만 씁니다. 이 스테이지는 0.001을 작성했습니다."
+          "explanationKo": "[오답 · 함정: 작성된 값보다 폴백 우선] 폴백 0.01은 metersPerUnit이 없을 때만 씁니다. 이 스테이지는 0.001을 작성했습니다.",
+          "explanationEn": "The centimeter fallback does not apply when an explicit 0.001 convention is authored."
         },
         {
           "id": "D",
           "text": "It cannot be known, because upAxis = Z changes the scale",
           "textKo": "upAxis = Z가 크기를 바꾸므로 알 수 없다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 축이 크기를 바꾼다] upAxis는 위쪽 방향만 정합니다. 크기 해석은 metersPerUnit만으로 계산합니다."
+          "explanationKo": "[오답 · 함정: 축이 크기를 바꾼다] upAxis는 위쪽 방향만 정합니다. 크기 해석은 metersPerUnit만으로 계산합니다.",
+          "explanationEn": "The up-axis declaration does not change the calculation of linear size."
         }
       ],
       "answer": "A",
@@ -7509,7 +7583,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "The cube's untransformed edge length is 100 times 0.001 meters, or 0.1 m (10 cm). The authored metersPerUnit value overrides the fallback. Z-up defines orientation and does not change the linear conversion. Remember: meters = stage units times metersPerUnit."
     },
     {
       "id": "QM-03-016",
@@ -7528,28 +7603,32 @@
           "text": "Only the robot's geometry; variant sets and payloads stay behind in robot.usda",
           "textKo": "로봇 형상만 온다. 배리언트 세트와 페이로드는 robot.usda에 남는다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 레퍼런스는 결과만 복사한다] 레퍼런스는 프림의 오피니언과 아크를 그대로 가져옵니다. 안쪽 아크도 함께 합성됩니다."
+          "explanationKo": "[오답 · 함정: 레퍼런스는 결과만 복사한다] 레퍼런스는 프림의 오피니언과 아크를 그대로 가져옵니다. 안쪽 아크도 함께 합성됩니다.",
+          "explanationEn": "A reference does not inherently discard the source's variants and payload arcs."
         },
         {
           "id": "B",
           "text": "The variant set and payload too, so the shot can switch and load them",
           "textKo": "배리언트 세트와 페이로드도 함께 와서 샷에서 선택과 로드를 할 수 있다",
           "correct": true,
-          "explanationKo": "[정답] 컴포지션 아크는 함께 쓸 수 있고 안쪽 아크도 그대로 합성됩니다. 샷에서 배리언트 선택을 바꾸고 페이로드를 로드·언로드할 수 있습니다."
+          "explanationKo": "[정답] 컴포지션 아크는 함께 쓸 수 있고 안쪽 아크도 그대로 합성됩니다. 샷에서 배리언트 선택을 바꾸고 페이로드를 로드·언로드할 수 있습니다.",
+          "explanationEn": "The composed asset retains its configuration and selective-loading mechanisms."
         },
         {
           "id": "C",
           "text": "An error, because a referenced prim cannot contain other arcs",
           "textKo": "레퍼런스된 프림은 다른 아크를 담을 수 없어 오류가 난다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 아크는 하나만] 아크는 얼마든지 조합할 수 있습니다. 레퍼런스한 에셋 안에 페이로드와 배리언트가 있는 것은 흔한 구조입니다."
+          "explanationKo": "[오답 · 함정: 아크는 하나만] 아크는 얼마든지 조합할 수 있습니다. 레퍼런스한 에셋 안에 페이로드와 배리언트가 있는 것은 흔한 구조입니다.",
+          "explanationEn": "Nested composition mechanisms are supported, subject to their normal rules."
         },
         {
           "id": "D",
           "text": "The variant set, while the payload becomes a plain reference",
           "textKo": "배리언트 세트는 오고, 페이로드는 일반 레퍼런스로 바뀐다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 페이로드가 레퍼런스로 바뀜] 레퍼런스를 거쳐도 페이로드는 페이로드로 남습니다. 그래서 샷에서 로드 여부를 정할 수 있습니다."
+          "explanationKo": "[오답 · 함정: 페이로드가 레퍼런스로 바뀜] 레퍼런스를 거쳐도 페이로드는 페이로드로 남습니다. 그래서 샷에서 로드 여부를 정할 수 있습니다.",
+          "explanationEn": "A nested payload remains a payload rather than becoming an ordinary reference."
         }
       ],
       "answer": "B",
@@ -7569,7 +7648,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "A reference composes the source hierarchy and its relevant nested composition mechanisms, including variant sets and payloads. The shot can author stronger variant selections and manage payload loading according to its load rules. Remember: references are live composition, not baked copies."
     },
     {
       "id": "QM-03-017",
@@ -7588,28 +7668,32 @@
           "text": "Payloads (P)",
           "textKo": "페이로드(Payloads, P)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 마지막에 로드되니 가장 약하다] 페이로드는 P로 레퍼런스보다 약하지만, 그보다 더 약한 아크가 하나 있습니다."
+          "explanationKo": "[오답 · 함정: 마지막에 로드되니 가장 약하다] 페이로드는 P로 레퍼런스보다 약하지만, 그보다 더 약한 아크가 하나 있습니다.",
+          "explanationEn": "Payloads are weaker than references but stronger than specializes in this ordering."
         },
         {
           "id": "B",
           "text": "Local opinions (L)",
           "textKo": "로컬(Local) 오피니언, L",
           "correct": false,
-          "explanationKo": "[오답 · 함정: L이 맨 앞이라 약하다] 순서는 강한 것부터 적습니다. L은 가장 강합니다."
+          "explanationKo": "[오답 · 함정: L이 맨 앞이라 약하다] 순서는 강한 것부터 적습니다. L은 가장 강합니다.",
+          "explanationEn": "Local opinions are the strongest category in the mnemonic."
         },
         {
           "id": "C",
           "text": "References (R)",
           "textKo": "레퍼런스(References, R)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 가져온 원본이 가장 약하다] 레퍼런스(R)는 페이로드와 스페셜라이즈보다 강합니다."
+          "explanationKo": "[오답 · 함정: 가져온 원본이 가장 약하다] 레퍼런스(R)는 페이로드와 스페셜라이즈보다 강합니다.",
+          "explanationEn": "References precede payloads and specializes in strength."
         },
         {
           "id": "D",
           "text": "Specializes (S)",
           "textKo": "스페셜라이즈(S)",
           "correct": true,
-          "explanationKo": "[정답] LIVRPS의 마지막 S, 스페셜라이즈가 가장 약합니다. 어디서든 덮어쓸 수 있는 기본값을 주는 아크입니다."
+          "explanationKo": "[정답] LIVRPS의 마지막 S, 스페셜라이즈가 가장 약합니다. 어디서든 덮어쓸 수 있는 기본값을 주는 아크입니다.",
+          "explanationEn": "Specializes is the weakest category and can provide overridable baseline opinions."
         }
       ],
       "answer": "D",
@@ -7629,7 +7713,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Specializes is the weakest category in the traditional LIVRPS ordering: Local, Inherits, VariantSets, References, Payloads, Specializes. It is useful for baseline opinions intended to be overridden by stronger contributions in the relevant structure. Remember: S is last."
     },
     {
       "id": "QM-03-018",
@@ -7648,28 +7733,32 @@
           "text": "2.0, from the payload",
           "textKo": "2.0, 페이로드에서",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 나중에 로드된 것이 이김] 로드 순서는 강도와 관계없습니다. LIVRPS에서 인헤릿(I)이 페이로드(P)보다 강합니다."
+          "explanationKo": "[오답 · 함정: 나중에 로드된 것이 이김] 로드 순서는 강도와 관계없습니다. LIVRPS에서 인헤릿(I)이 페이로드(P)보다 강합니다.",
+          "explanationEn": "A loaded payload remains weaker than the inherits opinion in this comparison."
         },
         {
           "id": "B",
           "text": "7.0, the two values summed",
           "textKo": "7.0, 두 값을 더한 값",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 값을 합친다] 오피니언은 더하지 않습니다. 가장 강한 오피니언 하나가 이깁니다."
+          "explanationKo": "[오답 · 함정: 값을 합친다] 오피니언은 더하지 않습니다. 가장 강한 오피니언 하나가 이깁니다.",
+          "explanationEn": "Competing scalar values are not summed."
         },
         {
           "id": "C",
           "text": "5.0, from the inherited class",
           "textKo": "5.0, 인헤릿한 클래스에서",
           "correct": true,
-          "explanationKo": "[정답] LIVRPS 순서에서 인헤릿(I)이 페이로드(P)보다 강하므로 클래스의 5.0이 이깁니다."
+          "explanationKo": "[정답] LIVRPS 순서에서 인헤릿(I)이 페이로드(P)보다 강하므로 클래스의 5.0이 이깁니다.",
+          "explanationEn": "The inherited class supplies 5.0 and wins the strength comparison."
         },
         {
           "id": "D",
           "text": "No value, because the opinions conflict",
           "textKo": "값 없음, 오피니언이 충돌하므로",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 충돌하면 값이 사라짐] 충돌은 오류가 아닙니다. 강도 순서로 하나를 고르는 것이 컴포지션입니다."
+          "explanationKo": "[오답 · 함정: 충돌하면 값이 사라짐] 충돌은 오류가 아닙니다. 강도 순서로 하나를 고르는 것이 컴포지션입니다.",
+          "explanationEn": "Competing opinions do not inherently cause an undefined value; strength resolves them."
         }
       ],
       "answer": "C",
@@ -7690,7 +7779,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "The resolved x value is 5.0. With no local opinion, the direct inherits contribution is stronger than the loaded payload contribution under LIVRPS. Loading status allows the payload to contribute but does not increase its strength. Remember: I precedes P."
     },
     {
       "id": "QM-03-019",
@@ -7709,28 +7799,32 @@
           "text": "1.5, because inside the asset the local opinion beats its variant",
           "textKo": "1.5. 에셋 안에서 로컬 오피니언이 배리언트를 이긴다",
           "correct": true,
-          "explanationKo": "[정답] 에셋 안쪽부터 판단합니다. 에셋 레이어 스택에서 직접 적은 값(L)이 배리언트(V)보다 강하므로 1.5가 에셋의 결과이고, 샷에는 다른 값이 없습니다."
+          "explanationKo": "[정답] 에셋 안쪽부터 판단합니다. 에셋 레이어 스택에서 직접 적은 값(L)이 배리언트(V)보다 강하므로 1.5가 에셋의 결과이고, 샷에는 다른 값이 없습니다.",
+          "explanationEn": "The local opinion inside the referenced asset wins over its variant in this scenario."
         },
         {
           "id": "B",
           "text": "0.5, because a selected variant always beats a referenced value",
           "textKo": "0.5. 선택된 배리언트는 레퍼런스된 값을 항상 이긴다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: V가 R보다 강하니 무조건 이긴다] V > R은 같은 프림에서 아크끼리 비교할 때입니다. 여기서는 에셋 안에서 L과 V를 먼저 비교합니다."
+          "explanationKo": "[오답 · 함정: V가 R보다 강하니 무조건 이긴다] V > R은 같은 프림에서 아크끼리 비교할 때입니다. 여기서는 에셋 안에서 L과 V를 먼저 비교합니다.",
+          "explanationEn": "Comparing V and R without accounting for their nested composition context gives the wrong result."
         },
         {
           "id": "C",
           "text": "0.5, because the variant was authored later in the file",
           "textKo": "0.5. 배리언트가 파일에서 더 나중에 적혔다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 나중에 적힌 것이 이긴다] 파일 안의 작성 순서는 강도와 관계없습니다. 강도는 어떤 방식으로 들어왔는지로 정해집니다."
+          "explanationKo": "[오답 · 함정: 나중에 적힌 것이 이긴다] 파일 안의 작성 순서는 강도와 관계없습니다. 강도는 어떤 방식으로 들어왔는지로 정해집니다.",
+          "explanationEn": "The order of text statements does not make a variant stronger than the asset's local value."
         },
         {
           "id": "D",
           "text": "1.0, because the two opinions are averaged inside the asset",
           "textKo": "1.0. 에셋 안에서 두 오피니언의 평균을 낸다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 충돌하면 평균] 컴포지션은 값을 합치거나 평균내지 않습니다. 가장 강한 하나만 선택합니다."
+          "explanationKo": "[오답 · 함정: 충돌하면 평균] 컴포지션은 값을 합치거나 평균내지 않습니다. 가장 강한 하나만 선택합니다.",
+          "explanationEn": "Competing scalar values resolve by strength, not averaging."
         }
       ],
       "answer": "A",
@@ -7750,7 +7844,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "The referenced asset's direct local opinion of 1.5 is stronger than the opinion of 0.5 inside its selected variant. That winning asset contribution is composed through the reference, and the shot has no stated stronger competing value. Remember: examine the actual nested composition structure."
     },
     {
       "id": "QM-03-020",
@@ -7769,28 +7864,32 @@
           "text": "A payload that loads the planned state only on demand",
           "textKo": "계획 상태를 필요할 때만 로드하는 페이로드 하나를 둔다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 전환 = 로드 제어] 페이로드는 로드 여부를 정할 뿐 '둘 중 하나 선택'을 표현하지 않습니다."
+          "explanationKo": "[오답 · 함정: 전환 = 로드 제어] 페이로드는 로드 여부를 정할 뿐 '둘 중 하나 선택'을 표현하지 않습니다.",
+          "explanationEn": "Payload loading does not by itself express a mutually exclusive choice between the two states."
         },
         {
           "id": "B",
           "text": "Specializes from an 'as built' class prim in the cell",
           "textKo": "셀 안의 '시공 상태' 클래스 프림에서 스페셜라이즈한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 기본값 = 대안] 스페셜라이즈는 덮어쓸 수 있는 약한 기본값을 줍니다. 이름 있는 대안 사이의 전환에는 맞지 않습니다."
+          "explanationKo": "[오답 · 함정: 기본값 = 대안] 스페셜라이즈는 덮어쓸 수 있는 약한 기본값을 줍니다. 이름 있는 대안 사이의 전환에는 맞지 않습니다.",
+          "explanationEn": "Specializes supplies weak baseline opinions rather than named review configurations."
         },
         {
           "id": "C",
           "text": "A variant set with asBuilt and asPlanned variants",
           "textKo": "asBuilt·asPlanned 배리언트를 둔 배리언트 세트",
           "correct": true,
-          "explanationKo": "[정답] 여러 대안 중 하나를 고르는 요구는 배리언트 세트로 표현합니다. 공통 부분은 밖에 두고 다른 부분만 각 배리언트에 둡니다."
+          "explanationKo": "[정답] 여러 대안 중 하나를 고르는 요구는 배리언트 세트로 표현합니다. 공통 부분은 밖에 두고 다른 부분만 각 배리언트에 둡니다.",
+          "explanationEn": "A variant set directly models the two selectable alternatives."
         },
         {
           "id": "D",
           "text": "A sublayer for each state, both always in the stack",
           "textKo": "상태마다 서브레이어를 두고 두 개 모두 항상 스택에 둔다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 레이어를 쌓으면 전환된다] 두 서브레이어를 모두 쌓으면 강도에 따라 섞일 뿐 하나를 고르는 구조가 아닙니다."
+          "explanationKo": "[오답 · 함정: 레이어를 쌓으면 전환된다] 두 서브레이어를 모두 쌓으면 강도에 따라 섞일 뿐 하나를 고르는 구조가 아닙니다.",
+          "explanationEn": "Always-active sublayers combine their opinions by strength rather than representing an explicit either-or selection."
         }
       ],
       "answer": "C",
@@ -7810,7 +7909,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Use a variant set containing asBuilt and asPlanned alternatives. Common cell data can remain outside the set, while each variant authors the differences needed for that review state. This preserves selectable alternatives without duplicating the entire cell. Remember: named alternatives suggest variants."
     },
     {
       "id": "QM-03-021",
