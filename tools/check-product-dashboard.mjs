@@ -56,3 +56,13 @@ assert.equal(ctx.academyCourse('unknown'),null);
 assert.equal(ctx.academyCourse('__proto__'),null);
 assert.ok(html.includes('readQuestionPack(academyCourse().questions,200)'));
 assert.ok(html.includes('+productCoursePanel()'));
+
+vm.runInContext(html.slice(html.indexOf('function productResultSummary('),html.indexOf('function renderBankResult(')),ctx);
+const polishQ={answer:'A',options:[{id:'A'},{id:'B'}]};
+const polish=ctx.productResultSummary({qs:[polishQ,polishQ,polishQ],answers:{0:'A',1:'B'}});
+assert.equal(polish.attemptAccuracy,50);
+assert.equal(polish.unanswered,1);
+assert.equal(polish.wrong,1);
+assert.equal(ctx.productResultSummary({qs:[polishQ],answers:{}}).attemptAccuracy,null);
+assert.ok(html.includes("productSearchPage(){routeSub('search')"));
+assert.ok(html.includes("case 'search':await productSearchPage()"));
