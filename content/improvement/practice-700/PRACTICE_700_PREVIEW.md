@@ -1,10 +1,10 @@
-# 연습 문제 확장분(700) 미리보기 (54문항)
+# 연습 문제 확장분(700) 미리보기 (108문항)
 
 > 자동 생성 문서입니다(`build_practice_700.py`). 직접 수정하지 마세요.
 
 > 모든 문항은 공식 스터디 가이드의 과제를 바탕으로 자체 제작한 예상문제입니다. 실제 시험에 나온 문항을 옮기거나 NVIDIA가 제공한 문항이 아닙니다.
 
-## D1 (54문항)
+## D1 (108문항)
 
 ### Q-D1-082 · 1.1 · Beginner · 기억 · doc-verified
 
@@ -1567,6 +1567,1565 @@ A team needs a sensor that switches its reference frame from the robot base to t
 기억 팁: 경로는 rel, 시간은 어트리뷰트.  
   
 다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 4단계 '릴레이션십은 타임 샘플을 가질 수 없다', 5단계 '왜 문자열 대신 릴레이션십을 쓸까'
+
+</details>
+
+### Q-D1-136 · 1.3 · Beginner · 기억 · doc-verified
+
+Which USD format is human-readable text that you can open in any text editor?
+
+> 아무 텍스트 편집기에서나 열어 읽을 수 있는 USD 포맷은 무엇입니까?
+
+- **A.** .usdz
+  - [오답 · 함정: 패키지와 혼동] .usdz는 여러 파일을 묶은 패키지입니다. 텍스트 파일이 아닙니다.
+- **B.** .usdc
+  - [오답 · 함정: 바이너리와 혼동] .usdc는 Crate 바이너리 포맷이라 편집기로 읽기 어렵습니다.
+- **C.** .usda ✅
+  - [정답] .usda는 사람이 읽을 수 있는 텍스트 인코딩입니다. 학습·디버깅·diff 리뷰에 알맞습니다.
+- **D.** .abc
+  - [오답 · 함정: 다른 포맷] .abc는 USD 포맷이 아니라 다른 캐시 포맷의 확장자입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 텍스트로 읽히는 포맷은 .usda입니다.  
+  
+왜 그런가요?  
+.usda는 사람이 읽을 수 있는 텍스트이고, .usdc는 빠르고 작은 바이너리, .usd는 둘 중 무엇이든 될 수 있는 범용 확장자, .usdz는 전달용 패키지입니다.  
+  
+기억 팁: a = ASCII(읽는 글).  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 1단계 '.usda: 사람이 읽는 텍스트'
+
+</details>
+
+### Q-D1-137 · 1.3 · Beginner · 기억 · doc-verified
+
+What is the name of the binary encoding used by .usdc files?
+
+> .usdc 파일이 쓰는 바이너리 인코딩의 이름은 무엇입니까?
+
+- **A.** Zip
+  - [오답 · 함정: 패키지와 혼동] zip은 .usdz 패키지의 묶음 방식과 관련됩니다. .usdc가 아닙니다.
+- **B.** Hydra
+  - [오답 · 함정: 렌더 구조와 혼동] Hydra는 렌더링 아키텍처 이름입니다. 파일 인코딩이 아닙니다.
+- **C.** Alembic
+  - [오답 · 함정: 다른 포맷] Alembic은 별도의 캐시 포맷입니다. .usdc의 인코딩 이름이 아닙니다.
+- **D.** Crate ✅
+  - [정답] .usdc는 'Crate'라고 불리는 바이너리 포맷으로, 용량이 작고 로딩이 빠릅니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. .usdc의 바이너리 포맷 이름은 Crate입니다.  
+  
+왜 그런가요?  
+.usdc는 Crate 바이너리 포맷입니다. 대용량 지오메트리나 캐시에 알맞고, 사람이 직접 읽기는 어렵습니다.  
+  
+기억 팁: c = Crate(바이너리).  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 2단계 '.usdc: 빠르고 작은 바이너리'
+
+</details>
+
+### Q-D1-138 · 1.3 · Beginner · 이해 · doc-verified
+
+A file is named robot.usd. What can you say about its encoding from the name alone?
+
+> 파일 이름이 robot.usd입니다. 이름만 보고 인코딩에 대해 말할 수 있는 것은 무엇입니까?
+
+- **A.** It may be text or binary / 텍스트·바이너리 모두 가능하다 ✅
+  - [정답] .usd는 범용 확장자라 내용을 보고 인코딩을 판단합니다. 이름만으로는 알 수 없습니다.
+- **B.** It is always a text file / 항상 텍스트 파일만 될 수 있다
+  - [오답 · 함정: .usd = 텍스트] .usd가 항상 텍스트라는 것은 흔한 오해입니다. 바이너리일 수도 있습니다.
+- **C.** It is always a binary file / 항상 바이너리 파일만 될 수 있다
+  - [오답 · 함정: .usd = 바이너리] 바이너리일 수도 있지만 항상 그렇지는 않습니다.
+- **D.** It is a zipped package file / 여러 파일을 묶은 zip 패키지다
+  - [오답 · 함정: .usd = 패키지] 패키지는 .usdz입니다. .usd는 단일 레이어 파일입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. .usd는 텍스트·바이너리 어느 쪽도 될 수 있습니다.  
+  
+왜 그런가요?  
+.usd는 텍스트일 수도, 바이너리일 수도 있는 범용 확장자입니다. 파일 내용을 보고 인코딩을 판단합니다.  
+  
+기억 팁: .usd = 겉표지만 같은 책.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 3단계 '.usd: 내용을 보고 판단하는 범용 확장자'
+
+</details>
+
+### Q-D1-139 · 1.3 · Beginner · 이해 · doc-verified
+
+Is a .usdz file a smaller, compressed version of a .usdc file?
+
+> .usdz 파일은 .usdc 파일을 더 작게 압축한 것입니까?
+
+- **A.** Yes; it is the most compressed USD form / 그렇다. 가장 많이 압축된 USD 형태다
+  - [오답 · 함정: usdz = 압축] USDZ를 USDC의 압축판으로 보는 것은 흔한 오해입니다. 압축하지 않습니다.
+- **B.** No; it bundles files without compressing / 아니다. 압축 없이 파일을 묶은 패키지다 ✅
+  - [정답] .usdz는 압축하지 않은 아카이브로, 레이어와 텍스처를 하나로 묶은 전달용 패키지입니다.
+- **C.** Yes, but only for meshes over 1 GB / 그렇다. 1GB가 넘는 메시에서만
+  - [오답 · 함정: 크기 조건] 크기와 관계없이 .usdz는 압축하지 않은 묶음입니다.
+- **D.** No; it is a text form of .usdc / 아니다. .usdc의 텍스트 형태다
+  - [오답 · 함정: 텍스트 형태] 텍스트 형태는 .usda입니다. .usdz는 패키지입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. .usdz는 압축이 아니라 묶음입니다.  
+  
+왜 그런가요?  
+.usdz는 여러 레이어와 텍스처를 하나로 묶은, 압축하지 않은(zip stored) 아카이브입니다. 데이터를 바로 읽을 수 있도록 정렬되어 있습니다.  
+  
+기억 팁: usdz = 배달 상자, 압축 아님.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 4단계 '.usdz: 배달 상자, 작업 파일이 아니다'
+
+</details>
+
+### Q-D1-140 · 1.3 · Beginner · 적용 · doc-verified
+
+A team reviews small layout overrides in pull requests and wants readable line-by-line diffs. Which format should those layers use?
+
+> 팀이 작은 레이아웃 오버라이드를 풀 리퀘스트로 리뷰하며 줄 단위로 읽을 수 있는 diff를 원합니다. 그 레이어들은 어떤 포맷이어야 합니까?
+
+- **A.** .usdz
+  - [오답 · 함정: 패키지 리뷰] 패키지는 전달용이라 편집·리뷰용 레이어로 쓰지 않습니다.
+- **B.** .usdc
+  - [오답 · 함정: 바이너리 리뷰] 바이너리라 diff로 읽기 어렵습니다. 큰 메시에 알맞은 포맷입니다.
+- **C.** .usda ✅
+  - [정답] .usda는 사람이 읽는 텍스트라 줄 단위 비교와 코드 리뷰에 알맞습니다.
+- **D.** .png
+  - [오답 · 함정: 이미지] 이미지 파일은 장면 레이어가 아닙니다. 레이아웃 오버라이드를 담을 수 없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 줄 단위 리뷰는 .usda가 좋습니다.  
+  
+왜 그런가요?  
+.usda는 학습, 디버깅, 코드 리뷰(diff), 작은 레이아웃·오버라이드 레이어에 적합합니다. 대신 대용량 메시에는 크고 느립니다.  
+  
+기억 팁: 리뷰 = 텍스트.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 1단계 '.usda: 사람이 읽는 텍스트'
+
+</details>
+
+### Q-D1-141 · 1.3 · Beginner · 적용 · doc-verified
+
+A factory scan produces a 3 GB point cloud that must load quickly. Which format suits that layer?
+
+> 공장 스캔으로 3GB 포인트 클라우드가 나왔고 빨리 로드되어야 합니다. 그 레이어에 알맞은 포맷은 무엇입니까?
+
+- **A.** .txt
+  - [오답 · 함정: 일반 텍스트] 일반 텍스트 파일은 USD 레이어가 아닙니다. 스테이지에 장면으로 불러올 수 없습니다.
+- **B.** .usda
+  - [오답 · 함정: 텍스트로 대용량] 텍스트는 대용량 데이터에서 파일이 크고 읽기가 느립니다. 3GB 데이터에는 맞지 않습니다.
+- **C.** .usdz
+  - [오답 · 함정: 패키지로 작업] 패키지는 전달용입니다. 작업 레이어로 쓰지 않습니다.
+- **D.** .usdc ✅
+  - [정답] .usdc는 용량이 작고 로딩이 빠른 바이너리라 대용량 지오메트리에 알맞습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 대용량·빠른 로딩은 .usdc입니다.  
+  
+왜 그런가요?  
+.usdc는 Crate 바이너리 포맷으로 용량이 작고 로딩이 빨라 대용량 지오메트리나 캐시에 적합합니다.  
+  
+기억 팁: 크면 바이너리.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 2단계 '.usdc: 빠르고 작은 바이너리'
+
+</details>
+
+### Q-D1-142 · 1.3 · Intermediate · 적용 · doc-verified
+
+Fifty shots reference props.usd. The asset team switches its contents from text to binary to save space but keeps the name. What must the shots change?
+
+> 샷 50개가 props.usd를 레퍼런스합니다. 에셋 팀이 공간을 아끼려고 내용을 텍스트에서 바이너리로 바꾸고 이름은 유지합니다. 샷들은 무엇을 바꿔야 합니까?
+
+- **A.** Nothing; the reference path still works / 없다. 레퍼런스 경로가 그대로 통한다 ✅
+  - [정답] .usd는 내용을 보고 인코딩을 판단하므로, 확장자를 유지하면 참조하는 파일의 경로를 고칠 필요가 없습니다.
+- **B.** Every path must change to props.usdc / 모든 경로를 props.usdc로 바꿔야 한다
+  - [오답 · 함정: 확장자 변경 필요] 이름이 그대로 .usd라 경로를 바꿀 필요가 없습니다.
+- **C.** Each shot must be re-saved as binary too / 각 샷도 바이너리로 다시 저장해야 한다
+  - [오답 · 함정: 샷도 변환] 참조하는 쪽과 참조되는 쪽의 인코딩은 서로 맞출 필요가 없습니다.
+- **D.** The shots must re-select every variant / 샷마다 배리언트를 모두 다시 골라야 한다
+  - [오답 · 함정: 선택 초기화] 인코딩 변경은 배리언트 선택에 영향을 주지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. .usd 확장자 덕분에 경로를 고칠 필요가 없습니다.  
+  
+왜 그런가요?  
+.usd는 텍스트·바이너리 어느 쪽도 될 수 있는 범용 확장자라, 내부 인코딩을 바꿔도 확장자를 유지할 수 있습니다. 그래서 이 파일을 참조하는 다른 파일의 경로를 고칠 필요가 없습니다.  
+  
+기억 팁: .usd = 속은 바뀌어도 주소는 그대로.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 3단계 '.usd: 내용을 보고 판단하는 범용 확장자'
+
+</details>
+
+### Q-D1-143 · 1.3 · Intermediate · 적용 · doc-verified
+
+A customer needs one file containing a robot and all its textures to open on a tablet for review. Which format fits?
+
+> 고객이 태블릿에서 리뷰할 수 있도록 로봇과 모든 텍스처를 담은 파일 하나가 필요합니다. 알맞은 포맷은 무엇입니까?
+
+- **A.** .usdc
+  - [오답 · 함정: 바이너리 전달] .usdc도 단일 레이어라 텍스처를 함께 담지 않습니다.
+- **B.** .usda
+  - [오답 · 함정: 텍스트 전달] .usda 하나에는 텍스처 파일이 들어가지 않습니다. 따로 보내야 합니다.
+- **C.** .usdz ✅
+  - [정답] .usdz는 레이어와 텍스처 같은 의존 파일을 한 파일로 묶은 전달용 패키지입니다.
+- **D.** .usd
+  - [오답 · 함정: 범용 확장자] .usd도 레이어 하나일 뿐, 의존 파일을 묶지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 파일 하나로 묶어 보내려면 .usdz입니다.  
+  
+왜 그런가요?  
+.usdz는 여러 레이어와 텍스처를 하나로 묶은 패키지라, 리뷰어나 고객에게 보내는 마지막 단계에 씁니다.  
+  
+기억 팁: 보낼 때 = usdz.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 4단계 '.usdz: 배달 상자, 작업 파일이 아니다', 5단계 '파이프라인에서는 레이어, 마지막에 USDZ'
+
+</details>
+
+### Q-D1-144 · 1.3 · Intermediate · 분석 · doc-verified
+
+A partner asks you to send the robot as .usdz so their three departments can keep editing its layers in parallel. What should you recommend?
+
+> 협력사가 세 부서가 레이어를 병렬로 계속 편집할 수 있도록 로봇을 .usdz로 보내 달라고 합니다. 무엇을 권해야 합니까?
+
+- **A.** Send .usdz; it is the most efficient format / .usdz를 보낸다. 가장 효율적인 포맷이다
+  - [오답 · 함정: usdz = 효율] USDZ는 효율 때문이 아니라 전달용으로 씁니다. 병렬 편집용이 아닙니다.
+- **B.** Send editable .usd/.usdc layers instead / 편집 가능한 .usd/.usdc 레이어를 보낸다 ✅
+  - [정답] 레이어로 나눠 편집하는 파이프라인에는 레이어 파일이 필요합니다. .usdz는 읽기 전용처럼 다루는 전달용입니다.
+- **C.** Send one flattened .usda for all three / 세 부서 모두에 평탄화한 .usda 하나를 보낸다
+  - [오답 · 함정: 평탄화] 평탄화하면 레이어 구분이 사라져 부서별 병렬 편집이 어려워집니다.
+- **D.** Send .usdz and ask them to unzip and edit / .usdz를 보내고 풀어서 편집하라고 한다
+  - [오답 · 함정: 풀어서 편집] 가능은 해도 원래 레이어 구조와 경로를 그대로 주는 편이 맞습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 병렬 편집에는 레이어 파일, 전달에는 .usdz입니다.  
+  
+왜 그런가요?  
+여러 팀이 레이어로 나눠 편집하는 파이프라인에는 .usd/.usdc(또는 .usda) 레이어를 넘겨야 합니다. USDZ는 리뷰어나 고객에게 보내는 마지막 단계에 씁니다.  
+  
+기억 팁: 작업 중 = 레이어, 마지막 = usdz.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 4단계 '.usdz: 배달 상자, 작업 파일이 아니다', 5단계 '파이프라인에서는 레이어, 마지막에 USDZ'
+
+</details>
+
+### Q-D1-145 · 1.3 · Intermediate · 분석 · doc-verified
+
+A shot has stronger lighting.usda (text) and weaker mesh.usdc (binary), both setting the same color. A colleague says the binary layer wins 'because Crate is lower level'. What is correct?
+
+> 샷에 더 강한 lighting.usda(텍스트)와 더 약한 mesh.usdc(바이너리)가 있고 둘 다 같은 색을 정합니다. 동료가 'Crate가 더 저수준이라' 바이너리 레이어가 이긴다고 합니다. 맞는 것은 무엇입니까?
+
+- **A.** Neither; mixed formats cause an error / 둘 다 아님. 포맷이 섞이면 스테이지 오류가 난다
+  - [오답 · 함정: 포맷 혼합 오류] 텍스트와 바이너리 레이어는 한 스테이지에서 자유롭게 섞입니다.
+- **B.** mesh.usdc wins, as the colleague says / 동료 말대로 바이너리 mesh.usdc가 이긴다
+  - [오답 · 함정: 바이너리가 강함] 포맷은 강도와 관계없습니다. 더 강한 위치의 lighting.usda가 이깁니다.
+- **C.** lighting.usda wins; format has no effect / lighting.usda가 이긴다. 포맷 무관 ✅
+  - [정답] 강도는 레이어 스택 위치와 아크가 정합니다. 인코딩은 어떤 오피니언이 이기는지에 영향이 없습니다.
+- **D.** The values are averaged across formats / 포맷이 다르면 두 레이어 값을 평균 낸다
+  - [오답 · 함정: 평균] 오피니언은 평균 내지 않습니다. 가장 강한 오피니언 하나가 값이 됩니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 포맷은 강도에 영향이 없습니다.  
+  
+왜 그런가요?  
+.usda든 .usdc든 레이어가 담는 내용은 같습니다. 어떤 오피니언이 이기는지는 레이어 스택에서의 위치와 컴포지션 아크가 정합니다.  
+  
+기억 팁: 포맷 ≠ 강도.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 6단계 '포맷은 강도와 관계없다'
+
+</details>
+
+### Q-D1-146 · 1.3 · Intermediate · 적용 · doc-verified
+
+You received a binary robot.usdc and want to read it as text to check a value. Which command converts it?
+
+> 바이너리 robot.usdc를 받아 값을 확인하려고 텍스트로 읽고 싶습니다. 변환에 쓰는 명령은 무엇입니까?
+
+- **A.** usdcat robot.usdc -o robot.usda ✅
+  - [정답] usdcat은 USD 파일을 출력하거나 다른 포맷으로 변환하는 명령줄 도구입니다.
+- **B.** usdzip robot.usdc -o robot.usda
+  - [오답 · 함정: 패키지 도구] usdzip은 .usdz 패키지를 만드는 도구입니다. 텍스트로 바꾸지 않습니다.
+- **C.** mv robot.usdc robot.usda
+  - [오답 · 함정: 이름만 변경] 확장자만 바꾸면 내용은 여전히 바이너리라 텍스트로 읽히지 않습니다.
+- **D.** usdview robot.usdc --text
+  - [오답 · 함정: 뷰어] usdview는 장면을 보는 뷰어입니다. 포맷 변환 도구가 아닙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 포맷 변환은 usdcat으로 합니다.  
+  
+왜 그런가요?  
+포맷 간 변환은 usdcat으로 합니다(예: usdcat robot.usdc -o robot.usda). 확장자만 바꾸면 내용이 바뀌지 않습니다.  
+  
+기억 팁: 변환 = usdcat.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 5단계 '파이프라인에서는 레이어, 마지막에 USDZ'
+
+</details>
+
+### Q-D1-147 · 1.3 · Intermediate · 이해 · doc-verified
+
+Why is a .usdz package described as 'aligned' and stored without compression?
+
+> .usdz 패키지가 압축 없이 '정렬되어' 저장된다고 설명하는 이유는 무엇입니까?
+
+- **A.** To make it smaller than .usdc / .usdc보다 작게 만들려고
+  - [오답 · 함정: 크기 목적] 압축하지 않으므로 크기를 줄이는 것이 목적이 아닙니다.
+- **B.** So its data can be read directly / 데이터를 바로 읽을 수 있게 하려고 ✅
+  - [정답] 압축하지 않고 정렬해 두면 풀지 않고도 안의 레이어와 텍스처를 바로 읽을 수 있습니다.
+- **C.** So users can edit it in place / 사용자가 그 안을 바로 고칠 수 있게
+  - [오답 · 함정: 직접 편집] .usdz는 그 안을 직접 고쳐 쓰는 형식이 아닙니다. 전달용입니다.
+- **D.** To encrypt the textures inside / 안의 텍스처를 암호화하려고
+  - [오답 · 함정: 암호화] 정렬·비압축은 암호화와 관계없습니다. 안의 데이터는 그대로 읽힙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 정렬·비압축은 바로 읽기 위한 것입니다.  
+  
+왜 그런가요?  
+.usdz는 압축하지 않은(zip stored) 아카이브로, 데이터를 바로 읽을 수 있도록 정렬되어 있습니다. 패키지 안의 레이어를 열어 읽을 수는 있지만 직접 고쳐 쓰는 형식은 아닙니다.  
+  
+기억 팁: usdz = 풀지 않고 바로 읽는 상자.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 4단계 '.usdz: 배달 상자, 작업 파일이 아니다'
+
+</details>
+
+### Q-D1-148 · 1.3 · Advanced · 분석 · 심화 · code-verified
+
+What does this code print?
+
+> 다음 코드는 무엇을 출력합니까?
+
+```python
+import os, tempfile
+from pxr import Usd, Sdf
+d = tempfile.mkdtemp()
+src = Usd.Stage.CreateInMemory()
+src.DefinePrim("/Arm").CreateAttribute("reach", Sdf.ValueTypeNames.Double).Set(2.0)
+for ext in ("usda", "usdc"):
+    src.GetRootLayer().Export(os.path.join(d, "arm." + ext))
+stages = [Usd.Stage.Open(os.path.join(d, "arm." + e)) for e in ("usda", "usdc")]
+vals = [s.GetAttributeAtPath("/Arm.reach").Get() for s in stages]
+print(*vals)
+```
+
+- **A.** None 2.0
+  - [오답 · 함정: 텍스트 손실] 텍스트로 저장해도 값은 그대로 보존됩니다. .usda도 2.0을 돌려줍니다.
+- **B.** 2.0 None
+  - [오답 · 함정: 바이너리 손실] 바이너리로 저장해도 값은 그대로 보존됩니다. .usdc도 2.0을 돌려줍니다.
+- **C.** 2.0 2.0 ✅
+  - [정답] 같은 내용을 텍스트와 바이너리로 저장해도 담긴 값은 같습니다. 두 파일 모두 2.0을 돌려줍니다.
+- **D.** 2.0 2.00001
+  - [오답 · 함정: 정밀도 변화] 인코딩을 바꿔도 double 값이 달라지지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 인코딩이 달라도 내용은 같습니다.  
+  
+왜 그런가요?  
+.usda와 .usdc는 같은 내용을 텍스트와 바이너리로 저장하는 두 방식입니다. 담긴 값과 강도는 포맷과 관계없습니다.  
+  
+기억 팁: 같은 원고, 다른 제본.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 1단계 '.usda: 사람이 읽는 텍스트', 2단계 '.usdc: 빠르고 작은 바이너리', 6단계 '포맷은 강도와 관계없다'
+
+</details>
+
+### Q-D1-149 · 1.3 · Advanced · 분석 · doc-verified
+
+A studio keeps all working layers as .usda 'for readability'. Opening the factory now takes minutes, mostly parsing huge mesh layers. Which change best fits the format guidance?
+
+> 스튜디오가 '읽기 쉽게' 모든 작업 레이어를 .usda로 둡니다. 이제 공장을 여는 데 몇 분이 걸리고, 대부분 거대한 메시 레이어를 읽는 시간입니다. 포맷 지침에 가장 맞는 변경은 무엇입니까?
+
+- **A.** Move the mesh layers to the session layer / 메시 레이어를 세션 레이어로 옮긴다
+  - [오답 · 함정: 세션 레이어] 세션 레이어는 임시 편집용입니다. 파싱 속도와 관계없습니다.
+- **B.** Package the whole factory as one .usdz / 공장 전체를 .usdz 하나로 묶는다
+  - [오답 · 함정: usdz로 속도] .usdz는 전달용이고 압축도 아닙니다. 작업 중 로딩 문제를 풀지 않습니다.
+- **C.** Rename the mesh files from .usda to .usd / 메시 파일 이름을 .usda에서 .usd로 바꾼다
+  - [오답 · 함정: 이름만 변경] 이름만 바꾸면 내용은 여전히 텍스트라 느린 그대로입니다.
+- **D.** Small overrides .usda, big meshes .usdc / 작은 오버라이드는 .usda, 큰 메시는 .usdc ✅
+  - [정답] 텍스트는 리뷰가 필요한 작은 레이어에, 바이너리는 크고 빨라야 하는 지오메트리에 씁니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 작은 레이어는 텍스트, 큰 지오메트리는 바이너리로 나눕니다.  
+  
+왜 그런가요?  
+.usda는 학습·디버깅·리뷰와 작은 레이어에, .usdc는 용량이 작고 로딩이 빨라 대용량 지오메트리에 적합합니다. 용도에 맞게 섞어 쓰면 됩니다.  
+  
+기억 팁: 작으면 텍스트, 크면 바이너리.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 1단계 '.usda: 사람이 읽는 텍스트', 2단계 '.usdc: 빠르고 작은 바이너리'
+
+</details>
+
+### Q-D1-150 · 1.3 · Beginner · 기억 · doc-verified
+
+Which USD file type is a package that bundles layers together with dependencies such as textures?
+
+> 레이어와 텍스처 같은 의존 파일을 함께 묶는 패키지인 USD 파일 형식은 무엇입니까?
+
+- **A.** .usd
+  - [오답 · 함정: 범용 = 묶음] .usd는 텍스트나 바이너리 레이어 하나를 뜻합니다. 패키지가 아닙니다.
+- **B.** .usdc
+  - [오답 · 함정: 바이너리 = 묶음] .usdc는 레이어 하나를 바이너리로 저장한 것입니다. 텍스처를 함께 묶지 않습니다.
+- **C.** .usda
+  - [오답 · 함정: 텍스트 = 묶음] .usda는 레이어 하나를 텍스트로 저장한 것입니다. 의존 파일을 담지 않습니다.
+- **D.** .usdz ✅
+  - [정답] .usdz는 여러 레이어와 텍스처 같은 의존 파일을 하나로 묶는 패키지입니다. 전달용으로 씁니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 레이어와 텍스처를 묶은 패키지는 .usdz입니다.  
+  
+왜 그런가요?  
+.usdz는 레이어와 텍스처를 한 파일로 묶은 전달용 패키지입니다. .usda·.usdc·.usd는 모두 레이어 하나를 저장하는 형식입니다.  
+  
+기억 팁: z = 상자에 담아 지퍼를 닫는다.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 4단계 '.usdz: 배달 상자, 작업 파일이 아니다'
+
+</details>
+
+### Q-D1-151 · 1.3 · Beginner · 이해 · doc-verified
+
+A learner opens a .usdc file in a text editor and sees unreadable characters. Why?
+
+> 학습자가 .usdc 파일을 텍스트 편집기로 열었더니 읽을 수 없는 문자가 보입니다. 이유는 무엇입니까?
+
+- **A.** It is a binary Crate file / 바이너리 파일이라서 ✅
+  - [정답] .usdc는 Crate 바이너리 포맷이라 사람이 직접 읽기 어렵습니다. 파일이 깨진 것이 아닙니다.
+- **B.** The file data is corrupted / 파일 데이터가 손상되어서
+  - [오답 · 함정: 손상] 정상 .usdc도 편집기에서는 그렇게 보입니다. 바이너리이기 때문입니다.
+- **C.** It is a zipped package / zip으로 묶은 패키지라서
+  - [오답 · 함정: 패키지] zip으로 묶은 패키지는 .usdz입니다. .usdc는 단일 바이너리 레이어입니다.
+- **D.** It was encrypted on save / 저장할 때 암호화되어서
+  - [오답 · 함정: 암호화] .usdc는 암호화하지 않습니다. 단지 사람이 읽는 텍스트가 아닐 뿐입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. .usdc는 바이너리라 편집기로 읽기 어렵습니다.  
+  
+왜 그런가요?  
+.usdc는 'Crate'라 불리는 바이너리 포맷으로, 용량이 작고 로딩이 빠른 대신 사람이 직접 읽기는 어렵습니다. 읽어야 하면 usdcat으로 텍스트로 변환합니다.  
+  
+기억 팁: c = 기계가 읽는 압축 노트.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 2단계 '.usdc: 빠르고 작은 바이너리', 5단계 '파이프라인에서는 레이어, 마지막에 USDZ'
+
+</details>
+
+### Q-D1-152 · 1.3 · Beginner · 이해 · doc-verified
+
+Can one stage combine a .usda layer and a .usdc layer at the same time?
+
+> 한 스테이지가 .usda 레이어와 .usdc 레이어를 동시에 합칠 수 있습니까?
+
+- **A.** No; all layers must share one format / 아니다. 모든 레이어가 같은 포맷이어야 한다
+  - [오답 · 함정: 포맷 통일 필수] 포맷을 통일할 필요는 없습니다. 용도에 맞게 섞어 씁니다.
+- **B.** Yes; formats mix freely in one stage / 그렇다. 한 스테이지에서 자유롭게 섞인다 ✅
+  - [정답] 같은 내용을 텍스트나 바이너리로 저장할 뿐이라, 포맷이 다른 레이어도 한 스테이지에서 함께 합쳐집니다.
+- **C.** Only after converting both to .usdz / 둘 다 .usdz로 바꾼 뒤에만 가능하다
+  - [오답 · 함정: usdz 변환 필수] .usdz는 전달용 패키지입니다. 합치기 위해 변환할 필요가 없습니다.
+- **D.** Only if the binary layer is the root / 바이너리 레이어가 루트일 때만 가능하다
+  - [오답 · 함정: 루트 조건] 루트 레이어의 포맷과 관계없이 서로 다른 포맷을 섞을 수 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 포맷이 달라도 한 스테이지에서 합쳐집니다.  
+  
+왜 그런가요?  
+.usda와 .usdc는 같은 내용을 담는 두 인코딩입니다. 그래서 작은 오버라이드는 텍스트, 큰 메시는 바이너리로 두고 한 스테이지에서 함께 씁니다.  
+  
+기억 팁: 제본이 달라도 같은 책장에 꽂힌다.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 1단계 '.usda: 사람이 읽는 텍스트', 2단계 '.usdc: 빠르고 작은 바이너리'
+
+</details>
+
+### Q-D1-153 · 1.3 · Beginner · 기억 · doc-verified
+
+Which command-line tool prints a USD file or converts it to another format?
+
+> USD 파일을 출력하거나 다른 포맷으로 변환하는 명령줄 도구는 무엇입니까?
+
+- **A.** usdzip
+  - [오답 · 함정: 패키지 도구] usdzip은 .usdz 패키지를 만드는 도구입니다. 텍스트로 출력하지 않습니다.
+- **B.** usdview
+  - [오답 · 함정: 뷰어] usdview는 장면을 화면에 보여 주는 뷰어입니다. 포맷 변환 도구가 아닙니다.
+- **C.** usdcat ✅
+  - [정답] usdcat은 USD 파일 내용을 출력하거나 .usdc를 .usda처럼 다른 포맷으로 변환합니다.
+- **D.** usdedit
+  - [오답 · 함정: 편집 도구] usdedit는 편집기로 파일을 여는 도구입니다. 포맷 변환은 usdcat이 맡습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 출력·변환 도구는 usdcat입니다.  
+  
+왜 그런가요?  
+포맷 간 변환은 usdcat 도구로 합니다. 예를 들어 usdcat robot.usdc -o robot.usda는 바이너리를 텍스트로 바꿉니다.  
+  
+기억 팁: cat = 내용을 보여 준다.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 5단계 '파이프라인에서는 레이어, 마지막에 USDZ'
+
+</details>
+
+### Q-D1-154 · 1.3 · Beginner · 적용 · doc-verified
+
+A trainee is learning USD syntax and wants to read every line of a small example scene. Which format should the example use?
+
+> 교육생이 USD 문법을 배우며 작은 예제 장면의 모든 줄을 읽어 보려 합니다. 예제는 어떤 포맷이어야 합니까?
+
+- **A.** .usda ✅
+  - [정답] .usda는 사람이 읽는 텍스트라 학습과 디버깅에 알맞습니다. 작은 예제라 크기 문제도 없습니다.
+- **B.** .usdc
+  - [오답 · 함정: 빠른 로딩] .usdc는 바이너리라 줄 단위로 읽을 수 없습니다. 큰 데이터용입니다.
+- **C.** .usdz
+  - [오답 · 함정: 한 파일] .usdz는 전달용 패키지라 문법 학습에 쓰기 불편합니다.
+- **D.** .zip
+  - [오답 · 함정: 일반 압축] 일반 zip 파일은 USD 레이어가 아닙니다. 문법을 읽을 수 없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 학습용 예제는 .usda입니다.  
+  
+왜 그런가요?  
+.usda는 학습, 디버깅, 코드 리뷰와 작은 레이어에 적합합니다. 큰 메시라면 .usdc가 낫지만 작은 예제에서는 읽기 쉬운 텍스트가 이깁니다.  
+  
+기억 팁: 배울 땐 읽히는 글.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 1단계 '.usda: 사람이 읽는 텍스트'
+
+</details>
+
+### Q-D1-155 · 1.3 · Intermediate · 이해 · doc-verified
+
+Why does the .usd extension let an asset team change a file's internal encoding without breaking other files?
+
+> .usd 확장자를 쓰면 에셋 팀이 다른 파일을 깨뜨리지 않고 내부 인코딩을 바꿀 수 있는 이유는 무엇입니까?
+
+- **A.** The .usd name forces text encoding / .usd 이름이 텍스트 인코딩을 강제해서
+  - [오답 · 함정: .usd = 텍스트] .usd는 텍스트를 강제하지 않습니다. 바이너리일 수도 있습니다.
+- **B.** Encoding is read from content, not name / 인코딩을 이름이 아닌 내용으로 판단해서 ✅
+  - [정답] .usd는 파일 내용을 보고 인코딩을 판단하므로 이름이 그대로여도 됩니다. 참조 경로도 그대로 통합니다.
+- **C.** Other files store a copy of its data / 다른 파일이 그 데이터의 사본을 저장해서
+  - [오답 · 함정: 사본 저장] 참조하는 파일은 경로만 가집니다. 데이터 사본을 갖지 않습니다.
+- **D.** USD rewrites the referencing paths / USD가 참조 경로를 자동으로 고쳐 써서
+  - [오답 · 함정: 자동 수정] 경로를 고치는 것이 아니라 고칠 필요가 없는 것입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. .usd는 내용으로 인코딩을 판단합니다.  
+  
+왜 그런가요?  
+.usd는 텍스트일 수도, 바이너리일 수도 있는 범용 확장자입니다. 확장자를 바꾸지 않고 내부 인코딩을 바꿀 수 있어 이 파일을 참조하는 다른 파일의 경로를 고칠 필요가 없습니다.  
+  
+기억 팁: 주소는 그대로, 속만 바뀜.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 3단계 '.usd: 내용을 보고 판단하는 범용 확장자'
+
+</details>
+
+### Q-D1-156 · 1.3 · Intermediate · 분석 · doc-verified
+
+A reviewer receives robot.usdz, opens a layer inside it, and wants to save a fix directly into the package. What is the best guidance?
+
+> 리뷰어가 robot.usdz를 받아 안의 레이어를 열었고, 수정 사항을 패키지 안에 바로 저장하려 합니다. 가장 알맞은 지침은 무엇입니까?
+
+- **A.** Compress it again to unlock editing / 다시 압축하면 편집이 풀린다
+  - [오답 · 함정: 압축 해제·재압축] USDZ는 원래 압축하지 않은 묶음입니다. 압축으로 편집 여부가 바뀌지 않습니다.
+- **B.** Save into the package; it is editable / 패키지 안에 저장한다. 편집 가능하다
+  - [오답 · 함정: usdz 편집] USDZ는 배포·전달용이라 그 안을 직접 고쳐 쓰는 형식이 아닙니다.
+- **C.** Rename it to .usdc and then edit / .usdc로 이름을 바꾼 뒤 편집한다
+  - [오답 · 함정: 이름 변경] 이름을 바꿔도 패키지가 레이어 파일이 되지 않습니다.
+- **D.** Treat as read-only; edit the sources / 읽기 전용으로 보고 원본 레이어를 고친다 ✅
+  - [정답] USDZ 안의 레이어는 열어 읽을 수 있지만 직접 고쳐 쓰는 형식이 아닙니다. 원본 레이어를 고친 뒤 다시 묶습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. USDZ는 읽기 전용처럼 다룹니다.  
+  
+왜 그런가요?  
+.usdz 안의 레이어를 그대로 열어 읽을 수는 있지만 그 안을 직접 고쳐 쓰는 형식은 아니므로, 배포·전달용으로 읽기 전용처럼 다룹니다. 수정은 원본 레이어에서 합니다.  
+  
+기억 팁: 택배 상자는 열어 보되 고치는 건 공장에서.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 4단계 '.usdz: 배달 상자, 작업 파일이 아니다'
+
+</details>
+
+### Q-D1-157 · 1.3 · Intermediate · 분석 · doc-verified
+
+A colleague proposes converting every working layer to .usdz 'because it is the most efficient USD format'. What is wrong with the reasoning?
+
+> 동료가 '가장 효율적인 USD 포맷이니' 모든 작업 레이어를 .usdz로 바꾸자고 합니다. 이 판단의 문제는 무엇입니까?
+
+- **A.** USDZ is for delivery, not efficiency / USDZ는 효율이 아니라 전달용이다 ✅
+  - [정답] USDZ는 리뷰어나 고객에게 보내는 마지막 단계에 쓰며, '가장 효율적인 형식'이라서 쓰는 것이 아닙니다.
+- **B.** Nothing; USDZ is the fastest to load / 문제없다. USDZ가 가장 빨리 로드된다
+  - [오답 · 함정: usdz = 속도] 빠른 로딩이 목적이면 .usdc입니다. USDZ는 전달용 묶음입니다.
+- **C.** USDZ cannot hold any geometry / USDZ는 지오메트리를 담을 수 없다
+  - [오답 · 함정: 내용 제한] USDZ 안의 레이어는 지오메트리를 담을 수 있습니다. 문제는 용도입니다.
+- **D.** USDZ only works on mobile devices / USDZ는 모바일 기기에서만 작동한다
+  - [오답 · 함정: 기기 제한] 기기 제한 때문이 아닙니다. 작업 레이어는 편집 가능한 파일이어야 합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. USDZ는 효율이 아니라 전달을 위한 것입니다.  
+  
+왜 그런가요?  
+여러 팀이 레이어로 나눠 편집하는 파이프라인에는 .usd/.usdc(또는 .usda) 레이어가 필요합니다. USDZ는 리뷰어나 고객에게 보내는 마지막 단계에 쓰며 압축한 것도 아닙니다.  
+  
+기억 팁: usdz = 마지막 배송.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 4단계 '.usdz: 배달 상자, 작업 파일이 아니다', 5단계 '파이프라인에서는 레이어, 마지막에 USDZ'
+
+</details>
+
+### Q-D1-158 · 1.3 · Intermediate · 적용 · doc-verified
+
+You must email a robot with its textures to a client who has no access to your file server. Which step fits the format guidance?
+
+> 파일 서버에 접근할 수 없는 고객에게 로봇과 텍스처를 이메일로 보내야 합니다. 포맷 지침에 맞는 단계는 무엇입니까?
+
+- **A.** Rename every texture to .usd / 모든 텍스처 이름을 .usd로 바꾼다
+  - [오답 · 함정: 이름 변경] 텍스처 이름을 바꿔도 레이어가 되지 않으며 묶이지도 않습니다.
+- **B.** Send only the root .usda file / 루트 .usda 파일만 보낸다
+  - [오답 · 함정: 루트만] 루트 레이어만 보내면 참조하는 텍스처와 레이어가 빠집니다.
+- **C.** Convert the root to .usdc and send it / 루트를 .usdc로 바꿔 보낸다
+  - [오답 · 함정: 바이너리 전달] .usdc도 단일 레이어라 텍스처를 함께 담지 않습니다.
+- **D.** Bundle the layers and textures as .usdz / 레이어와 텍스처를 .usdz로 묶는다 ✅
+  - [정답] 고객에게 보내는 마지막 단계에는 의존 파일까지 한 파일로 묶은 .usdz가 알맞습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 의존 파일까지 보내려면 .usdz로 묶습니다.  
+  
+왜 그런가요?  
+.usdz는 여러 레이어와 텍스처 같은 의존 파일을 하나로 묶는 패키지입니다. 리뷰어나 고객에게 보내는 마지막 단계에 씁니다.  
+  
+기억 팁: 보낼 땐 한 상자.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 4단계 '.usdz: 배달 상자, 작업 파일이 아니다', 5단계 '파이프라인에서는 레이어, 마지막에 USDZ'
+
+</details>
+
+### Q-D1-159 · 1.3 · Intermediate · 적용 · doc-verified
+
+A pipeline stores a robot as robot.usda. Later the team wants binary for speed but fears breaking 40 references to robot.usda. What would have avoided the problem?
+
+> 파이프라인이 로봇을 robot.usda로 저장했습니다. 이후 속도를 위해 바이너리로 바꾸고 싶지만 robot.usda를 가리키는 레퍼런스 40개가 깨질까 걱정합니다. 무엇을 했다면 이 문제를 피할 수 있었습니까?
+
+- **A.** Storing it in the session layer / 로봇을 세션 레이어에만 저장하기
+  - [오답 · 함정: 세션 레이어] 세션 레이어는 저장되지 않는 임시 편집용입니다. 에셋을 둘 곳이 아닙니다.
+- **B.** Packaging it as robot.usdz / 처음부터 robot.usdz로 묶어 두기
+  - [오답 · 함정: usdz] .usdz는 전달용 패키지라 작업 레이어 이름 문제를 풀지 않습니다.
+- **C.** Naming it robot.usd from the start / 처음부터 robot.usd로 이름 짓기 ✅
+  - [정답] .usd 확장자는 인코딩을 내용으로 판단하므로, 텍스트에서 바이너리로 바꿔도 경로를 고칠 필요가 없습니다.
+- **D.** Writing all references as variants / 모든 레퍼런스를 배리언트로 바꾸기
+  - [오답 · 함정: 배리언트] 배리언트는 대안 선택 장치입니다. 인코딩 변경과 관계없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 범용 .usd 이름이 경로 변경을 막아 줍니다.  
+  
+왜 그런가요?  
+.usd는 텍스트·바이너리 어느 쪽도 될 수 있어, 확장자를 바꾸지 않고 내부 인코딩을 바꿀 수 있습니다. 그래서 참조하는 다른 파일의 경로를 고칠 필요가 없습니다.  
+  
+기억 팁: 처음부터 중립 이름.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 3단계 '.usd: 내용을 보고 판단하는 범용 확장자'
+
+</details>
+
+### Q-D1-160 · 1.3 · Advanced · 분석 · 심화 · code-verified
+
+What does this code print?
+
+> 다음 코드는 무엇을 출력합니까?
+
+```python
+import os, tempfile
+from pxr import Usd, Sdf
+d = tempfile.mkdtemp()
+def make(name, color):
+    s = Usd.Stage.CreateNew(os.path.join(d, name))
+    s.OverridePrim("/Bot").CreateAttribute("look", Sdf.ValueTypeNames.String).Set(color)
+    s.Save()
+make("strong.usda", "red")
+make("weak.usdc", "blue")
+root = Usd.Stage.CreateInMemory()
+root.GetRootLayer().subLayerPaths = [os.path.join(d, "strong.usda"), os.path.join(d, "weak.usdc")]
+print(root.GetAttributeAtPath("/Bot.look").Get())
+```
+
+- **A.** blue
+  - [오답 · 함정: 바이너리가 강함] 바이너리 레이어가 더 강하다는 생각은 틀립니다. subLayers 목록의 앞쪽이 더 강합니다.
+- **B.** red ✅
+  - [정답] 더 강한 텍스트 레이어의 오피니언이 이깁니다. 약한 쪽이 바이너리라는 사실은 강도에 영향이 없습니다.
+- **C.** None
+  - [오답 · 함정: 포맷 혼합 실패] 포맷이 섞여도 정상 합성됩니다. 값이 사라지지 않습니다.
+- **D.** purple
+  - [오답 · 함정: 값 혼합] 오피니언은 섞이지 않습니다. 가장 강한 오피니언 하나만 남습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 포맷이 아니라 레이어 순서가 강도를 정합니다.  
+  
+왜 그런가요?  
+root의 subLayers 목록에서 앞쪽 strong.usda가 뒤쪽 weak.usdc보다 강합니다. .usda든 .usdc든 포맷(인코딩)은 강도에 아무 영향을 주지 않습니다.  
+  
+기억 팁: 제본보다 책장 순서.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 6단계 '포맷은 강도와 관계없다'
+
+</details>
+
+### Q-D1-161 · 1.3 · Advanced · 분석 · doc-verified
+
+A partner says: 'Your .usdz is huge, so it must be uncompressed by mistake. Please compress it like a normal zip.' What is the best reply?
+
+> 협력사가 '.usdz가 너무 크니 실수로 압축을 안 한 것 같다. 일반 zip처럼 압축해 달라'고 합니다. 가장 알맞은 답은 무엇입니까?
+
+- **A.** Send a .usdc instead; it is a smaller .usdz / .usdc를 보낸다. 더 작은 .usdz다
+  - [오답 · 함정: usdc = 작은 usdz] .usdc는 단일 바이너리 레이어입니다. USDZ의 압축판이 아니며 텍스처도 담지 않습니다.
+- **B.** Agree; compress it to shrink the package / 동의한다. 압축해서 패키지를 줄인다
+  - [오답 · 함정: 압축이 정상] USDZ는 압축하지 않는 것이 정상입니다. 압축하면 바로 읽는 구조와 맞지 않습니다.
+- **C.** Convert each inner layer to .usda first / 먼저 안의 레이어를 모두 .usda로 바꾼다
+  - [오답 · 함정: 텍스트로 축소] 텍스트는 오히려 더 큽니다. 크기를 줄이는 방법이 아닙니다.
+- **D.** It is uncompressed by design for direct reads / 바로 읽도록 원래 압축하지 않는 형식이다 ✅
+  - [정답] .usdz는 압축하지 않은 아카이브로, 데이터를 바로 읽을 수 있도록 정렬되어 있습니다. 실수가 아닙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. USDZ는 원래 압축하지 않은 묶음입니다.  
+  
+왜 그런가요?  
+.usdz는 압축하지 않은(zip stored) 아카이브로, 데이터를 바로 읽을 수 있도록 정렬되어 있습니다. 'USDC를 더 작게 압축한 것'이 아닙니다.  
+  
+기억 팁: usdz = 압축 아닌 정렬 상자.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 4단계 '.usdz: 배달 상자, 작업 파일이 아니다'
+
+</details>
+
+### Q-D1-162 · 1.3 · Advanced · 분석 · doc-verified
+
+A team converts a heavy lighting layer from .usda to .usdc and then reports that its lights 'became weaker' in the shot. What is the most likely explanation?
+
+> 팀이 무거운 조명 레이어를 .usda에서 .usdc로 바꾼 뒤 샷에서 조명이 '약해졌다'고 보고합니다. 가장 가능성이 높은 설명은 무엇입니까?
+
+- **A.** Another change; encoding is irrelevant / 다른 변경 탓이다. 인코딩은 무관하다 ✅
+  - [정답] 포맷은 강도에 영향이 없으므로 레이어 순서나 아크 같은 다른 변경을 찾아야 합니다.
+- **B.** Binary layers are always weaker than text / 바이너리 레이어는 항상 텍스트보다 약하다
+  - [오답 · 함정: 포맷 = 강도] 포맷과 강도는 관계가 없습니다. 바이너리라서 약해지지 않습니다.
+- **C.** Crate rounds light values down on save / Crate가 저장 시 조명 값을 내림한다
+  - [오답 · 함정: 값 손실] 인코딩을 바꿔도 값은 그대로 보존됩니다. 내림 같은 처리는 없습니다.
+- **D.** usdcat lowers stack position on convert / usdcat 변환이 스택 위치를 낮춘다
+  - [오답 · 함정: 변환 = 순서 변경] 변환은 파일 인코딩만 바꿉니다. 레이어 스택 순서는 그대로입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 인코딩 때문이 아니니 다른 원인을 찾습니다.  
+  
+왜 그런가요?  
+어떤 오피니언이 이기는지는 레이어 스택에서의 위치와 컴포지션 아크가 정하며, 포맷(인코딩)은 강도에 아무 영향을 주지 않습니다. 변환과 함께 바뀐 순서나 경로를 확인합니다.  
+  
+기억 팁: 제본을 바꿔도 순위는 그대로.  
+  
+다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 6단계 '포맷은 강도와 관계없다'
+
+</details>
+
+### Q-D1-163 · 1.4 · Beginner · 기억 · doc-verified
+
+Which schema domain describes lights such as DomeLight and RectLight?
+
+> DomeLight나 RectLight 같은 조명을 기술하는 스키마 도메인은 무엇입니까?
+
+- **A.** UsdShade
+  - [오답 · 함정: 재질과 혼동] UsdShade는 재질과 셰이더, 재질 바인딩을 다룹니다. 조명 도메인이 아닙니다.
+- **B.** UsdLux ✅
+  - [정답] UsdLux는 DistantLight, DomeLight, RectLight 같은 조명을 다루는 스키마 도메인입니다.
+- **C.** UsdGeom
+  - [오답 · 함정: 형상과 혼동] UsdGeom은 메시, Xform, 카메라 같은 형상을 다룹니다. 조명은 UsdLux입니다.
+- **D.** UsdSkel
+  - [오답 · 함정: 스켈레톤과 혼동] UsdSkel은 스켈레톤과 스키닝을 다룹니다. 조명과 관계없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 조명 도메인은 UsdLux입니다.  
+  
+왜 그런가요?  
+OpenUSD는 영역별 스키마 묶음(도메인)을 제공합니다. UsdLux는 조명, UsdShade는 재질, UsdGeom은 형상을 다룹니다.  
+  
+기억 팁: Lux = 빛의 단위.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 1단계 '스키마 도메인: USD가 표현하는 영역', 2단계 '조명, 스켈레톤, 물리'
+
+</details>
+
+### Q-D1-164 · 1.4 · Beginner · 기억 · doc-verified
+
+A character rig needs bones, skin weights bound to a mesh, and a walk cycle driven by those bones. Which domain describes this?
+
+> 캐릭터 리그에 뼈대, 메시에 연결된 스킨 가중치, 뼈대로 움직이는 걷기 동작이 필요합니다. 이를 기술하는 도메인은 무엇입니까?
+
+- **A.** UsdSkel ✅
+  - [정답] UsdSkel은 스켈레톤, 스키닝, 스켈레탈 애니메이션을 다루는 스키마 도메인입니다.
+- **B.** UsdPhysics
+  - [오답 · 함정: 조인트와 혼동] UsdPhysics의 조인트는 물리 연결입니다. 스키닝용 스켈레톤은 UsdSkel입니다.
+- **C.** UsdLux
+  - [오답 · 함정: 조명과 혼동] UsdLux는 조명을 다룹니다. 스켈레톤과 관계없습니다.
+- **D.** UsdShade
+  - [오답 · 함정: 재질과 혼동] UsdShade는 재질과 셰이더를 다룹니다. 캐릭터 뼈대를 기술하지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 스켈레톤·스키닝은 UsdSkel입니다.  
+  
+왜 그런가요?  
+UsdSkel은 스켈레톤, 스키닝, 스켈레탈 애니메이션을 다룹니다. 물리 조인트와 질량은 UsdPhysics가 다룹니다.  
+  
+기억 팁: Skel = skeleton.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 2단계 '조명, 스켈레톤, 물리'
+
+</details>
+
+### Q-D1-165 · 1.4 · Beginner · 기억 · doc-verified
+
+Materials, shaders, and material bindings belong to which schema domain?
+
+> 재질, 셰이더, 재질 바인딩은 어느 스키마 도메인에 속합니까?
+
+- **A.** UsdGeom
+  - [오답 · 함정: 형상에 포함] UsdGeom은 메시와 Xform, 카메라 같은 형상을 다룹니다. 재질은 UsdShade입니다.
+- **B.** UsdShade ✅
+  - [정답] UsdShade는 재질(Material), 셰이더(Shader), 재질 바인딩을 다루는 스키마 도메인입니다.
+- **C.** UsdLux
+  - [오답 · 함정: 빛 = 색] UsdLux는 조명입니다. 표면의 재질과 셰이더는 UsdShade가 다룹니다.
+- **D.** UsdPhysics
+  - [오답 · 함정: 물리 재질] UsdPhysics는 리지드 바디와 충돌, 질량을 다룹니다. 렌더 재질 바인딩은 UsdShade입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 재질·셰이더는 UsdShade입니다.  
+  
+왜 그런가요?  
+UsdShade는 재질, 셰이더, 재질 바인딩을 다룹니다. 형상은 UsdGeom, 조명은 UsdLux가 맡습니다.  
+  
+기억 팁: Shade = 색칠.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 1단계 '스키마 도메인: USD가 표현하는 영역'
+
+</details>
+
+### Q-D1-166 · 1.4 · Beginner · 이해 · doc-verified
+
+A USD file says a link is a rigid body with a mass of 2 kg. What actually makes the link fall under gravity?
+
+> USD 파일에 어떤 링크가 질량 2kg의 리지드 바디라고 적혀 있습니다. 실제로 그 링크가 중력으로 떨어지게 만드는 것은 무엇입니까?
+
+- **A.** The USD file runs physics on open / USD 파일이 열릴 때 물리를 실행한다
+  - [오답 · 함정: USD가 실행] USD 자체가 물리 시뮬레이션을 돌리지는 않습니다. 실행은 런타임의 몫입니다.
+- **B.** A physics runtime reading the data / 데이터를 읽는 물리 런타임 ✅
+  - [정답] USD는 데이터를 기술만 합니다. 중력과 충돌 계산은 Isaac Sim 같은 런타임(물리 엔진)이 수행합니다.
+- **C.** The mass value moves it by itself / 질량 값이 스스로 링크를 움직인다
+  - [오답 · 함정: 값이 동작] 질량 값은 기술일 뿐입니다. 읽고 계산하는 프로그램이 있어야 움직입니다.
+- **D.** The text editor that saves the file / 파일을 저장하는 텍스트 편집기
+  - [오답 · 함정: 편집기 실행] 편집기는 내용을 고칠 뿐 시뮬레이션을 하지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 동작은 런타임이 데이터를 읽어 실행합니다.  
+  
+왜 그런가요?  
+USD 파일에 질량과 리지드 바디를 적을 수는 있지만 USD 자체가 물리 시뮬레이션을 돌리지는 않습니다. 시뮬레이션은 런타임(물리 엔진)이 이 데이터를 읽어 수행합니다.  
+  
+기억 팁: 악보는 소리를 내지 않는다.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 3단계 '기술(description)과 실행(behavior)의 구분'
+
+</details>
+
+### Q-D1-167 · 1.4 · Beginner · 이해 · doc-verified
+
+In the 'sheet music and performer' analogy for USD, what plays the role of the performer?
+
+> USD를 '악보와 연주자'에 비유할 때 연주자 역할을 하는 것은 무엇입니까?
+
+- **A.** The schema domain such as UsdPhysics / UsdPhysics 같은 스키마 도메인
+  - [오답 · 함정: 스키마 = 연주자] 스키마는 악보의 기호 체계에 가깝습니다. 실행하는 쪽이 아닙니다.
+- **B.** The USD layer that stores the data / 데이터를 담은 USD 레이어
+  - [오답 · 함정: 레이어 = 연주자] 레이어는 악보에 해당합니다. 적혀 있을 뿐 스스로 실행하지 않습니다.
+- **C.** The runtime, such as a physics engine / 물리 엔진 같은 런타임 ✅
+  - [정답] 악보(USD)는 무엇을 할지 적어 두고, 연주자(런타임)가 그것을 읽어 실제 동작을 만듭니다.
+- **D.** The file extension such as .usdc / .usdc 같은 파일 확장자
+  - [오답 · 함정: 포맷 = 연주자] 확장자는 저장 방식일 뿐입니다. 동작을 만들지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 연주자 = 런타임, 악보 = USD입니다.  
+  
+왜 그런가요?  
+USD는 악보(기술), Isaac Sim 같은 물리 엔진은 연주자(실행)입니다. 악보를 못 읽는 연주자에게는 그 부분이 그냥 무시됩니다.  
+  
+기억 팁: 악보 = USD, 연주 = 런타임.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 3단계 '기술(description)과 실행(behavior)의 구분'
+
+</details>
+
+### Q-D1-168 · 1.4 · Beginner · 이해 · doc-verified
+
+How is a robot's revolute joint represented in USD physics data?
+
+> USD 물리 데이터에서 로봇의 회전 조인트는 어떻게 표현됩니까?
+
+- **A.** A separate joint prim linking bodies / 바디를 잇는 별도 조인트 프림 ✅
+  - [정답] 조인트는 별도의 조인트 프림이며, physics:body0/body1 릴레이션십으로 두 바디를 연결합니다.
+- **B.** As an attribute on the mesh it moves / 움직이는 메시의 어트리뷰트로
+  - [오답 · 함정: 메시 속성] 조인트를 메시의 어트리뷰트로 표현한다는 것은 시험에서 자주 나오는 함정입니다.
+- **C.** As a material bound to both meshes / 두 메시에 바인딩한 재질로
+  - [오답 · 함정: 재질] 재질은 표면 모양을 다룹니다. 물리 연결과 관계없습니다.
+- **D.** As a variant on the robot's root prim / 로봇 루트 프림의 배리언트로
+  - [오답 · 함정: 배리언트] 배리언트는 대안 선택 장치입니다. 바디 연결을 기술하지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 조인트는 별도 프림 + body0/body1 릴레이션십입니다.  
+  
+왜 그런가요?  
+조인트는 메시에 붙은 속성이 아니라 별도의 조인트 프림이며, 릴레이션십(physics:body0/body1)으로 두 바디를 연결합니다.  
+  
+기억 팁: 조인트 = 두 바디를 잇는 독립 부품.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 5단계 '조인트는 별도 프림'
+
+</details>
+
+### Q-D1-169 · 1.4 · Intermediate · 분석 · doc-verified
+
+A robot USD with UsdPhysics data opens in a viewer that only understands geometry. What is the expected result?
+
+> UsdPhysics 데이터가 있는 로봇 USD를 형상만 이해하는 뷰어에서 엽니다. 예상되는 결과는 무엇입니까?
+
+- **A.** The viewer simulates physics anyway / 뷰어가 어쨌든 물리를 시뮬레이션한다
+  - [오답 · 함정: 자동 실행] 물리를 실행할 런타임이 없으면 시뮬레이션은 일어나지 않습니다.
+- **B.** The file fails to open at all / 파일이 아예 열리지 않는다
+  - [오답 · 함정: 열기 실패] 모르는 스키마가 있어도 파일은 열립니다. 해당 부분이 무시될 뿐입니다.
+- **C.** Shapes show, physics data is ignored / 형상은 보이고 물리 데이터는 무시된다 ✅
+  - [정답] 받는 쪽이 그 스키마를 이해하고 실행할 수 없으면 형상은 보이지만 물리 속성은 무시될 수 있습니다.
+- **D.** The physics data is deleted on open / 열 때 물리 데이터가 삭제된다
+  - [오답 · 함정: 데이터 삭제] 무시하는 것이지 파일에서 지우는 것이 아닙니다. 다른 툴에서는 다시 쓰입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 모르는 스키마는 무시되고 형상만 보일 수 있습니다.  
+  
+왜 그런가요?  
+'파일이 열린다 = 동작이 동일하다'가 아닙니다. 다른 앱에서 같은 결과를 얻으려면 해당 스키마를 이해하고 그 동작을 실행할 런타임이 있어야 합니다.  
+  
+기억 팁: 악보를 못 읽으면 그 부분은 건너뛴다.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 4단계 '다른 앱에서 같은 결과를 얻으려면'
+
+</details>
+
+### Q-D1-170 · 1.4 · Intermediate · 적용 · doc-verified
+
+A partner asks: 'If we load your robot USD, will its joints behave exactly as in your simulator?' What two conditions must hold?
+
+> 협력사가 '당신들의 로봇 USD를 불러오면 조인트가 당신들 시뮬레이터와 똑같이 동작하나요?'라고 묻습니다. 어떤 두 조건이 갖춰져야 합니까?
+
+- **A.** The joints are stored as mesh attributes / 조인트가 메시 어트리뷰트로 저장되어야
+  - [오답 · 함정: 메시 속성] 조인트는 별도 프림으로 기술합니다. 저장 위치가 조건이 아닙니다.
+- **B.** The file opens and uses .usdc encoding / 파일이 열리고 .usdc 인코딩이어야
+  - [오답 · 함정: 열림 + 포맷] 열린다고 동작이 같지 않으며 포맷은 동작과 관계없습니다.
+- **C.** Their tool knows the schema and runs it / 툴이 스키마를 이해하고 실행해야 ✅
+  - [정답] 같은 결과를 얻으려면 (1) 해당 스키마를 이해하고 (2) 그 동작을 실행할 런타임이 있어야 합니다.
+- **D.** The file is packaged as .usdz with textures / 텍스처와 함께 .usdz로 묶여야
+  - [오답 · 함정: 패키지] .usdz는 전달 방식입니다. 받는 쪽의 실행 능력을 보장하지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 스키마 이해 + 실행할 런타임, 두 가지가 필요합니다.  
+  
+왜 그런가요?  
+다른 애플리케이션에서 같은 결과를 얻으려면 해당 스키마를 이해하고, 그 동작을 실행할 런타임이 있어야 합니다. 파일이 열리는 것만으로는 부족합니다.  
+  
+기억 팁: 읽을 줄 알고, 연주할 줄 알아야.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 4단계 '다른 앱에서 같은 결과를 얻으려면'
+
+</details>
+
+### Q-D1-171 · 1.4 · Intermediate · 적용 · doc-verified
+
+A warehouse model needs conveyor collision shapes, box masses, and a physics scene with gravity. Which schema domain covers all of these?
+
+> 창고 모델에 컨베이어 충돌 형상, 상자 질량, 중력이 있는 물리 씬이 필요합니다. 이 모두를 다루는 스키마 도메인은 무엇입니까?
+
+- **A.** UsdGeom alone / UsdGeom만으로
+  - [오답 · 함정: 형상 = 충돌] UsdGeom은 보이는 형상을 기술합니다. 충돌·질량·물리 씬은 UsdPhysics입니다.
+- **B.** UsdPhysics ✅
+  - [정답] UsdPhysics는 리지드 바디, 충돌체, 질량, 조인트, 물리 씬을 기술합니다.
+- **C.** UsdSkel alone / UsdSkel만으로
+  - [오답 · 함정: 스켈레톤] UsdSkel은 캐릭터 스키닝용입니다. 물리 씬을 다루지 않습니다.
+- **D.** UsdShade alone / UsdShade만으로
+  - [오답 · 함정: 재질] UsdShade는 렌더 재질을 다룹니다. 질량이나 중력과 관계없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 충돌·질량·물리 씬은 UsdPhysics입니다.  
+  
+왜 그런가요?  
+UsdPhysics는 리지드 바디, 충돌체, 질량, 조인트, 물리 씬을 다룹니다. 단, 이것도 기술일 뿐이고 실행은 물리 엔진이 합니다.  
+  
+기억 팁: Physics = 물리 기술서.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 2단계 '조명, 스켈레톤, 물리', 3단계 '기술(description)과 실행(behavior)의 구분'
+
+</details>
+
+### Q-D1-172 · 1.4 · Intermediate · 적용 · doc-verified
+
+A digital twin needs a mesh for each machine, a transform for placement, and a camera for a monitoring view. Which domain covers these?
+
+> 디지털 트윈에 기계마다 메시, 배치용 변환, 모니터링 시점용 카메라가 필요합니다. 이것들을 다루는 도메인은 무엇입니까?
+
+- **A.** UsdShade
+  - [오답 · 함정: 모니터 = 재질] UsdShade는 재질과 셰이더입니다. 카메라를 정의하지 않습니다.
+- **B.** UsdLux
+  - [오답 · 함정: 시점 = 조명] UsdLux는 조명입니다. 카메라와 메시는 UsdGeom에 있습니다.
+- **C.** UsdPhysics
+  - [오답 · 함정: 배치 = 물리] 배치 변환은 형상 도메인입니다. UsdPhysics는 질량과 충돌을 다룹니다.
+- **D.** UsdGeom ✅
+  - [정답] UsdGeom은 메시, 변환(Xform), 기본 도형, 포인트·커브, 카메라를 다룹니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 메시·Xform·카메라는 UsdGeom입니다.  
+  
+왜 그런가요?  
+UsdGeom은 메시, 변환(Xform), 기본 도형, 포인트·커브, 카메라를 다룹니다. 재질은 UsdShade, 조명은 UsdLux가 맡습니다.  
+  
+기억 팁: Geom = 모양과 위치와 시점.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 1단계 '스키마 도메인: USD가 표현하는 영역'
+
+</details>
+
+### Q-D1-173 · 1.4 · Intermediate · 분석 · doc-verified
+
+A team says: 'We set joint limits of -90° to 90° in USD, so USD will stop the arm at 90°.' What is wrong?
+
+> 팀이 'USD에 조인트 한계를 -90°~90°로 적었으니 USD가 팔을 90°에서 멈출 것'이라고 말합니다. 무엇이 틀렸습니까?
+
+- **A.** Nothing; USD enforces joint limits / 문제없다. USD가 한계를 강제한다
+  - [오답 · 함정: USD 강제] USD 자체가 물리 시뮬레이션을 돌리지 않으므로 강제하지 않습니다.
+- **B.** Limits must be stored on the mesh / 한계는 메시에 저장해야 한다
+  - [오답 · 함정: 메시 저장] 조인트 정보는 별도 조인트 프림에 둡니다. 핵심 오류는 실행 주체입니다.
+- **C.** USD stops it at 0° instead of 90° / USD는 90°가 아니라 0°에서 멈춘다
+  - [오답 · 함정: 다른 값] USD는 어떤 각도에서도 직접 멈추게 하지 않습니다.
+- **D.** Runtime, not USD, enforces limits / USD는 한계를 기술만 하고 런타임이 지킨다 ✅
+  - [정답] 한계 값은 기술일 뿐이고, 그 범위에서 멈추게 하는 계산은 물리 엔진이 수행합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 한계를 지키게 하는 것은 런타임입니다.  
+  
+왜 그런가요?  
+USD 파일에 '이 조인트는 -90°~90° 범위로 회전한다'고 적을 수 있지만 USD 자체가 물리 시뮬레이션을 돌리지는 않습니다. 런타임(물리 엔진)이 이 데이터를 읽어 수행합니다.  
+  
+기억 팁: 적는 것과 지키는 것은 다르다.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 3단계 '기술(description)과 실행(behavior)의 구분'
+
+</details>
+
+### Q-D1-174 · 1.4 · Advanced · 분석 · 심화 · code-verified
+
+What does this code print?
+
+> 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, UsdGeom, UsdPhysics
+stage = Usd.Stage.CreateInMemory()
+link = UsdGeom.Cube.Define(stage, "/Robot/Link1")
+joint = UsdPhysics.RevoluteJoint.Define(stage, "/Robot/Joint1")
+joint.CreateBody0Rel().SetTargets(["/Robot/Base"])
+joint.CreateBody1Rel().SetTargets(["/Robot/Link1"])
+print(joint.GetPrim().GetTypeName(), link.GetPrim().HasRelationship("physics:body1"))
+```
+
+- **A.** Cube True
+  - [오답 · 함정: 조인트 = 메시 속성] 조인트를 메시의 일부로 보는 함정입니다. 조인트는 별도 프림입니다.
+- **B.** PhysicsRevoluteJoint True
+  - [오답 · 함정: 메시에 연결 저장] body0/body1 릴레이션십은 조인트 프림에 있습니다. 링크 프림에는 없습니다.
+- **C.** PhysicsRevoluteJoint False ✅
+  - [정답] 조인트는 독립된 프림 타입으로 정의되고, 링크 메시에는 body1 릴레이션십이 생기지 않습니다.
+- **D.** Xform False
+  - [오답 · 함정: 조인트 = 변환] 조인트 프림의 타입은 PhysicsRevoluteJoint입니다. Xform이 아닙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 조인트는 별도 프림이고 연결은 조인트에 있습니다.  
+  
+왜 그런가요?  
+조인트는 메시에 붙은 속성이 아니라 별도의 조인트 프림이며, 릴레이션십(physics:body0/body1)으로 두 바디를 연결합니다. 그래서 링크 쪽에는 그 릴레이션십이 없습니다.  
+  
+기억 팁: 연결선은 조인트가 쥐고 있다.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 5단계 '조인트는 별도 프림'
+
+</details>
+
+### Q-D1-175 · 1.4 · Advanced · 분석 · 심화 · code-verified
+
+What does this code print?
+
+> 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, UsdGeom, UsdPhysics
+stage = Usd.Stage.CreateInMemory()
+box = UsdGeom.Cube.Define(stage, "/World/Box").GetPrim()
+body = UsdPhysics.RigidBodyAPI.Apply(box)
+UsdPhysics.MassAPI.Apply(box).CreateMassAttr(2.0)
+print(body.GetVelocityAttr().Get(100))
+```
+
+- **A.** (0, 0, -981)
+  - [오답 · 함정: 시간 경과 계산] 시간 코드 100에서 읽어도 시뮬레이션이 없으면 속도는 바뀌지 않습니다.
+- **B.** (0, 0, -9.81)
+  - [오답 · 함정: 중력 자동 적용] 중력을 계산해 속도를 바꾸는 것은 물리 엔진입니다. USD는 값을 계산하지 않습니다.
+- **C.** (0, 0, 0) ✅
+  - [정답] 질량과 리지드 바디를 기술해도 USD는 시뮬레이션하지 않으므로, 어느 시간에 읽어도 속도는 기본값 그대로입니다.
+- **D.** None
+  - [오답 · 함정: 값 없음] velocity 어트리뷰트에는 스키마 기본값이 있어 None이 아닌 (0, 0, 0)이 나옵니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. USD는 기술만 하므로 속도가 변하지 않습니다.  
+  
+왜 그런가요?  
+USD 파일에 질량 2kg의 리지드 바디라고 적을 수 있지만 USD 자체가 물리 시뮬레이션을 돌리지는 않습니다. 시뮬레이션은 런타임(물리 엔진)이 이 데이터를 읽어 수행합니다.  
+  
+기억 팁: 악보만 두면 소리는 0.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 3단계 '기술(description)과 실행(behavior)의 구분'
+
+</details>
+
+### Q-D1-176 · 1.4 · Advanced · 분석 · doc-verified
+
+A robot looks correct in two tools, but its gripper falls through the table only in Tool B. Both opened the same USD. What is the best first explanation?
+
+> 로봇이 두 툴에서 모두 제대로 보이지만 Tool B에서만 그리퍼가 테이블을 뚫고 떨어집니다. 둘 다 같은 USD를 열었습니다. 가장 먼저 의심할 설명은 무엇입니까?
+
+- **A.** The USD file changed between the tools / 두 툴 사이에 USD 파일이 바뀌었다
+  - [오답 · 함정: 파일 변경] 둘 다 같은 파일을 열었다는 조건과 맞지 않습니다.
+- **B.** Tool B may not run that physics / Tool B가 그 물리를 실행 못할 수 있다 ✅
+  - [정답] 같은 파일이 열려도 받는 쪽이 스키마를 이해하고 실행하지 못하면 물리 속성은 무시될 수 있습니다.
+- **C.** Tool A ran its physics inside the file / Tool A가 파일 안에서 물리를 돌렸다
+  - [오답 · 함정: 파일이 실행] 물리는 파일 안이 아니라 각 툴의 런타임에서 실행됩니다.
+- **D.** Collisions only work in .usda files / 충돌은 .usda 파일에서만 동작한다
+  - [오답 · 함정: 포맷 조건] 포맷은 동작과 관계없습니다. 충돌을 계산하는 런타임이 필요합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 열림은 같아도 실행 능력이 다를 수 있습니다.  
+  
+왜 그런가요?  
+'파일이 열린다 = 동작이 동일하다'가 아닙니다. 형상은 보이지만 물리 속성은 무시될 수도 있으며, 같은 결과에는 스키마 이해와 실행할 런타임이 모두 필요합니다.  
+  
+기억 팁: 보이는 것과 움직이는 것은 다르다.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 4단계 '다른 앱에서 같은 결과를 얻으려면'
+
+</details>
+
+### Q-D1-177 · 1.4 · Beginner · 기억 · doc-verified
+
+In exam English, what does 'runtime' mean in the phrase 'USD describes, the runtime executes'?
+
+> 시험 영어 'USD describes, the runtime executes'에서 runtime은 무엇을 뜻합니까?
+
+- **A.** The total length of an animation clip / 애니메이션 클립의 전체 길이
+  - [오답 · 함정: 재생 시간] 일상 영어의 '상영 시간'과 혼동한 것입니다. 여기서는 실행 프로그램을 뜻합니다.
+- **B.** Software that reads data and performs it / 데이터를 읽어 동작을 수행하는 소프트웨어 ✅
+  - [정답] runtime은 기술된 데이터를 읽어 시뮬레이션이나 렌더링을 실제로 수행하는 프로그램입니다.
+- **C.** The time a stage takes to open a file / 스테이지가 파일을 여는 데 걸린 시간
+  - [오답 · 함정: 로딩 시간] 로딩 속도와 관계없습니다. 동작을 실행하는 소프트웨어를 말합니다.
+- **D.** A layer that is never saved to disk / 디스크에 저장되지 않는 레이어
+  - [오답 · 함정: 세션 레이어] 그것은 세션 레이어 설명입니다. runtime은 실행 주체입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. runtime = 데이터를 읽어 실행하는 프로그램입니다.  
+  
+왜 그런가요?  
+describe vs. execute는 기술하다 vs. 실행하다입니다. USD는 데이터를 기술하고, 물리 엔진 같은 런타임이 그 데이터를 읽어 동작을 수행합니다.  
+  
+기억 팁: describe = 적다, execute = 해내다.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 3단계 '기술(description)과 실행(behavior)의 구분'
+
+</details>
+
+### Q-D1-178 · 1.4 · Beginner · 이해 · doc-verified
+
+Why does OpenUSD organize schemas into domains such as UsdGeom, UsdShade, and UsdLux?
+
+> OpenUSD가 스키마를 UsdGeom, UsdShade, UsdLux 같은 도메인으로 묶는 이유는 무엇입니까?
+
+- **A.** To describe data for each area of a scene / 장면의 영역별 데이터를 기술하려고 ✅
+  - [정답] OpenUSD는 형상, 재질, 조명, 스켈레톤, 물리처럼 영역마다 데이터를 표현할 수 있도록 스키마 묶음(도메인)을 제공합니다.
+- **B.** To run each area's simulation in USD / 영역별 시뮬레이션을 USD 안에서 돌리려고
+  - [오답 · 함정: USD 실행] 도메인은 데이터를 기술하는 묶음입니다. 실행은 런타임이 합니다.
+- **C.** To choose a file format for each area / 영역별로 파일 포맷을 고르려고
+  - [오답 · 함정: 포맷 선택] 도메인과 파일 포맷(.usda/.usdc)은 서로 관계가 없습니다.
+- **D.** To set the strength order of each area / 영역별 강도 순서를 정하려고
+  - [오답 · 함정: 강도 결정] 강도는 레이어 스택과 아크가 정합니다. 도메인은 관계없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 도메인 = 영역별 데이터 기술 묶음입니다.  
+  
+왜 그런가요?  
+OpenUSD는 다양한 영역의 데이터를 표현(기술)할 수 있도록 스키마 묶음(도메인)을 제공합니다. 동작을 실행하는 것은 각 영역의 런타임입니다.  
+  
+기억 팁: 도메인 = 분야별 악보 기호집.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 1단계 '스키마 도메인: USD가 표현하는 영역'
+
+</details>
+
+### Q-D1-179 · 1.4 · Beginner · 적용 · doc-verified
+
+A product team adds a sun and a sky dome to a factory scene. Which schema domain should those prims come from?
+
+> 제품 팀이 공장 장면에 태양광과 하늘 돔을 추가합니다. 그 프림들은 어느 스키마 도메인에서 와야 합니까?
+
+- **A.** UsdPhysics
+  - [오답 · 함정: 태양 = 물리] UsdPhysics는 질량과 충돌을 다룹니다. 조명과 관계없습니다.
+- **B.** UsdGeom
+  - [오답 · 함정: 돔 = 형상] 돔 모양이라도 조명이면 UsdLux입니다. UsdGeom은 메시와 카메라입니다.
+- **C.** UsdShade
+  - [오답 · 함정: 하늘 = 재질] UsdShade는 표면 재질입니다. 빛을 내는 조명 프림은 UsdLux입니다.
+- **D.** UsdLux ✅
+  - [정답] 태양광(DistantLight)과 하늘 돔(DomeLight)은 조명이므로 UsdLux 도메인의 스키마를 씁니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 태양·하늘 조명은 UsdLux입니다.  
+  
+왜 그런가요?  
+UsdLux는 조명(DistantLight, DomeLight, RectLight 등)을 다룹니다. 모양이 돔이라는 이유로 형상 도메인으로 착각하지 않도록 합니다.  
+  
+기억 팁: 빛이면 Lux.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 2단계 '조명, 스켈레톤, 물리'
+
+</details>
+
+### Q-D1-180 · 1.4 · Beginner · 이해 · doc-verified
+
+Which relationships connect a USD physics joint prim to the two bodies it joins?
+
+> USD 물리 조인트 프림을 연결 대상인 두 바디와 잇는 릴레이션십은 무엇입니까?
+
+- **A.** material:binding on each body / 각 바디의 material:binding
+  - [오답 · 함정: 재질 바인딩] material:binding은 재질 연결용입니다. 물리 조인트 연결이 아닙니다.
+- **B.** physics:body0 and physics:body1 / physics:body0과 body1 ✅
+  - [정답] 조인트 프림은 physics:body0/body1 릴레이션십으로 두 바디를 가리킵니다.
+- **C.** xformOp:rotateXYZ on the mesh / 메시에 있는 xformOp:rotateXYZ
+  - [오답 · 함정: 회전 어트리뷰트] 회전 값은 어트리뷰트입니다. 조인트의 연결 대상을 가리키지 않습니다.
+- **D.** A string path typed on each mesh / 각 메시에 적은 문자열 경로
+  - [오답 · 함정: 문자열 경로] 연결은 릴레이션십으로 표현합니다. 메시 쪽 문자열이 아닙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 조인트 연결은 physics:body0/body1입니다.  
+  
+왜 그런가요?  
+조인트는 메시에 붙은 속성이 아니라 별도의 조인트 프림이며, 릴레이션십(physics:body0/body1)으로 두 바디를 연결합니다.  
+  
+기억 팁: body0, body1 = 양 끝 손잡이.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 5단계 '조인트는 별도 프림'
+
+</details>
+
+### Q-D1-181 · 1.4 · Beginner · 이해 · doc-verified
+
+Which statement about USD and physics simulation is correct?
+
+> USD와 물리 시뮬레이션에 대한 설명으로 옳은 것은 무엇입니까?
+
+- **A.** Physics data cannot be stored in USD / 물리 데이터는 USD에 저장할 수 없다
+  - [오답 · 함정: 저장 불가] UsdPhysics 스키마로 질량·충돌·조인트를 기술할 수 있습니다.
+- **B.** USD includes a built-in physics engine / USD에는 물리 엔진이 내장되어 있다
+  - [오답 · 함정: 내장 엔진] USD 자체가 물리 시뮬레이션을 돌리지는 않습니다.
+- **C.** USD stores data; engines simulate / USD는 기술하고 엔진이 실행한다 ✅
+  - [정답] USD는 리지드 바디나 조인트를 기술하고, 물리 엔진이 그 데이터를 읽어 시뮬레이션합니다.
+- **D.** Physics only works when saved as .usdz / .usdz로 저장해야만 물리가 동작한다
+  - [오답 · 함정: 포맷 조건] 포맷은 동작과 관계없습니다. 실행은 런타임의 몫입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 데이터는 USD, 실행은 물리 엔진입니다.  
+  
+왜 그런가요?  
+USD 파일에 질량, 리지드 바디, 조인트 범위를 적을 수 있지만 USD 자체가 물리 시뮬레이션을 돌리지는 않습니다. 런타임(물리 엔진)이 이 데이터를 읽어 수행합니다.  
+  
+기억 팁: 기록은 USD, 계산은 엔진.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 2단계 '조명, 스켈레톤, 물리', 3단계 '기술(description)과 실행(behavior)의 구분'
+
+</details>
+
+### Q-D1-182 · 1.4 · Intermediate · 분석 · doc-verified
+
+An AR viewer shows a robot perfectly but ignores its rigid-body settings. A manager calls the USD export 'broken'. What is the better diagnosis?
+
+> AR 뷰어가 로봇을 완벽하게 보여 주지만 리지드 바디 설정은 무시합니다. 관리자는 USD 내보내기가 '고장'이라고 합니다. 더 나은 진단은 무엇입니까?
+
+- **A.** Viewer lacks a physics runtime / 뷰어에 그 물리를 실행할 런타임이 없다 ✅
+  - [정답] 형상은 보이지만 물리 속성은 무시될 수 있습니다. 받는 쪽이 스키마를 이해하고 실행해야 같은 결과가 나옵니다.
+- **B.** The export dropped all physics data / 내보내기가 물리 데이터를 모두 뺐다
+  - [오답 · 함정: 데이터 누락] 형상만 보인다고 데이터가 빠진 것은 아닙니다. 받는 쪽이 무시했을 수 있습니다.
+- **C.** Rigid bodies need a .usda file to work / 리지드 바디는 .usda 파일이어야 동작한다
+  - [오답 · 함정: 포맷 조건] 포맷은 동작 여부를 정하지 않습니다. 실행은 받는 쪽 런타임이 정합니다.
+- **D.** The robot must be flattened before AR / AR 전에 로봇을 평탄화해야 한다
+  - [오답 · 함정: 평탄화] 평탄화는 레이어를 합칠 뿐입니다. 실행할 런타임을 만들어 주지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 보이는 것과 실행되는 것은 다릅니다.  
+  
+왜 그런가요?  
+'파일이 열린다 = 동작이 동일하다'가 아닙니다. 형상은 보이지만 물리 속성은 무시될 수도 있으며, 같은 결과에는 해당 스키마를 이해하고 실행할 런타임이 필요합니다.  
+  
+기억 팁: 악보는 있어도 연주자가 없다.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 4단계 '다른 앱에서 같은 결과를 얻으려면'
+
+</details>
+
+### Q-D1-183 · 1.4 · Intermediate · 적용 · doc-verified
+
+A simulation lead wants one USD asset to carry a gripper's visual mesh, its rubber material, and its friction-ready collision shape. Which domain pairing is correct?
+
+> 시뮬레이션 리드가 USD 에셋 하나에 그리퍼의 시각 메시, 고무 재질, 마찰 계산용 충돌 형상을 담으려 합니다. 올바른 도메인 짝은 무엇입니까?
+
+- **A.** Geom mesh, Shade look, Physics collision / 메시 Geom, 재질 Shade, 충돌 Physics ✅
+  - [정답] 메시는 UsdGeom, 렌더 재질은 UsdShade, 충돌체는 UsdPhysics로 기술합니다.
+- **B.** Geom mesh, Lux look, Skel collision / 메시 Geom, 재질 Lux, 충돌 Skel
+  - [오답 · 함정: 도메인 혼동] UsdLux는 조명, UsdSkel은 스키닝입니다. 재질과 충돌을 다루지 않습니다.
+- **C.** Physics mesh, Shade look, Geom collision / 메시 Physics, 재질 Shade, 충돌 Geom
+  - [오답 · 함정: 역할 뒤바뀜] 메시와 충돌의 도메인이 서로 바뀌었습니다. 충돌체는 UsdPhysics입니다.
+- **D.** Shade mesh, Geom look, Lux collision / 메시 Shade, 재질 Geom, 충돌 Lux
+  - [오답 · 함정: 전부 뒤섞임] 세 영역의 도메인이 모두 어긋났습니다. 메시는 Geom, 재질은 Shade입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 형상 Geom, 재질 Shade, 충돌 Physics입니다.  
+  
+왜 그런가요?  
+UsdGeom은 메시, UsdShade는 재질과 바인딩, UsdPhysics는 리지드 바디·충돌체·질량을 다룹니다. 한 에셋이 여러 도메인을 함께 씁니다.  
+  
+기억 팁: 보이는 모양·색·부딪힘을 각각.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 1단계 '스키마 도메인: USD가 표현하는 영역', 2단계 '조명, 스켈레톤, 물리'
+
+</details>
+
+### Q-D1-184 · 1.4 · Intermediate · 적용 · doc-verified
+
+A team exports a robot with UsdPhysics data to another company. Before promising 'identical behavior', what should they confirm?
+
+> 팀이 UsdPhysics 데이터가 있는 로봇을 다른 회사에 내보냅니다. '동작이 동일하다'고 약속하기 전에 무엇을 확인해야 합니까?
+
+- **A.** That the layer is saved as binary / 레이어가 바이너리로 저장됐는지
+  - [오답 · 함정: 포맷 조건] 포맷은 동작 동일성과 관계없습니다. 텍스트든 바이너리든 같은 내용입니다.
+- **B.** That the file opens without errors / 파일이 오류 없이 열리는지
+  - [오답 · 함정: 열림 = 동일] 열린다고 동작이 같지는 않습니다. 물리 속성은 무시될 수 있습니다.
+- **C.** That every joint is a mesh attribute / 모든 조인트가 메시 어트리뷰트인지
+  - [오답 · 함정: 메시 속성] 조인트는 별도 프림으로 기술해야 합니다. 그 반대입니다.
+- **D.** That the receiver can run the schema / 받는 쪽이 스키마를 실행하는지 ✅
+  - [정답] 같은 결과를 얻으려면 받는 쪽이 해당 스키마를 이해하고 그 동작을 실행할 런타임이 있어야 합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 받는 쪽의 스키마 지원과 런타임을 확인합니다.  
+  
+왜 그런가요?  
+다른 애플리케이션에서 같은 결과를 얻으려면 (1) 해당 스키마를 이해하고 (2) 그 동작을 실행할 런타임이 있어야 합니다. 파일이 열리는 것만으로는 부족합니다.  
+  
+기억 팁: 보낼 땐 받는 쪽 연주자를 확인.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 4단계 '다른 앱에서 같은 결과를 얻으려면'
+
+</details>
+
+### Q-D1-185 · 1.4 · Intermediate · 분석 · doc-verified
+
+A reviewer finds a robot where each joint's limits were written as custom attributes on the arm meshes. Why is this a problem for interchange?
+
+> 리뷰어가 각 조인트의 한계를 팔 메시의 커스텀 어트리뷰트로 적은 로봇을 발견했습니다. 교환 관점에서 왜 문제입니까?
+
+- **A.** Joints must be stored in .usdz files / 조인트는 .usdz에 저장해야 한다
+  - [오답 · 함정: 포맷 조건] 포맷은 표현 방식과 관계없습니다. 문제는 조인트를 메시에 적은 것입니다.
+- **B.** Mesh attributes cannot hold numbers / 메시 어트리뷰트는 숫자를 담을 수 없다
+  - [오답 · 함정: 숫자 불가] 어트리뷰트는 숫자를 담을 수 있습니다. 문제는 표준 표현이 아니라는 점입니다.
+- **C.** Tools expect separate joint prims / 툴들은 별도 조인트 프림을 기대한다 ✅
+  - [정답] 표준 표현은 별도의 조인트 프림과 physics:body0/body1 릴레이션십입니다. 메시 속성은 다른 툴이 조인트로 이해하지 못합니다.
+- **D.** Custom attributes make the file read-only / 커스텀 어트리뷰트는 파일을 읽기 전용으로 만든다
+  - [오답 · 함정: 읽기 전용] 어트리뷰트 추가는 편집 가능 여부를 바꾸지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 조인트는 별도 프림으로 표현해야 다른 툴이 이해합니다.  
+  
+왜 그런가요?  
+조인트는 메시에 붙은 속성이 아니라 별도의 조인트 프림이며, 릴레이션십(physics:body0/body1)으로 두 바디를 연결합니다. 스키마를 이해하는 런타임이 이 표준 형태를 읽습니다.  
+  
+기억 팁: 조인트는 독립 부품.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 4단계 '다른 앱에서 같은 결과를 얻으려면', 5단계 '조인트는 별도 프림'
+
+</details>
+
+### Q-D1-186 · 1.4 · Intermediate · 이해 · doc-verified
+
+Which statement correctly contrasts UsdSkel joints with UsdPhysics joints?
+
+> UsdSkel의 관절과 UsdPhysics의 조인트를 올바르게 대비한 설명은 무엇입니까?
+
+- **A.** Skel deforms meshes; Physics links bodies / Skel은 메시 변형, Physics는 바디 연결 ✅
+  - [정답] UsdSkel은 스켈레톤과 스키닝으로 메시를 변형하고, UsdPhysics 조인트는 두 리지드 바디의 물리 연결을 기술합니다.
+- **B.** They are the same schema with two names / 같은 스키마를 두 이름으로 부른다
+  - [오답 · 함정: 동일 개념] 둘은 다른 도메인입니다. 목적도 스키닝과 물리 연결로 다릅니다.
+- **C.** Skel simulates; Physics only renders / Skel은 시뮬레이션, Physics는 렌더만
+  - [오답 · 함정: 역할 뒤바뀜] 두 도메인 모두 기술만 합니다. 시뮬레이션은 런타임이 합니다.
+- **D.** Physics deforms skin; Skel links bodies / Physics는 피부 변형, Skel은 바디 연결
+  - [오답 · 함정: 정반대] 역할이 서로 뒤바뀌었습니다. 피부 변형은 Skel, 바디 연결은 Physics입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. Skel은 스키닝, Physics는 물리 연결입니다.  
+  
+왜 그런가요?  
+UsdSkel은 스켈레톤, 스키닝, 스켈레탈 애니메이션을 다루고, UsdPhysics는 리지드 바디, 충돌체, 질량, 조인트, 물리 씬을 다룹니다.  
+  
+기억 팁: 피부는 Skel, 경첩은 Physics.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 2단계 '조명, 스켈레톤, 물리'
+
+</details>
+
+### Q-D1-187 · 1.4 · Intermediate · 적용 · doc-verified
+
+A sensor team wants USD to tell their own simulator where a lidar is mounted and how its motor joint rotates. What is USD's role?
+
+> 센서 팀이 라이다가 장착된 위치와 모터 조인트의 회전 방식을 USD로 자기들 시뮬레이터에 알려 주려 합니다. USD의 역할은 무엇입니까?
+
+- **A.** Replace the simulator's physics engine / 시뮬레이터의 물리 엔진을 대체한다
+  - [오답 · 함정: 엔진 대체] USD는 엔진이 아니라 엔진이 읽는 데이터 형식입니다.
+- **B.** Rotate the motor during playback / 재생 중에 모터를 직접 돌린다
+  - [오답 · 함정: USD 실행] USD는 동작을 실행하지 않습니다. 회전 계산은 시뮬레이터가 합니다.
+- **C.** Generate the lidar point data itself / 라이다 포인트 데이터를 직접 만든다
+  - [오답 · 함정: 센서 실행] 센서 출력도 런타임이 계산합니다. USD는 구성을 적을 뿐입니다.
+- **D.** Describe the setup the simulator runs / 시뮬레이터가 실행할 구성을 기술한다 ✅
+  - [정답] USD는 위치와 조인트 구성을 기술하고, 그 시뮬레이터(런타임)가 데이터를 읽어 회전과 센서 동작을 수행합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. USD는 기술, 시뮬레이터는 실행입니다.  
+  
+왜 그런가요?  
+USD는 데이터를 기술할 뿐이고, 물리 시뮬레이션 같은 동작은 런타임이 읽어서 실행합니다. 시뮬레이터는 이 데이터를 읽어 수행하는 연주자입니다.  
+  
+기억 팁: USD = 설계도, 시뮬레이터 = 시공.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 3단계 '기술(description)과 실행(behavior)의 구분'
+
+</details>
+
+### Q-D1-188 · 1.4 · Advanced · 분석 · doc-verified
+
+A script applies rigid-body and mass schemas to 500 crates and saves the layer. Reopening it in usdview, the crates sit still. The author files a bug against the export. What is the best response?
+
+> 스크립트가 상자 500개에 리지드 바디와 질량 스키마를 적용하고 레이어를 저장했습니다. usdview로 다시 열어 보니 상자들이 가만히 있습니다. 작성자가 내보내기 버그로 보고합니다. 가장 알맞은 대응은 무엇입니까?
+
+- **A.** Re-save the layer as .usdc to enable it / .usdc로 다시 저장해 물리를 켠다
+  - [오답 · 함정: 포맷 = 실행] 포맷은 동작을 켜거나 끄지 않습니다. 실행은 런타임이 합니다.
+- **B.** Not a bug; run it in a physics runtime / 버그가 아니다. 물리 런타임에서 실행한다 ✅
+  - [정답] 스키마 적용은 데이터를 기술한 것입니다. 상자가 떨어지려면 물리 엔진 같은 런타임이 그 데이터를 읽어 실행해야 합니다.
+- **C.** Add a time-sampled mass to start motion / 타임 샘플 질량을 넣어 움직임을 시작한다
+  - [오답 · 함정: 값 = 동작] 질량을 시간에 따라 바꿔도 USD가 낙하를 계산하지 않습니다.
+- **D.** Move the schemas onto a joint prim / 스키마를 조인트 프림으로 옮긴다
+  - [오답 · 함정: 조인트 이동] 리지드 바디는 물체 프림에 적용합니다. 위치를 옮겨도 실행 문제는 그대로입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. USD는 기술, 움직임은 런타임입니다.  
+  
+왜 그런가요?  
+UsdPhysics는 리지드 바디, 충돌체, 질량을 기술하는 스키마이며, USD 자체가 물리 시뮬레이션을 돌리지는 않습니다. 시뮬레이션은 런타임(물리 엔진)이 이 데이터를 읽어 수행합니다.  
+  
+기억 팁: 적용 = 기록, 실행 아님.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 2단계 '조명, 스켈레톤, 물리', 3단계 '기술(description)과 실행(behavior)의 구분'
+
+</details>
+
+### Q-D1-189 · 1.4 · Advanced · 분석 · doc-verified
+
+A team claims: 'Our gripper drops objects in Tool X but not in Tool Y, so the USD must contain two different physics setups.' Both tools load the same file. Which reasoning is sound?
+
+> 팀이 '그리퍼가 Tool X에서는 물체를 떨어뜨리고 Tool Y에서는 아니니 USD에 물리 구성이 두 개 들어 있는 것'이라고 주장합니다. 두 툴은 같은 파일을 엽니다. 타당한 추론은 무엇입니까?
+
+- **A.** One file, two runtimes may differ / 파일은 하나, 런타임 실행이 다를 수 있다 ✅
+  - [정답] 같은 기술 데이터라도 각 툴의 런타임이 스키마를 다르게 지원·실행하면 동작이 달라질 수 있습니다.
+- **B.** The file must hold two setups / 파일에 구성이 두 개 있어야 한다
+  - [오답 · 함정: 파일이 원인] 같은 파일을 연다는 조건에서는 실행 쪽 차이를 먼저 의심해야 합니다.
+- **C.** USD randomizes physics per tool / USD가 툴마다 물리를 무작위로 바꾼다
+  - [오답 · 함정: USD 무작위] USD는 물리를 실행하지 않으므로 무작위로 바꾸지도 않습니다.
+- **D.** Tool Y ignores geometry, not physics / Tool Y는 물리가 아니라 형상을 무시한다
+  - [오답 · 함정: 형상 무시] 증상은 물리 동작 차이입니다. 형상 무시로 설명되지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 같은 기술, 다른 실행입니다.  
+  
+왜 그런가요?  
+USD는 데이터를 기술할 뿐이고 동작은 런타임이 읽어서 실행합니다. 같은 결과에는 해당 스키마를 이해하고 실행할 런타임이 필요하므로 툴마다 동작이 다를 수 있습니다.  
+  
+기억 팁: 같은 악보, 다른 연주.  
+  
+다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 3단계 '기술(description)과 실행(behavior)의 구분', 4단계 '다른 앱에서 같은 결과를 얻으려면'
 
 </details>
 
