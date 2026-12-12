@@ -131,7 +131,7 @@ const studyMarkup=new Function('esc',extract('function studyBilingual(en,ko,mode
 assert(!studyMarkup.studyBilingual('Stage','SECRET_KO','en','Q-D1-001',true).includes('SECRET_KO'));
 assert(!studyMarkup.wordTools(true).includes('showSelectedWord'));assert(studyMarkup.wordTools(false).includes('showSelectedWord'));assert(html.includes('class="answer-pick"'));assert(html.includes('class="answer-copy"'));console.log('PASS: timed mode does not render translation, separate selectable option text and answer buttons');
 
-assert(html.includes('onclick="toggleSettings()"'));assert(html.includes('aria-expanded="false"'));assert(html.includes('설정 닫기 및 이전 화면 복귀'));assert(html.includes('class="home-tools"'));assert(html.includes('academy-apple-touch.png'));console.log('PASS: settings toggle and previous-view history, branded icon reference and home section spacing');
+assert(html.includes('onclick="toggleSettings()"'));assert(html.includes('aria-expanded="false"'));assert(html.includes('설정 닫기 및 이전 화면 복귀'));assert(html.includes('class="focus-tools"'));assert(html.includes('.focus-home{display:grid;gap:14px}'));assert(html.includes('academy-apple-touch.png'));console.log('PASS: settings toggle and previous-view history, branded icon reference and home section spacing');
 
 const lessonExpr={...expr,question:'L-D1-01'};
 assert.deepEqual(clean({...legacy,expressions:[lessonExpr]}).expressions,[lessonExpr]);
