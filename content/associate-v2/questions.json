@@ -7348,28 +7348,32 @@
           "text": "Encode the version in the prim's type name, e.g. RobotV140",
           "textKo": "프림 타입 이름에 버전을 넣는다(예: RobotV140)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 타입에 정보 추가] 타입 이름은 스키마를 나타냅니다. 버전을 넣으면 그런 스키마가 없어 해석이 깨집니다."
+          "explanationKo": "[오답 · 함정: 타입에 정보 추가] 타입 이름은 스키마를 나타냅니다. 버전을 넣으면 그런 스키마가 없어 해석이 깨집니다.",
+          "explanationEn": "typeName identifies a schema rather than a release number."
         },
         {
           "id": "B",
           "text": "Put the version number in the stage's upAxis metadata",
           "textKo": "스테이지 upAxis 메타데이터에 버전 번호를 넣는다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 남는 칸 활용] upAxis는 좌표축 전용 필드입니다. 다른 값을 넣으면 축 해석이 깨집니다."
+          "explanationKo": "[오답 · 함정: 남는 칸 활용] upAxis는 좌표축 전용 필드입니다. 다른 값을 넣으면 축 해석이 깨집니다.",
+          "explanationEn": "upAxis describes the stage's axis convention, not version identity."
         },
         {
           "id": "C",
           "text": "Name the root Robot_v1_4_0 and rename it for every release",
           "textKo": "루트 프림을 Robot_v1_4_0으로 하고 릴리스마다 이름을 바꾼다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이름에 버전이 보이면 편하다] 릴리스마다 프림 경로가 바뀌어 하위 오버라이드가 모두 깨집니다."
+          "explanationKo": "[오답 · 함정: 이름에 버전이 보이면 편하다] 릴리스마다 프림 경로가 바뀌어 하위 오버라이드가 모두 깨집니다.",
+          "explanationEn": "Renaming the public prim each release risks breaking downstream paths."
         },
         {
           "id": "D",
           "text": "Keep the prim name stable and record versions in assetInfo",
           "textKo": "프림 이름은 고정하고 버전은 assetInfo에 기록한다",
           "correct": true,
-          "explanationKo": "[정답] 프림 이름(정체성)은 그대로 두고, 버전(릴리스)은 assetInfo나 버전 관리 시스템에 적습니다. 경로가 바뀌지 않아 하위 작업이 안전합니다."
+          "explanationKo": "[정답] 프림 이름(정체성)은 그대로 두고, 버전(릴리스)은 assetInfo나 버전 관리 시스템에 적습니다. 경로가 바뀌지 않아 하위 작업이 안전합니다.",
+          "explanationEn": "Stable prim identity and separate version metadata serve different purposes."
         }
       ],
       "answer": "D",
@@ -7387,7 +7391,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "Keep the stable prim path as the asset's interface and record release identity separately, for example in assetInfo or the version-management system."
     },
     {
       "id": "Q-D3-018",
@@ -7406,28 +7411,32 @@
           "text": "Treat paths as a contract: announce, map old to new, validate shots",
           "textKo": "경로를 계약으로 다룬다: 공지, 경로 매핑, 의존 샷 검증",
           "correct": true,
-          "explanationKo": "[정답] 공개 경로는 하위 팀과의 약속입니다. 바꿀 때는 미리 알리고, 어느 경로가 어디로 갔는지 표를 주고, 그 경로를 쓰는 샷을 확인합니다."
+          "explanationKo": "[정답] 공개 경로는 하위 팀과의 약속입니다. 바꿀 때는 미리 알리고, 어느 경로가 어디로 갔는지 표를 주고, 그 경로를 쓰는 샷을 확인합니다.",
+          "explanationEn": "Coordinated migration and validation protect downstream work."
         },
         {
           "id": "B",
           "text": "Flatten all downstream shots first so they no longer depend on paths",
           "textKo": "먼저 모든 하위 샷을 평탄화해 경로 의존을 없앤다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 평탄화로 의존성 제거] 평탄화하면 레이어 구조를 잃고 에셋 업데이트도 더는 받을 수 없습니다."
+          "explanationKo": "[오답 · 함정: 평탄화로 의존성 제거] 평탄화하면 레이어 구조를 잃고 에셋 업데이트도 더는 받을 수 없습니다.",
+          "explanationEn": "Flattening sacrifices authoring structure and live dependency updates."
         },
         {
           "id": "C",
           "text": "Rename freely, because composition adapts overrides to new paths",
           "textKo": "컴포지션이 오버라이드를 새 경로에 맞춰 주므로 자유롭게 바꾼다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: USD가 알아서 맞춘다] 컴포지션은 경로 변경을 추적하지 않습니다. 오버라이드가 조용히 빠집니다."
+          "explanationKo": "[오답 · 함정: USD가 알아서 맞춘다] 컴포지션은 경로 변경을 추적하지 않습니다. 오버라이드가 조용히 빠집니다.",
+          "explanationEn": "Composition does not automatically repair arbitrary downstream overrides after renames."
         },
         {
           "id": "D",
           "text": "Keep the same file name, since only file names form the contract",
           "textKo": "계약 대상은 파일 이름뿐이므로 파일 이름만 유지한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 파일 이름만 지키면 된다] 프림 경로도 하위 작업이 의존하는 인터페이스입니다."
+          "explanationKo": "[오답 · 함정: 파일 이름만 지키면 된다] 프림 경로도 하위 작업이 의존하는 인터페이스입니다.",
+          "explanationEn": "A stable filename alone cannot preserve prim-path contracts."
         }
       ],
       "answer": "A",
@@ -7445,7 +7454,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "Treat public paths as an interface contract. Announce the hierarchy change, provide old-to-new mappings and validate dependent scenes."
     },
     {
       "id": "Q-D3-019",
@@ -7464,28 +7474,32 @@
           "text": "A record of the exact asset revisions and dependencies used",
           "textKo": "사용된 정확한 에셋 리비전과 의존성 기록",
           "correct": true,
-          "explanationKo": "[정답] 그때 쓴 모든 에셋과 텍스처의 정확한 버전을 알아야 같은 장면을 다시 열 수 있습니다."
+          "explanationKo": "[정답] 그때 쓴 모든 에셋과 텍스처의 정확한 버전을 알아야 같은 장면을 다시 열 수 있습니다.",
+          "explanationEn": "Exact dependency revisions are necessary to recover the reviewed inputs."
         },
         {
           "id": "B",
           "text": "A high-resolution screenshot of the review session",
           "textKo": "리뷰 화면의 고해상도 스크린샷",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 보이는 것을 남기면 된다] 이미지는 장면을 다시 열거나 수정하게 해 주지 않습니다. 기록일 뿐 재현 수단이 아닙니다."
+          "explanationKo": "[오답 · 함정: 보이는 것을 남기면 된다] 이미지는 장면을 다시 열거나 수정하게 해 주지 않습니다. 기록일 뿐 재현 수단이 아닙니다.",
+          "explanationEn": "A screenshot records appearance but cannot recreate the editable scene."
         },
         {
           "id": "C",
           "text": "Only the shot's layer stack structure and file names",
           "textKo": "샷의 레이어 스택 구조와 파일 이름만",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 구조만 같으면 같은 장면] 파일 이름이 같아도 내용은 그동안 바뀌었을 수 있습니다. 각 파일의 버전이 필요합니다."
+          "explanationKo": "[오답 · 함정: 구조만 같으면 같은 장면] 파일 이름이 같아도 내용은 그동안 바뀌었을 수 있습니다. 각 파일의 버전이 필요합니다.",
+          "explanationEn": "The same layer names may resolve to changed contents."
         },
         {
           "id": "D",
           "text": "The current 'latest' version of every asset in the shot",
           "textKo": "샷이 쓰는 모든 에셋의 현재 'latest' 버전",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 최신이 곧 그때 것] latest는 지난주 이후 업데이트된 내용을 가리킬 수 있습니다. 재현을 보장하지 못합니다."
+          "explanationKo": "[오답 · 함정: 최신이 곧 그때 것] latest는 지난주 이후 업데이트된 내용을 가리킬 수 있습니다. 재현을 보장하지 못합니다.",
+          "explanationEn": "Floating latest paths may resolve to versions published after the review."
         }
       ],
       "answer": "A",
@@ -7504,7 +7518,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "Reproduction requires the exact versions of the asset and its dependencies; also preserve relevant resolver context, tool versions and settings."
     },
     {
       "id": "Q-D3-020",
@@ -7523,28 +7538,32 @@
           "text": "It loads more slowly than pinned paths because it is resolved twice",
           "textKo": "두 번 해석되므로 고정 경로보다 로드가 느리다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 문제는 속도] 핵심은 속도가 아닙니다. 가리키는 내용이 시간이 지나며 바뀐다는 점입니다."
+          "explanationKo": "[오답 · 함정: 문제는 속도] 핵심은 속도가 아닙니다. 가리키는 내용이 시간이 지나며 바뀐다는 점입니다.",
+          "explanationEn": "The question concerns reproducibility, not a guaranteed performance difference."
         },
         {
           "id": "B",
           "text": "Convenient, but its content changes over time, so it is not reproducible",
           "textKo": "편리하지만 내용이 시간에 따라 바뀌어 재현할 수 없다",
           "correct": true,
-          "explanationKo": "[정답] latest는 항상 최신 승인본을 따라가서 편리합니다. 대신 과거 장면을 똑같이 다시 열 수는 없습니다."
+          "explanationKo": "[정답] latest는 항상 최신 승인본을 따라가서 편리합니다. 대신 과거 장면을 똑같이 다시 열 수는 없습니다.",
+          "explanationEn": "Floating paths can change their resolved content."
         },
         {
           "id": "C",
           "text": "It locks the asset so that nobody else can publish an update",
           "textKo": "에셋을 잠가 아무도 업데이트를 퍼블리시할 수 없게 한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: latest = 고정] 반대입니다. latest는 업데이트를 계속 따라가므로 내용이 바뀝니다."
+          "explanationKo": "[오답 · 함정: latest = 고정] 반대입니다. latest는 업데이트를 계속 따라가므로 내용이 바뀝니다.",
+          "explanationEn": "A floating path does not lock publishers out of updating the asset."
         },
         {
           "id": "D",
           "text": "It cannot be referenced, since USD rejects folder names like latest",
           "textKo": "USD가 latest 같은 폴더 이름을 거부하므로 레퍼런스할 수 없다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 특수 이름 제한] 경로의 폴더 이름에는 그런 제한이 없습니다. 정상적으로 레퍼런스됩니다."
+          "explanationKo": "[오답 · 함정: 특수 이름 제한] 경로의 폴더 이름에는 그런 제한이 없습니다. 정상적으로 레퍼런스됩니다.",
+          "explanationEn": "The folder name latest is not inherently invalid for a reference."
         }
       ],
       "answer": "B",
@@ -7562,7 +7581,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "A floating path conveniently follows releases, depending on resolver policy, but may resolve to different contents over time. Pin a revision for reproducible reviews."
     },
     {
       "id": "Q-D3-021",
@@ -7581,28 +7601,32 @@
           "text": "Move the file into a folder named final as soon as it is approved",
           "textKo": "승인되자마자 파일을 final 폴더로 옮긴다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 위치가 상태를 말해 준다] 폴더 위치는 쉽게 바뀌고, 누가 언제 승인했는지 알려 주지 않습니다."
+          "explanationKo": "[오답 · 함정: 위치가 상태를 말해 준다] 폴더 위치는 쉽게 바뀌고, 누가 언제 승인했는지 알려 주지 않습니다.",
+          "explanationEn": "A folder name does not capture approval evidence."
         },
         {
           "id": "B",
           "text": "Rename the file to robot_approved.usd so everyone knows it passed",
           "textKo": "모두가 알 수 있게 파일 이름을 robot_approved.usd로 바꾼다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이름표 = 승인 기록] 파일 이름은 승인자, 시점, 버전을 담지 못합니다. 이름을 바꾸면 경로도 깨집니다."
+          "explanationKo": "[오답 · 함정: 이름표 = 승인 기록] 파일 이름은 승인자, 시점, 버전을 담지 못합니다. 이름을 바꾸면 경로도 깨집니다.",
+          "explanationEn": "Renaming a file does not record reviewer, time and immutable revision."
         },
         {
           "id": "C",
           "text": "Set customData approved = true on the asset and nothing else",
           "textKo": "에셋에 customData approved = true만 설정한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 플래그 하나면 충분] 플래그만으로는 누가, 언제, 어느 버전을 승인했는지 알 수 없습니다."
+          "explanationKo": "[오답 · 함정: 플래그 하나면 충분] 플래그만으로는 누가, 언제, 어느 버전을 승인했는지 알 수 없습니다.",
+          "explanationEn": "A Boolean flag alone is insufficient to reconstruct approval history."
         },
         {
           "id": "D",
           "text": "Log who approved which exact version, and when, in a review system",
           "textKo": "누가 어느 버전을 언제 승인했는지 리뷰 시스템에 기록한다",
           "correct": true,
-          "explanationKo": "[정답] 승인 기록에는 승인자, 시점, 정확한 버전이 있어야 합니다. 나중에 '무엇이 승인되었나'를 증명할 수 있습니다."
+          "explanationKo": "[정답] 승인 기록에는 승인자, 시점, 정확한 버전이 있어야 합니다. 나중에 '무엇이 승인되었나'를 증명할 수 있습니다.",
+          "explanationEn": "A revision-linked approval log is auditable."
         }
       ],
       "answer": "D",
@@ -7621,7 +7645,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "An approval should identify the reviewer, exact revision, time and ideally acceptance criteria. Store this evidence in a review system."
     },
     {
       "id": "Q-D3-022",
@@ -7640,28 +7665,32 @@
           "text": "UsdSkel",
           "textKo": "UsdSkel",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 'Us'로 시작하면 핵심 모듈] UsdSkel은 스켈레톤과 스키닝 스키마입니다. 경로 해석과는 관계가 없습니다."
+          "explanationKo": "[오답 · 함정: 'Us'로 시작하면 핵심 모듈] UsdSkel은 스켈레톤과 스키닝 스키마입니다. 경로 해석과는 관계가 없습니다.",
+          "explanationEn": "UsdSkel defines skeletal animation and skinning schemas."
         },
         {
           "id": "B",
           "text": "Hydra",
           "textKo": "Hydra",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 핵심 엔진 = 모든 일] Hydra는 장면을 렌더러에 전달하는 렌더링 프레임워크입니다. 파일 경로를 해석하지 않습니다."
+          "explanationKo": "[오답 · 함정: 핵심 엔진 = 모든 일] Hydra는 장면을 렌더러에 전달하는 렌더링 프레임워크입니다. 파일 경로를 해석하지 않습니다.",
+          "explanationEn": "Hydra connects scene data with rendering implementations, rather than resolving asset identifiers."
         },
         {
           "id": "C",
           "text": "The asset resolver (Ar)",
           "textKo": "에셋 해석기(Ar)",
           "correct": true,
-          "explanationKo": "[정답] Ar은 에셋 경로를 실제 파일이나 리소스로 바꿔 주는 부분입니다. 커스텀 리졸버를 만들면 논리적 이름을 특정 버전으로 연결할 수 있습니다."
+          "explanationKo": "[정답] Ar은 에셋 경로를 실제 파일이나 리소스로 바꿔 주는 부분입니다. 커스텀 리졸버를 만들면 논리적 이름을 특정 버전으로 연결할 수 있습니다.",
+          "explanationEn": "Ar supplies asset-resolution interfaces, including custom resolver implementations."
         },
         {
           "id": "D",
           "text": "The stage's session layer",
           "textKo": "스테이지의 세션 레이어(Session Layer)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 가장 강한 레이어가 경로도 정한다] 세션 레이어는 임시 편집용 가장 강한 레이어일 뿐, 경로 해석과는 관계가 없습니다."
+          "explanationKo": "[오답 · 함정: 가장 강한 레이어가 경로도 정한다] 세션 레이어는 임시 편집용 가장 강한 레이어일 뿐, 경로 해석과는 관계가 없습니다.",
+          "explanationEn": "A session layer holds session opinions; it is not the asset resolver."
         }
       ],
       "answer": "C",
@@ -7681,7 +7710,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "Ar is OpenUSD's asset resolution subsystem. A resolver can map authored asset identifiers to resolved resources; a custom resolver and context may implement version-selection policies."
     },
     {
       "id": "Q-D3-023",
@@ -7700,28 +7730,32 @@
           "text": "Record only the root layer name and let shared paths resolve to the latest assets",
           "textKo": "루트 레이어 이름만 기록하고 공유 경로는 최신 에셋으로 해석되게 둔다",
           "correct": false,
-          "explanationKo": "[오답] 의존 에셋이 바뀌면 동일한 루트 이름에서도 결과가 달라질 수 있습니다."
+          "explanationKo": "[오답] 의존 에셋이 바뀌면 동일한 루트 이름에서도 결과가 달라질 수 있습니다.",
+          "explanationEn": "A root filename alone does not preserve its dependencies."
         },
         {
           "id": "B",
           "text": "Resolve missing dependencies, pin immutable versions or hashes of required assets, and verify the manifest by reopening the release",
           "textKo": "누락 의존성을 해결하고 필요한 에셋의 불변 버전 또는 해시를 고정한 뒤 재개방하여 매니페스트를 검증한다",
           "correct": true,
-          "explanationKo": "[정답] 의존성 검사는 목록을 제공하고 버전 고정 및 재현 검증은 동일한 입력을 다시 확보할 수 있게 합니다."
+          "explanationKo": "[정답] 의존성 검사는 목록을 제공하고 버전 고정 및 재현 검증은 동일한 입력을 다시 확보할 수 있게 합니다.",
+          "explanationEn": "An immutable, verified dependency manifest supports reproducibility."
         },
         {
           "id": "C",
           "text": "Record the total number of prims as the only release identifier",
           "textKo": "전체 프림 수만 출시 식별자로 기록한다",
           "correct": false,
-          "explanationKo": "[오답] 프림 수가 같아도 형상, 재질, 값 또는 의존 파일이 달라질 수 있습니다."
+          "explanationKo": "[오답] 프림 수가 같아도 형상, 재질, 값 또는 의존 파일이 달라질 수 있습니다.",
+          "explanationEn": "Equal prim counts do not imply equal geometry, values or dependencies."
         },
         {
           "id": "D",
           "text": "Rename each source file while continuing to overwrite its content",
           "textKo": "원본 파일 이름을 변경하되 내용을 계속 덮어쓴다",
           "correct": false,
-          "explanationKo": "[오답] 이름 변경만으로 불변 버전이나 재현성을 확보하지 못합니다."
+          "explanationKo": "[오답] 이름 변경만으로 불변 버전이나 재현성을 확보하지 못합니다.",
+          "explanationEn": "Renaming mutable files does not make their contents immutable."
         }
       ],
       "answer": "B",
@@ -7740,7 +7774,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-12"
-      }
+      },
+      "explanationEn": "Use the dependency scan as an inventory, fix unresolved required resources, pin immutable input revisions and reopen the release to test that the manifest is sufficient."
     },
     {
       "id": "Q-D3-024",
@@ -7759,28 +7794,32 @@
           "text": "Nothing is wrong, because latest always points to what was submitted",
           "textKo": "latest는 항상 제출한 것을 가리키므로 아무 문제가 없다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: latest = 제출본] latest는 이후 업데이트를 따라가므로 6개월 전 내용과 다를 가능성이 큽니다."
+          "explanationKo": "[오답 · 함정: latest = 제출본] latest는 이후 업데이트를 따라가므로 6개월 전 내용과 다를 가능성이 큽니다.",
+          "explanationEn": "A latest path is not a historical submission identifier."
         },
         {
           "id": "B",
           "text": "Save the shot as .usdc in the future so that its contents are frozen",
           "textKo": "앞으로는 샷을 .usdc로 저장해 내용을 고정한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 바이너리 = 동결] 인코딩을 바꿔도 latest 경로는 여전히 바뀌는 내용을 가리킵니다."
+          "explanationKo": "[오답 · 함정: 바이너리 = 동결] 인코딩을 바꿔도 latest 경로는 여전히 바뀌는 내용을 가리킵니다.",
+          "explanationEn": "Binary encoding does not freeze external dependencies."
         },
         {
           "id": "C",
           "text": "Add a sublayer that records the submission date for each shot",
           "textKo": "제출 날짜를 기록하는 서브레이어를 샷마다 추가한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 날짜를 알면 복원 가능] 날짜만 알아서는 그때 어떤 버전이었는지 복원할 수 없습니다."
+          "explanationKo": "[오답 · 함정: 날짜를 알면 복원 가능] 날짜만 알아서는 그때 어떤 버전이었는지 복원할 수 없습니다.",
+          "explanationEn": "The date alone cannot reconstruct the exact resolved inputs."
         },
         {
           "id": "D",
           "text": "Floating paths are not reproducible; pin versions and keep a manifest",
           "textKo": "유동 경로는 재현되지 않는다. 버전을 고정하고 매니페스트를 남긴다",
           "correct": true,
-          "explanationKo": "[정답] 제출물마다 고정된 버전 경로와 전체 의존성 목록을 보관해야 몇 달 뒤에도 같은 시뮬레이션을 다시 돌릴 수 있습니다."
+          "explanationKo": "[정답] 제출물마다 고정된 버전 경로와 전체 의존성 목록을 보관해야 몇 달 뒤에도 같은 시뮬레이션을 다시 돌릴 수 있습니다.",
+          "explanationEn": "Pinning revisions and retaining the dependency manifest addresses the core problem."
         }
       ],
       "answer": "D",
@@ -7799,7 +7838,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "Floating paths may now point to assets different from those used for submission. Future releases need a pinned dependency manifest plus the relevant simulation configuration and tool versions."
     },
     {
       "id": "Q-D3-025",
@@ -7818,28 +7858,32 @@
           "text": "Whether an existing schema already covers the need",
           "textKo": "기존 스키마가 이미 그 요구를 다루고 있는지",
           "correct": true,
-          "explanationKo": "[정답] UsdPhysics, UsdGeom, UsdShade 등에 이미 그 개념이 있다면 표준을 쓰는 것이 다른 도구와의 호환성에 가장 좋습니다."
+          "explanationKo": "[정답] UsdPhysics, UsdGeom, UsdShade 등에 이미 그 개념이 있다면 표준을 쓰는 것이 다른 도구와의 호환성에 가장 좋습니다.",
+          "explanationEn": "Standard schemas improve the chance of shared interpretation across supporting tools."
         },
         {
           "id": "B",
           "text": "Whether the file is stored as text or as binary",
           "textKo": "파일이 텍스트로 저장되는지 바이너리로 저장되는지",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 포맷이 확장 방식을 정한다] 저장 포맷은 데이터를 어떻게 확장할지와 관계가 없습니다."
+          "explanationKo": "[오답 · 함정: 포맷이 확장 방식을 정한다] 저장 포맷은 데이터를 어떻게 확장할지와 관계가 없습니다.",
+          "explanationEn": "Text or binary encoding does not choose the data model."
         },
         {
           "id": "C",
           "text": "Whether you can create a custom schema right away",
           "textKo": "커스텀 스키마를 지금 바로 만들 수 있는지",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 새로 만드는 게 정석] 커스텀 스키마는 마지막 선택지입니다. 유지보수 부담이 가장 큽니다."
+          "explanationKo": "[오답 · 함정: 새로 만드는 게 정석] 커스텀 스키마는 마지막 선택지입니다. 유지보수 부담이 가장 큽니다.",
+          "explanationEn": "Custom schemas introduce support and maintenance requirements; evaluate them only when needed."
         },
         {
           "id": "D",
           "text": "Whether the renderer supports the new color values",
           "textKo": "렌더러가 새 색상 값을 지원하는지",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 렌더러가 기준] 렌더러 기능은 데이터 모델 확장 결정과 별개의 문제입니다."
+          "explanationKo": "[오답 · 함정: 렌더러가 기준] 렌더러 기능은 데이터 모델 확장 결정과 별개의 문제입니다.",
+          "explanationEn": "Renderer color support does not decide the general data-model extension requirement."
         }
       ],
       "answer": "A",
@@ -7858,7 +7902,8 @@
           "study-guide-task"
         ],
         "reviewedOn": "2026-12-10"
-      }
+      },
+      "explanationEn": "First determine whether a standard schema already represents the required concept. Reuse an appropriate existing schema before designing a custom extension."
     },
     {
       "id": "Q-D3-026",
