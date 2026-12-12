@@ -274,3 +274,15 @@ assert(html.includes('lessonTitleMarkup(l,languageMode())'));console.log('PASS: 
 {
 const guided=new Function('esc',extract('function guidedLessonMarkup(','function lessonTitleMarkup(')+'return guidedLessonMarkup')(esc);const ls=JSON.parse(fs.readFileSync('content/associate-v2/lessons.json','utf8')).lessons;assert.equal(ls.length,30);for(const l of ls){const p=l.learningPath;for(const v of [p.intro,p.core,p.application,p.check.question,p.check.answer]){assert(v.en.length>8&&v.ko.length>3,l.id);}const both=guided(l,'both'),ko=guided(l,'ko'),en=guided(l,'en');assert(both.includes(esc(p.intro.en))&&both.includes(esc(p.intro.ko)));assert(ko.includes(esc(p.core.ko))&&!ko.includes('lang="en"'));assert(en.includes(esc(p.core.en))&&!en.includes('lang="ko"'));assert(both.includes('<details>')&&both.includes(esc(p.check.answer.en)));}assert(html.includes('guidedLessonMarkup(l,languageMode())'));assert(html.includes('Optional hands-on practice'));console.log('PASS: 30 beginner-first bilingual paths and optional code guidance');
 }
+
+const compactQuiz=extract('function bankScreen()','function pendingIndex(');
+assert(compactQuiz.indexOf('quiz-stem')<compactQuiz.indexOf('quiz-options'));
+assert(compactQuiz.indexOf('quiz-options')<compactQuiz.indexOf('questionHelpMarkup(q'));
+assert(compactQuiz.indexOf('quiz-options')<compactQuiz.indexOf('quiz-overview'));
+assert(compactQuiz.indexOf('quiz-options')<compactQuiz.indexOf('quiz-instructions'));
+assert(compactQuiz.includes('quiz-actionbar'));
+assert(compactQuiz.includes('id="bankClock"'));
+assert(compactQuiz.includes('wordTools(m.timed)'));
+assert(compactQuiz.includes('m.timed?productExamQuick(m)'));
+assert(html.includes('.quiz-actionbar{position:fixed;'));
+console.log('PASS: question-first layout, deferred metadata and help, persistent navigation, timer and language tools');
