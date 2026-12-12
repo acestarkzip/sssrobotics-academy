@@ -49,3 +49,10 @@ assert.ok(ctx.productExamQuick({qs:[1,2],answers:{0:'a'},flags:[1]}).includes('�
 assert.ok(ctx.productExamQuick({qs:[1],answers:{0:'a'},flags:[]}).includes('disabled'));
 assert.ok(html.includes("m.timed?productExamQuick(m)"));
 assert.ok(html.includes('02 · 첫 레슨 학습'));
+
+vm.runInContext(html.slice(html.indexOf('const academyCourses='),html.indexOf('function productCoursePanel(')),ctx);
+assert.equal(ctx.academyCourse().lessons,'content/associate-v2/lessons.json');
+assert.equal(ctx.academyCourse('unknown'),null);
+assert.equal(ctx.academyCourse('__proto__'),null);
+assert.ok(html.includes('readQuestionPack(academyCourse().questions,200)'));
+assert.ok(html.includes('+productCoursePanel()'));
