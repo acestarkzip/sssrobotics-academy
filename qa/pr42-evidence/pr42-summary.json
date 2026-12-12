@@ -1,0 +1,229 @@
+{
+  "generatedAt": "2026-12-12T01:31:44.936Z",
+  "head": {
+    "ref": "origin/feature/gpt-v1-product-polish-20261212",
+    "sha": "880342e",
+    "fullSha": "880342e2794718a3aa34dafb2abf4e7c9512dded",
+    "release": {
+      "build": "rc-2026.12.12.3",
+      "version": "rc-v1.0.0-2026.12.12"
+    },
+    "swCache": "sss-academy-v32",
+    "swPrecacheCount": 32,
+    "swPrecacheKB": 4082.1
+  },
+  "ci": {
+    "passed": 11,
+    "total": 11,
+    "results": [
+      {
+        "script": "tools/check-account-sync.mjs",
+        "status": "passed",
+        "output": "PASS: mock OTP/API, isolated key, revision conflict, explicit restore, public key gate, guest preservation hooks and SQL security structure. Live auth/RLS not tested."
+      },
+      {
+        "script": "tools/check-content-expansion.mjs",
+        "status": "passed",
+        "output": "PASS: 850 questions, 10 forms, legacy M1/M2 revisions, saved M10 draft, invalid pack rejection"
+      },
+      {
+        "script": "tools/check-feedback-translation.mjs",
+        "status": "passed",
+        "output": "Exam submission regression checks passed"
+      },
+      {
+        "script": "tools/check-preview.mjs",
+        "status": "passed",
+        "output": "PASS: individual and full wrong-note deletion, save-failure rollback, historical score preservation, bounded retries and load error handling"
+      },
+      {
+        "script": "tools/check-product-activity.mjs",
+        "status": "passed",
+        "output": "PASS: activity and milestone integration"
+      },
+      {
+        "script": "tools/check-product-dashboard.mjs",
+        "status": "passed",
+        "output": "PASS: period analytics and recommendation integration"
+      },
+      {
+        "script": "tools/check-product-layout.mjs",
+        "status": "passed",
+        "output": "PASS: layout guard and toolbar placement"
+      },
+      {
+        "script": "tools/check-pwa.mjs",
+        "status": "passed",
+        "output": "PASS: RC and release build prefixes"
+      },
+      {
+        "script": "tools/check-question-code.mjs",
+        "status": "passed",
+        "output": "PASS: question code rendering, escaping and five screen integrations"
+      },
+      {
+        "script": "tools/check-release.mjs",
+        "status": "passed",
+        "output": "PASS: standard opaque raster icons and full academy name"
+      },
+      {
+        "script": "tools/check-resource-checklist.mjs",
+        "status": "passed",
+        "output": "PASS: resource entry-point document IDs"
+      }
+    ]
+  },
+  "counts": {
+    "existing93Passed": 93,
+    "existing93Total": 93,
+    "pr42New6Passed": 6,
+    "pr42New6Total": 6,
+    "grandPassed": 99,
+    "grandTotal": 99,
+    "failedTotal": 0,
+    "uniqueFailedIds": []
+  },
+  "perf": {
+    "targetUrl": "http://127.0.0.1:60688/",
+    "measuredAt": "2026-12-12T01:31:44.935Z",
+    "lighthouseCI": {
+      "mobile": {
+        "preset": "mobile",
+        "assertPassed": true,
+        "assertSummary": [],
+        "scores": {
+          "performance": 96,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "fcp": "0.9 s",
+          "lcp": "2.2 s",
+          "tbt": "0 ms",
+          "cls": "0.096",
+          "speedIndex": "0.9 s",
+          "totalBytes": "Total size was 223 KiB"
+        }
+      },
+      "desktop": {
+        "preset": "desktop",
+        "assertPassed": true,
+        "assertSummary": [],
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "fcp": "0.2 s",
+          "lcp": "0.5 s",
+          "tbt": "0 ms",
+          "cls": "0.047",
+          "speedIndex": "0.2 s",
+          "totalBytes": "Total size was 223 KiB"
+        }
+      }
+    },
+    "runtime": {
+      "initialLoad": {
+        "dclMs": 36,
+        "loadMs": 40,
+        "fcpMs": 32
+      },
+      "transitionsMs": {
+        "home_to_road": 73,
+        "road_to_lesson": 249,
+        "lesson_to_bank": 85,
+        "bank_to_wrong": 25,
+        "wrong_to_report": 35,
+        "report_to_settings": 36
+      },
+      "networkAudit": {
+        "totalRequests": 37,
+        "failedRequests": [],
+        "duplicateRequests": []
+      },
+      "slow3gReloadMs": 44,
+      "offlineReloadMs": 25,
+      "offlineContent": {
+        "lessons": 30,
+        "bank": 300
+      }
+    }
+  },
+  "pr42NewResults": [
+    {
+      "id": "PR42-01",
+      "severity": "Critical",
+      "title": "[PR42-01][Critical] PQ-DEP-001 해결 및 beta → rc → release 버전 업데이트 감지 검증",
+      "status": "passed",
+      "durationMs": 338,
+      "error": ""
+    },
+    {
+      "id": "PR42-02",
+      "severity": "High",
+      "title": "[PR42-02][High] PQ-UX-001(홈 모의고사 문구) 및 PQ-PERF-001(SW v32 캐시 경량화) 수정 확인",
+      "status": "passed",
+      "durationMs": 178,
+      "error": ""
+    },
+    {
+      "id": "PR42-03",
+      "severity": "Critical",
+      "title": "[PR42-03][Critical] PWA v30 → v32 실전 캐시 교체, 구버전 캐시 정리 및 학습 기록 100% 보존",
+      "status": "passed",
+      "durationMs": 3161,
+      "error": ""
+    },
+    {
+      "id": "PR42-04",
+      "severity": "High",
+      "title": "[PR42-04][High] 신규 사용자 이용 가이드 7개 기능 카드 및 7개 바로가기 전수 검증",
+      "status": "passed",
+      "durationMs": 2478,
+      "error": ""
+    },
+    {
+      "id": "PR42-05",
+      "severity": "High",
+      "title": "[PR42-05][High] 통합 검색 뒤로가기(routeSub/popstate) 및 시험 결과 분석(응답 문항 정답률·미응답) 검증",
+      "status": "passed",
+      "durationMs": 836,
+      "error": ""
+    },
+    {
+      "id": "PR42-06",
+      "severity": "Medium",
+      "title": "[PR42-06][Medium] 신규 이용 가이드용 실제 앱 화면 캡처 18종 확보 (모바일 390px + 데스크톱 1280px)",
+      "status": "passed",
+      "durationMs": 5402,
+      "error": ""
+    }
+  ],
+  "failedCases": [],
+  "guideScreenshots": [
+    "qa/pr42-evidence/guide-screens/00-user-guide-1280.png",
+    "qa/pr42-evidence/guide-screens/00-user-guide-390.png",
+    "qa/pr42-evidence/guide-screens/01-roadmap-1280.png",
+    "qa/pr42-evidence/guide-screens/01-roadmap-390.png",
+    "qa/pr42-evidence/guide-screens/02a-exam-menu-1280.png",
+    "qa/pr42-evidence/guide-screens/02a-exam-menu-390.png",
+    "qa/pr42-evidence/guide-screens/02b-exam-active-1280.png",
+    "qa/pr42-evidence/guide-screens/02b-exam-active-390.png",
+    "qa/pr42-evidence/guide-screens/03-analytics-report-1280.png",
+    "qa/pr42-evidence/guide-screens/03-analytics-report-390.png",
+    "qa/pr42-evidence/guide-screens/04-workspace-1280.png",
+    "qa/pr42-evidence/guide-screens/04-workspace-390.png",
+    "qa/pr42-evidence/guide-screens/05-unified-search-1280.png",
+    "qa/pr42-evidence/guide-screens/05-unified-search-390.png",
+    "qa/pr42-evidence/guide-screens/06-resources-1280.png",
+    "qa/pr42-evidence/guide-screens/06-resources-390.png",
+    "qa/pr42-evidence/guide-screens/07-settings-install-1280.png",
+    "qa/pr42-evidence/guide-screens/07-settings-install-390.png",
+    "qa/pr42-evidence/guide-screens/08-home-dashboard-1280.png",
+    "qa/pr42-evidence/guide-screens/08-home-dashboard-390.png"
+  ]
+}
