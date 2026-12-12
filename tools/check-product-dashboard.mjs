@@ -131,3 +131,15 @@ assert.equal(help({lessonIds:['L-D1-01'],explanationKo:'SECRET'},true),'');
 assert(!help({lessonIds:['L-D1-01'],explanationKo:'SECRET'},false).includes('SECRET'));
 assert(help({lessonIds:['L-D1-01'],explanationKo:'SECRET'},false,true).includes('SECRET'));
 console.log('PASS: gesture direction, practice-only hints and no premature explanation');
+
+const activePacks=['questions.json','questions.extra.json','questions.mock.json','questions.mock.expansion.json'].map(f=>JSON.parse(readFileSync('content/associate-v2/'+f,'utf8')).questions);
+const live=new Map([...activePacks[0],...activePacks[1],...activePacks[3],...activePacks[2]].map(q=>[q.id,q]));
+const archived=JSON.parse(readFileSync('content/associate-v2/questions.previous-20261212.json','utf8')).questions;
+assert.equal(live.size,850);assert.equal(archived.length,125);assert.equal([...live.values()].filter(q=>q.code?.language==='python').length,0);
+assert(archived.every(q=>live.get(q.id)?.answer===q.answer));
+const revisionSrc=html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'));
+const restore=new Function(revisionSrc+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
+const old=archived.find(q=>restore.questionRevision(q)!==restore.questionRevision(live.get(q.id))),unchanged=[...live.values()].find(q=>!archived.some(a=>a.id===q.id));
+const now=Date.now(),qs=[old,unchanged],session={id:'prior-test',qs,orders:qs.map(q=>q.options),answers:{0:old.answer},pos:0,timed:false,started:now,end:0,source:'bank',flags:[]};
+const draft=restore.serializeBank(session);assert(draft);assert.equal(restore.restoreBankDraft(draft,[...live.values()]),null);assert.equal(restore.restoreBankDraft(draft,restore.priorRevisionPool(draft,[...live.values()],archived)).answers[0],old.answer);
+console.log('PASS: all 850 active questions, no Python output blocks, stable keys and mixed prior/current draft restoration');

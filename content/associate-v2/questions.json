@@ -1989,40 +1989,40 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A newly defined Cube has no authored size. The schema defines a size fallback of 2.0. What value is resolved?",
-      "stemKo": "새 Cube에 size가 작성되지 않았고 스키마 폴백은 2.0입니다. 해소되는 값은?",
+      "stem": "A Cube prim has no authored size value, but its schema defines a size fallback. What determines the resolved size?",
+      "stemKo": "Cube 프림에 size 값이 작성되지 않았지만 스키마에는 size 폴백이 정의되어 있습니다. 해소되는 값은 무엇으로 결정됩니까?",
       "options": [
         {
           "id": "A",
-          "text": "1.0",
-          "textKo": "1.0",
+          "text": "The size of the last Cube created",
+          "textKo": "마지막으로 생성한 Cube의 크기",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 기본 도형은 크기 1] 많은 도구가 단위 크기 1을 쓰지만, USD Cube 스키마의 size 폴백 값은 2입니다."
+          "explanationKo": "다른 프림의 작성 값은 이 프림의 폴백을 결정하지 않습니다."
         },
         {
           "id": "B",
-          "text": "None",
-          "textKo": "None",
+          "text": "The absence of an authored value means no value can be resolved",
+          "textKo": "작성 값이 없으므로 값을 얻을 수 없음",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 안 적으면 값이 없다] 스키마가 정의한 어트리뷰트는 값을 작성하지 않아도 폴백 값을 돌려줍니다. 그래서 None이 아닙니다."
+          "explanationKo": "스키마가 폴백을 정의하면 작성 값 없이도 값을 얻을 수 있습니다."
         },
         {
           "id": "C",
-          "text": "0.0",
-          "textKo": "0.0",
+          "text": "The file format's default numeric value",
+          "textKo": "파일 포맷의 기본 숫자 값",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 빈 값은 0] 값이 없을 때 쓰는 값은 0이 아니라 스키마가 정한 폴백 값(2)입니다."
+          "explanationKo": "인코딩 형식은 스키마 폴백을 결정하지 않습니다."
         },
         {
           "id": "D",
-          "text": "2.0",
-          "textKo": "2.0",
+          "text": "The schema's defined fallback value",
+          "textKo": "스키마에 정의된 폴백 값",
           "correct": true,
-          "explanationKo": "[정답] size를 작성하지 않았으므로 Cube 스키마가 정한 폴백 값 2.0이 나옵니다. 그래서 기본 Cube는 한 변이 2인 정육면체입니다."
+          "explanationKo": "작성된 값이 없으면 스키마 정의의 폴백을 사용합니다."
         }
       ],
       "answer": "D",
-      "explanationKo": "왜 그런가요?\n타입 스키마는 프로퍼티 목록과 함께, 값이 작성되지 않았을 때 돌려줄 폴백 값도 정의합니다. 코드는 size를 쓰지 않았으므로 Get()은 폴백 값을 돌려줍니다.\n\n기억 팁: 안 적은 값 = 스키마 폴백. Cube size = 2.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "explanationKo": "작성된 값이 없으면 스키마가 정의한 폴백이 사용될 수 있습니다. Cube의 size 폴백은 2.0입니다. 폴백은 파일 인코딩이나 다른 프림에서 가져오는 값이 아닙니다.",
       "sourceIds": [
         "R05"
       ],
