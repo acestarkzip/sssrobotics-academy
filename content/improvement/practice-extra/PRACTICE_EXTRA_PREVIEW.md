@@ -1,4 +1,4 @@
-# 연습 문제 추가분 미리보기 (77문항)
+# 연습 문제 추가분 미리보기 (100문항)
 
 > 자동 생성 문서입니다(`build_practice_extra.py`). 직접 수정하지 마세요.
 
@@ -2281,5 +2281,683 @@ A team enabled instancing on a 20-robot test scene, saw memory drop 40 %, and de
 
 </details>
 
-## D4 (0문항)
+## D4 (23문항)
+
+### Q-D4-047 · 4.1 · Beginner · 이해 · doc-verified
+
+When pitching OpenUSD to a plant manager, which benefit of standards-based scene data is framed for that audience?
+
+> 공장 관리자에게 OpenUSD를 제안할 때, 표준 기반 씬 데이터의 효과를 그 청중에게 맞게 표현한 것은 무엇입니까?
+
+- **A.** Less lock-in to one vendor / 특정 벤더 종속 감소 ✅
+  - [정답] 이해관계자마다 관심 있는 결과가 다릅니다. 관리자에게는 표준 기반 데이터가 특정 벤더 종속을 줄인다는 결과로 설명합니다.
+- **B.** Opinions resolve by LIVRPS order / 오피니언이 LIVRPS 순서로 결정됨
+  - [오답 · 함정: 기능 설명] 강도 규칙은 기능 설명일 뿐입니다. 관리자가 관찰할 수 있는 결과로 바꿔 말하지 않았습니다.
+- **C.** USDA files are human-readable text / USDA 파일은 사람이 읽는 텍스트임
+  - [오답 · 함정: 포맷 설명] 포맷의 특징은 관리자에게 의미 있는 결과가 아닙니다. 비용이나 위험 같은 결과로 말해야 합니다.
+- **D.** Hydra has a render index structure / Hydra에 렌더 인덱스 구조가 있음
+  - [오답 · 함정: 구조 설명] 아키텍처 구조는 기술 담당자의 관심사입니다. 관리자에게는 결과 중심으로 설명합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 관리자에게는 벤더 종속 감소로 말합니다.  
+  
+왜 그런가요?  
+OpenUSD 도입은 기능 목록이 아니라 '누구에게 어떤 관찰 가능한 결과가 생기는가'로 설명합니다. 엔지니어에게는 덮어쓰기 충돌 감소, 파이프라인 담당에게는 변환 단계와 재작업 감소, 관리자에게는 특정 벤더 종속 감소로 말합니다.  
+  
+기억 팁: 듣는 사람에 맞춰 결과로 말하기.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 3단계 '파이프라인 담당과 관리자'
+
+</details>
+
+### Q-D4-048 · 4.1 · Intermediate · 분석 · doc-verified
+
+Which impact statement for a USD pilot is written the way a stakeholder can actually check?
+
+> USD 파일럿의 효과 문장 중 이해관계자가 실제로 확인할 수 있는 형태로 쓴 것은 무엇입니까?
+
+- **A.** We will convert 1,000 legacy files into USD this year / 올해 기존 파일 1,000개를 USD로 변환한다
+  - [오답 · 함정: 활동 = 결과] 변환 파일 수는 활동 지표입니다. 무엇이 좋아졌는지 결과를 보여 주지 않습니다.
+- **B.** USD will transform how every team in the plant works / USD가 공장 모든 팀의 일하는 방식을 완전히 바꾼다
+  - [오답 · 함정: 구호 = 목표] 측정할 지표도 범위도 가정도 없습니다. 확인할 수 없는 약속은 신뢰를 잃습니다.
+- **C.** Rework 14→5 per sprint, one line, if tools read layers / 한 라인 재작업 14→5건, 레이어 지원 가정 ✅
+  - [정답] 좋은 효과 문장은 측정 가능한 목표, 범위, 가정을 함께 적습니다. 이 문장은 세 요소를 모두 갖추고 있습니다.
+- **D.** Thirty staff will finish the USD training course / 직원 30명이 USD 교육 과정을 모두 마친다
+  - [오답 · 함정: 교육 = 결과] 교육 이수 인원도 활동 지표입니다. 핸드오프나 재작업 같은 결과가 바뀌었는지는 알 수 없습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 목표·범위·가정을 모두 갖춘 문장이 좋습니다.  
+  
+왜 그런가요?  
+효과를 약속할 때는 ① 측정 가능한 목표(예: 스프린트당 덮어쓰기 재작업 14건 → 5건), ② 범위(한 개 파일럿 라인), ③ 가정(예: 시뮬레이션 도구가 팀별 레이어를 읽을 수 있다)을 함께 적습니다. 활동 지표는 결과가 아닙니다.  
+  
+기억 팁: 숫자 목표 + 범위 + 가정.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 6단계 '좋은 효과 문장의 세 요소'
+
+</details>
+
+### Q-D4-049 · 4.1 · Advanced · 분석 · doc-verified
+
+A USD proposal lists benefits for every team but leaves out whether each tool supports the needed features and what converter and validation work remains. What is the main risk?
+
+> 한 USD 제안서가 팀마다 효과를 나열했지만, 각 툴이 필요한 기능을 지원하는지와 남은 변환기·검증 작업은 빼놓았습니다. 가장 큰 위험은 무엇입니까?
+
+- **A.** It should list more USD features / USD 기능을 더 많이 나열해야 한다
+  - [오답 · 함정: 기능 추가] 기능을 더 적어도 전제가 채워지지 않습니다. 오히려 결과 중심 설명에서 멀어집니다.
+- **B.** It is too short for executives / 경영진이 보기에 너무 짧다
+  - [오답 · 함정: 분량 문제] 문제는 분량이 아니라 빠진 전제입니다. 길게 써도 전제가 없으면 같은 위험이 남습니다.
+- **C.** It mentions too many stakeholders / 이해관계자를 너무 많이 언급했다
+  - [오답 · 함정: 청중 과다] 이해관계자별 결과를 적는 것은 좋은 방법입니다. 위험은 전제와 남은 작업을 숨긴 데 있습니다.
+- **D.** It becomes an overstated promise / 과장된 약속이 된다 ✅
+  - [정답] 전제(툴 지원, 교육 필요)와 남은 통합 작업(변환기, 검증 스크립트)을 빼면 과장된 약속이 됩니다. 효과는 검증할 가설로 제안해야 합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 전제와 남은 작업을 빼면 과장된 약속이 됩니다.  
+  
+왜 그런가요?  
+제안에는 전제(각 툴이 필요한 기능을 지원하는가, 교육이 필요한가)와 남은 통합 작업(변환기, 검증 스크립트 등)을 함께 적어야 합니다. 이것을 빼면 과장된 약속이 되고, 도입 효과는 검증할 가설로 제시해야 합니다.  
+  
+기억 팁: 효과와 함께 전제·남은 일도 적기.  
+  
+다시 볼 곳: 레슨 「이해관계자 가치」 4단계 '전제와 남은 작업도 함께'
+
+</details>
+
+### Q-D4-050 · 4.2 · Beginner · 기억 · doc-verified
+
+In Hydra's data flow, which structure works like a print queue, keeping track of changes and of the items waiting to be drawn?
+
+> Hydra의 데이터 흐름에서 인쇄 대기열처럼 변경 사항과 그려질 대상을 관리하는 구조는 무엇입니까?
+
+- **A.** The scene delegate / 씬 델리게이트
+  - [오답 · 함정: 넘기기 = 관리] 씬 델리게이트는 장면 정보를 Hydra가 이해하는 형태로 넘겨주는 쪽입니다. 변경 추적 목록이 아닙니다.
+- **B.** The render index / 렌더 인덱스 ✅
+  - [정답] 렌더 인덱스는 무엇이 바뀌었는지 추적하고 그릴 대상을 관리하는 목록입니다. 비유하면 인쇄 대기열입니다.
+- **C.** The render delegate / 렌더 델리게이트
+  - [오답 · 함정: 그리기 = 관리] 렌더 델리게이트는 정보를 받아 실제 이미지를 만드는 렌더러 연결부입니다. 대상 목록을 관리하지 않습니다.
+- **D.** The asset resolver / 에셋 리졸버
+  - [오답 · 함정: 경로 = 관리] 에셋 리졸버는 에셋 경로를 실제 파일로 해석하는 부분입니다. Hydra의 세 부분에 속하지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 변경 추적·그릴 대상 관리는 렌더 인덱스입니다.  
+  
+왜 그런가요?  
+Hydra는 세 부분으로 이뤄집니다. 씬 델리게이트는 장면 정보를 넘기고(USD는 UsdImaging), 렌더 인덱스는 변경을 추적하고 그릴 대상을 관리하며, 렌더 델리게이트는 실제 이미지를 만드는 렌더러 연결부입니다.  
+  
+기억 팁: 인쇄 대기열 = 렌더 인덱스.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'
+
+</details>
+
+### Q-D4-051 · 4.2 · Intermediate · 이해 · doc-verified
+
+When usdview displays a USD stage through Hydra, which component acts as the scene delegate for that stage?
+
+> usdview가 Hydra를 통해 USD 스테이지를 표시할 때, 그 스테이지의 씬 델리게이트 역할을 하는 구성 요소는 무엇입니까?
+
+- **A.** HdEmbree / HdEmbree(예제 렌더러)
+  - [오답 · 함정: 예제 렌더러] HdEmbree는 OpenUSD에 들어 있는 렌더 델리게이트 구현 예제입니다. 씬 델리게이트 역할이 아닙니다.
+- **B.** Storm (HdStorm) / Storm(HdStorm 렌더러)
+  - [오답 · 함정: 델리게이트 혼동] Storm은 이미지를 그리는 렌더 델리게이트입니다. 장면 정보를 넘기는 씬 델리게이트가 아닙니다.
+- **C.** UsdImaging / UsdImaging(이미징 계층) ✅
+  - [정답] USD 스테이지의 장면 정보를 Hydra가 이해하는 형태로 넘기는 씬 델리게이트 역할은 UsdImaging이 합니다.
+- **D.** UsdShade / UsdShade(재질 스키마)
+  - [오답 · 함정: 스키마 = 델리게이트] UsdShade는 재질과 셰이더를 다루는 스키마 도메인입니다. Hydra 연결 구성 요소가 아닙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. USD 스테이지의 씬 델리게이트는 UsdImaging입니다.  
+  
+왜 그런가요?  
+데이터는 USD 스테이지 → 씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트(Storm 등) → 이미지 방향으로 흐릅니다. 화살표는 한 방향이며 렌더 델리게이트는 스테이지에 다시 쓰지 않습니다.  
+  
+기억 팁: USD → UsdImaging → 인덱스 → 렌더러.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'
+
+</details>
+
+### Q-D4-052 · 4.2 · Intermediate · 적용 · doc-verified
+
+A renderer company ships a Hydra render delegate for its product. In an application that supports Hydra, what does this make possible?
+
+> 한 렌더러 회사가 자사 제품용 Hydra 렌더 델리게이트를 배포합니다. Hydra를 지원하는 애플리케이션에서 이것으로 무엇이 가능해집니까?
+
+- **A.** Viewing the same scene with that renderer / 같은 장면을 그 렌더러로 보기 ✅
+  - [정답] Hydra를 지원하는 앱에서는 델리게이트만 바꿔 같은 장면을 다른 렌더러로 볼 수 있습니다. 앱마다 연결 코드를 새로 만들 필요가 줄어듭니다.
+- **B.** Converting layers into its own format / 레이어를 그 회사 포맷으로 변환
+  - [오답 · 함정: 델리게이트 = 변환기] 렌더 델리게이트는 장면 데이터를 읽어 이미지를 만들 뿐입니다. 파일 포맷을 바꾸지 않습니다.
+- **C.** Writing render opinions into the layers / 렌더 오피니언을 레이어에 기록
+  - [오답 · 함정: 렌더러가 쓰기] 렌더 델리게이트는 레이어에 오피니언을 쓰지 않습니다. 렌더러 교체는 USD 데이터 변경이 아닙니다.
+- **D.** Images identical to every other renderer / 다른 모든 렌더러와 똑같은 이미지
+  - [오답 · 함정: 호환 = 동일 이미지] Hydra 호환은 데이터를 주고받을 수 있다는 뜻입니다. 렌더러마다 결과 이미지는 다를 수 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 델리게이트만 바꿔 같은 장면을 그 렌더러로 볼 수 있습니다.  
+  
+왜 그런가요?  
+여러 상용·오픈소스 렌더러가 자체 Hydra 렌더 델리게이트를 제공하므로, Hydra를 지원하는 앱에서는 델리게이트만 바꿔 같은 장면을 다른 렌더러로 볼 수 있습니다. OpenUSD에는 Storm(HdStorm)과 예제인 HdEmbree, HdTiny가 들어 있습니다.  
+  
+기억 팁: 렌더러 교체 = 델리게이트 교체, 데이터는 그대로.  
+  
+다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계 'OpenUSD에 들어 있는 렌더 델리게이트'
+
+</details>
+
+### Q-D4-053 · 4.3 · Beginner · 적용 · doc-verified
+
+During a remote review, one reviewer sees the robot arm raised while the other sees it lowered. Both opened the same stage. What should they compare first?
+
+> 원격 리뷰 중 한 리뷰어는 로봇팔이 올라가 있고 다른 리뷰어는 내려가 있는 것을 봅니다. 둘 다 같은 스테이지를 열었습니다. 먼저 무엇을 비교해야 합니까?
+
+- **A.** The AOUSD membership of the tool / 툴 회사의 AOUSD 회원 여부
+  - [오답 · 함정: 회원 = 상태] 회원 여부는 장면 상태와 관계가 없습니다. 비교할 것은 타임코드 같은 씬 상태입니다.
+- **B.** The file format of the stage / 스테이지의 파일 포맷
+  - [오답 · 함정: 포맷 = 자세] 포맷은 장면 내용을 바꾸지 않습니다. 같은 스테이지라면 포맷과 무관하게 같은 데이터입니다.
+- **C.** Their monitors' refresh rate / 모니터의 주사율
+  - [오답 · 함정: 하드웨어 = 자세] 주사율은 화면 갱신 속도일 뿐입니다. 로봇팔의 자세를 바꾸지 않습니다.
+- **D.** The timecode each one is viewing / 각자 보고 있는 타임코드 ✅
+  - [정답] 씬 상태에는 타임코드도 포함됩니다. 두 리뷰어가 서로 다른 타임코드를 보면 로봇팔이 한쪽은 올라가 있고 한쪽은 내려가 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 자세가 다르면 먼저 타임코드를 맞춥니다.  
+  
+왜 그런가요?  
+시각화 결과를 맞추려면 렌더러와 설정, 색 관리, 카메라, 조명뿐 아니라 씬 상태(배리언트 선택, 페이로드 로드 여부, 타임코드, 세션 레이어 오버라이드)도 맞춰야 합니다.  
+  
+기억 팁: 자세가 다르면 시간부터.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 3단계 '씬 상태'
+
+</details>
+
+### Q-D4-054 · 4.3 · Intermediate · 적용 · doc-verified
+
+Three sites must produce comparable review images of the same robot cell. What should be shared to make the images reproducible?
+
+> 세 곳의 사이트가 같은 로봇 셀의 리뷰 이미지를 비교 가능하게 만들어야 합니다. 이미지를 재현할 수 있게 하려면 무엇을 공유해야 합니까?
+
+- **A.** Only the final PNG renders from each site / 각 사이트의 최종 PNG 렌더만
+  - [오답 · 함정: 결과만 공유] 결과 이미지만으로는 같은 조건을 다시 만들 수 없습니다. 조건 자체를 공유해야 합니다.
+- **B.** A review layer plus documented settings / 리뷰 레이어와 렌더러 설정 문서 ✅
+  - [정답] 리뷰용 카메라·조명·배리언트 선택을 별도의 리뷰 레이어로 만들고 렌더러 설정을 문서화해 함께 공유하면 재현성이 높아집니다.
+- **C.** Each site's own favorite viewer app / 사이트마다 각자 선호하는 뷰어 앱
+  - [오답 · 함정: 각자 도구] 뷰어와 설정이 다르면 이미지가 달라집니다. 같은 조건을 맞추는 것이 목적입니다.
+- **D.** A flattened copy with the cameras removed / 카메라를 뺀 평탄화 복사본 파일
+  - [오답 · 함정: 평탄화 = 재현] 카메라가 없으면 구도부터 달라집니다. 평탄화는 리뷰 조건을 맞추는 방법이 아닙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 리뷰 레이어와 렌더러 설정을 함께 공유합니다.  
+  
+왜 그런가요?  
+리뷰용 카메라·조명·배리언트 선택을 별도의 리뷰 레이어로 만들고 렌더러 설정을 문서화해 공유하면 재현성이 높아집니다. 이렇게 이미지를 비교 가능하게 만드는 합의된 조건 전체를 렌더링 계약이라고 부를 수 있습니다.  
+  
+기억 팁: 같은 이미지 = 같은 조건(리뷰 레이어 + 설정).  
+  
+다시 볼 곳: 레슨 「시각화 전략」 5단계 '렌더링 계약 만들기'
+
+</details>
+
+### Q-D4-055 · 4.3 · Intermediate · 분석 · doc-verified
+
+Two Hydra-compatible renderers show noticeably different material looks for the same stage, camera and lights. Does this prove one renderer is broken?
+
+> Hydra 호환 렌더러 두 개가 같은 스테이지, 카메라, 조명에서 눈에 띄게 다른 재질 느낌을 보여 줍니다. 이것이 한 렌더러가 고장 났다는 증거입니까?
+
+- **A.** No; Hydra randomizes material output / 아니다. Hydra가 재질을 무작위로 바꾼다
+  - [오답 · 함정: 무작위] Hydra가 재질을 무작위로 바꾸지는 않습니다. 차이는 각 렌더러의 해석 방식에서 옵니다.
+- **B.** Yes; Hydra guarantees identical images / 그렇다. Hydra는 같은 이미지를 보장한다
+  - [오답 · 함정: 호환 = 동일] Hydra는 데이터를 주고받는 구조입니다. 모든 렌더러가 같은 이미지를 낸다는 보장은 없습니다.
+- **C.** Yes; the stage must have been changed / 그렇다. 스테이지가 바뀌었을 것이다
+  - [오답 · 함정: 데이터 변경] 렌더 델리게이트는 스테이지를 수정하지 않습니다. 같은 데이터를 다르게 해석한 결과입니다.
+- **D.** No; renderers can differ in shading / 아니다. 렌더러마다 해석이 다를 수 있다 ✅
+  - [정답] Hydra 덕분에 여러 렌더러가 같은 데이터를 받지만 아키텍처 호환성이 동일한 이미지를 뜻하지는 않습니다. 재질 해석과 조명 계산 방식이 다를 수 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. Hydra 호환은 같은 이미지를 뜻하지 않습니다.  
+  
+왜 그런가요?  
+Hydra 덕분에 여러 렌더러가 같은 데이터를 받을 수 있지만 '아키텍처 호환성 = 동일한 이미지'는 아닙니다. 렌더러마다 재질 해석, 조명 계산 방식이 다를 수 있으므로 렌더러와 설정도 렌더링 계약에 넣습니다.  
+  
+기억 팁: 같은 데이터 ≠ 같은 그림.  
+  
+다시 볼 곳: 레슨 「시각화 전략」 4단계 'Hydra 호환 ≠ 같은 이미지'
+
+</details>
+
+### Q-D4-056 · 4.4 · Beginner · 적용 · doc-verified
+
+A modeling tool opens USD files well but can only save to its own format and FBX. How should the pipeline plan for this tool?
+
+> 한 모델링 툴은 USD 파일을 잘 열지만 저장은 자체 포맷과 FBX로만 할 수 있습니다. 파이프라인은 이 툴을 어떻게 계획해야 합니까?
+
+- **A.** As import-only: no USD export / 가져오기 전용(USD 저장 불가) ✅
+  - [정답] USD를 잘 읽지만 자기 포맷과 FBX로만 저장한다면 가져오기만 지원하는 것입니다. USD 내보내기와 왕복은 없다고 보고 계획합니다.
+- **B.** As full round-trip USD support / USD 왕복을 완전히 지원하는 툴
+  - [오답 · 함정: 열림 = 왕복] 열 수 있다고 왕복이 되는 것은 아닙니다. 다시 USD로 저장하지 못하면 왕복이 아닙니다.
+- **C.** As export-only USD support / USD 내보내기만 지원하는 툴
+  - [오답 · 함정: 방향 혼동] 이 툴은 USD를 읽을 수만 있습니다. 내보내기 전용은 방향을 반대로 본 것입니다.
+- **D.** As a Hydra render delegate / Hydra 렌더 델리게이트로 분류
+  - [오답 · 함정: 툴 = 렌더러] 렌더 델리게이트는 렌더러 연결부입니다. 데이터 입출력 방향을 분류하는 기준이 아닙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 읽기만 되면 가져오기 전용으로 계획합니다.  
+  
+왜 그런가요?  
+도구 호환성은 데이터 방향부터 확인합니다. 가져오기만 되는가, 내보내기도 되는가, 왕복 시 무엇이 남는가를 봅니다. USD를 읽지만 자기 포맷과 FBX로만 저장한다면 가져오기만 지원하는 것입니다.  
+  
+기억 팁: 열기 ≠ 저장 ≠ 왕복.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 1단계 '데이터 방향'
+
+</details>
+
+### Q-D4-057 · 4.4 · Intermediate · 분석 · doc-verified
+
+A tool reads layered USD but flattens everything into one layer whenever it saves. Why is that a problem for a team-layer pipeline?
+
+> 한 툴은 레이어로 나뉜 USD를 읽지만 저장할 때마다 모든 것을 한 레이어로 평탄화합니다. 팀별 레이어 파이프라인에서 왜 문제가 됩니까?
+
+- **A.** Flattening converts files into .usdz / 평탄화하면 파일이 .usdz로 바뀐다
+  - [오답 · 함정: 평탄화 = 패키징] 평탄화는 포맷을 바꾸지 않습니다. 레이어와 아크를 한 레이어로 굽는 작업입니다.
+- **B.** Flattened files never open again / 평탄화한 파일은 다시 열리지 않는다
+  - [오답 · 함정: 평탄화 = 손상] 평탄화한 파일도 정상적으로 열립니다. 문제는 열리느냐가 아니라 구조가 사라진다는 점입니다.
+- **C.** Team layers and arcs are lost on save / 저장 때 팀별 레이어와 아크 구조가 사라진다 ✅
+  - [정답] 서브레이어, 레퍼런스, 배리언트 구조를 유지하지 않고 하나로 평탄화하는 툴은 팀별 레이어 작업 흐름에 넣기 어렵습니다.
+- **D.** Flattening doubles every attribute / 평탄화하면 모든 어트리뷰트가 두 배가 된다
+  - [오답 · 함정: 값 중복] 평탄화는 값을 복제하지 않고 합성 결과를 굽습니다. 손실되는 것은 구조입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 평탄화하는 툴은 팀별 레이어 흐름에 넣기 어렵습니다.  
+  
+왜 그런가요?  
+도구 호환성 점검에서는 컴포지션 보존을 확인합니다. 서브레이어/레퍼런스/배리언트 구조를 유지하는가, 하나로 평탄화하는가를 보며, 평탄화해 버리는 툴은 팀별 레이어 작업 흐름에 넣기 어렵습니다.  
+  
+기억 팁: 저장할 때 구조가 남는가?  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 2단계 '컴포지션 보존'
+
+</details>
+
+### Q-D4-058 · 4.4 · Advanced · 적용 · 심화 · code-verified
+
+A stage's sublayer defines /Bot with a 'gripper' variant set. The team compares Stage.Flatten() with UsdUtils.FlattenLayerStack() before handing the file downstream. What does the code print?
+
+> 스테이지의 서브레이어가 'gripper' 배리언트 세트가 있는 /Bot을 정의합니다. 팀은 하위 팀에 넘기기 전에 Stage.Flatten()과 UsdUtils.FlattenLayerStack()을 비교합니다. 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf, UsdUtils
+root, part = Sdf.Layer.CreateAnonymous(), Sdf.Layer.CreateAnonymous()
+root.subLayerPaths = [part.identifier]
+stage = Usd.Stage.Open(root)
+stage.SetEditTarget(part)
+vset = stage.DefinePrim("/Bot").GetVariantSets().AddVariantSet("gripper")
+for name in ("suction", "finger"):
+    vset.AddVariant(name)
+vset.SetVariantSelection("suction")
+baked = stage.Flatten()
+merged = UsdUtils.FlattenLayerStack(stage)
+print(len(baked.GetPrimAtPath("/Bot").variantSets), len(merged.GetPrimAtPath("/Bot").variantSets))
+```
+
+- **A.** 1 1
+  - [오답 · 함정: 둘 다 보존] Stage.Flatten()은 배리언트 세트를 남기지 않습니다. 지금 선택된 내용만 구워집니다.
+- **B.** 0 1 ✅
+  - [정답] Stage.Flatten()은 모든 아크를 풀어 선택된 배리언트 내용만 남기므로 배리언트 세트가 0개입니다. FlattenLayerStack()은 서브레이어만 합치고 배리언트 세트를 그대로 두어 1개입니다.
+- **C.** 0 0
+  - [오답 · 함정: 둘 다 제거] FlattenLayerStack()은 레이어 스택만 합칩니다. 배리언트 세트 같은 다른 아크는 그대로 둡니다.
+- **D.** 1 0
+  - [오답 · 함정: 역할 뒤바뀜] 두 함수의 역할을 반대로 본 결과입니다. 모든 아크를 푸는 쪽은 Stage.Flatten()입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. Flatten은 배리언트를 없애고, FlattenLayerStack은 남깁니다.  
+  
+왜 그런가요?  
+Stage.Flatten()은 모든 아크를 풀어 합성 결과를 한 레이어로 굽기 때문에 레퍼런스와 배리언트 세트가 사라집니다. UsdUtils.FlattenLayerStack()은 서브레이어(레이어 스택)만 합치고 레퍼런스·페이로드·배리언트 세트는 그대로 둡니다.  
+  
+기억 팁: 하위 팀이 배리언트를 바꿔야 하면 FlattenLayerStack.  
+  
+다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 5단계 '두 가지 평탄화'
+
+</details>
+
+### Q-D4-059 · 4.5 · Beginner · 이해 · doc-verified
+
+In the two-step data exchange pattern, what should the first (extraction) step do?
+
+> 2단계 데이터 교환 패턴에서 첫 번째(추출) 단계는 무엇을 해야 합니까?
+
+- **A.** Copy source faithfully, record units / 원본에 충실하게 옮기고 단위를 기록 ✅
+  - [정답] 1단계 추출은 원본 데이터를 최대한 충실하게 USD로 옮기고, 원본 단위·구조를 유지하며 metersPerUnit과 upAxis를 정확히 기록합니다.
+- **B.** Simplify polygons for the viewer / 뷰어에 맞게 폴리곤을 단순화
+  - [오답 · 함정: 변환 먼저] 폴리곤 단순화는 소비자에 맞추는 2단계 변환 작업입니다. 추출 단계에서 하면 원본 정보가 사라집니다.
+- **C.** Convert units for each consumer / 소비자마다 단위를 바꿔 저장
+  - [오답 · 함정: 단위 변환 먼저] 소비자별 단위 변환은 2단계의 일입니다. 1단계는 원본 단위를 유지하고 정확히 기록합니다.
+- **D.** Rename everything to match the client / 고객사 규칙에 맞게 이름을 모두 정리
+  - [오답 · 함정: 이름 정리 먼저] 이름 정리도 소비자 요구에 맞추는 2단계 작업입니다. 추출 단계는 원본에 충실해야 합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 1단계는 원본에 충실한 추출과 단위 기록입니다.  
+  
+왜 그런가요?  
+1단계(추출)는 원본 데이터를 최대한 충실하게 USD로 옮기며 원본 단위·구조를 유지하고 metersPerUnit, upAxis를 정확히 기록합니다. 2단계(변환)는 소비자별 요구에 맞게 단위/축 변환, 폴리곤 단순화, 이름 정리 등을 합니다.  
+  
+기억 팁: 1단계 = 충실, 2단계 = 맞춤.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 3단계 '2단계 교환 패턴'
+
+</details>
+
+### Q-D4-060 · 4.5 · Intermediate · 적용 · doc-verified
+
+The same robot is exchanged for two consumers: a customer visualization review and a physics simulation. Which data must survive for the simulation consumer?
+
+> 같은 로봇을 두 소비자, 즉 고객 시각화 리뷰와 물리 시뮬레이션에 넘깁니다. 시뮬레이션 소비자에게는 어떤 데이터가 반드시 살아남아야 합니까?
+
+- **A.** Marketing render settings / 마케팅용 렌더 설정
+  - [오답 · 함정: 렌더 = 물리] 렌더 설정은 이미지 품질과 관련됩니다. 시뮬레이션 소비자의 필수 데이터가 아닙니다.
+- **B.** Only shapes and material looks / 형상과 재질 느낌만
+  - [오답 · 함정: 시각화 기준 적용] 형상과 재질은 시각화 리뷰의 기준입니다. 시뮬레이션은 물리 데이터 없이는 동작하지 않습니다.
+- **C.** The full editable CAD history / 편집 가능한 CAD 이력 전체
+  - [오답 · 함정: 모두 왕복] 모든 데이터를 완벽히 왕복시킬 필요는 없습니다. 경계마다 반드시 살아남을 것을 정합니다.
+- **D.** Joints, mass and colliders / 조인트, 질량, 충돌체 ✅
+  - [정답] 소비자마다 수용 기준이 다릅니다. 시각화 리뷰는 형상과 재질이면 될 수 있지만 시뮬레이션용이라면 조인트·질량·충돌체가 필수입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 시뮬레이션에는 조인트·질량·충돌체가 필수입니다.  
+  
+왜 그런가요?  
+상호운용성은 각 경계에서 '무엇이 반드시 살아남아야 하는가'를 정하는 것에서 시작하며, 소비자마다 수용 기준이 다릅니다. 고객 시각화 리뷰용이라면 형상·재질만 맞으면 될 수 있고, 시뮬레이션용이라면 조인트·질량·충돌체가 필수입니다.  
+  
+기억 팁: 소비자마다 살아남을 데이터가 다르다.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 4단계 '패턴이지 규칙은 아니다, 소비자마다 기준이 다르다'
+
+</details>
+
+### Q-D4-061 · 4.5 · Advanced · 분석 · doc-verified
+
+After producing a simulation-ready USD from the faithful extraction, a team wants to delete the extraction to save disk space. Why should they keep it?
+
+> 원본에 충실한 추출본에서 시뮬레이션용 USD를 만든 뒤, 팀이 디스크 공간을 아끼려고 추출본을 지우려 합니다. 왜 남겨 두어야 합니까?
+
+- **A.** The extraction is the stronger layer / 추출본이 더 강한 레이어다
+  - [오답 · 함정: 강도 문제] 추출본을 남기는 이유는 강도와 관계없습니다. 재사용할 원본 데이터라서 남깁니다.
+- **B.** USD refuses to open converted files / USD가 변환본을 열지 않는다
+  - [오답 · 함정: 변환본 손상] 변환본도 정상적으로 열립니다. 문제는 다른 용도로 다시 변환할 원본이 사라진다는 점입니다.
+- **C.** It lets other conversions be rebuilt / 다른 소비자용 변환을 다시 만들 수 있다 ✅
+  - [정답] 추출과 변환을 나누면 원본 충실 데이터가 남아 있어 다른 소비자용 변환을 다시 만들 수 있습니다. 지우면 그 장점이 사라집니다.
+- **D.** Licenses require keeping every file / 라이선스가 모든 파일 보관을 요구한다
+  - [오답 · 함정: 규정 핑계] 이 패턴의 근거는 라이선스가 아니라 재변환 가능성입니다. 근거 없는 이유입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 원본 충실본이 있어야 다른 소비자용 변환을 다시 만듭니다.  
+  
+왜 그런가요?  
+2단계 교환 패턴에서 1단계는 원본에 충실한 추출, 2단계는 소비자별 변환입니다. 이렇게 나누면 원본 충실 데이터가 남아 있어 다른 소비자용 변환을 다시 만들 수 있습니다. 단, 이것은 유용한 패턴이지 필수 규칙은 아닙니다.  
+  
+기억 팁: 원본 충실본 = 다음 변환의 재료.  
+  
+다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 3단계 '2단계 교환 패턴'
+
+</details>
+
+### Q-D4-062 · 4.6 · Beginner · 이해 · doc-verified
+
+Payloads and scenegraph instancing both help large scenes. What does instancing do that payloads do not?
+
+> 페이로드와 씬그래프 인스턴싱은 모두 대규모 씬에 도움이 됩니다. 페이로드와 달리 인스턴싱이 하는 일은 무엇입니까?
+
+- **A.** Decides what to load from disk / 디스크에서 무엇을 로드할지 정한다
+  - [오답 · 함정: 역할 뒤바뀜] 무엇을 로드할지 정하는 것은 페이로드의 역할입니다. 인스턴싱은 로드된 것을 공유합니다.
+- **B.** Shares what is already loaded / 이미 로드된 것을 공유한다 ✅
+  - [정답] 페이로드는 무엇을 로드할지 제어하고, 씬그래프 인스턴싱은 로드된 것을 공유합니다. 같은 구조의 프림들이 하나의 프로토타입을 씁니다.
+- **C.** Stores each copy as its own file / 복제본마다 파일을 따로 저장한다
+  - [오답 · 함정: 복제 = 파일] 인스턴싱은 파일을 늘리지 않습니다. 같은 내부 구조를 메모리에서 공유합니다.
+- **D.** Merges all layers into one layer / 모든 레이어를 한 레이어로 합친다
+  - [오답 · 함정: 공유 = 평탄화] 레이어를 합치는 것은 평탄화입니다. 인스턴싱과는 다른 작업입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 인스턴싱은 로드된 것을 공유합니다.  
+  
+왜 그런가요?  
+페이로드는 '무엇을 로드할지' 제어해 필요 없는 부분을 메모리에 올리지 않습니다. 씬그래프 인스턴싱은 '로드된 것을 공유'하여, instanceable = true인 프림들 중 컴포지션이 같은 것들이 하나의 프로토타입을 공유합니다.  
+  
+기억 팁: 페이로드 = 로드할지, 인스턴싱 = 공유할지.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 2단계 '인스턴싱: 로드된 것을 공유'
+
+</details>
+
+### Q-D4-063 · 4.6 · Intermediate · 분석 · 심화 · code-verified
+
+Three instanceable shelves reference one asset with a 'size' variant set. Shelves A and B select short and shelf C selects tall. What does the code print?
+
+> instanceable 선반 세 개가 'size' 배리언트 세트가 있는 같은 에셋을 레퍼런스합니다. 선반 A와 B는 short, 선반 C는 tall을 선택했습니다. 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd
+lib = Usd.Stage.CreateInMemory()
+vset = lib.DefinePrim("/Shelf").GetVariantSets().AddVariantSet("size")
+for v in ("short", "tall"):
+    vset.AddVariant(v)
+    vset.SetVariantSelection(v)
+    with vset.GetVariantEditContext():
+        lib.DefinePrim("/Shelf/Board_" + v)
+lib.GetRootLayer().defaultPrim = "Shelf"
+stage = Usd.Stage.CreateInMemory()
+for name, size in (("A", "short"), ("B", "short"), ("C", "tall")):
+    shelf = stage.DefinePrim("/Store/" + name)
+    shelf.GetReferences().AddReference(lib.GetRootLayer().identifier)
+    shelf.GetVariantSet("size").SetVariantSelection(size)
+    shelf.SetInstanceable(True)
+print(len(stage.GetPrototypes()))
+```
+
+- **A.** 0
+  - [오답 · 함정: 선택 = 해제] 배리언트 선택은 인스턴싱을 끄지 않습니다. 인스턴스 루트에 선택을 적어도 인스턴스는 유지됩니다.
+- **B.** 1
+  - [오답 · 함정: 모두 공유] 같은 에셋을 레퍼런스해도 배리언트 선택이 다르면 컴포지션이 달라집니다. 하나의 프로토타입으로 묶이지 않습니다.
+- **C.** 3
+  - [오답 · 함정: 프림마다 하나] 컴포지션이 같은 A와 B는 프로토타입 하나를 공유합니다. 인스턴스마다 따로 생기지 않습니다.
+- **D.** 2 ✅
+  - [정답] 배리언트 선택이 다르면 컴포지션이 달라지므로 별도 프로토타입이 생깁니다. A와 B가 하나를 공유하고 C가 따로 하나를 써서 2개입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 선택이 다른 C 때문에 프로토타입이 2개입니다.  
+  
+왜 그런가요?  
+instanceable 프림 중 컴포지션이 같은 것들은 하나의 프로토타입을 공유합니다. 인스턴스 루트에는 배리언트 선택 같은 오피니언을 적을 수 있지만, 선택이 다르면 컴포지션이 달라지므로 별도 프로토타입이 생깁니다.  
+  
+기억 팁: 선택이 같으면 공유, 다르면 따로.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 3단계 '인스턴스 루트는 각자 다를 수 있다'
+
+</details>
+
+### Q-D4-064 · 4.6 · Intermediate · 적용 · doc-verified
+
+In a warehouse of 5,000 instanced shelves, one specific shelf needs a different bracket part inside it. How can this be done?
+
+> 인스턴싱된 선반 5,000개가 있는 창고에서 특정 선반 하나만 내부 브래킷 부품을 다르게 바꿔야 합니다. 어떻게 할 수 있습니까?
+
+- **A.** Un-instance it or pick another variant / instanceable 해제나 배리언트 변경 ✅
+  - [정답] 인스턴스 루트 아래 자식은 인스턴스 프록시라 개별 편집이 불가능합니다. 그 프림의 instanceable을 해제하거나 배리언트를 다르게 선택해야 합니다.
+- **B.** Edit the bracket through the proxy / 인스턴스 프록시로 브래킷을 직접 편집
+  - [오답 · 함정: 프록시 편집] 인스턴스 프록시는 편집할 수 없습니다. 직접 쓰려고 하면 거부됩니다.
+- **C.** Edit the prototype for that shelf only / 그 선반의 프로토타입만 편집
+  - [오답 · 함정: 프로토타입 = 개별] 프로토타입은 같은 구조의 선반들이 공유합니다. 고치면 하나만이 아니라 모두 영향을 받습니다.
+- **D.** Delete and rebuild all 5,000 shelves / 선반 5,000개를 모두 지우고 다시 만든다
+  - [오답 · 함정: 전체 재작업] 선반 하나 때문에 전체를 다시 만들 필요는 없습니다. 그 프림만 인스턴싱을 풀거나 배리언트를 바꾸면 됩니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. instanceable 해제나 다른 배리언트 선택으로 바꿉니다.  
+  
+왜 그런가요?  
+인스턴스 루트 아래 자식들은 인스턴스 프록시로 개별 편집이 불가능합니다. 특정 선반 하나의 내부 부품만 바꾸려면 그 프림의 instanceable을 해제하거나 배리언트를 다르게 선택해야 합니다.  
+  
+기억 팁: 하나만 다르게 = 인스턴스에서 빼거나 다른 선택.  
+  
+다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 4단계 '인스턴스 프록시는 편집할 수 없다'
+
+</details>
+
+### Q-D4-065 · 4.7 · Beginner · 이해 · doc-verified
+
+In a USD adoption business case, what is the baseline?
+
+> USD 도입 사례(비즈니스 케이스)에서 기준값(baseline)이란 무엇입니까?
+
+- **A.** The total license cost / 툴 라이선스 총비용
+  - [오답 · 함정: 비용 = 기준] 라이선스 비용은 비용 항목입니다. 개선을 비교할 출발점이 아닙니다.
+- **B.** The target after adoption / 도입 후에 달성할 목표값
+  - [오답 · 함정: 목표 = 기준] 목표값은 기대 결과에 속합니다. 기준값은 바꾸기 전의 현재 상태입니다.
+- **C.** The measured current value / 현재 상태를 측정한 값 ✅
+  - [정답] 기준값은 지금의 문제를 측정한 값입니다. 예를 들어 셀 레이아웃 변경 반영에 평균 3일이 걸린다는 측정치입니다.
+- **D.** The number of files converted / 변환을 마친 파일 수
+  - [오답 · 함정: 활동 = 기준] 변환 파일 수는 활동 지표입니다. 현재 문제의 크기를 보여 주지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 기준값은 현재 상태를 측정한 값입니다.  
+  
+왜 그런가요?  
+신뢰할 수 있는 도입 사례는 현재 문제와 기준값(baseline)에서 시작합니다. 기준값을 측정해 제시하고(예: 셀 레이아웃 변경 반영에 평균 3일), 제안 변경, 기대 결과, 비용, 수용 증거, 대안을 이어서 적습니다.  
+  
+기억 팁: 기준값 = 지금 몇인가.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 1단계 '현재 문제와 기준값'
+
+</details>
+
+### Q-D4-066 · 4.7 · Intermediate · 이해 · doc-verified
+
+Which statement belongs in the fallback section of a USD adoption case?
+
+> USD 도입 사례의 대안(fallback) 항목에 들어갈 내용은 무엇입니까?
+
+- **A.** Revert or scale-down plan if it fails / 실패 시 되돌리기·축소 계획 ✅
+  - [정답] 대안 항목에는 기준을 충족하지 못하면 어떻게 되돌리거나 축소할지를 적습니다. 미리 정해 두어야 결과가 나왔을 때 정직하게 결정할 수 있습니다.
+- **B.** Which renders look best in the deck / 발표 자료에서 가장 멋진 렌더
+  - [오답 · 함정: 이미지 = 대안] 멋진 렌더 이미지는 사례의 증거도 대안도 아닙니다. 대안은 실패 시 행동 계획입니다.
+- **C.** How many staff attended training / 교육에 참석한 직원 수
+  - [오답 · 함정: 활동 = 대안] 교육 인원은 활동 지표입니다. 기준을 못 맞췄을 때 무엇을 할지 알려 주지 않습니다.
+- **D.** The license price of each tool / 툴마다의 라이선스 가격
+  - [오답 · 함정: 비용 = 대안] 라이선스 가격은 비용 항목에 속합니다. 대안 항목과는 다릅니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 대안은 기준 미달 시 되돌리기·축소 계획입니다.  
+  
+왜 그런가요?  
+도입 사례에는 비용(라이선스, 변환기 개발, 교육, 유지보수), 수용 증거(어떤 결과면 성공인가), 대안(fallback: 기준을 충족하지 못하면 어떻게 되돌리거나 축소하는가)을 적습니다.  
+  
+기억 팁: 대안 = 실패하면 어떻게 할지.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 3단계 '비용, 수용 증거, 대안'
+
+</details>
+
+### Q-D4-067 · 4.7 · Advanced · 분석 · doc-verified
+
+An adoption case offers a stunning render and '30 staff trained, 1,000 files converted' as proof that handoff delays dropped. What is the strongest critique?
+
+> 한 도입 사례가 멋진 렌더 이미지와 '직원 30명 교육, 파일 1,000개 변환'을 핸드오프 지연이 줄었다는 증거로 제시합니다. 가장 타당한 비판은 무엇입니까?
+
+- **A.** The render should be at a higher resolution / 렌더 해상도가 더 높아야 한다
+  - [오답 · 함정: 이미지 품질] 해상도를 높여도 이미지는 결과의 증거가 되지 않습니다. 측정할 것은 핸드오프 시간입니다.
+- **B.** Neither proves the outcome was reached / 둘 다 결과를 증명하지 못한다 ✅
+  - [정답] 멋진 렌더 이미지는 사례가 아니고, 교육 인원이나 변환 파일 수 같은 활동 수치도 지연이 줄었다는 증거가 아닙니다. 핸드오프 시간 같은 결과를 측정해야 합니다.
+- **C.** More staff should have been trained / 더 많은 직원을 교육했어야 한다
+  - [오답 · 함정: 활동 확대] 활동을 늘려도 결과를 증명하지 못합니다. 문제는 지표의 종류입니다.
+- **D.** It should add more converted files / 변환한 파일을 더 늘려야 한다
+  - [오답 · 함정: 활동 확대] 변환 파일 수는 여전히 활동 지표입니다. 지연 감소를 보여 주지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 이미지와 활동 수치는 결과의 증거가 아닙니다.  
+  
+왜 그런가요?  
+멋진 렌더 이미지 한 장은 사례가 아닙니다. '변환된 파일 수', '교육 이수 인원' 같은 활동 수치도 목표로 한 지연이 줄었다는 증거가 아니며, 핸드오프 시간이나 회피 가능한 재작업 건수처럼 '결과'를 측정해야 합니다.  
+  
+기억 팁: 활동이 아니라 결과를 재라.  
+  
+다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 4단계 '이미지와 활동 수치는 증거가 아니다'
+
+</details>
+
+### Q-D4-068 · 4.8 · Beginner · 기억 · doc-verified
+
+A vendor's sales deck calls USD 'our proprietary scene format'. Which fact contradicts this?
+
+> 한 벤더의 영업 자료가 USD를 '우리 회사의 독점 씬 포맷'이라고 부릅니다. 이 주장과 맞지 않는 사실은 무엇입니까?
+
+- **A.** AOUSD wrote it from scratch in 2023 / AOUSD가 2023년에 처음부터 작성
+  - [오답 · 함정: 단체 = 개발사] AOUSD는 2023년에 설립되어 사양을 표준화하는 단체입니다. USD는 그보다 앞서 존재했습니다.
+- **B.** Apple built it for AR in 2020 / Apple이 2020년 AR용으로 개발
+  - [오답 · 함정: 기여사 = 개발사] Apple은 USDZ를 널리 쓰고 AOUSD에 참여하지만 USD를 처음 만든 곳은 아닙니다.
+- **C.** NVIDIA built it for Omniverse / NVIDIA가 Omniverse용으로 개발
+  - [오답 · 함정: 주요 사용자 = 개발사] NVIDIA는 USD를 적극 활용하지만 원래 개발사는 아닙니다. 출발은 Pixar입니다.
+- **D.** Pixar built it; open-sourced in 2016 / Pixar가 개발해 2016년 오픈소스로 공개 ✅
+  - [정답] USD는 Pixar에서 영화 제작 파이프라인을 위해 개발되었고 2016년에 오픈소스로 공개되었습니다. 특정 벤더의 독점 포맷이 아닙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. USD는 Pixar가 개발해 2016년 오픈소스로 공개했습니다.  
+  
+왜 그런가요?  
+USD는 Pixar에서 영화 제작 파이프라인을 위해 개발되었고 2016년에 오픈소스로 공개되었습니다. NVIDIA나 Apple이 만든 독점 포맷이 아니므로 누구나 도입할 수 있습니다.  
+  
+기억 팁: Pixar, 2016, 오픈소스.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 1단계 'USD의 출발'
+
+</details>
+
+### Q-D4-069 · 4.8 · Intermediate · 이해 · doc-verified
+
+Under which organization does AOUSD operate, and what is its main goal?
+
+> AOUSD는 어떤 조직 산하에서 운영되며 주된 목표는 무엇입니까?
+
+- **A.** ISO; certifying every USD product / ISO, 모든 USD 제품 인증
+  - [오답 · 함정: 표준 = 제품 인증] AOUSD는 ISO 산하가 아니며 제품마다 인증해 주지 않습니다. 제품별 수용 테스트는 여전히 필요합니다.
+- **B.** NVIDIA; selling Omniverse licenses / NVIDIA, Omniverse 라이선스 판매
+  - [오답 · 함정: 회원사 = 운영 주체] NVIDIA는 설립 회원사 중 하나일 뿐입니다. AOUSD의 목표는 제품 판매가 아니라 사양 표준화입니다.
+- **C.** JDF (Linux Foundation); standard spec / 리눅스 재단 계열 JDF, 사양 표준화 ✅
+  - [정답] AOUSD는 리눅스 재단 계열의 Joint Development Foundation 산하에 있으며, OpenUSD 사양을 문서화하고 표준화해 상호운용성을 높이는 것이 목표입니다.
+- **D.** Pixar; managing film pipelines / Pixar, 영화 파이프라인 관리
+  - [오답 · 함정: 출발 = 운영] Pixar는 USD를 처음 개발한 곳이자 설립 회원사입니다. AOUSD를 운영하는 상위 조직은 아닙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. AOUSD는 Joint Development Foundation 산하이며 사양 표준화가 목표입니다.  
+  
+왜 그런가요?  
+AOUSD(Alliance for OpenUSD)는 2023년 Pixar, Adobe, Apple, Autodesk, NVIDIA가 설립한 단체로, 리눅스 재단 계열의 Joint Development Foundation 산하에 있습니다. OpenUSD 사양을 문서화하고 표준화하여 산업과 툴 간 상호운용성을 높이는 것이 목표입니다.  
+  
+기억 팁: AOUSD = JDF 산하, 사양 표준화.  
+  
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 2단계 'AOUSD'
+
+</details>
 
