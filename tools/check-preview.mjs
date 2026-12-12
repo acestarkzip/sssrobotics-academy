@@ -230,3 +230,11 @@ const pool=helpers.priorRevisionPool(draft,current,[...a1,...a2]);const restored
 const earlier={...latestOld,stem:latestOld.stem+' earlier revision'};const earlierDraft={...draft,ids:[earlier.id],revisions:[helpers.questionRevision(earlier)],orders:[earlier.options.map(o=>o.id)],answers:{},flags:[],pos:0};assert.equal(helpers.priorRevisionPool(earlierDraft,current,[earlier,...a2])[0].stem,earlier.stem);assert.equal(helpers.restoreBankDraft(earlierDraft,helpers.priorRevisionPool(earlierDraft,current,a2)),null);
 console.log('PASS: R4 mixed generations, same-ID archived revisions and fail-closed restore');
 }
+
+// R7: previous translated questions must resolve by exact revision.
+{
+const read=p=>JSON.parse(fs.readFileSync('content/associate-v2/'+p,'utf8')).questions;
+const old=read('questions.previous-round7-20261212.json'),current=[...read('questions.json'),...read('questions.extra.json'),...read('questions.mock.json'),...read('questions.mock.expansion.json').filter(q=>!/^QM-0[12]-/.test(q.id))];
+assert.equal(old.length,4);for(const q of old){const now=current.find(x=>x.id===q.id);assert(now);assert.equal(now.answer,q.answer);assert.notEqual(helpers.questionRevision(now),helpers.questionRevision(q));const d={ids:[q.id],revisions:[helpers.questionRevision(q)]};assert.equal(helpers.questionRevision(helpers.priorRevisionPool(d,current,old)[0]),d.revisions[0]);}
+console.log('PASS: R7 previous translation revisions preserved');
+}

@@ -43,7 +43,7 @@
         {
           "term": "Opinion",
           "ko": "오피니언(작성된 값·설정)",
-          "definitionKo": "레이어에 작성한 값, 메타데이터 또는 구성 정보. 컴포지션과 값 해소 규칙에 따라 결과에 기여한다."
+          "definitionKo": "레이어에 작성된 값·메타데이터·합성 설정. 데이터 종류와 강도 및 값 해소 규칙에 따라 결과에 기여한다."
         },
         {
           "term": "Prim",
@@ -58,7 +58,7 @@
         {
           "term": "Root layer / Session layer",
           "ko": "루트 레이어 / 세션 레이어",
-          "definitionKo": "루트 레이어는 스테이지 구성의 진입점. 세션 레이어는 그보다 강한 임시 오피니언을 담으며 일반 Stage.Save()로는 저장되지 않는다."
+          "definitionKo": "루트 레이어는 스테이지 구성의 진입점이다. 세션 레이어는 루트 레이어 스택보다 강하며 일반 Stage.Save()의 저장 대상이 아니다."
         }
       ],
       "codeExamples": [
@@ -172,9 +172,10 @@
         "A path written in a string attribute is just text: it is not a relationship and is not remapped by composition.",
         "Relationship targets inside a referenced asset are remapped to the new location; targets pointing outside the referenced subtree may not resolve.",
         "Common relationships: material:binding, physics:body0 / physics:body1, proxyPrim, collection includes.",
-        "USDA declares relationships with the rel keyword; a relationship may have many targets but no time samples."
+        "USDA declares relationships with the rel keyword; a relationship may have many targets but no time samples.",
+        "Uniform variability expresses intent for a time-independent value; the value API does not strictly enforce that intent."
       ],
-      "explanationKo": "【이 레슨의 목표】\n어트리뷰트와 릴레이션십을 구분하고 로봇 조인트의 연결 구조를 읽습니다.\n\n프로퍼티는 두 종류입니다.\n\n어트리뷰트(Attribute)는 타입이 정해진 값을 담습니다. double, float3, color3f, token, string, asset(파일 경로) 같은 스칼라 타입과 배열 타입(point3f[] 등)이 있습니다. 어트리뷰트는 기본값(default)과 시간별 값(time samples)을 가질 수 있어 애니메이션이 가능합니다. 'uniform' 변형성(variability)이 지정된 어트리뷰트는 시간에 따라 변하지 않는 값을 뜻합니다.\n\n릴레이션십(Relationship)은 다른 프림이나 프로퍼티를 가리키는 경로(target)를 담습니다. 예: 메시가 어떤 재질을 쓰는지(material:binding), 물리 조인트가 어떤 두 바디를 연결하는지(physics:body0, physics:body1). 릴레이션십은 타임 샘플을 가질 수 없습니다.\n\n왜 릴레이션십을 써야 할까요? 문자열 어트리뷰트에 \"/World/Looks/Steel\" 같은 경로를 적으면 그것은 단순한 글자일 뿐입니다. 반면 릴레이션십의 타깃 경로는 컴포지션 과정에서 의미가 유지됩니다. 예를 들어 /Asset 안의 재질을 가리키는 릴레이션십이 있는 에셋을 /World/Robot_01로 레퍼런스하면, 타깃 경로도 /World/Robot_01/... 로 자동 변환(remap)됩니다. 단, 레퍼런스된 서브트리 '밖'을 가리키던 타깃은 새 위치에서 존재하지 않을 수 있으므로 주의해야 합니다.\n\n로보틱스에서는 조인트가 대표적입니다. 조인트는 메시의 속성이 아니라 별도의 프림이며, body0/body1 릴레이션십으로 두 링크를 연결합니다.\n\n【보충: USDA에서 릴레이션십 알아보기, 그리고 여러 타깃】\n텍스트 파일(.usda)에서 릴레이션십은 rel 키워드로 선언합니다. 예: rel material:binding = </World/Looks/Steel>. 릴레이션십 하나는 여러 타깃을 가질 수 있습니다(예: rel targets = [</Cell/A>, </Cell/B>]). 하지만 타임 샘플은 가질 수 없어서, 시간에 따라 다른 대상을 가리키게 만들 수는 없습니다. 어트리뷰트는 rel이 아니라 double, float3 같은 값 타입 이름으로 선언합니다.\n\n【그림으로 보기】\nRobot/Base: 질량 2 kg · 위치 (0,0,1)\n값은 어트리뷰트, 연결 대상은 릴레이션십\nJoint: body0 → Base · body1 → Arm\n\n【로봇 실무에서 판단하기】\n로봇팔의 질량 2 kg과 위치는 값이므로 어트리뷰트입니다. 조인트의 body0과 body1은 연결할 바디의 경로를 가리키는 릴레이션십입니다. 파일을 다른 위치에 레퍼런스했을 때 참조 범위 안의 연결 경로가 적절히 매핑되는지 확인하세요.\n\n【스스로 확인】\nQ. 메시의 재질 타깃을 단순 문자열로 저장하면 릴레이션십과 같을까요?\nA. 아닙니다. 문자열은 값이며 USD의 경로 기반 타깃 의미를 갖지 않습니다.\n\n【시험 영어】\ntarget path = 릴레이션십이 가리키는 대상 경로\nremapped = 레퍼런스된 새 위치 기준으로 경로가 변환됨\ntyped value = 타입이 정해진 값",
+      "explanationKo": "【이 레슨의 목표】\n어트리뷰트와 릴레이션십을 구분하고 로봇 조인트의 연결 구조를 읽습니다.\n\n프로퍼티는 두 종류입니다.\n\n어트리뷰트(Attribute)는 타입이 정해진 값을 담습니다. double, float3, color3f, token, string, asset(파일 경로) 같은 스칼라 타입과 배열 타입(point3f[] 등)이 있습니다. 어트리뷰트는 기본값(default)과 시간별 값(time samples)을 가질 수 있어 애니메이션이 가능합니다. 'uniform' 시간 변화 가능성(variability)은 시간에 따라 변하지 않도록 의도된 값임을 나타냅니다. 값 API가 타임 샘플 작성을 항상 금지하지는 않습니다.\n\n릴레이션십(Relationship)은 다른 프림이나 프로퍼티를 가리키는 경로(target)를 담습니다. 예: 메시가 어떤 재질을 쓰는지(material:binding), 물리 조인트가 어떤 두 바디를 연결하는지(physics:body0, physics:body1). 릴레이션십은 타임 샘플을 가질 수 없습니다.\n\n왜 릴레이션십을 써야 할까요? 문자열 어트리뷰트에 \"/World/Looks/Steel\" 같은 경로를 적으면 그것은 단순한 글자일 뿐입니다. 반면 릴레이션십의 타깃 경로는 컴포지션 과정에서 의미가 유지됩니다. 예를 들어 /Asset 안의 재질을 가리키는 릴레이션십이 있는 에셋을 /World/Robot_01로 레퍼런스하면, 타깃 경로도 /World/Robot_01/... 로 자동 변환(remap)됩니다. 단, 레퍼런스된 서브트리 '밖'을 가리키던 타깃은 새 위치에서 존재하지 않을 수 있으므로 주의해야 합니다.\n\n로보틱스에서는 조인트가 대표적입니다. 조인트는 메시의 속성이 아니라 별도의 프림이며, body0/body1 릴레이션십으로 두 링크를 연결합니다.\n\n【보충: USDA에서 릴레이션십 알아보기, 그리고 여러 타깃】\n텍스트 파일(.usda)에서 릴레이션십은 rel 키워드로 선언합니다. 예: rel material:binding = </World/Looks/Steel>. 릴레이션십 하나는 여러 타깃을 가질 수 있습니다(예: rel targets = [</Cell/A>, </Cell/B>]). 하지만 타임 샘플은 가질 수 없어서, 시간에 따라 다른 대상을 가리키게 만들 수는 없습니다. 어트리뷰트는 rel이 아니라 double, float3 같은 값 타입 이름으로 선언합니다.\n\n【그림으로 보기】\nRobot/Base: 질량 2 kg · 위치 (0,0,1)\n값은 어트리뷰트, 연결 대상은 릴레이션십\nJoint: body0 → Base · body1 → Arm\n\n【로봇 실무에서 판단하기】\n로봇팔의 질량 2 kg과 위치는 값이므로 어트리뷰트입니다. 조인트의 body0과 body1은 연결할 바디의 경로를 가리키는 릴레이션십입니다. 파일을 다른 위치에 레퍼런스했을 때 참조 범위 안의 연결 경로가 적절히 매핑되는지 확인하세요.\n\n【스스로 확인】\nQ. 메시의 재질 타깃을 단순 문자열로 저장하면 릴레이션십과 같을까요?\nA. 아닙니다. 문자열은 값이며 USD의 경로 기반 타깃 의미를 갖지 않습니다.\n\n【시험 영어】\ntarget path = 릴레이션십이 가리키는 대상 경로\nremapped = 레퍼런스된 새 위치 기준으로 경로가 변환됨\ntyped value = 타입이 정해진 값",
       "keyTerms": [
         {
           "term": "Attribute",
@@ -184,17 +185,17 @@
         {
           "term": "Relationship",
           "ko": "릴레이션십(대상 연결)",
-          "definitionKo": "프림 또는 프로퍼티 경로를 타깃으로 연결하는 프로퍼티. 타깃 목록에는 타임 샘플을 작성하지 않는다."
+          "definitionKo": "다른 프림 또는 프로퍼티의 대상 경로를 표현하는 프로퍼티. 타깃 목록은 타임 샘플로 작성하지 않는다."
         },
         {
           "term": "Target path",
           "ko": "타깃 경로(연결 대상 주소)",
-          "definitionKo": "릴레이션십이 가리키는 프림·프로퍼티 경로. 컴포지션 네임스페이스에 따라 리매핑될 수 있다."
+          "definitionKo": "릴레이션십이 가리키는 대상 경로. 합성 네임스페이스에 따라 매핑될 수 있으며 참조 범위 밖의 타깃은 해소되지 않을 수 있다."
         },
         {
           "term": "Variability (uniform/varying)",
-          "ko": "시간 변화 가능성(균일/가변)",
-          "definitionKo": "uniform은 값이 시간에 따라 변하지 않을 것으로 기대한다는 선언이며 varying은 시간 변화가 가능함을 뜻한다. USD가 uniform의 타임 샘플 작성을 항상 금지하는 것은 아니다."
+          "ko": "시간 변화 가능성",
+          "definitionKo": "uniform은 시간에 따라 변하지 않도록 의도된 값을, varying은 시간 변화가 가능한 값을 나타낸다. 값 API가 uniform의 타임 샘플을 항상 금지하지는 않는다."
         }
       ],
       "codeExamples": [
@@ -561,7 +562,7 @@
         {
           "term": "API schema",
           "ko": "API 스키마(기능 정의 추가)",
-          "definitionKo": "프림의 타입을 바꾸지 않고 관련 프로퍼티와 의미를 제공하는 스키마. 실제 동작 실행은 이를 지원하는 애플리케이션의 역할이다."
+          "definitionKo": "프림 타입을 바꾸지 않고 관련 데이터 인터페이스를 제공한다. 적용 API는 프로퍼티 정의를 추가할 수 있으며 실제 동작은 이를 지원하는 애플리케이션이 구현한다."
         },
         {
           "term": "apiSchemas",
@@ -571,7 +572,7 @@
         {
           "term": "Fallback value",
           "ko": "폴백 값(스키마 제공 기본값)",
-          "definitionKo": "더 우선하는 작성 값이 없을 때 스키마 정의에서 얻는 값. 레이어에 작성한 Default 값과 구분한다."
+          "definitionKo": "작성값이 해소되지 않을 때 값 해소 규칙에 따라 스키마 정의에서 얻을 수 있는 값. 레이어에 작성한 default와 구분한다."
         }
       ],
       "codeExamples": [
@@ -693,7 +694,7 @@
         {
           "term": "Default value",
           "ko": "기본값(시간 비의존 작성 값)",
-          "definitionKo": "숫자 시간과 별개인 Default 시간에 작성한 값. 강한 기본값은 약한 타임 샘플을 가릴 수 있다."
+          "definitionKo": "숫자 타임코드와 별개인 시간 독립적 작성값. Default 시간 질의에서 작성값이 없으면 조건에 따라 스키마 폴백이 해소될 수도 있다."
         },
         {
           "term": "Time sample",
@@ -708,7 +709,7 @@
         {
           "term": "Interpolation (Linear/Held)",
           "ko": "보간(선형/유지)",
-          "definitionKo": "Linear는 지원 타입에서 샘플 사이 값을 계산하고 Held는 앞 샘플의 값을 유지한다."
+          "definitionKo": "숫자 시간 샘플 사이 값을 해소하는 방식. 지원하는 값 타입과 설정에 따라 선형 보간 또는 이전 값 유지(Held)가 적용된다."
         }
       ],
       "codeExamples": [
@@ -972,12 +973,12 @@
         {
           "term": "Reference",
           "ko": "레퍼런스(참조 합성)",
-          "definitionKo": "원본 프림의 오피니언과 하위 구조를 지정된 대상 프림 위치에 합성하는 아크. 외부 또는 내부 참조가 가능하다."
+          "definitionKo": "원본 프림의 오피니언과 하위 구조를 대상 프림 위치에 합성하는 아크. 외부 에셋이나 내부 프림을 참조할 수 있다."
         },
         {
           "term": "Payload",
           "ko": "페이로드(선택적 로드 참조)",
-          "definitionKo": "참조와 유사하지만 로드·언로드를 제어할 수 있는 컴포지션 아크. 대형 장면의 상세 데이터 관리에 사용한다."
+          "definitionKo": "참조와 유사하지만 로드·언로드 규칙으로 참여 범위를 제어할 수 있는 컴포지션 아크."
         },
         {
           "term": "Non-destructive editing",
@@ -1231,7 +1232,7 @@
         {
           "term": "Working set",
           "ko": "작업 집합",
-          "definitionKo": "현재 로드되어 메모리에 있는 씬 데이터 범위."
+          "definitionKo": "현재 작업에 필요한 로드 범위. 언로드 여부가 프로세스 전체의 메모리 사용량을 직접 보장하지는 않는다."
         },
         {
           "term": "Internal reference",
@@ -1339,12 +1340,12 @@
         "For simple scalar conflicts, the strongest applicable value source wins; list editing and dictionary metadata follow their own composition rules.",
         "Layer stack: session > root > first sublayer > later sublayers.",
         "Current NVIDIA training uses LIVERPS: Local, Inherits, Variants, Relocates, References, Payloads, Specializes.",
-        "LIVRPS is a shorter notation omitting relocates; exam version and allowed terminology are not guaranteed.",
+        "NVIDIA learning materials use both LIVRPS (without relocates) and LIVERPS (with relocates); this is not a claim about actual exam wording.",
         "Strength is structural: re-saving or renaming a file does not change it.",
         "Trace nested composition in context; the mnemonic is not an algorithm for all nested arc interactions.",
         "A property stack helps diagnose contributing specs; confirm the actual resolved value separately."
       ],
-      "explanationKo": "【이 레슨의 목표】\n같은 값에 대해 여러 레이어가 서로 다른 내용을 적었을 때, 어느 것이 최종 값이 되는지 순서대로 판단할 수 있게 됩니다. 컴포지션 영역에서 가장 많이 묻는 주제입니다.\n\n【핵심 먼저: 3줄 요약】\n① 같은 숫자 어트리뷰트의 단순 충돌에서는 가장 강한 유효 값 소스가 결과를 정합니다. 값을 평균내지 않습니다. 리스트 편집과 딕셔너리 메타데이터는 별도의 합성 규칙이 있습니다.\n② 강도는 '어디에, 어떤 방식으로 연결되었는가'로 정해집니다. 저장 시각이나 파일 이름과는 무관합니다.\n③ 두 가지 순서만 기억합니다. 레이어 스택 순서(세션 > 루트 > 앞쪽 서브레이어 > 뒤쪽 서브레이어)와 현재 공식 학습의 아크 순서 LIVERPS입니다.\n\n【쉬운 비유: 회사의 결재 권한】\n같은 일에 여러 사람이 서로 다른 지시를 내리면, '누가 마지막에 말했는가'가 아니라 '누구의 권한이 더 높은가'로 결정됩니다. 권한은 직책으로 미리 정해져 있습니다. OpenUSD도 같습니다. 각 오피니언의 권한(강도)은 그 오피니언이 어떤 자리, 어떤 연결 방식으로 들어왔는지로 미리 정해져 있습니다.\n\n1단계. 왜 강도 규칙이 필요한가\n로봇 에셋 파일에는 최대 속도 sss:maxSpeed = 1.5가 적혀 있고, 셀의 안전 담당은 같은 값을 0.25로 낮추고 싶습니다. 두 오피니언이 같은 어트리뷰트를 가리키므로 결과는 하나여야 합니다. 이때 어느 쪽이 이길지를 정하는 규칙이 강도 순서(Strength Ordering)입니다.\n\n2단계. 첫 번째 순서: 레이어 스택 안에서\n레이어 스택(Layer Stack)은 루트 레이어, 그 서브레이어(Sublayer)들, 세션 레이어를 순서대로 묶은 목록입니다. 강한 순서는 다음과 같습니다.\n[세션 레이어] 가장 강함\n↓\n[루트 레이어] shot.usda\n↓\n[subLayers 목록의 첫 번째] safety.usda\n↓\n[subLayers 목록의 두 번째] layout.usda  가장 약함\n기억 팁: subLayers 목록에서 '위에 적힌 것'이 이깁니다. 나중에 적용된다고 이기는 것이 아닙니다.\n\n3단계. 두 번째 순서: 아크끼리 비교하는 LIVERPS\n아크(Arc)는 다른 곳의 데이터를 이 프림으로 연결해 오는 방법입니다. 강한 것부터 순서대로 외웁니다.\nL 로컬(Local): 지금 레이어 스택에 직접 적은 값 → '내가 직접 적은 것'\nI 인헤릿(Inherits): 공통 클래스에서 물려받은 값 → '회사 표준'\nV 배리언트 세트(VariantSets): 선택된 배리언트 안의 값 → '고른 옵션'\nE 리로케이트(Relocates): 합성된 네임스페이스에서 경로를 재배치하는 기능\nR 레퍼런스(References): 가져온 에셋 안의 값 → '납품받은 원본'\nP 페이로드(Payloads): 필요할 때 불러오는 데이터 안의 값 → '나중에 싣는 짐'\nS 스페셜라이즈(Specializes): 어디서든 덮어쓸 수 있는 기본값 → '가장 약한 추천값'\n\n【참고: LIVRPS와 LIVERPS】\n현재 NVIDIA 공식 학습 자료는 V와 R 사이에 Relocates를 포함한 LIVERPS를 사용합니다. 이전 설명의 LIVRPS는 Relocates를 생략한 표기입니다. 실제 시험에서 두 표기가 모두 나온다고 단정할 근거는 없습니다.\n\n4단계. 문제를 푸는 3단계 절차\n① 같은 프림, 같은 프로퍼티에 대한 오피니언을 모두 찾습니다.\n② 각 오피니언 옆에 '어떻게 들어왔는지'(레이어 스택의 몇 번째, 또는 L·I·V·E·R·P·S 중 무엇)를 적습니다.\n③ 단순 스칼라 충돌에서는 가장 강한 유효 값 소스를 고릅니다. 리스트 편집이나 복잡한 중첩 아크에는 별도의 규칙을 적용합니다.\n예) 레퍼런스한 에셋은 1.5, 선택된 배리언트 'safe'는 0.25, 로컬 값은 없음 → V가 R보다 강하므로 0.25.\n\n5단계. 고급: 아크 안에 또 아크가 있을 때\n레퍼런스로 가져온 에셋 안에도 자기만의 레이어 스택과 아크가 있습니다. 단순한 예에서는 에셋 내부 레이어 스택과 바깥의 레퍼런스를 구분하면 이해하기 쉽습니다. 복잡한 중첩 아크는 단순히 안쪽에서 승자를 먼저 고르는 방식으로 일반화하지 말고 실제 합성 경로를 추적해야 합니다.\n예) asset.usda가 color = blue, 그 서브레이어 detail.usda가 color = red를 적었다면, 에셋 안에서는 포함하는 쪽(asset.usda)이 서브레이어보다 강하므로 blue가 이깁니다. 바깥 샷에 로컬 값이 없으면 최종 값도 blue입니다.\n\n6단계. 실제로 확인하는 방법\nPython에서 attr.GetPropertyStack()을 호출하면 그 어트리뷰트에 오피니언을 준 위치가 강한 순서대로 나옵니다. 이는 기여 스펙을 조사하는 도구이며 값 해소 자체를 대신하지 않습니다. usdview 등에서 실제 질의 시간과 해소된 값도 확인합니다. 문제를 풀다 헷갈리면 실습 가이드의 강도 순서 예제를 직접 실행해 보세요.\n\n【스스로 확인】\nQ1. subLayers = [a.usda, b.usda]에서 둘 다 같은 값을 적었다면? → a.usda가 이깁니다. 앞쪽이 강합니다.\nQ2. 레퍼런스(x = 1)와 페이로드(x = 2)가 모두 있고 로컬 값이 없다면? → 1입니다. R이 P보다 강합니다.\nQ3. b.usda를 방금 다시 저장했다면 결과가 바뀌나요? → 아니요. 강도는 구조로 정해집니다.\n\n【시험 영어】\nstrongest opinion wins = 가장 강한 오피니언이 최종 값이 된다\nstrength ordering = 강도 순서\nlocal opinion = 현재 레이어 스택에 직접 적은 오피니언\nweaker than / stronger than = ~보다 약한 / ~보다 강한",
+      "explanationKo": "【이 레슨의 목표】\n같은 값에 대해 여러 레이어가 서로 다른 내용을 적었을 때, 어느 것이 최종 값이 되는지 순서대로 판단할 수 있게 됩니다. 컴포지션 영역에서 가장 많이 묻는 주제입니다.\n\n【핵심 먼저: 3줄 요약】\n① 같은 숫자 어트리뷰트의 단순 충돌에서는 가장 강한 유효 값 소스가 결과를 정합니다. 값을 평균내지 않습니다. 리스트 편집과 딕셔너리 메타데이터는 별도의 합성 규칙이 있습니다.\n② 강도는 '어디에, 어떤 방식으로 연결되었는가'로 정해집니다. 저장 시각이나 파일 이름과는 무관합니다.\n③ 두 가지 순서만 기억합니다. 레이어 스택 순서(세션 > 루트 > 앞쪽 서브레이어 > 뒤쪽 서브레이어)와 현재 공식 학습의 아크 순서 LIVERPS입니다.\n\n【쉬운 비유: 회사의 결재 권한】\n같은 일에 여러 사람이 서로 다른 지시를 내리면, '누가 마지막에 말했는가'가 아니라 '누구의 권한이 더 높은가'로 결정됩니다. 권한은 직책으로 미리 정해져 있습니다. OpenUSD도 같습니다. 각 오피니언의 권한(강도)은 그 오피니언이 어떤 자리, 어떤 연결 방식으로 들어왔는지로 미리 정해져 있습니다.\n\n1단계. 왜 강도 규칙이 필요한가\n로봇 에셋 파일에는 최대 속도 sss:maxSpeed = 1.5가 적혀 있고, 셀의 안전 담당은 같은 값을 0.25로 낮추고 싶습니다. 두 오피니언이 같은 어트리뷰트를 가리키므로 결과는 하나여야 합니다. 이때 어느 쪽이 이길지를 정하는 규칙이 강도 순서(Strength Ordering)입니다.\n\n2단계. 첫 번째 순서: 레이어 스택 안에서\n레이어 스택(Layer Stack)은 루트 레이어, 그 서브레이어(Sublayer)들, 세션 레이어를 순서대로 묶은 목록입니다. 강한 순서는 다음과 같습니다.\n[세션 레이어] 가장 강함\n↓\n[루트 레이어] shot.usda\n↓\n[subLayers 목록의 첫 번째] safety.usda\n↓\n[subLayers 목록의 두 번째] layout.usda  가장 약함\n기억 팁: subLayers 목록에서 '위에 적힌 것'이 이깁니다. 나중에 적용된다고 이기는 것이 아닙니다.\n\n3단계. 두 번째 순서: 아크끼리 비교하는 LIVERPS\n아크(Arc)는 다른 곳의 데이터를 이 프림으로 연결해 오는 방법입니다. 강한 것부터 순서대로 외웁니다.\nL 로컬(Local): 지금 레이어 스택에 직접 적은 값 → '내가 직접 적은 것'\nI 인헤릿(Inherits): 공통 클래스에서 물려받은 값 → '회사 표준'\nV 배리언트 세트(VariantSets): 선택된 배리언트 안의 값 → '고른 옵션'\nE 리로케이트(Relocates): 합성된 네임스페이스에서 경로를 재배치하는 기능\nR 레퍼런스(References): 가져온 에셋 안의 값 → '납품받은 원본'\nP 페이로드(Payloads): 필요할 때 불러오는 데이터 안의 값 → '나중에 싣는 짐'\nS 스페셜라이즈(Specializes): 어디서든 덮어쓸 수 있는 기본값 → '가장 약한 추천값'\n\n【참고: LIVRPS와 LIVERPS】\n현재 NVIDIA 공식 학습 자료는 V와 R 사이에 Relocates를 포함한 LIVERPS를 사용합니다. LIVRPS는 Relocates를 생략한 표기이며 NVIDIA 학습 자료에도 두 표기가 혼용될 수 있다고 안내합니다. 실제 시험에서 두 표기가 모두 나온다고 단정할 근거는 없습니다.\n\n4단계. 문제를 푸는 3단계 절차\n① 같은 프림, 같은 프로퍼티에 대한 오피니언을 모두 찾습니다.\n② 각 오피니언 옆에 '어떻게 들어왔는지'(레이어 스택의 몇 번째, 또는 L·I·V·E·R·P·S 중 무엇)를 적습니다.\n③ 단순 스칼라 충돌에서는 가장 강한 유효 값 소스를 고릅니다. 리스트 편집이나 복잡한 중첩 아크에는 별도의 규칙을 적용합니다.\n예) 레퍼런스한 에셋은 1.5, 선택된 배리언트 'safe'는 0.25, 로컬 값은 없음 → V가 R보다 강하므로 0.25.\n\n5단계. 고급: 아크 안에 또 아크가 있을 때\n레퍼런스로 가져온 에셋 안에도 자기만의 레이어 스택과 아크가 있습니다. 단순한 예에서는 에셋 내부 레이어 스택과 바깥의 레퍼런스를 구분하면 이해하기 쉽습니다. 복잡한 중첩 아크는 단순히 안쪽에서 승자를 먼저 고르는 방식으로 일반화하지 말고 실제 합성 경로를 추적해야 합니다.\n예) asset.usda가 color = blue, 그 서브레이어 detail.usda가 color = red를 적었다면, 에셋 안에서는 포함하는 쪽(asset.usda)이 서브레이어보다 강하므로 blue가 이깁니다. 바깥 샷에 로컬 값이 없으면 최종 값도 blue입니다.\n\n6단계. 실제로 확인하는 방법\nPython에서 attr.GetPropertyStack()을 호출하면 그 어트리뷰트에 오피니언을 준 위치가 강한 순서대로 나옵니다. 이는 기여 스펙을 조사하는 도구이며 값 해소 자체를 대신하지 않습니다. usdview 등에서 실제 질의 시간과 해소된 값도 확인합니다. 문제를 풀다 헷갈리면 실습 가이드의 강도 순서 예제를 직접 실행해 보세요.\n\n【스스로 확인】\nQ1. subLayers = [a.usda, b.usda]에서 둘 다 같은 값을 적었다면? → a.usda가 이깁니다. 앞쪽이 강합니다.\nQ2. 레퍼런스(x = 1)와 페이로드(x = 2)가 모두 있고 로컬 값이 없다면? → 1입니다. R이 P보다 강합니다.\nQ3. b.usda를 방금 다시 저장했다면 결과가 바뀌나요? → 아니요. 강도는 구조로 정해집니다.\n\n【시험 영어】\nstrongest opinion wins = 가장 강한 오피니언이 최종 값이 된다\nstrength ordering = 강도 순서\nlocal opinion = 현재 레이어 스택에 직접 적은 오피니언\nweaker than / stronger than = ~보다 약한 / ~보다 강한",
       "keyTerms": [
         {
           "term": "Strength ordering",
@@ -1359,7 +1360,7 @@
         {
           "term": "LIVRPS / LIVERPS",
           "ko": "아크 강도 순서 약어",
-          "definitionKo": "Local, Inherits, VariantSets, (Relocates), References, Payloads, Specializes. 왼쪽이 강하다."
+          "definitionKo": "LIVERPS: Local, Inherits, VariantSets, Relocates, References, Payloads, Specializes. LIVRPS는 Relocates를 생략한 약어. 중첩 아크와 리스트 편집은 별도 규칙을 고려한다."
         },
         {
           "term": "Local opinion",
@@ -1369,7 +1370,7 @@
         {
           "term": "Property stack",
           "ko": "프로퍼티 스택",
-          "definitionKo": "한 프로퍼티에 오피니언을 준 위치를 강한 순서로 나열한 목록. attr.GetPropertyStack()으로 본다."
+          "definitionKo": "프로퍼티에 기여하는 스펙의 강도 순 목록. 진단 자료이며 실제 값 해소 결과와 구분한다."
         }
       ],
       "codeExamples": [
@@ -1497,12 +1498,12 @@
         {
           "term": "Prim stack / Property stack",
           "ko": "프림 스택 / 프로퍼티 스택",
-          "definitionKo": "해당 프림·프로퍼티에 기여하는 스펙 목록(강한 순)."
+          "definitionKo": "해당 프림·프로퍼티에 기여하는 스펙의 강도 순 목록. 특히 프로퍼티 스택은 진단 자료이며 실제 값 해소의 결과로 간주하지 않는다."
         },
         {
           "term": "Resolve info",
           "ko": "값 해소 정보",
-          "definitionKo": "어트리뷰트 값의 해소 출처를 나타내는 정보. 기본값, 타임 샘플, 폴백 등의 출처를 구분하는 데 사용한다."
+          "definitionKo": "질의 시간의 값 소스(기본값, 타임 샘플, 폴백 등)를 조사하는 정보. 기여 스펙 목록과 구분한다."
         },
         {
           "term": "active",
@@ -1622,7 +1623,7 @@
         {
           "term": "Edit target",
           "ko": "편집 대상",
-          "definitionKo": "스테이지에서 작성한 오피니언이 기록될 레이어."
+          "definitionKo": "스테이지에서 작성한 오피니언을 기록할 레이어와 스테이지 경로를 해당 레이어의 스펙 경로로 매핑하는 편집 대상."
         },
         {
           "term": "Sparse override",
@@ -1753,7 +1754,7 @@
         {
           "term": "Variant selection",
           "ko": "배리언트 선택(대안 선택)",
-          "definitionKo": "배리언트 세트에서 어떤 대안을 합성할지 지정하는 오피니언. 선택이 없으면 대안이 적용되지 않을 수 있다."
+          "definitionKo": "세트에서 합성할 대안을 지정하는 메타데이터 오피니언. 명시적인 선택이 없으면 설정된 폴백 선택의 적용 여부 등을 확인한다."
         },
         {
           "term": "Variant edit context",
@@ -2227,7 +2228,7 @@
         {
           "term": "Asset resolver (Ar)",
           "ko": "에셋 경로 해석기",
-          "definitionKo": "에셋 식별자와 해석 컨텍스트를 사용해 접근할 실제 리소스 위치를 결정하는 OpenUSD 계층."
+          "definitionKo": "에셋 식별자와 해석 컨텍스트를 사용해 실제 리소스 위치를 결정하는 OpenUSD 계층."
         }
       ],
       "codeExamples": [
@@ -2580,7 +2581,7 @@
         {
           "term": "metersPerUnit / upAxis",
           "ko": "단위당 미터 수 / 위쪽 축",
-          "definitionKo": "장면의 길이 단위와 위쪽 축을 지정하는 스테이지 메타데이터. 값이나 좌표를 자동 변환하지 않는다."
+          "definitionKo": "스테이지의 길이 단위와 위쪽 축을 선언하는 메타데이터. 단위의 기본 폴백은 0.01이며 위쪽 축은 일반적으로 Y지만 사이트 설정에 따라 다를 수 있다."
         },
         {
           "term": "usdchecker",
@@ -2952,7 +2953,7 @@
         {
           "term": "HdStorm (Storm)",
           "ko": "스톰",
-          "definitionKo": "OpenUSD에 포함된 실시간 렌더 델리게이트. usdview가 사용한다."
+          "definitionKo": "OpenUSD에 포함된 인터랙티브 렌더러. 지원 그래픽 백엔드는 구현 및 빌드 환경에 따라 확인한다."
         },
         {
           "term": "UsdImaging",
@@ -3182,7 +3183,7 @@
         {
           "term": "Flatten",
           "ko": "평탄화(합성 결과 굽기)",
-          "definitionKo": "Stage.Flatten은 합성 결과를 단일 레이어로 만들며 원래 아크를 해소한다. 씬그래프 인스턴싱 보존용 내부 참조는 생길 수 있다."
+          "definitionKo": "Stage.Flatten은 현재 합성 결과를 단일 레이어에 기록하고 기존 아크를 해소한다. 씬그래프 인스턴싱 보존용 내부 레퍼런스는 생길 수 있다. FlattenLayerStack은 별도 작업이다."
         },
         {
           "term": "Round trip",
@@ -3410,9 +3411,9 @@
       "prerequisiteLessonIds": [
         "L-D4-05"
       ],
-      "summaryEn": "Payloads control what loads; scenegraph instancing shares the composed structure of repeated assets (instanceable prims with identical composition share a prototype). They can coexist. References alone do not guarantee sharing. Instance roots keep their own transforms and can still be overridden, but descendants (instance proxies) cannot be edited directly. Measure benefits on representative scenes.\n\nApplied reasoning: A payload determines which content is loaded; instancing shares compatible composed structure among repeated instances. Instance roots can vary in placement, while instance proxy descendants cannot be individually edited. Measure actual results.\n\nDecision checkpoint: Evaluate prototype compatibility, selective loading and editing requirements independently.",
+      "summaryEn": "Payloads control what loads; scenegraph instancing shares the composed structure of repeated assets (actual instances with compatible instance keys share a prototype). They can coexist. References alone do not guarantee sharing. Instance roots keep their own transforms and can still be overridden, but descendants (instance proxies) cannot be edited directly. Measure benefits on representative scenes.\n\nApplied reasoning: A payload determines which content is loaded; instancing shares compatible composed structure among repeated instances. Instance roots can vary in placement, while instance proxy descendants cannot be individually edited. Measure actual results.\n\nDecision checkpoint: Evaluate prototype compatibility, selective loading and editing requirements independently.",
       "keyPointsEn": [
-        "instanceable = true on a prim with composition arcs lets identical prims share a prototype.",
+        "Instanceable prims that qualify as instances share prototypes when their instance keys are compatible.",
         "Actual instance roots can have individual root opinions; their instance proxy descendants cannot be edited directly.",
         "Changing a variant selection on one instance can create a different prototype.",
         "References alone do not enable scenegraph instancing; other implementation-level resource sharing is a separate question.",
@@ -3424,7 +3425,7 @@
         {
           "term": "Scenegraph instancing",
           "ko": "씬그래프 인스턴싱",
-          "definitionKo": "instanceable 프림들이 프로토타입을 공유하는 방식."
+          "definitionKo": "실제 인스턴스 중 호환되는 인스턴스 키를 가진 프림들이 합성된 하위 구조를 프로토타입으로 공유하는 방식."
         },
         {
           "term": "Prototype",
@@ -3461,7 +3462,7 @@
         "페이로드와 인스턴싱이 같은 문제를 푼다고 생각함"
       ],
       "summaryKo": [
-        "instanceable = true인 동일 컴포지션 프림들은 프로토타입 하나를 공유합니다.",
+        "실제 인스턴스 중 호환되는 인스턴스 키를 가진 프림은 프로토타입을 공유할 수 있습니다.",
         "인스턴스 루트는 위치 등을 편집할 수 있지만, 하위 인스턴스 프록시는 편집할 수 없습니다.",
         "레퍼런스만으로 씬그래프 인스턴싱이 활성화되지는 않습니다.",
         "페이로드(로드 범위)와 인스턴싱(공유)은 함께 쓸 수 있습니다."
@@ -3665,7 +3666,7 @@
         {
           "term": "Specification",
           "ko": "사양(표준 규격)",
-          "definitionKo": "데이터 형식, 의미 또는 동작에 대한 합의된 규칙. 개별 제품이 실제로 지원하는 기능과 구분한다."
+          "definitionKo": "데이터 형식·의미 또는 동작에 대한 합의된 규칙. 개별 제품의 특정 버전에서 지원되는 기능과 구분한다."
         }
       ],
       "codeExamples": [

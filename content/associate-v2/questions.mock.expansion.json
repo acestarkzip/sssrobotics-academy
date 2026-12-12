@@ -6821,14 +6821,14 @@
         },
         {
           "id": "D",
-          "text": "Its value is not meant to change over time",
-          "textKo": "값이 시간에 따라 변하지 않는다는 뜻이다",
+          "text": "Its value is intended to remain constant over time",
+          "textKo": "값이 시간에 따라 일정하게 유지되도록 의도되었다",
           "correct": true,
-          "explanationKo": "[정답] uniform 변형성(variability)은 시간에 따라 변하지 않는 값을 뜻합니다. 그래서 애니메이션하지 않는 설정 값에 쓰입니다."
+          "explanationKo": "[정답] uniform은 시간 독립적인 값에 대한 작성 의도를 나타냅니다. 값 API가 타임 샘플 작성을 항상 금지하지는 않습니다."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. uniform은 '시간에 따라 변하지 않는 값'을 나타내는 변형성 표시입니다.\n\n왜 그런가요?\n어트리뷰트는 기본적으로 타임 샘플로 시간에 따라 변할 수 있지만, uniform이 붙으면 시간에 따라 변하지 않는 값으로 선언됩니다. 축 방향 같은 설정 값이 대표적입니다.\n\n기억 팁: uniform = 시간 불변.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 · 복습 키워드: 어트리뷰트는 시간에 따라 변할 수 있다",
+      "explanationKo": "정답: D. uniform은 시간에 따라 일정하게 유지되도록 의도된 값입니다.\n\n왜 그런가요?\n시간 변화 가능성(variability)은 스키마와 작성자가 표현하는 의도입니다. uniform 어트리뷰트에 샘플이 작성되면 API가 실제로 그 값을 읽을 수 있으므로 절대 불변이라고 해석하지 않습니다.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 · 복습 키워드: uniform과 varying",
       "sourceIds": [
         "R03",
         "R28"
@@ -6841,9 +6841,10 @@
       "review": {
         "status": "doc-verified",
         "methods": [
-          "official-docs"
+          "official-docs",
+          "study-guide-task"
         ],
-        "reviewedOn": "2026-12-11"
+        "reviewedOn": "2026-12-12"
       }
     },
     {
@@ -12201,40 +12202,40 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "If a layer does not author upAxis, which axis does UsdGeom use as the fallback?",
-      "stemKo": "레이어에 upAxis가 작성되지 않으면 UsdGeom은 어떤 축을 폴백으로 씁니까?",
+      "stem": "If a stage does not author upAxis and no site-level fallback override is configured, which axis does UsdGeom use?",
+      "stemKo": "스테이지에 upAxis가 작성되지 않았고 사이트 수준 폴백 재정의가 없다면 UsdGeom은 어떤 축을 사용합니까?",
       "options": [
         {
           "id": "A",
           "text": "Y (Y-up)",
           "textKo": "Y (Y-up)",
           "correct": true,
-          "explanationKo": "[정답] upAxis를 작성하지 않으면 폴백은 Y입니다. Z-up 파이프라인이라면 반드시 파일에 명시해야 합니다."
+          "explanationKo": "[정답] 사이트 수준 재정의가 없는 기본 환경에서는 Y가 폴백입니다. 프로젝트에서 필요한 축은 명시하고 실제 소비 환경에서 검사합니다."
         },
         {
           "id": "B",
           "text": "Z (Z-up)",
           "textKo": "Z (Z-up)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 로보틱스는 Z가 기본] 많은 로보틱스 도구가 Z-up을 쓰지만 USD 폴백은 Y입니다."
+          "explanationKo": "[오답] Z-up은 지원되는 축이며 사이트 폴백도 Z로 설정할 수 있지만 이 문제는 기본 설정을 가정합니다."
         },
         {
           "id": "C",
           "text": "X (X-up)",
           "textKo": "X (X-up)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 첫 번째 축] X는 upAxis 폴백이 아닙니다. upAxis에는 Y와 Z만 쓰며 폴백은 Y입니다."
+          "explanationKo": "[오답] UsdGeom의 upAxis 선언은 Y 또는 Z를 사용합니다."
         },
         {
           "id": "D",
           "text": "None; the stage refuses to open",
           "textKo": "없다. 스테이지가 열리지 않는다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 없으면 오류] 축이 없어도 열립니다. 폴백이 조용히 적용되는 것이 위험입니다."
+          "explanationKo": "[오답] upAxis 미작성 자체로 스테이지 열기가 실패하는 것은 아닙니다. 폴백이 적용될 수 있으며 별도 수용 검사는 실패할 수 있습니다."
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. upAxis 폴백은 Y입니다.\n\n왜 그런가요?\n가이드라인은 단위와 축을 명시하도록 요구합니다. 작성하지 않으면 metersPerUnit은 0.01, upAxis는 Y가 폴백으로 쓰입니다.\n\n기억 팁: 안 적으면 Y-up, 센티미터.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 · 복습 키워드: 계약 항목 1: 단위·축과 공개 구조",
+      "explanationKo": "정답: A. 사이트 폴백 재정의가 없는 기본 환경에서는 Y-up입니다.\n\n왜 그런가요?\nupAxis의 사이트 수준 폴백은 설정할 수 있습니다. metersPerUnit의 기본 폴백은 0.01이며 축과 단위는 프로젝트 계약에 명시하는 것이 중요합니다.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 · 복습 키워드: 단위와 위쪽 축",
       "sourceIds": [
         "R15",
         "R17"
@@ -12247,9 +12248,10 @@
       "review": {
         "status": "doc-verified",
         "methods": [
-          "official-docs"
+          "official-docs",
+          "study-guide-task"
         ],
-        "reviewedOn": "2026-12-11"
+        "reviewedOn": "2026-12-12"
       }
     },
     {
@@ -26598,10 +26600,10 @@
       "options": [
         {
           "id": "A",
-          "text": "Its value does not change over time",
-          "textKo": "값이 시간에 따라 변하지 않는다",
+          "text": "Its value is intended to remain constant over time",
+          "textKo": "값이 시간에 따라 일정하게 유지되도록 의도되었다",
           "correct": true,
-          "explanationKo": "[정답] uniform 변형성이 지정된 어트리뷰트는 시간에 따라 변하지 않는 값을 뜻합니다."
+          "explanationKo": "[정답] uniform은 시간 독립적인 값에 대한 작성 의도를 나타냅니다. 값 API가 타임 샘플 작성을 항상 금지하지는 않습니다."
         },
         {
           "id": "B",
@@ -26626,7 +26628,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. uniform 변형성은 시간에 따라 변하지 않는 값을 뜻합니다.\n\n왜 그런가요?\n어트리뷰트는 기본값과 시간별 값(time samples)을 가질 수 있어 애니메이션이 가능합니다. 'uniform' 변형성(variability)이 지정된 어트리뷰트는 시간에 따라 변하지 않는 값을 뜻합니다.\n\n기억 팁: uniform = 시간 불변.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 · 복습 키워드: 어트리뷰트는 시간에 따라 변할 수 있다",
+      "explanationKo": "정답: A. uniform은 시간에 따라 일정하게 유지되도록 의도된 값입니다.\n\n왜 그런가요?\n시간 변화 가능성(variability)은 스키마와 작성자가 표현하는 의도입니다. uniform 어트리뷰트에 샘플이 작성되면 API가 실제로 그 값을 읽을 수 있으므로 절대 불변이라고 해석하지 않습니다.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 · 복습 키워드: uniform과 varying",
       "sourceIds": [
         "R03",
         "R28"
@@ -26639,9 +26641,10 @@
       "review": {
         "status": "doc-verified",
         "methods": [
-          "official-docs"
+          "official-docs",
+          "study-guide-task"
         ],
-        "reviewedOn": "2026-12-11"
+        "reviewedOn": "2026-12-12"
       }
     },
     {

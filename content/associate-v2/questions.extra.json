@@ -4332,40 +4332,40 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "An asset guideline forgets to specify the up axis, and a delivered layer does not author upAxis. Which axis will tools assume?",
-      "stemKo": "에셋 가이드라인에 업 축 규정이 빠져 있고, 납품된 레이어에도 upAxis가 작성되지 않았습니다. 툴은 어떤 축으로 가정합니까?",
+      "stem": "An asset guideline forgets to specify the up axis, and the opened stage does not author upAxis. Assume the standard UsdGeom fallback has not been overridden by site configuration. Which axis is used?",
+      "stemKo": "에셋 가이드라인에 위쪽 축 규정이 없고 열린 스테이지에도 upAxis가 작성되지 않았습니다. 사이트 설정으로 기본 UsdGeom 폴백을 변경하지 않았다고 가정하면 어떤 축이 사용됩니까?",
       "options": [
         {
           "id": "A",
           "text": "Y, the fallback",
           "textKo": "폴백 값 Y",
           "correct": true,
-          "explanationKo": "[정답] upAxis를 작성하지 않으면 폴백은 Y입니다. Z-up 데이터라면 로봇이 누워 보일 수 있어 가이드라인에 명시해야 합니다."
+          "explanationKo": "[정답] 사이트 수준 재정의가 없는 기본 환경에서는 Y가 폴백입니다. 프로젝트에서 필요한 축은 명시하고 실제 소비 환경에서 검사합니다."
         },
         {
           "id": "B",
           "text": "Z, as robotics uses Z-up",
           "textKo": "로보틱스는 Z-up이라 Z",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 분야 = 기본값] 분야의 관행이 폴백을 바꾸지 않습니다. 작성하지 않으면 Y로 해석됩니다."
+          "explanationKo": "[오답] Z-up은 지원되는 축이며 사이트 폴백도 Z로 설정할 수 있지만 이 문제는 기본 설정을 가정합니다."
         },
         {
           "id": "C",
           "text": "X, the first axis",
           "textKo": "첫 번째 축인 X",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 첫 축 = 기본값] X는 업 축 폴백이 아닙니다. 업 축 폴백은 Y입니다."
+          "explanationKo": "[오답] UsdGeom의 upAxis 선언은 Y 또는 Z를 사용합니다."
         },
         {
           "id": "D",
           "text": "Loading stops with an error",
           "textKo": "로딩이 오류로 멈춘다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 미작성 = 오류] 작성하지 않아도 오류 없이 폴백으로 해석됩니다. 그래서 가이드라인과 자동 검사가 필요합니다."
+          "explanationKo": "[오답] upAxis 미작성 자체로 스테이지 열기가 실패하는 것은 아닙니다. 폴백이 적용될 수 있으며 별도 수용 검사는 실패할 수 있습니다."
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 작성하지 않으면 Y가 폴백입니다.\n\n왜 그런가요?\n가이드라인의 단위와 축 항목은 metersPerUnit, upAxis를 명시합니다. 작성하지 않으면 각각 0.01, Y가 폴백이므로 의도와 다를 수 있습니다.\n\n기억 팁: 단위 0.01, 축 Y가 기본.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 · 복습 키워드: 계약 항목 1: 단위·축과 공개 구조",
+      "explanationKo": "정답: A. 사이트 폴백 재정의가 없는 기본 환경에서는 Y-up입니다.\n\n왜 그런가요?\nupAxis의 사이트 수준 폴백은 설정할 수 있습니다. metersPerUnit의 기본 폴백은 0.01이며 축과 단위는 프로젝트 계약에 명시하는 것이 중요합니다.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 · 복습 키워드: 단위와 위쪽 축",
       "sourceIds": [
         "R15",
         "R17",
@@ -4378,9 +4378,10 @@
       "review": {
         "status": "doc-verified",
         "methods": [
-          "official-docs"
+          "official-docs",
+          "study-guide-task"
         ],
-        "reviewedOn": "2026-12-11"
+        "reviewedOn": "2026-12-12"
       }
     },
     {
