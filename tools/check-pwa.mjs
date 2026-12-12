@@ -21,3 +21,17 @@ const settingsBrowser=context('Android','Linux',5,false);settingsBrowser.nodes.s
 console.log('PASS: installation prompt hidden in installed settings');
 
 version='rc-2026.12.12.3';await reopened.check();assert.equal(updateNodes.pwaReload.hidden,false);version='release-2026.12.14.1';await reopened.check();assert.equal(updateNodes.pwaReload.hidden,false);assert.match(updateNodes.pwaUpdateText.textContent,/release-2026/);console.log('PASS: RC and release build prefixes');
+
+
+const kakaoAndroid=context('Android KAKAOTALK','Linux',5);
+assert.match(kakaoAndroid.api.homeCard(),/Chrome으로 열고 설치/);
+assert.match(kakaoAndroid.api.installPage(),/설치 주소 복사/);
+Object.assign(kakaoAndroid.nodes,{pwaQuickGuide:{hidden:true},pwaQuickGuideText:{textContent:''},pwaHomeStatus:{hidden:true,textContent:''}});
+await kakaoAndroid.api.startInstall();
+assert.equal(kakaoAndroid.nodes.pwaQuickGuide.hidden,false);
+assert.match(kakaoAndroid.nodes.pwaHomeStatus.textContent,/외부 브라우저/);
+const kakaoIOS=context('iPhone KAKAOTALK','iPhone',5);
+assert.match(kakaoIOS.api.homeCard(),/외부 브라우저 설치 안내/);
+assert.match(kakaoIOS.api.homeCard(),/Safari/);
+assert.doesNotMatch(kakaoIOS.api.homeCard(),/Chrome으로 열기/);
+console.log('PASS: KakaoTalk Android and iOS external browser installation guidance');
