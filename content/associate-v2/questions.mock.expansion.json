@@ -12806,28 +12806,32 @@
           "text": "It hides prims in the viewport but keeps them composed",
           "textKo": "뷰포트에서 프림을 숨기지만 합성은 그대로 한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 마스크 = 표시 숨김] 숨기기와 달리 마스크 밖의 프림은 아예 구성되지 않습니다."
+          "explanationKo": "[오답 · 함정: 마스크 = 표시 숨김] 숨기기와 달리 마스크 밖의 프림은 아예 구성되지 않습니다.",
+          "explanationEn": "Viewport visibility does not remove prims from the populated stage in the same way."
         },
         {
           "id": "B",
           "text": "It limits which prim paths are composed onto the stage",
           "textKo": "스테이지에 구성할 프림 경로 범위를 제한한다",
           "correct": true,
-          "explanationKo": "[정답] population mask는 스테이지에 구성할 프림 경로 범위를 제한해, 필요한 부분만 열어 시간과 메모리를 줄입니다."
+          "explanationKo": "[정답] population mask는 스테이지에 구성할 프림 경로 범위를 제한해, 필요한 부분만 열어 시간과 메모리를 줄입니다.",
+          "explanationEn": "A population mask limits the stage's population to the required paths and associated hierarchy."
         },
         {
           "id": "C",
           "text": "It converts heavy meshes to bounding boxes",
           "textKo": "무거운 메시를 바운딩 박스로 바꾼다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 마스크 = 단순화] 형상을 바꾸지 않습니다. 구성할 범위를 고를 뿐입니다."
+          "explanationKo": "[오답 · 함정: 마스크 = 단순화] 형상을 바꾸지 않습니다. 구성할 범위를 고를 뿐입니다.",
+          "explanationEn": "The mask does not simplify mesh geometry or replace it with bounding boxes."
         },
         {
           "id": "D",
           "text": "It prevents other teams from editing certain paths",
           "textKo": "다른 팀이 특정 경로를 편집하지 못하게 막는다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 마스크 = 권한] 편집 권한 기능이 아닙니다. 편집 규칙은 소유권과 편집 대상으로 다룹니다."
+          "explanationKo": "[오답 · 함정: 마스크 = 권한] 편집 권한 기능이 아닙니다. 편집 규칙은 소유권과 편집 대상으로 다룹니다.",
+          "explanationEn": "Population masks do not enforce team ownership or editing permissions."
         }
       ],
       "answer": "B",
@@ -12847,7 +12851,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "A stage population mask restricts the prim paths included in the populated stage. It is a scene population control, not merely a viewport visibility setting. Selected paths and the ancestors needed to reach them can be included; relevant dependencies may need explicit expansion. Remember: population controls which scene paths are present."
     },
     {
       "id": "QM-04-042",
@@ -12866,28 +12871,32 @@
           "text": "Convert all references to payloads; this will fix both problems",
           "textKo": "모든 레퍼런스를 페이로드로 바꾼다. 두 문제가 모두 해결된다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 기술로 프로세스 해결] 페이로드는 열기 시간에는 맞지만 승인 대기열은 사람·프로세스 문제라 해결되지 않습니다."
+          "explanationKo": "[오답 · 함정: 기술로 프로세스 해결] 페이로드는 열기 시간에는 맞지만 승인 대기열은 사람·프로세스 문제라 해결되지 않습니다.",
+          "explanationEn": "Payload load control may improve opening time but cannot by itself resolve a human approval queue."
         },
         {
           "id": "B",
           "text": "Mark everything instanceable, then re-measure only open time",
           "textKo": "모든 것을 instanceable로 지정하고 열기 시간만 다시 잰다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 인스턴싱 = 만능] 측정된 원인은 '모든 라인 로드'입니다. 반복 구조 공유가 아니라 로드 범위를 줄여야 합니다."
+          "explanationKo": "[오답 · 함정: 인스턴싱 = 만능] 측정된 원인은 '모든 라인 로드'입니다. 반복 구조 공유가 아니라 로드 범위를 줄여야 합니다.",
+          "explanationEn": "Instancing does not directly solve the stated all-lines loading problem or the review delay."
         },
         {
           "id": "C",
           "text": "Payloads + LoadNone; fix the review process; re-measure",
           "textKo": "페이로드 + LoadNone, 리뷰 절차 개선, 다시 측정",
           "correct": true,
-          "explanationKo": "[정답] 병목마다 맞는 해결책을 고릅니다. 로드 범위 문제에는 페이로드와 로드 정책, 승인 지연에는 담당자·절차 정비가 맞고, 변경 후 다시 측정합니다."
+          "explanationKo": "[정답] 병목마다 맞는 해결책을 고릅니다. 로드 범위 문제에는 페이로드와 로드 정책, 승인 지연에는 담당자·절차 정비가 맞고, 변경 후 다시 측정합니다.",
+          "explanationEn": "Selective loading and review-process improvements address the two measured bottlenecks independently."
         },
         {
           "id": "D",
           "text": "Convert all layers to .usda so reviewers can read them faster",
           "textKo": "리뷰어가 빨리 읽도록 모든 레이어를 .usda로 바꾼다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 텍스트면 승인도 빨라진다] 포맷은 승인 대기열의 원인이 아닙니다. 큰 텍스트 레이어는 오히려 열기를 느리게 합니다."
+          "explanationKo": "[오답 · 함정: 텍스트면 승인도 빨라진다] 포맷은 승인 대기열의 원인이 아닙니다. 큰 텍스트 레이어는 오히려 열기를 느리게 합니다.",
+          "explanationEn": "Text encoding does not address the stated approval queue and may increase large-layer parsing costs."
         }
       ],
       "answer": "C",
@@ -12907,7 +12916,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Use payloads and a LoadNone policy to reduce the unnecessary initial scene loading, then load the lines needed for the task. Address approval waiting separately through review ownership, scheduling and process improvements. Remeasure both opening time and approval delay against their baselines. Remember: different bottlenecks need different remedies."
     },
     {
       "id": "QM-04-043",
@@ -12926,28 +12936,32 @@
           "text": "Its assumptions, e.g. our tools read per-team layers",
           "textKo": "가정. 예: 우리 도구가 팀별 레이어를 읽을 수 있다",
           "correct": true,
-          "explanationKo": "[정답] 측정 가능한 목표와 범위는 이미 있습니다. 남은 요소는 가정입니다. 가정이 틀리면 목표도 달라질 수 있음을 밝혀야 신뢰가 생깁니다."
+          "explanationKo": "[정답] 측정 가능한 목표와 범위는 이미 있습니다. 남은 요소는 가정입니다. 가정이 틀리면 목표도 달라질 수 있음을 밝혀야 신뢰가 생깁니다.",
+          "explanationEn": "Tool compatibility and other assumptions establish the conditions under which the proposed target is plausible."
         },
         {
           "id": "B",
           "text": "A promise that all future projects will see the same result",
           "textKo": "앞으로 모든 프로젝트가 같은 결과를 얻는다는 약속",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 일반화해 약속] 파일럿 결과를 모든 프로젝트로 일반화하면 과장이 됩니다."
+          "explanationKo": "[오답 · 함정: 일반화해 약속] 파일럿 결과를 모든 프로젝트로 일반화하면 과장이 됩니다.",
+          "explanationEn": "A single pilot cannot guarantee identical results across future projects."
         },
         {
           "id": "C",
           "text": "The number of USD files that will be converted",
           "textKo": "파일럿 기간에 변환할 USD 파일의 수",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 활동량 추가] 변환 파일 수는 활동 지표입니다. 효과 문장의 필수 요소가 아닙니다."
+          "explanationKo": "[오답 · 함정: 활동량 추가] 변환 파일 수는 활동 지표입니다. 효과 문장의 필수 요소가 아닙니다.",
+          "explanationEn": "File-conversion counts measure activity rather than the stated reduction in overwrite rework."
         },
         {
           "id": "D",
           "text": "A list of every OpenUSD feature the team might use",
           "textKo": "팀이 쓸 수도 있는 모든 OpenUSD 기능 목록",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 기능 목록이 설득한다] 기능 목록이 아니라 결과·범위·가정으로 설명합니다."
+          "explanationKo": "[오답 · 함정: 기능 목록이 설득한다] 기능 목록이 아니라 결과·범위·가정으로 설명합니다.",
+          "explanationEn": "A feature inventory does not replace the missing assumptions or establish the expected outcome."
         }
       ],
       "answer": "A",
@@ -12967,7 +12981,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "The statement already gives a measurable outcome and a bounded pilot scope. Add the assumptions required for that outcome, such as tool support for separate layers and team adherence to ownership rules. State remaining integration work and verify the target during the pilot. Remember: measurable target, scope and assumptions."
     },
     {
       "id": "QM-04-044",
@@ -12986,28 +13001,32 @@
           "text": "To exchange layers between two teams",
           "textKo": "두 팀이 레이어를 서로 바꾼다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 델리게이트 = 담당 팀] 여기서 델리게이트는 사람이 아니라 Hydra의 렌더러 연결부입니다."
+          "explanationKo": "[오답 · 함정: 델리게이트 = 담당 팀] 여기서 델리게이트는 사람이 아니라 Hydra의 렌더러 연결부입니다.",
+          "explanationEn": "Hydra delegates are rendering integration components rather than teams exchanging layers."
         },
         {
           "id": "B",
           "text": "To rewrite the stage in another file format",
           "textKo": "스테이지를 다른 파일 포맷으로 다시 쓴다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 델리게이트 교체 = 포맷 변환] 렌더러를 바꿔도 USD 데이터는 바뀌지 않습니다."
+          "explanationKo": "[오답 · 함정: 델리게이트 교체 = 포맷 변환] 렌더러를 바꿔도 USD 데이터는 바뀌지 않습니다.",
+          "explanationEn": "Selecting a renderer does not inherently rewrite the USD storage encoding."
         },
         {
           "id": "C",
           "text": "To switch renderers via render delegates",
           "textKo": "다른 렌더러의 렌더 델리게이트로 전환한다",
           "correct": true,
-          "explanationKo": "[정답] 렌더 델리게이트만 바꾸면 같은 장면을 다른 렌더러로 볼 수 있습니다. USD 파일 내용은 그대로입니다."
+          "explanationKo": "[정답] 렌더 델리게이트만 바꾸면 같은 장면을 다른 렌더러로 볼 수 있습니다. USD 파일 내용은 그대로입니다.",
+          "explanationEn": "Switching the compatible render delegate changes the renderer used to display the scene."
         },
         {
           "id": "D",
           "text": "To replace UsdImaging with a physics engine",
           "textKo": "UsdImaging을 물리 엔진으로 바꾼다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 씬 델리게이트 = 엔진] UsdImaging은 장면 정보를 Hydra에 넘기는 씬 델리게이트입니다. 물리 엔진과 관계없습니다."
+          "explanationKo": "[오답 · 함정: 씬 델리게이트 = 엔진] UsdImaging은 장면 정보를 Hydra에 넘기는 씬 델리게이트입니다. 물리 엔진과 관계없습니다.",
+          "explanationEn": "A physics engine is not the replacement for the USD scene integration in this operation."
         }
       ],
       "answer": "C",
@@ -13026,7 +13045,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Swapping render delegates means selecting a different compatible rendering implementation through Hydra while retaining the same underlying scene data. The application and available renderer integrations must support the switch, and output appearance can differ. Remember: change the renderer, not the source scene."
     },
     {
       "id": "QM-04-045",
@@ -13045,28 +13065,32 @@
           "text": "The render delegate, by writing the new position back to the layer",
           "textKo": "새 위치를 레이어에 다시 쓰는 렌더 델리게이트",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 델리게이트가 기록한다] 렌더 델리게이트는 레이어에 쓰지 않습니다. 데이터 흐름은 한 방향입니다."
+          "explanationKo": "[오답 · 함정: 델리게이트가 기록한다] 렌더 델리게이트는 레이어에 쓰지 않습니다. 데이터 흐름은 한 방향입니다.",
+          "explanationEn": "A render delegate does not need to write a changed position back to the USD layer to update its render representation."
         },
         {
           "id": "B",
           "text": "The render index, which tracks changes and manages what to draw",
           "textKo": "변경을 추적하고 그릴 대상을 관리하는 렌더 인덱스",
           "correct": true,
-          "explanationKo": "[정답] 렌더 인덱스는 무엇이 바뀌었는지 추적하고 그릴 대상을 관리합니다. 비유로는 '인쇄 대기열'입니다."
+          "explanationKo": "[정답] 렌더 인덱스는 무엇이 바뀌었는지 추적하고 그릴 대상을 관리합니다. 비유로는 '인쇄 대기열'입니다.",
+          "explanationEn": "The render index coordinates renderable objects and change tracking in the architecture described."
         },
         {
           "id": "C",
           "text": "The session layer, which stores every frame's image",
           "textKo": "모든 프레임 이미지를 저장하는 세션 레이어",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 세션 레이어 = 렌더 캐시] 세션 레이어는 임시 오피니언을 담는 레이어입니다. 이미지를 저장하지 않습니다."
+          "explanationKo": "[오답 · 함정: 세션 레이어 = 렌더 캐시] 세션 레이어는 임시 오피니언을 담는 레이어입니다. 이미지를 저장하지 않습니다.",
+          "explanationEn": "A session layer holds authored scene opinions rather than every rendered image."
         },
         {
           "id": "D",
           "text": "usdchecker, which validates each change before drawing",
           "textKo": "그리기 전에 변경을 검증하는 usdchecker",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 검사 도구가 렌더링에 관여] usdchecker는 규칙 검사 도구로 Hydra와 관계없습니다."
+          "explanationKo": "[오답 · 함정: 검사 도구가 렌더링에 관여] usdchecker는 규칙 검사 도구로 Hydra와 관계없습니다.",
+          "explanationEn": "usdchecker is a validation tool, not the component responsible for rendering updates."
         }
       ],
       "answer": "B",
@@ -13085,7 +13109,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "In the traditional Hydra architecture, the render index and its change-tracking facilities coordinate which rendering representations need synchronization after a scene change. The scene delegate provides updated data and the render delegate consumes it. Newer scene-index-based implementations also propagate changes through scene-index notifications. Remember: change tracking coordinates updates, not source-layer authoring."
     },
     {
       "id": "QM-04-046",
@@ -13104,28 +13129,32 @@
           "text": "The robot's gripper variant selection",
           "textKo": "로봇의 그리퍼 배리언트 선택",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 모든 차이는 씬 상태] 장면이 같다고 했으므로 배리언트 문제는 아닙니다. 색 전체가 물빠졌다면 색 변환을 봅니다."
+          "explanationKo": "[오답 · 함정: 모든 차이는 씬 상태] 장면이 같다고 했으므로 배리언트 문제는 아닙니다. 색 전체가 물빠졌다면 색 변환을 봅니다.",
+          "explanationEn": "The scenario identifies matching scene content, so a gripper selection is not the most direct first check for globally washed-out colors."
         },
         {
           "id": "B",
           "text": "The payload load state of the cell",
           "textKo": "셀 전체의 페이로드 로드 상태",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 로드 상태] 로드 상태가 다르면 물체가 빠지지, 색 전체가 물빠지지 않습니다."
+          "explanationKo": "[오답 · 함정: 로드 상태] 로드 상태가 다르면 물체가 빠지지, 색 전체가 물빠지지 않습니다.",
+          "explanationEn": "Payload state primarily affects which scene content is available, rather than applying a global display-color transform."
         },
         {
           "id": "C",
           "text": "The robot's metersPerUnit",
           "textKo": "로봇의 metersPerUnit",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 단위 = 색] 단위는 크기와 관계있고 색과는 무관합니다. 크기는 같고 색만 다르다면 다른 원인입니다."
+          "explanationKo": "[오답 · 함정: 단위 = 색] 단위는 크기와 관계있고 색과는 무관합니다. 크기는 같고 색만 다르다면 다른 원인입니다.",
+          "explanationEn": "metersPerUnit describes linear scale, not the display color-space conversion."
         },
         {
           "id": "D",
           "text": "Color management (color space)",
           "textKo": "컬러 매니지먼트(색 공간)",
           "correct": true,
-          "explanationKo": "[정답] 렌더러와 장면이 같아도 색 공간·디스플레이 변환이 다르면 이미지가 다르게 보입니다. 비교 가능한 리뷰를 위해 맞춰야 할 항목입니다."
+          "explanationKo": "[정답] 렌더러와 장면이 같아도 색 공간·디스플레이 변환이 다르면 이미지가 다르게 보입니다. 비교 가능한 리뷰를 위해 맞춰야 할 항목입니다.",
+          "explanationEn": "Matching color spaces and display transforms directly addresses the reported difference in overall appearance."
         }
       ],
       "answer": "D",
@@ -13145,7 +13174,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "First compare color-management conditions, including the working color space, display transform, viewing settings and monitor configuration. The same rendered scene may look different when displayed through different color transforms. Verify other conditions if the discrepancy remains. Remember: matching renderers does not guarantee matching display color."
     },
     {
       "id": "QM-04-047",
@@ -13164,28 +13194,32 @@
           "text": "The renderer has a bug that drops thin geometry",
           "textKo": "렌더러에 얇은 형상을 빠뜨리는 버그가 있다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 렌더러 탓] 같은 렌더러로 다른 결과가 나왔다면 입력 장면 상태가 다른지부터 봅니다."
+          "explanationKo": "[오답 · 함정: 렌더러 탓] 같은 렌더러로 다른 결과가 나왔다면 입력 장면 상태가 다른지부터 봅니다.",
+          "explanationEn": "The stated hiding action already provides a more direct explanation than an assumed rendering defect."
         },
         {
           "id": "B",
           "text": "The fence asset is corrupted on that reviewer's disk",
           "textKo": "그 리뷰어 디스크의 펜스 에셋이 손상되었다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 파일 손상] 원인이 이미 밝혀졌습니다. 숨기기 오버라이드가 장면 상태를 바꿨습니다."
+          "explanationKo": "[오답 · 함정: 파일 손상] 원인이 이미 밝혀졌습니다. 숨기기 오버라이드가 장면 상태를 바꿨습니다.",
+          "explanationEn": "The missing fence does not establish corruption when a visibility override explains the difference."
         },
         {
           "id": "C",
           "text": "Session-layer overrides are part of the scene state that must match",
           "textKo": "세션 레이어 오버라이드도 맞춰야 할 씬 상태의 일부다",
           "correct": true,
-          "explanationKo": "[정답] 세션 레이어의 숨기기 같은 오버라이드는 씬 상태를 바꿉니다. 리뷰 전에 이를 비우거나 공유 리뷰 레이어로 상태를 맞춰야 합니다."
+          "explanationKo": "[정답] 세션 레이어의 숨기기 같은 오버라이드는 씬 상태를 바꿉니다. 리뷰 전에 이를 비우거나 공유 리뷰 레이어로 상태를 맞춰야 합니다.",
+          "explanationEn": "Session-layer visibility opinions must be accounted for when matching review scene state."
         },
         {
           "id": "D",
           "text": "Hydra guarantees identical images, so the reviewer used another tool",
           "textKo": "Hydra는 같은 이미지를 보장하므로 리뷰어가 다른 도구를 썼다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: Hydra = 동일 이미지 보장] Hydra 호환은 같은 이미지를 보장하지 않습니다. 그리고 이 경우 원인은 씬 상태입니다."
+          "explanationKo": "[오답 · 함정: Hydra = 동일 이미지 보장] Hydra 호환은 같은 이미지를 보장하지 않습니다. 그리고 이 경우 원인은 씬 상태입니다.",
+          "explanationEn": "Hydra compatibility does not guarantee identical images, especially when the composed scene states differ."
         }
       ],
       "answer": "C",
@@ -13205,7 +13239,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "A temporary session-layer visibility opinion can change the effective scene state even when the renderer, settings and camera match. Clear unintended session overrides or reproduce the agreed visibility state in a shared review configuration. Remember: temporary opinions affect the rendered scene."
     },
     {
       "id": "QM-04-048",
@@ -13224,28 +13259,32 @@
           "text": "The tool keeps data it does not interpret, untouched",
           "textKo": "해석하지 않는 데이터를 그대로 유지한다",
           "correct": true,
-          "explanationKo": "[정답] 패스스루는 이해하지 못하는 커스텀 프로퍼티·메타데이터를 그대로 보존하는 것입니다. 왕복 시 데이터 손실을 막습니다."
+          "explanationKo": "[정답] 패스스루는 이해하지 못하는 커스텀 프로퍼티·메타데이터를 그대로 보존하는 것입니다. 왕복 시 데이터 손실을 막습니다.",
+          "explanationEn": "Pass-through preserves unfamiliar authored data rather than silently discarding it."
         },
         {
           "id": "B",
           "text": "The tool skips files that fail validation",
           "textKo": "검증에 실패한 파일을 도구가 건너뛴다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: pass = 통과 처리] 검증 실패 파일을 건너뛰는 처리와는 다른 개념입니다. 데이터 보존에 관한 말입니다."
+          "explanationKo": "[오답 · 함정: pass = 통과 처리] 검증 실패 파일을 건너뛰는 처리와는 다른 개념입니다. 데이터 보존에 관한 말입니다.",
+          "explanationEn": "Skipping invalid files is a validation policy, not the meaning of pass-through."
         },
         {
           "id": "C",
           "text": "The tool forwards rendering to another application",
           "textKo": "도구가 렌더링을 다른 앱에 넘긴다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: pass = 전달] 렌더링 위임이 아니라 데이터 보존에 관한 말입니다."
+          "explanationKo": "[오답 · 함정: pass = 전달] 렌더링 위임이 아니라 데이터 보존에 관한 말입니다.",
+          "explanationEn": "Delegating rendering does not establish preservation of uninterpreted USD data."
         },
         {
           "id": "D",
           "text": "The tool flattens composition before saving",
           "textKo": "도구가 저장 전에 컴포지션을 평탄화한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 통째로 통과] 평탄화는 구조를 바꿉니다. 패스스루와 반대 방향입니다."
+          "explanationKo": "[오답 · 함정: 통째로 통과] 평탄화는 구조를 바꿉니다. 패스스루와 반대 방향입니다.",
+          "explanationEn": "Flattening can change composition structure and is not equivalent to preserving unknown data unchanged."
         }
       ],
       "answer": "A",
@@ -13265,7 +13304,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Pass-through means preserving data that a tool does not interpret, such as unfamiliar custom attributes or metadata, so required information can survive an exchange or round trip. Verify this preservation in actual tests instead of assuming it from import support. Remember: unsupported interpretation need not mean data loss."
     },
     {
       "id": "QM-04-049",
@@ -13284,28 +13324,32 @@
           "text": "Geometry: meshes, normals, UVs and subdivision",
           "textKo": "지오메트리: 메시, 노멀, UV, 서브디비전",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 형상 검사로 충분] 형상은 정상이어도 스키마 버전 차이는 드러나지 않습니다."
+          "explanationKo": "[오답 · 함정: 형상 검사로 충분] 형상은 정상이어도 스키마 버전 차이는 드러나지 않습니다.",
+          "explanationEn": "Geometry checks alone may pass even when required newer schema attributes are not interpreted."
         },
         {
           "id": "B",
           "text": "Data direction: import only, or export too",
           "textKo": "데이터 방향: 가져오기만, 또는 내보내기도",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 방향 문제] 이 문제는 가져오기 자체에서 생깁니다. 방향보다 기준 버전의 문제입니다."
+          "explanationKo": "[오답 · 함정: 방향 문제] 이 문제는 가져오기 자체에서 생깁니다. 방향보다 기준 버전의 문제입니다.",
+          "explanationEn": "Import and export direction matters, but the scenario directly identifies a version-related feature gap."
         },
         {
           "id": "C",
           "text": "Version: its USD and schema versions",
           "textKo": "버전: 도구의 USD·스키마 버전 기준",
           "correct": true,
-          "explanationKo": "[정답] 수용 계획에는 도구의 USD 버전과 스키마 버전 기준을 확인하는 항목이 있어야 합니다. 새 스키마 필드는 오래된 도구가 모를 수 있습니다."
+          "explanationKo": "[정답] 수용 계획에는 도구의 USD 버전과 스키마 버전 기준을 확인하는 항목이 있어야 합니다. 새 스키마 필드는 오래된 도구가 모를 수 있습니다.",
+          "explanationEn": "Version-aware acceptance tests can reveal unsupported newer schema features."
         },
         {
           "id": "D",
           "text": "Materials: UsdPreviewSurface and MDL",
           "textKo": "재질: UsdPreviewSurface와 MDL",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 재질 문제] 재질 해석과는 다른 문제입니다. 무시된 것은 새 스키마 버전의 어트리뷰트입니다."
+          "explanationKo": "[오답 · 함정: 재질 문제] 재질 해석과는 다른 문제입니다. 무시된 것은 새 스키마 버전의 어트리뷰트입니다.",
+          "explanationEn": "Material-specific checks are not the general solution to the stated newer-schema incompatibility."
         }
       ],
       "answer": "C",
@@ -13325,7 +13369,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "The compatibility plan should record and test the application's USD and schema versions against the required features. An older implementation may open a layer but lack newer schema definitions or behavior. Include representative assets using the relevant attributes in the acceptance tests. Remember: compatibility is version- and feature-specific."
     },
     {
       "id": "QM-04-050",
@@ -13344,28 +13389,32 @@
           "text": "Send both customers the phase-1 data unchanged",
           "textKo": "두 고객 모두에게 1단계 데이터를 그대로 보낸다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 원본이면 모두 만족] 1단계는 원본에 충실한 데이터입니다. 소비자별 단위·축·단순화 요구는 2단계에서 맞춥니다."
+          "explanationKo": "[오답 · 함정: 원본이면 모두 만족] 1단계는 원본에 충실한 데이터입니다. 소비자별 단위·축·단순화 요구는 2단계에서 맞춥니다.",
+          "explanationEn": "The faithful extraction may require adaptation to each consumer's actual needs."
         },
         {
           "id": "B",
           "text": "Make one combined export that satisfies both at maximum detail",
           "textKo": "두 요구를 최대 디테일로 모두 만족하는 결합 결과 하나를 만든다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 하나로 모두 만족] 리뷰용에는 너무 무겁고, 각 소비자의 수용 기준을 따로 검증하기 어렵습니다."
+          "explanationKo": "[오답 · 함정: 하나로 모두 만족] 리뷰용에는 너무 무겁고, 각 소비자의 수용 기준을 따로 검증하기 어렵습니다.",
+          "explanationEn": "One maximum-detail output can impose unnecessary costs and obscure consumer-specific requirements."
         },
         {
           "id": "C",
           "text": "Re-extract from CAD separately for each customer",
           "textKo": "고객마다 CAD에서 따로 다시 추출한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 매번 처음부터] 충실한 1단계 결과가 있으므로 다시 추출할 필요가 없습니다. 그것이 2단계 패턴의 장점입니다."
+          "explanationKo": "[오답 · 함정: 매번 처음부터] 충실한 1단계 결과가 있으므로 다시 추출할 필요가 없습니다. 그것이 2단계 패턴의 장점입니다.",
+          "explanationEn": "Separate extraction is unnecessary if the existing faithful representation retains the data needed by both consumers."
         },
         {
           "id": "D",
           "text": "Build two phase-2 transforms from the same phase-1 data",
           "textKo": "같은 1단계 데이터에서 2단계 변환을 두 개 만든다",
           "correct": true,
-          "explanationKo": "[정답] 1단계 데이터를 기준으로 리뷰용(형상·재질)과 시뮬레이션용(조인트·질량·충돌체) 변환을 각각 만들고, 각자의 수용 기준으로 검증합니다."
+          "explanationKo": "[정답] 1단계 데이터를 기준으로 리뷰용(형상·재질)과 시뮬레이션용(조인트·질량·충돌체) 변환을 각각 만들고, 각자의 수용 기준으로 검증합니다.",
+          "explanationEn": "Two phase-2 transforms reuse the preserved source while meeting different visualization and simulation requirements."
         }
       ],
       "answer": "D",
@@ -13385,7 +13434,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Use the preserved phase-1 extraction as the common input for two consumer-specific phase-2 conversions. The review output can optimize appearance and geometry, while the simulation output preserves required joints, mass and collision data. Validate each against its own acceptance criteria. Remember: extract faithfully once, transform for each consumer."
     },
     {
       "id": "QM-04-051",
@@ -13404,28 +13454,32 @@
           "text": "Neither; instancing needs a point instancer",
           "textKo": "둘 다 아니다. 인스턴싱에는 포인트 인스턴서가 필요하다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 인스턴싱 = 포인트 인스턴서] instanceable 레퍼런스도 인스턴싱(장면 그래프 인스턴싱)입니다. 포인트 인스턴서는 다른 방식입니다."
+          "explanationKo": "[오답 · 함정: 인스턴싱 = 포인트 인스턴서] instanceable 레퍼런스도 인스턴싱(장면 그래프 인스턴싱)입니다. 포인트 인스턴서는 다른 방식입니다.",
+          "explanationEn": "Native scenegraph instancing does not require a PointInstancer."
         },
         {
           "id": "B",
           "text": "Yes; the rack is an instance, Shelf a proxy",
           "textKo": "그렇다. 랙은 인스턴스, Shelf는 프록시",
           "correct": true,
-          "explanationKo": "[정답] instanceable 프림은 인스턴스가 되고, 그 아래 자식은 프로토타입을 비춰 보여 주는 읽기 전용 인스턴스 프록시가 됩니다."
+          "explanationKo": "[정답] instanceable 프림은 인스턴스가 되고, 그 아래 자식은 프로토타입을 비춰 보여 주는 읽기 전용 인스턴스 프록시가 됩니다.",
+          "explanationEn": "The stated eligible rack is an instance root, and its shared Shelf descendant is an instance proxy."
         },
         {
           "id": "C",
           "text": "The rack is an instance; Shelf is ordinary",
           "textKo": "랙은 인스턴스, Shelf는 일반 프림",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 자식은 그대로] 인스턴스 아래 자식은 일반 프림이 아니라 프로토타입을 공유하는 프록시입니다. 그래서 직접 편집할 수 없습니다."
+          "explanationKo": "[오답 · 함정: 자식은 그대로] 인스턴스 아래 자식은 일반 프림이 아니라 프로토타입을 공유하는 프록시입니다. 그래서 직접 편집할 수 없습니다.",
+          "explanationEn": "A descendant represented through a shared prototype is not an ordinary independently editable child at that instance path."
         },
         {
           "id": "D",
           "text": "The rack is ordinary; Shelf is a proxy",
           "textKo": "랙은 일반 프림, Shelf는 프록시",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 관계 거꾸로] instanceable로 표시한 프림 자신이 인스턴스입니다. 프록시는 그 아래 자식입니다."
+          "explanationKo": "[오답 · 함정: 관계 거꾸로] instanceable로 표시한 프림 자신이 인스턴스입니다. 프록시는 그 아래 자식입니다.",
+          "explanationEn": "The rack root is the instance; the proxy is the shared descendant beneath it."
         }
       ],
       "answer": "B",
@@ -13446,7 +13500,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Assuming the referenced racks qualify for native scenegraph instancing and Shelf belongs to their shared prototype hierarchy, Rack_0 is an instance root and Shelf is an instance proxy. The proxy provides access to shared descendant data but cannot be independently edited at that instance path. Remember: the instance root points to a prototype; its shared descendants are proxies."
     },
     {
       "id": "QM-04-052",
@@ -13465,28 +13520,32 @@
           "text": "The baseline handoff time of 3 days",
           "textKo": "현재 핸드오프 기준값인 평균 3일",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 기준값 = 비용] 기준값은 '현재 문제' 항목에 들어갑니다. 변경 전 수준을 보여 주는 값입니다."
+          "explanationKo": "[오답 · 함정: 기준값 = 비용] 기준값은 '현재 문제' 항목에 들어갑니다. 변경 전 수준을 보여 주는 값입니다.",
+          "explanationEn": "The three-day handoff time describes the measured current problem rather than the implementation cost."
         },
         {
           "id": "B",
           "text": "The rollback plan if targets are missed",
           "textKo": "목표 미달 시 이전 방식으로 되돌리는 계획",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 대안 = 비용] 이것은 '대안(fallback)' 항목입니다. 기준을 못 채웠을 때의 계획입니다."
+          "explanationKo": "[오답 · 함정: 대안 = 비용] 이것은 '대안(fallback)' 항목입니다. 기준을 못 채웠을 때의 계획입니다.",
+          "explanationEn": "A rollback plan belongs to the fallback or contingency section."
         },
         {
           "id": "C",
           "text": "Converter work, training, licenses",
           "textKo": "변환기 개발, 교육, 라이선스",
           "correct": true,
-          "explanationKo": "[정답] 비용 항목에는 툴 라이선스, 변환기 개발, 교육, 유지보수를 적습니다. 돈과 시간이 드는 것을 모두 밝힙니다."
+          "explanationKo": "[정답] 비용 항목에는 툴 라이선스, 변환기 개발, 교육, 유지보수를 적습니다. 돈과 시간이 드는 것을 모두 밝힙니다.",
+          "explanationEn": "Converter development, training and licenses are adoption cost categories."
         },
         {
           "id": "D",
           "text": "A stunning render of the digital twin",
           "textKo": "디지털 트윈의 멋진 렌더 이미지",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이미지가 사례] 렌더 이미지 한 장은 사례가 아닙니다. 비용 항목도 아닙니다."
+          "explanationKo": "[오답 · 함정: 이미지가 사례] 렌더 이미지 한 장은 사례가 아닙니다. 비용 항목도 아닙니다.",
+          "explanationEn": "An attractive render is not itself an estimate of the resources required for adoption."
         }
       ],
       "answer": "C",
@@ -13505,7 +13564,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "The cost section should estimate the resources required for adoption, including tool licenses where applicable, converter development, training, integration and ongoing maintenance. Separate these implementation costs from the measured baseline and contingency plan. Remember: adoption costs include time as well as money."
     },
     {
       "id": "QM-04-053",
@@ -13524,28 +13584,32 @@
           "text": "A result fixed in advance that counts as success",
           "textKo": "성공으로 볼 결과를 미리 정해 둔 것",
           "correct": true,
-          "explanationKo": "[정답] 수용 증거는 '어떤 결과가 나오면 성공으로 판단하는가'를 미리 정한 것입니다. 사후에 기준을 바꾸지 않습니다."
+          "explanationKo": "[정답] 수용 증거는 '어떤 결과가 나오면 성공으로 판단하는가'를 미리 정한 것입니다. 사후에 기준을 바꾸지 않습니다.",
+          "explanationEn": "Predefined measurable success criteria identify what evidence the pilot must produce."
         },
         {
           "id": "B",
           "text": "A list of employees who agreed with the proposal",
           "textKo": "제안에 동의한다고 서명한 직원 명단",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 동의 = 증거] 동의 여부는 측정된 결과가 아닙니다. 사람들의 지지는 효과의 증거가 되지 못합니다."
+          "explanationKo": "[오답 · 함정: 동의 = 증거] 동의 여부는 측정된 결과가 아닙니다. 사람들의 지지는 효과의 증거가 되지 못합니다.",
+          "explanationEn": "Support for the proposal is not evidence that the intended operational outcome was achieved."
         },
         {
           "id": "C",
           "text": "The number of files converted during the pilot",
           "textKo": "파일럿 기간 동안 변환한 파일의 수",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 활동량 = 증거] 변환 파일 수는 활동 지표로, 목표한 문제가 줄었다는 증거가 아닙니다."
+          "explanationKo": "[오답 · 함정: 활동량 = 증거] 변환 파일 수는 활동 지표로, 목표한 문제가 줄었다는 증거가 아닙니다.",
+          "explanationEn": "File counts describe activity unless explicitly tied to a relevant, validated outcome criterion."
         },
         {
           "id": "D",
           "text": "A vendor's statement that its tool supports USD",
           "textKo": "도구 벤더가 발표한 'USD 지원' 소식",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 벤더 주장 = 증거] 벤더 주장은 우리 기준의 측정 결과가 아닙니다."
+          "explanationKo": "[오답 · 함정: 벤더 주장 = 증거] 벤더 주장은 우리 기준의 측정 결과가 아닙니다.",
+          "explanationEn": "A vendor compatibility claim does not replace pipeline-specific acceptance measurements."
         }
       ],
       "answer": "A",
@@ -13564,7 +13628,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Acceptance criteria define in advance what measured outcomes will count as success, and acceptance evidence demonstrates whether those criteria were met. Use comparable measurements and agreed thresholds rather than changing the target after observing results. Remember: define success before the pilot, then measure it."
     },
     {
       "id": "QM-04-054",
@@ -13583,28 +13648,32 @@
           "text": "Pixar Animation Studios",
           "textKo": "Pixar Animation Studios",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 원조 = 교육 과정 제공] Pixar는 USD를 처음 개발한 회사입니다. 이 커리큘럼의 제공자는 아닙니다."
+          "explanationKo": "[오답 · 함정: 원조 = 교육 과정 제공] Pixar는 USD를 처음 개발한 회사입니다. 이 커리큘럼의 제공자는 아닙니다.",
+          "explanationEn": "Pixar originated USD, but is not the provider named for this curriculum."
         },
         {
           "id": "B",
           "text": "Adobe Inc.",
           "textKo": "Adobe Inc.",
           "correct": false,
-          "explanationKo": "[오답 · 함정: AOUSD 회원 = 제공자] Adobe는 AOUSD 설립 회원이지만 이 커리큘럼 제공자는 아닙니다."
+          "explanationKo": "[오답 · 함정: AOUSD 회원 = 제공자] Adobe는 AOUSD 설립 회원이지만 이 커리큘럼 제공자는 아닙니다.",
+          "explanationEn": "Adobe is a founding AOUSD member, but does not provide the named NVIDIA curriculum."
         },
         {
           "id": "C",
           "text": "Apple Inc.",
           "textKo": "Apple Inc.",
           "correct": false,
-          "explanationKo": "[오답 · 함정: USDZ = 교육 과정] Apple은 USDZ 활용으로 알려졌지만 이 커리큘럼 제공자는 아닙니다."
+          "explanationKo": "[오답 · 함정: USDZ = 교육 과정] Apple은 USDZ 활용으로 알려졌지만 이 커리큘럼 제공자는 아닙니다.",
+          "explanationEn": "Apple is a founding AOUSD member and has supported USD-related workflows, but is not the curriculum provider."
         },
         {
           "id": "D",
           "text": "NVIDIA",
           "textKo": "NVIDIA",
           "correct": true,
-          "explanationKo": "[정답] Learn OpenUSD 커리큘럼은 NVIDIA가 제공합니다. openusd.org 공식 문서, 포럼과 함께 대표적인 커뮤니티 자원입니다."
+          "explanationKo": "[정답] Learn OpenUSD 커리큘럼은 NVIDIA가 제공합니다. openusd.org 공식 문서, 포럼과 함께 대표적인 커뮤니티 자원입니다.",
+          "explanationEn": "NVIDIA provides the Learn OpenUSD curriculum identified in the question."
         }
       ],
       "answer": "D",
@@ -13624,7 +13693,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "NVIDIA provides the Learn OpenUSD curriculum, which complements the official OpenUSD technical documentation and public community resources. The training curriculum and the original development of USD are distinct contributions. Remember: NVIDIA Learn OpenUSD for training; openusd.org for core documentation."
     },
     {
       "id": "QM-04-055",
@@ -13643,28 +13713,32 @@
           "text": "Choose the vendor extension, since it already covers your robot data",
           "textKo": "로봇 데이터를 이미 다 담으므로 벤더 확장을 고른다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 당장의 편의] 벤더 전용 확장은 다른 도구에서 읽히지 않을 수 있어 장기 교환에 불리합니다. AOUSD의 목적은 공통 표준입니다."
+          "explanationKo": "[오답 · 함정: 당장의 편의] 벤더 전용 확장은 다른 도구에서 읽히지 않을 수 있어 장기 교환에 불리합니다. AOUSD의 목적은 공통 표준입니다.",
+          "explanationEn": "A vendor-only extension may meet immediate needs but can increase dependence on that vendor and reduce portability."
         },
         {
           "id": "B",
           "text": "Prefer standard schemas, and still run acceptance tests per product",
           "textKo": "표준 스키마를 우선하되, 제품별 수용 테스트는 계속 한다",
           "correct": true,
-          "explanationKo": "[정답] 표준화된 사양은 장기적인 상호운용성의 기반입니다. 다만 개별 제품·버전의 통합 검증을 대신하지 않으므로 테스트도 계속합니다."
+          "explanationKo": "[정답] 표준화된 사양은 장기적인 상호운용성의 기반입니다. 다만 개별 제품·버전의 통합 검증을 대신하지 않으므로 테스트도 계속합니다.",
+          "explanationEn": "Standard schemas provide a shared foundation while product-specific testing checks actual compatibility."
         },
         {
           "id": "C",
           "text": "Either is fine, because AOUSD certifies all extensions",
           "textKo": "AOUSD가 모든 확장을 인증하므로 어느 쪽이든 괜찮다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: AOUSD = 인증 기관] AOUSD는 제품이나 확장을 인증하는 기관이 아닙니다."
+          "explanationKo": "[오답 · 함정: AOUSD = 인증 기관] AOUSD는 제품이나 확장을 인증하는 기관이 아닙니다.",
+          "explanationEn": "Alliance standardization does not automatically certify every vendor extension or pipeline."
         },
         {
           "id": "D",
           "text": "Avoid both and store robot data only as customData",
           "textKo": "둘 다 피하고 로봇 데이터를 customData에만 저장한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 메타데이터로 회피] 공유 의미가 필요한 데이터를 자유 키-값에 넣으면 상호운용성이 오히려 약해집니다."
+          "explanationKo": "[오답 · 함정: 메타데이터로 회피] 공유 의미가 필요한 데이터를 자유 키-값에 넣으면 상호운용성이 오히려 약해집니다.",
+          "explanationEn": "Storing all semantic robot data in arbitrary customData would sacrifice useful shared schema definitions."
         }
       ],
       "answer": "B",
@@ -13684,7 +13758,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Prefer appropriate standard OpenUSD schemas for long-term interoperability when they meet the robot-data requirements. AOUSD's standardization work supports shared semantics, but each product and version still needs acceptance testing for the actual workflow. Use documented extensions only where standard definitions are insufficient. Remember: standards enable interoperability; tests establish it in practice."
     },
     {
       "id": "QM-05-001",
