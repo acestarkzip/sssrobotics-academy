@@ -2,7 +2,7 @@
 
 > 자동 생성 문서입니다(`build_practice_extra.py`). 직접 수정하지 마세요.
 
-> 모든 문항은 공식 스터디 가이드의 과제를 바탕으로 자체 제작한 예상문제입니다. 실제 시험 기출문제나 NVIDIA 공식 문항이 아닙니다.
+> 모든 문항은 공식 스터디 가이드의 과제를 바탕으로 자체 제작한 예상문제입니다. 실제 시험에 나온 문항을 옮기거나 NVIDIA가 제공한 문항이 아닙니다.
 
 ## D1 (27문항)
 
@@ -636,31 +636,31 @@ print(attr.Get(5))
 
 </details>
 
-### Q-D1-076 · 1.6 · Intermediate · 적용 · doc-verified
+### Q-D1-076 · 1.6 · Intermediate · 이해 · doc-verified
 
-A layer has time samples at timecodes 0 and 48 and does not author timeCodesPerSecond. How many seconds apart are the two samples?
+A team stores a falling crate's positions as time samples on its translate attribute, then places a new obstacle in the crate's path. What happens when the shot plays back?
 
-> 레이어에 타임코드 0과 48의 타임 샘플이 있고 timeCodesPerSecond는 작성되지 않았습니다. 두 샘플은 몇 초 떨어져 있습니까?
+> 한 팀이 떨어지는 상자의 위치를 translate 어트리뷰트의 타임 샘플로 저장한 뒤, 상자가 지나가는 길에 새 장애물을 놓았습니다. 샷을 재생하면 어떻게 됩니까?
 
-- **A.** It cannot be known without the value / 그 값이 없으면 알 수 없다
-  - [오답 · 함정: 값 없음 = 불명] 작성하지 않아도 정해진 기본값 24가 쓰입니다. 그래서 초로 계산할 수 있습니다.
-- **B.** 48 seconds, one timecode per second / 타임코드 하나가 1초라서 48초
-  - [오답 · 함정: 타임코드 = 초] 타임코드는 단위가 없는 숫자입니다. 초로 바꾸려면 timeCodesPerSecond로 나눠야 합니다.
-- **C.** 1.6 seconds, at a default of 30 / 기본값 30 기준 1.6초
-  - [오답 · 함정: 기본 30] 기본값은 30이 아니라 24입니다. 영상 프레임 수와 헷갈리기 쉬운 부분입니다.
-- **D.** 2 seconds, at the default of 24 / 기본값 24 기준 2초 ✅
-  - [정답] timeCodesPerSecond를 작성하지 않으면 기본 24입니다. 48 타임코드는 48 ÷ 24 = 2초입니다.
+- **A.** Playback stops with a collision error / 충돌 오류로 재생이 멈춘다
+  - [오답 · 함정: 충돌 = 오류] 타임 샘플은 충돌을 검사하지 않습니다. 오류 없이 기록된 값이 재생됩니다.
+- **B.** The crate bounces off the new obstacle / 상자가 새 장애물에 부딪혀 튕긴다
+  - [오답 · 함정: 샘플 = 시뮬레이션] 충돌 반응은 물리 엔진 같은 런타임이 계산합니다. 저장된 샘플은 다시 계산되지 않습니다.
+- **C.** USD re-solves the samples around it / USD가 장애물을 피해 샘플을 다시 계산한다
+  - [오답 · 함정: 자동 재계산] USD는 기록된 값을 읽어 줄 뿐 경로를 다시 풀지 않습니다. 샘플은 그대로 남습니다.
+- **D.** It replays its samples; nothing reacts / 상자는 샘플대로 움직이고 장애물을 무시한다 ✅
+  - [정답] 타임 샘플은 기록된 값일 뿐 물리 시뮬레이션 명령이 아닙니다. 새 장애물이 생겨도 상자는 저장된 위치를 그대로 재생합니다.
 
 <details><summary>종합 해설</summary>
 
-정답: D. 기본 24이므로 48 타임코드는 2초입니다.  
+정답: D. 타임 샘플은 기록된 값이라 장애물에 반응하지 않습니다.  
   
 왜 그런가요?  
-타임코드는 단위가 없는 숫자이며 timeCodesPerSecond(기본 24)로 초와 연결됩니다. startTimeCode/endTimeCode는 재생 범위를 설명하는 레이어 메타데이터입니다.  
+더 강한 레이어의 기본값이 약한 레이어의 샘플을 가리는 것처럼, 타임 샘플은 강도 규칙에 따라 고르는 '기록된 값'입니다. 타임 샘플은 물리 시뮬레이션 명령이 아니므로 장면이 바뀌어도 다시 계산되지 않습니다.  
   
-기억 팁: 작성 안 하면 24 타임코드 = 1초.  
+기억 팁: 타임 샘플 = 녹화, 시뮬레이션 = 실시간 계산.  
   
-다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 5단계 '타임코드와 초'
+다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 6단계 '강도와의 관계, 그리고 시뮬레이션과의 차이'
 
 </details>
 
@@ -2907,29 +2907,29 @@ An adoption case offers a stunning render and '30 staff trained, 1,000 files con
 
 ### Q-D4-068 · 4.8 · Beginner · 기억 · doc-verified
 
-A vendor's sales deck calls USD 'our proprietary scene format'. Which fact contradicts this?
+A new trainee asks where to learn OpenUSD beyond vendor marketing. Which set lists community resources for OpenUSD?
 
-> 한 벤더의 영업 자료가 USD를 '우리 회사의 독점 씬 포맷'이라고 부릅니다. 이 주장과 맞지 않는 사실은 무엇입니까?
+> 새 교육생이 벤더 홍보 자료 말고 OpenUSD를 어디서 배울 수 있는지 묻습니다. OpenUSD 커뮤니티 자원을 나열한 것은 무엇입니까?
 
-- **A.** AOUSD wrote it from scratch in 2023 / AOUSD가 2023년에 처음부터 작성
-  - [오답 · 함정: 단체 = 개발사] AOUSD는 2023년에 설립되어 사양을 표준화하는 단체입니다. USD는 그보다 앞서 존재했습니다.
-- **B.** Apple built it for AR in 2020 / Apple이 2020년 AR용으로 개발
-  - [오답 · 함정: 기여사 = 개발사] Apple은 USDZ를 널리 쓰고 AOUSD에 참여하지만 USD를 처음 만든 곳은 아닙니다.
-- **C.** NVIDIA built it for Omniverse / NVIDIA가 Omniverse용으로 개발
-  - [오답 · 함정: 주요 사용자 = 개발사] NVIDIA는 USD를 적극 활용하지만 원래 개발사는 아닙니다. 출발은 Pixar입니다.
-- **D.** Pixar built it; open-sourced in 2016 / Pixar가 개발해 2016년 오픈소스로 공개 ✅
-  - [정답] USD는 Pixar에서 영화 제작 파이프라인을 위해 개발되었고 2016년에 오픈소스로 공개되었습니다. 특정 벤더의 독점 포맷이 아닙니다.
+- **A.** Comments inside random USDA files / 인터넷의 아무 USDA 파일 속 주석
+  - [오답 · 함정: 아무 파일] 출처를 알 수 없는 파일 주석은 검증된 자료가 아닙니다. 공식 문서와 커뮤니티 자원을 씁니다.
+- **B.** Only paid courses from AOUSD members / AOUSD 회원사가 파는 유료 강좌만
+  - [오답 · 함정: 회원사 = 유일한 자료] 공식 문서와 저장소는 누구나 볼 수 있습니다. 유료 강좌만 있는 것이 아닙니다.
+- **C.** Private SDK notes from a single vendor / 한 벤더만 가진 비공개 SDK 메모
+  - [오답 · 함정: 벤더 = 출처] 한 벤더의 비공개 자료는 커뮤니티 자원이 아닙니다. 공개된 문서와 저장소가 기본입니다.
+- **D.** openusd.org docs, the repo, Learn OpenUSD / openusd.org·저장소·포럼 ✅
+  - [정답] 커뮤니티 자원으로는 오픈소스 저장소와 openusd.org 공식 문서(API, 스펙, 툴셋), NVIDIA Learn OpenUSD 커리큘럼, 포럼과 커뮤니티 토론이 있습니다.
 
 <details><summary>종합 해설</summary>
 
-정답: D. USD는 Pixar가 개발해 2016년 오픈소스로 공개했습니다.  
+정답: D. openusd.org 문서, 오픈소스 저장소, Learn OpenUSD, 포럼이 커뮤니티 자원입니다.  
   
 왜 그런가요?  
-USD는 Pixar에서 영화 제작 파이프라인을 위해 개발되었고 2016년에 오픈소스로 공개되었습니다. NVIDIA나 Apple이 만든 독점 포맷이 아니므로 누구나 도입할 수 있습니다.  
+USD는 오픈소스로 공개되어 누구나 도입할 수 있습니다. 커뮤니티 자원으로는 오픈소스 저장소와 openusd.org 공식 문서(API, 스펙, 툴셋), NVIDIA Learn OpenUSD 커리큘럼, 포럼과 커뮤니티 토론이 있습니다.  
   
-기억 팁: Pixar, 2016, 오픈소스.  
+기억 팁: 공개 문서 + 저장소 + 커리큘럼 + 포럼.  
   
-다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 1단계 'USD의 출발'
+다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 3단계 '커뮤니티 자원'
 
 </details>
 

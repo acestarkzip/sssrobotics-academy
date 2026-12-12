@@ -2,7 +2,7 @@
 
 > 자동 생성 문서입니다(`build_mock.py`). 직접 수정하지 마세요. 설계 기준은 [MOCK_DESIGN.md](MOCK_DESIGN.md)에 있습니다.
 
-> 모든 문항은 공식 스터디 가이드의 과제를 바탕으로 자체 제작한 예상문제입니다. 실제 시험 기출문제나 NVIDIA 공식 문항이 아닙니다.
+> 모든 문항은 공식 스터디 가이드의 과제를 바탕으로 자체 제작한 예상문제입니다. 실제 시험에 나온 문항을 옮기거나 NVIDIA가 제공한 문항이 아닙니다.
 
 ## 실전 모의고사 1회 (55문항 · 60분)
 
@@ -11291,7 +11291,7 @@ Who originally developed USD, and when was it released as open source?
 
 > USD를 처음 개발한 곳은 어디이며, 언제 오픈소스로 공개되었습니까?
 
-- **A.** NVIDIA, released as open source in 2019 / NVIDIA, 2019년에 오픈소스로 공개
+- **A.** NVIDIA, launched alongside Omniverse in 2019 / NVIDIA, 2019년 Omniverse와 함께 출시
   - [오답 · 함정: Omniverse 회사가 만들었다] NVIDIA는 USD를 적극 활용하고 AOUSD 창립 멤버이지만 USD를 처음 만든 곳은 아닙니다.
 - **B.** Pixar, released as open source in 2016 / Pixar, 2016년에 오픈소스로 공개 ✅
   - [정답] USD는 Pixar가 영화 제작 파이프라인을 위해 개발했고 2016년에 오픈소스로 공개했습니다.
@@ -11508,7 +11508,7 @@ You received robot.usdc and want a human-readable text copy to review. Which com
   - [정답] 포맷 간 변환은 usdcat으로 합니다. 출력 파일을 .usda로 지정하면 텍스트로 저장됩니다.
 - **B.** usdchecker robot.usdc --text robot.usda
   - [오답 · 함정: 검사 도구가 변환] usdchecker는 규칙 위반을 찾는 검사 도구입니다. 포맷을 변환하지 않습니다.
-- **C.** usdzip robot.usdc -o robot.usda
+- **C.** usdzip robot_review.usdz robot.usdc
   - [오답 · 함정: 묶기 = 변환] usdzip은 USDZ 패키지를 만드는 도구입니다. 텍스트로 바꾸지 않습니다.
 - **D.** usdview robot.usdc --save robot.usda
   - [오답 · 함정: 뷰어가 변환] usdview는 장면을 보는 뷰어입니다. 포맷 변환은 usdcat이 맡습니다.
@@ -11652,7 +11652,7 @@ A stage uses the default timeCodesPerSecond. Which moment does time code 48 corr
 
 > 스테이지가 기본 timeCodesPerSecond를 씁니다. 타임코드 48은 어느 시점에 해당합니까?
 
-- **A.** 1.6 seconds, because the default rate is 30 per second / 1.6초. 기본값이 초당 30이기 때문
+- **A.** 1.6 seconds, matching a 30 fps video default / 1.6초. 영상 기본값 30fps를 따르기 때문
   - [오답 · 함정: 기본 30fps] timeCodesPerSecond의 기본값은 24입니다.
 - **B.** 48 seconds, because time codes are always measured in seconds / 48초. 타임코드는 항상 초 단위이기 때문
   - [오답 · 함정: 타임코드 = 초] 타임코드에는 단위가 없습니다. 초로 바꾸려면 timeCodesPerSecond로 나눕니다.
@@ -11840,8 +11840,8 @@ Within a single layer stack, which layer holds the strongest opinions?
   - [오답 · 함정: 시작점 = 가장 강함] 루트 레이어는 강하지만, 그보다 세션 레이어가 더 강합니다.
 - **C.** The first entry in subLayers / subLayers 목록의 첫 번째 항목
   - [오답 · 함정: 첫 서브레이어가 최강] 서브레이어 중에서는 첫 번째가 가장 강하지만, 루트와 세션 레이어보다는 약합니다.
-- **D.** The last entry in subLayers / subLayers 목록의 마지막 항목
-  - [오답 · 함정: 나중 = 강함] 서브레이어 목록에서는 뒤에 있을수록 약합니다. 마지막 항목은 레이어 스택에서 가장 약한 자리입니다.
+- **D.** Whichever sublayer was saved most recently / 가장 최근에 저장된 서브레이어
+  - [오답 · 함정: 최근 저장 = 강함] 강도는 저장 시각과 무관하고 레이어 스택에서의 위치가 정합니다. 그 위치들 중 가장 강한 것은 세션 레이어입니다.
 
 <details><summary>종합 해설</summary>
 
