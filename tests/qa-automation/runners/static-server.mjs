@@ -5,7 +5,7 @@ import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = path.resolve(__dirname, '../../..');
+const REPO_ROOT = process.env.QA_TARGET_ROOT ? path.resolve(process.env.QA_TARGET_ROOT) : path.resolve(__dirname, '../../..');
 const PORT = Number(process.env.QA_PORT || 4173);
 
 const MIME = {

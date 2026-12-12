@@ -1,0 +1,300 @@
+{
+  "generatedAt": "2026-12-12T00:04:03.334Z",
+  "base": {
+    "ref": "origin/main",
+    "sha": "969239f",
+    "release": {
+      "build": "beta-2026.12.12.2",
+      "version": "beta-v0.9.13-2026.12.12"
+    },
+    "corePassed": 28,
+    "coreTotal": 43,
+    "ciPassed": 5,
+    "ciTotal": 5,
+    "perf": {
+      "targetUrl": "http://127.0.0.1:55787/",
+      "measuredAt": "2026-12-12T00:03:00.636Z",
+      "lighthouseCI": {
+        "mobile": {
+          "preset": "mobile",
+          "assertPassed": true,
+          "assertSummary": [],
+          "scores": {
+            "performance": 98,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "fcp": "0.9 s",
+            "lcp": "2.3 s",
+            "tbt": "0 ms",
+            "cls": "0.046",
+            "speedIndex": "0.9 s",
+            "totalBytes": "Total size was 217 KiB"
+          }
+        },
+        "desktop": {
+          "preset": "desktop",
+          "assertPassed": false,
+          "assertSummary": [
+            "expected: >=0.9",
+            "expected: <=0.1",
+            "Assertion failed. Exiting with status code 1."
+          ],
+          "scores": {
+            "performance": 77,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "fcp": "0.3 s",
+            "lcp": "0.5 s",
+            "tbt": "0 ms",
+            "cls": "0.73",
+            "speedIndex": "0.3 s",
+            "totalBytes": "Total size was 217 KiB"
+          }
+        }
+      },
+      "runtime": {
+        "initialLoad": {
+          "dclMs": 32,
+          "loadMs": 39,
+          "fcpMs": 32
+        },
+        "transitionsMs": {
+          "home_to_road": 84,
+          "road_to_lesson": 264,
+          "lesson_to_bank": 64,
+          "bank_to_wrong": 40,
+          "wrong_to_report": 32,
+          "report_to_settings": 41
+        },
+        "networkAudit": {
+          "totalRequests": 31,
+          "failedRequests": [],
+          "duplicateRequests": []
+        },
+        "slow3gReloadMs": 52,
+        "offlineReloadMs": 34,
+        "offlineContent": {
+          "lessons": 30,
+          "bank": 200
+        }
+      }
+    }
+  },
+  "head": {
+    "ref": "origin/feature/gpt-product-stability-20261212",
+    "sha": "c454556",
+    "release": {
+      "build": "beta-2026.12.12.2",
+      "version": "beta-v0.9.13-2026.12.12"
+    },
+    "corePassed": 30,
+    "coreTotal": 43,
+    "ciPassed": 7,
+    "ciTotal": 7,
+    "extendedPassed": 10,
+    "extendedTotal": 12,
+    "perf": {
+      "targetUrl": "http://127.0.0.1:56028/",
+      "measuredAt": "2026-12-12T00:03:55.962Z",
+      "lighthouseCI": {
+        "mobile": {
+          "preset": "mobile",
+          "assertPassed": true,
+          "assertSummary": [],
+          "scores": {
+            "performance": 98,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "fcp": "1.0 s",
+            "lcp": "2.3 s",
+            "tbt": "0 ms",
+            "cls": "0.046",
+            "speedIndex": "1.0 s",
+            "totalBytes": "Total size was 217 KiB"
+          }
+        },
+        "desktop": {
+          "preset": "desktop",
+          "assertPassed": true,
+          "assertSummary": [],
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "fcp": "0.2 s",
+            "lcp": "0.5 s",
+            "tbt": "0 ms",
+            "cls": "0.024",
+            "speedIndex": "0.2 s",
+            "totalBytes": "Total size was 217 KiB"
+          }
+        }
+      },
+      "runtime": {
+        "initialLoad": {
+          "dclMs": 32,
+          "loadMs": 39,
+          "fcpMs": 32
+        },
+        "transitionsMs": {
+          "home_to_road": 75,
+          "road_to_lesson": 282,
+          "lesson_to_bank": 60,
+          "bank_to_wrong": 42,
+          "wrong_to_report": 34,
+          "report_to_settings": 40
+        },
+        "networkAudit": {
+          "totalRequests": 31,
+          "failedRequests": [],
+          "duplicateRequests": []
+        },
+        "slow3gReloadMs": 49,
+        "offlineReloadMs": 25,
+        "offlineContent": {
+          "lessons": 30,
+          "bank": 200
+        }
+      }
+    }
+  },
+  "diff": {
+    "fixedCount": 2,
+    "fixedKeys": [
+      "E2E-07::desktop-chromium",
+      "LHCI-DESKTOP::lighthouse-desktop"
+    ],
+    "regressionCount": 0,
+    "regressionKeys": [],
+    "persistentFailCount": 13,
+    "persistentFailKeys": [
+      "E2E-05::desktop-chromium",
+      "MOB-03::desktop-chromium",
+      "MOB-03::desktop-webkit",
+      "MOB-03::desktop-firefox",
+      "MOB-03::mobile-android-chromium",
+      "MOB-03::mobile-ios-webkit",
+      "MOB-03::mobile-firefox",
+      "MOB-04::desktop-chromium",
+      "MOB-04::desktop-webkit",
+      "MOB-04::desktop-firefox",
+      "MOB-04::mobile-android-chromium",
+      "MOB-04::mobile-ios-webkit",
+      "MOB-04::mobile-firefox"
+    ]
+  },
+  "extendedResults": [
+    {
+      "id": "END-01",
+      "severity": "High",
+      "title": "[END-01][High] 120회 연속 화면 전환 및 JS 힙 메모리 안정성",
+      "status": "passed",
+      "error": "",
+      "screenshots": []
+    },
+    {
+      "id": "END-02",
+      "severity": "High",
+      "title": "[END-02][High] 반복 학습 및 모의고사 5연속 세션 무결성·타이머 정리",
+      "status": "passed",
+      "error": "",
+      "screenshots": []
+    },
+    {
+      "id": "END-03",
+      "severity": "Medium",
+      "title": "[END-03][Medium] 대량 학습 기록·단어장·하이라이트(700+ 레코드) 렌더링 성능",
+      "status": "passed",
+      "error": "",
+      "screenshots": []
+    },
+    {
+      "id": "END-04",
+      "severity": "High",
+      "title": "[END-04][High] 저장 데이터 손상(Corrupt JSON / 스키마 오염) 복구 및 백업 복원",
+      "status": "passed",
+      "error": "",
+      "screenshots": []
+    },
+    {
+      "id": "UPD-01",
+      "severity": "High",
+      "title": "[UPD-01][High] 구버전(v0.9.10) 레거시 학습 기록 → 최신 버전 마이그레이션 100% 보존",
+      "status": "passed",
+      "error": "",
+      "screenshots": []
+    },
+    {
+      "id": "UPD-02",
+      "severity": "High",
+      "title": "[UPD-02][High] 신버전 배포 감지(#pwaUpdate 배너 노출) 및 구버전 SW 캐시 공존 정리",
+      "status": "passed",
+      "error": "",
+      "screenshots": []
+    },
+    {
+      "id": "UPD-03",
+      "severity": "High",
+      "title": "[UPD-03][High] 업데이트 확인 도중 네트워크 단절 시 앱 안정성 및 재연결 복구",
+      "status": "passed",
+      "error": "",
+      "screenshots": []
+    },
+    {
+      "id": "UPD-04",
+      "severity": "High",
+      "title": "[UPD-04][High] 업데이트 대기 중 모의고사 강제 새로고침 차단 및 세션 복원",
+      "status": "passed",
+      "error": "",
+      "screenshots": []
+    },
+    {
+      "id": "A11Y-W01",
+      "severity": "High",
+      "title": "[A11Y-W01][High] 키보드 탐색(Tab 순회·포커스 가시성·Enter 활성화·포커스 트랩 없음)",
+      "status": "passed",
+      "error": "",
+      "screenshots": []
+    },
+    {
+      "id": "A11Y-W02",
+      "severity": "Medium",
+      "title": "[A11Y-W02][Medium] 스크린 리더 호환성(랜드마크·aria-live·role=switch·WCAG 2.5.3)",
+      "status": "failed",
+      "error": "Error: WCAG 2.5.3 label-content-name-mismatch: [{\"visible\":\"S급로봇연구소 아카데미SSS ROBOTICS ACA\",\"ariaLabel\":\"아카데미 홈\"},{\"visible\":\"시험까지 D-242027-01-05\",\"ariaLabel\":\"시험 예정일 확인 및 변경\"},{\"visible\":\"평균 정답률 —누적 제출 기준\",\"ariaLabel\":\"누적 제출 문항 정답률 및 학습 분석\"},{\"visible\":\"남은 레슨 30읽기 미완료\",\"ariaLabel\":\"미완료 레슨 목록\"}]",
+      "screenshots": [
+        "qa/continuous-evidence/head-a11y-w02-desktop-chromium-1.png"
+      ]
+    },
+    {
+      "id": "A11Y-W03",
+      "severity": "High",
+      "title": "[A11Y-W03][High] WCAG 2.2 AA 색상 대비 실측 (다크·라이트 모드 ≥ 4.5:1 일반 / 3.0:1 대형)",
+      "status": "passed",
+      "error": "",
+      "screenshots": []
+    },
+    {
+      "id": "A11Y-W04",
+      "severity": "Medium",
+      "title": "[A11Y-W04][Medium] 글자 확대(large + 200% 텍스트 확대) 레이아웃 유지 및 모바일 터치 영역(WCAG 2.5.8)",
+      "status": "failed",
+      "error": "Error: 모바일 권장 44px 터치 영역 미달: [{\"tag\":\"SUMMARY\",\"text\":\"학습 관리\",\"h\":25},{\"tag\":\"A\",\"text\":\"공식 학습 가이드\",\"h\":37}]",
+      "screenshots": [
+        "qa/continuous-evidence/head-a11y-w04-desktop-chromium-1.png"
+      ]
+    }
+  ]
+}

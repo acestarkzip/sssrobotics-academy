@@ -9,8 +9,12 @@
     "test:mobile": "playwright test specs/02-mobile-compatibility.spec.mjs",
     "test:faults": "playwright test specs/03-fault-resilience.spec.mjs --project=desktop-chromium",
     "test:security": "playwright test specs/04-security-privacy.spec.mjs --project=desktop-chromium",
+    "test:endurance": "playwright test specs/05-endurance-stability.spec.mjs --project=desktop-chromium",
+    "test:update": "playwright test specs/06-version-update.spec.mjs --project=desktop-chromium",
+    "test:wcag": "playwright test specs/07-accessibility-wcag22.spec.mjs --project=desktop-chromium",
     "test:perf": "node runners/run-performance-lhci.mjs",
-    "test:all": "node runners/run-all-qa.mjs"
+    "test:all": "node runners/run-all-qa.mjs",
+    "test:compare": "node runners/run-ref-comparison.mjs"
   },
   "devDependencies": {
     "@lhci/cli": "^0.15.1",

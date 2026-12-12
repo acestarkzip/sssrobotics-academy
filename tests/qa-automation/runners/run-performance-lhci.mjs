@@ -158,7 +158,8 @@ export async function runPerformanceSuite() {
   let server = null;
   let targetUrl = externalUrl;
   if (!targetUrl) {
-    server = createStaticServer();
+    const targetRoot = process.env.QA_TARGET_ROOT ? path.resolve(process.env.QA_TARGET_ROOT) : undefined;
+    server = createStaticServer(targetRoot);
     await new Promise(r => server.listen(0, '127.0.0.1', r));
     targetUrl = `http://127.0.0.1:${server.address().port}/`;
   }
