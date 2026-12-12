@@ -26,3 +26,17 @@ assert.ok(plan.includes('resourceMarkup(md,true,1)'));
 assert.ok(!plan.includes('resourceMarkup(md,true,i)'));
 assert.ok(resource.includes('resourceMarkup(md,true,i)'));
 console.log('PASS: resource entry-point document IDs');
+
+const lessonData=JSON.parse(readFileSync('content/associate-v2/lessons.json','utf8')).lessons;
+ctx.library=lessonData;
+const compact=ctx.resourceMarkup(readFileSync('resources/openusd/01-exam-cram-summary.md','utf8'),true,0);
+assert.equal((compact.match(/class="resource-row-card resource-objective"/g)||[]).length,30);
+assert.equal((compact.match(/data-question-id="Q-D[1-4]-\d{3}"/g)||[]).length,60);
+assert.match(compact,/resource-lesson-field/);assert.match(compact,/resource-question-field/);
+assert.match(compact,/aria-label="[^"]+ 관련 레슨 보기"/);
+assert.ok(!resource.includes('class="card resource-reader'));
+assert.ok(!plan.includes('class="card plan-guide"'));
+assert.match(html,/\.resource-reader \.resource-chapter,\.resource-reader \.resource-subchapter\{border:0;border-radius:0;padding:0/);
+assert.match(html,/\.resource-reader \.resource-row-card\{border:0;border-bottom:1px solid/);
+assert.match(html,/\.resource-reader \.resource-question-field>div\{display:flex;flex-wrap:wrap/);
+console.log('PASS: flat document reader, all 30 objective rows and 60 question links preserved, compact responsive actions');
