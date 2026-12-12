@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const html=readFileSync('index.html','utf8');
+const state={resourceChecks:['0:Stage']};
+const ctx=vm.createContext({state,esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),resourceDocs:[],save:()=>true,app:{querySelectorAll:()=>[]},notifyAcademy:()=>{}});
+vm.runInContext(html.slice(html.indexOf('function cleanResourceChecks('),html.indexOf('function cleanStudyExtras(')),ctx);
+vm.runInContext(html.slice(html.indexOf('function resourceCheckKey('),html.indexOf("let planMarkdown=")),ctx);
+let output=ctx.resourceMarkup('- [ ] Stage\n- [ ] Layer\n- ordinary',true,0);
+assert.equal((output.match(/type="checkbox"/g)||[]).length,2);
+assert.match(output,/data-check-key="0:Stage"[^>]* checked/);
+assert.match(output,/<li>ordinary<\/li>/);
+ctx.toggleResourceCheck({dataset:{checkKey:'0:Layer'},checked:true});
+assert.ok(state.resourceChecks.includes('0:Layer'));
+ctx.toggleResourceCheck({dataset:{checkKey:'0:Stage'},checked:false});
+assert.ok(!state.resourceChecks.includes('0:Stage'));
+ctx.save=()=>false;
+let input={dataset:{checkKey:'0:Stage'},checked:true};ctx.toggleResourceCheck(input);
+assert.equal(input.checked,false);
+assert.ok(!state.resourceChecks.includes('0:Stage'));
+console.log('PASS: resource checklist rendering, persistence and rollback');
+
+const plan=html.slice(html.indexOf('function studyPlanCards('),html.indexOf('function showStudyPlan('));
+const resource=html.slice(html.indexOf('async function openResource(i,'),html.indexOf('async function openResource(i,')+5000);
+assert.ok(plan.includes('resourceMarkup(md,true,1)'));
+assert.ok(!plan.includes('resourceMarkup(md,true,i)'));
+assert.ok(resource.includes('resourceMarkup(md,true,i)'));
+console.log('PASS: resource entry-point document IDs');

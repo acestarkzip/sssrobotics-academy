@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const html=readFileSync('index.html','utf8');
+const start=html.indexOf('function questionCodeBlock(');
+const end=html.indexOf('function bankScreen()',start);
+assert.ok(start>=0&&end>start);
+const ctx=vm.createContext({esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')});
+vm.runInContext(html.slice(start,end),ctx);
+assert.equal(ctx.questionCodeBlock({}),'');
+assert.equal(ctx.questionCodeBlock(null),'');
+const result=ctx.questionCodeBlock({code:{language:'Python',source:'a < b\n<script>alert(1)</script>'}});
+assert.ok(result.includes('a &lt; b\n&lt;script&gt;'));
+assert.ok(!result.includes('<script>'));
+assert.equal((html.match(/\+questionCodeBlock\(q\)\+/g)||[]).length,5);
+console.log('PASS: question code rendering, escaping and five screen integrations');

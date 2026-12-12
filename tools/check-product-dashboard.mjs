@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const html=readFileSync('index.html','utf8');
+const ctx=vm.createContext({});
+vm.runInContext(html.slice(html.indexOf('function productDailyAccuracy('),html.indexOf('function productAccuracyChart(')),ctx);
+const rows=ctx.productDailyAccuracy([{date:'2026-12-12',total:10,correct:8},{date:'2026-12-12',total:30,correct:12},{date:'2026-12-12',total:1,correct:2}],'2026-12-12');
+assert.equal(rows.length,7);
+assert.equal(rows[6].pct,50);
+assert.equal(rows[6].total,40);
+assert.equal(rows[0].pct,null);
+assert.equal(ctx.productDailyAccuracy([],'invalid').length,0);
+assert.ok(html.includes('recentAccuracy(h)+productAccuracyChart(h)'));
+assert.ok(html.includes('savedBankCard()+productHomeActivity()'));
+assert.ok(html.includes('+productWorkspaceTiles()+'));
+console.log('PASS: actual-record weighted accuracy and product integrations');
+
+vm.runInContext(html.slice(html.indexOf('function productPeriodStats('),html.indexOf('function productPeriodPanel(')),ctx);
+const history=[{date:'2026-12-12',total:10,correct:8},{date:'2026-12-06',total:30,correct:12},{date:'2026-12-05',total:20,correct:20},{date:'2026-12-13',total:10,correct:10},{date:'2026-12-12',total:1,correct:2}];
+assert.equal(ctx.productPeriodStats(history,'2026-12-12',7).total,40);
+assert.equal(ctx.productPeriodStats(history,'2026-12-12',7).correct,20);
+assert.equal(ctx.productPeriodStats(history,'2026-12-12',30).total,60);
+assert.equal(ctx.productPeriodStats([],'2026-12-12',30).sessions,0);
+assert.ok(html.includes('+productPeriodPanel()+'));
+assert.ok(html.includes('+productNextStudy()'));
+console.log('PASS: period analytics and recommendation integration');
+
+vm.runInContext(html.slice(html.indexOf('function productReadiness('),html.indexOf('function productReadinessPanel(')),ctx);
+const readiness=ctx.productReadiness([{scores:{a:{correct:2,total:5},b:{correct:8,total:10},c:{correct:4,total:2}}}],{a:'A',b:'B',c:'C'});
+assert.equal(readiness.covered,2);
+assert.equal(readiness.weak.d,'a');
+assert.equal(readiness.rows[2].pct,null);
+assert.equal(ctx.productReadiness([],{a:'A'}).weak,null);
+assert.ok(html.includes('+productReadinessPanel()+'));
+
+vm.runInContext(html.slice(html.indexOf('function productSearchMatches('),html.indexOf('function productSearchRender(')),ctx);
+assert.equal(ctx.productSearchMatches('stage 레이어',['Stage','레이어 구성']),true);
+assert.equal(ctx.productSearchMatches('ＳＴＡＧＥ',['Stage']),true);
+assert.equal(ctx.productSearchMatches('stage missing',['Stage']),false);
+assert.ok(html.includes('onclick="productSearchPage()"'));
+
+vm.runInContext(html.slice(html.indexOf('function productReviewPriority('),html.indexOf('function productNextStudy(')),ctx);
+assert.equal(ctx.productReviewPriority({bankWrong:['Q1']},{a:'A'}).kind,'wrong');
+assert.equal(ctx.productReviewPriority({bankHistory:[{scores:{a:{correct:2,total:5}}}]},{a:'A'}).domain,'a');
+assert.equal(ctx.productReviewPriority({}, {a:'A'}).kind,'lesson');
+
+vm.runInContext(html.slice(html.indexOf('function productExamQuick('),html.indexOf('function bankScreen(')),ctx);
+assert.ok(ctx.productExamQuick({qs:[1,2],answers:{0:'a'},flags:[1]}).includes('미응답 1개 이동'));
+assert.ok(ctx.productExamQuick({qs:[1],answers:{0:'a'},flags:[]}).includes('disabled'));
+assert.ok(html.includes("m.timed?productExamQuick(m)"));
+assert.ok(html.includes('02 · 첫 레슨 학습'));
+
+vm.runInContext(html.slice(html.indexOf('const academyCourses='),html.indexOf('function productCoursePanel(')),ctx);
+assert.equal(ctx.academyCourse().lessons,'content/associate-v2/lessons.json');
+assert.equal(ctx.academyCourse('unknown'),null);
+assert.equal(ctx.academyCourse('__proto__'),null);
+assert.ok(html.includes('readQuestionPack(academyCourse().questions,200)'));
+assert.ok(html.includes('+productCoursePanel()'));
+
+vm.runInContext(html.slice(html.indexOf('function productResultSummary('),html.indexOf('function renderBankResult(')),ctx);
+const polishQ={answer:'A',options:[{id:'A'},{id:'B'}]};
+const polish=ctx.productResultSummary({qs:[polishQ,polishQ,polishQ],answers:{0:'A',1:'B'}});
+assert.equal(polish.attemptAccuracy,50);
+assert.equal(polish.unanswered,1);
+assert.equal(polish.wrong,1);
+assert.equal(ctx.productResultSummary({qs:[polishQ],answers:{}}).attemptAccuracy,null);
+assert.ok(html.includes("productSearchPage(){routeSub('search')"));
+assert.ok(html.includes("case 'search':await productSearchPage()"));
+
+vm.runInContext(html.slice(html.indexOf('function productGuideItems('),html.indexOf('function productGuidePage(')),ctx);
+assert.equal(ctx.productGuideItems().length,7);
+assert.ok(ctx.productGuideItems().every(x=>x[3].length===3));
+assert.ok(html.includes("case 'guide':productGuidePage()"));
+assert.ok(html.includes('onclick="productGuidePage()"'));
