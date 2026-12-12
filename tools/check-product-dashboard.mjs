@@ -32,3 +32,9 @@ assert.equal(readiness.weak.d,'a');
 assert.equal(readiness.rows[2].pct,null);
 assert.equal(ctx.productReadiness([],{a:'A'}).weak,null);
 assert.ok(html.includes('+productReadinessPanel()+'));
+
+vm.runInContext(html.slice(html.indexOf('function productSearchMatches('),html.indexOf('function productSearchRender(')),ctx);
+assert.equal(ctx.productSearchMatches('stage 레이어',['Stage','레이어 구성']),true);
+assert.equal(ctx.productSearchMatches('ＳＴＡＧＥ',['Stage']),true);
+assert.equal(ctx.productSearchMatches('stage missing',['Stage']),false);
+assert.ok(html.includes('onclick="productSearchPage()"'));
