@@ -11,7 +11,7 @@ assert.equal(rows[6].total,40);
 assert.equal(rows[0].pct,null);
 assert.equal(ctx.productDailyAccuracy([],'invalid').length,0);
 assert.ok(html.includes('examFocusReadiness()+productAccuracyChart(h)'));
-assert.ok(html.includes('savedBankCard()+examFocusHome()'));
+assert.ok(html.includes(`'<div class="focus-home">'+examFocusHome()+homeSavedPractice()`));
 assert.ok(html.includes('+productWorkspaceTiles()+'));
 console.log('PASS: actual-record weighted accuracy and product integrations');
 
@@ -31,7 +31,7 @@ assert.equal(readiness.covered,2);
 assert.equal(readiness.weak.d,'a');
 assert.equal(readiness.rows[2].pct,null);
 assert.equal(ctx.productReadiness([],{a:'A'}).weak,null);
-assert.ok(html.includes('+examFocusReadiness()+'));
+assert.ok(html.includes('+examFocusReadiness(true)+'));
 
 vm.runInContext(html.slice(html.indexOf('function productSearchMatches('),html.indexOf('function productSearchRender(')),ctx);
 assert.equal(ctx.productSearchMatches('stage 레이어',['Stage','레이어 구성']),true);
@@ -55,7 +55,7 @@ assert.equal(ctx.academyCourse().lessons,'content/associate-v2/lessons.json');
 assert.equal(ctx.academyCourse('unknown'),null);
 assert.equal(ctx.academyCourse('__proto__'),null);
 assert.ok(html.includes('readQuestionPack(academyCourse().questions,200)'));
-assert.ok(html.includes('+examFocusHome()+'));
+assert.ok(html.includes('+examFocusHome()+homeSavedPractice()'));
 
 vm.runInContext(html.slice(html.indexOf('function productResultSummary('),html.indexOf('function renderBankResult(')),ctx);
 const polishQ={answer:'A',options:[{id:'A'},{id:'B'}]};
@@ -89,3 +89,14 @@ const empty=ctx.examFocusStats({},ls,date);assert.equal(empty.weighted,null);ass
 const scores=Object.fromEntries(ls.map(l=>[l.domainId,{correct:8,total:10}]));const x=ctx.examFocusStats({libraryDone:['D1'],bankHistory:[{date,total:40,correct:32,scores},{date:'2026-12-01',total:40,correct:40,scores}]},ls,date);assert.equal(x.weighted,80);assert.equal(x.total,40);assert.equal(x.done,1);
 const practice=Array.from({length:20},(_,i)=>({id:'Q'+i,domainId:i<10?'D1':'D2'}));const queue=ctx.examFocusQueue(practice,practice,['Q0','Q1','Q2','Q3','Q4','Q5','Q6'],empty.ranked);assert.equal(queue.length,10);assert.equal(new Set(queue.map(q=>q.id)).size,10);assert.equal(queue.filter(q=>['Q0','Q1','Q2','Q3','Q4','Q5','Q6'].includes(q.id)).length,6);
 console.log('PASS: readiness evidence thresholds, recent weighted accuracy, unique mixed review');
+
+const homeHtml=html.slice(html.indexOf('async function academyHome()'),html.indexOf('function skipSetup()'));
+assert(homeHtml.includes("'<div class=\"focus-home\">'+examFocusHome()+homeSavedPractice()"));
+const heroSource=html.slice(html.indexOf('function examFocusHome()'),html.indexOf('function homeSavedPractice()'));
+const sampleLessons=[{id:'L-D1-01',titleKo:'기초'},{id:'L-D2-05',titleKo:'비파괴 협업'}];
+const makeHero=(saved,done=[])=>new Function('examFocusModel','rawDaysLeft','library','state','latestReaderPosition','DEFAULT_EXAM_DATE','readerLabels','esc',heroSource+';return examFocusHome()')(()=>({done:done.length,lessonTotal:2,total:0}),()=>24,sampleLessons,{libraryDone:done},()=>saved,'2027-01-05',{english:'영어 개념'},String);
+const resumed=makeHero({index:1,position:{section:'english'}});
+assert(resumed.includes("resumeReading(1,'english')"));assert(resumed.includes('비파괴 협업'));assert(!resumed.includes('libraryLesson(0)'));assert.equal((resumed.match(/class="primary wide"/g)||[]).length,1);
+assert(makeHero(null).includes('libraryLesson(0)'));assert(makeHero(null,['L-D1-01','L-D2-05']).includes('bankMenu()'));
+assert(html.includes('.focus-home .focus-panel>.sectionhead{margin:0 0 14px'));
+console.log('PASS: exam summary first, unique resume action, home spacing');
