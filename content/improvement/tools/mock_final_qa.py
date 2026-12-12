@@ -84,7 +84,7 @@ if BANNED.search(note_blob): errors.append('mock-sets.json: official/leak wordin
 
 # write report
 o = ['# 모의고사 최종 품질 검사 (TASK 06)\n',
-     '자동 생성: `python3 content/improvement/tools/mock_final_qa.py .` (2026-12-11). 아카데미 자체 제작 예상 문제 275개(5회 × 55)를 검사했습니다. 공식 시험 문항이나 유출 문항이 아니며, 문항 텍스트에 그렇게 표현한 곳이 없는지도 자동으로 확인합니다.\n',
+     '자동 생성: `python3 content/improvement/tools/mock_final_qa.py .` (2026-12-11). 아카데미 자체 제작 예상 문제 %d개(%d회 × 55)를 검사했습니다. 공식 시험 문항이나 유출 문항이 아니며, 문항 텍스트에 그렇게 표현한 곳이 없는지도 자동으로 확인합니다.\n' % (len(all_q), len(SETS)),
      f"**결과: {'통과' if not errors else '실패 %d건' % len(errors)}**\n",
      '## 1. 영역별 비중\n', '| 회차 | D1 | D2 | D3 | D4 | 학습 목표 수 |', '|---|---|---|---|---|---|']
 for r in rows:
@@ -108,9 +108,9 @@ o += ['\n- "뚜렷이 가장 긴" = 정답이 가장 긴 오답보다 10% 넘게
       f'- 코드 출력, 파일 확장자, 에셋 경로처럼 **일부러 한 글자만 다르게 만든** 선택지가 있는 문항 {len(minimal_pairs)}개({", ".join(sorted(minimal_pairs))}). 정확한 실행 결과를 구별하는지 묻는 설계라 유지했습니다.',
       '- 읽을 단어 수는 질문과 선택지 영어 단어 합계입니다. 60분 시험에서 문항당 약 1분입니다.\n',
       '## 5. 학습 목표 적합성\n',
-      '- 275문항 모두 레슨 교육 근거가 "충분"입니다(`mock/coverage/MOCK_COVERAGE_REPORT.md`).',
+      f'- {len(all_q)}문항 모두 레슨 교육 근거가 "충분"입니다(`mock/coverage/MOCK_COVERAGE_REPORT.md`).',
       '- 코드 실행 결과가 정답인 문항은 usd-core로 실행해 확인했습니다(`tools/verify_mock_behaviors.py`).',
-      '- 연습 문제와의 최대 유사도 0.71, 회차 간 최대 유사도 0.70으로 기준(0.72 미만)을 지킵니다(`tools/check_mock.py`).\n',
+      '- 연습 문제·다른 회차 문항과의 유사도가 모두 기준(0.72 미만)을 지킵니다(`tools/check_mock.py`).\n',
       '## 6. 남은 한계\n',
       '- 난이도는 작성자 판단입니다. 교육생 정답률 데이터가 쌓이면 다시 조정해야 합니다.',
       '- 공식 시험의 문항 형식·난이도 분포는 공개되지 않아 비교하지 않았습니다.\n']

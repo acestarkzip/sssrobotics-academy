@@ -81,6 +81,43 @@ clash = {q['id'] for q in MQ} & {q['id'] for q in base_Q}
 if clash: fails.append(f'mock IDs collide with practice: {sorted(clash)[:5]}')
 info.append(f'mock: {len(MQ)} questions, passes the app bank check, no ID collision with practice')
 
+# practice-extra pack (4차): IDs continue the practice numbering, never reuse a practice or mock ID,
+# pass the same per-question bank check, and keep the app's ID pattern (Q-D[1-4]-ddd)
+import re
+XP = 'content/improvement/practice-extra/questions.extra.json'
+if os.path.exists(os.path.join(repo, XP)):
+    XQ = unwrap(disk(XP), 'questions')
+    app_load_bank(XQ, 'practice-extra')
+    xclash = {q['id'] for q in XQ} & ({q['id'] for q in base_Q} | {q['id'] for q in MQ})
+    if xclash: fails.append(f'practice-extra IDs collide with practice/mock: {sorted(xclash)[:5]}')
+    bad = [q['id'] for q in XQ if not re.fullmatch(r'Q-D[1-4]-\d{3}', q['id'])]
+    if bad: fails.append(f'practice-extra IDs outside the app pattern: {bad[:5]}')
+    info.append(f'practice-extra: {len(XQ)} questions, passes the app bank check, no ID collision, IDs match Q-D[1-4]-ddd')
+
+# M1/M2 are live on main (content/associate-v2/questions.mock.json, integrated by the Technical Lead from PR #15).
+# The app keys unsubmitted mock drafts by a hash of id, stem, stemKo, answer and options, so list the M1/M2
+# questions whose hashed fields differ from the live copy (fallback: the PR #15 branch).
+mock_base = sys.argv[sys.argv.index('--mock-base') + 1] if '--mock-base' in sys.argv else base_ref
+def live_mock(ref):
+    for path in ('content/associate-v2/questions.mock.json', 'content/improvement/mock/questions.mock.json'):
+        try:
+            return path, unwrap(json.loads(subprocess.check_output(['git', '-C', repo, 'show', f'{ref}:{path}'], stderr=subprocess.DEVNULL)), 'questions')
+        except subprocess.CalledProcessError:
+            continue
+    raise subprocess.CalledProcessError(1, 'git show')
+try:
+    try:
+        path, oldq = live_mock(mock_base)
+    except subprocess.CalledProcessError:
+        mock_base = 'origin/feature/associate-content-improvement'
+        path, oldq = live_mock(mock_base)
+    old = {q['id']: q for q in oldq}
+    key = lambda q: json.dumps([q['stem'], q['stemKo'], q['answer'], [(o['id'], o['text'], o['textKo'], o.get('correct')) for o in q['options']]], ensure_ascii=False)
+    diff = sorted(q['id'] for q in MQ if q['id'] in old and q['id'][:5] in ('QM-01', 'QM-02') and key(q) != key(old[q['id']]))
+    info.append(f'M1/M2 vs {mock_base}:{path}: {len(diff)} question(s) with changed draft-hash fields {diff} (unsubmitted drafts of these restart)')
+except subprocess.CalledProcessError:
+    info.append(f'M1/M2 draft-hash comparison skipped ({mock_base} not available)')
+
 # glossary: every 1.0.0 term keeps id, term, ko and displayKo
 G = {t['id']: t for t in disk('content/glossary.json')['terms']}
 for t in base_G:
@@ -91,7 +128,7 @@ info.append(f'glossary: {len(base_G)} existing terms unchanged in id/term/ko/dis
 
 # operational files must be untouched
 changed = subprocess.check_output(['git', '-C', repo, 'diff', '--name-only', f'{base_ref}...HEAD']).decode().split()
-ops = [f for f in changed if f in ('index.html', 'data.js', 'sw.js', 'manifest.json', 'pwa.js') or not (f.startswith('content/') or f.startswith('resources/'))]
+ops = [f for f in changed if f in ('index.html', 'data.js', 'sw.js', 'manifest.json', 'pwa.js', 'cloud-config.js', 'account-sync.js') or not (f.startswith('content/') or f.startswith('resources/'))]
 if ops: fails.append(f'files outside content/ and resources/ changed: {ops}')
 info.append(f'{len(changed)} files changed vs {base_ref}, all under content/ or resources/')
 
