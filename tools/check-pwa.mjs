@@ -19,3 +19,5 @@ const direct=context('Android','Linux',5);Object.assign(direct.nodes,{pwaTopInst
 const settingsInstalled=context('Android','Linux',5,true);settingsInstalled.nodes.settingsInstallCard={hidden:false};await settingsInstalled.api.init();assert.equal(settingsInstalled.api.isInstalled(),true);assert.equal(settingsInstalled.nodes.settingsInstallCard.hidden,true);
 const settingsBrowser=context('Android','Linux',5,false);settingsBrowser.nodes.settingsInstallCard={hidden:false};await settingsBrowser.api.init();assert.equal(settingsBrowser.api.isInstalled(),false);settingsBrowser.handlers.appinstalled();assert.equal(settingsBrowser.nodes.settingsInstallCard.hidden,true);
 console.log('PASS: installation prompt hidden in installed settings');
+
+version='rc-2026.12.12.3';await reopened.check();assert.equal(updateNodes.pwaReload.hidden,false);version='release-2026.12.14.1';await reopened.check();assert.equal(updateNodes.pwaReload.hidden,false);assert.match(updateNodes.pwaUpdateText.textContent,/release-2026/);console.log('PASS: RC and release build prefixes');
