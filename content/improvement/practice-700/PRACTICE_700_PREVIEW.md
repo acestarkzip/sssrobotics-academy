@@ -1,4 +1,4 @@
-# 연습 문제 확장분(700) 미리보기 (294문항)
+# 연습 문제 확장분(700) 미리보기 (370문항)
 
 > 자동 생성 문서입니다(`build_practice_700.py`). 직접 수정하지 마세요.
 
@@ -5527,7 +5527,7 @@ customData는 사용자 정의 키-값 기록입니다. 'approved: true'를 적�
 
 </details>
 
-## D2 (104문항)
+## D2 (180문항)
 
 ### Q-D2-079 · 2.1 · Beginner · 이해 · doc-verified
 
@@ -8605,6 +8605,2288 @@ A team packs a pump's name, kind, assetInfo, and mesh all inside one payload. In
 기억 팁: 상자 겉 이름표, 속은 무거운 짐.  
   
 다시 볼 곳: 레슨 「레퍼런스와 페이로드」 5단계 '설계 팁: 식별 정보는 바깥, 무거운 메시는 안'
+
+</details>
+
+### Q-D2-183 · 2.5 · Beginner · 이해 · doc-verified
+
+A new lighting artist asks how they should work so they never break the asset team's files. Which working style answers that?
+
+> 새 조명 아티스트가 에셋 팀 파일을 절대 망가뜨리지 않으려면 어떻게 일해야 하는지 묻습니다. 이에 답하는 작업 방식은 무엇입니까?
+
+- **A.** Never deleting any file from disk / 디스크에서 파일을 절대 지우지 않음
+  - [오답 · 함정: 삭제 금지] 파일 삭제 여부가 아니라 원본을 고치지 않는 작업 방식입니다.
+- **B.** Only your opinions, in your layer / 내 레이어에 내 오피니언만 작성 ✅
+  - [정답] 비파괴 협업은 남의 원본 파일을 직접 고치지 않고, 내 레이어에 내 오피니언만 작성하는 방식입니다.
+- **C.** Locking every file while editing / 편집 중 모든 파일을 잠금
+  - [오답 · 함정: 잠금] 잠금이 아니라 레이어를 나눠 쓰는 방식입니다. 정답의 근거: 내 레이어에 내 오피니언만 씁니다.
+- **D.** Saving every edit as a new copy / 편집마다 새 사본으로 저장
+  - [오답 · 함정: 사본] 사본을 만드는 방식이 아닙니다. 원본 위에 오피니언을 얹습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 내 레이어에 내 오피니언만 씁니다.  
+  
+왜 그런가요?  
+비파괴 협업이란 '남의 원본 파일을 직접 고치지 않고, 내 레이어에 내 오피니언만 작성하는 방식'입니다.  
+  
+기억 팁: 원문 대신 포스트잇.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 1단계 '비파괴 협업이란'
+
+</details>
+
+### Q-D2-184 · 2.5 · Beginner · 기억 · doc-verified
+
+What does the over specifier do?
+
+> over 지정자는 무엇을 합니까?
+
+- **A.** Replaces the whole source file / 원본 파일 전체를 대체한다
+  - [오답 · 함정: 전체 대체] over는 필요한 부분만 덧붙입니다. 정답의 근거: over = 오피니언만 덧붙이는 지정자입니다.
+- **B.** Deletes the prim from the source / 원본에서 프림을 지운다
+  - [오답 · 함정: 삭제] over는 아무것도 지우지 않습니다. 정답의 근거: over = 오피니언만 덧붙이는 지정자입니다.
+- **C.** Creates a class for inheritance / 인헤릿용 클래스를 만든다
+  - [오답 · 함정: class] 클래스는 class 지정자로 만듭니다. 정답의 근거: over = 오피니언만 덧붙이는 지정자입니다.
+- **D.** Adds opinions, defines no prim / 정의 없이 오피니언만 추가 ✅
+  - [정답] over는 프림을 새로 정의하지 않고 기존 프림에 오피니언만 덧붙이는 지정자입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. over = 오피니언만 덧붙이는 지정자입니다.  
+  
+왜 그런가요?  
+over는 프림을 새로 정의하지 않고 기존 프림에 오피니언만 덧붙이는 지정자입니다. 희소 오버라이드에 씁니다.  
+  
+기억 팁: over = 포스트잇.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 핵심 용어
+
+</details>
+
+### Q-D2-185 · 2.5 · Beginner · 이해 · doc-verified
+
+A layout artist must move Robot_01 in a shot. What is the non-destructive way to do it?
+
+> 레이아웃 아티스트가 샷에서 Robot_01을 옮겨야 합니다. 비파괴적인 방법은 무엇입니까?
+
+- **A.** Copy the asset and move the copy / 에셋을 복사해 사본을 옮긴다
+  - [오답 · 함정: 사본] 사본은 원본 업데이트를 받지 못합니다. 정답의 근거: 자기 레이어에 over로 필요한 부분만 씁니다.
+- **B.** Edit the robot asset file directly / 로봇 에셋 파일을 직접 고친다
+  - [오답 · 함정: 원본 수정] 원본 에셋 파일을 직접 수정하는 것은 흔한 실수입니다.
+- **C.** An over in layout.usda for position / 내 레이어에 위치만 over ✅
+  - [정답] 에셋 파일을 열어 수정하는 대신 layout.usda에 over로 필요한 부분만 작성합니다.
+- **D.** Flatten the shot, then edit / 샷을 평탄화한 뒤 고친다
+  - [오답 · 함정: 평탄화] 평탄화하면 레이어 구분이 사라져 협업 구조가 깨집니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 자기 레이어에 over로 필요한 부분만 씁니다.  
+  
+왜 그런가요?  
+레이아웃 팀이 로봇 위치를 바꿀 때 에셋 파일을 열어 수정하는 대신, layout.usda에 over "Robot_01" { 위치 } 처럼 '필요한 부분만' 작성합니다.  
+  
+기억 팁: 바꿀 부분에만 포스트잇.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 2단계 '희소(sparse) 오버라이드'
+
+</details>
+
+### Q-D2-186 · 2.5 · Beginner · 기억 · doc-verified
+
+Which call decides which layer receives the opinions a script writes?
+
+> 스크립트가 쓰는 오피니언이 어느 레이어에 기록될지 정하는 호출은 무엇입니까?
+
+- **A.** stage.SetEditTarget(layer) ✅
+  - [정답] stage.SetEditTarget(layer)로 내가 쓰는 오피니언이 어느 레이어에 기록될지 정합니다.
+- **B.** stage.SetDefaultPrim(prim)
+  - [오답 · 함정: defaultPrim] defaultPrim은 레퍼런스 대상 지정입니다. 기록 레이어와 관계없습니다.
+- **C.** layer.Save()
+  - [오답 · 함정: 저장] 저장은 기록 위치를 정하지 않습니다. 정답의 근거: 기록 레이어는 SetEditTarget으로 정합니다.
+- **D.** stage.Flatten()
+  - [오답 · 함정: 평탄화] 평탄화는 결과를 한 레이어로 굽습니다. 정답의 근거: 기록 레이어는 SetEditTarget으로 정합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 기록 레이어는 SetEditTarget으로 정합니다.  
+  
+왜 그런가요?  
+Python API에서는 stage.SetEditTarget(layer)로 내가 쓰는 오피니언이 어느 레이어에 기록될지 정합니다.  
+  
+기억 팁: edit target = 펜을 댈 종이.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 3단계 '편집 대상(Edit Target) 정하기'
+
+</details>
+
+### Q-D2-187 · 2.5 · Beginner · 이해 · doc-verified
+
+An asset update changes a robot's mesh, while the layout layer only overrides its position with an over. What does the shot show after the update?
+
+> 에셋 업데이트로 로봇 메시가 바뀌고, 레이아웃 레이어는 over로 위치만 덮어씁니다. 업데이트 후 샷에는 무엇이 보입니까?
+
+- **A.** Old mesh at the overridden position / 덮어쓴 위치에 옛 메시
+  - [오답 · 함정: 업데이트 차단] 희소 오버라이드는 바꾸지 않은 부분의 업데이트를 막지 않습니다.
+- **B.** New mesh at the overridden position / 덮어쓴 위치에 새 메시 ✅
+  - [정답] 희소 오버라이드는 원본이 업데이트되어도 바뀐 부분만 유지하므로, 새 메시와 레이아웃의 위치가 함께 보입니다.
+- **C.** New mesh at the original position / 원래 위치에 새 메시
+  - [오답 · 함정: 오버라이드 소실] 레이아웃의 위치 오버라이드는 그대로 유지됩니다.
+- **D.** An error until layout is redone / 레이아웃을 다시 할 때까지 오류
+  - [오답 · 함정: 오류] 희소 오버라이드는 원본 업데이트와 충돌하지 않습니다. 정답의 근거: 희소 오버라이드는 바꾼 부분만 유지합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 희소 오버라이드는 바꾼 부분만 유지합니다.  
+  
+왜 그런가요?  
+희소(sparse) 오버라이드는 원본이 업데이트되어도 바뀐 부분만 유지됩니다. 나머지는 원본의 새 내용을 따릅니다.  
+  
+기억 팁: 원문이 바뀌어도 포스트잇은 그 자리.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 2단계 '희소(sparse) 오버라이드'
+
+</details>
+
+### Q-D2-188 · 2.5 · Intermediate · 분석 · doc-verified
+
+Layout and lighting both authored different colors for the same prim. The stage shows lighting's color because its layer is stronger. Has the conflict been resolved?
+
+> 레이아웃과 조명이 같은 프림에 서로 다른 색을 작성했습니다. 조명 레이어가 더 강해서 스테이지에는 조명 쪽 색이 보입니다. 충돌이 해결된 것입니까?
+
+- **A.** No; teams must agree on intent / 아니다. 팀이 의도를 합의해야 한다 ✅
+  - [정답] 컴포지션은 강도 규칙에 따라 하나를 선택할 뿐 어느 쪽이 의도된 값인지 판단하지 않습니다.
+- **B.** Yes; strength picks the intended value / 그렇다. 강도가 의도된 값을 고른다
+  - [오답 · 함정: 강도 = 의도] 강도 규칙이 '올바른' 의도를 자동으로 결정한다는 것은 오해입니다.
+- **C.** Yes; both files are preserved / 그렇다. 두 파일이 모두 보존된다
+  - [오답 · 함정: 보존 = 해결] 두 파일을 보존했다고 충돌이 해결된 것은 아닙니다.
+- **D.** No; USD averages the two colors / 아니다. USD가 두 색을 평균 낸다
+  - [오답 · 함정: 평균] USD는 값을 평균 내지 않습니다. 정답의 근거: 강도는 선택일 뿐, 의도는 팀이 정합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 강도는 선택일 뿐, 의도는 팀이 정합니다.  
+  
+왜 그런가요?  
+두 팀이 같은 값을 서로 다르게 작성했을 때, 컴포지션은 강도 규칙에 따라 하나를 '선택'할 뿐 어느 쪽이 '의도된' 값인지 판단하지 않습니다. 소유권과 의도를 팀 간에 합의해야 합니다.  
+  
+기억 팁: 포스트잇 두 장, 결정은 사람이.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 4단계 '한계: 컴포지션은 의도를 모른다'
+
+</details>
+
+### Q-D2-189 · 2.5 · Intermediate · 분석 · doc-verified
+
+A script meant to write a fix into fix.usda left the edit target on a weaker layer. What symptom will the team most likely see?
+
+> fix.usda에 수정을 쓰려던 스크립트가 편집 대상을 더 약한 레이어에 둔 채 실행했습니다. 팀이 가장 보게 될 증상은 무엇입니까?
+
+- **A.** fix.usda is deleted / fix.usda가 삭제된다
+  - [오답 · 함정: 삭제] 편집 대상 지정은 파일을 지우지 않습니다. 정답의 근거: 약한 레이어에 쓰면 결과가 가려집니다.
+- **B.** The fix shows twice / 수정이 두 번 보인다
+  - [오답 · 함정: 중복] 한 오피니언이 두 번 보이지 않습니다. 정답의 근거: 약한 레이어에 쓰면 결과가 가려집니다.
+- **C.** The fix stays hidden / 수정이 스테이지에 안 보인다 ✅
+  - [정답] 편집 대상을 잘못 지정하면 약한 레이어에 써서 결과가 보이지 않는 문제가 생깁니다.
+- **D.** The stage will not open / 스테이지가 열리지 않는다
+  - [오답 · 함정: 열기 실패] 약한 레이어에 써도 스테이지는 정상적으로 열립니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 약한 레이어에 쓰면 결과가 가려집니다.  
+  
+왜 그런가요?  
+편집 대상을 잘못 지정하면 남의 레이어를 수정하거나, 약한 레이어에 써서 결과가 보이지 않는 문제가 생깁니다.  
+  
+기억 팁: 엉뚱한 종이에 쓴 메모.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 3단계 '편집 대상(Edit Target) 정하기'
+
+</details>
+
+### Q-D2-190 · 2.5 · Intermediate · 적용 · doc-verified
+
+A studio wants three teams to work on one shot without touching each other's files. What setup fits non-destructive collaboration?
+
+> 스튜디오가 세 팀이 서로의 파일을 건드리지 않고 한 샷을 작업하길 원합니다. 비파괴 협업에 맞는 구성은 무엇입니까?
+
+- **A.** Each team keeps a full copy / 팀마다 전체 사본을 가진다
+  - [오답 · 함정: 사본] 사본끼리는 서로의 변경을 받지 못합니다. 정답의 근거: 팀별 레이어 소유 + 합성입니다.
+- **B.** All teams edit one shared file / 모든 팀이 공유 파일 하나를 편집
+  - [오답 · 함정: 공유 파일] 한 파일을 함께 고치면 서로의 작업을 덮어쓰게 됩니다.
+- **C.** Teams email changes to one editor / 변경을 편집자 한 명에게 이메일
+  - [오답 · 함정: 수작업 병합] 사람이 손으로 합치는 방식은 비파괴 협업 구조가 아닙니다.
+- **D.** Team-owned layers, composed / 팀마다 레이어 소유, 샷이 합성 ✅
+  - [정답] 에셋·레이아웃·조명 팀이 각자 레이어를 소유하고, 최종 씬이 서브레이어/레퍼런스로 합성합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 팀별 레이어 소유 + 합성입니다.  
+  
+왜 그런가요?  
+로봇 에셋 팀은 robot_asset.usda를, 레이아웃 팀은 layout.usda를, 조명 팀은 lighting.usda를 소유합니다. 최종 씬은 이 레이어들을 서브레이어/레퍼런스로 합성합니다.  
+  
+기억 팁: 각자 필름, 마지막에 겹치기.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 1단계 '비파괴 협업이란'
+
+</details>
+
+### Q-D2-191 · 2.5 · Intermediate · 적용 · doc-verified
+
+A pipeline TD writes rules such as 'only lighting edits /World/Lights; only layout edits transforms'. What is this kind of rule called?
+
+> 파이프라인 TD가 '조명 팀만 /World/Lights를 편집, 레이아웃 팀만 변환을 편집' 같은 규칙을 씁니다. 이런 규칙을 무엇이라고 합니까?
+
+- **A.** Strength ordering / 강도 순서
+  - [오답 · 함정: 강도] 강도 순서는 충돌 시 이길 오피니언을 정하는 규칙입니다. 책임 범위가 아닙니다.
+- **B.** Ownership / 소유권 ✅
+  - [정답] Ownership은 어떤 팀이 어떤 레이어/경로를 책임지는지에 대한 규칙입니다.
+- **C.** Load policy / 로드 정책
+  - [오답 · 함정: 로드] 로드 정책은 페이로드 로드 여부입니다. 정답의 근거: 책임 범위 규칙 = 소유권입니다.
+- **D.** Flattening / 평탄화
+  - [오답 · 함정: 평탄화] 평탄화는 레이어를 하나로 굽는 작업입니다. 정답의 근거: 책임 범위 규칙 = 소유권입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 책임 범위 규칙 = 소유권입니다.  
+  
+왜 그런가요?  
+Ownership은 어떤 팀이 어떤 레이어/경로를 책임지는지에 대한 규칙입니다. 컴포지션은 의도를 모르므로 이런 합의가 필요합니다.  
+  
+기억 팁: 누가 어느 칸을 맡는가.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 4단계 '한계: 컴포지션은 의도를 모른다', 핵심 용어
+
+</details>
+
+### Q-D2-192 · 2.5 · Intermediate · 이해 · doc-verified
+
+Why is writing only the needed values (a sparse override) better than re-writing the whole prim in your layer?
+
+> 내 레이어에 프림 전체를 다시 쓰는 것보다 필요한 값만 쓰는 희소 오버라이드가 나은 이유는 무엇입니까?
+
+- **A.** Full rewrites cannot be saved / 전체를 다시 쓰면 저장할 수 없다
+  - [오답 · 함정: 저장 불가] 저장은 됩니다. 원본 업데이트를 가리는 것이 문제입니다.
+- **B.** Full rewrites load faster / 전체를 다시 쓰면 더 빨리 로드된다
+  - [오답 · 함정: 속도] 속도 문제가 아닙니다. 업데이트 추적이 핵심입니다. 정답의 근거: 희소 오버라이드는 원본 업데이트를 막지 않습니다.
+- **C.** Sparse overrides are stronger / 희소 오버라이드가 더 강하다
+  - [오답 · 함정: 강도] 강도는 위치와 아크로 정해지며 값 개수와 무관합니다. 정답의 근거: 희소 오버라이드는 원본 업데이트를 막지 않습니다.
+- **D.** Untouched values follow source / 손대지 않은 값은 원본을 계속 따른다 ✅
+  - [정답] 희소 오버라이드는 바꾼 부분만 유지하고 나머지는 원본 업데이트를 그대로 받습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 희소 오버라이드는 원본 업데이트를 막지 않습니다.  
+  
+왜 그런가요?  
+Sparse override는 필요한 값만 덮어쓰는 최소한의 오피니언입니다. 원본이 업데이트되어도 바뀐 부분만 유지됩니다.  
+  
+기억 팁: 포스트잇은 작을수록 좋다.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 2단계 '희소(sparse) 오버라이드', 핵심 용어
+
+</details>
+
+### Q-D2-193 · 2.5 · Advanced · 분석 · 심화 · code-verified
+
+An asset team updates a robot's height after the layout team overrode only its x position. What does this code print?
+
+> 레이아웃 팀이 로봇의 x 위치만 오버라이드한 뒤 에셋 팀이 로봇 높이를 업데이트합니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+asset = Sdf.Layer.CreateAnonymous()
+layout = Sdf.Layer.CreateAnonymous()
+shot = Usd.Stage.CreateInMemory()
+shot.GetRootLayer().subLayerPaths = [layout.identifier, asset.identifier]
+D = Sdf.ValueTypeNames.Double
+shot.SetEditTarget(Usd.EditTarget(asset))
+bot = shot.DefinePrim("/Robot_01")
+bot.CreateAttribute("posX", D).Set(0.0)
+bot.CreateAttribute("height", D).Set(1.2)
+shot.SetEditTarget(Usd.EditTarget(layout))
+shot.OverridePrim("/Robot_01").CreateAttribute("posX", D).Set(5.0)
+shot.SetEditTarget(Usd.EditTarget(asset))
+bot.GetAttribute("height").Set(1.8)
+print(bot.GetAttribute("posX").Get(), bot.GetAttribute("height").Get())
+```
+
+- **A.** 5.0 1.8 ✅
+  - [정답] 레이아웃의 x 오버라이드는 유지되고, 손대지 않은 높이는 에셋의 새 값 1.8을 따릅니다.
+- **B.** 5.0 1.2
+  - [오답 · 함정: 업데이트 차단] 희소 오버라이드는 바꾸지 않은 값의 업데이트를 막지 않습니다.
+- **C.** 0.0 1.8
+  - [오답 · 함정: 오버라이드 소실] 레이아웃의 x 오버라이드는 더 강한 레이어에 있어 유지됩니다.
+- **D.** 0.0 1.2
+  - [오답 · 함정: 둘 다 원본] x는 레이아웃 값, 높이는 업데이트된 원본 값입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 바꾼 값은 유지, 나머지는 원본을 따릅니다.  
+  
+왜 그런가요?  
+희소(sparse) 오버라이드는 원본이 업데이트되어도 바뀐 부분만 유지됩니다. 레이아웃 팀은 에셋 파일을 고치지 않고 자기 레이어에 필요한 부분만 작성했습니다.  
+  
+기억 팁: 포스트잇 아래 원문은 계속 갱신.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 2단계 '희소(sparse) 오버라이드'
+
+</details>
+
+### Q-D2-194 · 2.5 · Advanced · 분석 · 심화 · code-verified
+
+A script writes a light's intensity fix, but forgot to switch the edit target off the weaker base layer. What does this code print?
+
+> 스크립트가 조명 밝기 수정을 쓰는데 편집 대상을 더 약한 base 레이어에서 바꾸지 않았습니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+look = Sdf.Layer.CreateAnonymous()
+base = Sdf.Layer.CreateAnonymous()
+scene = Usd.Stage.CreateInMemory()
+scene.GetRootLayer().subLayerPaths = [look.identifier, base.identifier]
+F = Sdf.ValueTypeNames.Float
+scene.SetEditTarget(Usd.EditTarget(look))
+scene.OverridePrim("/Lights/Key").CreateAttribute("inputs:intensity", F).Set(800)
+scene.SetEditTarget(Usd.EditTarget(base))
+key = scene.OverridePrim("/Lights/Key")
+key.CreateAttribute("inputs:intensity", F).Set(1200)
+print(key.GetAttribute("inputs:intensity").Get())
+```
+
+- **A.** 1200.0
+  - [오답 · 함정: 편집 = 반영] 편집 대상이 약한 레이어라 새 값이 가려집니다.
+- **B.** 800.0 ✅
+  - [정답] 수정이 약한 base 레이어에 기록되어, 더 강한 look 레이어의 800이 계속 이깁니다.
+- **C.** 1000.0
+  - [오답 · 함정: 평균] 값을 평균 내지 않습니다. 정답의 근거: 약한 레이어에 쓴 수정은 가려집니다.
+- **D.** None
+  - [오답 · 함정: 값 소실] 두 레이어 모두 값이 있어 None이 아닙니다. 정답의 근거: 약한 레이어에 쓴 수정은 가려집니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 약한 레이어에 쓴 수정은 가려집니다.  
+  
+왜 그런가요?  
+stage.SetEditTarget(layer)로 내가 쓰는 오피니언이 어느 레이어에 기록될지 정합니다. 편집 대상을 잘못 지정하면 약한 레이어에 써서 결과가 보이지 않는 문제가 생깁니다.  
+  
+기억 팁: 엉뚱한 종이에 쓴 수정.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 3단계 '편집 대상(Edit Target) 정하기'
+
+</details>
+
+### Q-D2-195 · 2.5 · Advanced · 분석 · doc-verified
+
+Two teams keep overriding the same robot's color in their own layers. Each time the stronger layer 'wins', the other team files a bug. What is the best long-term fix?
+
+> 두 팀이 각자 레이어에서 같은 로봇의 색을 계속 덮어씁니다. 매번 더 강한 레이어가 '이기면' 다른 팀이 버그를 보고합니다. 가장 좋은 장기 해결책은 무엇입니까?
+
+- **A.** Merge both layers by averaging / 두 레이어를 평균으로 합친다
+  - [오답 · 함정: 평균] USD는 평균 내지 않으며, 의도를 정하는 방법도 아닙니다.
+- **B.** Add an even stronger third layer / 더 강한 세 번째 레이어를 추가한다
+  - [오답 · 함정: 덮어쓰기] 더 강한 레이어를 얹으면 원인을 숨기고 설명할 수 없는 레이어만 늘어납니다.
+- **C.** Let the most recent save win / 가장 최근 저장이 이기게 한다
+  - [오답 · 함정: 저장 시각] 강도는 저장 시각과 무관하며, 의도 문제도 풀리지 않습니다.
+- **D.** Agree on who owns that property / 그 프로퍼티의 소유 팀을 합의한다 ✅
+  - [정답] 컴포지션은 강도로 하나를 고를 뿐이라, 어느 팀이 그 값을 책임지는지 소유권을 합의해야 합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 의도 충돌은 소유권 합의로 풉니다.  
+  
+왜 그런가요?  
+컴포지션은 강도 규칙에 따라 하나를 '선택'할 뿐 어느 쪽이 '의도된' 값인지 판단하지 않습니다. 두 파일을 모두 보존했다고 충돌이 해결된 것이 아니므로, 소유권과 의도를 팀 간에 합의해야 합니다.  
+  
+기억 팁: 같은 문장에 포스트잇 두 장이면 회의.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 4단계 '한계: 컴포지션은 의도를 모른다'
+
+</details>
+
+### Q-D2-196 · 2.5 · Beginner · 기억 · doc-verified
+
+A pipeline doc asks artists to keep every shot fix a 'sparse override'. What are they being asked to do?
+
+> 파이프라인 문서가 모든 샷 수정을 'sparse override'로 유지하라고 요청합니다. 무엇을 하라는 뜻입니까?
+
+- **A.** Overriding only changed values / 바꿀 부분만 적는 오버라이드 ✅
+  - [정답] sparse override는 바꿀 부분만 적는, 필요한 값만 덮어쓰는 최소한의 오피니언입니다.
+- **B.** Overriding values at random times / 아무 때나 값을 덮어쓰기
+  - [오답 · 함정: 일상 의미] sparse의 '드문드문'을 시간으로 오해한 것입니다.
+- **C.** Deleting unused prims from a file / 파일에서 안 쓰는 프림 삭제
+  - [오답 · 함정: 삭제] 오버라이드는 삭제가 아닙니다. 정답의 근거: sparse override = 바꿀 부분만 적기입니다.
+- **D.** Copying a whole prim into a layer / 프림 전체를 레이어에 복사
+  - [오답 · 함정: 전체 복사] 전체 복사는 희소 오버라이드의 반대입니다. 정답의 근거: sparse override = 바꿀 부분만 적기입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. sparse override = 바꿀 부분만 적기입니다.  
+  
+왜 그런가요?  
+sparse override는 바꿀 부분만 적는 오버라이드이며, 원본이 업데이트되어도 바뀐 부분만 유지됩니다.  
+  
+기억 팁: sparse = 꼭 필요한 곳만.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 2단계 '희소(sparse) 오버라이드', 시험 영어
+
+</details>
+
+### Q-D2-197 · 2.5 · Beginner · 기억 · doc-verified
+
+In exam English, what is the 'edit target'?
+
+> 시험 영어에서 'edit target'은 무엇입니까?
+
+- **A.** The strongest layer in the stack / 스택에서 가장 강한 레이어
+  - [오답 · 함정: 최강 레이어] 편집 대상은 원하는 레이어로 정할 수 있으며 가장 강한 레이어와 같지 않을 수 있습니다.
+- **B.** The prim selected in the viewer / 뷰어에서 선택한 프림
+  - [오답 · 함정: 선택 프림] 선택한 프림이 아니라 기록 레이어를 뜻합니다. 정답의 근거: edit target = 기록될 레이어입니다.
+- **C.** Layer that receives new opinions / 새 오피니언이 기록될 레이어 ✅
+  - [정답] Edit target은 스테이지에서 작성한 오피니언이 기록될 레이어입니다.
+- **D.** The file a reference points to / 레퍼런스가 가리키는 파일
+  - [오답 · 함정: 레퍼런스 대상] 레퍼런스 대상과는 다른 개념입니다. 정답의 근거: edit target = 기록될 레이어입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. edit target = 기록될 레이어입니다.  
+  
+왜 그런가요?  
+Edit target은 스테이지에서 작성한 오피니언이 기록될 레이어입니다. Python에서는 stage.SetEditTarget(layer)로 정합니다.  
+  
+기억 팁: 어느 종이에 펜을 댈까.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 3단계 '편집 대상(Edit Target) 정하기', 핵심 용어
+
+</details>
+
+### Q-D2-198 · 2.5 · Beginner · 이해 · doc-verified
+
+In the 'sticky notes on a shared report' analogy, what does a sticky note represent?
+
+> '공유 보고서의 포스트잇' 비유에서 포스트잇은 무엇을 나타냅니까?
+
+- **A.** The original source file / 원본 파일
+  - [오답 · 함정: 원문] 원문은 남의 원본 파일에 해당합니다. 정답의 근거: 포스트잇 = 내 레이어의 오피니언입니다.
+- **B.** Your opinion, your layer / 내 레이어의 오피니언 ✅
+  - [정답] 원문(남의 원본)을 직접 고치지 않고 바꾸고 싶은 부분 위에만 붙이는 포스트잇이 내 레이어의 오피니언입니다.
+- **C.** A deleted section of text / 지운 문장
+  - [오답 · 함정: 삭제] 포스트잇은 지우는 것이 아니라 덧붙이는 것입니다. 정답의 근거: 포스트잇 = 내 레이어의 오피니언입니다.
+- **D.** A full rewritten copy / 통째로 다시 쓴 사본
+  - [오답 · 함정: 사본] 통째 사본은 비파괴 협업 방식이 아닙니다. 정답의 근거: 포스트잇 = 내 레이어의 오피니언입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 포스트잇 = 내 레이어의 오피니언입니다.  
+  
+왜 그런가요?  
+공유 보고서 원문을 직접 고치지 않고, 바꾸고 싶은 문장 위에만 포스트잇을 붙인다고 생각해 보세요. 원문이 새 버전으로 바뀌어도 포스트잇은 그 자리에 남습니다.  
+  
+기억 팁: 원문 위 포스트잇.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 쉬운 비유: 공유 문서의 포스트잇
+
+</details>
+
+### Q-D2-199 · 2.5 · Beginner · 이해 · doc-verified
+
+Which action breaks non-destructive collaboration?
+
+> 다음 중 비파괴 협업을 깨는 행동은 무엇입니까?
+
+- **A.** Editing the asset team's file directly / 에셋 팀 파일을 직접 고치기 ✅
+  - [정답] 남의 원본 파일을 직접 고치면 비파괴 협업이 깨집니다. 내 레이어에 오피니언을 써야 합니다.
+- **B.** Writing an over in your own layer / 내 레이어에 over 작성
+  - [오답 · 함정: 정상 방식] 자기 레이어에 over를 쓰는 것은 비파괴 협업의 기본입니다.
+- **C.** Setting the edit target to your layer / 편집 대상을 내 레이어로 지정
+  - [오답 · 함정: 정상 방식] 자기 레이어를 편집 대상으로 정하는 것은 올바른 습관입니다.
+- **D.** Overriding only changed values / 바뀐 값만 오버라이드
+  - [오답 · 함정: 정상 방식] 희소 오버라이드는 비파괴 협업 방식입니다. 정답의 근거: 원본 직접 수정이 비파괴 협업을 깹니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 원본 직접 수정이 비파괴 협업을 깹니다.  
+  
+왜 그런가요?  
+비파괴 협업이란 '남의 원본 파일을 직접 고치지 않고, 내 레이어에 내 오피니언만 작성하는 방식'입니다. 원본 에셋 파일을 직접 수정하는 것은 흔한 실수입니다.  
+  
+기억 팁: 원문에 펜 대지 않기.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 1단계 '비파괴 협업이란'
+
+</details>
+
+### Q-D2-200 · 2.5 · Beginner · 적용 · doc-verified
+
+A lighting artist must dim one lamp in a shot owned by layout and asset teams. Where should the change go?
+
+> 조명 아티스트가 레이아웃·에셋 팀이 소유한 샷에서 램프 하나를 어둡게 해야 합니다. 변경은 어디에 써야 합니까?
+
+- **A.** A private copy of shot.usda / shot.usda의 개인 사본
+  - [오답 · 함정: 사본] 사본은 팀 간 합성 구조 밖에 놓입니다. 정답의 근거: 자기 팀 레이어에 씁니다.
+- **B.** robot_asset.usda (asset team) / 에셋 팀의 robot_asset.usda
+  - [오답 · 함정: 에셋 파일] 에셋 팀 원본을 고치면 비파괴 협업이 깨집니다. 정답의 근거: 자기 팀 레이어에 씁니다.
+- **C.** layout.usda (layout team) / 레이아웃 팀의 layout.usda
+  - [오답 · 함정: 남의 레이어] 레이아웃 팀이 소유한 레이어입니다. 정답의 근거: 자기 팀 레이어에 씁니다.
+- **D.** lighting.usda, the team's layer / 조명 팀 레이어 lighting.usda ✅
+  - [정답] 각 팀은 자기 레이어를 소유하므로 조명 변경은 조명 팀 레이어에 씁니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 자기 팀 레이어에 씁니다.  
+  
+왜 그런가요?  
+로봇 에셋 팀은 robot_asset.usda를, 레이아웃 팀은 layout.usda를, 조명 팀은 lighting.usda를 소유합니다. 최종 씬은 이 레이어들을 합성합니다.  
+  
+기억 팁: 자기 필름에만 그리기.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 1단계 '비파괴 협업이란'
+
+</details>
+
+### Q-D2-201 · 2.5 · Intermediate · 분석 · doc-verified
+
+A script set the edit target to the asset team's layer by mistake and then 'fixed' a robot's color. What problem has it caused?
+
+> 스크립트가 실수로 편집 대상을 에셋 팀 레이어로 지정한 뒤 로봇 색을 '수정'했습니다. 어떤 문제를 일으켰습니까?
+
+- **A.** The color is averaged with layout / 레이아웃 값과 평균 낸다
+  - [오답 · 함정: 평균] USD는 값을 평균 내지 않습니다. 정답의 근거: 잘못된 편집 대상은 남의 레이어를 고칩니다.
+- **B.** Nothing; any target is fine / 문제없다. 어떤 대상이든 괜찮다
+  - [오답 · 함정: 대상 무관] 편집 대상은 기록 위치를 정하므로 중요합니다. 정답의 근거: 잘못된 편집 대상은 남의 레이어를 고칩니다.
+- **C.** It edited another team's layer / 다른 팀의 레이어를 수정했다 ✅
+  - [정답] 편집 대상을 잘못 지정하면 남의 레이어를 수정하는 문제가 생깁니다. 잘못된 편집 대상은 남의 레이어를 고칩니다.
+- **D.** The stage switched to LoadNone / 스테이지가 LoadNone으로 바뀌었다
+  - [오답 · 함정: 로드 정책] 편집 대상은 로드 정책과 관계없습니다. 정답의 근거: 잘못된 편집 대상은 남의 레이어를 고칩니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 잘못된 편집 대상은 남의 레이어를 고칩니다.  
+  
+왜 그런가요?  
+편집 대상을 잘못 지정하면 남의 레이어를 수정하거나, 약한 레이어에 써서 결과가 보이지 않는 문제가 생깁니다. 편집 대상을 확인하지 않고 작성하는 것은 흔한 실수입니다.  
+  
+기억 팁: 남의 노트에 쓴 메모.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 3단계 '편집 대상(Edit Target) 정하기'
+
+</details>
+
+### Q-D2-202 · 2.5 · Intermediate · 적용 · doc-verified
+
+A layout TD writes 'over "Forklift_02" { position }' in layout.usda. A month later the asset team replaces the forklift's wheels. What happens to the shot?
+
+> 레이아웃 TD가 layout.usda에 'over "Forklift_02" { 위치 }'를 적었습니다. 한 달 뒤 에셋 팀이 지게차 바퀴를 교체합니다. 샷은 어떻게 됩니까?
+
+- **A.** Position resets to the asset default / 위치가 에셋 기본값으로 돌아간다
+  - [오답 · 함정: 오버라이드 소실] 레이아웃의 위치 오버라이드는 유지됩니다. 정답의 근거: 희소 오버라이드는 바꾼 부분만 유지합니다.
+- **B.** Old wheels until layout re-saves / 레이아웃을 다시 저장할 때까지 옛 바퀴
+  - [오답 · 함정: 재저장 필요] 레이아웃을 다시 저장할 필요가 없습니다. 원본 업데이트가 바로 반영됩니다.
+- **C.** New wheels, same layout position / 새 바퀴, 같은 레이아웃 위치 ✅
+  - [정답] 희소 오버라이드는 위치만 유지하고 나머지는 원본의 새 내용을 따릅니다. 희소 오버라이드는 바꾼 부분만 유지합니다.
+- **D.** The over breaks and errors / over가 깨져 오류가 난다
+  - [오답 · 함정: 오류] 희소 오버라이드는 원본 변경과 충돌하지 않습니다. 정답의 근거: 희소 오버라이드는 바꾼 부분만 유지합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 희소 오버라이드는 바꾼 부분만 유지합니다.  
+  
+왜 그런가요?  
+layout.usda에 over "Robot_01" { 위치 } 처럼 '필요한 부분만' 작성하는 희소 오버라이드는 원본이 업데이트되어도 바뀐 부분만 유지됩니다.  
+  
+기억 팁: 포스트잇은 남고 원문은 새 버전.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 2단계 '희소(sparse) 오버라이드'
+
+</details>
+
+### Q-D2-203 · 2.5 · Intermediate · 분석 · doc-verified
+
+A producer says: 'We kept both teams' files, so the conflict over the conveyor speed is handled.' What is missing?
+
+> 프로듀서가 '두 팀 파일을 모두 보존했으니 컨베이어 속도 충돌은 처리됐다'고 말합니다. 무엇이 빠졌습니까?
+
+- **A.** A third file averaging the two / 두 값을 평균한 세 번째 파일
+  - [오답 · 함정: 평균] 평균은 USD 규칙도 아니고 의도도 정하지 않습니다. 정답의 근거: 보존은 해결이 아닙니다. 의도 합의가 필요합니다.
+- **B.** Agreeing whose value is intended / 어느 값이 의도된 것인지 합의 ✅
+  - [정답] 두 파일을 모두 보존했다고 충돌이 해결된 것이 아니므로, 소유권과 의도를 팀 간에 합의해야 합니다.
+- **C.** Converting both files to .usdc / 두 파일을 .usdc로 변환
+  - [오답 · 함정: 포맷] 포맷은 충돌 해결과 관계없습니다. 정답의 근거: 보존은 해결이 아닙니다. 의도 합의가 필요합니다.
+- **D.** Nothing; strength handles intent / 없다. 강도가 의도를 처리한다
+  - [오답 · 함정: 강도 = 의도] 강도 규칙은 하나를 고를 뿐 의도를 판단하지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 보존은 해결이 아닙니다. 의도 합의가 필요합니다.  
+  
+왜 그런가요?  
+컴포지션은 강도 규칙에 따라 하나를 '선택'할 뿐 어느 쪽이 '의도된' 값인지 판단하지 않습니다. 두 파일을 모두 보존했다고 충돌이 해결된 것이 아닙니다.  
+  
+기억 팁: 포스트잇 두 장 = 회의 필요.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 4단계 '한계: 컴포지션은 의도를 모른다'
+
+</details>
+
+### Q-D2-204 · 2.5 · Intermediate · 이해 · doc-verified
+
+Why should a script check its edit target before writing opinions?
+
+> 스크립트가 오피니언을 쓰기 전에 편집 대상을 확인해야 하는 이유는 무엇입니까?
+
+- **A.** To set the file's defaultPrim / 파일의 defaultPrim을 정하려고
+  - [오답 · 함정: defaultPrim] defaultPrim과는 별개입니다. 정답의 근거: 편집 대상이 기록 위치를 정합니다.
+- **B.** To make the stage load faster / 스테이지를 더 빨리 로드하려고
+  - [오답 · 함정: 속도] 편집 대상은 로딩 속도와 관계없습니다. 정답의 근거: 편집 대상이 기록 위치를 정합니다.
+- **C.** To pick the variant selection / 배리언트 선택을 고르려고
+  - [오답 · 함정: 배리언트] 배리언트 선택과는 별개입니다. 정답의 근거: 편집 대상이 기록 위치를 정합니다.
+- **D.** To write to the intended layer / 의도한 레이어에 쓰기 위해 ✅
+  - [정답] 편집 대상이 내 오피니언이 기록될 레이어를 정하므로, 확인하지 않으면 남의 레이어나 약한 레이어에 쓸 수 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 편집 대상이 기록 위치를 정합니다.  
+  
+왜 그런가요?  
+stage.SetEditTarget(layer)로 내가 쓰는 오피니언이 어느 레이어에 기록될지 정합니다. 편집 대상을 잘못 지정하면 남의 레이어를 수정하거나, 약한 레이어에 써서 결과가 보이지 않습니다.  
+  
+기억 팁: 쓰기 전에 종이 확인.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 3단계 '편집 대상(Edit Target) 정하기'
+
+</details>
+
+### Q-D2-205 · 2.5 · Intermediate · 적용 · doc-verified
+
+A shot needs a prim that exists only in the asset to have one extra attribute, without redefining the prim. Which specifier should the shot layer use?
+
+> 샷이 에셋에만 있는 프림에 프림을 다시 정의하지 않고 어트리뷰트 하나를 더해야 합니다. 샷 레이어는 어떤 지정자를 써야 합니까?
+
+- **A.** over ✅
+  - [정답] over는 프림을 새로 정의하지 않고 기존 프림에 오피니언만 덧붙이는 지정자입니다.
+- **B.** def
+  - [오답 · 함정: 새 정의] def는 프림을 정의하는 지정자입니다. 덧붙이기만 할 때는 over가 맞습니다.
+- **C.** class
+  - [오답 · 함정: 클래스] class는 공유 오피니언용 클래스 프림을 만듭니다. 정답의 근거: 덧붙이기만 할 때는 over입니다.
+- **D.** rel
+  - [오답 · 함정: 릴레이션십] rel은 지정자가 아니라 릴레이션십 프로퍼티 선언입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 덧붙이기만 할 때는 over입니다.  
+  
+왜 그런가요?  
+over는 프림을 새로 정의하지 않고 기존 프림에 오피니언만 덧붙이는 지정자입니다. 희소 오버라이드는 over로 필요한 부분만 적습니다.  
+  
+기억 팁: over = 덧붙이기 전용.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 2단계 '희소(sparse) 오버라이드', 핵심 용어
+
+</details>
+
+### Q-D2-206 · 2.5 · Advanced · 분석 · 심화 · code-verified
+
+A layout team writes into its own layer while an asset layer sits underneath. What does this code print?
+
+> 레이아웃 팀이 아래에 에셋 레이어가 있는 상태에서 자기 레이어에 씁니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+asset_layer = Sdf.Layer.CreateAnonymous()
+layout_layer = Sdf.Layer.CreateAnonymous()
+scene = Usd.Stage.CreateInMemory()
+scene.GetRootLayer().subLayerPaths = [layout_layer.identifier, asset_layer.identifier]
+scene.SetEditTarget(Usd.EditTarget(asset_layer))
+scene.DefinePrim("/Rack").CreateAttribute("shelves", Sdf.ValueTypeNames.Double).Set(1.0)
+scene.SetEditTarget(Usd.EditTarget(layout_layer))
+scene.GetAttributeAtPath("/Rack.shelves").Set(3.0)
+asset_val = asset_layer.GetAttributeAtPath("/Rack.shelves").default
+print(scene.GetAttributeAtPath("/Rack.shelves").Get(), layout_layer.GetAttributeAtPath("/Rack.shelves") is not None, asset_val == 3.0)
+```
+
+- **A.** 1.0 False False
+  - [오답 · 함정: 편집 무시] layout이 더 강하고 그곳에 값이 기록되어 3.0이 보입니다.
+- **B.** 3.0 True True
+  - [오답 · 함정: 원본도 수정] 편집 대상이 layout이라 asset 레이어에는 아무것도 기록되지 않습니다.
+- **C.** 3.0 True False ✅
+  - [정답] 편집 대상을 layout으로 정했으므로 새 오피니언은 layout에만 기록되고 asset 레이어는 그대로입니다.
+- **D.** 3.0 False True
+  - [오답 · 함정: 정반대] 기록된 레이어가 뒤바뀌었습니다. 정답의 근거: 편집 대상 레이어에만 기록됩니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 편집 대상 레이어에만 기록됩니다.  
+  
+왜 그런가요?  
+stage.SetEditTarget(layer)로 내가 쓰는 오피니언이 어느 레이어에 기록될지 정합니다. 비파괴 협업은 남의 원본을 고치지 않고 내 레이어에만 오피니언을 작성합니다.  
+  
+기억 팁: 내 종이에만 펜.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 1단계 '비파괴 협업이란', 3단계 '편집 대상(Edit Target) 정하기'
+
+</details>
+
+### Q-D2-207 · 2.5 · Advanced · 분석 · doc-verified
+
+A vendor ships robot.usda weekly. The studio's layout team currently opens robot.usda, moves the arm, and saves it, so every vendor update wipes the layout work. Which process change fixes this?
+
+> 공급사가 매주 robot.usda를 보냅니다. 스튜디오 레이아웃 팀은 지금 robot.usda를 열어 팔을 옮기고 저장해서, 공급사 업데이트마다 레이아웃 작업이 지워집니다. 어떤 절차 변경이 이를 해결합니까?
+
+- **A.** Ask the vendor to stop updating / 공급사에 업데이트 중단 요청
+  - [오답 · 함정: 업데이트 차단] 업데이트를 막는 것은 협업 해결책이 아닙니다. 정답의 근거: 원본 대신 자기 레이어에 희소 오버라이드를 씁니다.
+- **B.** Sparse overs in a layout layer / 내 레이어에 희소 over ✅
+  - [정답] 원본을 고치지 않고 자기 레이어에 바꿀 부분만 over로 적으면, 공급사 업데이트 후에도 그 부분이 유지됩니다.
+- **C.** Re-apply the edits by hand weekly / 매주 손으로 다시 적용
+  - [오답 · 함정: 수작업] 같은 작업을 반복하는 것은 비파괴 협업의 목적과 반대입니다.
+- **D.** Flatten each vendor delivery first / 공급사 전달본을 먼저 평탄화
+  - [오답 · 함정: 평탄화] 평탄화해도 원본을 직접 고치는 구조는 그대로입니다. 정답의 근거: 원본 대신 자기 레이어에 희소 오버라이드를 씁니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 원본 대신 자기 레이어에 희소 오버라이드를 씁니다.  
+  
+왜 그런가요?  
+레이아웃 팀이 로봇 위치를 바꿀 때 에셋 파일을 열어 수정하는 대신, layout.usda에 '필요한 부분만' 작성합니다. 이런 희소(sparse) 오버라이드는 원본이 업데이트되어도 바뀐 부분만 유지됩니다.  
+  
+기억 팁: 원본은 공급사 것, 포스트잇은 우리 것.  
+  
+다시 볼 곳: 레슨 「비파괴 협업」 2단계 '희소(sparse) 오버라이드'
+
+</details>
+
+### Q-D2-208 · 2.6 · Beginner · 이해 · doc-verified
+
+A conveyor prim offers three variant sets: speed (slow/fast), belt (rubber/steel), and guard (on/off). When every set has a selection, how many variants are active on the prim?
+
+> 컨베이어 프림에 배리언트 세트 셋이 있습니다. speed(slow/fast), belt(rubber/steel), guard(on/off). 모든 세트에 선택이 있을 때 프림에서 활성인 배리언트는 몇 개입니까?
+
+- **A.** Any number in each set / 세트마다 몇 개든
+  - [오답 · 함정: 다중 선택] 한 세트에서 여러 배리언트를 동시에 선택할 수 있다는 것은 오해입니다.
+- **B.** Only one for the whole prim / 프림 전체에서 하나
+  - [오답 · 함정: 프림당 하나] 선택은 세트마다 따로입니다. 세트가 셋이면 세 개가 선택됩니다.
+- **C.** Three, one per set / 세트마다 하나씩 셋 ✅
+  - [정답] 한 프림에 여러 배리언트 세트를 둘 수 있고, 세트마다 한 번에 하나만 선택됩니다.
+- **D.** None until the file is flattened / 평탄화 전에는 선택 불가
+  - [오답 · 함정: 평탄화 필요] 선택은 평탄화와 관계없이 언제든 할 수 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 세트마다 하나씩 선택됩니다.  
+  
+왜 그런가요?  
+한 프림에 여러 배리언트 세트(그리퍼, 색상, LOD)를 둘 수 있고, 세트마다 한 번에 하나만 선택됩니다.  
+  
+기억 팁: 옵션표 줄마다 하나.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 1단계 '배리언트 세트와 배리언트'
+
+</details>
+
+### Q-D2-209 · 2.6 · Beginner · 기억 · doc-verified
+
+Is a variant selection an application setting or data stored in a layer?
+
+> 배리언트 선택은 앱 설정입니까, 레이어에 저장되는 데이터입니까?
+
+- **A.** A file-name suffix like _red / _red 같은 파일 이름 접미사
+  - [오답 · 함정: 파일 이름] 파일 이름이 선택을 정하지 않습니다. 정답의 근거: 배리언트 선택은 레이어 데이터입니다.
+- **B.** An app setting stored per user / 사용자별 앱 설정
+  - [오답 · 함정: 앱 설정] 선택은 앱 설정이 아니라 레이어 데이터입니다. 정답의 근거: 배리언트 선택은 레이어 데이터입니다.
+- **C.** A temporary viewer-only state / 뷰어 전용 임시 상태
+  - [오답 · 함정: 뷰어 상태] 레이어에 기록되므로 다른 툴에서도 같은 선택이 보입니다.
+- **D.** Data: an opinion in a layer / 데이터: 레이어에 적히는 오피니언 ✅
+  - [정답] 배리언트 선택 자체도 오피니언(메타데이터)이며 레이어에 적히는 데이터입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 배리언트 선택은 레이어 데이터입니다.  
+  
+왜 그런가요?  
+배리언트 '선택' 자체도 오피니언(메타데이터)입니다. 선택은 앱 설정이 아니라 레이어에 적히는 데이터입니다.  
+  
+기억 팁: 선택 = 레이어에 적힌 메모.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 2단계 '선택도 오피니언이다'
+
+</details>
+
+### Q-D2-210 · 2.6 · Beginner · 이해 · doc-verified
+
+A sensor rig asset has a 'mount' variant set with front, roof, and rear. The author never wrote a selection anywhere, and no fallback exists. Which mount appears in the shot?
+
+> 센서 리그 에셋에 front, roof, rear가 있는 'mount' 배리언트 세트가 있습니다. 작성자가 어디에도 선택을 적지 않았고 폴백도 없습니다. 샷에는 어떤 마운트가 나타납니까?
+
+- **A.** The first variant listed / 첫 번째로 나열된 배리언트
+  - [오답 · 함정: 첫 번째 자동] 첫 번째 배리언트가 자동으로 선택되지 않습니다.
+- **B.** No variant at all / 어떤 배리언트도 적용 안 됨 ✅
+  - [정답] 선택이 없으면 그 세트의 어떤 배리언트도 적용되지 않으며, 첫 번째 배리언트가 자동으로 고르는 일도 없습니다.
+- **C.** The last variant authored / 마지막으로 작성된 배리언트
+  - [오답 · 함정: 마지막 자동] 작성 순서로 고르지 않습니다. 정답의 근거: 선택이 없으면 아무 배리언트도 적용되지 않습니다.
+- **D.** All variants merged / 모든 배리언트를 합친 것
+  - [오답 · 함정: 전부 적용] 선택이 없으면 아무것도 적용되지 않습니다. 정답의 근거: 선택이 없으면 아무 배리언트도 적용되지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 선택이 없으면 아무 배리언트도 적용되지 않습니다.  
+  
+왜 그런가요?  
+배리언트 세트를 만들어 두기만 하고 어느 레이어에도 선택을 적지 않으면(폴백 선택도 없으면), 그 세트의 어떤 배리언트도 적용되지 않습니다. 첫 번째 배리언트가 자동으로 고르는 일도 없습니다.  
+  
+기억 팁: 안 고르면 빈 접시.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 3단계 '선택이 없으면 아무 배리언트도 적용되지 않는다'
+
+</details>
+
+### Q-D2-211 · 2.6 · Beginner · 이해 · doc-verified
+
+What can a variant contain?
+
+> 배리언트 안에는 무엇을 넣을 수 있습니까?
+
+- **A.** Only metadata, no prims / 메타데이터만, 프림은 불가
+  - [오답 · 함정: 프림 불가] 자식 프림도 넣을 수 있습니다. 정답의 근거: 배리언트에는 어떤 오피니언이든 들어갑니다.
+- **B.** Only color attribute values / 색 어트리뷰트 값만
+  - [오답 · 함정: 색 전용] 색에 한정되지 않습니다. 정답의 근거: 배리언트에는 어떤 오피니언이든 들어갑니다.
+- **C.** Any opinion, prims included / 어떤 오피니언이든 ✅
+  - [정답] 배리언트 안에는 어트리뷰트 값뿐 아니라 자식 프림, 레퍼런스, 페이로드 등 어떤 오피니언이든 넣을 수 있습니다.
+- **D.** Only references to other files / 다른 파일 레퍼런스만
+  - [오답 · 함정: 레퍼런스 전용] 레퍼런스뿐 아니라 어떤 오피니언이든 됩니다. 정답의 근거: 배리언트에는 어떤 오피니언이든 들어갑니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 배리언트에는 어떤 오피니언이든 들어갑니다.  
+  
+왜 그런가요?  
+배리언트 안에는 어트리뷰트 값뿐 아니라 자식 프림, 레퍼런스, 페이로드 등 어떤 오피니언이든 넣을 수 있습니다. 예를 들어 suction 배리언트 안에서만 진공 컵 메시를 레퍼런스할 수 있습니다.  
+  
+기억 팁: 옵션 상자에는 무엇이든.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 4단계 '배리언트 안에는 무엇이든 넣을 수 있다'
+
+</details>
+
+### Q-D2-212 · 2.6 · Beginner · 기억 · doc-verified
+
+What happens to the unselected alternatives when a stage with a variant set is flattened?
+
+> 배리언트 세트가 있는 스테이지를 평탄화하면 선택되지 않은 대안은 어떻게 됩니까?
+
+- **A.** They stay selectable afterward / 이후에도 고를 수 있다
+  - [오답 · 함정: 선택 유지] Flatten 후에도 다른 배리언트를 선택할 수 있다는 것은 오해입니다.
+- **B.** Lost; only the selection is baked / 선택된 것만 남는다 ✅
+  - [정답] Flatten하면 현재 선택된 배리언트 내용만 구워지고 나머지 대안은 사라집니다.
+- **C.** They become separate layers / 별도 레이어가 된다
+  - [오답 · 함정: 레이어 분리] 대안이 레이어로 분리되어 남지 않습니다. 정답의 근거: 평탄화하면 선택된 배리언트만 남습니다.
+- **D.** They are merged into one value / 하나의 값으로 합쳐진다
+  - [오답 · 함정: 병합] 대안을 합치지 않습니다. 선택된 것만 남습니다. 정답의 근거: 평탄화하면 선택된 배리언트만 남습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 평탄화하면 선택된 배리언트만 남습니다.  
+  
+왜 그런가요?  
+Flatten으로 단일 레이어를 만들면 현재 선택된 배리언트 내용만 구워지고(baked) 나머지 대안은 사라집니다.  
+  
+기억 팁: 굽고 나면 메뉴판은 없다.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 7단계 '평탄화하면 선택된 것만 남는다'
+
+</details>
+
+### Q-D2-213 · 2.6 · Beginner · 이해 · doc-verified
+
+In the 'car options sheet' analogy, what is a variant set?
+
+> '자동차 옵션표' 비유에서 배리언트 세트는 무엇입니까?
+
+- **A.** The car factory / 자동차 공장
+  - [오답 · 함정: 무관] 비유의 구조와 맞지 않습니다. 정답의 근거: 옵션표 한 줄 = 배리언트 세트입니다.
+- **B.** The whole car body / 자동차 차체 전체
+  - [오답 · 함정: 차체] 차체는 배리언트 밖의 공통 부분입니다. 정답의 근거: 옵션표 한 줄 = 배리언트 세트입니다.
+- **C.** A single choice in a row / 한 줄 안의 선택지 하나
+  - [오답 · 함정: 배리언트] 한 줄 안의 선택지 하나는 배리언트입니다. 정답의 근거: 옵션표 한 줄 = 배리언트 세트입니다.
+- **D.** One row of the options / 옵션표의 한 줄 ✅
+  - [정답] 옵션표 한 줄이 배리언트 세트이고, 그 안의 선택지가 배리언트입니다. 옵션표 한 줄 = 배리언트 세트입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 옵션표 한 줄 = 배리언트 세트입니다.  
+  
+왜 그런가요?  
+같은 차라도 색상과 바퀴 옵션을 고를 수 있습니다. 옵션표 한 줄이 배리언트 세트, 그 안의 선택지가 배리언트입니다.  
+  
+기억 팁: 줄 = 세트, 칸 = 배리언트.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 쉬운 비유: 자동차 옵션표
+
+</details>
+
+### Q-D2-214 · 2.6 · Intermediate · 적용 · doc-verified
+
+An asset's default gripper selection is 'suction', but one shot needs 'finger'. How should the shot change it?
+
+> 에셋의 기본 그리퍼 선택은 'suction'인데 한 샷에서는 'finger'가 필요합니다. 샷은 어떻게 바꿔야 합니까?
+
+- **A.** Edit the asset's default selection / 에셋의 기본 선택을 고친다
+  - [오답 · 함정: 원본 수정] 에셋을 고치면 다른 모든 샷의 선택도 바뀝니다. 정답의 근거: 샷에서 더 강한 선택 오피니언을 적습니다.
+- **B.** A stronger selection in the shot / 샷에 더 강한 선택 작성 ✅
+  - [정답] 선택도 오피니언이라 씬 레이어에서 더 강한 오피니언으로 선택을 바꿀 수 있습니다.
+- **C.** Delete the suction variant / suction 배리언트를 지운다
+  - [오답 · 함정: 삭제] 대안을 지우면 다른 샷이 쓸 수 없습니다. 정답의 근거: 샷에서 더 강한 선택 오피니언을 적습니다.
+- **D.** Change an app preference / 앱 환경설정을 바꾼다
+  - [오답 · 함정: 앱 설정] 선택은 앱 설정이 아니라 레이어 데이터입니다. 정답의 근거: 샷에서 더 강한 선택 오피니언을 적습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 샷에서 더 강한 선택 오피니언을 적습니다.  
+  
+왜 그런가요?  
+배리언트 '선택' 자체도 오피니언(메타데이터)입니다. 따라서 에셋에서 기본 선택을 정하고, 씬 레이어에서 더 강한 오피니언으로 선택을 바꿀 수 있습니다.  
+  
+기억 팁: 기본 주문은 에셋, 변경 주문은 샷.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 2단계 '선택도 오피니언이다'
+
+</details>
+
+### Q-D2-215 · 2.6 · Intermediate · 분석 · doc-verified
+
+A team built a 'gripper' variant set where each variant contains a full copy of the robot body plus its gripper. A body fix now requires editing three places. What design principle was violated?
+
+> 팀이 'gripper' 배리언트 세트를 만들면서 각 배리언트에 로봇 본체 전체 사본과 그리퍼를 넣었습니다. 이제 본체 수정을 세 곳에서 해야 합니다. 어떤 설계 원칙을 어겼습니까?
+
+- **A.** Common outside, differences inside / 공통은 밖, 차이만 안 ✅
+  - [정답] 공통 내용은 배리언트 밖에, 다른 부분만 안에 둬야 합니다. 전체를 복사하면 중복이 생깁니다.
+- **B.** Variants must hold only colors / 배리언트에는 색만 넣어야 한다
+  - [오답 · 함정: 색 전용] 배리언트에는 어떤 오피니언이든 넣을 수 있습니다. 정답의 근거: 공통은 밖, 차이만 안에 둡니다.
+- **C.** Each set may hold only two variants / 세트마다 배리언트는 둘만
+  - [오답 · 함정: 개수 제한] 배리언트 개수 제한이 문제가 아닙니다. 정답의 근거: 공통은 밖, 차이만 안에 둡니다.
+- **D.** Variants must be payloads / 배리언트는 페이로드여야 한다
+  - [오답 · 함정: 페이로드] 페이로드 여부와 관계없는 중복 문제입니다. 정답의 근거: 공통은 밖, 차이만 안에 둡니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 공통은 밖, 차이만 안에 둡니다.  
+  
+왜 그런가요?  
+모든 배리언트에 공통인 내용(로봇 본체, 장착 플랜지)은 배리언트 '밖'에 두고, 다른 부분(그리퍼 형상)만 '안'에 둡니다. 각 배리언트에 전체 로봇을 복사해 넣으면 중복이 생깁니다.  
+  
+기억 팁: 차체는 하나, 바퀴만 교체.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 6단계 '설계 원칙: 공통은 밖, 차이만 안'
+
+</details>
+
+### Q-D2-216 · 2.6 · Intermediate · 적용 · doc-verified
+
+A client must still be able to switch LOD after delivery. What should the team avoid when packaging the asset?
+
+> 고객이 전달 후에도 LOD를 바꿀 수 있어야 합니다. 에셋을 묶을 때 팀이 피해야 할 것은 무엇입니까?
+
+- **A.** Keeping LODs in a variant set / LOD를 배리언트 세트에 두기
+  - [오답 · 함정: 배리언트] 배리언트 세트가 바로 LOD 선택을 가능하게 합니다.
+- **B.** Setting a default LOD selection / 기본 LOD 선택을 정하기
+  - [오답 · 함정: 기본 선택] 기본 선택을 정해 두는 것은 오히려 안전한 습관입니다.
+- **C.** Flattening it before delivery / 전달 전에 평탄화하기 ✅
+  - [정답] 평탄화하면 선택된 배리언트만 남고 나머지 대안이 사라지므로, 계속 골라야 하는 에셋은 평탄화해서 넘기면 안 됩니다.
+- **D.** Using a .usdz package / .usdz 패키지 사용
+  - [오답 · 함정: 패키지] 패키지 자체가 배리언트를 없애지는 않습니다. 정답의 근거: 선택이 필요한 에셋은 평탄화하지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 선택이 필요한 에셋은 평탄화하지 않습니다.  
+  
+왜 그런가요?  
+Flatten으로 단일 레이어를 만들면 현재 선택된 배리언트 내용만 구워지고 나머지 대안은 사라집니다. 대안을 계속 고를 수 있어야 하는 에셋은 평탄화해서 넘기면 안 됩니다.  
+  
+기억 팁: 메뉴판을 남겨 둬야 주문을 바꾼다.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 7단계 '평탄화하면 선택된 것만 남는다'
+
+</details>
+
+### Q-D2-217 · 2.6 · Intermediate · 분석 · doc-verified
+
+A new robot asset shows no gripper at all in a shot. Its gripper variant set has three variants, and nobody authored a selection. What is the safest fix in the asset?
+
+> 새 로봇 에셋이 샷에서 그리퍼를 전혀 보여 주지 않습니다. 그리퍼 배리언트 세트에 배리언트가 셋 있고 아무도 선택을 적지 않았습니다. 에셋에서 가장 안전한 해결책은 무엇입니까?
+
+- **A.** A default selection in the asset / 에셋에 기본 선택을 적는다 ✅
+  - [정답] 선택이 없으면 어떤 배리언트도 적용되지 않으므로 에셋 파일에서 기본 선택을 정해 두는 것이 안전합니다.
+- **B.** Reorder so the wanted one is first / 원하는 것을 첫 번째로 정렬
+  - [오답 · 함정: 첫 번째 자동] 첫 번째 배리언트가 자동으로 고르는 일은 없습니다.
+- **C.** Flatten the asset / 에셋을 평탄화한다
+  - [오답 · 함정: 평탄화] 선택 없이 평탄화하면 그리퍼가 계속 빠집니다. 정답의 근거: 에셋에 기본 선택을 정해 둡니다.
+- **D.** Add a fourth empty variant / 빈 네 번째 배리언트를 추가
+  - [오답 · 함정: 배리언트 추가] 배리언트를 늘려도 선택이 없으면 적용되지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 에셋에 기본 선택을 정해 둡니다.  
+  
+왜 그런가요?  
+어느 레이어에도 선택을 적지 않으면 그 세트의 어떤 배리언트도 적용되지 않습니다. 그래서 에셋 파일에서 기본 선택을 정해 두는 것이 안전합니다.  
+  
+기억 팁: 기본 주문을 미리 적어 두기.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 3단계 '선택이 없으면 아무 배리언트도 적용되지 않는다'
+
+</details>
+
+### Q-D2-218 · 2.6 · Intermediate · 적용 · doc-verified
+
+Only the 'suction' gripper needs a vacuum cup mesh brought in from another file. Where should that reference live?
+
+> 'suction' 그리퍼만 다른 파일에서 진공 컵 메시를 가져와야 합니다. 그 레퍼런스는 어디에 두어야 합니까?
+
+- **A.** In a separate sublayer per gripper / 그리퍼마다 별도 서브레이어
+  - [오답 · 함정: 서브레이어] 서브레이어는 대안 선택을 하지 못합니다. 정답의 근거: 차이 나는 부분은 그 배리언트 안에 둡니다.
+- **B.** On the robot outside all variants / 모든 배리언트 밖의 로봇에
+  - [오답 · 함정: 공통 위치] 밖에 두면 모든 그리퍼에 진공 컵이 붙습니다. 정답의 근거: 차이 나는 부분은 그 배리언트 안에 둡니다.
+- **C.** In the shot's root layer / 샷의 루트 레이어에
+  - [오답 · 함정: 샷] 에셋의 대안 구성은 에셋의 배리언트 안에 두는 것이 맞습니다.
+- **D.** Inside the suction variant / suction 배리언트 안 ✅
+  - [정답] 배리언트 안에는 레퍼런스도 넣을 수 있어, suction 배리언트 안에서만 진공 컵 메시를 레퍼런스할 수 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 차이 나는 부분은 그 배리언트 안에 둡니다.  
+  
+왜 그런가요?  
+배리언트 안에는 어트리뷰트 값뿐 아니라 자식 프림, 레퍼런스, 페이로드 등 어떤 오피니언이든 넣을 수 있습니다. 예를 들어 suction 배리언트 안에서만 진공 컵 메시를 레퍼런스할 수 있습니다.  
+  
+기억 팁: 그 옵션에만 그 부품.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 4단계 '배리언트 안에는 무엇이든 넣을 수 있다'
+
+</details>
+
+### Q-D2-219 · 2.6 · Advanced · 분석 · 심화 · code-verified
+
+A gripper variant set adds different child prims per variant, and the selection is switched. What does this code print?
+
+> 그리퍼 배리언트 세트가 배리언트마다 다른 자식 프림을 추가하고 선택을 바꿉니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd
+bench = Usd.Stage.CreateInMemory()
+robot = bench.DefinePrim("/Robot")
+gripper = robot.GetVariantSets().AddVariantSet("gripper")
+for choice, child in [("suction", "/Robot/Cup"), ("finger", "/Robot/FingerL")]:
+    gripper.AddVariant(choice)
+    gripper.SetVariantSelection(choice)
+    with gripper.GetVariantEditContext():
+        bench.DefinePrim(child)
+gripper.SetVariantSelection("suction")
+a = [str(p.GetPath()) for p in bench.Traverse()]
+gripper.SetVariantSelection("finger")
+print(a, [str(p.GetPath()) for p in bench.Traverse()])
+```
+
+- **A.** ['/Robot', '/Robot/Cup'] ['/Robot', '/Robot/FingerL'] ✅
+  - [정답] 선택된 배리언트의 자식만 Traverse()에 나타나고, 선택을 바꾸면 자식 구성도 바뀝니다.
+- **B.** ['/Robot', '/Robot/Cup', '/Robot/FingerL'] twice / ['/Robot', '/Robot/Cup', '/Robot/FingerL'] 두 번
+  - [오답 · 함정: 전부 보임] 선택되지 않은 배리언트의 프림은 보이지 않습니다. 정답의 근거: 선택된 배리언트의 자식만 보입니다.
+- **C.** ['/Robot'] ['/Robot']
+  - [오답 · 함정: 자식 불가] 배리언트 안에 자식 프림을 넣을 수 있습니다. 정답의 근거: 선택된 배리언트의 자식만 보입니다.
+- **D.** ['/Robot', '/Robot/FingerL'] ['/Robot', '/Robot/Cup']
+  - [오답 · 함정: 순서 뒤바뀜] 처음 선택은 suction이라 Cup이 먼저 보입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 선택된 배리언트의 자식만 보입니다.  
+  
+왜 그런가요?  
+gripper 세트의 'suction' 배리언트에 /Robot/Cup이, 'finger' 배리언트에 /Robot/FingerL이 있다면, 선택에 따라 Traverse()에 나타나는 자식이 바뀝니다. 선택되지 않은 배리언트의 프림은 보이지 않습니다.  
+  
+기억 팁: 옵션을 바꾸면 부품도 바뀐다.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 5단계 '선택을 바꾸면 자식 프림 구성도 바뀐다'
+
+</details>
+
+### Q-D2-220 · 2.6 · Advanced · 분석 · 심화 · code-verified
+
+A stage with a selected 'suction' gripper is flattened, and the result is opened. What does this code print?
+
+> 'suction' 그리퍼가 선택된 스테이지를 평탄화하고 그 결과를 엽니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd
+cellar = Usd.Stage.CreateInMemory()
+bot = cellar.DefinePrim("/Robot")
+grip = bot.GetVariantSets().AddVariantSet("gripper")
+for opt, part in [("suction", "/Robot/Cup"), ("finger", "/Robot/FingerL")]:
+    grip.AddVariant(opt)
+    grip.SetVariantSelection(opt)
+    with grip.GetVariantEditContext():
+        cellar.DefinePrim(part)
+grip.SetVariantSelection("suction")
+baked = Usd.Stage.Open(cellar.Flatten())
+print(baked.GetPrimAtPath("/Robot").GetVariantSets().GetNames(), [str(p.GetPath()) for p in baked.Traverse()])
+```
+
+- **A.** ['gripper'] ['/Robot', '/Robot/Cup', '/Robot/FingerL']
+  - [오답 · 함정: 전부 유지] 선택되지 않은 대안은 평탄화로 사라집니다. 정답의 근거: 평탄화 = 선택된 것만 굽기입니다.
+- **B.** ['gripper'] ['/Robot', '/Robot/Cup']
+  - [오답 · 함정: 세트 유지] 평탄화 결과에는 배리언트 세트가 남지 않습니다. 정답의 근거: 평탄화 = 선택된 것만 굽기입니다.
+- **C.** [] ['/Robot']
+  - [오답 · 함정: 선택도 소실] 선택된 배리언트 내용은 구워져 남습니다. 정답의 근거: 평탄화 = 선택된 것만 굽기입니다.
+- **D.** [] ['/Robot', '/Robot/Cup'] ✅
+  - [정답] 평탄화하면 선택된 배리언트 내용만 구워지고 배리언트 세트와 나머지 대안은 사라집니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 평탄화 = 선택된 것만 굽기입니다.  
+  
+왜 그런가요?  
+Flatten으로 단일 레이어를 만들면 현재 선택된 배리언트 내용만 구워지고(baked) 나머지 대안은 사라집니다. Flatten 후에는 다른 배리언트를 선택할 수 없습니다.  
+  
+기억 팁: 구운 빵은 다시 반죽이 안 된다.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 7단계 '평탄화하면 선택된 것만 남는다'
+
+</details>
+
+### Q-D2-221 · 2.6 · Beginner · 기억 · doc-verified
+
+In Python, what is a 'variant edit context' used for?
+
+> Python에서 'variant edit context'는 무엇에 씁니까?
+
+- **A.** Authoring inside one variant / 배리언트 안에 쓰기 ✅
+  - [정답] Variant edit context는 Python에서 특정 배리언트 안에 오피니언을 작성하도록 하는 컨텍스트입니다.
+- **B.** Deleting a variant set from a prim / 프림에서 배리언트 세트 삭제
+  - [오답 · 함정: 삭제] 삭제 기능이 아닙니다. 정답의 근거: 편집 컨텍스트는 배리언트 안에 쓰기 위한 것입니다.
+- **C.** Flattening the selected variant / 선택된 배리언트를 평탄화
+  - [오답 · 함정: 평탄화] 평탄화와는 별개의 기능입니다. 정답의 근거: 편집 컨텍스트는 배리언트 안에 쓰기 위한 것입니다.
+- **D.** Loading a payload inside a variant / 배리언트 안 페이로드 로드
+  - [오답 · 함정: 로드] 로드 제어 기능이 아닙니다. 정답의 근거: 편집 컨텍스트는 배리언트 안에 쓰기 위한 것입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 편집 컨텍스트는 배리언트 안에 쓰기 위한 것입니다.  
+  
+왜 그런가요?  
+Variant edit context는 Python에서 특정 배리언트 안에 오피니언을 작성하도록 하는 컨텍스트입니다.  
+  
+기억 팁: 그 옵션 상자 안에서 쓰기.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 핵심 용어
+
+</details>
+
+### Q-D2-222 · 2.6 · Beginner · 기억 · doc-verified
+
+What is the difference between a variant set and a variant?
+
+> 배리언트 세트와 배리언트의 차이는 무엇입니까?
+
+- **A.** A variant groups sets of choices / 배리언트가 세트를 묶는다
+  - [오답 · 함정: 정반대] 포함 관계가 뒤바뀌었습니다. 정답의 근거: 세트 = 대안 그룹, 배리언트 = 대안 하나입니다.
+- **B.** They are two names for one thing / 같은 것의 두 이름
+  - [오답 · 함정: 동의어] 세트와 그 안의 대안은 다른 단위입니다. 정답의 근거: 세트 = 대안 그룹, 배리언트 = 대안 하나입니다.
+- **C.** Set = group; variant = one choice / 세트는 묶음, 배리언트는 하나 ✅
+  - [정답] Variant set은 프림의 이름 있는 대안 그룹이고, Variant는 그 안의 대안 하나입니다.
+- **D.** A set is a file; a variant is a prim / 세트는 파일, 배리언트는 프림
+  - [오답 · 함정: 파일·프림] 둘 다 프림에 붙는 컴포지션 구조입니다. 정답의 근거: 세트 = 대안 그룹, 배리언트 = 대안 하나입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 세트 = 대안 그룹, 배리언트 = 대안 하나입니다.  
+  
+왜 그런가요?  
+Variant set은 프림의 이름 있는 대안 그룹이고, Variant는 배리언트 세트 안의 대안 하나입니다.  
+  
+기억 팁: 줄과 칸.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 핵심 용어
+
+</details>
+
+### Q-D2-223 · 2.6 · Beginner · 적용 · doc-verified
+
+Where should a sensible default gripper selection usually be authored?
+
+> 적절한 기본 그리퍼 선택은 보통 어디에 작성해야 합니까?
+
+- **A.** Only in each user's app settings / 사용자별 앱 설정에만
+  - [오답 · 함정: 앱 설정] 선택은 앱 설정이 아니라 레이어 데이터입니다. 정답의 근거: 기본 선택은 에셋 파일에 둡니다.
+- **B.** In the asset file / 에셋 파일 ✅
+  - [정답] 에셋 파일에서 기본 선택을 정해 두고, 필요하면 씬 레이어에서 더 강한 오피니언으로 바꿉니다.
+- **C.** Nowhere; the first variant is used / 아무 데도. 첫 배리언트가 쓰인다
+  - [오답 · 함정: 첫 번째 자동] 선택이 없으면 첫 번째 배리언트도 적용되지 않습니다.
+- **D.** In the session layer / 세션 레이어
+  - [오답 · 함정: 세션] 세션 레이어는 저장되지 않는 임시 편집용입니다. 정답의 근거: 기본 선택은 에셋 파일에 둡니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 기본 선택은 에셋 파일에 둡니다.  
+  
+왜 그런가요?  
+에셋에서 기본 선택을 정하고, 씬 레이어에서 더 강한 오피니언으로 선택을 바꿀 수 있습니다. 선택이 없으면 아무 배리언트도 적용되지 않으므로 기본 선택을 정해 두는 것이 안전합니다.  
+  
+기억 팁: 기본 주문은 에셋에.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 2단계 '선택도 오피니언이다', 3단계 '선택이 없으면 아무 배리언트도 적용되지 않는다'
+
+</details>
+
+### Q-D2-224 · 2.6 · Beginner · 이해 · doc-verified
+
+A prim has a 'color' set and an 'lod' set. Changing the color selection affects which set?
+
+> 프림에 'color' 세트와 'lod' 세트가 있습니다. color 선택을 바꾸면 어느 세트에 영향을 줍니까?
+
+- **A.** Neither until flattened / 평탄화 전엔 둘 다 아님
+  - [오답 · 함정: 평탄화] 선택 변경은 바로 반영됩니다. 정답의 근거: 세트마다 선택은 독립적입니다.
+- **B.** Both sets reset / 두 세트 모두 초기화
+  - [오답 · 함정: 전체 초기화] 다른 세트의 선택은 바뀌지 않습니다. 정답의 근거: 세트마다 선택은 독립적입니다.
+- **C.** Only the lod set / lod 세트만
+  - [오답 · 함정: 엉뚱한 세트] 바꾼 세트는 color입니다. 정답의 근거: 세트마다 선택은 독립적입니다.
+- **D.** Only the color set / color 세트만 ✅
+  - [정답] 세트마다 선택이 따로라 color 선택을 바꿔도 lod 선택은 그대로입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 세트마다 선택은 독립적입니다.  
+  
+왜 그런가요?  
+한 프림에 여러 배리언트 세트(그리퍼, 색상, LOD)를 둘 수 있고, 세트마다 한 번에 하나만 선택됩니다.  
+  
+기억 팁: 줄마다 따로 고른다.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 1단계 '배리언트 세트와 배리언트'
+
+</details>
+
+### Q-D2-225 · 2.6 · Beginner · 이해 · doc-verified
+
+A vendor wants to send one robot that comes in three paint colors. Which approach is easiest to maintain?
+
+> 공급사가 세 가지 도장 색으로 나오는 로봇 하나를 보내려 합니다. 관리하기 가장 쉬운 방법은 무엇입니까?
+
+- **A.** Three sublayers stacked together / 함께 쌓은 서브레이어 셋
+  - [오답 · 함정: 서브레이어] 서브레이어는 모두 겹쳐서 하나만 고를 수 없습니다.
+- **B.** Three full copies of the robot file / 로봇 파일 전체 사본 셋
+  - [오답 · 함정: 파일 복사] 사본마다 같은 수정을 반복해야 합니다. 정답의 근거: 대안은 배리언트 세트로 둡니다.
+- **C.** One asset with a color variant set / 에셋 하나 + 색 배리언트 ✅
+  - [정답] 옵션마다 차를 통째로 새로 만들지 않듯, 공통 본체는 하나로 두고 달라지는 색만 배리언트로 바꿉니다.
+- **D.** A payload for each color / 색마다 페이로드
+  - [오답 · 함정: 페이로드] 페이로드는 로드 제어용입니다. 정답의 근거: 대안은 배리언트 세트로 둡니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 대안은 배리언트 세트로 둡니다.  
+  
+왜 그런가요?  
+옵션마다 차를 통째로 새로 만들지 않고, 차체는 하나로 두고 달라지는 부품만 바꿔 끼웁니다. 배리언트 세트는 프림에 '선택 가능한 대안 묶음'을 붙이는 기능입니다.  
+  
+기억 팁: 차체 하나, 색 옵션.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 1단계 '배리언트 세트와 배리언트'
+
+</details>
+
+### Q-D2-226 · 2.6 · Intermediate · 분석 · doc-verified
+
+A TD sets torque in the 'heavy' variant but sees no change. The asset's selection is 'light'. What is the most likely explanation?
+
+> TD가 'heavy' 배리언트 안에 토크를 넣었지만 변화가 보이지 않습니다. 에셋의 선택은 'light'입니다. 가장 가능성 높은 설명은 무엇입니까?
+
+- **A.** Variants can't hold attributes / 배리언트는 어트리뷰트를 못 담는다
+  - [오답 · 함정: 내용 제한] 배리언트에는 어떤 오피니언이든 넣을 수 있습니다. 정답의 근거: 선택되지 않은 배리언트는 적용되지 않습니다.
+- **B.** Its variant isn't selected / 그 배리언트가 선택되지 않았다 ✅
+  - [정답] 선택되지 않은 배리언트의 내용은 보이지 않으므로, heavy를 선택해야 그 토크가 적용됩니다.
+- **C.** Torque needs a time sample / 토크에 타임 샘플이 필요하다
+  - [오답 · 함정: 샘플] 타임 샘플 여부가 원인이 아닙니다. 정답의 근거: 선택되지 않은 배리언트는 적용되지 않습니다.
+- **D.** The heavy variant must be first / heavy가 첫 번째여야 한다
+  - [오답 · 함정: 순서] 배리언트 순서는 선택과 관계없습니다. 정답의 근거: 선택되지 않은 배리언트는 적용되지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 선택되지 않은 배리언트는 적용되지 않습니다.  
+  
+왜 그런가요?  
+선택되지 않은 배리언트의 프림은 보이지 않습니다. 값을 확인하려면 해당 배리언트가 선택되어 있는지 먼저 봅니다.  
+  
+기억 팁: 고르지 않은 옵션은 장착 안 됨.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 2단계 '선택도 오피니언이다', 5단계 '선택을 바꾸면 자식 프림 구성도 바뀐다'
+
+</details>
+
+### Q-D2-227 · 2.6 · Intermediate · 적용 · doc-verified
+
+An internal reviewer only needs a static snapshot of the 'finger' configuration and will never switch grippers. Is flattening acceptable here?
+
+> 내부 리뷰어는 'finger' 구성의 정적 스냅숏만 필요하고 그리퍼를 바꿀 일이 없습니다. 여기서 평탄화해도 됩니까?
+
+- **A.** Yes, if finger is selected first / 된다. finger를 먼저 선택한다면 ✅
+  - [정답] 평탄화하면 현재 선택된 배리언트만 구워지므로, 대안이 필요 없는 스냅숏이라면 finger를 선택한 뒤 평탄화할 수 있습니다.
+- **B.** No; flattening keeps no geometry / 안 된다. 평탄화는 형상을 안 남긴다
+  - [오답 · 함정: 형상 소실] 선택된 배리언트의 내용은 구워져 남습니다. 정답의 근거: 대안이 필요 없으면 선택 후 평탄화할 수 있습니다.
+- **C.** Yes; it keeps all grippers anyway / 된다. 어차피 모든 그리퍼가 남는다
+  - [오답 · 함정: 전부 유지] 평탄화하면 선택되지 않은 대안은 사라집니다. 정답의 근거: 대안이 필요 없으면 선택 후 평탄화할 수 있습니다.
+- **D.** No; flattening is never allowed / 안 된다. 평탄화는 항상 금지
+  - [오답 · 함정: 전면 금지] 대안을 계속 골라야 하는 에셋만 평탄화하면 안 됩니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 대안이 필요 없으면 선택 후 평탄화할 수 있습니다.  
+  
+왜 그런가요?  
+Flatten으로 단일 레이어를 만들면 현재 선택된 배리언트 내용만 구워지고 나머지 대안은 사라집니다. 대안을 계속 고를 수 있어야 하는 에셋은 평탄화해서 넘기면 안 됩니다.  
+  
+기억 팁: 고를 일 없으면 구워도 된다.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 7단계 '평탄화하면 선택된 것만 남는다'
+
+</details>
+
+### Q-D2-228 · 2.6 · Intermediate · 분석 · doc-verified
+
+Two shots reference the same robot asset. Shot A wants 'suction' and shot B wants 'finger'. A lead proposes editing the asset's selection before rendering each shot. What is the better approach?
+
+> 두 샷이 같은 로봇 에셋을 레퍼런스합니다. 샷 A는 'suction', 샷 B는 'finger'를 원합니다. 리드가 샷을 렌더할 때마다 에셋 선택을 고치자고 합니다. 더 나은 방법은 무엇입니까?
+
+- **A.** Keep editing the asset each time / 매번 에셋을 고친다
+  - [오답 · 함정: 원본 수정] 두 샷이 같은 에셋을 공유해 서로의 결과를 망칩니다.
+- **B.** Duplicate the asset for each shot / 샷마다 에셋 복제
+  - [오답 · 함정: 복제] 복제하면 에셋 업데이트를 따로 관리해야 합니다. 정답의 근거: 선택은 각 샷 레이어에서 덮어씁니다.
+- **C.** Each shot authors its own selection / 샷마다 선택 작성 ✅
+  - [정답] 선택도 오피니언이라 각 샷 레이어에서 더 강한 선택을 적으면 에셋을 고치지 않고 샷마다 다르게 고를 수 있습니다.
+- **D.** Flatten each shot's asset / 샷마다 에셋을 평탄화
+  - [오답 · 함정: 평탄화] 평탄화하면 대안이 사라져 이후 변경이 어렵습니다. 정답의 근거: 선택은 각 샷 레이어에서 덮어씁니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 선택은 각 샷 레이어에서 덮어씁니다.  
+  
+왜 그런가요?  
+배리언트 '선택' 자체도 오피니언이라 에셋에서 기본 선택을 정하고, 씬 레이어에서 더 강한 오피니언으로 선택을 바꿀 수 있습니다.  
+  
+기억 팁: 주문은 테이블마다 따로.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 2단계 '선택도 오피니언이다'
+
+</details>
+
+### Q-D2-229 · 2.6 · Intermediate · 이해 · doc-verified
+
+Why must a shared mounting flange sit outside the gripper variants?
+
+> 공통 장착 플랜지를 그리퍼 배리언트 밖에 두어야 하는 이유는 무엇입니까?
+
+- **A.** Variants cannot hold meshes / 배리언트는 메시를 못 담아서
+  - [오답 · 함정: 메시 불가] 배리언트에는 어떤 오피니언이든 넣을 수 있습니다. 정답의 근거: 공통 부분은 배리언트 밖입니다.
+- **B.** It is common to every variant / 모든 배리언트에 공통이라서 ✅
+  - [정답] 공통 내용은 배리언트 밖에 두어야 중복 없이 한 곳만 고치면 됩니다. 공통 부분은 배리언트 밖입니다.
+- **C.** Flanges must be payloads / 플랜지는 페이로드여야 해서
+  - [오답 · 함정: 페이로드] 페이로드 여부와 관계없는 설계 원칙입니다. 정답의 근거: 공통 부분은 배리언트 밖입니다.
+- **D.** Outside prims are stronger / 밖의 프림이 더 강해서
+  - [오답 · 함정: 강도] 배치 위치를 강도 때문에 정하는 것이 아닙니다. 정답의 근거: 공통 부분은 배리언트 밖입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 공통 부분은 배리언트 밖입니다.  
+  
+왜 그런가요?  
+모든 배리언트에 공통인 내용(로봇 본체, 장착 플랜지)은 배리언트 '밖'에 두고, 다른 부분(그리퍼 형상)만 '안'에 둡니다.  
+  
+기억 팁: 공통은 밖, 차이는 안.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 6단계 '설계 원칙: 공통은 밖, 차이만 안'
+
+</details>
+
+### Q-D2-230 · 2.6 · Intermediate · 적용 · doc-verified
+
+A look-dev artist wants to check every paint option on a car asset in quick succession without editing files. What should they do?
+
+> 룩데브 아티스트가 파일을 고치지 않고 자동차 에셋의 모든 도장 옵션을 빠르게 차례로 확인하려 합니다. 어떻게 해야 합니까?
+
+- **A.** Switch the selection in turn / 도장 선택을 차례로 바꾼다 ✅
+  - [정답] 배리언트 세트는 선택만 바꾸면 같은 에셋이 다른 모습이 되므로, 선택을 바꿔 가며 확인합니다.
+- **B.** Open each color's file copy / 색별 파일 사본을 연다
+  - [오답 · 함정: 사본] 사본이 필요 없습니다. 선택만 바꾸면 됩니다. 정답의 근거: 선택만 바꿔 대안을 확인합니다.
+- **C.** Flatten once per color / 색마다 한 번씩 평탄화
+  - [오답 · 함정: 평탄화] 평탄화는 확인용 전환 방법이 아닙니다. 정답의 근거: 선택만 바꿔 대안을 확인합니다.
+- **D.** Reload payloads per color / 색마다 페이로드 다시 로드
+  - [오답 · 함정: 페이로드] 로드 제어와 색 선택은 별개입니다. 정답의 근거: 선택만 바꿔 대안을 확인합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 선택만 바꿔 대안을 확인합니다.  
+  
+왜 그런가요?  
+배리언트 세트(Variant Set)는 프림에 '선택 가능한 대안 묶음'을 붙이는 기능이며, 선택만 바꾸면 같은 에셋이 다른 모습이 됩니다.  
+  
+기억 팁: 옵션 버튼만 누르기.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 1단계 '배리언트 세트와 배리언트'
+
+</details>
+
+### Q-D2-231 · 2.6 · Advanced · 분석 · 심화 · code-verified
+
+A color variant is authored but its selection is cleared afterward. What does this code print?
+
+> 색 배리언트를 작성한 뒤 선택을 지웁니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+paint_shop = Usd.Stage.CreateInMemory()
+body = paint_shop.DefinePrim("/Car/Body")
+paint = body.GetVariantSets().AddVariantSet("paint")
+paint.AddVariant("red")
+paint.SetVariantSelection("red")
+with paint.GetVariantEditContext():
+    body.CreateAttribute("finish", Sdf.ValueTypeNames.String).Set("red")
+paint.ClearVariantSelection()
+print(body.GetAttribute("finish").Get(), repr(paint.GetVariantSelection()))
+```
+
+- **A.** red ''
+  - [오답 · 함정: 작성 = 적용] 배리언트 안에 작성했어도 선택되지 않으면 적용되지 않습니다.
+- **B.** None '' ✅
+  - [정답] 선택이 없으면 그 세트의 어떤 배리언트도 적용되지 않아 값이 없고, 선택 문자열도 비어 있습니다.
+- **C.** red 'red'
+  - [오답 · 함정: 선택 유지] ClearVariantSelection으로 선택을 지웠습니다.
+- **D.** None 'red'
+  - [오답 · 함정: 선택만 남음] 선택 문자열도 지워져 비어 있습니다. 정답의 근거: 선택이 없으면 배리언트가 적용되지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 선택이 없으면 배리언트가 적용되지 않습니다.  
+  
+왜 그런가요?  
+어느 레이어에도 선택을 적지 않으면(폴백 선택도 없으면), 그 세트의 어떤 배리언트도 적용되지 않습니다. 첫 번째 배리언트가 자동으로 고르는 일도 없습니다.  
+  
+기억 팁: 주문서가 비면 접시도 빈다.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 3단계 '선택이 없으면 아무 배리언트도 적용되지 않는다'
+
+</details>
+
+### Q-D2-232 · 2.6 · Advanced · 분석 · 심화 · code-verified
+
+An asset sets its default gripper to 'suction', and a stronger shot layer selects 'finger'. What does this code print?
+
+> 에셋이 기본 그리퍼를 'suction'으로 정하고, 더 강한 샷 레이어가 'finger'를 선택합니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+shot_layer = Sdf.Layer.CreateAnonymous()
+asset_layer = Sdf.Layer.CreateAnonymous()
+st = Usd.Stage.CreateInMemory()
+st.GetRootLayer().subLayerPaths = [shot_layer.identifier, asset_layer.identifier]
+st.SetEditTarget(Usd.EditTarget(asset_layer))
+arm = st.DefinePrim("/Arm")
+grip = arm.GetVariantSets().AddVariantSet("gripper")
+for v in ("suction", "finger"):
+    grip.AddVariant(v)
+grip.SetVariantSelection("suction")
+st.SetEditTarget(Usd.EditTarget(shot_layer))
+arm.GetVariantSets().GetVariantSet("gripper").SetVariantSelection("finger")
+print(arm.GetVariantSets().GetVariantSelection("gripper"))
+```
+
+- **A.** suction
+  - [오답 · 함정: 에셋 우선] 에셋의 기본 선택은 더 약한 레이어에 있어 샷 선택에 집니다.
+- **B.** finger ✅
+  - [정답] 배리언트 선택도 오피니언이라 더 강한 샷 레이어의 선택이 에셋의 기본 선택을 이깁니다.
+- **C.** suction,finger
+  - [오답 · 함정: 동시 선택] 한 세트에서는 하나만 선택됩니다. 정답의 근거: 선택은 더 강한 레이어가 이깁니다.
+- **D.** empty string / 빈 문자열
+  - [오답 · 함정: 충돌 무효] 선택 오피니언도 강도 규칙으로 하나가 정해집니다. 정답의 근거: 선택은 더 강한 레이어가 이깁니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 선택은 더 강한 레이어가 이깁니다.  
+  
+왜 그런가요?  
+배리언트 '선택' 자체도 오피니언(메타데이터)입니다. 에셋에서 기본 선택을 정하고, 씬 레이어에서 더 강한 오피니언으로 선택을 바꿀 수 있습니다.  
+  
+기억 팁: 샷 주문이 기본 주문을 이긴다.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 2단계 '선택도 오피니언이다'
+
+</details>
+
+### Q-D2-233 · 2.6 · Advanced · 분석 · doc-verified
+
+A vendor delivers a flattened robot to a client who needs to choose between three grippers in their own pipeline. The client reports only one gripper exists. What happened, and what should the vendor send instead?
+
+> 공급사가 자기 파이프라인에서 그리퍼 세 종류 중 고르려는 고객에게 평탄화한 로봇을 보냈습니다. 고객은 그리퍼가 하나뿐이라고 보고합니다. 무슨 일이 있었고 공급사는 무엇을 보내야 합니까?
+
+- **A.** One was baked; send it unflattened / 하나만 구워짐. 원본 전달 ✅
+  - [정답] 평탄화하면 선택된 배리언트만 구워지므로, 대안을 골라야 하는 고객에게는 배리언트 세트가 살아 있는 에셋을 보내야 합니다.
+- **B.** The client must re-select variants / 고객이 배리언트를 다시 골라야 한다
+  - [오답 · 함정: 재선택] 평탄화 결과에는 고를 대안이 남아 있지 않습니다. 정답의 근거: 선택이 필요한 고객에게는 평탄화하지 않은 에셋을 보냅니다.
+- **C.** Send three flattened copies instead / 평탄화 사본 셋을 보낸다
+  - [오답 · 함정: 사본 셋] 사본은 관리가 어렵고 고객 파이프라인의 선택 구조를 주지 못합니다.
+- **D.** Convert the flattened file to .usda / 평탄화 파일을 .usda로 변환
+  - [오답 · 함정: 포맷] 포맷을 바꿔도 사라진 대안은 돌아오지 않습니다. 정답의 근거: 선택이 필요한 고객에게는 평탄화하지 않은 에셋을 보냅니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 선택이 필요한 고객에게는 평탄화하지 않은 에셋을 보냅니다.  
+  
+왜 그런가요?  
+Flatten으로 단일 레이어를 만들면 현재 선택된 배리언트 내용만 구워지고(baked) 나머지 대안은 사라집니다. 대안을 계속 고를 수 있어야 하는 에셋은 평탄화해서 넘기면 안 됩니다.  
+  
+기억 팁: 메뉴판째 보내야 주문할 수 있다.  
+  
+다시 볼 곳: 레슨 「배리언트 세트」 7단계 '평탄화하면 선택된 것만 남는다'
+
+</details>
+
+### Q-D2-234 · 2.7 · Beginner · 이해 · doc-verified
+
+An artist's value doesn't show, so they add an even stronger layer to force it. Why is this a poor fix?
+
+> 아티스트의 값이 보이지 않자 더 강한 레이어를 추가해 강제로 보이게 합니다. 이것이 나쁜 해결책인 이유는 무엇입니까?
+
+- **A.** It slows rendering by half / 렌더링을 절반으로 느리게 한다
+  - [오답 · 함정: 성능] 성능이 아니라 원인 은폐가 문제입니다. 정답의 근거: 덮어쓰기는 진단이 아닙니다.
+- **B.** Stronger layers are never allowed / 더 강한 레이어는 절대 허용되지 않는다
+  - [오답 · 함정: 금지 규칙] 레이어 추가 자체가 금지된 것은 아닙니다. 진단 없이 덮는 것이 문제입니다.
+- **C.** It hides the cause and adds clutter / 원인을 숨기고 설명 못 할 레이어를 늘린다 ✅
+  - [정답] 무작정 레이어를 하나 더 추가해 덮어쓰면 원인이 숨겨질 뿐이고, 설명할 수 없는 레이어가 늘어납니다.
+- **D.** It deletes the original value / 원래 값을 지운다
+  - [오답 · 함정: 삭제] 덮어쓸 뿐 원래 값을 지우지 않습니다. 정답의 근거: 덮어쓰기는 진단이 아닙니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 덮어쓰기는 진단이 아닙니다.  
+  
+왜 그런가요?  
+값이 안 보일 때 더 강한 레이어를 하나 더 얹는 것은 원인을 숨길 뿐입니다. 무작정 레이어를 하나 더 추가해 덮어쓰면 설명할 수 없는 레이어가 늘어납니다.  
+  
+기억 팁: 옆에 전등 하나 더 달기 금지.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D2-235 · 2.7 · Beginner · 기억 · doc-verified
+
+Which call lists, strongest first, every opinion contributing to a property?
+
+> 어떤 프로퍼티에 기여하는 모든 오피니언을 강한 순서로 나열하는 호출은 무엇입니까?
+
+- **A.** prim.GetChildren()
+  - [오답 · 함정: 자식] 자식 프림 목록입니다. 정답의 근거: 오피니언 목록은 GetPropertyStack()입니다.
+- **B.** attr.GetTimeSamples()
+  - [오답 · 함정: 샘플 목록] 타임 샘플의 시간 목록일 뿐 오피니언 출처 목록이 아닙니다.
+- **C.** stage.GetRootLayer()
+  - [오답 · 함정: 루트 레이어] 루트 레이어 하나를 돌려줄 뿐입니다. 정답의 근거: 오피니언 목록은 GetPropertyStack()입니다.
+- **D.** attr.GetPropertyStack() ✅
+  - [정답] GetPropertyStack()으로 강한 순서의 오피니언 목록을 보면 대부분 원인이 드러납니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 오피니언 목록은 GetPropertyStack()입니다.  
+  
+왜 그런가요?  
+Python의 GetPrimStack(), GetPropertyStack(), GetResolveInfo()가 진단 도구입니다. GetPropertyStack()으로 강한 순서의 오피니언 목록을 확인합니다.  
+  
+기억 팁: 결재 라인 명단 보기.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 6단계 '진단 도구', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D2-236 · 2.7 · Beginner · 이해 · doc-verified
+
+What is the first check in the diagnosis order when a value is missing?
+
+> 값이 보이지 않을 때 진단 순서의 첫 확인은 무엇입니까?
+
+- **A.** Check the renderer and display settings / 렌더러와 디스플레이 설정 확인
+  - [오답 · 함정: 렌더] 렌더 설정은 오피니언 진단 순서에 없습니다. 정답의 근거: 첫 단계는 대상 확인입니다.
+- **B.** Add a stronger override layer / 더 강한 오버라이드 레이어 추가
+  - [오답 · 함정: 덮어쓰기] 덮어쓰기는 진단이 아니라 원인을 숨기는 일입니다. 정답의 근거: 첫 단계는 대상 확인입니다.
+- **C.** Confirm the exact target first / 정확한 대상부터 확인 ✅
+  - [정답] 먼저 어떤 프림 경로의, 어떤 프로퍼티가, 어느 레이어에서, 어떤 값이어야 하는지 대상을 확인합니다.
+- **D.** Re-save every layer in the stack / 스택의 모든 레이어를 다시 저장
+  - [오답 · 함정: 재저장] 강도는 저장 시각과 무관해 재저장으로 풀리지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 첫 단계는 대상 확인입니다.  
+  
+왜 그런가요?  
+먼저 대상 확인: 어떤 프림 경로의, 어떤 프로퍼티가, 어느 레이어에서, 어떤 값이어야 하는가? 그다음 레이어 참여를 확인합니다.  
+  
+기억 팁: 차단기보다 먼저 어느 전구인지.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 2단계 '대상과 레이어 참여 확인', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D2-237 · 2.7 · Beginner · 기억 · doc-verified
+
+What extra information does GetResolveInfo() provide?
+
+> GetResolveInfo()는 어떤 추가 정보를 줍니까?
+
+- **A.** The render time of the prim in seconds / 초 단위의 프림 렌더 시간
+  - [오답 · 함정: 렌더] 렌더 정보와 관계없습니다. 정답의 근거: GetResolveInfo()는 값의 출처 종류를 알려 줍니다.
+- **B.** The file size of each contributing layer / 기여하는 레이어별 파일 크기
+  - [오답 · 함정: 크기] 파일 크기 정보는 주지 않습니다. 정답의 근거: GetResolveInfo()는 값의 출처 종류를 알려 줍니다.
+- **C.** Who last saved the strongest layer / 가장 강한 레이어를 마지막에 저장한 사람
+  - [오답 · 함정: 작성자] 저장한 사람 정보는 주지 않습니다. 정답의 근거: GetResolveInfo()는 값의 출처 종류를 알려 줍니다.
+- **D.** Where the resolved value came from / 해석된 값의 출처 종류 ✅
+  - [정답] GetResolveInfo()는 값이 기본값에서 왔는지, 타임 샘플에서 왔는지 같은 출처 종류도 알려 줍니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. GetResolveInfo()는 값의 출처 종류를 알려 줍니다.  
+  
+왜 그런가요?  
+GetResolveInfo()는 값이 기본값에서 왔는지, 타임 샘플에서 왔는지 같은 출처 종류도 알려 줍니다. Resolve info는 기본값/타임 샘플/폴백 중 어디서 왔는지 알려 주는 정보입니다.  
+  
+기억 팁: 어디서 왔니?  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 6단계 '진단 도구'
+
+</details>
+
+### Q-D2-238 · 2.7 · Beginner · 이해 · doc-verified
+
+An override was written to /World/Robbot instead of /World/Robot. What happens?
+
+> 오버라이드를 /World/Robot 대신 /World/Robbot에 적었습니다. 어떻게 됩니까?
+
+- **A.** USD fixes the typo automatically on open / 열 때 USD가 오타를 자동으로 고친다
+  - [오답 · 함정: 자동 수정] USD는 경로를 추측해 고치지 않습니다. 정답의 근거: 오타 over는 조용히 새 스펙을 만들 뿐입니다.
+- **B.** A stray spec; the robot is unchanged / 엉뚱한 스펙만 생기고 로봇은 그대로 ✅
+  - [정답] 경로를 잘못 적은 over는 오류 없이 정의되지 않은 새 프림 스펙을 만들 뿐이라 원래 프림은 바뀌지 않습니다.
+- **C.** The stage refuses to open with an error / 스테이지가 오류를 내며 열리지 않는다
+  - [오답 · 함정: 열기 실패] 오류 없이 열리기 때문에 더 알아채기 어렵습니다. 정답의 근거: 오타 over는 조용히 새 스펙을 만들 뿐입니다.
+- **D.** The robot gets the value anyway / 비슷한 경로라서 로봇이 어쨌든 그 값을 받는다
+  - [오답 · 함정: 유사 경로] 다른 경로의 오피니언은 로봇에 적용되지 않습니다. 정답의 근거: 오타 over는 조용히 새 스펙을 만들 뿐입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 오타 over는 조용히 새 스펙을 만들 뿐입니다.  
+  
+왜 그런가요?  
+경로를 잘못 적은 over는 오류 없이 정의되지 않은 새 프림 스펙을 만들 뿐이라, 원래 프림은 바뀌지 않습니다.  
+  
+기억 팁: 엉뚱한 집 문에 붙인 메모.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 5단계 '질의 시간과 경로/활성 상태'
+
+</details>
+
+### Q-D2-239 · 2.7 · Intermediate · 분석 · doc-verified
+
+A shading fix lives inside a payload that the reviewer's stage opened with LoadNone. Which diagnosis step finds this?
+
+> 셰이딩 수정이 리뷰어가 LoadNone으로 연 스테이지의 페이로드 안에 있습니다. 어떤 진단 단계에서 찾을 수 있습니까?
+
+- **A.** Edit target / 편집 대상
+  - [오답 · 함정: 편집 대상] 편집 대상은 엉뚱한 레이어에 썼는지 봅니다. 정답의 근거: 언로드된 페이로드는 로드 상태 단계에서 찾습니다.
+- **B.** Query time / 질의 시간
+  - [오답 · 함정: 시간] 질의 시간은 Default와 타임 샘플 차이를 봅니다. 정답의 근거: 언로드된 페이로드는 로드 상태 단계에서 찾습니다.
+- **C.** Load state / 로드 상태 ✅
+  - [정답] 로드 상태 단계에서 오피니언이 언로드된 페이로드 안에 있지 않은지 확인합니다.
+- **D.** Path typo / 경로 오타
+  - [오답 · 함정: 경로] 경로 오타 단계는 프림 경로가 맞는지 봅니다. 정답의 근거: 언로드된 페이로드는 로드 상태 단계에서 찾습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 언로드된 페이로드는 로드 상태 단계에서 찾습니다.  
+  
+왜 그런가요?  
+로드 상태: 오피니언이 언로드된 페이로드 안에 있지 않은가? 배리언트: 오피니언이 선택되지 않은 배리언트 안에 있지 않은가?  
+  
+기억 팁: 차단기가 내려가 있나.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 3단계 '로드 상태와 배리언트'
+
+</details>
+
+### Q-D2-240 · 2.7 · Intermediate · 분석 · doc-verified
+
+A value was keyed with time samples, but a QA script reads it with Get() and no time and reports 'missing'. Which step explains this?
+
+> 값을 타임 샘플로 키했는데 QA 스크립트가 시간 없이 Get()으로 읽고 '없음'으로 보고합니다. 어떤 단계가 이를 설명합니까?
+
+- **A.** Layer participation check / 레이어 참여
+  - [오답 · 함정: 참여] 레이어는 스테이지에 포함되어 있습니다. 문제는 질의 시간입니다.
+- **B.** Query time / 질의 시간 ✅
+  - [정답] 타임 샘플로 썼는데 Default 시간으로 조회하면 값이 보이지 않을 수 있습니다.
+- **C.** Variant selection check / 배리언트 선택
+  - [오답 · 함정: 배리언트] 배리언트와 관계없는 증상입니다. 정답의 근거: Default 질의와 타임 샘플 차이는 질의 시간 단계입니다.
+- **D.** Payload load state / 로드 상태
+  - [오답 · 함정: 로드] 페이로드와 관계없는 증상입니다. 정답의 근거: Default 질의와 타임 샘플 차이는 질의 시간 단계입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. Default 질의와 타임 샘플 차이는 질의 시간 단계입니다.  
+  
+왜 그런가요?  
+질의 시간: 타임 샘플로 썼는데 Default 시간으로 조회하거나, 더 강한 기본값이 가리고 있지 않은가?  
+  
+기억 팁: 언제를 물었는지 확인.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 5단계 '질의 시간과 경로/활성 상태'
+
+</details>
+
+### Q-D2-241 · 2.7 · Intermediate · 적용 · doc-verified
+
+A layout fix isn't showing. The shot's subLayers list contains 'layuot.usda' while the file is named layout.usda. Which step catches this?
+
+> 레이아웃 수정이 보이지 않습니다. 샷의 subLayers 목록에는 'layuot.usda'가 있지만 파일 이름은 layout.usda입니다. 어떤 단계에서 잡힙니까?
+
+- **A.** Layer participation / 레이어 참여 ✅
+  - [정답] 레이어 참여 단계에서 서브레이어 목록, 레퍼런스 경로 오타, 에셋 경로 해석 실패를 확인합니다.
+- **B.** Stronger opinion check / 더 강한 오피니언
+  - [오답 · 함정: 강도] 레이어가 아예 참여하지 않았으므로 강도 문제가 아닙니다.
+- **C.** Query time check / 질의 시간
+  - [오답 · 함정: 시간] 시간과 관계없는 경로 문제입니다. 정답의 근거: 경로 오타로 빠진 레이어는 레이어 참여 단계입니다.
+- **D.** Variant selection check / 배리언트 선택
+  - [오답 · 함정: 배리언트] 배리언트와 관계없습니다. 정답의 근거: 경로 오타로 빠진 레이어는 레이어 참여 단계입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 경로 오타로 빠진 레이어는 레이어 참여 단계입니다.  
+  
+왜 그런가요?  
+레이어 참여: 그 레이어가 실제로 스테이지에 포함되어 있나? 서브레이어 목록, 레퍼런스 경로 오타, 에셋 경로 해석 실패를 확인합니다.  
+  
+기억 팁: 전선이 꽂혀 있나.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 2단계 '대상과 레이어 참여 확인'
+
+</details>
+
+### Q-D2-242 · 2.7 · Intermediate · 분석 · doc-verified
+
+GetPropertyStack() for /Cell/Robot.speed lists safety.usda first and your layout.usda second. Your value is 0.5 but the stage shows 0.25. What is the cause?
+
+> /Cell/Robot.speed의 GetPropertyStack()에 safety.usda가 첫 번째, 내 layout.usda가 두 번째로 나옵니다. 내 값은 0.5인데 스테이지는 0.25입니다. 원인은 무엇입니까?
+
+- **A.** The stack is weakest first / 스택은 약한 것부터 나온다
+  - [오답 · 함정: 순서 오해] 프로퍼티 스택은 강한 순서입니다. 정답의 근거: 스택 첫 번째가 가장 강한 오피니언입니다.
+- **B.** layout.usda failed to load / layout.usda 레이어 로드 실패
+  - [오답 · 함정: 로드 실패] 스택에 나온다면 레이어는 참여하고 있습니다. 정답의 근거: 스택 첫 번째가 가장 강한 오피니언입니다.
+- **C.** The two values are averaged / 두 값을 평균 낸다
+  - [오답 · 함정: 평균] USD는 평균 내지 않습니다. 정답의 근거: 스택 첫 번째가 가장 강한 오피니언입니다.
+- **D.** safety.usda is stronger / safety.usda가 더 강하다 ✅
+  - [정답] 프로퍼티 스택은 강한 순서이므로 첫 번째인 safety.usda의 값이 이깁니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 스택 첫 번째가 가장 강한 오피니언입니다.  
+  
+왜 그런가요?  
+더 강한 오피니언: 더 강한 레이어/아크에 같은 프로퍼티 오피니언이 있지 않은가? attr.GetPropertyStack()으로 강한 순서의 오피니언 목록을 확인합니다.  
+  
+기억 팁: 명단 맨 위가 결재권자.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 4단계 '더 강한 오피니언과 편집 대상', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D2-243 · 2.7 · Intermediate · 적용 · doc-verified
+
+A prim and all its children vanished from the viewer after a review session, though no data was deleted. Which check should come first in the path/active step?
+
+> 리뷰 세션 뒤 프림과 그 자식이 모두 뷰어에서 사라졌지만 데이터는 지워지지 않았습니다. 경로/활성 단계에서 무엇을 먼저 확인해야 합니까?
+
+- **A.** Whether the layer was renamed / 레이어 이름이 바뀌었는지
+  - [오답 · 함정: 이름] 자식까지 통째로 사라진 증상과 먼 원인입니다. 정답의 근거: 자식까지 사라지면 active를 먼저 봅니다.
+- **B.** Whether the file is .usdc / 파일이 .usdc인지
+  - [오답 · 함정: 포맷] 포맷은 프림의 활성 여부와 관계없습니다. 정답의 근거: 자식까지 사라지면 active를 먼저 봅니다.
+- **C.** Whether timeCodesPerSecond is 24 / timeCodesPerSecond가 24인지
+  - [오답 · 함정: 시간] 시간 설정은 프림을 사라지게 하지 않습니다. 정답의 근거: 자식까지 사라지면 active를 먼저 봅니다.
+- **D.** Whether active = false was authored / active = false가 작성됐는지 ✅
+  - [정답] 경로/활성 상태 단계에서 프림 경로 오타, active = false, 인스턴스 프록시 편집 시도 등을 확인합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 자식까지 사라지면 active를 먼저 봅니다.  
+  
+왜 그런가요?  
+경로/활성 상태: 프림 경로 오타, active = false, 인스턴스 프록시 편집 시도 등을 확인합니다. active = false이면 프림과 하위 계층이 합성 결과에서 비활성화됩니다.  
+  
+기억 팁: 스위치가 꺼졌나.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 5단계 '질의 시간과 경로/활성 상태'
+
+</details>
+
+### Q-D2-244 · 2.7 · Advanced · 분석 · 심화 · code-verified
+
+A safety override was typed with a misspelled path. What does this code print?
+
+> 안전 오버라이드를 경로 오타로 적었습니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+plant = Usd.Stage.CreateInMemory()
+plant.DefinePrim("/Cell/Robot").CreateAttribute("speed", Sdf.ValueTypeNames.Double).Set(1.0)
+plant.OverridePrim("/Cell/Robbot").CreateAttribute("speed", Sdf.ValueTypeNames.Double).Set(0.2)
+print(plant.GetAttributeAtPath("/Cell/Robot.speed").Get(), plant.GetPrimAtPath("/Cell/Robbot").IsDefined())
+```
+
+- **A.** 0.2 True
+  - [오답 · 함정: 오타 무시] USD는 오타를 고치지 않으며 over는 정의를 만들지 않습니다.
+- **B.** 0.2 False
+  - [오답 · 함정: 자동 연결] 다른 경로의 오피니언은 원래 프림에 적용되지 않습니다.
+- **C.** 1.0 True
+  - [오답 · 함정: 정의됨] over만 있는 프림은 정의된(defined) 프림이 아닙니다.
+- **D.** 1.0 False ✅
+  - [정답] 오타 경로의 over는 정의되지 않은 새 프림 스펙을 만들 뿐이라 원래 로봇 값은 1.0 그대로이고, 오타 프림은 정의되지 않은 상태입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 오타 over는 원래 프림을 바꾸지 않습니다.  
+  
+왜 그런가요?  
+경로를 잘못 적은 over는 오류 없이 정의되지 않은 새 프림 스펙을 만들 뿐이라, 원래 프림은 바뀌지 않습니다.  
+  
+기억 팁: 엉뚱한 주소의 포스트잇.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 5단계 '질의 시간과 경로/활성 상태'
+
+</details>
+
+### Q-D2-245 · 2.7 · Advanced · 분석 · 심화 · code-verified
+
+A diagnostician checks where a cube's size comes from before and after authoring it. What does this code print?
+
+> 진단 담당자가 큐브 size가 어디서 오는지 작성 전후로 확인합니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, UsdGeom
+lab = Usd.Stage.CreateInMemory()
+size = UsdGeom.Cube.Define(lab, "/Lab/Block").GetSizeAttr()
+before = str(size.GetResolveInfo().GetSource()).split("Source")[-1]
+size.Set(4.0)
+after = str(size.GetResolveInfo().GetSource()).split("Source")[-1]
+print(before, after)
+```
+
+- **A.** Default Default
+  - [오답 · 함정: 폴백 = 기본값] 작성 전 값은 레이어의 기본값이 아니라 스키마 폴백입니다.
+- **B.** Fallback Default ✅
+  - [정답] 작성 전에는 스키마 폴백에서, 시간 없이 값을 작성한 뒤에는 기본값에서 옵니다. GetResolveInfo()가 출처 종류를 알려 줍니다.
+- **C.** Fallback TimeSamples
+  - [오답 · 함정: 샘플 착각] 시간 없이 Set했으므로 타임 샘플이 아니라 기본값입니다.
+- **D.** None Default
+  - [오답 · 함정: 출처 없음] 작성 전에도 폴백이라는 출처가 있습니다. 정답의 근거: Resolve info로 폴백·기본값·샘플을 구분합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. Resolve info로 폴백·기본값·샘플을 구분합니다.  
+  
+왜 그런가요?  
+GetResolveInfo()는 값이 기본값에서 왔는지, 타임 샘플에서 왔는지 같은 출처 종류도 알려 줍니다. Resolve info는 기본값/타임 샘플/폴백 중 어디서 왔는지 알려 주는 정보입니다.  
+  
+기억 팁: 출처 꼬리표 읽기.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 6단계 '진단 도구'
+
+</details>
+
+### Q-D2-246 · 2.7 · Advanced · 분석 · doc-verified
+
+A fix to /Cell/Arm.torque doesn't appear. Findings: the layer is in subLayers; no payloads; the opinion sits in the 'heavy' variant while the selection is 'light'. A teammate wants to add a stronger override layer. What is the right resolution?
+
+> /Cell/Arm.torque 수정이 보이지 않습니다. 조사 결과: 레이어는 subLayers에 있고, 페이로드는 없으며, 오피니언은 'heavy' 배리언트 안에 있는데 선택은 'light'입니다. 동료는 더 강한 오버라이드 레이어를 추가하자고 합니다. 올바른 해결은 무엇입니까?
+
+- **A.** Re-save the variant layer / 배리언트 레이어를 다시 저장
+  - [오답 · 함정: 재저장] 저장 시각은 결과를 바꾸지 않습니다. 정답의 근거: 원인(미선택 배리언트)을 고칩니다.
+- **B.** Add the stronger layer as proposed / 제안대로 더 강한 레이어 추가
+  - [오답 · 함정: 덮어쓰기] 레이어를 더 얹으면 원인이 숨겨지고 설명할 수 없는 레이어가 늘어납니다.
+- **C.** Fix the variant selection / 배리언트 선택을 고친다 ✅
+  - [정답] 원인은 선택되지 않은 배리언트입니다. 덮어쓰기는 원인을 숨길 뿐이므로 의도한 배리언트를 선택하거나 오피니언 위치를 바로잡습니다.
+- **D.** Open the stage with LoadNone / LoadNone으로 스테이지 열기
+  - [오답 · 함정: 로드] 페이로드가 없으므로 로드 정책은 관계없습니다. 정답의 근거: 원인(미선택 배리언트)을 고칩니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 원인(미선택 배리언트)을 고칩니다.  
+  
+왜 그런가요?  
+값이 안 보일 때 더 강한 레이어를 하나 더 얹는 것은 원인을 숨길 뿐입니다. 진단 순서에서 배리언트 단계는 오피니언이 선택되지 않은 배리언트 안에 있지 않은지 확인합니다.  
+  
+기억 팁: 전구를 고치지, 전등을 더 달지 않는다.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 3단계 '로드 상태와 배리언트', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D2-247 · 2.7 · Beginner · 기억 · doc-verified
+
+A debugging checklist tells you to 'inspect the property stack' of an attribute. What will you be looking at?
+
+> 디버깅 체크리스트가 어트리뷰트의 'property stack'을 살펴보라고 합니다. 무엇을 보게 됩니까?
+
+- **A.** Its opinion sources, strongest first / 오피니언을 준 위치 목록(강한 순) ✅
+  - [정답] property stack은 그 프로퍼티에 오피니언을 준 위치 목록이며 강한 순서로 나옵니다.
+- **B.** Its time samples in playback order / 재생 순서로 늘어선 타임 샘플
+  - [오답 · 함정: 샘플 목록] 타임 샘플 목록은 GetTimeSamples()가 주는 정보입니다.
+- **C.** The child prims that share the name / 같은 이름을 가진 자식 프림들
+  - [오답 · 함정: 자식] 자식 프림 목록과 관계없습니다. 정답의 근거: property stack = 오피니언 출처 목록(강한 순)입니다.
+- **D.** Its saved file history, newest first / 최신순으로 정렬된 파일 저장 이력
+  - [오답 · 함정: 이력] 저장 이력이 아니라 합성에 기여한 오피니언 목록입니다. 정답의 근거: property stack = 오피니언 출처 목록(강한 순)입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. property stack = 오피니언 출처 목록(강한 순)입니다.  
+  
+왜 그런가요?  
+property stack은 그 프로퍼티에 오피니언을 준 위치 목록(강한 순)입니다. GetPropertyStack()으로 강한 순서의 오피니언 목록을 보면 대부분 원인이 드러납니다.  
+  
+기억 팁: 명단 맨 위가 이긴다.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 시험 영어, 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D2-248 · 2.7 · Beginner · 기억 · doc-verified
+
+An exam item describes 'an unexpected opinion' on a light's intensity. What is it talking about?
+
+> 시험 문항이 조명 intensity의 'unexpected opinion'을 설명합니다. 무엇을 말하는 것입니까?
+
+- **A.** A comment left by a reviewer in the file / 리뷰어가 파일에 남긴 주석
+  - [오답 · 함정: 주석] 주석이 아니라 합성된 값에 관한 표현입니다. 정답의 근거: unexpected opinion = 예상과 다른 오피니언입니다.
+- **B.** A value that differs from what you expected / 예상과 다른 오피니언(값) ✅
+  - [정답] unexpected opinion은 예상과 다른 오피니언입니다. 이런 상황은 진단 순서대로 원인을 찾아야 합니다.
+- **C.** A schema attribute that has no type at all / 타입이 전혀 없는 스키마 어트리뷰트
+  - [오답 · 함정: 타입] 타입 문제를 뜻하는 표현이 아닙니다. 정답의 근거: unexpected opinion = 예상과 다른 오피니언입니다.
+- **D.** A layer that was saved without permission / 권한 없이 저장된 레이어
+  - [오답 · 함정: 권한] 파일 권한과 관계없는 표현입니다. 정답의 근거: unexpected opinion = 예상과 다른 오피니언입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. unexpected opinion = 예상과 다른 오피니언입니다.  
+  
+왜 그런가요?  
+unexpected opinion은 예상과 다른 오피니언입니다. 대상 → 레이어 참여 → 로드 → 배리언트 → 더 강한 오피니언 → 편집 대상 → 질의 시간 → 경로/활성 순서로 확인합니다.  
+  
+기억 팁: 예상 밖 값 = 진단 시작 신호.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 시험 영어, 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D2-249 · 2.7 · Beginner · 이해 · doc-verified
+
+In the 'bulb won't turn on' analogy, what does hanging a second lamp next to it correspond to in USD?
+
+> '전구가 안 켜질 때' 비유에서 옆에 전등을 하나 더 다는 것은 USD에서 무엇에 해당합니까?
+
+- **A.** Selecting the intended variant again / 의도한 배리언트를 다시 선택하기
+  - [오답 · 함정: 원인 수정] 원인을 바로잡는 행동이지 덮는 행동이 아닙니다. 정답의 근거: 전등 추가 = 더 강한 레이어로 덮기입니다.
+- **B.** Checking the property stack in order / 프로퍼티 스택을 순서대로 확인하기
+  - [오답 · 함정: 점검] 그것은 차단기부터 차례로 확인하는 진단에 해당합니다. 정답의 근거: 전등 추가 = 더 강한 레이어로 덮기입니다.
+- **C.** Covering it with a stronger layer / 더 강한 레이어로 값을 덮기 ✅
+  - [정답] 옆에 전등을 더 달면 방은 밝아져도 원래 전구가 왜 안 켜지는지 모르듯, 더 강한 레이어는 원인을 숨길 뿐입니다.
+- **D.** Loading the payload that held the fix / 수정이 든 페이로드를 로드하기
+  - [오답 · 함정: 로드] 로드 상태를 바로잡는 원인 수정입니다. 정답의 근거: 전등 추가 = 더 강한 레이어로 덮기입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 전등 추가 = 더 강한 레이어로 덮기입니다.  
+  
+왜 그런가요?  
+전구가 안 켜진다고 옆에 전등을 하나 더 달면 방은 밝아지지만, 원래 전구가 왜 안 켜지는지는 모릅니다. 값이 안 보일 때 더 강한 레이어를 하나 더 얹는 것은 원인을 숨길 뿐입니다.  
+  
+기억 팁: 전등 추가 말고 전선 확인.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 쉬운 비유: 전구가 안 켜질 때, 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D2-250 · 2.7 · Beginner · 기억 · doc-verified
+
+A lead prefers a GUI over Python for opinion diagnosis. Which tool area does the lesson name?
+
+> 리드가 오피니언 진단에 Python보다 GUI를 선호합니다. 레슨이 소개하는 도구 영역은 무엇입니까?
+
+- **A.** usdview Layer Stack panels / usdview 레이어 스택 패널 ✅
+  - [정답] usdview의 Layer Stack / Composition 패널이 GUI 진단 도구이고, Python으로는 GetPrimStack() 등을 씁니다.
+- **B.** The operating system's file properties / 운영체제 탐색기의 파일 속성 창
+  - [오답 · 함정: 파일 속성] 파일 속성으로는 합성 결과의 오피니언 출처를 볼 수 없습니다.
+- **C.** A text diff of two rendered images / 두 렌더 이미지의 텍스트 비교 결과
+  - [오답 · 함정: 이미지 비교] 이미지 비교는 어느 레이어가 이겼는지 알려 주지 않습니다.
+- **D.** The render farm's job queue screen / 렌더 팜 작업 대기열 관리 화면
+  - [오답 · 함정: 렌더 팜] 작업 대기열은 오피니언 진단과 관계없습니다. 정답의 근거: GUI 진단은 usdview 패널입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. GUI 진단은 usdview 패널입니다.  
+  
+왜 그런가요?  
+usdview의 Layer Stack / Composition 패널, 또는 Python의 GetPrimStack(), GetPropertyStack(), GetResolveInfo()가 진단 도구입니다.  
+  
+기억 팁: 보는 창은 usdview.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 6단계 '진단 도구'
+
+</details>
+
+### Q-D2-251 · 2.7 · Beginner · 이해 · doc-verified
+
+You confirmed the target and that the layer participates in the stage. Which check comes next in the lesson's order?
+
+> 대상을 확인했고 레이어가 스테이지에 참여하는 것도 확인했습니다. 레슨 순서에서 다음 확인은 무엇입니까?
+
+- **A.** Query time of the value read / 값을 읽은 질의 시간
+  - [오답 · 함정: 순서 착각] 질의 시간은 편집 대상 다음, 거의 마지막 단계입니다.
+- **B.** Load state of payloads / 페이로드 로드 상태 ✅
+  - [정답] 순서는 대상 → 레이어 참여 → 로드 → 배리언트 → 더 강한 오피니언입니다. 레이어 참여 다음은 로드 상태입니다.
+- **C.** Path typos and active state / 경로 오타와 활성 상태
+  - [오답 · 함정: 마지막 단계] 경로/활성은 마지막 단계입니다. 정답의 근거: 레이어 참여 다음은 로드 상태입니다.
+- **D.** Edit target of the session / 세션의 편집 대상
+  - [오답 · 함정: 순서 착각] 편집 대상은 더 강한 오피니언 다음에 봅니다. 정답의 근거: 레이어 참여 다음은 로드 상태입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 레이어 참여 다음은 로드 상태입니다.  
+  
+왜 그런가요?  
+대상 → 레이어 참여 → 로드 → 배리언트 → 더 강한 오피니언 → 편집 대상 → 질의 시간 → 경로/활성 순서로 확인합니다. 로드 상태: 오피니언이 언로드된 페이로드 안에 있지 않은가?  
+  
+기억 팁: 전선 다음은 차단기.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 3단계 '로드 상태와 배리언트', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D2-252 · 2.7 · Intermediate · 분석 · doc-verified
+
+A lighter changed a lamp's color in usdview, but the session's edit target was the weaker base layer while shot.usda already held a color. The lamp looks unchanged. Which step explains it?
+
+> 라이터가 usdview에서 램프 색을 바꿨지만 세션의 편집 대상이 더 약한 base 레이어였고 shot.usda에 이미 색이 있었습니다. 램프가 그대로입니다. 어떤 단계가 이를 설명합니까?
+
+- **A.** Variant selection check / 배리언트 선택 확인
+  - [오답 · 함정: 배리언트] 배리언트와 관계없는 증상입니다. 정답의 근거: 약한 레이어에 쓴 문제는 편집 대상 단계입니다.
+- **B.** Payload load state / 페이로드 로드 상태
+  - [오답 · 함정: 로드] 페이로드가 언로드된 증상이 아니라 쓴 레이어가 약한 문제입니다.
+- **C.** Path typo or active / 경로 오타 또는 활성
+  - [오답 · 함정: 경로] 경로는 맞고, 기록한 레이어가 문제입니다. 정답의 근거: 약한 레이어에 쓴 문제는 편집 대상 단계입니다.
+- **D.** Edit target / 편집 대상 ✅
+  - [정답] 편집 대상 단계에서 오피니언을 의도한 레이어가 아니라 다른(더 약한) 레이어에 쓰지 않았는지 확인합니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 약한 레이어에 쓴 문제는 편집 대상 단계입니다.  
+  
+왜 그런가요?  
+편집 대상: 오피니언을 의도한 레이어가 아니라 다른(더 약한) 레이어에 쓰지 않았는가? 이 경우 더 강한 shot.usda의 값이 계속 이깁니다.  
+  
+기억 팁: 펜을 엉뚱한 종이에.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 4단계 '더 강한 오피니언과 편집 대상'
+
+</details>
+
+### Q-D2-253 · 2.7 · Intermediate · 적용 · doc-verified
+
+A script tries to change a bolt that lives under an instanced engine, and the edit is refused. Which diagnosis step covers this?
+
+> 스크립트가 인스턴스된 엔진 아래의 볼트를 바꾸려 하자 편집이 거부됩니다. 어떤 진단 단계가 이를 다룹니까?
+
+- **A.** Query time of the read / 읽기의 질의 시간
+  - [오답 · 함정: 시간] 시간 질의와 관계없는 편집 거부입니다. 정답의 근거: 인스턴스 프록시 편집 시도는 경로/활성 단계입니다.
+- **B.** Layer participation check / 레이어 참여 확인
+  - [오답 · 함정: 참여] 레이어 포함 여부가 아니라 인스턴스 프록시 편집 문제입니다.
+- **C.** Path / active state / 경로/활성 상태 ✅
+  - [정답] 경로/활성 상태 단계에서 프림 경로 오타, active = false, 인스턴스 프록시 편집 시도 등을 확인합니다.
+- **D.** Stronger opinion check / 더 강한 오피니언 확인
+  - [오답 · 함정: 강도] 강도 경쟁이 아니라 편집할 수 없는 프록시입니다. 정답의 근거: 인스턴스 프록시 편집 시도는 경로/활성 단계입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 인스턴스 프록시 편집 시도는 경로/활성 단계입니다.  
+  
+왜 그런가요?  
+경로/활성 상태: 프림 경로 오타, active = false, 인스턴스 프록시 편집 시도 등을 확인합니다.  
+  
+기억 팁: 복사본 안 부품은 직접 못 고친다.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 5단계 '질의 시간과 경로/활성 상태'
+
+</details>
+
+### Q-D2-254 · 2.7 · Intermediate · 분석 · doc-verified
+
+anim.usda holds time samples for a door's angle, but a stronger fix.usda authored a plain default for the same attribute. Animation stops playing. Which step names this cause?
+
+> anim.usda에 문 angle의 타임 샘플이 있는데 더 강한 fix.usda가 같은 어트리뷰트에 시간 없는 기본값을 작성했습니다. 애니메이션이 멈췄습니다. 이 원인을 다루는 단계는 무엇입니까?
+
+- **A.** Query time step / 질의 시간 단계 ✅
+  - [정답] 질의 시간 단계에서 Default 시간으로 조회했는지, 더 강한 기본값이 가리고 있지 않은지 확인합니다.
+- **B.** Layer participation check / 레이어 참여 확인
+  - [오답 · 함정: 참여] 두 레이어 모두 참여하고 있습니다. 정답의 근거: 더 강한 기본값이 샘플을 가리는 것은 질의 시간 단계입니다.
+- **C.** Payload load state check / 페이로드 로드 상태 확인
+  - [오답 · 함정: 로드] 페이로드와 관계없습니다. 정답의 근거: 더 강한 기본값이 샘플을 가리는 것은 질의 시간 단계입니다.
+- **D.** Path typo or active / 경로 오타 또는 활성
+  - [오답 · 함정: 경로] 같은 어트리뷰트이므로 경로 문제가 아닙니다. 정답의 근거: 더 강한 기본값이 샘플을 가리는 것은 질의 시간 단계입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: A. 더 강한 기본값이 샘플을 가리는 것은 질의 시간 단계입니다.  
+  
+왜 그런가요?  
+질의 시간: 타임 샘플로 썼는데 Default 시간으로 조회하거나, 더 강한 기본값이 가리고 있지 않은가? 더 강한 레이어의 기본값이 약한 레이어의 타임 샘플을 이깁니다.  
+  
+기억 팁: 강한 쪽 고정값이 움직임을 덮는다.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 5단계 '질의 시간과 경로/활성 상태'
+
+</details>
+
+### Q-D2-255 · 2.7 · Intermediate · 적용 · doc-verified
+
+A supervisor wants to know every layer that contributes a spec to /Set/Table itself, not one attribute. Which Python call fits?
+
+> 슈퍼바이저가 어트리뷰트 하나가 아니라 /Set/Table 프림 자체에 스펙을 기여하는 모든 레이어를 알고 싶어 합니다. 어떤 Python 호출이 맞습니까?
+
+- **A.** attr.GetResolveInfo()
+  - [오답 · 함정: 출처 종류] 어트리뷰트 하나의 값 출처 종류만 알려 줍니다. 정답의 근거: 프림 단위 기여 목록은 GetPrimStack()입니다.
+- **B.** prim.GetPrimStack() ✅
+  - [정답] GetPrimStack()은 프림에 기여하는 스펙 목록을 강한 순으로 보여 줍니다. 프로퍼티 단위는 GetPropertyStack()입니다.
+- **C.** prim.GetChildren()
+  - [오답 · 함정: 자식] 자식 프림 목록이지 기여 스펙 목록이 아닙니다. 정답의 근거: 프림 단위 기여 목록은 GetPrimStack()입니다.
+- **D.** stage.GetLayerStack()
+  - [오답 · 함정: 레이어 스택] 스테이지 레이어 목록일 뿐 이 프림에 스펙이 있는지는 보여 주지 않습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: B. 프림 단위 기여 목록은 GetPrimStack()입니다.  
+  
+왜 그런가요?  
+usdview의 Layer Stack / Composition 패널, 또는 Python의 GetPrimStack(), GetPropertyStack(), GetResolveInfo()가 진단 도구입니다. Prim stack은 해당 프림에 기여하는 스펙 목록(강한 순)입니다.  
+  
+기억 팁: 프림 명단 vs 프로퍼티 명단.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 6단계 '진단 도구'
+
+</details>
+
+### Q-D2-256 · 2.7 · Intermediate · 분석 · doc-verified
+
+A team jumped straight to comparing opinion strengths, but the fix layer never appeared in the property stack at all. Which earlier step should have caught the issue?
+
+> 팀이 곧바로 오피니언 강도 비교로 넘어갔지만 수정 레이어는 프로퍼티 스택에 아예 나타나지 않았습니다. 어떤 앞 단계에서 문제를 잡았어야 합니까?
+
+- **A.** Query time of the read / 읽기의 질의 시간
+  - [오답 · 함정: 뒤 단계] 질의 시간은 더 뒤 단계이고 스택 누락을 설명하지 못합니다.
+- **B.** Edit target of session / 세션의 편집 대상
+  - [오답 · 함정: 뒤 단계] 편집 대상은 강도 비교 뒤의 단계입니다. 정답의 근거: 스택에 레이어가 없으면 레이어 참여부터 봅니다.
+- **C.** Layer participation / 레이어 참여 ✅
+  - [정답] 스택에 아예 없다면 레이어가 스테이지에 포함되지 않았을 수 있습니다. 서브레이어 목록, 레퍼런스 경로 오타, 에셋 경로 해석 실패를 확인합니다.
+- **D.** Path / active state / 경로/활성 상태
+  - [오답 · 함정: 마지막 단계] 경로/활성은 마지막 단계입니다. 정답의 근거: 스택에 레이어가 없으면 레이어 참여부터 봅니다.
+
+<details><summary>종합 해설</summary>
+
+정답: C. 스택에 레이어가 없으면 레이어 참여부터 봅니다.  
+  
+왜 그런가요?  
+레이어 참여: 그 레이어가 실제로 스테이지에 포함되어 있나? 서브레이어 목록, 레퍼런스 경로 오타, 에셋 경로 해석 실패를 확인합니다. 순서는 대상 → 레이어 참여 → 로드 → 배리언트 → 더 강한 오피니언입니다.  
+  
+기억 팁: 전선이 안 꽂혔으면 전구 밝기 비교는 무의미.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 2단계 '대상과 레이어 참여 확인', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D2-257 · 2.7 · Advanced · 분석 · 심화 · code-verified
+
+A rigger writes a motor gain into fix.usda, then switches the edit target to the weaker base.usda and writes again. What does this code print?
+
+> 리거가 fix.usda에 모터 gain을 쓴 뒤 편집 대상을 더 약한 base.usda로 바꾸고 다시 씁니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+fix = Sdf.Layer.CreateAnonymous("fix"); base = Sdf.Layer.CreateAnonymous("base")
+shot = Usd.Stage.CreateInMemory()
+shot.GetRootLayer().subLayerPaths.append(fix.identifier)
+shot.GetRootLayer().subLayerPaths.append(base.identifier)
+shot.SetEditTarget(Usd.EditTarget(fix))
+gain = shot.DefinePrim("/Rig/Motor").CreateAttribute("gain", Sdf.ValueTypeNames.Double)
+gain.Set(2.0)
+shot.SetEditTarget(Usd.EditTarget(base))
+gain.Set(9.0)
+print(gain.Get(), len(gain.GetPropertyStack()))
+```
+
+- **A.** 2.0 1
+  - [오답 · 함정: 스택 오해] 두 레이어 모두 오피니언을 가지므로 스택 길이는 2입니다.
+- **B.** 9.0 2
+  - [오답 · 함정: 마지막 쓰기 우선] 나중에 쓴 값이 아니라 강한 레이어의 값이 이깁니다.
+- **C.** 9.0 1
+  - [오답 · 함정: 덮어쓰기] 두 번째 Set은 다른 레이어에 새 오피니언을 추가할 뿐입니다.
+- **D.** 2.0 2 ✅
+  - [정답] 두 번째 Set은 약한 base 레이어에 기록되므로 강한 fix의 2.0이 이기고, 프로퍼티 스택에는 두 레이어의 오피니언 2개가 있습니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 약한 편집 대상에 쓴 값은 강한 값에 가려집니다.  
+  
+왜 그런가요?  
+편집 대상: 오피니언을 의도한 레이어가 아니라 다른(더 약한) 레이어에 쓰지 않았는가? GetPropertyStack()으로 강한 순서의 오피니언 목록을 보면 대부분 원인이 드러납니다.  
+  
+기억 팁: 어디에 썼는지가 언제 썼는지보다 중요.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 4단계 '더 강한 오피니언과 편집 대상', 핵심 먼저: 3줄 요약
+
+</details>
+
+### Q-D2-258 · 2.7 · Advanced · 분석 · 심화 · code-verified
+
+A camera's focus is keyed in a weaker layer, and a stronger layer later gets a plain default. What does this code print?
+
+> 카메라 focus를 약한 레이어에 키했고, 나중에 강한 레이어에 시간 없는 기본값이 들어갔습니다. 다음 코드는 무엇을 출력합니까?
+
+```python
+from pxr import Usd, Sdf
+strong = Sdf.Layer.CreateAnonymous("strong"); weak = Sdf.Layer.CreateAnonymous("weak")
+cam = Usd.Stage.CreateInMemory()
+cam.GetRootLayer().subLayerPaths.append(strong.identifier)
+cam.GetRootLayer().subLayerPaths.append(weak.identifier)
+cam.SetEditTarget(Usd.EditTarget(weak))
+focus = cam.DefinePrim("/Shot/Cam").CreateAttribute("focus", Sdf.ValueTypeNames.Double)
+focus.Set(1.0, 10); focus.Set(3.0, 20)
+cam.SetEditTarget(Usd.EditTarget(strong))
+focus.Set(5.0)
+print(focus.Get(10), str(focus.GetResolveInfo(10).GetSource()).split("Source")[-1])
+```
+
+- **A.** 1.0 Default
+  - [오답 · 함정: 값 혼동] 1.0은 약한 레이어의 샘플 값이라 이기지 못합니다.
+- **B.** 1.0 TimeSamples
+  - [오답 · 함정: 샘플 우선] 샘플이 있어도 더 강한 레이어의 기본값이 이깁니다.
+- **C.** 5.0 TimeSamples
+  - [오답 · 함정: 출처 혼동] 값은 강한 레이어의 기본값에서 왔으므로 출처는 Default입니다.
+- **D.** 5.0 Default ✅
+  - [정답] 더 강한 레이어의 기본값이 약한 레이어의 타임 샘플을 가립니다. 그래서 시간 10에서도 5.0이고 출처는 Default입니다.
+
+<details><summary>종합 해설</summary>
+
+정답: D. 강한 기본값이 약한 샘플을 가립니다.  
+  
+왜 그런가요?  
+질의 시간: 타임 샘플로 썼는데 Default 시간으로 조회하거나, 더 강한 기본값이 가리고 있지 않은가? GetResolveInfo()로 값의 출처 종류를 확인할 수 있습니다.  
+  
+기억 팁: 강한 쪽 정지 화면이 움직임을 덮는다.  
+  
+다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 5단계 '질의 시간과 경로/활성 상태'
 
 </details>
 
