@@ -1,3 +1,4 @@
+const PROPERTY_ID = '569371648';
 const STREAM_ID = '16535027363';
 const FIRST_DAY = '2026-12-12';
 const TZ = 'Asia/Seoul';
@@ -7,9 +8,9 @@ function admin_() {
   const active = String(Session.getActiveUser().getEmail() || '').trim().toLowerCase();
   const effective = String(Session.getEffectiveUser().getEmail() || '').trim().toLowerCase();
   if (!allowed || !active || active !== allowed || effective !== allowed) throw new Error('관리자 권한이 없습니다.');
-  const property = String(p.getProperty('GA_PROPERTY_ID') || '').trim();
-  if (!/^\d{6,12}$/.test(property) || property === STREAM_ID) throw new Error('GA4 숫자 속성 ID를 프로젝트 설정에 입력하세요. 스트림 ID와 다릅니다.');
-  return 'properties/' + property;
+  const property = String(p.getProperty('GA_PROPERTY_ID') || PROPERTY_ID).trim();
+  if (property !== PROPERTY_ID) throw new Error('아카데미 전용 GA4 속성 ID와 일치하지 않습니다.');
+  return 'properties/' + PROPERTY_ID;
 }
 function doGet() {
   try { admin_(); return HtmlService.createHtmlOutputFromFile('Dashboard').setTitle('SSS Robotics Academy | Admin Analytics').addMetaTag('viewport','width=device-width, initial-scale=1'); }
