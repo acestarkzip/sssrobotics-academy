@@ -38,3 +38,8 @@ assert.equal(ctx.productSearchMatches('stage 레이어',['Stage','레이어 구�
 assert.equal(ctx.productSearchMatches('ＳＴＡＧＥ',['Stage']),true);
 assert.equal(ctx.productSearchMatches('stage missing',['Stage']),false);
 assert.ok(html.includes('onclick="productSearchPage()"'));
+
+vm.runInContext(html.slice(html.indexOf('function productReviewPriority('),html.indexOf('function productNextStudy(')),ctx);
+assert.equal(ctx.productReviewPriority({bankWrong:['Q1']},{a:'A'}).kind,'wrong');
+assert.equal(ctx.productReviewPriority({bankHistory:[{scores:{a:{correct:2,total:5}}}]},{a:'A'}).domain,'a');
+assert.equal(ctx.productReviewPriority({}, {a:'A'}).kind,'lesson');
