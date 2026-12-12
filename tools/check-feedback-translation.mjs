@@ -40,3 +40,16 @@ exam.confirm=()=>true;
 exam.submitBank();
 assert.equal(finished,1);
 console.log('Exam submission regression checks passed');
+
+ctx.window.ACADEMY_CLOUD_CONFIG.translateEndpoint='https://example.invalid/translate';
+ctx.setServerTranslationConsent(false);
+const sent=[];ctx.fetch=async(url,opts)=>{const body=JSON.parse(opts.body);assert(body.text.length<=500);sent.push(body.text);return {ok:true,status:200,json:async()=>({ok:true,translation:'번역 '+sent.length})}};
+const original=Array.from({length:100},(_,i)=>'Sentence '+i+' describes a composed stage.').join(' ');
+assert(original.length>3000&&original.length<=4000);
+const before=confirmations;ctx.window.confirm=()=>{confirmations++;return true};
+const translated=await ctx.serverTranslate(original);assert(sent.length>1);assert.equal(sent.join(' '),original);assert.equal(translated.split('\n\n').length,sent.length);assert.equal(confirmations,before+1);
+await assert.rejects(ctx.serverTranslate('A'.repeat(4001)),/invalid_text/);
+sent.length=0;await ctx.serverTranslate('A'.repeat(1001));assert.equal(sent.join(''),'A'.repeat(1001));assert.deepEqual(sent.map(x=>x.length),[500,500,1]);
+let active=true,requests=0;ctx.fetch=async()=>{requests++;active=false;return {ok:true,status:200,json:async()=>({ok:true,translation:'partial'})}};
+await assert.rejects(ctx.serverTranslate(original,()=>active),/timed/);assert.equal(requests,1);
+console.log('Long translation regression checks passed: chunk boundaries, consent, full result and cancellation');
