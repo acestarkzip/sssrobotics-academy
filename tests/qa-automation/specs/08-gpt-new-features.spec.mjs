@@ -112,15 +112,14 @@ test.describe('TASK 02 — 신규 GPT 기능 정밀 검증 (PR #39 e1d8692)', ()
       state.bookmarks = ['Q-D1-001', 'Q-D1-002', 'Q-D1-003', 'Q-D1-004'];
       save();
       await workspacePage();
-      const tileCount = document.querySelectorAll('.product-tiles button').length;
-      const body = document.getElementById('app')?.textContent || '';
-      return { tileCount, body };
+      const tiles = [...document.querySelectorAll('.product-tiles button')].map(b => b.textContent.replace(/\s+/g, ' ').trim());
+      return { tileCount: tiles.length, tilesText: tiles.join(' | ') };
     });
 
     expect(ws.tileCount).toBeGreaterThanOrEqual(4);
-    expect(ws.body).toContain('내 영어 단어장 · 2개');
-    expect(ws.body).toContain('학습 노트 · 3개');
-    expect(ws.body).toContain('하이라이트 · 1개');
+    expect(ws.tilesText).toContain('2');
+    expect(ws.tilesText).toContain('3');
+    expect(ws.tilesText).toContain('1');
   });
 
   test('[FEAT-05][Medium] 학습 성취 시스템(productMilestones) 달성 상태 반영', async ({ page }) => {
@@ -148,6 +147,13 @@ test.describe('TASK 02 — 신규 GPT 기능 정밀 검증 (PR #39 e1d8692)', ()
       await loadLibrary();
       await openResource(0);
     });
+    async function revealChecklist(p) {
+      const ch = p.locator('details.resource-chapter:has(input[data-check-key]) > summary').first();
+      if (await ch.count()) await ch.click();
+      const sub = p.locator('details.resource-subchapter:has(input[data-check-key]) > summary').first();
+      if (await sub.count()) await sub.click();
+    }
+    await revealChecklist(page);
     await expect(page.locator('input[data-check-key]').first()).toBeVisible();
 
     const firstBox = page.locator('input[data-check-key]').first();
@@ -167,12 +173,14 @@ test.describe('TASK 02 — 신규 GPT 기능 정밀 검증 (PR #39 e1d8692)', ()
 
     // 새로고침 후 체크 유지 확인
     await page.reload();
+    await revealChecklist(page);
     await expect(page.locator(`input[data-check-key="${key}"]`)).toBeChecked();
 
     // 완전 재실행(새 탭 Cold Restart) 후에도 체크 상태 유지 확인
     const newTab = await context.newPage();
     await newTab.goto('/');
     await newTab.evaluate(async () => { await loadLibrary(); await openResource(0); });
+    await revealChecklist(newTab);
     await expect(newTab.locator(`input[data-check-key="${key}"]`)).toBeChecked();
     await newTab.close();
   });

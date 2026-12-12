@@ -19,6 +19,10 @@ test.describe('TASK 04 — 데이터 안정성 및 무결성 정밀 검증', () 
       await loadLibrary();
       await openResource(0);
     });
+    const chapter = page.locator('details.resource-chapter:has(input[data-check-key]) > summary').first();
+    if (await chapter.count()) await chapter.click();
+    const sub = page.locator('details.resource-subchapter:has(input[data-check-key]) > summary').first();
+    if (await sub.count()) await sub.click();
     await page.locator('input[data-check-key]').first().click();
 
     const after = await page.evaluate(() => ({
@@ -116,6 +120,10 @@ test.describe('TASK 04 — 데이터 안정성 및 무결성 정밀 검증', () 
     await context.setOffline(true);
     await page.reload();
     await page.evaluate(async () => { await loadLibrary(); await loadBank(); await openResource(0); });
+    const offChapter = page.locator('details.resource-chapter:has(input[data-check-key]) > summary').first();
+    if (await offChapter.count()) await offChapter.click();
+    const offSub = page.locator('details.resource-subchapter:has(input[data-check-key]) > summary').first();
+    if (await offSub.count()) await offSub.click();
     const first = page.locator('input[data-check-key]').first();
     await first.click();
     await expect(first).toBeChecked();

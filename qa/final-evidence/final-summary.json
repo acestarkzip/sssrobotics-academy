@@ -1,0 +1,207 @@
+{
+  "generatedAt": "2026-12-12T00:30:28.341Z",
+  "head": {
+    "ref": "origin/feature/gpt-product-stability-20261212",
+    "sha": "2689438",
+    "fullSha": "268943820580b5656807a7a9ac075b8c54b91775",
+    "release": {
+      "build": "beta-2026.12.12.2",
+      "version": "beta-v0.9.13-2026.12.12"
+    }
+  },
+  "ci": {
+    "passed": 10,
+    "total": 10,
+    "results": [
+      {
+        "script": "tools/check-account-sync.mjs",
+        "status": "passed",
+        "output": "PASS: mock OTP/API, isolated key, revision conflict, explicit restore, public key gate, guest preservation hooks and SQL security structure. Live auth/RLS not tested."
+      },
+      {
+        "script": "tools/check-feedback-translation.mjs",
+        "status": "passed",
+        "output": "Exam submission regression checks passed"
+      },
+      {
+        "script": "tools/check-preview.mjs",
+        "status": "passed",
+        "output": "PASS: individual and full wrong-note deletion, save-failure rollback, historical score preservation, bounded retries and load error handling"
+      },
+      {
+        "script": "tools/check-product-activity.mjs",
+        "status": "passed",
+        "output": "PASS: activity and milestone integration"
+      },
+      {
+        "script": "tools/check-product-dashboard.mjs",
+        "status": "passed",
+        "output": "PASS: period analytics and recommendation integration"
+      },
+      {
+        "script": "tools/check-product-layout.mjs",
+        "status": "passed",
+        "output": "PASS: layout guard and toolbar placement"
+      },
+      {
+        "script": "tools/check-pwa.mjs",
+        "status": "passed",
+        "output": "PASS: installation prompt hidden in installed settings"
+      },
+      {
+        "script": "tools/check-question-code.mjs",
+        "status": "passed",
+        "output": "PASS: question code rendering, escaping and five screen integrations"
+      },
+      {
+        "script": "tools/check-release.mjs",
+        "status": "passed",
+        "output": "PASS: standard opaque raster icons and full academy name"
+      },
+      {
+        "script": "tools/check-resource-checklist.mjs",
+        "status": "passed",
+        "output": "PASS: resource entry-point document IDs"
+      }
+    ]
+  },
+  "counts": {
+    "existing71Passed": 71,
+    "existing71Total": 71,
+    "final6Passed": 6,
+    "final6Total": 6,
+    "grandPassed": 77,
+    "grandTotal": 77,
+    "failedTotal": 0,
+    "uniqueFailedIds": []
+  },
+  "perf": {
+    "targetUrl": "http://127.0.0.1:57589/",
+    "measuredAt": "2026-12-12T00:30:28.341Z",
+    "lighthouseCI": {
+      "mobile": {
+        "preset": "mobile",
+        "assertPassed": true,
+        "assertSummary": [],
+        "scores": {
+          "performance": 99,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "fcp": "1.0 s",
+          "lcp": "2.1 s",
+          "tbt": "0 ms",
+          "cls": "0.05",
+          "speedIndex": "1.0 s",
+          "totalBytes": "Total size was 220 KiB"
+        }
+      },
+      "desktop": {
+        "preset": "desktop",
+        "assertPassed": true,
+        "assertSummary": [],
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "fcp": "0.2 s",
+          "lcp": "0.5 s",
+          "tbt": "0 ms",
+          "cls": "0.032",
+          "speedIndex": "0.2 s",
+          "totalBytes": "Total size was 220 KiB"
+        }
+      }
+    },
+    "runtime": {
+      "initialLoad": {
+        "dclMs": 37,
+        "loadMs": 42,
+        "fcpMs": 32
+      },
+      "transitionsMs": {
+        "home_to_road": 85,
+        "road_to_lesson": 270,
+        "lesson_to_bank": 60,
+        "bank_to_wrong": 38,
+        "wrong_to_report": 36,
+        "report_to_settings": 37
+      },
+      "networkAudit": {
+        "totalRequests": 31,
+        "failedRequests": [],
+        "duplicateRequests": []
+      },
+      "slow3gReloadMs": 52,
+      "offlineReloadMs": 25,
+      "offlineContent": {
+        "lessons": 30,
+        "bank": 200
+      }
+    }
+  },
+  "final6Results": [
+    {
+      "id": "FIN-01",
+      "severity": "Critical",
+      "title": "[FIN-01][Critical] RC-BUG-001 재검증: 7일·14일·30일 기간별 학습 전략 정상 진입 및 전환",
+      "status": "passed",
+      "durationMs": 721,
+      "error": ""
+    },
+    {
+      "id": "FIN-02",
+      "severity": "Critical",
+      "title": "[FIN-02][Critical] RC-BUG-002 재검증: 핵심 요약집 체크박스 24개 표시, 체크·해제, 저장 및 재실행 복원",
+      "status": "passed",
+      "durationMs": 1100,
+      "error": ""
+    },
+    {
+      "id": "FIN-03",
+      "severity": "Low",
+      "title": "[FIN-03][Low] RC-BUG-003 재검증: 브랜드 홈(.brand-home) 접근성 레이블 검증",
+      "status": "passed",
+      "durationMs": 191,
+      "error": ""
+    },
+    {
+      "id": "FIN-04",
+      "severity": "High",
+      "title": "[FIN-04][High] 홈 대시보드 추천 학습(productNextStudy) 및 바로가기 동작",
+      "status": "passed",
+      "durationMs": 529,
+      "error": ""
+    },
+    {
+      "id": "FIN-05",
+      "severity": "High",
+      "title": "[FIN-05][High] 개인 학습 공간 중복 버튼 제거 확인 및 카드별 이동 검증",
+      "status": "passed",
+      "durationMs": 1442,
+      "error": ""
+    },
+    {
+      "id": "FIN-06",
+      "severity": "High",
+      "title": "[FIN-06][High] 최근 7일·30일 정답률과 제출 횟수 계산 (미응시 및 대량 기록 포함)",
+      "status": "passed",
+      "durationMs": 196,
+      "error": ""
+    }
+  ],
+  "failedCases": [],
+  "screenshots": [
+    "qa/final-evidence/screens/cram-27-checkboxes-390-dark.png",
+    "qa/final-evidence/screens/home-dashboard-1280-dark.png",
+    "qa/final-evidence/screens/home-dashboard-390-dark.png",
+    "qa/final-evidence/screens/report-period-390-dark.png",
+    "qa/final-evidence/screens/study-plan-390-dark.png",
+    "qa/final-evidence/screens/workspace-deduped-390-dark.png"
+  ]
+}
