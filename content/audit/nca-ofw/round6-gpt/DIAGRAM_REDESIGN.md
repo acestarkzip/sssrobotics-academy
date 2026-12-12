@@ -35,3 +35,5 @@ Sources: https://docs.nvidia.com/learn-openusd/latest/nca-ousd-study-guide.html 
 - L-D4-06 — L-D4-06-concept.svg
 - L-D4-07 — L-D4-07-concept.svg
 - L-D4-08 — L-D4-08-concept.svg
+
+Follow-up source inspection: reordered the diagnostic flow (1→2→3→4), routed instance links below rack illustrations and labeled loaded/unloaded zones, differentiated the variant tool silhouettes, clarified delegate labels, and adjusted strength ladder spacing. No device or browser render claimed.
