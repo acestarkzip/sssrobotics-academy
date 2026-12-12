@@ -82,3 +82,10 @@ assert.ok(html.includes('아카데미 이용 안내</h2><button class="wide" onc
 const release=JSON.parse(readFileSync('release.json','utf8'));
 assert.match(release.build,/^beta-\d{4}\.\d{2}\.\d{2}\.\d+$/);
 assert.ok(html.includes("ACADEMY_BUILD='"+release.build+"'"));
+
+const workflowLessons=JSON.parse(readFileSync('content/associate-v2/lessons.json','utf8')).lessons.filter(l=>l.domainId==='D3');
+assert.equal(workflowLessons.length,8);
+for(const l of workflowLessons){for(const heading of ['【이 레슨의 목표】','【쉬운 비유】','【단계별 적용】','【스스로 확인】'])assert.ok(l.explanationKo.includes(heading));assert.equal((l.explanationKo.match(/해설:/g)||[]).length,3);}
+const visualCtx=vm.createContext({esc:s=>String(s)});
+vm.runInContext(html.slice(html.indexOf('const lessonDiagrams='),html.indexOf('function libraryLesson(')),visualCtx);
+for(const l of workflowLessons){const rendered=visualCtx.lessonDiagram(l);assert.ok(rendered.includes('그림으로 이해하기'));assert.equal((rendered.match(/class="workflow-node"/g)||[]).length,4);}
