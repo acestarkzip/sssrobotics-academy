@@ -261,3 +261,11 @@ const next=new Function(extract('function feedbackNextButton(','function bankScr
 const m={qs:[{},{}],pos:0,answers:{0:'A'},timed:false};assert(next(m).includes('onclick="jumpBank(1)"'));assert(next(m).includes('다음 문제'));assert.equal(next({...m,answers:{}}),'');assert.equal(next({...m,timed:true}),'');assert.equal(next(null),'');assert(next({...m,pos:1,answers:{0:'A',1:'B'}}).includes('onclick="submitBank()"'));
 const screen=extract('function bankScreen()','function pendingIndex(');assert(screen.includes("esc(q.explanationKo)+'</p>'+feedbackNextButton(m)+relatedLessonButton(q)+m.orders[i].map"));assert(screen.includes('onclick="jumpBank('+"'"+'+(i-1)'));assert(screen.includes('onclick="jumpBank('+"'"+'+(i+1)'));assert(screen.includes('onclick="submitBank()"'));console.log('PASS: early next after feedback, last-question confirmation, original bottom navigation, no timed/unanswered button');
 }
+
+// Lesson reader title order: default bilingual and English have English heading; Korean unchanged.
+{
+const title=new Function('esc',extract('function lessonTitleMarkup(','function libraryLesson(')+'return lessonTitleMarkup')(esc);
+const lessons=JSON.parse(fs.readFileSync('content/associate-v2/lessons.json','utf8')).lessons;
+assert.equal(lessons.length,30);for(const l of lessons){const en='<h1 lang="en">'+esc(l.title)+'</h1><p lang="ko">'+esc(l.titleKo)+'</p>';assert.equal(title(l,'both'),en);assert.equal(title(l,'en'),en);assert.equal(title(l,undefined),en);assert.equal(title(l,'ko'),'<h1 lang="ko">'+esc(l.titleKo)+'</h1><p lang="en">'+esc(l.title)+'</p>');}
+assert(html.includes('lessonTitleMarkup(l,languageMode())'));console.log('PASS: all 30 lesson titles, Korean/English/default bilingual order');
+}
