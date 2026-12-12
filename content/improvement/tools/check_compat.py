@@ -94,15 +94,27 @@ if os.path.exists(os.path.join(repo, XP)):
     if bad: fails.append(f'practice-extra IDs outside the app pattern: {bad[:5]}')
     info.append(f'practice-extra: {len(XQ)} questions, passes the app bank check, no ID collision, IDs match Q-D[1-4]-ddd')
 
-# M1/M2 were published for review in PR #15; the app keys unsubmitted mock drafts by a hash of
-# id, stem, stemKo, answer and options, so list the M1/M2 questions whose hashed fields differ from that branch
-mock_base = sys.argv[sys.argv.index('--mock-base') + 1] if '--mock-base' in sys.argv else 'origin/feature/associate-content-improvement'
+# M1/M2 are live on main (content/associate-v2/questions.mock.json, integrated by the Technical Lead from PR #15).
+# The app keys unsubmitted mock drafts by a hash of id, stem, stemKo, answer and options, so list the M1/M2
+# questions whose hashed fields differ from the live copy (fallback: the PR #15 branch).
+mock_base = sys.argv[sys.argv.index('--mock-base') + 1] if '--mock-base' in sys.argv else base_ref
+def live_mock(ref):
+    for path in ('content/associate-v2/questions.mock.json', 'content/improvement/mock/questions.mock.json'):
+        try:
+            return path, unwrap(json.loads(subprocess.check_output(['git', '-C', repo, 'show', f'{ref}:{path}'], stderr=subprocess.DEVNULL)), 'questions')
+        except subprocess.CalledProcessError:
+            continue
+    raise subprocess.CalledProcessError(1, 'git show')
 try:
-    old = {q['id']: q for q in unwrap(json.loads(subprocess.check_output(
-        ['git', '-C', repo, 'show', f'{mock_base}:content/improvement/mock/questions.mock.json'], stderr=subprocess.DEVNULL)), 'questions')}
+    try:
+        path, oldq = live_mock(mock_base)
+    except subprocess.CalledProcessError:
+        mock_base = 'origin/feature/associate-content-improvement'
+        path, oldq = live_mock(mock_base)
+    old = {q['id']: q for q in oldq}
     key = lambda q: json.dumps([q['stem'], q['stemKo'], q['answer'], [(o['id'], o['text'], o['textKo'], o.get('correct')) for o in q['options']]], ensure_ascii=False)
     diff = sorted(q['id'] for q in MQ if q['id'] in old and q['id'][:5] in ('QM-01', 'QM-02') and key(q) != key(old[q['id']]))
-    info.append(f'M1/M2 vs {mock_base}: {len(diff)} question(s) with changed draft-hash fields {diff} (unsubmitted drafts of these restart)')
+    info.append(f'M1/M2 vs {mock_base}:{path}: {len(diff)} question(s) with changed draft-hash fields {diff} (unsubmitted drafts of these restart)')
 except subprocess.CalledProcessError:
     info.append(f'M1/M2 draft-hash comparison skipped ({mock_base} not available)')
 
