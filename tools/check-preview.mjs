@@ -370,3 +370,24 @@ assert(html.includes('body:has(.quiz-session)>nav,body:has(.quiz-session) #scrol
 assert(html.includes('.quiz-actionbar{bottom:0;left:0;right:0;transform:none;width:100%'));
 assert(html.includes('calc(10px + env(safe-area-inset-bottom))'));
 console.log('PASS: single quiz footer across three modes, global chrome hidden, early submit retained, legacy next enabled only after response');
+
+
+const vocab5=new Function(extract('function termKey(term)','function cleanState(s)')+'return {cleanExpressions,cleanExpressionReview,expressionDue,expressionReviewNext,expressionSearchMatch,expressionFilterMatch,highlightSearchMatch}')();
+const v5legacy={text:'Stage',question:'L-D1-01',created:100,source:'Scene description',ko:'',note:'스테이지'};
+assert.deepEqual(vocab5.cleanExpressions([v5legacy]),[v5legacy]);
+assert.equal(vocab5.expressionDue(v5legacy,'2026-12-13'),true);
+assert.equal(vocab5.expressionSearchMatch(v5legacy,null,'ＳＴＡＧＥ 스테이지'),true);
+assert.equal(vocab5.expressionFilterMatch(v5legacy,null,'new','2026-12-13'),true);
+const v5review=vocab5.expressionReviewNext(v5legacy,'known','2026-12-13');
+assert.deepEqual(v5review,{level:1,due:'2026-12-14',status:'known'});
+const v5saved={...v5legacy,review:v5review};
+assert.deepEqual(clean(JSON.parse(JSON.stringify({...legacy,expressions:[v5saved]}))).expressions,[v5saved]);
+assert.equal(vocab5.expressionDue(v5saved,'2026-12-13'),false);
+assert.equal(vocab5.expressionDue(v5saved,'2026-12-14'),true);
+assert.equal(vocab5.expressionReviewNext(v5saved,'known','2026-12-14').due,'2026-12-17');
+assert.equal(vocab5.expressionReviewNext(v5saved,'review','2026-12-14').due,'2026-12-15');
+assert.equal(vocab5.cleanExpressionReview({status:'known',level:1,due:'2026-02-30'}),null);
+assert.deepEqual(vocab5.cleanExpressions([{...v5legacy,review:{status:'invalid',level:1,due:'2026-12-14'}}]),[v5legacy]);
+assert.equal(vocab5.highlightSearchMatch({quote:'Stage',lesson:'L-D1-01',field:'summaryEn'},{titleKo:'기초'},'stage 기초','en','L-D1-01'),true);
+assert.equal(vocab5.highlightSearchMatch({quote:'Stage',lesson:'L-D1-01',field:'summaryEn'},{titleKo:'기초'},'stage','ko','all'),false);
+console.log('PASS: phase 5 vocabulary schedule, legacy backup, normalized search and highlight filters');
