@@ -685,7 +685,7 @@ test('Phase 5: saved English review, search, source navigation and highlight fil
 });
 
 
-test('Phase 6: optional start guide, settings shortcuts and safe data management', async ({page})=>{
+test('Phase 6: optional start guide, simplified settings and safe data management', async ({page})=>{
   const errors=trackErrors(page);
   await page.setViewportSize({width:320,height:800});
   await page.goto('/');
@@ -698,11 +698,12 @@ test('Phase 6: optional start guide, settings shortcuts and safe data management
   await expect(page.locator('.phase6-guide-feature').first().locator('.guide-preview')).toBeVisible();
   await page.locator('.phase6-start-steps button').first().click();
   await expect(page.locator('#app h1')).toHaveText('설정');
-  await expect(page.locator('.settings-quick-nav button')).toHaveCount(5);
+  await expect(page.locator('.settings-overview,.settings-quick-nav')).toHaveCount(0);
+  const order=await page.locator('#app').evaluate(el=>[...el.querySelectorAll('#settingsVersion,.feedback-card,.translation-settings')].map(n=>n.querySelector('h2').textContent));
+  expect(order).toEqual(['앱 업데이트','관리자에게 피드백','영한 AI 번역기']);
   await page.locator('#settingsDailyGoal').selectOption('4');
   await expect(page.locator('#settingsGoalStatus')).toContainText('하루 4개');
-  await page.locator('.settings-quick-nav button').filter({hasText:'데이터 관리'}).click();
-  await expect(page.locator('#settingsData')).toBeFocused();
+  await page.locator('#settingsData').scrollIntoViewIfNeeded();
   await expect(page.locator('.settings-reset-details')).not.toHaveAttribute('open','');
   await expect(page.locator('.settings-reset-details #deviceResetTitle')).toBeHidden();
   await page.locator('.settings-reset-details summary').click();
