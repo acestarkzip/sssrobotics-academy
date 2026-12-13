@@ -8,11 +8,13 @@ assert(html.includes('initBackNavigation();restoreInitialView();initScrollToTop(
 const start=html.indexOf('function initScrollToTop(){'),end=html.indexOf("window.matchMedia?.('(prefers-color-scheme: light)')?.addEventListener",start);
 assert(start>=0&&end>start);
 const events={},buttonEvents={},scrollCalls=[],focusCalls=[];
-const button={hidden:true,style:{},addEventListener:(key,fn)=>buttonEvents[key]=fn};
+const button={hidden:true,style:{},getBoundingClientRect:()=>({left:280,right:328,width:48,height:button.hidden?0:48}),addEventListener:(key,fn)=>buttonEvents[key]=fn};
+let footerRect={left:0,right:0,top:0,bottom:0,height:0};
+const footer={getBoundingClientRect:()=>footerRect};
 const nav={getBoundingClientRect:()=>({top:720})};
 let reduced=false;
 const window={scrollY:0,innerHeight:800,addEventListener:(key,fn)=>events[key]=fn,matchMedia:()=>({matches:reduced}),scrollTo:opts=>scrollCalls.push(opts)};
-const document={getElementById:()=>button,querySelector:s=>s.startsWith('nav')?nav:{focus:o=>focusCalls.push(o)}};
+const document={getElementById:()=>button,querySelector:s=>s.startsWith('nav')?nav:s==='.footer-note'?footer:{focus:o=>focusCalls.push(o)}};
 vm.runInNewContext(html.slice(start,end)+';initScrollToTop();',{window,document});
 assert.equal(button.hidden,true);assert.equal(button.style.bottom,'92px');
 window.scrollY=479;events.scroll();assert.equal(button.hidden,true);
@@ -21,4 +23,6 @@ buttonEvents.click({detail:1});assert.equal(scrollCalls.at(-1).top,0);assert.equ
 reduced=true;buttonEvents.click({detail:0});assert.equal(scrollCalls.at(-1).behavior,'instant');assert.equal(focusCalls.at(-1).preventScroll,true);
 window.scrollY=0;events.scroll();assert.equal(button.hidden,true);
 window.scrollY=600;window.innerHeight=820;events.resize();assert.equal(button.hidden,false);assert.equal(button.style.bottom,'112px');
-console.log('PASS: scroll threshold, safe navigation clearance, return to top, reduced motion and keyboard focus');
+footerRect={left:10,right:340,top:630,bottom:710,height:80};events.scroll();assert.equal(button.style.bottom,'202px');
+footerRect={left:10,right:340,top:740,bottom:790,height:50};events.scroll();assert.equal(button.style.bottom,'112px');
+console.log('PASS: scroll threshold, safe navigation and footer clearance, return to top, reduced motion and keyboard focus');
