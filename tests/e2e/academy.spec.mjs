@@ -248,6 +248,8 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
 
     await expect(page.locator('#app h1')).toHaveText('학습 결과');
     await expect(page.locator('.result-ring strong')).toContainText('%');
+    await expect(page.locator('.phase3-result-heading h1')).toHaveText('학습 결과');
+    await expect(page.locator('.phase3-domain-results')).toBeVisible();
     expect(errors).toEqual([]);
   });
 
@@ -558,5 +560,40 @@ test('Study tools: compact navigation, home-only footer and responsive resource 
   await page.locator('.settings-trigger').click();
   await expect(page.locator('.academy-about')).toContainText('NVIDIA 공식 앱이 아닙니다.');
   await expect(page.locator('.footer-note')).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+
+test('Phase 3: responsive lesson filters, reading header and exam section shortcuts', async ({ page }) => {
+  const errors = trackErrors(page);
+  for (const width of [320, 768, 1280]) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto('/');
+    await expect(page.locator('.focus-home')).toBeVisible();
+    await page.locator('nav button[data-tab="road"]').click();
+    await expect(page.locator('.phase3-library-heading h1')).toHaveText('전체 레슨');
+    await expect(page.locator('.phase3-filter #lessonSearch')).toBeVisible();
+    await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
+    await page.locator('#lessonSearch').fill('Stage');
+    await expect.poll(async () => page.locator('#lessonList .lesson-action').count()).toBeGreaterThan(0);
+    await page.locator('#lessonSearch').fill('');
+    await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)).toBe(false);
+    await page.locator('#lessonList .lesson-action').first().click();
+    await expect(page.locator('.phase3-lesson-hero h1')).not.toBeEmpty();
+    await expect(page.locator('.phase3-lesson-meta')).toContainText('분');
+    await expect(page.locator('.reader-toc')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)).toBe(false);
+    await page.locator('.phase3-lesson-back button').click();
+    await expect(page.locator('.phase3-library-heading')).toBeVisible();
+    await page.locator('nav button[data-tab="bankMenu"]').click();
+    await expect(page.locator('.phase3-exam-heading h1')).toHaveText('시험 대비');
+    await expect(page.locator('.phase3-exam-nav button')).toHaveCount(4);
+    await expect(page.locator('#repeatMenu .mock-form')).toHaveCount(5);
+    await expect(page.locator('#fullMockMenu .mock-form')).toHaveCount(10);
+    await page.locator('.phase3-exam-nav button').filter({ hasText: '03 실전 평가' }).click();
+    await expect(page.locator('#fullMockMenu h2')).toBeInViewport();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)).toBe(false);
+  }
   expect(errors).toEqual([]);
 });
