@@ -569,6 +569,7 @@ test('Phase 3: responsive lesson filters, reading header and exam section shortc
   for (const width of [320, 768, 1280]) {
     await page.setViewportSize({ width, height: 850 });
     await page.goto('/');
+    await page.locator('nav button[data-tab="home"]').click();
     await expect(page.locator('.focus-home')).toBeVisible();
     await page.locator('nav button[data-tab="road"]').click();
     await expect(page.locator('.phase3-library-heading h1')).toHaveText('전체 레슨');
