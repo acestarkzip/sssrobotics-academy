@@ -683,3 +683,37 @@ test('Phase 5: saved English review, search, source navigation and highlight fil
   expect(stored.highlights.length).toBe(2);
   expect(errors).toEqual([]);
 });
+
+
+test('Phase 6: optional start guide, settings shortcuts and safe data management', async ({page})=>{
+  const errors=trackErrors(page);
+  await page.setViewportSize({width:320,height:800});
+  await page.goto('/');
+  await expect(page.locator('.focus-home')).toBeVisible();
+  await page.locator('.home-guide-entry').click();
+  await expect(page.locator('#app h1')).toHaveText('아카데미 이용 가이드');
+  await expect(page.locator('.phase6-start-steps button')).toHaveCount(3);
+  await expect(page.locator('.phase6-guide-feature')).toHaveCount(9);
+  await page.locator('.phase6-guide-feature summary').first().click();
+  await expect(page.locator('.phase6-guide-feature').first().locator('.guide-preview')).toBeVisible();
+  await page.locator('.phase6-start-steps button').first().click();
+  await expect(page.locator('#app h1')).toHaveText('설정');
+  await expect(page.locator('.settings-quick-nav button')).toHaveCount(5);
+  await page.locator('#settingsDailyGoal').selectOption('4');
+  await expect(page.locator('#settingsGoalStatus')).toContainText('하루 4개');
+  await page.locator('.settings-quick-nav button').filter({hasText:'데이터 관리'}).click();
+  await expect(page.locator('#settingsData')).toBeFocused();
+  await expect(page.locator('.settings-reset-details')).not.toHaveAttribute('open','');
+  await expect(page.locator('.settings-reset-details #deviceResetTitle')).toBeHidden();
+  await page.locator('.settings-reset-details summary').click();
+  await expect(page.locator('#deviceResetTitle')).toBeVisible();
+  await page.locator('.settings-info-link').filter({hasText:'학습 기록 백업·복원'}).click();
+  await expect(page.locator('#app h1')).toHaveText('학습 기록 관리');
+  await expect(page.locator('#backupFile')).toBeVisible();
+  await page.locator('.study-tool-heading button').click();
+  await expect(page.locator('#app h1')).toHaveText('설정');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1)).toBe(false);
+  const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')));
+  expect(stored.dailyGoal).toBe(4);
+  expect(errors).toEqual([]);
+});
