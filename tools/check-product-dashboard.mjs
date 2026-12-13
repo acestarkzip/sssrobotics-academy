@@ -10,7 +10,7 @@ assert.equal(rows[6].pct,50);
 assert.equal(rows[6].total,40);
 assert.equal(rows[0].pct,null);
 assert.equal(ctx.productDailyAccuracy([],'invalid').length,0);
-assert.ok(html.includes('examFocusReadiness()+productAccuracyChart(h)'));
+assert.ok(html.includes("reportFilteredMarkup()+'</div>'+examFocusReadiness()"));
 assert.ok(html.includes(`'<div class="focus-home">'+homeGuideEntry()+examFocusHome()+homeExamTitle()+examFocusReadiness(true)`));
 assert.ok(html.includes('+productWorkspaceTiles()+'));
 console.log('PASS: actual-record weighted accuracy and product integrations');
@@ -21,7 +21,7 @@ assert.equal(ctx.productPeriodStats(history,'2026-12-12',7).total,40);
 assert.equal(ctx.productPeriodStats(history,'2026-12-12',7).correct,20);
 assert.equal(ctx.productPeriodStats(history,'2026-12-12',30).total,60);
 assert.equal(ctx.productPeriodStats([],'2026-12-12',30).sessions,0);
-assert.ok(html.includes('+productPeriodPanel()+'));
+assert.ok(html.includes("['7','7일'],['30','30일'],['all','전체']"));
 assert.ok(html.includes('+examFocusSmart()'));
 console.log('PASS: period analytics and recommendation integration');
 
@@ -180,3 +180,35 @@ renderDomain('todo','Layer');
 assert.equal((domainNodes.lessonList.innerHTML.match(/class="library-domain-group"/g)||[]).length,1);
 assert.match(domainNodes.lessonList.innerHTML,/lesson 1/);
 console.log('PASS: external lesson domain headings, preserved progress, filter and original indices');
+
+const phase4 = vm.createContext({});
+vm.runInContext(html.slice(html.indexOf('function cleanSessionOutcomes('),html.indexOf('function cleanState(')),phase4);
+vm.runInContext(html.slice(html.indexOf('function reportHistory('),html.indexOf('function reportMetric(')),phase4);
+const id='Q-D1-001', id2='Q-D2-001';
+const fixture=[
+ {date:'2026-12-13',total:2,correct:1,timed:false,outcomes:[[id,0],[id2,1]]},
+ {date:'2026-12-13',total:1,correct:0,timed:false,outcomes:[[id,2]]},
+ {date:'2026-12-12',total:2,correct:1,timed:true,form:'M1',outcomes:[[id,3]]},
+ {date:'2026-11-01',total:10,correct:8,timed:true,form:'A'},
+ {date:'2026-12-14',total:3,correct:3}
+];
+assert.equal(phase4.reportHistory(fixture,'2026-12-13','7','all').length,3);
+assert.equal(phase4.reportHistory(fixture,'2026-12-13','30','practice').length,2);
+assert.equal(phase4.reportHistory(fixture,'2026-12-13','all','mock').length,2);
+assert.equal(phase4.reportHistory(fixture,'2026-12-13','all','dedicated').length,1);
+assert.equal(phase4.reportHistory(fixture,'2026-12-13','all','all').length,4);
+const tracked=phase4.outcomeSummary(fixture);
+assert.equal(tracked.sessions,3);assert.equal(tracked.repeat,1);assert.equal(tracked.reviewAttempts,2);assert.equal(tracked.reviewCorrect,1);
+assert.equal(phase4.cleanSessionOutcomes([[id,0],[id,1]],2,1),null);
+assert.equal(phase4.cleanSessionOutcomes([[id,1]],1,0),null);
+assert.equal(phase4.cleanSessionOutcomes([['__proto__',0]],1,0),null);
+assert.equal(phase4.cleanSessionOutcomes(undefined,3,1),null);
+const outcomes=phase4.sessionOutcomes({qs:[{id,answer:'A',options:[{id:'A'},{id:'B'}]},{id:id2,answer:'A',options:[{id:'A'}]}],answers:{0:'A'}},[id]);
+assert.equal(JSON.stringify(outcomes),JSON.stringify([[id,3]]));
+const trend=phase4.reportTrend(phase4.reportHistory(fixture,'2026-12-13','7','all'),'2026-12-13','7');
+assert.equal(trend.length,7);assert.equal(trend.at(-1).pct,33);assert.equal(trend[0].pct,null);
+const monthly=phase4.reportTrend(phase4.reportHistory(fixture,'2026-12-13','all','all'),'2026-12-13','all');
+assert.equal(monthly.length,2);assert.equal(monthly[0].key,'2026-11');
+const repeatedQueue=ctx.examFocusQueue(practice,practice,['Q0','Q1','Q2','Q3','Q4','Q5','Q6'],empty.ranked,10,new Map([['Q6',5]]));
+assert.equal(repeatedQueue[0].id,'Q6');assert.equal(new Set(repeatedQueue.map(q=>q.id)).size,10);
+console.log('PASS: filtered date/mode analytics, weighted trend, outcome integrity, repeat prioritization and legacy records');
