@@ -638,3 +638,48 @@ test('Phase 4: filtered analytics, repeat history, legacy data and responsive co
   expect(preserved).toBe(4);
   expect(errors).toEqual([]);
 });
+
+
+test('Phase 5: saved English review, search, source navigation and highlight filters', async ({page})=>{
+  const errors=trackErrors(page);
+  await page.setViewportSize({width:320,height:800});
+  await page.goto('/');
+  await expect(page.locator('.focus-home')).toBeVisible();
+  await page.evaluate(()=>{
+    const st=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');
+    st.expressions=[{text:'Stage',question:'L-D1-01',created:Date.now(),source:'Stage and layers',ko:'스테이지',note:'개념'},{text:'Layer',question:'L-D1-01',created:Date.now(),source:'Layer',ko:'레이어',note:''}];
+    st.highlights=[{lesson:'L-D1-01',start:0,end:5,quote:'Stage',field:'summaryEn'},{lesson:'L-D1-01',start:0,end:3,quote:'레이어',field:'ko'}];
+    localStorage.setItem('sss-academy-v1',JSON.stringify(st));
+  });
+  await page.reload();
+  await page.evaluate(()=>window.expressionsPage());
+  await expect(page.locator('#app h1')).toHaveText('내 영어 단어장');
+  await expect(page.locator('.expression-card')).toHaveCount(2);
+  await page.locator('#wordSearch').fill('stage 개념');
+  await expect(page.locator('.expression-card')).toHaveCount(1);
+  await page.locator('#wordSearch').fill('');
+  await page.locator('#expressionReviewPanel button').click();
+  await expect(page.locator('.vocab-flash h3')).toHaveText('Stage');
+  await page.locator('.vocab-flash summary').click();
+  await page.locator('#expressionReviewPanel button').filter({hasText:'암기 완료'}).click();
+  await expect(page.locator('.vocab-flash h3')).toHaveText('Layer');
+  await page.locator('#wordFilter').selectOption('known');
+  await expect(page.locator('.expression-card')).toHaveCount(1);
+  await expect(page.locator('.expression-card h2')).toHaveText('Stage');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1)).toBe(false);
+  await page.locator('.expression-card button').filter({hasText:'원문 레슨 열기'}).click();
+  await expect(page.locator('.phase3-lesson-hero')).toBeVisible();
+  await page.evaluate(()=>window.highlightsPage());
+  await expect(page.locator('#app h1')).toHaveText('나의 하이라이트');
+  await expect(page.locator('.vocab-highlight')).toHaveCount(2);
+  await page.locator('#highlightLanguage').selectOption('en');
+  await expect(page.locator('.vocab-highlight')).toHaveCount(1);
+  await page.locator('#highlightSearch').fill('Stage');
+  await expect(page.locator('.vocab-highlight')).toHaveCount(1);
+  await page.locator('#highlightSearch').fill('unmatched');
+  await expect(page.locator('.vocab-highlight')).toHaveCount(0);
+  const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')));
+  expect(stored.expressions[0].review.status).toBe('known');
+  expect(stored.highlights.length).toBe(2);
+  expect(errors).toEqual([]);
+});
