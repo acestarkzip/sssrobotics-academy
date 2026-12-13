@@ -147,7 +147,7 @@ assert(explanationHelpers.questionExplanationMarkup(explanationQuestion,'both').
 assert(explanationHelpers.optionExplanationMarkup({explanationEn:'Wrong option',explanationKo:'오답 해설'},'en','Q-D1-001').includes('<selectable data-id="Q-D1-001">Wrong option|오답 해설|en</selectable>'));
 assert(!explanationHelpers.questionExplanationMarkup(explanationQuestion,'ko').includes('<selectable'));
 assert(!explanationHelpers.questionExplanationMarkup({...explanationQuestion,explanationEn:''},'both').includes('<selectable'));
-const wrongReview=extract('function renderBankWrong()','\n');
+const wrongReview=extract('function renderBankWrong()','async function bankWrongPage()');
 assert(wrongReview.includes('wordTools(false)')&&wrongReview.includes('bindWordSelection(false)'));
 let scrollCalls=[],renderCount=0,menuCount=0,group={outerHTML:''},nav={open:true},local={questionLanguage:'en'};
 let setLang=new Function('state','bankRun','app','window','save','notifyAcademy','languagePicker','bankScreen','bankMenu',extract('function setQuestionLanguage(v,context)','function bilingual(en,ko,mode)')+'return setQuestionLanguage');
