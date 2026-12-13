@@ -7,6 +7,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const extract=(a,b)=>{let start=script.indexOf(a),end=script.indexOf(b,start);assert(start>=0&&end>start);return script.slice(start,end)};
 const clean=new Function('lessons','dayNum','cleanHighlights','cleanBankDraft',extract('function termKey(term)','async function importProgress')+'return cleanState')(Array(12).fill({}),s=>Date.parse(s+'T00:00:00Z')/86400000,new Function(extract('function cleanHighlights(raw)','function highlightedText')+'return cleanHighlights')(),new Function(extract('function cleanBankDraft(d)','function serializeBank')+'return cleanBankDraft')());
 const legacy={done:[0,11],wrong:[3],total:12,right:9,target:'2026-12-31',period:21,libraryDone:['L-D1-01'],bankWrong:['Q-D1-001'],bookmarks:['Q-D1-002'],bankHistory:[{date:'2026-12-10',time:'12:00',correct:4,total:5,scores:{D1:{correct:4,total:5}}}],questionLanguage:'ko',onboarded:true};
+const migratedDetailed=clean({...legacy,bankHistory:[...legacy.bankHistory,{date:'2026-12-13',total:2,correct:1,outcomes:[['Q-D1-001',3],['Q-D2-001',0]]}]});
+assert.equal(migratedDetailed.bankHistory[0].outcomes,undefined);
+assert.deepEqual(migratedDetailed.bankHistory[1].outcomes,[['Q-D1-001',3],['Q-D2-001',0]]);
+assert.deepEqual(clean(JSON.parse(JSON.stringify(migratedDetailed))).bankHistory,migratedDetailed.bankHistory);
+assert.equal(clean({...legacy,bankHistory:[{date:'2026-12-13',total:2,correct:1,outcomes:[['Q-D1-001',0]]}]}).bankHistory[0].outcomes,undefined);
 const state=clean(legacy);for(const k of Object.keys(legacy)){if(k==='bankHistory')assert.equal(state[k][0].correct,4);else assert.deepEqual(state[k],legacy[k])}
 assert.deepEqual(clean({...legacy,bookmarks:['<img onerror=alert(1)>','Q-D1-002']}).bookmarks,['Q-D1-002']);
 assert.equal(clean({...legacy,target:'2026-02-31'}).target,undefined);
