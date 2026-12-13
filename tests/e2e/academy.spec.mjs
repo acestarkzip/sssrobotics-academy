@@ -761,19 +761,26 @@ test('Compact footer: home-only centered links and no floating-button overlap on
   const errors=trackErrors(page);
   await page.goto('/');
   await expect(page.locator('.focus-home')).toBeVisible();
-  for(const width of [320,390,768,1280]){
+  for(const width of [320,360,390,411,480,768,1280]){
     await page.setViewportSize({width,height:720});
     const footer=page.locator('.footer-note');
     await expect(footer).toBeVisible();
-    await expect(footer.locator('.footer-brand')).toHaveText('SSS ROBOTICS ACADEMY');
+    await expect(footer.locator('.footer-brand')).toHaveCount(0);
     await expect(footer.locator('.footer-disclaimer')).toContainText('NVIDIA 공식 앱이 아닙니다.');
     await expect(footer.locator('a')).toHaveCount(3);
     await expect(page.locator('.focus-tools button').first()).toHaveCSS('display','flex');
     await expect(footer).toHaveCSS('display','grid');
+    await expect(page.locator('.focus-tools .ds-tool-copy strong').first()).toHaveCSS('word-break','keep-all');
+    if(width<=600){
+      const fits=await page.locator('.focus-tools').evaluate(el=>[...el.querySelectorAll('.ds-tool-copy strong,.ds-tool-copy small')].every(n=>n.scrollWidth<=n.clientWidth+1&&n.getBoundingClientRect().height<=parseFloat(getComputedStyle(n).lineHeight)+1));
+      expect(fits, 'study tool text fits on one line at '+width).toBe(true);
+      await expect(page.locator('.focus-tools button').first().locator(':scope > svg')).toBeHidden();
+    }
     await expect(footer.locator('a').nth(0)).toHaveAttribute('href','https://docs.nvidia.com/learn-openusd/latest/nca-ousd-study-guide.html');
     await expect(footer.locator('a').nth(1)).toHaveAttribute('href','/en/');
     await expect(footer.locator('a').nth(2)).toHaveAttribute('href','https://www.sssrobotics.com/');
-    await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+    await page.evaluate(()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));
+    if(width<=600)await expect.poll(()=>page.evaluate(()=>{const f=document.querySelector('.footer-note').getBoundingClientRect(),n=document.querySelector('nav').getBoundingClientRect();return Math.round(n.top-f.bottom)})).toBeLessThanOrEqual(12);
     await expect.poll(()=>page.evaluate(()=>{
       const f=document.querySelector('.footer-note'),r=f.getBoundingClientRect(),button=document.querySelector('#scrollToTop'),b=button.getBoundingClientRect();
       return {
