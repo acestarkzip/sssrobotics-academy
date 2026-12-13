@@ -756,3 +756,33 @@ test('Design system: home icons, saved session priority and grouped settings', a
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1)).toBe(false);
   expect(errors).toEqual([]);
 });
+
+test('Compact footer: home-only centered links and no floating-button overlap on mobile and desktop', async ({page})=>{
+  const errors=trackErrors(page);
+  await page.goto('/');
+  await expect(page.locator('.focus-home')).toBeVisible();
+  for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:720});
+    const footer=page.locator('.footer-note');
+    await expect(footer).toBeVisible();
+    await expect(footer.locator('.footer-brand')).toHaveText('SSS ROBOTICS ACADEMY');
+    await expect(footer.locator('.footer-disclaimer')).toContainText('NVIDIA 공식 앱이 아닙니다.');
+    await expect(footer.locator('a')).toHaveCount(3);
+    await expect(footer.locator('a').nth(0)).toHaveAttribute('href','https://docs.nvidia.com/learn-openusd/latest/nca-ousd-study-guide.html');
+    await expect(footer.locator('a').nth(1)).toHaveAttribute('href','/en/');
+    await expect(footer.locator('a').nth(2)).toHaveAttribute('href','https://www.sssrobotics.com/');
+    await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+    await expect.poll(()=>page.evaluate(()=>{
+      const f=document.querySelector('.footer-note'),r=f.getBoundingClientRect(),button=document.querySelector('#scrollToTop'),b=button.getBoundingClientRect();
+      return {
+        centered:getComputedStyle(f).textAlign==='center',
+        noOverflow:document.documentElement.scrollWidth<=innerWidth+1,
+        linksFit:[...f.querySelectorAll('a')].every(a=>{const x=a.getBoundingClientRect();return x.left>=r.left-1&&x.right<=r.right+1&&x.height>=44&&getComputedStyle(a).textDecorationLine==='none'}),
+        noOverlap:!b.height||b.bottom<=r.top||b.top>=r.bottom||b.right<=r.left||b.left>=r.right
+      };
+    })).toEqual({centered:true,noOverflow:true,linksFit:true,noOverlap:true});
+  }
+  await page.locator('.settings-trigger').click();
+  await expect(page.locator('.footer-note')).toBeHidden();
+  expect(errors).toEqual([]);
+});
