@@ -526,3 +526,37 @@ for (const [locale, title, lang] of [['ko-KR','시작하기 전에','ko'],['en-U
     });
   });
 }
+
+
+test('Study tools: compact navigation, home-only footer and responsive resource cards', async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/');
+  await expect(page.locator('.focus-home')).toBeVisible();
+  await expect(page.locator('.footer-note')).toBeVisible();
+  for (const [label, heading] of [
+    ['북마크', '저장한 문제'],
+    ['용어 암기', '핵심 용어 암기'],
+    ['나의 학습 공간', '나의 학습 공간'],
+    ['학습 자료실', '학습 자료실'],
+  ]) {
+    await page.locator('.focus-tools button').filter({ hasText: label }).click();
+    await expect(page.locator('.study-tool-heading h1')).toHaveText(heading);
+    await expect(page.locator('.footer-note')).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)).toBe(false);
+    if (label === '학습 자료실') {
+      await expect(page.locator('.study-resource-grid .lessonlink')).toHaveCount(5);
+    }
+    await page.locator('.study-tool-heading button').click();
+    await expect(page.locator('.focus-home')).toBeVisible();
+    await expect(page.locator('.footer-note')).toBeVisible();
+  }
+  await page.locator('nav button[data-tab="wrong"]').click();
+  await expect(page.locator('.wrong-heading h1')).toHaveText('오답노트');
+  await expect(page.locator('.wrong-source-filter button')).toHaveCount(4);
+  await expect(page.locator('.footer-note')).toBeHidden();
+  await page.locator('.settings-trigger').click();
+  await expect(page.locator('.academy-about')).toContainText('NVIDIA 공식 앱이 아닙니다.');
+  await expect(page.locator('.footer-note')).toBeHidden();
+  expect(errors).toEqual([]);
+});
