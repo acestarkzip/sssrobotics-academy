@@ -78,12 +78,14 @@ assert.ok(html.includes('JSON.stringify(l.examPhrasesKo||[])'));
 assert.ok(html.includes('5문항 이상 제출한 영역'));
 assert.ok(html.includes('누적 제출 기준이며 반복 응시도 포함됩니다'));
 assert.ok(html.includes('그림으로 보는 이용 가이드'));
-// Verify the guide remains accessible inside the settings information group, independent of button styling.
-const settingsInfoGroup=html.slice(html.indexOf('<section class="card settings-info-group">'));
-assert.ok(settingsInfoGroup.startsWith('<section class="card settings-info-group">'));
-const settingsInfoEnd=settingsInfoGroup.indexOf('</section>');
-assert.ok(settingsInfoEnd>0);
-assert.match(settingsInfoGroup.slice(0,settingsInfoEnd), /<button\b[^>]*\bonclick="productGuidePage\(\)"[^>]*>아카데미 이용 가이드<\/button>/);
+// Verify both settings groups and the guide action remain accessible.
+const settingsGroups=Array.from(html.matchAll(/<section class="card settings-info-group">([\s\S]*?)<\/section>/g),m=>m[1]);
+assert.equal(settingsGroups.length,2);
+assert.match(settingsGroups[0],/<h2>계정 및 데이터<\/h2>/);
+assert.match(settingsGroups[0],/onclick="backupPage\(\)"/);
+assert.match(settingsGroups[1],/<h2>앱 및 이용 안내<\/h2>/);
+assert.match(settingsGroups[1],/<button\b[^>]*\bonclick="productGuidePage\(\)"[^>]*>[\s\S]*?<span>아카데미 이용 가이드<\/span><\/button>/);
+assert.match(settingsGroups[1],/<span>서비스 정보<\/span><\/summary><div class="academy-about">/);
 const release=JSON.parse(readFileSync('release.json','utf8'));
 assert.match(release.build,/^beta-\d{4}\.\d{2}\.\d{2}\.\d+$/);
 assert.ok(html.includes("ACADEMY_BUILD='"+release.build+"'"));
@@ -98,7 +100,7 @@ console.log('PASS: readiness evidence thresholds, recent weighted accuracy, uniq
 const homeHtml=html.slice(html.indexOf('async function academyHome()'),html.indexOf('function skipSetup()'));
 assert(homeHtml.includes("'<div class=\"focus-home\">'+homeGuideEntry()+examFocusHome()+homeExamTitle()+examFocusReadiness(true)"));
 assert(homeHtml.indexOf('examFocusReadiness(true)')<homeHtml.indexOf('학습 도구'));
-assert(homeHtml.indexOf('학습 도구')<homeHtml.indexOf('homeSavedPractice()'));
+assert(homeHtml.indexOf('homeSavedPractice()')<homeHtml.indexOf('학습 도구'));
 assert(homeHtml.indexOf('homeGuideEntry()')<homeHtml.indexOf('examFocusHome()'));
 assert(homeHtml.indexOf('examFocusHome()')<homeHtml.indexOf('homeExamTitle()'));
 assert(homeHtml.indexOf('homeExamTitle()')<homeHtml.indexOf('examFocusReadiness(true)'));
