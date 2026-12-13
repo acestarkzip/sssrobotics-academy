@@ -194,7 +194,7 @@ assert.equal(langHelpers.cleanExpressions([{...lessonExpr,text:'A'.repeat(4001)}
 assert(!html.includes('translate.google.com'));assert(html.includes('onclick="installTranslationModel()"'));assert(html.includes('onclick="translateSelectedWord()"'));assert(html.includes('data-lesson-word onclick="showSelectedWord(true)"'));assert(html.includes('if(!x||x.timed||bankRun?.timed||!panel||!out)return'));assert(html.includes('function openSavedExpression(i)'));
 console.log('PASS: in-app translator capability, simulated download and translation, curriculum context, saved translation and exam isolation');
 
-const settingsCode=extract("function settings(section='')",'function preset(');assert(settingsCode.indexOf('+feedbackSettings()')>=0);assert(settingsCode.indexOf('+feedbackSettings()')<settingsCode.indexOf('+translationSettings()'));assert(settingsCode.indexOf('+translationSettings()')<settingsCode.indexOf('+settingsAccountIntro()'));
+const settingsCode=extract("function settings(section='')",'function preset(');assert(settingsCode.indexOf('+feedbackSettings()')>=0);assert(!settingsCode.includes('settings-overview'));assert(!settingsCode.includes('settingsQuickNav()'));assert(settingsCode.indexOf('id="settingsVersion"')<settingsCode.indexOf('+feedbackSettings()'));assert(settingsCode.indexOf('+feedbackSettings()')<settingsCode.indexOf('+translationSettings()'));assert(settingsCode.indexOf('+translationSettings()')<settingsCode.indexOf('+settingsAccountIntro()'));
 assert(html.includes('id="adminFeedbackForm"'));assert(html.includes('아직 앱 내 발송은 불가능합니다.'));
 const worker=(await import('../backend/feedback/worker.mjs')).default;
 const goodOrigin='https://academy.sssrobotics.com', endpoint='https://test.example/feedback';
@@ -224,7 +224,7 @@ await panelTest();assert.equal(called,1);assert.equal(held.translation,'번역 �
 const blocked=new Function('document','panelWordSelection','prepareLocalTranslator','translationDeadline','translationError','wordPanelToken','bankRun','sessionTranslationCache',panelCode+'return translateSelectedWord')({getElementById:k=>nodes[k]},held,()=>{throw Error('must not run')},p=>p,e=>String(e),1,{timed:true},new Map());
 await blocked();assert.equal(called,1);
 assert.match(translatorHelpers.translationError({name:'NotAllowedError'}),/다시 눌러/);assert.match(translatorHelpers.translationError({message:'timeout'}),/초과/);
-const installIntro=new Function('window','navigator',extract('function settingsInstallIntro()','function feedbackEndpoint()')+'return settingsInstallIntro')({AcademyPWA:{isInstalled:()=>true}},{});
+const installIntro=new Function('window','navigator',extract('function installedAcademy()','function feedbackEndpoint()')+'return settingsInstallIntro')({AcademyPWA:{isInstalled:()=>true}},{});
 assert.equal(installIntro(),'');
 console.log('PASS: refresh restores saved route, stable word panel selection, timed guard, visible errors and installed settings suppression');
 
@@ -391,3 +391,19 @@ assert.deepEqual(vocab5.cleanExpressions([{...v5legacy,review:{status:'invalid',
 assert.equal(vocab5.highlightSearchMatch({quote:'Stage',lesson:'L-D1-01',field:'summaryEn'},{titleKo:'기초'},'stage 기초','en','L-D1-01'),true);
 assert.equal(vocab5.highlightSearchMatch({quote:'Stage',lesson:'L-D1-01',field:'summaryEn'},{titleKo:'기초'},'stage','ko','all'),false);
 console.log('PASS: phase 5 vocabulary schedule, legacy backup, normalized search and highlight filters');
+
+
+const goalNodes={settingsDailyGoal:{value:'2'},settingsGoalStatus:{textContent:''}};
+let goalSaved=true,goalState={dailyGoal:2};
+const settingsGoal=new Function('state','document','save',extract('function goalChoices(','function settingsResetIntro(')+'return {goalChoices,changeSettingsGoal,settingsGoalMarkup}')(goalState,{getElementById:id=>goalNodes[id]},()=>goalSaved);
+assert.equal(settingsGoal.changeSettingsGoal('4'),true);
+assert.equal(goalState.dailyGoal,4);
+assert.match(goalNodes.settingsGoalStatus.textContent,/하루 4개/);
+goalSaved=false;
+assert.equal(settingsGoal.changeSettingsGoal('6'),false);
+assert.equal(goalState.dailyGoal,4);
+assert.equal(goalNodes.settingsDailyGoal.value,4);
+assert.equal(settingsGoal.changeSettingsGoal('11'),false);
+assert.equal(goalState.dailyGoal,4);
+assert.match(settingsGoal.settingsGoalMarkup(),/value="4" selected/);
+console.log('PASS: settings daily goal validation and save rollback');
