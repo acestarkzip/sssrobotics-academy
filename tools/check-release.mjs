@@ -29,3 +29,19 @@ assert.equal(new Set(SETS.flatMap(x=>x.questionIds)).size,110);for(const x of SE
 console.log('PASS: v2 source/lesson references and translations; 100 v2 random mock samples; dedicated exam separation');
 
 for(const [name,size] of [['academy-icon-192.png',192],['academy-icon-512.png',512],['academy-maskable-512.png',512],['academy-apple-touch.png',180]]){const png=readFileSync(name);assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(png.readUInt32BE(16),size);assert.equal(png.readUInt32BE(20),size);assert.equal(png[24],8);assert.equal(png[25],2);if(size!==180)assert(m.icons.some(i=>i.src===name&&i.type==='image/png'&&i.sizes===size+'x'+size));}console.log('PASS: standard opaque raster icons and full academy name');
+
+
+const enPage=read('en/index.html'), siteMap=read('sitemap.xml'), robots=read('robots.txt');
+const locales=[['ko','https://academy.sssrobotics.com/'],['en','https://academy.sssrobotics.com/en/']];
+for(const [lang,url] of locales){
+  assert(siteMap.includes('<loc>'+url+'</loc>'),lang+' sitemap URL');
+  for(const page of [html,enPage]) assert(page.includes('<link rel="alternate" hreflang="'+lang+'" href="'+url+'">'),lang+' reciprocal hreflang');
+}
+assert(html.includes('<link rel="canonical" href="'+locales[0][1]+'">'));
+assert(enPage.includes('<link rel="canonical" href="'+locales[1][1]+'">'));
+assert(enPage.includes('<html lang="en">')&&enPage.includes('<h1>')&&enPage.includes('href="/"'));
+assert(html.includes('href="/en/" lang="en"'));
+assert(enPage.includes('href="/brand-favicon.ico"')&&enPage.includes('href="/brand-favicon-64.png"'));
+assert(robots.includes('Sitemap: https://academy.sssrobotics.com/sitemap.xml'));
+assert(!/<meta[^>]+(?:noindex|http-equiv="refresh")/i.test(enPage));
+console.log('PASS: English landing, reciprocal language links, canonical URLs, sitemap, navigation and favicon');
