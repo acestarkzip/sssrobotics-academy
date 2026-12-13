@@ -250,6 +250,9 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     await expect(page.locator('.result-ring strong')).toContainText('%');
     await expect(page.locator('.phase3-result-heading h1')).toHaveText('학습 결과');
     await expect(page.locator('.phase3-domain-results')).toBeVisible();
+    const savedOutcomes=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankHistory.at(-1).outcomes);
+    expect(savedOutcomes).toHaveLength(1);
+    expect([0,1]).toContain(savedOutcomes[0][1]);
     expect(errors).toEqual([]);
   });
 
@@ -596,5 +599,42 @@ test('Phase 3: responsive lesson filters, reading header and exam section shortc
     await expect(page.locator('#fullMockMenu h2')).toBeInViewport();
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)).toBe(false);
   }
+  expect(errors).toEqual([]);
+});
+
+test('Phase 4: filtered analytics, repeat history, legacy data and responsive controls', async ({page})=>{
+  const errors=trackErrors(page);
+  await page.setViewportSize({width:320,height:800});
+  await page.goto('/');
+  await expect(page.locator('.focus-home')).toBeVisible();
+  await page.evaluate(()=>{
+    const st=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');
+    const date=new Date().toLocaleDateString('sv-SE');
+    st.bankHistory=[
+      {date,total:2,correct:1,timed:false,scores:{D1:{total:2,correct:1}},outcomes:[['Q-D1-001',0],['Q-D1-002',1]]},
+      {date,total:1,correct:0,timed:false,scores:{D1:{total:1,correct:0}},outcomes:[['Q-D1-001',2]]},
+      {date,total:2,correct:1,timed:true,form:'M1',scores:{D2:{total:2,correct:1}},outcomes:[['Q-D1-001',3]]},
+      {date,total:10,correct:8,timed:true,form:'A',scores:{D2:{total:10,correct:8}}}
+    ];
+    st.bankWrong=['Q-D1-001'];
+    localStorage.setItem('sss-academy-v1',JSON.stringify(st));
+  });
+  await page.reload();
+  await page.locator('nav button[data-tab="report"]').click();
+  await expect(page.locator('#app h1')).toHaveText('나의 학습 분석');
+  const metric=(label)=>page.locator('.report-metric').filter({has:page.locator('small',{hasText:label})}).locator('strong');
+  await expect(metric('반복 오답 문항')).toHaveText('1');
+  await expect(metric('재도전 정답률')).toHaveText('50%');
+  await page.locator('.report-segment button').filter({hasText:'일반 연습'}).click();
+  await expect(metric('제출 문항')).toHaveText('3');
+  await page.locator('.report-segment button').filter({hasText:'전용 실전'}).click();
+  await expect(metric('제출 문항')).toHaveText('2');
+  await page.locator('.report-segment button').filter({hasText:'30일'}).click();
+  await expect(page.locator('.report-chart-col')).toHaveCount(30);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1)).toBe(false);
+  await page.locator('.report-segment button').filter({hasText:'전체 유형'}).click();
+  await expect(metric('제출 문항')).toHaveText('15');
+  const preserved=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankHistory.length);
+  expect(preserved).toBe(4);
   expect(errors).toEqual([]);
 });
