@@ -391,3 +391,19 @@ assert.deepEqual(vocab5.cleanExpressions([{...v5legacy,review:{status:'invalid',
 assert.equal(vocab5.highlightSearchMatch({quote:'Stage',lesson:'L-D1-01',field:'summaryEn'},{titleKo:'기초'},'stage 기초','en','L-D1-01'),true);
 assert.equal(vocab5.highlightSearchMatch({quote:'Stage',lesson:'L-D1-01',field:'summaryEn'},{titleKo:'기초'},'stage','ko','all'),false);
 console.log('PASS: phase 5 vocabulary schedule, legacy backup, normalized search and highlight filters');
+
+
+const goalNodes={settingsDailyGoal:{value:'2'},settingsGoalStatus:{textContent:''}};
+let goalSaved=true,goalState={dailyGoal:2};
+const settingsGoal=new Function('state','document','save',extract('function goalChoices(','function settingsResetIntro(')+'return {goalChoices,changeSettingsGoal,settingsGoalMarkup}')(goalState,{getElementById:id=>goalNodes[id]},()=>goalSaved);
+assert.equal(settingsGoal.changeSettingsGoal('4'),true);
+assert.equal(goalState.dailyGoal,4);
+assert.match(goalNodes.settingsGoalStatus.textContent,/하루 4개/);
+goalSaved=false;
+assert.equal(settingsGoal.changeSettingsGoal('6'),false);
+assert.equal(goalState.dailyGoal,4);
+assert.equal(goalNodes.settingsDailyGoal.value,4);
+assert.equal(settingsGoal.changeSettingsGoal('11'),false);
+assert.equal(goalState.dailyGoal,4);
+assert.match(settingsGoal.settingsGoalMarkup(),/value="4" selected/);
+console.log('PASS: settings daily goal validation and save rollback');
