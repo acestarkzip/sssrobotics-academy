@@ -768,6 +768,8 @@ test('Compact footer: home-only centered links and no floating-button overlap on
     await expect(footer.locator('.footer-brand')).toHaveText('SSS ROBOTICS ACADEMY');
     await expect(footer.locator('.footer-disclaimer')).toContainText('NVIDIA 공식 앱이 아닙니다.');
     await expect(footer.locator('a')).toHaveCount(3);
+    await expect(page.locator('.focus-tools button').first()).toHaveCSS('display','flex');
+    await expect(footer).toHaveCSS('display','grid');
     await expect(footer.locator('a').nth(0)).toHaveAttribute('href','https://docs.nvidia.com/learn-openusd/latest/nca-ousd-study-guide.html');
     await expect(footer.locator('a').nth(1)).toHaveAttribute('href','/en/');
     await expect(footer.locator('a').nth(2)).toHaveAttribute('href','https://www.sssrobotics.com/');
