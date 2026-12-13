@@ -795,3 +795,51 @@ test('Compact footer: home-only centered links and no floating-button overlap on
   await expect(page.locator('.footer-note')).toBeHidden();
   expect(errors).toEqual([]);
 });
+
+test('Page back controls: identical box, centered chevron and return navigation across screens', async ({page})=>{
+  const errors=trackErrors(page);
+  await page.setViewportSize({width:390,height:800});
+  await page.goto('/');
+  await expect(page.locator('.focus-home')).toBeVisible();
+  const check=async()=>{
+    const back=page.locator('#app .page-back').first();
+    await expect(back).toBeVisible();
+    await expect(back).toHaveAttribute('aria-label',/.+/);
+    for(const width of [320,390,768,1280]){
+      await page.setViewportSize({width,height:800});
+      await expect.poll(()=>back.evaluate(b=>{
+        const r=b.getBoundingClientRect(),s=b.querySelector('svg').getBoundingClientRect();
+        return {bw:Math.round(r.width),bh:Math.round(r.height),sw:Math.round(s.width),sh:Math.round(s.height),centerX:Math.abs(r.left+r.width/2-s.left-s.width/2)<0.6,centerY:Math.abs(r.top+r.height/2-s.top-s.height/2)<0.6};
+      })).toEqual({bw:44,bh:44,sw:22,sh:22,centerX:true,centerY:true});
+    }
+    await page.setViewportSize({width:390,height:800});
+  };
+  for(const label of ['나의 학습 공간','용어 암기','북마크','오답노트','모의고사','학습 자료실','통합 학습 검색']){
+    await page.locator('.focus-tools button').filter({hasText:label}).click();
+    await check();
+    await page.locator('#app .page-back').first().click();
+    await expect(page.locator('.focus-home')).toBeVisible();
+  }
+  await page.locator('.home-guide-entry').click();
+  await check();
+  await page.locator('#app .page-back').first().click();
+  await expect(page.locator('.focus-home')).toBeVisible();
+  await page.locator('nav button[data-tab="road"]').click();
+  await check();
+  await page.locator('#lessonList .lesson-action').first().click();
+  await check();
+  await page.locator('#app .page-back').first().click();
+  await expect(page.locator('.phase3-library-heading')).toBeVisible();
+  await page.locator('nav button[data-tab="report"]').click();
+  await check();
+  await page.locator('.settings-trigger').click();
+  await check();
+  await page.locator('#app .page-back').first().click();
+  await expect(page.locator('#app h1')).toHaveText('나의 학습 분석');
+  await page.locator('nav button[data-tab="bankMenu"]').click();
+  await page.locator('#practiceMenu button',{hasText:'OpenUSD 기초'}).click();
+  await check();
+  await page.locator('#app .page-back').first().click();
+  await expect(page.locator('.phase3-exam-heading')).toBeVisible();
+  expect(errors).toEqual([]);
+});
