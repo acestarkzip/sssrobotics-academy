@@ -910,3 +910,7 @@ python3 resources/openusd/tools/check_resources.py
 | 0절의 `pip install` 셸 명령 | 셸 블록이라 스크립트가 실행하지 않음. 같은 환경에서 수동 설치 후 나머지 블록을 실행함 |
 
 공식 참고 자료: Learn OpenUSD [Setting the Stage](https://docs.nvidia.com/learn-openusd/latest/stage-setting/index.html) (`SRC-TR-STAGE-SETTING`), [Creating Composition Arcs](https://docs.nvidia.com/learn-openusd/latest/creating-composition-arcs/index.html) (`SRC-TR-ARCS`), [What Are Payloads?](https://docs.nvidia.com/learn-openusd/latest/creating-composition-arcs/references-payloads/what-are-payloads.html) (`R10`), [Scenegraph Instancing](https://openusd.org/release/api/_usd__page__scenegraph_instancing.html) (`R26`), [USD Physics Schema](https://openusd.org/release/api/usd_physics_page_front.html) (`R27`), [UsdStage class reference](https://openusd.org/release/api/class_usd_stage.html) (`R29`), [USDZ File Format Specification](https://openusd.org/release/spec_usdz.html) (`R33`).
+
+### 실습의 범위와 주의 사항
+
+Associate 수준의 Python 및 USDA 실습은 개념 이해를 보조하는 선택 학습입니다. 아래 실습 가이드의 검증 기록은 기존 코드 블록에 대한 기록이며, 앱 레슨 내부 코드 예제의 검증 결과와 구분합니다. USDA 파싱은 구문 검증이지 외부 파일 해소, 스키마 의미, 실제 물리 실행이나 렌더링의 성공을 보장하지 않습니다. 각 실습은 의존 파일·플러그인 및 사용하는 OpenUSD 버전을 확인한 뒤 실행하세요.
