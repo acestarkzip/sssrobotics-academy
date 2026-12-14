@@ -51,3 +51,32 @@ for(const [ua,platform,touch,external,android] of [
  c.api.closeGuide();assert.equal(c.nodes.pwaHomeHint.hidden,false);assert.equal(c.nodes.pwaQuickGuide.hidden,true);
 }
 console.log('PASS: single home installation CTA, one visible instruction, KakaoTalk Android/iOS, Android WebView, Chrome, Safari and iPad-style UA');
+
+
+// Stage 12: simulate multiple events without network or real browser updates.
+{
+  let now=100000,fetches=0,updates=0,releaseUpdate=null,hold=false,fail=false,reloads=0,alerts=0;
+  const events={},docEvents={},nodes=Object.fromEntries(['pwaUpdate','pwaUpdateText','pwaReload','pwaUpdateTitle','pwaDismissUpdate','pwaCheckStatus'].map(id=>[id,{hidden:false,textContent:'',addEventListener(n,fn){this[n]=fn}}]));
+  const reg={waiting:null,installing:null,addEventListener(){},update:async()=>{updates++;if(hold)await new Promise(r=>releaseUpdate=r);if(fail)throw Error('offline')}};
+  const nav={onLine:true,serviceWorker:{controller:{},addEventListener(){},register:async()=>reg}};
+  const win={addEventListener:(n,f)=>events[n]=f,matchMedia:()=>({matches:false,addEventListener(){}})};
+  const doc={visibilityState:'visible',getElementById:id=>nodes[id]??null,addEventListener:(n,f)=>docEvents[n]=f};
+  vm.runInNewContext(code,{window:win,navigator:nav,document:doc,location:{protocol:'https:',reload(){reloads++}},alert(){alerts++},Date:{now:()=>now},localStorage:{getItem(){return null},setItem(){}},fetch:async()=>{fetches++;return {ok:true,json:async()=>({build:'beta-2026.12.14.99'})}}});
+  const api=win.AcademyPWA;await api.init({build:'beta-2026.12.14.11',isStudyActive:()=>true});
+  const flush=async()=>{for(let i=0;i<20;i++)await Promise.resolve()};
+  await flush();
+  const initial=fetches;hold=true;
+  const manual=api.check();await flush();assert.equal(updates,1);
+  events.online();docEvents.visibilitychange();const concurrent=api.check();await flush();
+  assert.equal(updates,1);assert.equal(fetches,initial+1);
+  hold=false;releaseUpdate();await Promise.all([manual,concurrent]);await flush();
+  docEvents.visibilitychange();docEvents.visibilitychange();await flush();assert.equal(updates,1);
+  await api.check();assert.equal(updates,2);assert.equal(fetches,initial+2);
+  events.online();await flush();assert.equal(updates,3);
+  now+=31000;docEvents.visibilitychange();await flush();assert.equal(updates,4);
+  now+=31000;fail=true;docEvents.visibilitychange();await flush();assert.equal(updates,5);
+  fail=false;docEvents.visibilitychange();await flush();assert.equal(updates,6);
+  nav.onLine=false;const count=fetches;await api.check();docEvents.visibilitychange();await flush();assert.equal(fetches,count);assert.equal(updates,6);
+  nodes.pwaReload.click();assert.equal(reloads,0);assert.equal(alerts,1);
+}
+console.log('PASS: stage 12 coalesced PWA checks, visibility cooldown, manual/reconnect bypass, retry, offline and active exam protection');
