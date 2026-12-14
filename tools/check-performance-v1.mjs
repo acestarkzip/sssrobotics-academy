@@ -16,13 +16,13 @@ assert.deepEqual(api.reviewPool(),expected);
 requests=[];const lessons=await Promise.all([api.loadLibrary(),api.loadLibrary(),api.loadLibrary()]);assert.equal(requests.length,1);assert.equal(lessons[0],lessons[1]);assert.equal(lessons[0].length,30);
 requests=[];await Promise.all([api.loadLegacyBank(),api.loadLegacyBank()]);assert.equal(requests.length,1);
 const retry=make();fail=true;assert((await Promise.allSettled([retry.loadBank(),retry.loadBank()])).every(x=>x.status==='rejected'));fail=false;assert.equal((await retry.loadBank()).length,300);
-const events={},frames=[];let reads=0,writes=0,bottom='',hidden=true;
-const button={get hidden(){return hidden},set hidden(v){hidden=v;writes++},style:{get bottom(){return bottom},set bottom(v){bottom=v;writes++}},getBoundingClientRect:()=>({left:280,right:328,width:48,height:hidden?0:48}),addEventListener(){}};
+const events={},frames=[];let reads=0,buttonReads=0,footerReads=0,writes=0,bottom='',hidden=true;
+const button={get hidden(){return hidden},set hidden(v){hidden=v;writes++},style:{get bottom(){return bottom},set bottom(v){bottom=v;writes++}},getBoundingClientRect:()=>{buttonReads++;return {left:280,right:328,width:48,height:hidden?0:48}},addEventListener(){}};
 const nav={getBoundingClientRect:()=>{reads++;return {top:720,height:80}}};
 const win={scrollY:0,innerHeight:800,requestAnimationFrame:fn=>frames.push(fn),addEventListener:(k,fn)=>events[k]=fn};
-const doc={getElementById:k=>k==='scrollToTop'?button:null,querySelector:s=>s.startsWith('nav')?nav:null,documentElement:{style:{setProperty(){writes++}}}};
+const doc={getElementById:k=>k==='scrollToTop'?button:null,querySelector:s=>s.startsWith('nav')?nav:s==='.footer-note'?{getBoundingClientRect(){footerReads++;return {left:0,right:0,top:0,bottom:0,height:0}}}:null,documentElement:{style:{setProperty(){writes++}}}};
 new Function('window','document',part('function initScrollToTop(){',"window.matchMedia?.('(prefers-color-scheme: light)')")+';initScrollToTop()')(win,doc);
-reads=0;writes=0;for(let i=0;i<10;i++)events.scroll();assert.equal(frames.length,1);frames.shift()();assert.equal(reads,1);assert.equal(writes,0);win.scrollY=600;events.scroll();frames.shift()();assert.equal(hidden,false);assert.equal(writes,1);
+reads=0;writes=0;for(let i=0;i<10;i++)events.scroll();assert.equal(frames.length,1);frames.shift()();assert.equal(reads,1);assert.equal(writes,0);assert.equal(buttonReads,0);assert.equal(footerReads,0);win.scrollY=600;events.scroll();frames.shift()();assert.equal(hidden,false);assert.equal(writes,2);assert.equal(bottom,'92px');assert.equal(buttonReads,1);assert.equal(footerReads,1);writes=0;events.scroll();frames.shift()();assert.equal(writes,0);win.scrollY=0;events.scroll();frames.shift()();assert.equal(hidden,true);assert.equal(writes,1);assert.equal(buttonReads,2);assert.equal(footerReads,2);
 console.log('PASS: same 850-question pool, single-flight bank/lesson/legacy requests, retry, frame coalescing, unchanged scroll state produces no writes');
 
 const sw=read('sw.js');
