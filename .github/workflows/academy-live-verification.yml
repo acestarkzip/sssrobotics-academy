@@ -1,0 +1,14 @@
+name: Academy live release verification (read only)
+on:
+  push:
+    branches: ['verify/academy-live-20261214']
+permissions:
+  contents: read
+jobs:
+  production-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify public release and CDN response
+        run: python3 tools/verify-live-release.py
