@@ -440,3 +440,40 @@ test('stage 11 scroll control remains usable after viewport rotation',async({pag
   }
   await button.click();await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBeLessThan(480);await expect(button).toBeHidden();
 });
+
+test('stage 13 lesson selection resolves live toolbar and ignores removed lesson nodes',async({page})=>{
+  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+  const result=await page.evaluate(async()=>{
+    await loadLibrary();
+    const oldNodes=[];let valid=0;
+    for(let i=0;i<12;i++){
+      libraryLesson(i%library.length);
+      const toolbar=document.getElementById('selectionToolbar'),body=app.querySelector('[data-highlight-field="summaryEn"]');
+      const text=[...body.childNodes].find(n=>n.nodeType===3&&n.textContent.length>=5);
+      if(!text)return {error:'missing text',valid};
+      const range=document.createRange();range.setStart(text,0);range.setEnd(text,5);
+      const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+      document.onselectionchange();
+      if(toolbar.hidden||highlightSelection?.lesson!==library[i%library.length].id)return {error:'selection',valid};
+      oldNodes.push(toolbar);libraryList();document.onselectionchange();
+      if(toolbar.isConnected)return {error:'detached toolbar',valid};valid++;
+    }
+    return {error:null,valid,detached:oldNodes.every(n=>!n.isConnected)};
+  });
+  expect(result).toEqual({error:null,valid:12,detached:true});
+});
+test('stage 13 translation cache stores only the displayable result limit',async({page})=>{
+  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+  const result=await page.evaluate(async()=>{
+    const original=localTranslator;
+    try{
+      app.innerHTML='<div id="wordPanel"><p id="wordMachineResult"></p><small id="wordMachineLabel"></small><button id="wordTranslateButton">translate</button></div>';
+      const text='Stage thirteen bounded output';
+      panelWordSelection={text,timed:false};
+      localTranslator={translate:async()=> 'A'.repeat(25000)};
+      await translateSelectedWord();
+      return {cached:sessionTranslationCache.get(text)?.result.length,displayed:document.getElementById('wordMachineResult').textContent.length,saved:panelWordSelection.translation.length};
+    }finally{localTranslator=original;closeWordPanel()}
+  });
+  expect(result).toEqual({cached:8000,displayed:8000,saved:8000});
+});
