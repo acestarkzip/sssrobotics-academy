@@ -51,12 +51,12 @@ async function measure(kind,scenario){
     await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:100,downloadThroughput:200000,uploadThroughput:96000});
     await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
   }
-  const packs=[];
-  page.on('request',r=>{if(isPack(r.url()))packs.push(r.url())});
+  const packs=[],lessons=[];
+  page.on('request',r=>{if(isPack(r.url()))packs.push(r.url());if(new URL(r.url()).pathname.endsWith('/associate-v2/lessons.json'))lessons.push(r.url())});
   await page.addInitScript(()=>{
-    window.__academyPerf={lcp:0,layoutShiftSum:0};
+    window.__academyPerf={lcp:0,layoutShiftSum:0,cls:0};let first=0,last=0,session=0;
     try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__academyPerf.lcp=e.startTime}).observe({type:'largest-contentful-paint',buffered:true})}catch{}
-    try{new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__academyPerf.layoutShiftSum+=e.value}).observe({type:'layout-shift',buffered:true})}catch{}
+    try{new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput){window.__academyPerf.layoutShiftSum+=e.value;if(session&&e.startTime-last<1000&&e.startTime-first<5000)session+=e.value;else{first=e.startTime;session=e.value}last=e.startTime;window.__academyPerf.cls=Math.max(window.__academyPerf.cls,session)}}).observe({type:'layout-shift',buffered:true})}catch{}
   });
   try {
     const t=performance.now();
@@ -64,10 +64,11 @@ async function measure(kind,scenario){
     await page.locator('.focus-hero').waitFor({state:'visible'});
     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
     const homeMs=performance.now()-t;
-    const initial=await page.evaluate(()=>({...window.__academyPerf}));
-    await page.locator('nav button[data-tab="road"]').click();
+    const homeLessonRequests=lessons.length;await page.waitForTimeout(500);const initial=await page.evaluate(()=>({...window.__academyPerf}));
+    const lessonStart=performance.now();await page.locator('nav button[data-tab="road"]').click();
     await page.locator('#lessonList button.lesson-action').first().click();
     await page.locator('.reader-section').first().waitFor({state:'visible'});
+    const lessonMs=performance.now()-lessonStart;
     const scroll=await page.evaluate(async()=>{
       const times=[];let prev=null;const extent=Math.max(0,document.documentElement.scrollHeight-innerHeight);
       for(let i=0;i<90;i++)await new Promise(resolve=>requestAnimationFrame(now=>{
@@ -97,7 +98,7 @@ async function measure(kind,scenario){
       return {initialMs,initialNodes,nodes,bodies};
     });
     const hash=createHash('sha256').update(result.bodies).digest('hex');
-    const row={kind,scenario:scenario.name,homeMs:round(homeMs),lcpMs:round(initial.lcp),layoutShiftSum:round(initial.layoutShiftSum),menuMs:round(menuMs),examMs:round(examMs),menuPlusExamMs:round(menuMs+examMs),menuRequests,totalPackRequests:packs.length-before,scrollFps:round(scroll.fps),scrollOver33ms:scroll.over33ms,resultMs:round(result.initialMs),resultInitialNodes:result.initialNodes,resultAllNodes:result.nodes,bodyHash:hash};
+    const row={kind,scenario:scenario.name,homeMs:round(homeMs),lcpMs:round(initial.lcp),layoutShiftSum:round(initial.layoutShiftSum),cls:round(initial.cls),homeLessonRequests,lessonMs:round(lessonMs),homePlusLessonMs:round(homeMs+lessonMs),menuMs:round(menuMs),examMs:round(examMs),menuPlusExamMs:round(menuMs+examMs),menuRequests,totalPackRequests:packs.length-before,scrollFps:round(scroll.fps),scrollOver33ms:scroll.over33ms,resultMs:round(result.initialMs),resultInitialNodes:result.initialNodes,resultAllNodes:result.nodes,bodyHash:hash};
     console.log('ACADEMY_PERF '+JSON.stringify(row));return row;
   } finally {await ctx.close()}
 }
@@ -107,7 +108,7 @@ try {
   const summary={};
   for(const s of scenarios){
     const b=measurements.filter(r=>r.scenario===s.name&&r.kind==='baseline'),c=measurements.filter(r=>r.scenario===s.name&&r.kind==='candidate');
-    const keys=['homeMs','lcpMs','layoutShiftSum','menuMs','examMs','menuPlusExamMs','menuRequests','totalPackRequests','scrollFps','scrollOver33ms','resultMs','resultInitialNodes','resultAllNodes'];
+    const keys=['homeMs','lcpMs','layoutShiftSum','cls','homeLessonRequests','lessonMs','homePlusLessonMs','menuMs','examMs','menuPlusExamMs','menuRequests','totalPackRequests','scrollFps','scrollOver33ms','resultMs','resultInitialNodes','resultAllNodes'];
     summary[s.name]=Object.fromEntries(keys.map(k=>[k,{baseline:round(median(b.map(r=>r[k]))),candidate:round(median(c.map(r=>r[k])))}]));
   }
   fs.mkdirSync(path.join(candidate,'performance-report'),{recursive:true});
@@ -121,6 +122,8 @@ try {
     const rows=measurements.filter(r=>r.scenario===name);
     assert.equal(new Set(rows.map(r=>r.bodyHash)).size,1,name+' full answer markup parity');
     assert(stats.homeMs.candidate<=stats.homeMs.baseline*1.35+350,name+' home regression');
+    assert.equal(stats.homeLessonRequests.candidate,0,name+' home must not load full lesson pack');
+    assert(stats.homePlusLessonMs.candidate<=stats.homePlusLessonMs.baseline*1.35+600,name+' combined home/lesson regression');
     assert(stats.menuPlusExamMs.candidate<=stats.menuPlusExamMs.baseline*1.3+500,name+' combined menu and exam regression');
     if(name==='mobile')assert(stats.menuMs.candidate<stats.menuMs.baseline,name+' cold menu improvement');
   }

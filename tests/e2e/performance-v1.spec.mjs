@@ -84,3 +84,38 @@ test('correct answer details are deferred only until show-all and are not duplic
   await page.locator('.result-filters button').last().click();
   await expect(correct.locator('> :not(summary)')).toHaveCount(count);
 });
+
+test('cold home displays canonical progress and opens a lesson on demand',async({page})=>{
+  const lessonRequests=[];
+  page.on('request',r=>{if(new URL(r.url()).pathname.endsWith('/associate-v2/lessons.json'))lessonRequests.push(r.url())});
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  await expect(page.locator('.focus-metrics')).toContainText('0/30');
+  await expect(page.locator('.focus-bars')).toContainText('레슨 0/');
+  expect(lessonRequests).toHaveLength(0);
+  await page.locator('.focus-hero button.primary').click();
+  await expect(page.locator('#app h1')).toContainText('Stages, Layers, Prims and Properties');
+  expect(lessonRequests).toHaveLength(1);
+  await page.locator('nav button[data-tab="home"]').click();
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  expect(lessonRequests).toHaveLength(1);
+});
+test('cold home preserves a saved reading checkpoint and avoids stale navigation',async({page})=>{
+  await page.addInitScript(()=>{
+    if(!localStorage.getItem('sss-academy-v1'))localStorage.setItem('sss-academy-v1',JSON.stringify({done:[],wrong:[],total:0,right:0,readerPosition:{'L-D1-01':{section:'english',updated:Date.now()}}}));
+  });
+  let release;
+  const gate=new Promise(r=>release=r);
+  await page.route('**/content/associate-v2/lessons.json',async r=>{await gate;await r.continue()});
+  await page.goto('/');
+  await expect(page.locator('.focus-hero button.primary')).toContainText('읽던 레슨 이어보기');
+  await page.locator('.focus-hero button.primary').click();
+  await page.locator('.settings-trigger').click();
+  release();
+  await expect(page.locator('#app h1')).toHaveText('설정');
+  await page.locator('.backline button').first().click();
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.locator('.focus-hero button.primary').click();
+  await expect(page.locator('#app h1')).toContainText('Stages, Layers, Prims and Properties');
+  await expect.poll(()=>page.evaluate(()=>document.querySelector('[data-reader-section="english"]').getBoundingClientRect().top)).toBeLessThan(200);
+});
