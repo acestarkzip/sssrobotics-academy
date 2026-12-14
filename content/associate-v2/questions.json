@@ -483,8 +483,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "On the stage, /Cell/Robot.sss:speed shows an unexpected value. You need to find which layer supplies the winning opinion. Which approach is the most direct?",
-      "stemKo": "스테이지(Stage)에서 /Cell/Robot.sss:speed 값이 예상과 다르게 보입니다. 어느 레이어(Layer)가 이기는 오피니언(Opinion)을 주는지 찾아야 합니다. 가장 직접적인 방법은 무엇입니까?",
+      "stem": "On the stage, /Cell/Robot.sss:speed shows an unexpected value. Which diagnostic tool lists contributing property specs in strength order?",
+      "stemKo": "스테이지에서 /Cell/Robot.sss:speed 값이 예상과 다릅니다. 기여 프로퍼티 스펙을 강도 순으로 보여 주는 진단 도구는 무엇인가요?",
       "options": [
         {
           "id": "A",
@@ -515,12 +515,12 @@
           "text": "Inspect the attribute's property stack, strongest opinion first",
           "textKo": "어트리뷰트의 프로퍼티 스택을 강한 순서대로 확인한다",
           "correct": true,
-          "explanationKo": "[정답] 제시된 방법 중 프로퍼티 스택을 조사하는 것이 가장 적절한 첫 단계입니다. 기여 스펙의 강도와 위치를 살피되 최종 값의 출처는 질의 시간 및 값 해소 정보와 함께 확인합니다. 맨 위 스펙이 항상 최종 값의 출처는 아닙니다.",
-          "explanationEn": "The property stack helps identify contributing specs in strength order; verify the actual value source."
+          "explanationKo": "[정답] 프로퍼티 스택은 강도 순으로 기여 스펙을 확인하는 진단 도구입니다. 최종 값의 출처는 해당 시간의 값과 GetResolveInfo를 함께 확인해야 합니다.",
+          "explanationEn": "Use the property stack to inspect contributing specs in strength order; query the actual value and GetResolveInfo at the relevant time to determine its resolved source."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 프로퍼티 스택을 확인하는 것이 적절한 첫 진단입니다.\n\n왜 그런가요?\n프로퍼티 스택은 해당 프로퍼티에 기여하는 스펙을 조사하는 자료입니다. 강도, 실제 질의 시간, 값 해소 정보와 폴백을 함께 확인해야 하며 목록의 첫 스펙을 무조건 최종 값의 출처로 보아서는 안 됩니다.\n\n기억 팁: 기여 스펙 조사와 실제 값 해소는 구분합니다.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 7단계",
+      "explanationKo": "정답: D. 프로퍼티 스택은 강도 순으로 기여 스펙을 확인하는 진단 도구입니다. 최종 값의 출처는 해당 시간의 값과 GetResolveInfo를 함께 확인해야 합니다.",
       "sourceIds": [
         "R01",
         "R13"
@@ -538,7 +538,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Inspect the property's contributing specs as a first diagnostic step. Also check the queried time and resolved value source; the strongest spec need not supply the final value."
+      "explanationEn": "Use the property stack to inspect contributing specs in strength order; query the actual value and GetResolveInfo at the relevant time to determine its resolved source."
     },
     {
       "id": "Q-D1-009",
@@ -2604,8 +2604,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "An attribute has time samples {0: 0.0, 24: 0.08} and no default value. What does attr.Get() (the Default time) return?",
-      "stemKo": "어떤 어트리뷰트(Attribute)에 타임 샘플(Time Sample) {0: 0.0, 24: 0.08}이 있고 기본값(Default Value)은 없습니다. attr.Get()(Default 시간)은 무엇을 반환합니까?",
+      "stem": "A custom double attribute has time samples {0: 0.0, 24: 0.08}, no authored default and no schema fallback. What does attr.Get() (the Default time) return?",
+      "stemKo": "사용자 정의 double 어트리뷰트에 타임 샘플 {0: 0.0, 24: 0.08}만 있고 작성된 기본값과 스키마 폴백이 없습니다. attr.Get()(Default 시간)은 무엇을 반환하나요?",
       "options": [
         {
           "id": "A",
@@ -2620,8 +2620,8 @@
           "text": "None, because no default value is authored",
           "textKo": "None. 기본값이 작성되지 않았기 때문",
           "correct": true,
-          "explanationKo": "[정답] 시간 인자 없이 Get()을 부르면 Default 시간으로 질의합니다. 이때는 기본값만 보므로, 기본값이 없으면 None입니다.",
-          "explanationEn": "Without a default or fallback, the default-time query has no value and returns None."
+          "explanationKo": "[정답] Default는 수치 시간 0과 다릅니다. 작성 기본값과 스키마 폴백이 모두 없으므로 Python Get()은 None입니다.",
+          "explanationEn": "Default time is distinct from numeric time zero. With neither a default nor a fallback, the Python Get() returns None."
         },
         {
           "id": "C",
@@ -2641,7 +2641,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 기본값이 없으므로 None입니다.\n\n왜 그런가요?\nGet()은 시간 인자가 없으면 Default 시간으로 질의합니다. Default 질의는 기본값을, 숫자 시간 질의는 타임 샘플을 봅니다. 이 어트리뷰트에는 타임 샘플만 있어서 Default 질의 결과는 비어 있습니다.\n\n기억 팁: Get() = 기본값 칸, Get(12) = 타임 샘플 칸.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 3번째 문단과 【보충】 문단",
+      "explanationKo": "정답: B. Default는 수치 시간 0과 다릅니다. 작성 기본값과 스키마 폴백이 모두 없으므로 Python Get()은 None입니다.",
       "sourceIds": [
         "R06",
         "R13"
@@ -2658,7 +2658,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "With no authored default and no schema fallback, Get() at Usd.TimeCode.Default() returns None in Python. A default-time query does not retrieve or interpolate numeric time samples. Remember: Get() asks for the default; Get(12) asks for a numeric time."
+      "explanationEn": "Default time is distinct from numeric time zero. With neither a default nor a fallback, the Python Get() returns None."
     },
     {
       "id": "Q-D1-042",
