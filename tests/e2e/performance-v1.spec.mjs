@@ -484,11 +484,11 @@ test('v1.1 unchanged PWA update notice retains its actual text node after refres
   const result=await page.evaluate(async()=>{
     const el=document.getElementById('pwaUpdateText'),title=document.getElementById('pwaUpdateTitle');
     const initial=el.firstChild,initialTitle=title.firstChild;
-    const observer=new MutationObserver(()=>{});
+    let delivered=0;const observer=new MutationObserver(records=>{delivered+=records.length});
     observer.observe(document.getElementById('pwaUpdate'),{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
     for(let i=0;i<20;i++)AcademyPWA.refresh();
     await AcademyPWA.check();
-    const count=observer.takeRecords().length;
+    const count=delivered+observer.takeRecords().length;
     observer.disconnect();
     return {sameText:initial===el.firstChild,sameTitle:initialTitle===title.firstChild,count};
   });
