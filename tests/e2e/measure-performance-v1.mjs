@@ -37,7 +37,7 @@ const sources={baseline:await serve(baseline),candidate:await serve(candidate)};
 const browser=await chromium.launch({headless:true});
 const scenarios=[{name:'mobile',width:390,height:844,throttle:true,runs:3},{name:'desktop',width:1280,height:900,throttle:false,runs:3},{name:'portrait',width:1080,height:1920,throttle:false,runs:1}];
 const measurements=[];
-const isPack=url=>/\/content\/associate-v2\/(?:questions(?:\.[^/]+)?|mock-sets\.expansion)\.json$/.test(new URL(url).pathname);
+const isPack=url=>/\/content\/associate-v2\/(?:questions(?:\.[^/]+)?|mock-sets\.expansion|mock-rounds\/20261214-v1\/M(?:[1-9]|10))\.json$/.test(new URL(url).pathname);
 const round=x=>Math.round(x*100)/100;
 async function measure(kind,scenario){
   const base=sources[kind].url;
@@ -85,7 +85,9 @@ async function measure(kind,scenario){
     await page.locator('#fullMockMenu .mock-form').last().click();
     await page.locator('.quiz-position').waitFor({state:'visible'});
     assert.equal(await page.locator('.quiz-position').textContent(),'문항 1 / 55');
-    const examMs=performance.now()-examStart;
+    const examMs=performance.now()-examStart,examPackRequests=packs.length-before;
+    // Benchmark the independent full-pool result and wrong-note flows, outside exam timing.
+    await page.evaluate(()=>loadBank());
     const result=await page.evaluate(()=>{
       const qs=reviewPool().slice(0,55),answers=Object.fromEntries(qs.map((q,i)=>[i,q.answer]));
       const start=performance.now();
@@ -112,7 +114,7 @@ async function measure(kind,scenario){
     assert.equal(wrong.count,100,'wrong notes sample size');
     const wrongHash=createHash('sha256').update(wrong.bodies).digest('hex');
     const hash=createHash('sha256').update(result.bodies).digest('hex');
-    const row={kind,scenario:scenario.name,homeMs:round(homeMs),lcpMs:round(initial.lcp),layoutShiftSum:round(initial.layoutShiftSum),cls:round(initial.cls),homeLessonRequests,lessonMs:round(lessonMs),homePlusLessonMs:round(homeMs+lessonMs),menuMs:round(menuMs),examMs:round(examMs),menuPlusExamMs:round(menuMs+examMs),menuRequests,totalPackRequests:packs.length-before,scrollFps:round(scroll.fps),scrollOver33ms:scroll.over33ms,resultMs:round(result.initialMs),resultInitialNodes:result.initialNodes,resultAllNodes:result.nodes,bodyHash:hash,wrongMs:round(wrong.initialMs),wrongInitialNodes:wrong.initialNodes,wrongAllNodes:wrong.nodes,wrongHash};
+    const row={kind,scenario:scenario.name,homeMs:round(homeMs),lcpMs:round(initial.lcp),layoutShiftSum:round(initial.layoutShiftSum),cls:round(initial.cls),homeLessonRequests,lessonMs:round(lessonMs),homePlusLessonMs:round(homeMs+lessonMs),menuMs:round(menuMs),examMs:round(examMs),menuPlusExamMs:round(menuMs+examMs),menuRequests,totalPackRequests:examPackRequests,scrollFps:round(scroll.fps),scrollOver33ms:scroll.over33ms,resultMs:round(result.initialMs),resultInitialNodes:result.initialNodes,resultAllNodes:result.nodes,bodyHash:hash,wrongMs:round(wrong.initialMs),wrongInitialNodes:wrong.initialNodes,wrongAllNodes:wrong.nodes,wrongHash};
     console.log('ACADEMY_PERF '+JSON.stringify(row));return row;
   } finally {await ctx.close()}
 }
@@ -148,7 +150,8 @@ try {
   console.log('ACADEMY_PERF_SUMMARY '+JSON.stringify(summary));
   for(const [name,stats] of Object.entries(summary)){
     assert.equal(stats.menuRequests.candidate,0,name+' menu must not fetch question packs');
-    assert.equal(stats.totalPackRequests.candidate,5,name+' preserve five validated pack requests');
+    assert.equal(stats.totalPackRequests.candidate,1,name+' dedicated round uses one validated shard');
+    if(name==='mobile')assert(stats.menuPlusExamMs.candidate<stats.menuPlusExamMs.baseline,name+' mobile dedicated exam improvement');
     assert(stats.resultInitialNodes.candidate<stats.resultInitialNodes.baseline,name+' deferred result DOM');
     assert.equal(stats.resultAllNodes.candidate,stats.resultAllNodes.baseline,name+' full result DOM parity');
     const rows=measurements.filter(r=>r.scenario===name);
