@@ -1,0 +1,13 @@
+name: Academy stage 5 live verification (read only)
+on:
+  push:
+    branches: ['verify/academy-live-stage5-20261214']
+permissions:
+  contents: read
+jobs:
+  production-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/verify-live-release.py
