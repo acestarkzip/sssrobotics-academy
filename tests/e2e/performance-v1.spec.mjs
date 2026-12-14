@@ -503,3 +503,32 @@ test('v1.1 stage 17 PWA script retains a single request without speculative prel
   expect(requests).toHaveLength(1);
   expect(await page.evaluate(()=>typeof AcademyPWA.check)).toBe('function');
 });
+
+test('stage 18 cold lesson list renders canonical metadata while full body request is pending',async({page})=>{
+ let release;const gate=new Promise(r=>release=r);let requests=0;
+ await page.route('**/content/associate-v2/lessons.json',async route=>{requests++;await gate;await route.continue()});
+ try{
+  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();expect(requests).toBe(0);
+  await page.locator('nav button[data-tab="road"]').click();
+  await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
+  await expect(page.locator('#lessonSearch')).toBeDisabled();
+  expect(await page.evaluate(()=>library===null)).toBe(true);
+  await page.locator('#lessonList .lesson-action').first().click();
+  release();
+  await expect(page.locator('.reader-section').first()).toBeVisible();
+  expect(requests).toBe(1);
+  expect(await page.evaluate(()=>library.length)).toBe(30);
+ }finally{release()}
+});
+test('stage 18 cold metadata does not replace a newer route and full search is enabled on retry',async({page})=>{
+ let fail=true;
+ await page.route('**/content/associate-v2/lessons.json',route=>fail?route.abort():route.continue());
+ await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+ await page.locator('nav button[data-tab="road"]').click();
+ await expect(page.locator('button[onclick="road()"]',{hasText:'다시 시도'})).toBeVisible();
+ fail=false;await page.locator('button[onclick="road()"]',{hasText:'다시 시도'}).click();
+ await expect(page.locator('#lessonSearch')).toBeEnabled();
+ await page.locator('#lessonSearch').fill('Stage');
+ const expected=await page.evaluate(()=>library.filter(l=>lessonMatches(l,'Stage')).length);
+ await expect(page.locator('#lessonList .learning-row')).toHaveCount(expected);
+});
