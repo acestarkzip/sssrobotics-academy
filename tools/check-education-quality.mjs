@@ -43,8 +43,8 @@ const start=html.indexOf('function questionRevision('),end=html.indexOf('functio
 assert(start>=0&&end>start);
 const ctx={};vm.createContext(ctx);vm.runInContext(html.slice(start,end),ctx);
 const archive=read(root+'questions.previous-education-20261214.json').questions;
-assert.equal(archive.length,17);assert.equal(new Set(archive.map(q=>q.id)).size,17);
-assert(html.includes("questions.previous-education-20261214.json',17)"));assert(sw.includes('questions.previous-education-20261214.json'));
+assert.equal(archive.length,24);assert.equal(new Set(archive.map(q=>q.id)).size,24);
+assert(html.includes("questions.previous-education-20261214.json',24)"));assert(sw.includes('questions.previous-education-20261214.json'));
 const current=new Map(pool.map(q=>[q.id,q]));
 for(const q of archive){const n=current.get(q.id);assert(n);assert.equal(n.answer,q.answer);assert.deepEqual(n.options.map(o=>[o.id,o.correct]),q.options.map(o=>[o.id,o.correct]));assert.notEqual(ctx.questionRevision(n),ctx.questionRevision(q));}
 const qs=[...archive,...pool.filter(q=>!archive.some(a=>a.id===q.id)).slice(0,55-archive.length)];
@@ -57,5 +57,5 @@ const plain=x=>JSON.parse(JSON.stringify(x));
 assert.deepEqual(plain(restored.answers),draft.answers);assert.deepEqual(plain(restored.flags),draft.flags);
 assert.deepEqual(plain(restored.orders.map(o=>o.map(v=>v.id))),draft.orders);
 for(let i=0;i<qs.length;i++)assert.equal(ctx.questionRevision(restored.qs[i]),draft.revisions[i]);
-console.log('PASS: 850 bilingual questions, 30 mapped objectives, ten balanced mock sets, 53 unique examples and 17 archived revisions; 55-question saved draft recovered with answers, order, flags and timer.');
+console.log('PASS: 850 bilingual questions, 30 mapped objectives, ten balanced mock sets, 53 unique examples and 24 archived revisions; 55-question saved draft recovered with answers, order, flags and timer.');
 console.log('This structural test does not establish per-question technical correctness or empirical difficulty.');
