@@ -1,0 +1,70 @@
+name: Academy final Lighthouse and deployment verification
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Audit candidate home on mobile and desktop
+        run: |
+          set -euo pipefail
+          mkdir -p performance-report
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/academy-http.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" || true' EXIT
+          for i in {1..20}; do curl --fail --silent http://127.0.0.1:8765/ > /dev/null && break; sleep 1; done
+          for mode in mobile desktop; do
+            args=()
+            if [ "$mode" = desktop ]; then args+=(--preset=desktop); fi
+            npx --yes lighthouse@12.8.2 http://127.0.0.1:8765/ "${args[@]}" --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="performance-report/lighthouse-$mode.json" --quiet
+          done
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          for(const mode of ['mobile','desktop']){
+            const r=JSON.parse(fs.readFileSync('performance-report/lighthouse-'+mode+'.json','utf8'));
+            if(r.runtimeError)throw Error(r.runtimeError.message);
+            console.log('ACADEMY_LIGHTHOUSE '+JSON.stringify({mode,scores:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)])),lcpMs:r.audits['largest-contentful-paint']?.numericValue,cls:r.audits['cumulative-layout-shift']?.numericValue,tbtMs:r.audits['total-blocking-time']?.numericValue}));
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: academy-lighthouse-final
+          path: performance-report/
+          retention-days: 14
+  production:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify public deployment matches checked-out release
+        run: |
+          set -euo pipefail
+          mkdir -p performance-report
+          for attempt in {1..12}; do
+            if curl --fail --silent --show-error --max-time 15 -H 'Cache-Control: no-cache' -D performance-report/release-headers.txt 'https://academy.sssrobotics.com/release.json' -o performance-report/live-release.json &&
+               curl --fail --silent --show-error --max-time 15 -H 'Cache-Control: no-cache' -D performance-report/sw-headers.txt 'https://academy.sssrobotics.com/sw.js' -o performance-report/live-sw.js &&
+               node --input-type=module -e 'import fs from "node:fs";import assert from "node:assert/strict";const local=JSON.parse(fs.readFileSync("release.json"));const live=JSON.parse(fs.readFileSync("performance-report/live-release.json"));assert.equal(live.build,local.build);const a=fs.readFileSync("sw.js","utf8"),b=fs.readFileSync("performance-report/live-sw.js","utf8");assert.equal(b.match(/const CACHE=\x27([^\x27]+)\x27/)?.[1],a.match(/const CACHE=\x27([^\x27]+)\x27/)?.[1]);assert.ok(b.match(/const CACHE=\x27([^\x27]+)\x27/));console.log("ACADEMY_LIVE "+JSON.stringify({build:live.build,cache:b.match(/const CACHE=\x27([^\x27]+)\x27/)[1]}));'; then exit 0; fi
+            sleep 15
+          done
+          echo 'Production release/cache not confirmed; no cache purge or user data modification attempted.'
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: academy-production-verification
+          path: performance-report/
+          retention-days: 14
