@@ -1,0 +1,1108 @@
+{
+  "schemaVersion": "1.1.0",
+  "questions": [
+    {
+      "id": "Q-D1-008",
+      "domainId": "D1",
+      "objectiveId": "1.1",
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "On the stage, /Cell/Robot.sss:speed shows an unexpected value. You need to find which layer supplies the winning opinion. Which approach is the most direct?",
+      "stemKo": "스테이지(Stage)에서 /Cell/Robot.sss:speed 값이 예상과 다르게 보입니다. 어느 레이어(Layer)가 이기는 오피니언(Opinion)을 주는지 찾아야 합니다. 가장 직접적인 방법은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Find the layer file saved most recently, since the latest edit wins",
+          "textKo": "가장 최근에 저장된 레이어 파일을 찾는다. 마지막 편집이 이기기 때문이다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 최근 저장이 이긴다] 저장 시각은 강도와 관계없습니다. 강도는 레이어 스택 순서와 컴포지션 아크로 정해집니다.",
+          "explanationEn": "File modification time does not determine strength."
+        },
+        {
+          "id": "B",
+          "text": "Flatten the stage and look at the flattened layer for the source",
+          "textKo": "스테이지를 평탄화(Flatten)한 뒤, 평탄화된 레이어에서 출처를 찾는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 평탄화하면 출처가 보인다] 평탄화하면 모든 오피니언이 최종 값 하나로 합쳐져 레이어 하나에 남습니다. 값이 어디서 왔는지에 대한 정보는 오히려 사라집니다.",
+          "explanationEn": "Flattening preserves composed results but discards much of the original authoring provenance."
+        },
+        {
+          "id": "C",
+          "text": "Open every layer in a text editor and keep the last value you find",
+          "textKo": "모든 레이어를 텍스트 편집기로 열고 마지막에 찾은 값을 택한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 마지막 값이 이긴다] '마지막에 찾은 값'이 이긴다는 규칙은 없습니다. 손으로 찾으면 레퍼런스나 배리언트 같은 아크의 효과도 놓치기 쉽습니다.",
+          "explanationEn": "Text search alone cannot reliably trace mapped paths and strength."
+        },
+        {
+          "id": "D",
+          "text": "Inspect the attribute's property stack, strongest opinion first",
+          "textKo": "어트리뷰트의 프로퍼티 스택을 강한 순서대로 확인한다",
+          "correct": true,
+          "explanationKo": "[정답] 제시된 방법 중 프로퍼티 스택을 조사하는 것이 가장 적절한 첫 단계입니다. 기여 스펙의 강도와 위치를 살피되 최종 값의 출처는 질의 시간 및 값 해소 정보와 함께 확인합니다. 맨 위 스펙이 항상 최종 값의 출처는 아닙니다.",
+          "explanationEn": "The property stack helps identify contributing specs in strength order; verify the actual value source."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 프로퍼티 스택을 확인하는 것이 적절한 첫 진단입니다.\n\n왜 그런가요?\n프로퍼티 스택은 해당 프로퍼티에 기여하는 스펙을 조사하는 자료입니다. 강도, 실제 질의 시간, 값 해소 정보와 폴백을 함께 확인해야 하며 목록의 첫 스펙을 무조건 최종 값의 출처로 보아서는 안 됩니다.\n\n기억 팁: 기여 스펙 조사와 실제 값 해소는 구분합니다.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 7단계",
+      "sourceIds": [
+        "R01",
+        "R13"
+      ],
+      "tags": [
+        "pilot-v2",
+        "skill:분석",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Inspect the property's contributing specs as a first diagnostic step. Also check the queried time and resolved value source; the strongest spec need not supply the final value."
+    },
+    {
+      "id": "Q-D1-041",
+      "domainId": "D1",
+      "objectiveId": "1.6",
+      "lessonIds": [
+        "L-D1-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "An attribute has time samples {0: 0.0, 24: 0.08} and no default value. What does attr.Get() (the Default time) return?",
+      "stemKo": "어떤 어트리뷰트(Attribute)에 타임 샘플(Time Sample) {0: 0.0, 24: 0.08}이 있고 기본값(Default Value)은 없습니다. attr.Get()(Default 시간)은 무엇을 반환합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "0.0, because the first time sample acts as the default",
+          "textKo": "0.0. 첫 번째 타임 샘플이 기본값 역할을 하기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 첫 샘플 = 기본값] Default 시간 질의는 타임 샘플을 보지 않습니다. 첫 샘플이 기본값으로 바뀌지도 않습니다.",
+          "explanationEn": "The first time sample is not automatically a time-independent default."
+        },
+        {
+          "id": "B",
+          "text": "None, because no default value is authored",
+          "textKo": "None. 기본값이 작성되지 않았기 때문",
+          "correct": true,
+          "explanationKo": "[정답] 시간 인자 없이 Get()을 부르면 Default 시간으로 질의합니다. 이때는 기본값만 보므로, 기본값이 없으면 None입니다.",
+          "explanationEn": "Without a default or fallback, the default-time query has no value and returns None."
+        },
+        {
+          "id": "C",
+          "text": "0.04, the value halfway between the samples",
+          "textKo": "0.04. 두 샘플의 중간값",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 시간 없이도 보간한다] 보간은 숫자 시간으로 질의할 때만 일어납니다. Default 시간에는 보간할 기준이 없습니다.",
+          "explanationEn": "Interpolation requires a numeric time between samples. A default-time query supplies no such time."
+        },
+        {
+          "id": "D",
+          "text": "0.08, because the last sample is kept",
+          "textKo": "0.08. 마지막 샘플 값이 유지되기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 마지막 값이 남는다] 마지막 샘플이 유지되는 것은 숫자 시간이 샘플 범위를 넘어설 때의 규칙입니다. Default 질의와는 관계가 없습니다.",
+          "explanationEn": "Holding the last sample beyond its time range applies to numeric time queries, not default-time queries."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 기본값이 없으므로 None입니다.\n\n왜 그런가요?\nGet()은 시간 인자가 없으면 Default 시간으로 질의합니다. Default 질의는 기본값을, 숫자 시간 질의는 타임 샘플을 봅니다. 이 어트리뷰트에는 타임 샘플만 있어서 Default 질의 결과는 비어 있습니다.\n\n기억 팁: Get() = 기본값 칸, Get(12) = 타임 샘플 칸.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 3번째 문단과 【보충】 문단",
+      "sourceIds": [
+        "R06",
+        "R13"
+      ],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "With no authored default and no schema fallback, Get() at Usd.TimeCode.Default() returns None in Python. A default-time query does not retrieve or interpolate numeric time samples. Remember: Get() asks for the default; Get(12) asks for a numeric time."
+    },
+    {
+      "id": "QM-06-014",
+      "domainId": "D1",
+      "objectiveId": "1.7",
+      "lessonIds": [
+        "L-D1-07"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A reviewer sets active = false on /Line/Station_2 in a review layer. Later the line manager wants the station back. Which statement is correct?",
+      "stemKo": "리뷰어가 리뷰 레이어에서 /Line/Station_2에 active = false를 지정했습니다. 나중에 라인 관리자가 이 스테이션을 되돌리려 합니다. 맞는 설명은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The station's opinions were deleted, so it must be rebuilt",
+          "textKo": "스테이션의 오피니언이 삭제되어 다시 만들어야 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 비활성화 = 삭제] active = false는 오피니언을 지우지 않습니다. 스테이지에서 빼 둘 뿐입니다.",
+          "explanationEn": "Deactivation does not delete the authored specs."
+        },
+        {
+          "id": "B",
+          "text": "The station prim hides, but its children stay on the stage",
+          "textKo": "스테이션 프림은 숨겨지지만 자식 프림은 스테이지에 그대로 남는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 자식은 남음] 비활성화는 그 프림과 아래 전체를 스테이지에서 뺍니다. 자식만 남지 않습니다.",
+          "explanationEn": "Deactivation prevents descendants from being composed, rather than keeping them active."
+        },
+        {
+          "id": "C",
+          "text": "Renderers hide it, but scene queries still find the station",
+          "textKo": "렌더러에서만 숨고, 장면 조회에는 계속 나온다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 보이기 설정과 혼동] 그것은 visibility 설명입니다. active = false는 순회와 조회에서도 빠집니다.",
+          "explanationEn": "It is not merely rendering visibility; the inactive prim itself may still be queried explicitly."
+        },
+        {
+          "id": "D",
+          "text": "It and its children leave the stage; active = true restores them",
+          "textKo": "자식과 함께 빠지고, active = true로 되돌릴 수 있다",
+          "correct": true,
+          "explanationKo": "[정답] 비활성화는 자식까지 스테이지에서 빼지만 적어 둔 오피니언은 남아 있어 다시 true로 바꾸면 돌아옵니다.",
+          "explanationEn": "Deactivation excludes the subtree from normal active traversal and removes composed descendants; a stronger active=true opinion can restore them. The inactive prim itself can still exist on the stage."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. active = false는 자식까지 빼지만 되돌릴 수 있습니다.\n\n왜 그런가요?\nactive는 프림 메타데이터입니다. false로 지정한 프림은 그 아래 자식까지 스테이지에서 빠지지만, 적어 둔 오피니언은 지워지지 않아 다시 true로 바꾸면 돌아옵니다. 메타데이터가 단순 주석이 아니라 해석에 영향을 준다는 예입니다.\n\n기억 팁: 비활성 = 잠시 빼 두기, 삭제 아님.\n\n다시 볼 곳: 레슨 「메타데이터」 · 복습 키워드: 프림과 프로퍼티 메타데이터",
+      "sourceIds": [
+        "R07",
+        "R06"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M6",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Deactivation excludes the subtree from normal active traversal and removes composed descendants; a stronger active=true opinion can restore them. The inactive prim itself can still exist on the stage."
+    },
+    {
+      "id": "QM-06-026",
+      "domainId": "D2",
+      "objectiveId": "2.6",
+      "lessonIds": [
+        "L-D2-06"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "A cart prim has a variant set 'load' with variants empty, half and full. How many of these variants can be selected at once on that prim?",
+      "stemKo": "카트 프림에 empty, half, full 배리언트를 가진 'load' 배리언트 세트가 있습니다. 이 프림에서 한 번에 몇 개를 선택할 수 있습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "All three, combined in order",
+          "textKo": "세 개 모두, 순서대로 합쳐진다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 배리언트는 쌓인다] 배리언트 세트는 대안 묶음입니다. 여러 개를 동시에 합치지 않습니다.",
+          "explanationEn": "Variants in one set are alternatives, not simultaneously stacked selections."
+        },
+        {
+          "id": "B",
+          "text": "Two at most, one per layer",
+          "textKo": "레이어마다 하나씩 최대 두 개",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어마다 하나] 선택은 여러 레이어에 적힐 수 있지만, 결과로 적용되는 선택은 가장 강한 하나입니다.",
+          "explanationEn": "A stronger selection opinion resolves to one selection, not one selection per contributing layer."
+        },
+        {
+          "id": "C",
+          "text": "Exactly one per variant set",
+          "textKo": "배리언트 세트마다 정확히 하나",
+          "correct": true,
+          "explanationKo": "[정답] 세트마다 한 번에 하나만 선택됩니다. 다른 세트(색상 등)가 있다면 그 세트에서도 하나씩 고릅니다.",
+          "explanationEn": "At most one named variant is selected for a given set on a prim; an empty or missing selection is also possible."
+        },
+        {
+          "id": "D",
+          "text": "None until the first variant loads automatically",
+          "textKo": "첫 번째 배리언트가 자동으로 로드되기 전까지 0개",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 첫 번째가 자동 선택] 선택이 없으면 어떤 배리언트도 적용되지 않습니다. 첫 번째를 자동으로 고르는 일은 없습니다.",
+          "explanationEn": "Variants do not automatically load the first choice simply because a set exists."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 배리언트 세트마다 한 번에 하나만 선택됩니다.\n\n왜 그런가요?\n한 프림에 여러 배리언트 세트(그리퍼, 색상, LOD)를 둘 수 있고, 세트마다 한 번에 하나만 선택됩니다. 선택이 없으면 그 세트의 어떤 배리언트도 적용되지 않습니다.\n\n기억 팁: 세트 하나 = 선택 하나.\n\n다시 볼 곳: 레슨 「배리언트 세트」 · 복습 키워드: 배리언트 세트와 배리언트",
+      "sourceIds": [
+        "R11",
+        "R29"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M6",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "At most one named variant is selected for a given set on a prim; an empty or missing selection is also possible."
+    },
+    {
+      "id": "QM-06-029",
+      "domainId": "D2",
+      "objectiveId": "2.7",
+      "lessonIds": [
+        "L-D2-07"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A lighting artist's intensity opinion in light_fix.usda is not visible. The attribute's list of contributing opinions (its property stack) has no entry from light_fix.usda at all. What is the most likely cause?",
+      "stemKo": "light_fix.usda에 적은 조명 강도 오피니언이 보이지 않습니다. 이 어트리뷰트에 기여하는 오피니언 목록(property stack)에 light_fix.usda 항목이 아예 없습니다. 가장 가능성 높은 원인은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A stronger layer hides it; move light_fix.usda up",
+          "textKo": "더 강한 레이어가 가리고 있으니 light_fix.usda를 위로 올린다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 항상 강도 문제] 더 강한 레이어에 가려진 경우라면 스택에 light_fix.usda가 아래쪽에라도 나타납니다.",
+          "explanationEn": "A weaker but contributing property spec would normally appear in the property stack."
+        },
+        {
+          "id": "B",
+          "text": "The value is time-sampled but queried at Default time",
+          "textKo": "타임 샘플로 작성했는데 Default 시간으로 질의했다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 질의 시간 문제] 질의 시간이 달라도 스펙 자체는 스택에 나옵니다. 아예 없다는 증상과 맞지 않습니다.",
+          "explanationEn": "Time sampling can affect resolved values but does not by itself establish that a spec is missing."
+        },
+        {
+          "id": "C",
+          "text": "light_fix.usda is not composed into the stage at all",
+          "textKo": "light_fix.usda가 스테이지에 합성되지 않았다",
+          "correct": true,
+          "explanationKo": "[정답] 스택에 그 레이어 항목이 전혀 없다면 레이어가 스테이지에 참여하지 않는 것입니다. 서브레이어 목록, 경로 오타, 해석 실패를 확인합니다.",
+          "explanationEn": "Check whether the layer actually contributes to that property and path. A missing layer is plausible; wrong paths, inactive branches or edit targets can also explain absence."
+        },
+        {
+          "id": "D",
+          "text": "The renderer cached an old intensity value",
+          "textKo": "렌더러가 예전 intensity 값을 캐시했다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 화면 캐시 탓] GetPropertyStack()은 렌더러와 무관하게 합성 결과를 보여 줍니다. 스택에 없다는 것은 합성 단계의 문제입니다.",
+          "explanationEn": "A renderer cache cannot remove a property spec from USD composition."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 스택에 그 레이어가 아예 없으면 레이어가 스테이지에 참여하지 않는 것입니다.\n\n왜 그런가요?\n진단은 대상 확인 → 레이어 참여 → 로드 → 배리언트 → 더 강한 오피니언 순서로 합니다. 레이어 참여 단계에서는 그 레이어가 실제로 스테이지에 포함되어 있는지(서브레이어 목록, 레퍼런스 경로 오타, 에셋 경로 해석 실패) 확인합니다. 가려진 경우라면 스택에 나타납니다.\n\n기억 팁: 스택에 없다 = 참여 안 함, 아래에 있다 = 가려짐.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 · 복습 키워드: 대상과 레이어 참여 확인",
+      "sourceIds": [
+        "R13",
+        "R11"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M6",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Check whether the layer actually contributes to that property and path. A missing layer is plausible; wrong paths, inactive branches or edit targets can also explain absence."
+    },
+    {
+      "id": "QM-06-037",
+      "domainId": "D3",
+      "objectiveId": "3.4",
+      "lessonIds": [
+        "L-D3-04"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "cell.usda references ./arm.usda, which has an asset path to ./tex/arm.png. The PNG file does not exist. A dependency scan of cell.usda counts linked layers, other assets and unresolved paths. What does it report?",
+      "stemKo": "cell.usda는 ./arm.usda를 레퍼런스하고, arm.usda에는 ./tex/arm.png를 가리키는 에셋 경로가 있습니다. PNG 파일은 없습니다. cell.usda의 의존성 검사가 연결된 레이어, 그 밖의 에셋, 해석되지 않은 경로 수를 셉니다. 결과는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "1 layer, 1 asset, 0 unresolved",
+          "textKo": "레이어 1, 에셋 1, 미해석 0",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레퍼런스 레이어 누락] 레퍼런스한 arm.usda도 연결된 레이어로 셉니다. 없는 PNG는 에셋이 아니라 미해석입니다.",
+          "explanationEn": "The root and referenced layer are both relevant if the scan counts the root; the missing image is unresolved."
+        },
+        {
+          "id": "B",
+          "text": "2 layers, 1 asset, 0 unresolved",
+          "textKo": "레이어 2, 에셋 1, 미해석 0",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 없는 파일도 에셋] 파일이 없으면 에셋 목록이 아니라 미해석 경로로 보고됩니다.",
+          "explanationEn": "A missing image cannot be counted as a successfully resolved external asset."
+        },
+        {
+          "id": "C",
+          "text": "1 layer, 0 assets, 1 unresolved",
+          "textKo": "레이어 1, 에셋 0, 미해석 1",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레퍼런스 레이어 누락] cell.usda와 arm.usda 두 레이어가 연결되어 있습니다.",
+          "explanationEn": "This would fit a scanner that excludes the root from its layer count; the counting convention matters."
+        },
+        {
+          "id": "D",
+          "text": "2 layers, 0 assets, 1 unresolved",
+          "textKo": "레이어 2, 에셋 0, 미해석 1",
+          "correct": true,
+          "explanationKo": "[정답] 레이어는 cell.usda와 arm.usda 2개, 텍스처는 파일이 없어 에셋 0개와 미해석 1개로 보고됩니다.",
+          "explanationEn": "If the root is included and assets count only resolved paths, cell and arm are two layers, no resolved image exists, and one path is unresolved. State that convention explicitly."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 레이어 2개(cell, arm), 없는 PNG는 미해석 1개로 보고됩니다.\n\n왜 그런가요?\n의존성 검사는 연결된 레이어, 텍스처 같은 에셋, 찾지 못한 경로를 나눠 보여 줍니다. 손으로 쓴 목록보다 빠짐이 적고, 미해석 경로를 납품 전에 잡을 수 있습니다.\n\n기억 팁: 있으면 에셋, 없으면 미해석.\n\n다시 볼 곳: 레슨 「버전 관리와 재현성」 · 복습 키워드: 의존성 목록을 자동으로 모으기",
+      "sourceIds": [
+        "R15",
+        "R14"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M6",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "If the root is included and assets count only resolved paths, cell and arm are two layers, no resolved image exists, and one path is unresolved. State that convention explicitly."
+    },
+    {
+      "id": "QM-06-045",
+      "domainId": "D4",
+      "objectiveId": "4.2",
+      "lessonIds": [
+        "L-D4-02"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Which part of Hydra tracks what has changed and manages the list of things to draw?",
+      "stemKo": "Hydra에서 무엇이 바뀌었는지 추적하고 그릴 대상 목록을 관리하는 부분은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The scene delegate",
+          "textKo": "씬 델리게이트",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 데이터 공급 = 변경 관리] 씬 델리게이트는 장면 정보를 Hydra가 이해하는 형태로 넘겨줍니다.",
+          "explanationEn": "In classic Hydra, the scene delegate supplies scene data to the rendering system."
+        },
+        {
+          "id": "B",
+          "text": "The render delegate",
+          "textKo": "렌더 델리게이트",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 그리는 곳이 관리도 한다] 렌더 델리게이트는 정보를 받아 실제 이미지를 만드는 렌더러 연결부입니다.",
+          "explanationEn": "The render delegate implements renderer-specific behavior."
+        },
+        {
+          "id": "C",
+          "text": "The asset resolver",
+          "textKo": "에셋 해석기",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: Hydra 밖의 구성 요소] 에셋 해석기는 에셋 경로를 실제 위치로 바꾸는 OpenUSD 구성 요소입니다. Hydra의 세 부분이 아닙니다.",
+          "explanationEn": "An asset resolver resolves asset identifiers, not Hydra's scene change tracking."
+        },
+        {
+          "id": "D",
+          "text": "The render index",
+          "textKo": "렌더 인덱스",
+          "correct": true,
+          "explanationKo": "[정답] 렌더 인덱스는 무엇이 바뀌었는지 추적하고 그릴 대상을 관리하는 목록입니다. 비유하면 인쇄 대기열입니다.",
+          "explanationEn": "In the classic Hydra architecture, the render index manages renderable objects and associated change tracking. Hydra 2 scene-index architecture uses different interfaces."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 변경 추적과 그릴 대상 관리는 렌더 인덱스가 합니다.\n\n왜 그런가요?\nHydra는 씬 델리게이트(데이터 공급) → 렌더 인덱스(변경 관리) → 렌더 델리게이트(실제 그리기)의 세 부분으로 나뉩니다. USD 스테이지는 UsdImaging이 씬 델리게이트 역할을 합니다.\n\n기억 팁: 씬 → 인덱스 → 렌더.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'",
+      "sourceIds": [
+        "R18"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M6",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "In the classic Hydra architecture, the render index manages renderable objects and associated change tracking. Hydra 2 scene-index architecture uses different interfaces."
+    },
+    {
+      "id": "QM-07-009",
+      "domainId": "D1",
+      "objectiveId": "1.5",
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "How many typed schemas and how many API schemas can one prim have?",
+      "stemKo": "프림 하나가 가질 수 있는 타입 스키마와 API 스키마의 개수는 몇 개입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Any number of each, applied in order",
+          "textKo": "둘 다 몇 개든 가능하고 순서대로 적용된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 타입도 여러 개] 타입 스키마는 프림이 무엇인지 정하므로 하나뿐입니다.",
+          "explanationEn": "A composed prim has a single type name, although multiple API schemas may apply."
+        },
+        {
+          "id": "B",
+          "text": "One of each, and no more",
+          "textKo": "둘 다 정확히 하나씩",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: API도 하나] API 스키마는 여러 개를 함께 적용할 수 있습니다.",
+          "explanationEn": "A prim is not limited to one applied API schema."
+        },
+        {
+          "id": "C",
+          "text": "Several typed schemas but only one API schema",
+          "textKo": "타입 스키마 여러 개, API 스키마 하나",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 거꾸로 기억] 반대입니다. 타입은 하나, API는 여러 개입니다.",
+          "explanationEn": "Typed schemas are not stacked as multiple independent prim type names."
+        },
+        {
+          "id": "D",
+          "text": "One typed schema; several API schemas",
+          "textKo": "타입 스키마 하나, API 스키마 여러 개",
+          "correct": true,
+          "explanationKo": "[정답] 프림은 하나의 타입만 가지며, API 스키마는 타입을 바꾸지 않고 여러 개 적용할 수 있습니다.",
+          "explanationEn": "A prim has one composed type name and may have multiple applied API schemas; untyped prims also exist."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 타입은 하나, API 스키마는 여러 개입니다.\n\n왜 그런가요?\n타입 스키마는 프림이 '무엇인지'를 정하므로 프림마다 하나뿐입니다. API 스키마는 타입을 바꾸지 않고 기능을 덧붙이며 여러 개를 함께 적용할 수 있습니다. 메시이면서 리지드 바디이자 충돌체가 될 수 있는 이유입니다.\n\n기억 팁: 직업 하나, 자격증 여러 개.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 · 복습 키워드: 타입 스키마(Typed / IsA): 프림이 무엇인지",
+      "sourceIds": [
+        "R05",
+        "R32"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "A prim has one composed type name and may have multiple applied API schemas; untyped prims also exist."
+    },
+    {
+      "id": "QM-07-041",
+      "domainId": "D3",
+      "objectiveId": "3.7",
+      "lessonIds": [
+        "L-D3-07"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A new stage is created and no stage metadata for units or up axis is authored. Which meters-per-unit and up-axis values do tools read as the fallback?",
+      "stemKo": "새 스테이지를 만들고 단위와 위쪽 축 메타데이터를 적지 않았습니다. 도구가 폴백으로 읽는 metersPerUnit과 upAxis 값은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "0.01 and Z",
+          "textKo": "0.01과 Z",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: Z가 기본] 단위 폴백은 맞지만, upAxis 폴백은 Y입니다. Z-up은 명시해야 합니다.",
+          "explanationEn": "The standard fallback up axis is Y, subject to site configuration."
+        },
+        {
+          "id": "B",
+          "text": "1.0 and Z",
+          "textKo": "1.0과 Z",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 미터·Z-up이 기본] 로봇 도구에서 흔한 설정이지만 USD 폴백은 아닙니다. 폴백은 센티미터(0.01)와 Y입니다.",
+          "explanationEn": "The standard metersPerUnit fallback is 0.01, not 1.0."
+        },
+        {
+          "id": "C",
+          "text": "1.0 and Y",
+          "textKo": "1.0과 Y",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 미터가 기본] metersPerUnit 폴백은 0.01(센티미터)입니다.",
+          "explanationEn": "Y is the usual fallback axis, but the unit fallback is not one meter."
+        },
+        {
+          "id": "D",
+          "text": "0.01 and Y",
+          "textKo": "0.01과 Y",
+          "correct": true,
+          "explanationKo": "[정답] 적지 않으면 metersPerUnit은 0.01(센티미터), upAxis는 Y로 읽힙니다. 그래서 단위·축은 명시하는 것이 안전합니다.",
+          "explanationEn": "The standard defaults are 0.01 meters per unit and Y-up; the up-axis fallback can be configured by a site."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 폴백은 metersPerUnit 0.01(센티미터), upAxis Y입니다.\n\n왜 그런가요?\n단위와 축을 적지 않으면 도구는 폴백(센티미터, Y-up)을 가정합니다. 미터·Z-up을 쓰는 로봇 데이터를 교환할 때 크기 100배 차이나 축 뒤집힘이 생기는 흔한 원인입니다. 또 metersPerUnit은 레퍼런스한 에셋을 자동으로 다시 스케일하지 않습니다.\n\n기억 팁: 적지 않으면 센티미터·Y-up.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 · 복습 키워드: 계약 항목 1: 단위·축과 공개 구조",
+      "sourceIds": [
+        "R15",
+        "R17"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "The standard defaults are 0.01 meters per unit and Y-up; the up-axis fallback can be configured by a site."
+    },
+    {
+      "id": "QM-07-043",
+      "domainId": "D4",
+      "objectiveId": "4.1",
+      "lessonIds": [
+        "L-D4-01"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "You are explaining OpenUSD's value to a business manager. Which outcome is best matched to that stakeholder?",
+      "stemKo": "경영 관리자에게 OpenUSD의 가치를 설명하고 있습니다. 이 이해관계자에게 가장 잘 맞는 결과는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Less lock-in to one vendor through standard-based data",
+          "textKo": "표준 기반 데이터로 특정 벤더 종속이 줄어든다",
+          "correct": true,
+          "explanationKo": "[정답] 표준 기반 데이터가 특정 벤더 종속을 줄인다는 결과는 관리자가 관심을 갖는 결과입니다.",
+          "explanationEn": "Reduced vendor dependence is a business-level strategic outcome, although it is not guaranteed by using USD alone."
+        },
+        {
+          "id": "B",
+          "text": "Fewer overwrite conflicts when several engineers edit at once",
+          "textKo": "여러 엔지니어가 동시에 편집할 때 덮어쓰기 충돌이 줄어든다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 모든 결과는 모두에게 같다] 이 결과는 엔지니어에게 가장 와닿는 결과입니다. 관리자에게는 벤더 종속 감소가 맞습니다.",
+          "explanationEn": "Fewer edit conflicts are primarily an engineering collaboration benefit and can also have business value."
+        },
+        {
+          "id": "C",
+          "text": "Memory savings when the same fixture is placed many times",
+          "textKo": "같은 설비를 여러 번 배치할 때 메모리가 절약된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 기술 효과 = 경영 가치] 메모리 절감은 시뮬레이션 담당에게 맞는 결과입니다.",
+          "explanationEn": "Memory savings are a technical performance outcome."
+        },
+        {
+          "id": "D",
+          "text": "Fewer conversion steps between the tools in the pipeline",
+          "textKo": "파이프라인 툴 사이의 변환 단계가 줄어든다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 파이프라인 결과 = 경영 결과] 변환 단계 감소는 파이프라인 담당에게 가장 잘 맞습니다.",
+          "explanationEn": "Fewer conversion steps are primarily a pipeline efficiency outcome, with possible business implications."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 관리자에게는 표준 기반 데이터로 인한 벤더 종속 감소로 설명합니다.\n\n왜 그런가요?\nOpenUSD의 가치는 기능 목록이 아니라 누구에게 어떤 관찰 가능한 결과가 생기는가로 설명합니다. 엔지니어는 덮어쓰기 충돌 감소, 시뮬레이션 담당은 메모리 절감과 일괄 업데이트, 파이프라인 담당은 변환 단계 감소, 관리자는 특정 벤더 종속 감소에 관심이 있습니다.\n\n기억 팁: 듣는 사람마다 결과가 다르다.\n\n다시 볼 곳: 레슨 「이해관계자 가치」 · 복습 키워드: 기능이 아니라 결과로",
+      "sourceIds": [
+        "R21",
+        "R14"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Reduced vendor dependence is a business-level strategic outcome, although it is not guaranteed by using USD alone."
+    },
+    {
+      "id": "QM-07-045",
+      "domainId": "D4",
+      "objectiveId": "4.2",
+      "lessonIds": [
+        "L-D4-02"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "In Hydra, which component hands USD stage data to Hydra?",
+      "stemKo": "Hydra에서 USD 스테이지 데이터를 Hydra에 넘겨주는 구성 요소는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "HdEmbree, acting as the scene delegate here",
+          "textKo": "여기서 씬 델리게이트 역할을 하는 HdEmbree",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 렌더러가 데이터를 넘긴다] HdEmbree는 OpenUSD에 들어 있는 렌더 델리게이트 예제입니다.",
+          "explanationEn": "HdEmbree is a render delegate example rather than a USD scene delegate."
+        },
+        {
+          "id": "B",
+          "text": "Storm, acting as the render index of Hydra",
+          "textKo": "Hydra의 렌더 인덱스 역할을 하는 Storm",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: Storm = Hydra 전체] Storm은 렌더 델리게이트 하나입니다. 렌더 인덱스도, 씬 델리게이트도 아닙니다.",
+          "explanationEn": "Storm is a renderer, not the render index."
+        },
+        {
+          "id": "C",
+          "text": "UsdImaging, acting as the scene delegate",
+          "textKo": "씬 델리게이트 역할을 하는 UsdImaging",
+          "correct": true,
+          "explanationKo": "[정답] 씬 델리게이트는 장면 정보를 Hydra가 이해하는 형태로 넘겨주며, USD 스테이지는 UsdImaging이 이 역할을 합니다.",
+          "explanationEn": "In classic Hydra, UsdImaging adapts USD scene data via scene-delegate interfaces; modern Hydra also uses scene indexes."
+        },
+        {
+          "id": "D",
+          "text": "The render delegate, reading layers directly",
+          "textKo": "레이어를 직접 읽는 렌더 델리게이트",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 렌더러가 레이어를 읽는다] 렌더 델리게이트는 렌더 인덱스와 씬 델리게이트에서 정보를 받아 이미지를 만듭니다.",
+          "explanationEn": "The renderer normally consumes Hydra's data interfaces rather than reading USD layers directly."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. USD 스테이지의 씬 델리게이트는 UsdImaging입니다.\n\n왜 그런가요?\nHydra는 씬 델리게이트, 렌더 인덱스, 렌더 델리게이트로 이루어집니다. 씬 델리게이트는 장면 정보를 Hydra가 이해하는 형태로 넘겨주고, USD 스테이지는 UsdImaging이 이 역할을 합니다. 렌더 인덱스는 변경 사항과 그릴 대상을 관리하고, 렌더 델리게이트가 실제 이미지를 만듭니다.\n\n기억 팁: USD → UsdImaging(씬 델리게이트) → 렌더 인덱스 → 렌더 델리게이트.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'",
+      "sourceIds": [
+        "R18"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "In classic Hydra, UsdImaging adapts USD scene data via scene-delegate interfaces; modern Hydra also uses scene indexes."
+    },
+    {
+      "id": "QM-07-046",
+      "domainId": "D4",
+      "objectiveId": "4.2",
+      "lessonIds": [
+        "L-D4-02"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Besides Storm, which render delegates ship with OpenUSD as implementation examples?",
+      "stemKo": "Storm 외에 OpenUSD에 구현 예제로 들어 있는 렌더 델리게이트는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "UsdImaging and UsdShade",
+          "textKo": "UsdImaging과 UsdShade",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: Usd 이름이면 렌더러] UsdImaging은 씬 델리게이트, UsdShade는 재질 스키마 영역입니다.",
+          "explanationEn": "UsdImaging and UsdShade are not the named example render delegates."
+        },
+        {
+          "id": "B",
+          "text": "HdEmbree and HdTiny",
+          "textKo": "HdEmbree와 HdTiny",
+          "correct": true,
+          "explanationKo": "[정답] OpenUSD에는 실시간 렌더 델리게이트 Storm(HdStorm) 외에 구현 예제인 HdEmbree, HdTiny가 들어 있습니다.",
+          "explanationEn": "HdEmbree and HdTiny are example render delegate implementations in the OpenUSD source distribution; availability depends on build options and version."
+        },
+        {
+          "id": "C",
+          "text": "usdview and usdchecker",
+          "textKo": "usdview와 usdchecker",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 도구 = 렌더 델리게이트] usdview는 뷰어, usdchecker는 검사 도구입니다. usdview는 Storm을 사용합니다.",
+          "explanationEn": "usdview and usdchecker are tools, not render delegates."
+        },
+        {
+          "id": "D",
+          "text": "Sdf and Pcp libraries",
+          "textKo": "Sdf와 Pcp 라이브러리",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 핵심 라이브러리 = 렌더러] Sdf는 레이어 데이터, Pcp는 컴포지션 계산 라이브러리입니다. 렌더 델리게이트가 아닙니다.",
+          "explanationEn": "Sdf and Pcp are foundational scene-description and composition libraries."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. OpenUSD에는 Storm 외에 예제 렌더 델리게이트 HdEmbree, HdTiny가 들어 있습니다.\n\n왜 그런가요?\nOpenUSD에는 실시간 렌더 델리게이트인 Storm(HdStorm)이 포함되어 있고 usdview가 이를 사용합니다. 구현 예제로 HdEmbree, HdTiny도 들어 있습니다. 여러 상용·오픈소스 렌더러도 자체 Hydra 렌더 델리게이트를 제공하므로 델리게이트만 바꿔 같은 장면을 다른 렌더러로 볼 수 있습니다.\n\n기억 팁: 기본 = Storm, 예제 = Embree·Tiny.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계 'OpenUSD에 들어 있는 렌더 델리게이트'",
+      "sourceIds": [
+        "R18"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "HdEmbree and HdTiny are example render delegate implementations in the OpenUSD source distribution; availability depends on build options and version."
+    },
+    {
+      "id": "QM-08-018",
+      "domainId": "D2",
+      "objectiveId": "2.2",
+      "lessonIds": [
+        "L-D2-02"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Within a single layer stack, which layer holds the strongest opinions?",
+      "stemKo": "하나의 레이어 스택 안에서 가장 강한 오피니언을 가진 레이어는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The session layer",
+          "textKo": "세션 레이어",
+          "correct": true,
+          "explanationKo": "[정답] 레이어 스택의 강도는 세션 레이어, 루트 레이어, subLayers 첫 번째, 두 번째 순입니다.",
+          "explanationEn": "An optional session layer has stronger local opinions than the root layer stack on the stage. Strictly, session and root are separate layer stacks in USD terminology."
+        },
+        {
+          "id": "B",
+          "text": "The root layer you opened",
+          "textKo": "처음 연 루트 레이어",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 시작점 = 가장 강함] 루트 레이어는 강하지만, 그보다 세션 레이어가 더 강합니다.",
+          "explanationEn": "The root layer is strongest within its own root layer stack but not relative to an authored session layer opinion."
+        },
+        {
+          "id": "C",
+          "text": "The first entry in subLayers",
+          "textKo": "subLayers 목록의 첫 번째 항목",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 첫 서브레이어가 최강] 서브레이어 중에서는 첫 번째가 가장 강하지만, 루트와 세션 레이어보다는 약합니다.",
+          "explanationEn": "The first sublayer is stronger than its siblings but weaker than the including layer."
+        },
+        {
+          "id": "D",
+          "text": "Whichever sublayer was saved most recently",
+          "textKo": "가장 최근에 저장된 서브레이어",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 최근 저장 = 강함] 강도는 저장 시각과 무관하고 레이어 스택에서의 위치가 정합니다. 그 위치들 중 가장 강한 것은 세션 레이어입니다.",
+          "explanationEn": "Save time does not define composition strength."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 레이어 스택에서는 세션 레이어가 가장 강합니다.\n\n왜 그런가요?\n레이어 스택은 루트 레이어, 그 서브레이어들, 세션 레이어를 순서대로 묶은 목록입니다. 강한 순서는 세션 레이어 → 루트 레이어 → subLayers 첫 번째 → subLayers 두 번째입니다. subLayers 목록에서는 위에 적힌 것이 이깁니다.\n\n기억 팁: 세션 > 루트 > 위쪽 서브레이어.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 2단계 '첫 번째 순서: 레이어 스택 안에서'",
+      "sourceIds": [
+        "R12",
+        "R08"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M8",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "An optional session layer has stronger local opinions than the root layer stack on the stage. Strictly, session and root are separate layer stacks in USD terminology."
+    },
+    {
+      "id": "QM-09-013",
+      "domainId": "D1",
+      "objectiveId": "1.6",
+      "lessonIds": [
+        "L-D1-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A gripper's opening width has time samples {0: 2.0, 10: 4.0} and no default value. A tool reads it at Default time (no time code) and then at time 5. Which pair does it get?",
+      "stemKo": "그리퍼 열림 폭에 타임 샘플 {0: 2.0, 10: 4.0}이 있고 기본값은 없습니다. 도구가 Default 시간(타임코드 없음)과 시간 5에서 읽습니다. 결과는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "No value, then 3.0",
+          "textKo": "값 없음, 그다음 3.0",
+          "correct": true,
+          "explanationKo": "[정답] 기본값이 없으니 Default 조회는 값이 없고, 시간 5는 두 샘플 사이를 선형 보간해 3.0입니다.",
+          "explanationEn": "For an attribute without a default or fallback, Default time has no value. At time 5, assuming linear interpolation of these numeric samples, the value is 3."
+        },
+        {
+          "id": "B",
+          "text": "2.0, then 3.0",
+          "textKo": "2.0, 그다음 3.0",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: Default가 첫 샘플] Default 시간 조회는 타임 샘플을 읽지 않습니다. 기본값만 봅니다.",
+          "explanationEn": "Default time does not automatically mean the first numerical sample."
+        },
+        {
+          "id": "C",
+          "text": "No value, then 2.0",
+          "textKo": "값 없음, 그다음 2.0",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: held로 착각] 숫자는 기본적으로 선형 보간되어 시간 5는 3.0입니다.",
+          "explanationEn": "2 at time 5 would correspond to held interpolation, not the usual linear interpolation for supported numeric types."
+        },
+        {
+          "id": "D",
+          "text": "3.0, then 3.0",
+          "textKo": "3.0, 그다음 3.0",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: Default가 평균] Default 조회는 샘플을 평균 내지 않습니다.",
+          "explanationEn": "Default time does not evaluate the midpoint of the sample range."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. Default 조회는 기본값만 보므로 값 없음, 시간 5는 3.0입니다.\n\n왜 그런가요?\n기본값과 타임 샘플은 따로 저장됩니다. 애니메이션만 적고 Default로 확인하면 '값이 없다'고 나오는 흔한 실수의 원인입니다.\n\n기억 팁: Default = 기본값만 본다.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 · 복습 키워드: 기본값 ≠ 0프레임 값",
+      "sourceIds": [
+        "R06",
+        "R13"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M9",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "For an attribute without a default or fallback, Default time has no value. At time 5, assuming linear interpolation of these numeric samples, the value is 3."
+    },
+    {
+      "id": "QM-09-035",
+      "domainId": "D3",
+      "objectiveId": "3.3",
+      "lessonIds": [
+        "L-D3-03"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "Meshes in a robot asset bind materials through relationships targeting /Robot/Looks/Steel. The asset team moves the Looks scope to /Robot/Materials. What breaks?",
+      "stemKo": "로봇 에셋의 메시들이 /Robot/Looks/Steel을 가리키는 릴레이션십으로 재질을 바인딩합니다. 에셋팀이 Looks 스코프를 /Robot/Materials로 옮깁니다. 무엇이 깨집니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only the time samples, since moving prims clears their values",
+          "textKo": "타임 샘플만. 프림을 옮기면 값이 지워지기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이동 = 값 삭제] 문제는 값이 아니라 다른 곳에서 그 경로를 가리키는 참조들입니다.",
+          "explanationEn": "Moving a prim does not inherently clear all its time samples."
+        },
+        {
+          "id": "B",
+          "text": "References to the asset file, since its file name changed",
+          "textKo": "파일 이름이 바뀌었으므로 에셋 파일에 대한 레퍼런스",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 프림 이동 = 파일 이름 변경] 파일 이름은 그대로입니다. 바뀐 것은 파일 안의 프림 경로입니다.",
+          "explanationEn": "The prompt changes an internal prim path rather than the asset filename."
+        },
+        {
+          "id": "C",
+          "text": "Nothing, because USD updates relationship targets on a move",
+          "textKo": "없다. USD가 프림을 옮길 때 릴레이션십 타깃도 고쳐 준다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 자동 갱신] 작성된 타깃 경로는 그대로 남습니다. 이동을 추적하지 않습니다.",
+          "explanationEn": "Namespace-edit tools can update affected targets in supported cases, but arbitrary renames do not guarantee every dependent authored target is repaired."
+        },
+        {
+          "id": "D",
+          "text": "Relationship targets that still point to /Robot/Looks/Steel",
+          "textKo": "/Robot/Looks/Steel을 가리키는 릴레이션십 타깃",
+          "correct": true,
+          "explanationKo": "[정답] 프림 경로를 바꾸면 경로 기반 오버라이드와 릴레이션십 타깃이 깨집니다. 재질 바인딩이 갈 곳을 잃습니다.",
+          "explanationEn": "Any relationship still targeting the former path can become unresolved; migrate the binding targets and validate downstream consumers."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 프림 경로를 바꾸면 경로 기반 오버라이드와 릴레이션십 타깃이 깨집니다.\n\n왜 그런가요?\n에셋의 프림 경로는 다른 팀이 의존하는 인터페이스입니다. 파일 이름을 바꾸면 레퍼런스/서브레이어의 에셋 경로가 깨지고, 프림 경로를 바꾸면 경로 기반 오버라이드와 릴레이션십 타깃이 깨집니다.\n\n기억 팁: 프림 경로 = 약속된 주소.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 · 복습 키워드: 파일 이름 변경 vs 프림 경로 변경",
+      "sourceIds": [
+        "R15"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M9",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Any relationship still targeting the former path can become unresolved; migrate the binding targets and validate downstream consumers."
+    },
+    {
+      "id": "QM-09-045",
+      "domainId": "D4",
+      "objectiveId": "4.2",
+      "lessonIds": [
+        "L-D4-02"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which Hydra component receives information from the render index and the scene delegate and actually produces the image?",
+      "stemKo": "렌더 인덱스와 씬 델리게이트의 정보를 받아 실제로 이미지를 만드는 Hydra 구성 요소는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The scene delegate itself",
+          "textKo": "씬 델리게이트 자신",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 넘기는 쪽 = 그리는 쪽] 씬 델리게이트는 장면 정보를 Hydra에 넘겨줄 뿐입니다.",
+          "explanationEn": "The scene delegate supplies scene data in classic Hydra rather than implementing the renderer itself."
+        },
+        {
+          "id": "B",
+          "text": "The render delegate",
+          "textKo": "렌더 델리게이트",
+          "correct": true,
+          "explanationKo": "[정답] 렌더 델리게이트는 렌더 인덱스와 씬 델리게이트의 정보를 받아 실제 이미지를 만드는 렌더러 연결부입니다.",
+          "explanationEn": "In the classic architecture, the render delegate provides renderer-specific implementation; Hydra tasks and render passes participate in producing the image."
+        },
+        {
+          "id": "C",
+          "text": "The render index alone",
+          "textKo": "렌더 인덱스 단독",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 대기열 = 프린터] 렌더 인덱스는 변경 사항과 그릴 대상을 관리하는 목록입니다.",
+          "explanationEn": "The render index manages scene representations and change tracking rather than being a renderer alone."
+        },
+        {
+          "id": "D",
+          "text": "The root layer of the stage",
+          "textKo": "스테이지의 루트 레이어",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어가 그린다] 레이어는 데이터를 담습니다. 이미지를 만들지 않습니다.",
+          "explanationEn": "The root layer contains authored scene description, not rendering execution."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 실제 이미지를 만드는 것은 렌더 델리게이트입니다.\n\n왜 그런가요?\n씬 델리게이트는 장면 정보를 넘겨주고(USD는 UsdImaging), 렌더 인덱스는 변경 사항과 그릴 대상을 관리합니다. 렌더 델리게이트(Render Delegate)는 렌더 인덱스와 씬 델리게이트의 정보를 받아 실제 이미지를 만드는 렌더러 연결부입니다. 비유로는 '프린터 드라이버'입니다.\n\n기억 팁: 렌더 델리게이트 = 프린터 드라이버.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'",
+      "sourceIds": [
+        "R18"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M9",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "In the classic architecture, the render delegate provides renderer-specific implementation; Hydra tasks and render passes participate in producing the image."
+    },
+    {
+      "id": "QM-10-013",
+      "domainId": "D1",
+      "objectiveId": "1.6",
+      "lessonIds": [
+        "L-D1-06"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A conveyor belt's speed has time samples {10: 1.0, 20: 3.0} and no default. What values do queries at time 0 and at time 15 return?",
+      "stemKo": "컨베이어 벨트 speed에 타임 샘플 {10: 1.0, 20: 3.0}이 있고 기본값은 없습니다. 시간 0과 시간 15로 질의하면 어떤 값이 나옵니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "1.0 1.0",
+          "textKo": "1.0 1.0",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 실수도 계단식] double은 기본적으로 선형 보간되므로 시간 15는 중간값 2.0입니다.",
+          "explanationEn": "The first sample is held before its time, but the midpoint uses linear interpolation under the usual setting."
+        },
+        {
+          "id": "B",
+          "text": "None 2.0",
+          "textKo": "None 2.0",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 첫 샘플 전은 값 없음] 첫 샘플 이전에도 값이 있습니다. 경계 값이 유지됩니다.",
+          "explanationEn": "A query before the first sample can resolve the first sampled value."
+        },
+        {
+          "id": "C",
+          "text": "0.0 2.0",
+          "textKo": "0.0 2.0",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 샘플 전은 0] 샘플 이전 값이 0이 되지 않습니다. 첫 샘플 값이 쓰입니다.",
+          "explanationEn": "There is no implicit zero sample before the first authored sample."
+        },
+        {
+          "id": "D",
+          "text": "1.0 2.0",
+          "textKo": "1.0 2.0",
+          "correct": true,
+          "explanationKo": "[정답] 첫 샘플(시간 10) 이전인 시간 0에서는 경계 값 1.0이 유지되고, 시간 15는 1.0과 3.0 사이를 선형 보간한 2.0입니다.",
+          "explanationEn": "With linear interpolation for supported numeric values, time 0 yields the first sample, 1, and time 15 yields 2. A held stage would differ at the midpoint."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 첫 샘플 이전과 마지막 샘플 이후에는 경계 값이 유지되고, 그 사이는 선형 보간됩니다.\n\n왜 그런가요?\n샘플 사이의 값은 보간됩니다. double/float 계열은 기본적으로 선형 보간되고, 보간할 수 없는 타입은 이전 값을 유지합니다. 첫 샘플 이전과 마지막 샘플 이후에는 경계 값이 유지됩니다.\n\n기억 팁: 앞뒤 바깥은 경계 값, 사이는 보간.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 · 복습 키워드: 샘플 사이의 값: 보간",
+      "sourceIds": [
+        "R06",
+        "R13"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M10",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "With linear interpolation for supported numeric values, time 0 yields the first sample, 1, and time 15 yields 2. A held stage would differ at the midpoint."
+    }
+  ]
+}
