@@ -60,3 +60,27 @@ test('navigation while loading and duplicate clicks cannot create stale quiz',as
   await expect(page.locator('#bankClock')).toHaveCount(0);
   expect(await page.evaluate(()=>Boolean(JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft))).toBe(false);
 });
+
+test('correct answer details are deferred only until show-all and are not duplicated',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.evaluate(async()=>{
+    await loadBank();
+    const qs=reviewPool().slice(0,3);
+    renderBankResult({qs,answers:{0:qs[0].answer,1:qs[1].answer},timed:false,started:Date.now()});
+  });
+  const correct=page.locator('.result-detail[data-correct=true]'),wrong=page.locator('.result-detail[data-correct=false]');
+  await expect(correct).toHaveCount(2);
+  await expect(correct.locator('> :not(summary)')).toHaveCount(0);
+  await expect(wrong.first().locator('> p.preserve').first()).toBeVisible();
+  await page.locator('.result-filters button').last().click();
+  await expect(correct.first()).toBeVisible();
+  await correct.first().locator('summary').click();
+  await expect(correct.first().locator('> p.preserve').first()).toBeVisible();
+  const count=await correct.locator('> :not(summary)').count();
+  expect(count).toBeGreaterThan(0);
+  await page.locator('.result-filters button').first().click();
+  await expect(correct.first()).toBeHidden();
+  await page.locator('.result-filters button').last().click();
+  await expect(correct.locator('> :not(summary)')).toHaveCount(count);
+});
