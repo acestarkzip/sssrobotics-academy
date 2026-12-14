@@ -2362,16 +2362,16 @@
           "text": "A prim can have several typed schemas but only one API schema",
           "textKo": "프림은 타입 스키마를 여러 개, API 스키마는 하나만 가질 수 있다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 개수 규칙이 반대] 반대입니다. 타입은 하나뿐이고, API 스키마는 여러 개를 붙일 수 있습니다.",
-          "explanationEn": "The relationship is reversed: one prim type name and potentially several applied API schemas."
+          "explanationKo": "[오답] 타입 이름은 최대 하나이며 API 스키마는 여러 개 적용할 수 있습니다.",
+          "explanationEn": "A prim has at most one resolved type name, but can have multiple compatible applied API schemas."
         },
         {
           "id": "C",
-          "text": "A prim has one type but can have several applied API schemas",
-          "textKo": "프림의 타입은 하나지만, 적용된 API 스키마는 여러 개일 수 있다",
+          "text": "A prim has at most one resolved type name but can have several applied API schemas",
+          "textKo": "프림의 결정된 타입 이름은 최대 하나이며, 적용된 API 스키마는 여러 개일 수 있다",
           "correct": true,
-          "explanationKo": "[정답] 예를 들어 Mesh 타입 프림에 PhysicsRigidBodyAPI, PhysicsCollisionAPI, MaterialBindingAPI를 함께 적용할 수 있습니다.",
-          "explanationEn": "A Mesh prim can have PhysicsRigidBodyAPI, PhysicsCollisionAPI, and MaterialBindingAPI applied together."
+          "explanationKo": "[정답] 프림의 결정된 타입 이름은 최대 하나이며, 타입 이름이 없는 프림도 가능합니다. 호환되는 API 스키마는 여러 개를 적용할 수 있습니다. 예를 들어 Mesh에 충돌 및 재질 바인딩 API를 적용할 수 있습니다.",
+          "explanationEn": "A prim can be untyped or have one resolved type name. Multiple compatible API schemas can be applied; for example, a Mesh can carry collision and material-binding APIs."
         },
         {
           "id": "D",
@@ -2383,7 +2383,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 타입은 하나, API 스키마는 여러 개입니다.\n\n왜 그런가요?\n타입 스키마는 프림의 정체성이라 하나만 가질 수 있습니다. API 스키마는 기능을 덧붙이는 것이라 필요한 만큼 적용합니다. 그래서 하나의 메시가 동시에 리지드 바디이자 충돌체가 될 수 있습니다.\n\n기억 팁: 정체성은 하나, 기능은 여러 개.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 【보충: 타입은 하나, API 스키마는 여러 개】 문단",
+      "explanationKo": "정답: C. 프림의 결정된 타입 이름은 최대 하나이며, 타입 이름이 없는 프림도 가능합니다. 호환되는 API 스키마는 여러 개를 적용할 수 있습니다. 예를 들어 Mesh에 충돌 및 재질 바인딩 API를 적용할 수 있습니다.",
       "sourceIds": [
         "R05",
         "R31"
@@ -2400,7 +2400,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "A prim has one resolved type name but may have multiple applied API schemas. For instance, a Mesh can also carry rigid-body, collision, and material-binding APIs. Typed schemas define identity; API schemas extend available properties and capabilities. Remember: one type, many applied capabilities."
+      "explanationEn": "A prim can be untyped or have one resolved type name. Multiple compatible API schemas can be applied; for example, a Mesh can carry collision and material-binding APIs."
     },
     {
       "id": "Q-D1-038",
@@ -11948,8 +11948,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "100 racks reference the same asset and are marked instanceable. How many prototypes does the stage create?",
-      "stemKo": "랙 100개가 같은 에셋을 레퍼런스(Reference)하고 instanceable로 표시되어 있습니다. 스테이지(Stage)는 프로토타입(Prototype)을 몇 개 만듭니까?",
+      "stem": "100 racks reference the same asset, are marked instanceable, and have identical instance keys with eligible composed content. No other instances exist. How many prototypes does the stage create?",
+      "stemKo": "랙 100개가 같은 에셋을 레퍼런스하고 instanceable로 표시되어 있으며, 인스턴스 키가 동일하고 인스턴싱 가능한 합성 콘텐츠가 있습니다. 다른 인스턴스가 없다면 프로토타입은 몇 개입니까?",
       "options": [
         {
           "id": "A",
@@ -11980,12 +11980,12 @@
           "text": "1",
           "textKo": "1",
           "correct": true,
-          "explanationKo": "[정답] 100개 모두 컴포지션이 같으므로 하나의 프로토타입을 공유합니다. stage.GetPrototypes()로 확인할 수 있습니다.",
-          "explanationEn": "With equivalent composition, all 100 rack instances can share one prototype, which can be inspected with stage.GetPrototypes()."
+          "explanationKo": "[정답] 인스턴스 키가 동일한 인스턴싱 가능 프림은 하나의 프로토타입을 공유합니다. 같은 에셋을 참조하더라도 합성이나 로드 규칙이 다르면 별도 프로토타입이 필요할 수 있습니다.",
+          "explanationEn": "Eligible instances with identical instance keys share one prototype. Referencing the same asset alone is insufficient if composition or load rules differ."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 프로토타입은 1개입니다.\n\n왜 그런가요?\n프로토타입 수는 인스턴스 수가 아니라 '서로 다른 컴포지션의 종류 수'입니다. 100개가 모두 같은 에셋, 같은 배리언트 선택이면 하나를 공유합니다. 배리언트 선택이 다른 랙이 있으면 그만큼 프로토타입이 늘어납니다.\n\n기억 팁: 프로토타입 수 = 서로 다른 구성의 수.\n\n다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 본문 3번째 문단",
+      "explanationKo": "정답: D. 인스턴스 키가 동일한 인스턴싱 가능 프림은 하나의 프로토타입을 공유합니다. 같은 에셋을 참조하더라도 합성이나 로드 규칙이 다르면 별도 프로토타입이 필요할 수 있습니다.",
       "sourceIds": [
         "R26"
       ],
@@ -12003,7 +12003,7 @@
         ],
         "reviewedOn": "2026-12-10"
       },
-      "explanationEn": "Assuming the 100 racks have equivalent composition, including compatible variant selections and load rules, they share one prototype through native instancing. Distinct composition configurations may require separate prototypes even when the source asset is the same. Remember: prototype count follows equivalent composition groups, not simply instance count."
+      "explanationEn": "Eligible instances with identical instance keys share one prototype. Referencing the same asset alone is insufficient if composition or load rules differ."
     },
     {
       "id": "Q-D4-034",
