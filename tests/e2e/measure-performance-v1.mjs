@@ -116,6 +116,24 @@ async function measure(kind,scenario){
     console.log('ACADEMY_PERF '+JSON.stringify(row));return row;
   } finally {await ctx.close()}
 }
+async function measurePractice(kind,scenario){
+  const base=sources[kind].url;
+  const ctx=await browser.newContext({viewport:{width:scenario.width,height:scenario.height},serviceWorkers:'block',reducedMotion:'reduce'});
+  await ctx.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+  const page=await ctx.newPage();page.setDefaultTimeout(30000);
+  const cdp=await ctx.newCDPSession(page);
+  if(scenario.throttle){await cdp.send('Network.enable');await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:100,downloadThroughput:200000,uploadThroughput:96000});await cdp.send('Emulation.setCPUThrottlingRate',{rate:4})}
+  const packs=[];page.on('request',r=>{if(isPack(r.url()))packs.push(r.url())});
+  try{
+    await page.goto(base+'/',{waitUntil:'domcontentloaded'});await page.locator('.focus-hero').waitFor({state:'visible'});
+    const start=performance.now();await page.locator('nav button[data-tab="bankMenu"]').click();
+    await page.locator('#practiceMenu button',{hasText:'OpenUSD 기초'}).click();
+    await page.locator('.quiz-position').waitFor({state:'visible'});
+    assert.equal(await page.locator('.quiz-position').textContent(),'문항 1 / 10');
+    const row={kind,scenario:scenario.name,practiceMs:round(performance.now()-start),practiceRequests:packs.length};
+    console.log('ACADEMY_PRACTICE '+JSON.stringify(row));return row;
+  }finally{await ctx.close()}
+}
 function median(a){const v=[...a].sort((x,y)=>x-y),m=Math.floor(v.length/2);return v.length%2?v[m]:(v[m-1]+v[m])/2}
 try {
   for(const s of scenarios)for(let i=0;i<s.runs;i++)for(const k of (i%2?['candidate','baseline']:['baseline','candidate']))measurements.push(await measure(k,s));
@@ -144,5 +162,11 @@ try {
     assert(stats.menuPlusExamMs.candidate<=stats.menuPlusExamMs.baseline*1.3+500,name+' combined menu and exam regression');
     if(name==='mobile')assert(stats.menuMs.candidate<stats.menuMs.baseline,name+' cold menu improvement');
   }
+  const practice=[];
+  for(const scenario of scenarios)for(let i=0;i<scenario.runs;i++)for(const kind of (i%2?['candidate','baseline']:['baseline','candidate']))practice.push(await measurePractice(kind,scenario));
+  const practiceSummary={};
+  for(const scenario of scenarios){const b=practice.filter(x=>x.kind==='baseline'&&x.scenario===scenario.name),c=practice.filter(x=>x.kind==='candidate'&&x.scenario===scenario.name);practiceSummary[scenario.name]={baselineMs:round(median(b.map(x=>x.practiceMs))),candidateMs:round(median(c.map(x=>x.practiceMs))),baselineRequests:median(b.map(x=>x.practiceRequests)),candidateRequests:median(c.map(x=>x.practiceRequests))};assert(c.every(x=>x.practiceRequests===2),'practice pack count');if(scenario.throttle)assert(practiceSummary[scenario.name].candidateMs<practiceSummary[scenario.name].baselineMs,'mobile practice improvement')}
+  console.log('ACADEMY_PRACTICE_SUMMARY '+JSON.stringify(practiceSummary));
+  fs.writeFileSync(path.join(candidate,'performance-report','practice.json'),JSON.stringify({summary:practiceSummary,measurements:practice},null,2));
   console.log('PASS: controlled foreground performance comparison; not field metrics or Lighthouse');
 } finally {await browser.close();await Promise.all(Object.values(sources).map(s=>s.close()))}
