@@ -351,3 +351,56 @@ test('stage 9 guided lesson sections match all-mode markup in every language',as
   });
   expect(result.error).toBeNull();expect(result.checked).toBeGreaterThan(0);
 });
+
+test('stage 10 indexed dictionary preserves canonical aliases, precedence and fresh results',async({page})=>{
+  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+  const result=await page.evaluate(async()=>{
+    await loadLibrary();
+    const previous=function(text,ls){let key=expressionKey(text);if(!key)return null;for(const l of ls){for(const t of l.keyTerms||[])if([t.term,...String(t.term||'').split(' / ')].some(v=>expressionKey(v)===key))return {ko:t.ko,description:t.definitionKo,lesson:l.id};for(const t of l.examPhrasesKo||[])if(expressionKey(t.en)===key)return {ko:t.ko,description:'레슨에 수록된 시험 영어 표현입니다.',lesson:l.id}}return null};
+    let checked=0;
+    const keys=library.flatMap(l=>[...(l.keyTerms||[]).flatMap(t=>[t.term,...String(t.term||'').split(' / ')]),...(l.examPhrasesKo||[]).map(t=>t.en)]);
+    for(const ls of [library,[...library].reverse(),library.slice(0,3),[]])for(const key of [...keys,'unknown expression','', '  ']){
+      if(JSON.stringify(expressionLookup(key,ls))!==JSON.stringify(previous(key,ls)))return {checked,error:key};checked++;
+    }
+    const l={id:'test',keyTerms:[{term:'Alias / Name',ko:'first',definitionKo:'definition'},{term:'Name',ko:'second'}],examPhrasesKo:[{en:'Name',ko:'third'}]};
+    const a=expressionLookup('name',[l]);a.ko='mutated';
+    if(expressionLookup('name',[l]).ko!=='first')return {checked,error:'precedence or mutation'};
+    return {checked,error:null};
+  });
+  expect(result.error).toBeNull();expect(result.checked).toBeGreaterThan(100);
+});
+test('stage 10 duplicate translate invocation is ignored while same panel is busy',async({page})=>{
+  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+  const result=await page.evaluate(async()=>{
+    const original=localTranslator;let calls=0,release;
+    try{
+      app.innerHTML='<div id="wordPanel"><p id="wordMachineResult"></p><small id="wordMachineLabel"></small><button id="wordTranslateButton">translate</button></div>';
+      panelWordSelection={text:'Stage ten unique test phrase',timed:false};
+      localTranslator={translate:()=>{calls++;return new Promise(r=>release=r)}};
+      const first=translateSelectedWord();
+      await Promise.resolve();await Promise.resolve();
+      const second=translateSelectedWord();
+      await second;
+      if(!release)return {calls,error:'not started'};
+      release('테스트 번역');await first;
+      return {calls,text:document.getElementById('wordMachineResult').textContent,disabled:document.getElementById('wordTranslateButton').disabled};
+    }finally{localTranslator=original;closeWordPanel()}
+  });
+  expect(result).toEqual({calls:1,text:'테스트 번역',disabled:false});
+});
+test('stage 10 highlight index preserves list order and original record indices',async({page})=>{
+  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+  const result=await page.evaluate(async()=>{
+    await loadLibrary();
+    state.highlights=library.slice(0,5).flatMap(l=>['ko','summaryEn'].map(field=>({lesson:l.id,field,start:0,end:4,quote:highlightSource(l,field).slice(0,4)}))).filter(x=>x.quote.length===4);
+    await highlightsPage();let checked=0;
+    for(const lang of ['all','ko','en'])for(const lesson of ['all',library[0].id])for(const query of ['',library[0].title,'not found']){
+      document.getElementById('highlightLanguage').value=lang;document.getElementById('highlightLesson').value=lesson;document.getElementById('highlightSearch').value=query;renderStudyHighlights();
+      const expected=cleanHighlights(state.highlights).map((x,i)=>({x,i,j:library.findIndex(l=>l.id===x.lesson)})).filter(({x,j})=>highlightSearchMatch(x,library[j],query,lang,lesson)).map(({i,j})=>'openHighlightLesson('+j+','+i+')');
+      const actual=[...document.querySelectorAll('#highlightList button[onclick^="openHighlightLesson("]')].map(b=>b.getAttribute('onclick'));
+      if(JSON.stringify(actual)!==JSON.stringify(expected))return {checked,error:lang+'/'+lesson+'/'+query};checked++;
+    }
+    return {checked,error:null};
+  });
+  expect(result.error).toBeNull();expect(result.checked).toBe(18);
+});
