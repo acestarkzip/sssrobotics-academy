@@ -136,6 +136,37 @@ async function measurePractice(kind,scenario){
     console.log('ACADEMY_PRACTICE '+JSON.stringify(row));return row;
   }finally{await ctx.close()}
 }
+// Repeated reader/result/review navigation in fresh contexts, with explicit GC.
+// These are retained JS heap and DOM counter samples, not real-device RAM.
+async function measureLifecycle(kind,scenario){
+  const base=sources[kind].url;
+  const ctx=await browser.newContext({viewport:{width:scenario.width,height:scenario.height},serviceWorkers:'block',reducedMotion:'reduce'});
+  await ctx.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+  const page=await ctx.newPage();page.setDefaultTimeout(30000);
+  const cdp=await ctx.newCDPSession(page);
+  try{
+    await page.goto(base+'/',{waitUntil:'domcontentloaded'});await page.locator('.focus-hero').waitFor({state:'visible'});
+    await page.evaluate(async()=>{await loadLibrary();await loadBank()});
+    const cycle=()=>page.evaluate(async()=>{
+      libraryLesson(0);
+      const body=app.querySelector('[data-highlight-field="summaryEn"]'),node=[...(body?.childNodes||[])].find(n=>n.nodeType===3&&n.textContent.length>=5);
+      if(node){const range=document.createRange();range.setStart(node,0);range.setEnd(node,5);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);document.onselectionchange?.();sel.removeAllRanges()}
+      const qs=reviewPool().slice(0,55),answers=Object.fromEntries(qs.map((q,i)=>[i,q.answer]));
+      renderBankResult({qs,answers,timed:true,started:Date.now()});filterResults(true);filterResults(false);
+      state.bankWrong=reviewPool().slice(0,100).map(q=>q.id);renderBankWrong();
+      libraryList();
+    });
+    const sample=async()=>{await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await cdp.send('HeapProfiler.collectGarbage');const heap=await cdp.send('Runtime.getHeapUsage'),dom=await cdp.send('Memory.getDOMCounters');return {usedBytes:heap.usedSize,nodes:dom.nodes,documents:dom.documents,listeners:dom.jsEventListeners}};
+    for(let i=0;i<5;i++)await cycle();
+    const before=await sample(),samples=[{cycle:0,...before}];
+    for(let batch=1;batch<=5;batch++){for(let i=0;i<5;i++)await cycle();samples.push({cycle:batch*5,...await sample()})}
+    const after=samples.at(-1),growthBytes=after.usedBytes-before.usedBytes;
+    assert.equal(await page.locator('.result-detail').count(),0,'result UI released after navigation');
+    assert.equal(await page.locator('#selectionToolbar').count(),0,'reader toolbar absent after navigation');
+    const row={kind,scenario:scenario.name,cycles:25,growthBytes,samples};
+    console.log('ACADEMY_LIFECYCLE '+JSON.stringify(row));return row;
+  }finally{await ctx.close()}
+}
 function median(a){const v=[...a].sort((x,y)=>x-y),m=Math.floor(v.length/2);return v.length%2?v[m]:(v[m-1]+v[m])/2}
 try {
   for(const s of scenarios)for(let i=0;i<s.runs;i++)for(const k of (i%2?['candidate','baseline']:['baseline','candidate']))measurements.push(await measure(k,s));
@@ -171,5 +202,10 @@ try {
   for(const scenario of scenarios){const b=practice.filter(x=>x.kind==='baseline'&&x.scenario===scenario.name),c=practice.filter(x=>x.kind==='candidate'&&x.scenario===scenario.name);practiceSummary[scenario.name]={baselineMs:round(median(b.map(x=>x.practiceMs))),candidateMs:round(median(c.map(x=>x.practiceMs))),baselineRequests:median(b.map(x=>x.practiceRequests)),candidateRequests:median(c.map(x=>x.practiceRequests))};assert(c.every(x=>x.practiceRequests===2),'practice pack count');if(scenario.throttle)assert(practiceSummary[scenario.name].candidateMs<practiceSummary[scenario.name].baselineMs,'mobile practice improvement')}
   console.log('ACADEMY_PRACTICE_SUMMARY '+JSON.stringify(practiceSummary));
   fs.writeFileSync(path.join(candidate,'performance-report','practice.json'),JSON.stringify({summary:practiceSummary,measurements:practice},null,2));
+  const lifecycle=[];
+  for(const scenario of scenarios.filter(s=>s.name!=='portrait'))for(const kind of ['baseline','candidate'])lifecycle.push(await measureLifecycle(kind,scenario));
+  fs.writeFileSync(path.join(candidate,'performance-report','lifecycle.json'),JSON.stringify(lifecycle,null,2));
+  for(const row of lifecycle.filter(r=>r.kind==='candidate'))assert(row.growthBytes<8*1024*1024,row.scenario+' repeated navigation retained heap exceeds existing 8 MiB smoke budget');
+  console.log('PASS: repeated reader, result and review lifecycle; 25 measured cycles after 5 warmups');
   console.log('PASS: controlled foreground performance comparison; not field metrics or Lighthouse');
 } finally {await browser.close();await Promise.all(Object.values(sources).map(s=>s.close()))}
