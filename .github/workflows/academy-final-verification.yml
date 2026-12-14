@@ -11,7 +11,7 @@ jobs:
   lighthouse:
     if: github.event_name != 'push'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -54,6 +54,42 @@ jobs:
           if(r.runtimeError)throw Error(r.runtimeError.message);
           console.log('ACADEMY_LIGHTHOUSE_GZIP '+JSON.stringify({score:Math.round(r.categories.performance.score*100),lcpMs:r.audits['largest-contentful-paint'].numericValue,tbtMs:r.audits['total-blocking-time'].numericValue,cls:r.audits['cumulative-layout-shift'].numericValue,documentBytes:r.audits['network-requests'].details.items.find(x=>x.resourceType==='Document')?.transferSize}));
           JS
+      - name: Compare v1.0 and v1.1 under identical gzip mobile conditions
+        run: |
+          set -euo pipefail
+          BASE="$RUNNER_TEMP/academy-v1-baseline"
+          git fetch --no-tags origin cea457df35ad1b900c8a8e6f8e53406f69058a4e
+          git worktree add --detach "$BASE" cea457df35ad1b900c8a8e6f8e53406f69058a4e
+          SERVER_SCRIPT="$PWD/tests/e2e/serve-lighthouse-gzip.py"
+          (cd "$BASE" && exec python3 "$SERVER_SCRIPT" 8767) > /tmp/academy-baseline-gzip.log 2>&1 &
+          OLD_PID=$!
+          python3 "$SERVER_SCRIPT" 8768 > /tmp/academy-candidate-gzip.log 2>&1 &
+          NEW_PID=$!
+          trap 'kill "$OLD_PID" "$NEW_PID" || true; git worktree remove --force "$BASE" || true' EXIT
+          for port in 8767 8768; do
+            for i in {1..20}; do curl --fail --silent "http://127.0.0.1:$port/" > /dev/null && break; sleep 1; done
+            curl --fail --silent --compressed -D "performance-report/gzip-$port-headers.txt" "http://127.0.0.1:$port/" -o /dev/null
+            grep -qi '^Content-Encoding: gzip' "performance-report/gzip-$port-headers.txt"
+          done
+          for run in 1 2 3; do
+            if [ "$run" = 2 ]; then order="candidate baseline"; else order="baseline candidate"; fi
+            for kind in $order; do
+              if [ "$kind" = baseline ]; then port=8767; else port=8768; fi
+              npx --yes lighthouse@12.8.2 "http://127.0.0.1:$port/" --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="performance-report/gzip-$kind-$run.json" --quiet
+            done
+          done
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const median=a=>a.slice().sort((a,b)=>a-b)[Math.floor(a.length/2)];
+          for(const kind of ['baseline','candidate']){
+            const runs=[1,2,3].map(i=>{
+              const r=JSON.parse(fs.readFileSync('performance-report/gzip-'+kind+'-'+i+'.json','utf8'));
+              if(r.runtimeError)throw Error(r.runtimeError.message);
+              return {score:Math.round(r.categories.performance.score*100),lcpMs:r.audits['largest-contentful-paint'].numericValue,tbtMs:r.audits['total-blocking-time'].numericValue,cls:r.audits['cumulative-layout-shift'].numericValue};
+            });
+            console.log('ACADEMY_V11_GZIP_COMPARISON '+JSON.stringify({kind,runs,median:Object.fromEntries(Object.keys(runs[0]).map(k=>[k,median(runs.map(r=>r[k]))]))}));
+          }
+          JS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -63,7 +99,7 @@ jobs:
   production:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Verify public deployment matches checked-out release
@@ -82,6 +118,22 @@ jobs:
         run: |
           curl --fail --silent --show-error --max-time 25 --compressed -D performance-report/live-html-headers.txt -o /dev/null -w 'ACADEMY_LIVE_HTML wire_bytes=%{size_download} http=%{http_code}\n' https://academy.sssrobotics.com/
           grep -Ei '^(content-encoding|content-length|cache-control|vary):' performance-report/live-html-headers.txt || true
+      - name: Audit the real public domain (anonymous cold visit)
+        run: |
+          set -euo pipefail
+          for mode in mobile desktop; do
+            args=()
+            if [ "$mode" = desktop ]; then args+=(--preset=desktop); fi
+            npx --yes lighthouse@12.8.2 https://academy.sssrobotics.com/ "${args[@]}" --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="performance-report/live-lighthouse-$mode.json" --quiet
+          done
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          for(const mode of ['mobile','desktop']){
+            const r=JSON.parse(fs.readFileSync('performance-report/live-lighthouse-'+mode+'.json','utf8'));
+            if(r.runtimeError)throw Error(r.runtimeError.message);
+            console.log('ACADEMY_LIVE_LIGHTHOUSE '+JSON.stringify({mode,scores:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)])),lcpMs:r.audits['largest-contentful-paint'].numericValue,tbtMs:r.audits['total-blocking-time'].numericValue,cls:r.audits['cumulative-layout-shift'].numericValue,finalUrl:r.finalDisplayedUrl||r.finalUrl}));
+          }
+          JS
       - uses: actions/upload-artifact@v4
         if: always()
         with:

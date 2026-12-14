@@ -66,6 +66,8 @@ async function measure(kind,scenario){
     const homeMs=performance.now()-t;
     const homeLessonRequests=lessons.length;await page.waitForTimeout(500);const initial=await page.evaluate(()=>({...window.__academyPerf}));
     const lessonStart=performance.now();await page.locator('nav button[data-tab="road"]').click();
+    await page.locator('#lessonList button.lesson-action').first().waitFor({state:'visible'});
+    const lessonListMs=performance.now()-lessonStart;
     await page.locator('#lessonList button.lesson-action').first().click();
     await page.locator('.reader-section').first().waitFor({state:'visible'});
     const lessonMs=performance.now()-lessonStart;
@@ -114,7 +116,7 @@ async function measure(kind,scenario){
     assert.equal(wrong.count,100,'wrong notes sample size');
     const wrongHash=createHash('sha256').update(wrong.bodies).digest('hex');
     const hash=createHash('sha256').update(result.bodies).digest('hex');
-    const row={kind,scenario:scenario.name,homeMs:round(homeMs),lcpMs:round(initial.lcp),layoutShiftSum:round(initial.layoutShiftSum),cls:round(initial.cls),homeLessonRequests,lessonMs:round(lessonMs),homePlusLessonMs:round(homeMs+lessonMs),menuMs:round(menuMs),examMs:round(examMs),menuPlusExamMs:round(menuMs+examMs),menuRequests,totalPackRequests:examPackRequests,scrollFps:round(scroll.fps),scrollOver33ms:scroll.over33ms,resultMs:round(result.initialMs),resultInitialNodes:result.initialNodes,resultAllNodes:result.nodes,bodyHash:hash,wrongMs:round(wrong.initialMs),wrongInitialNodes:wrong.initialNodes,wrongAllNodes:wrong.nodes,wrongHash};
+    const row={kind,scenario:scenario.name,homeMs:round(homeMs),lcpMs:round(initial.lcp),layoutShiftSum:round(initial.layoutShiftSum),cls:round(initial.cls),homeLessonRequests,lessonListMs:round(lessonListMs),lessonMs:round(lessonMs),homePlusLessonMs:round(homeMs+lessonMs),menuMs:round(menuMs),examMs:round(examMs),menuPlusExamMs:round(menuMs+examMs),menuRequests,totalPackRequests:examPackRequests,scrollFps:round(scroll.fps),scrollOver33ms:scroll.over33ms,resultMs:round(result.initialMs),resultInitialNodes:result.initialNodes,resultAllNodes:result.nodes,bodyHash:hash,wrongMs:round(wrong.initialMs),wrongInitialNodes:wrong.initialNodes,wrongAllNodes:wrong.nodes,wrongHash};
     console.log('ACADEMY_PERF '+JSON.stringify(row));return row;
   } finally {await ctx.close()}
 }
@@ -173,7 +175,7 @@ try {
   const summary={};
   for(const s of scenarios){
     const b=measurements.filter(r=>r.scenario===s.name&&r.kind==='baseline'),c=measurements.filter(r=>r.scenario===s.name&&r.kind==='candidate');
-    const keys=['homeMs','lcpMs','layoutShiftSum','cls','homeLessonRequests','lessonMs','homePlusLessonMs','menuMs','examMs','menuPlusExamMs','menuRequests','totalPackRequests','scrollFps','scrollOver33ms','resultMs','resultInitialNodes','resultAllNodes','wrongMs','wrongInitialNodes','wrongAllNodes'];
+    const keys=['homeMs','lcpMs','layoutShiftSum','cls','homeLessonRequests','lessonListMs','lessonMs','homePlusLessonMs','menuMs','examMs','menuPlusExamMs','menuRequests','totalPackRequests','scrollFps','scrollOver33ms','resultMs','resultInitialNodes','resultAllNodes','wrongMs','wrongInitialNodes','wrongAllNodes'];
     summary[s.name]=Object.fromEntries(keys.map(k=>[k,{baseline:round(median(b.map(r=>r[k]))),candidate:round(median(c.map(r=>r[k])))}]));
   }
   fs.mkdirSync(path.join(candidate,'performance-report'),{recursive:true});
