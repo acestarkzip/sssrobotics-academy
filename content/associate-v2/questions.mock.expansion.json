@@ -9415,8 +9415,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A developer wants small example render delegates to study before writing one for an in-house renderer. Which ones ship with OpenUSD for this purpose?",
-      "stemKo": "사내 렌더러용 렌더 델리게이트를 만들기 전에, 개발자가 공부할 작은 예제 렌더 델리게이트를 찾고 있습니다. 이 용도로 OpenUSD에 포함된 것은 무엇입니까?",
+      "stem": "Which pair has historically been provided as example renderer implementations in the OpenUSD source tree for studying classic Hydra integration (availability depends on version and build)?",
+      "stemKo": "클래식 Hydra 연동 학습을 위해 OpenUSD 소스 트리에 역사적으로 제공된 예제 렌더러 구현의 조합은 무엇입니까? (제공 여부는 버전과 빌드에 따라 다릅니다.)",
       "options": [
         {
           "id": "A",
@@ -9439,8 +9439,8 @@
           "text": "HdEmbree and HdTiny",
           "textKo": "HdEmbree와 HdTiny",
           "correct": true,
-          "explanationKo": "[정답] OpenUSD에는 실시간 델리게이트 Storm 외에 구현 예제인 HdEmbree와 HdTiny가 들어 있습니다. 새 델리게이트를 만들 때 참고하기 좋습니다.",
-          "explanationEn": "HdEmbree and HdTiny are the example implementations identified by the question."
+          "explanationKo": "[정답] HdEmbree와 HdTiny는 OpenUSD 소스 트리에 역사적으로 포함된 예제 렌더러 구현입니다. 버전과 빌드에 따라 제공 여부가 달라지고 Hydra 2의 연동 구조는 클래식 Hydra와 다릅니다.",
+          "explanationEn": "HdEmbree and HdTiny are example renderer implementations historically included in the OpenUSD source tree. Availability depends on version and build options; Hydra 2 uses a different integration architecture."
         },
         {
           "id": "D",
@@ -9452,7 +9452,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. HdEmbree와 HdTiny가 OpenUSD에 포함된 렌더 델리게이트 구현 예제입니다.\n\n왜 그런가요?\nHydra는 씬 델리게이트 → 렌더 인덱스 → 렌더 델리게이트로 나뉩니다. OpenUSD에는 실시간 델리게이트 Storm(HdStorm)과 함께 구현 예제 HdEmbree, HdTiny가 들어 있고, 새 렌더러는 자체 렌더 델리게이트를 만들어 연결합니다.\n\n기억 팁: Hd로 시작하면 Hydra 델리게이트.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계 'OpenUSD에 들어 있는 렌더 델리게이트'",
+      "explanationKo": "정답: C. HdEmbree와 HdTiny는 OpenUSD 소스 트리에 역사적으로 포함된 예제 렌더러 구현입니다. 버전과 빌드에 따라 제공 여부가 달라지고 Hydra 2의 연동 구조는 클래식 Hydra와 다릅니다.",
       "sourceIds": [
         "R18"
       ],
@@ -9468,7 +9468,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "HdEmbree and HdTiny are example renderer implementations historically included in the OpenUSD source tree for studying Hydra render-delegate integration. Their availability in a particular build depends on the release and build options. They illustrate renderer-side integration rather than USD scene-data translation. Remember: distinguish example renderers from Hydra infrastructure."
+      "explanationEn": "HdEmbree and HdTiny are example renderer implementations historically included in the OpenUSD source tree. Availability depends on version and build options; Hydra 2 uses a different integration architecture."
     },
     {
       "id": "QM-03-045",
@@ -13900,8 +13900,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "shot.usda has subLayers = [layout.usda, lighting.usda] and is opened as a stage. How many layers are in the stage's root layer stack?",
-      "stemKo": "shot.usda의 subLayers = [layout.usda, lighting.usda]이고, 이 파일을 스테이지로 엽니다. 스테이지의 루트 레이어 스택에는 레이어가 몇 개 있습니까?",
+      "stem": "shot.usda has exactly two sublayers, layout.usda and lighting.usda, neither with nested sublayers. The stage is opened with its ordinary empty session layer. How many layers does stage.GetLayerStack() return by default?",
+      "stemKo": "shot.usda에는 중첩 서브레이어가 없는 layout.usda와 lighting.usda 두 서브레이어가 있습니다. 일반적인 빈 세션 레이어와 함께 스테이지를 열면 stage.GetLayerStack()의 기본 반환 레이어는 몇 개입니까?",
       "options": [
         {
           "id": "A",
@@ -13924,8 +13924,8 @@
           "text": "4, including the session layer",
           "textKo": "4개, 세션 레이어를 포함해",
           "correct": true,
-          "explanationKo": "[정답] 세션 레이어, 루트(shot.usda), layout.usda, lighting.usda로 모두 4개입니다.",
-          "explanationEn": "Four is the count with the ordinary session layer included."
+          "explanationKo": "[정답] GetLayerStack()은 기본적으로 세션 레이어를 포함하므로 세션, 루트, 서브레이어 두 개로 총 4개입니다. includeSessionLayers=false이면 3개입니다. 세션을 제외한 루트 레이어 스택과 API 기본 반환 목록을 구분하세요.",
+          "explanationEn": "GetLayerStack() includes the session layer by default, so it returns four layers. With includeSessionLayers=false it returns three. Distinguish the API's combined list from the root layer stack without the session."
         },
         {
           "id": "D",
@@ -13937,7 +13937,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 세션 레이어 + 루트 + 서브레이어 2개 = 4개입니다.\n\n왜 그런가요?\n스테이지를 열면 루트 레이어 위에 가장 강한 세션 레이어가 만들어지고, 루트가 연결한 서브레이어가 그 아래로 이어집니다. 세션 레이어는 저장되지 않는 임시 편집용 레이어입니다.\n\n기억 팁: 세션 > 루트 > 서브레이어.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 5단계 '알아 둘 레이어 두 가지: 루트 레이어와 세션 레이어'",
+      "explanationKo": "정답: C. GetLayerStack()은 기본적으로 세션 레이어를 포함하므로 세션, 루트, 서브레이어 두 개로 총 4개입니다. includeSessionLayers=false이면 3개입니다. 세션을 제외한 루트 레이어 스택과 API 기본 반환 목록을 구분하세요.",
       "sourceIds": [
         "R01",
         "R21"
@@ -13955,7 +13955,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Assuming the normal session layer exists and neither sublayer has nested sublayers, the stage's root layer stack including the session contains four layers: session, root, layout and lighting."
+      "explanationEn": "GetLayerStack() includes the session layer by default, so it returns four layers. With includeSessionLayers=false it returns three. Distinguish the API's combined list from the root layer stack without the session."
     },
     {
       "id": "QM-05-004",
