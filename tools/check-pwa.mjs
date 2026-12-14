@@ -85,7 +85,7 @@ console.log('PASS: stage 12 coalesced PWA checks, visibility cooldown, manual/re
 // Stage 15–16: unchanged update/installation notice must not replace live text nodes.
 {
   const c=context('Android Chrome','Linux',5);let writes=0;
-  function observed(initial={}){const values={hidden:false,textContent:'',...initial};return Object.defineProperties({},Object.fromEntries(Object.keys(values).map(k=>[k,{get:()=>values[k],set:v=>{writes++;values[k]=v},configurable:true}])))}
+  function observed(initial={}){const values={hidden:false,textContent:'',...initial};return Object.defineProperties({addEventListener(){}},Object.fromEntries(Object.keys(values).map(k=>[k,{get:()=>values[k],set:v=>{writes++;values[k]=v},configurable:true}])))}
   for(const id of ['pwaUpdate','pwaUpdateText','pwaUpdateTitle','pwaReload','pwaTopInstall','pwaInstallCard','pwaHomeHint','pwaQuickGuide','settingsInstallCard'])c.nodes[id]=observed(id==='pwaQuickGuide'?{hidden:true}:{});
   await c.api.init({build:'beta-2026.12.14.16',version:'rc-v1.0.0-2026.12.12'});
   writes=0;for(let i=0;i<20;i++)c.api.refresh();
