@@ -1,4 +1,7 @@
 import {test,expect} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+const cacheName=readFileSync(new URL('../../sw.js',import.meta.url),'utf8').match(/const CACHE='([^']+)'/)?.[1];
+if(!cacheName)throw Error('Missing service worker cache name');
 test.use({serviceWorkers:'allow'});
 test('installed offline cache retains lessons and saved timed exam',async({page,context,browserName})=>{
   test.skip(browserName!=='chromium','service worker lifecycle check uses Chromium; all browsers run the foreground suite');
@@ -6,11 +9,11 @@ test('installed offline cache retains lessons and saved timed exam',async({page,
   await page.goto('/');
   await expect(page.locator('.focus-hero')).toBeVisible();
   await expect.poll(()=>page.evaluate(()=>Boolean(navigator.serviceWorker.controller)),{timeout:45000}).toBe(true);
-  const cached=await page.evaluate(async()=>{
-    const keys=await caches.keys(),name=keys.find(k=>k.startsWith('sss-academy-v81-'));
+  const cached=await page.evaluate(async expectedName=>{
+    const keys=await caches.keys(),name=keys.find(k=>k===expectedName);
     if(!name)return [];
     return (await (await caches.open(name)).keys()).map(r=>new URL(r.url).pathname);
-  });
+  },cacheName);
   for(const p of ['index.html','content/associate-v2/lessons.json','content/associate-v2/questions.json','content/associate-v2/questions.mock.json','content/associate-v2/questions.extra.json','content/associate-v2/questions.mock.expansion.json','content/associate-v2/mock-sets.expansion.json','content/associate-v2/questions.previous-20261212.json','content/associate-v2/questions.previous-round4-20261212.json','content/associate-v2/questions.previous-round7-20261212.json'])expect(cached).toContain('/'+p);
   await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded'});
