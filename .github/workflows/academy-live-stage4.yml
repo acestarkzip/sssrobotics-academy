@@ -1,0 +1,51 @@
+name: Academy live stage 4 verification and Lighthouse (read only)
+on:
+  push:
+    branches: ['verify/academy-live-stage4-20261214']
+permissions:
+  contents: read
+jobs:
+  production-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify public release and CDN response
+        run: python3 tools/verify-live-release.py
+  lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Wait for exact public build
+        run: python3 tools/verify-live-release.py
+      - name: Audit public home mobile and desktop
+        run: |
+          mkdir -p lighthouse-report
+          export CHROME_PATH="$(command -v google-chrome)"
+          test -n "$CHROME_PATH"
+          for mode in mobile desktop; do
+            for i in 1 2 3; do
+              args=()
+              if [ "$mode" = desktop ]; then args+=(--preset=desktop); fi
+              npx --yes lighthouse@12.8.2 https://academy.sssrobotics.com/ --only-categories=performance --output=json --output-path="lighthouse-report/$mode-$i.json" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --quiet "${args[@]}"
+            done
+          done
+          python3 - <<'PY'
+          import json, pathlib, statistics
+          for mode in ['mobile','desktop']:
+              rows=[]
+              for path in sorted(pathlib.Path('lighthouse-report').glob(mode+'-*.json')):
+                  j=json.loads(path.read_text()); a=j['audits']
+                  rows.append(dict(score=round(j['categories']['performance']['score']*100), lcp=a['largest-contentful-paint']['numericValue'], cls=a['cumulative-layout-shift']['numericValue'], tbt=a['total-blocking-time']['numericValue'], fcp=a['first-contentful-paint']['numericValue']))
+              print('LIVE_LIGHTHOUSE',mode,json.dumps({'runs':rows,'median':{k:statistics.median(r[k] for r in rows) for k in rows[0]}}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: academy-live-lighthouse-stage4
+          path: lighthouse-report/
+          retention-days: 7
