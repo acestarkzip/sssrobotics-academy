@@ -44,3 +44,37 @@ console.log('PASS: 300 bilingual lesson search comparisons; weak object-keyed in
 requests=[];const partial=make();const [p1,p2]=await Promise.all([partial.loadPracticePacks(),partial.loadPracticePacks()]);assert.equal(p1,p2);assert.equal(requests.length,2);assert.deepEqual(p1.pool,expected.slice(0,300));assert.equal(partial.reviewPool().length,0);await partial.loadBank();assert.equal(requests.length,5);assert.deepEqual(partial.reviewPool(),expected);console.log('PASS: practice-only two requests, full-bank reuse and exact canonical 850-question parity');
 
 const coldMeta=JSON.parse(html.match(/const HOME_LESSON_INDEX=(\[[^\n]+\]);/)[1]);assert.deepEqual(coldMeta,files.get(course.lessons).lessons.slice().sort((a,b)=>a.order-b.order).map(({id,titleKo,domainId,title,estimatedMinutes})=>({id,titleKo,domainId,title,estimatedMinutes})));console.log('PASS: all 30 cold lesson list rows match canonical metadata exactly');
+
+
+// Stage 19: network-first stays intact, but a slow cache write cannot delay the response.
+// The real service worker fetch handler is executed with controlled cache/fetch doubles.
+{
+  const handlers={};const request={method:'GET',url:'https://academy.test/content/associate-v2/lessons.json',mode:'cors'};
+  let finishWrite,writeStarted=false,writeDone=false,fetchFail=false,writeFail=false,lastOptions;
+  const cached={kind:'cached'},index={kind:'index'},clone={kind:'clone'},response={ok:true,type:'basic',clone:()=>clone};
+  let cachedValue=cached;
+  const cache={
+    put:(req,body)=>{assert.equal(body,clone);writeStarted=true;return new Promise((resolve,reject)=>{finishWrite=()=>{writeDone=true;writeFail?reject(Error('quota')):resolve()}})},
+    match:async req=>req==='./index.html'?index:cachedValue
+  };
+  new Function('self','caches','fetch','URL','Response',sw)(
+    {registration:{scope:'https://academy.test/'},addEventListener:(name,fn)=>handlers[name]=fn},
+    {open:async()=>cache},
+    async (req,opts)=>{lastOptions=opts;if(fetchFail)throw Error('offline');return response},
+    URL,{error:()=>({kind:'error'})}
+  );
+  function dispatch(req){let delivered,lifetime;handlers.fetch({request:req,respondWith:p=>{delivered=p},waitUntil:p=>{lifetime=p}});return {delivered,lifetime}}
+  let event=dispatch(request);
+  assert(event.delivered&&event.lifetime,'response and lifetime registered during dispatch');
+  const received=await Promise.race([event.delivered,new Promise((_,reject)=>setTimeout(()=>reject(Error('cache write blocked response')),100))]);
+  assert.equal(received,response);assert(writeStarted);assert.equal(writeDone,false);
+  let lifetimeDone=false;event.lifetime.then(()=>lifetimeDone=true);await Promise.resolve();assert.equal(lifetimeDone,false);
+  finishWrite();await event.lifetime;assert(writeDone);
+  writeFail=true;event=dispatch(request);assert.equal(await event.delivered,response);finishWrite();await event.lifetime;
+  fetchFail=true;event=dispatch(request);assert.equal(await event.delivered,cached);await event.lifetime;
+  cachedValue=null;event=dispatch({...request,mode:'navigate'});assert.equal(await event.delivered,index);await event.lifetime;
+  event=dispatch(request);assert.deepEqual(await event.delivered,{kind:'error'});await event.lifetime;
+  for(const req of [{...request,method:'POST'},{...request,url:'https://other.test/a'},{...request,url:'https://academy.test/release.json'}])assert.equal(dispatch(req).delivered,undefined);
+  fetchFail=false;event=dispatch({...request,url:'https://academy.test/academy-analytics.js?v=20261213.07'});assert.equal(await event.delivered,response);assert.deepEqual(lastOptions,{cache:'no-cache'});finishWrite();await event.lifetime;
+}
+console.log('PASS: nonblocking cache write, synchronous event lifetime, network-first, offline fallback, failed write, release/analytics policies');
