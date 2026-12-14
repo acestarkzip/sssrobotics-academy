@@ -477,3 +477,20 @@ test('stage 13 translation cache stores only the displayable result limit',async
   });
   expect(result).toEqual({cached:8000,displayed:8000,saved:8000});
 });
+
+test('v1.1 unchanged PWA update notice retains its actual text node after refresh and version checks',async({page})=>{
+  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+  await expect(page.locator('#pwaUpdateText')).toContainText('실행 버전');
+  const result=await page.evaluate(async()=>{
+    const el=document.getElementById('pwaUpdateText'),title=document.getElementById('pwaUpdateTitle');
+    const initial=el.firstChild,initialTitle=title.firstChild;
+    let delivered=0;const observer=new MutationObserver(records=>{delivered+=records.length});
+    observer.observe(document.getElementById('pwaUpdate'),{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+    for(let i=0;i<20;i++)AcademyPWA.refresh();
+    await AcademyPWA.check();
+    const count=delivered+observer.takeRecords().length;
+    observer.disconnect();
+    return {sameText:initial===el.firstChild,sameTitle:initialTitle===title.firstChild,count};
+  });
+  expect(result).toEqual({sameText:true,sameTitle:true,count:0});
+});
