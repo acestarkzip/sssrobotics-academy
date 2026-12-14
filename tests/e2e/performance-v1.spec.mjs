@@ -119,3 +119,46 @@ test('cold home preserves a saved reading checkpoint and avoids stale navigation
   await expect(page.locator('#app h1')).toContainText('Stages, Layers, Prims and Properties');
   await expect.poll(()=>page.evaluate(()=>document.querySelector('[data-reader-section="english"]').getBoundingClientRect().top)).toBeLessThan(200);
 });
+
+test('repeated bilingual lesson and integrated search matches canonical content',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.locator('nav button[data-tab="road"]').click();
+  await expect(page.locator('#lessonSearch')).toBeVisible();
+  for(const term of ['Stage','레이어','Composition','타임 샘플','missing phrase','']){
+    await page.locator('#lessonSearch').fill(term);
+    const expected=await page.evaluate(query=>library.filter(l=>lessonMatches(l,query)).length,term);
+    await expect(page.locator('#lessonList .learning-row')).toHaveCount(expected);
+  }
+  await page.locator('nav button[data-tab="home"]').click();
+  await page.locator('.focus-search').click();
+  await expect(page.locator('#productSearchInput')).toBeVisible();
+  for(const term of ['ＳＴＡＧＥ','레이어','Composition','타임 샘플','Stage 레이어']){
+    await page.locator('#productSearchInput').fill(term);
+    const expected=await page.evaluate(q=>library.map((l,i)=>({l,i})).filter(({l})=>productSearchMatches(q,[l.title,l.titleKo,l.summaryEn,l.explanationKo,JSON.stringify(l.keyTerms||[]),JSON.stringify(l.examPhrasesKo||[]),JSON.stringify(l.keyPointsEn||[])])).map(({i})=>'libraryLesson('+i+')'),term);
+    expect(await page.locator('#productSearchResults button[onclick^="libraryLesson("]').evaluateAll(els=>els.map(el=>el.getAttribute('onclick')))).toEqual(expected);
+  }
+});
+test('repeated result and home rendering retains bounded heap and no extra result nodes',async({page,context,browserName})=>{
+  test.skip(browserName!=='chromium','CDP heap measurement uses Chromium');
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.evaluate(async()=>{await loadBank();await loadLibrary()});
+  const cdp=await context.newCDPSession(page);
+  const cycle=()=>page.evaluate(async()=>{
+    const qs=reviewPool().slice(0,55),answers=Object.fromEntries(qs.map((q,i)=>[i,q.answer]));
+    renderBankResult({qs,answers,timed:true,started:Date.now()});
+    filterResults(true);filterResults(false);
+    await home();
+  });
+  for(let i=0;i<5;i++)await cycle();
+  await cdp.send('HeapProfiler.collectGarbage');
+  const before=await cdp.send('Runtime.getHeapUsage');
+  for(let i=0;i<25;i++)await cycle();
+  await cdp.send('HeapProfiler.collectGarbage');
+  const after=await cdp.send('Runtime.getHeapUsage');
+  expect(after.usedSize-before.usedSize).toBeLessThan(8*1024*1024);
+  await expect(page.locator('.result-detail')).toHaveCount(0);
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  console.log('ACADEMY_HEAP',JSON.stringify({before:before.usedSize,after:after.usedSize,cycles:25}));
+});
