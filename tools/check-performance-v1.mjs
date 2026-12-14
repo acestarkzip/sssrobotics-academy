@@ -6,7 +6,7 @@ function part(a,b){const i=html.indexOf(a),j=html.indexOf(b,i+1);assert(i>=0&&j>
 const root='content/associate-v2/';
 const course={lessons:root+'lessons.json',questions:root+'questions.json',mock:root+'questions.mock.json',practiceExtra:root+'questions.extra.json',mockExpansion:root+'questions.mock.expansion.json',mockSetsExpansion:root+'mock-sets.expansion.json'};
 const files=new Map([...Object.values(course),'content/questions.json'].map(p=>[p,JSON.parse(read(p))]));
-const build=fetch=>new Function('fetch','academyCourse','let bank=null,examBank=null,legacyBank=null,library=null;'+part('const dedicatedMockForms=','async function readQuestionPack(')+part('async function readQuestionPack(','let bankView=0')+part('async function loadLibrary()','let libraryView=0')+'return {loadBank,loadLibrary,loadLegacyBank,reviewPool,forms:expandedMockForms}')(fetch,()=>course);
+const build=fetch=>new Function('fetch','academyCourse','let bank=null,examBank=null,legacyBank=null,library=null;'+part('const dedicatedMockForms=','async function readQuestionPack(')+part('async function readQuestionPack(','let bankView=0')+part('async function loadLibrary()','let libraryView=0')+'return {loadPracticePacks,loadBank,loadLibrary,loadLegacyBank,reviewPool,forms:expandedMockForms}')(fetch,()=>course);
 let requests=[],fail=false;
 const make=()=>build(async p=>{requests.push(p);return {ok:!fail,json:async()=>files.get(p)}});
 const api=make(),banks=await Promise.all([api.loadBank(),api.loadBank(),api.loadBank()]);
@@ -40,3 +40,5 @@ const nextMatch=new Function(part('function lessonMatches(l,query)','function se
 let parity=0;for(const l of files.get(course.lessons).lessons){for(const q of ['','stage','레이어','Composition','타임 샘플','missing phrase','USD','Prim',l.titleKo,l.title]){assert.equal(nextMatch(l,q),previousMatch(l,q));parity++}}
 assert.equal(parity,300);assert(nextMatch.index instanceof WeakMap);
 console.log('PASS: 300 bilingual lesson search comparisons; weak object-keyed index');
+
+requests=[];const partial=make();const [p1,p2]=await Promise.all([partial.loadPracticePacks(),partial.loadPracticePacks()]);assert.equal(p1,p2);assert.equal(requests.length,2);assert.deepEqual(p1.pool,expected.slice(0,300));assert.equal(partial.reviewPool().length,0);await partial.loadBank();assert.equal(requests.length,5);assert.deepEqual(partial.reviewPool(),expected);console.log('PASS: practice-only two requests, full-bank reuse and exact canonical 850-question parity');

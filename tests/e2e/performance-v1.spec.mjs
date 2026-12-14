@@ -186,3 +186,27 @@ test('wrong-note explanations load only on opening and remain identical after re
   await page.locator('nav button[data-tab="home"]').click();
   await expect(page.locator('.focus-hero')).toBeVisible();
 });
+
+test('cold practice does not fetch dedicated exam files and restores saved answers',async({page})=>{
+  const requests=[];page.on('request',r=>{if(isPack(r.url()))requests.push(new URL(r.url()).pathname)});
+  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.locator('nav button[data-tab="bankMenu"]').click();
+  await page.locator('#practiceMenu button',{hasText:'OpenUSD 기초'}).click();
+  await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 10');
+  expect(requests.sort()).toEqual(['/content/associate-v2/questions.extra.json','/content/associate-v2/questions.json']);
+  await page.locator('.answer-pick').first().click();
+  const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
+  expect(Object.keys(before.answers)).toHaveLength(1);
+  await page.reload();
+  await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 10');
+  const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
+  expect(after.id).toBe(before.id);expect(after.ids).toEqual(before.ids);expect(after.answers).toEqual(before.answers);
+});
+test('practice remains available if an unrelated dedicated exam download fails',async({page})=>{
+  await page.route('**/content/associate-v2/questions.mock.expansion.json',r=>r.abort());
+  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.locator('nav button[data-tab="bankMenu"]').click();
+  await page.locator('#repeatMenu .mock-form').first().click();
+  await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 55');
+  await expect(page.locator('#bankClock')).toBeVisible();
+});
