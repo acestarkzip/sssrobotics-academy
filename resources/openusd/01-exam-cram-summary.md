@@ -1,7 +1,7 @@
 # TASK 01. 시험 직전 핵심 요약집
 
 > S급로봇연구소 아카데미 자체 제작 보충 자료입니다. NVIDIA 공식 자료가 아니며, 실제 시험 문항이나 출제 범위를 단정하지 않고 합격을 보장하지 않습니다.
-> 기준: NVIDIA 공식 시험 페이지(`SRC-EXAM`)와 NCA OpenUSD 스터디 가이드 v0.4(`SRC-GUIDE`, 스스로 *provisional blueprint*라고 밝힘). 2026-12-10 기준이므로 응시 전 공식 페이지를 다시 확인하세요.
+> 기준: NVIDIA 공식 시험 페이지(`SRC-EXAM`)와 NCA OpenUSD 스터디 가이드 v0.4(`SRC-GUIDE`, 스스로 *provisional blueprint*라고 밝힘). 2026-12-14 공식 시험 페이지와 가이드의 공개 범위 재확인 기준이므로 응시 전 공식 페이지를 다시 확인하세요.
 > 용어 표기는 콘텐츠 팩 `glossary.json` 표준을 따릅니다: 오피니언(Opinion), 타임 샘플(Time Sample), 배리언트(Variant), 릴레이션십(Relationship), 어트리뷰트(Attribute).
 
 ## 0. 시험 한눈에 보기
@@ -64,7 +64,7 @@
 | 목표 | 주제 | 핵심 요약 | 레슨 | 확인 문제 |
 |---|---|---|---|---|
 | 4.1 | 이해관계자 가치 (Stakeholder Benefits) | 기능 → 특정 이해관계자의 관찰 가능한 결과. 전제·남은 통합 작업 명시. 도입 효과는 파일럿으로 검증할 가설. 활동 수치는 결과가 아님 | L-D4-01 | Q-D4-001, Q-D4-003 |
-| 4.2 | Hydra 아키텍처 (Hydra) | 씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트(HdStorm 등). 렌더 델리게이트는 데이터를 소비할 뿐 레이어를 수정하지 않음 | L-D4-02 | Q-D4-007, Q-D4-011 |
+| 4.2 | Hydra 아키텍처 (Hydra) | 클래식 Hydra: 씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트(HdStorm 등). 렌더러 전환 자체는 USD 편집이 아님; Hydra 2는 씬 인덱스도 사용 | L-D4-02 | Q-D4-007, Q-D4-011 |
 | 4.3 | 시각화 전략 (Visualization) | 같은 파일이라도 델리게이트·설정·컬러 매니지먼트·카메라·조명·씬 상태(배리언트, 페이로드, 타임코드)가 다르면 이미지가 다름 | L-D4-03 | Q-D4-016, Q-D4-017 |
 | 4.4 | 도구 호환성 (Tool Compatibility) | 'USD 지원'을 기능별·방향별로 검증. `Stage.Flatten`은 선택된 배리언트만 굽고, `FlattenLayerStack`은 레이어 스택만 병합. 미해석 프로퍼티 보존 확인 | L-D4-04 | Q-D4-020, Q-D4-021 |
 | 4.5 | 상호운용성 (Interoperability) | 경계마다 살아남을 데이터와 소비자별 수용 기준. 개념 데이터 매핑. 2단계 교환(충실한 추출 → 소비자별 변환)은 유용한 패턴이지 필수 조건은 아님 | L-D4-05 | Q-D4-025, Q-D4-029 |
@@ -84,7 +84,7 @@
 - [ ] 4가지 파일 포맷의 용도를 말하고, "USDZ = USDC를 압축한 것"이 틀린 이유를 안다.
 - [ ] 타입 스키마와 API 스키마의 차이, `apiSchemas` 메타데이터의 역할을 안다.
 - [ ] Default 값과 time code 0 값이 다를 수 있음을 코드로 설명할 수 있다.
-- [ ] metersPerUnit 폴백 0.01, upAxis 폴백 Y, timeCodesPerSecond 기본 24를 기억한다.
+- [ ] metersPerUnit 폴백 0.01, upAxis 표준 폴백 Y(사이트 설정 가능), timeCodesPerSecond 기본 24를 기억한다.
 
 ### D2 필수 개념 체크리스트
 
@@ -258,3 +258,13 @@ USD 파일은 무엇이 있는지 **기술**합니다. 물리 시뮬레이션, �
 - NVIDIA 공식 시험 페이지 (`SRC-EXAM`), NCA OpenUSD 스터디 가이드 (`SRC-GUIDE`, `SRC-GUIDE-PDF`)
 - Learn OpenUSD 학습 모듈: [Setting the Stage](https://docs.nvidia.com/learn-openusd/latest/stage-setting/index.html) (`SRC-TR-STAGE-SETTING`), [Creating Composition Arcs](https://docs.nvidia.com/learn-openusd/latest/creating-composition-arcs/index.html) (`SRC-TR-ARCS`), [Asset Structure](https://docs.nvidia.com/learn-openusd/latest/asset-structure/index.html) (`SRC-TR-ASSET-STRUCTURE`), [Data Exchange](https://docs.nvidia.com/learn-openusd/latest/data-exchange/index.html) (`SRC-TR-DATA-EXCHANGE`), [Asset Modularity and Instancing](https://docs.nvidia.com/learn-openusd/latest/asset-modularity-instancing/index.html) (`SRC-TR-MODULARITY`)
 - [What Is LIVERPS?](https://docs.nvidia.com/learn-openusd/latest/creating-composition-arcs/strength-ordering/what-is-liverps.html) (`R12`), [Value Resolution](https://docs.nvidia.com/learn-openusd/latest/beyond-basics/value-resolution.html) (`R13`), [Hydra](https://docs.nvidia.com/learn-openusd/latest/beyond-basics/hydra.html) (`R18`), [UsdGeom Stage Linear Units](https://openusd.org/release/api/group___usd_geom_linear_units__group.html) (`R24`), [AOUSD](https://aousd.org/) (`R22`), [AOUSD 결성 보도자료](https://www.linuxfoundation.org/press/announcing-alliance-for-open-usd-aousd) (`SRC-AOUSD-PR`)
+
+### 정확성 보충 (2026-12-14)
+
+- 비활성 프림은 직접 조회 가능하지만 기본 순회에서 제외되고, 그 자식은 합성되지 않습니다.
+- Property Stack은 기여 스펙의 진단 목록이며 실제 값의 출처는 질의 시간과 값 해소 정보로 확인합니다.
+- 배리언트 세트의 유효한 이름 있는 선택은 최대 하나입니다. 선택·폴백이 없으면 대안이 합성되지 않습니다.
+- upAxis의 표준 폴백 Y는 사이트 설정으로 변경 가능하며, metersPerUnit 폴백은 0.01입니다.
+- 렌더 인덱스와 델리게이트의 세 역할은 클래식 Hydra(1.0) 모델입니다. Hydra 2는 씬 인덱스 기반 인터페이스도 사용합니다.
+- 전체 스테이지 평탄화와 로컬 레이어 스택 평탄화의 목적 및 보존되는 아크는 다릅니다.
+- 공식 참고: [USD 용어집](https://openusd.org/release/glossary.html), [Attribute API](https://openusd.org/release/api/class_usd_attribute.html), [VariantSet API](https://openusd.org/release/api/class_usd_variant_set.html), [Hydra 2](https://openusd.org/release/api/_page__hydra__getting__started__guide.html).
