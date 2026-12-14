@@ -62,7 +62,7 @@ const renderedHighlight=new Function('esc','state',extract('function cleanHighli
 assert.equal(renderedHighlight({id:'L-D1-01',explanationKo:'<x> test'}),'<mark>&lt;x&gt;</mark> test');
 assert(html.includes('class="settings-trigger"'));assert(html.includes('flash-controls'));assert(html.includes('function glossaryPage()'));assert(html.includes('function filterResults(all)'));console.log('PASS: 5 distinct mock forms (A/B/C nonoverlapping, D/E reused), highlights sanitation/escaping, new UI hooks');
 
-assert(extract('function bankScreen()','function bankBackLabel').includes('정답입니다'));assert(!extract('function mockScreen()','function pickMock').includes('q.explanationKo'));console.log('PASS: feedback placed in bank practice, legacy mock unchanged');
+assert(extract('function bankScreen(','function bankBackLabel').includes('정답입니다'));assert(!extract('function mockScreen()','function pickMock').includes('q.explanationKo'));console.log('PASS: feedback placed in bank practice, legacy mock unchanged');
 
 const draftCode=extract('function questionRevision(q)','function persistBankDraft');
 const helpers=new Function(draftCode+'return {cleanBankDraft,serializeBank,restoreBankDraft,questionRevision,priorRevisionPool}')();
@@ -259,7 +259,7 @@ console.log('PASS: R7 previous translation revisions preserved');
 
 // Question topic context: all 30 objectives, all live questions, language modes, timed guard.
 {
-const topicCode=extract('const questionTopicCatalog=','function bankScreen()');
+const topicCode=extract('const questionTopicCatalog=','function bankScreen(');
 const topic=new Function('esc',topicCode+'return {questionTopicCatalog,questionTopicMarkup}')(esc);
 const curriculum=JSON.parse(fs.readFileSync('content/curriculum.json','utf8')).domains;
 assert.equal(Object.keys(topic.questionTopicCatalog).length,4);
@@ -280,7 +280,7 @@ console.log('PASS: topic context for 850 questions, 30 objectives, language mode
 
 // Early next after answer explanation; keep original bottom navigation and timed exam unchanged.
 {
-const screen=extract('function bankScreen()','function pendingIndex(');
+const screen=extract('function bankScreen(','function pendingIndex(');
 assert.equal((screen.match(/class="quiz-actionbar"/g)||[]).length,1);
 assert.equal((screen.match(/aria-label="이전 문항"/g)||[]).length,1);
 assert(!screen.includes('>이전</button>')&&!screen.includes('>다음</button>')&&!screen.includes('feedbackNextButton'));
@@ -318,7 +318,7 @@ assert(html.includes('lessonTitleMarkup(l,languageMode())'));console.log('PASS: 
 const guided=new Function('esc',extract('function guidedLessonMarkup(','function lessonTitleMarkup(')+'return guidedLessonMarkup')(esc);const ls=JSON.parse(fs.readFileSync('content/associate-v2/lessons.json','utf8')).lessons;assert.equal(ls.length,30);for(const l of ls){const p=l.learningPath;for(const v of [p.intro,p.core,p.application,p.check.question,p.check.answer]){assert(v.en.length>8&&v.ko.length>3,l.id);}const both=guided(l,'both'),ko=guided(l,'ko'),en=guided(l,'en');assert(both.includes(esc(p.intro.en))&&both.includes(esc(p.intro.ko)));assert(ko.includes(esc(p.core.ko))&&!ko.includes('lang="en"'));assert(en.includes(esc(p.core.en))&&!en.includes('lang="ko"'));assert(both.includes('<details>')&&both.includes(esc(p.check.answer.en)));}const stageSource=extract('function guidedLessonMarkup(','function lessonTitleMarkup(');const stages=new Function('esc',stageSource+';return {guidedLessonMarkup,beginnerStageHeading}')(esc);for(const l of ls){for(const mode of ['ko','en','both']){const p=l.learningPath;assert(p.goal.en.length>8&&p.goal.ko.length>3,l.id);const intro=stages.guidedLessonMarkup(l,mode,'intro'),core=stages.guidedLessonMarkup(l,mode,'core'),application=stages.guidedLessonMarkup(l,mode,'application'),check=stages.guidedLessonMarkup(l,mode,'check');for(const [markup,v] of [[intro,p.goal],[intro,p.intro],[core,p.core],[application,p.application],[check,p.check.question],[check,p.check.answer]]){if(mode!=='ko')assert(markup.includes(esc(v.en)),l.id);if(mode!=='en')assert(markup.includes(esc(v.ko)),l.id);if(mode==='ko')assert(!markup.includes('lang="en"'));if(mode==='en')assert(!markup.includes('lang="ko"'));}assert(check.includes('<details>'));}}const lessonOrder=extract('function libraryLesson(i){','function completeAndNext(i)');const sequence=["beginnerStageHeading(1,","guidedLessonMarkup(l,languageMode(),'intro')","lessonDiagram(l)","beginnerStageHeading(2,","guidedLessonMarkup(l,languageMode(),'core')","section('핵심 용어'","section('한국어 상세 해설'","section('English concept'","beginnerStageHeading(3,","guidedLessonMarkup(l,languageMode(),'application')","section('로봇 활용 사례'","section('헷갈리는 개념'","beginnerStageHeading(4,","section('핵심 요약'","section('주의할 점'","section('시험 영어 표현'","guidedLessonMarkup(l,languageMode(),'check')","lessonNote(l,i)","data-reader-section=\"practice\"","beginnerStageHeading(5,","section('코드 예제'"];let prev=-1;for(const token of sequence){const pos=lessonOrder.indexOf(token);assert(pos>prev,token);prev=pos;}assert(html.includes('Optional hands-on practice'));console.log('PASS: all 30 bilingual outcomes, five-stage lesson order, and optional coding after practice');console.log('PASS: 30 beginner-first bilingual paths and optional code guidance');
 }
 
-const compactQuiz=extract('function bankScreen()','function pendingIndex(');
+const compactQuiz=extract('function bankScreen(','function pendingIndex(');
 assert(compactQuiz.indexOf('quiz-stem')<compactQuiz.indexOf('quiz-options'));
 assert(compactQuiz.indexOf('quiz-options')<compactQuiz.indexOf('questionHelpMarkup(q'));
 assert(compactQuiz.indexOf('quiz-options')<compactQuiz.indexOf('quiz-overview'));
@@ -360,7 +360,7 @@ for(const length of [12,300,301,500,501,2000,2001,2954,4000,4001]){
 console.log('PASS: long English selections, separate highlight limit, visible limit notice and selection cleanup');
 }
 
-const focusedBank=extract('function bankScreen()','function pendingIndex(');
+const focusedBank=extract('function bankScreen(','function pendingIndex(');
 const focusedMock=extract('function mockScreen()','function pickMock');
 const focusedLegacy=extract('function question(){','function dayNum(');
 for(const page of [focusedBank,focusedMock,focusedLegacy]){
