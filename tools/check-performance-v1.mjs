@@ -33,3 +33,10 @@ const fakeCache={add:async p=>{active++;maxActive=Math.max(maxActive,active);att
 await new Function(sw.slice(first,last)+';return cacheOptional')()(fakeCache,['a','b','bad','c','d','e','f']);
 assert.equal(maxActive,3);assert.equal(attempted.length,7);assert.equal(new Set(attempted).size,7);
 console.log('PASS: bounded optional cache concurrency, all resources attempted even after individual failure');
+
+// Immutable lesson text only: per-object weak cache, never cache user notes or highlights.
+const previousMatch=new Function("function lessonMatches(l,query){let terms=String(query||'').trim().toLowerCase().split(/\\s+/).filter(Boolean);let body=[l.title,l.titleKo,l.explanationKo,l.summaryEn,...(l.summaryKo||[]),...(l.keyPointsEn||[]),...(l.keyTerms||[]).flatMap(t=>[t.term,t.ko,t.definitionKo]),...(l.examPhrasesKo||[]).flatMap(t=>[t.en,t.ko])].filter(Boolean).join(' ').toLowerCase();return terms.every(t=>body.includes(t))};return lessonMatches")();
+const nextMatch=new Function(part('function lessonMatches(l,query)','function searchLessonList()')+'return lessonMatches')();
+let parity=0;for(const l of files.get(course.lessons).lessons){for(const q of ['','stage','레이어','Composition','타임 샘플','missing phrase','USD','Prim',l.titleKo,l.title]){assert.equal(nextMatch(l,q),previousMatch(l,q));parity++}}
+assert.equal(parity,300);assert(nextMatch.index instanceof WeakMap);
+console.log('PASS: 300 bilingual lesson search comparisons; weak object-keyed index');

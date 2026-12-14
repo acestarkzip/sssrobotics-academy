@@ -17,9 +17,9 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: tests/e2e/package-lock.json
-      - name: Prepare exact baseline
+      - name: Prepare original v1 performance baseline
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: '25a480f7e7970348b8f5dc9beff183a172bccb6f'
         run: git worktree add --detach "$RUNNER_TEMP/academy-baseline" "$BASE_SHA"
       - name: Install locked browser dependencies
         working-directory: tests/e2e
