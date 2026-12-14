@@ -150,7 +150,7 @@ const explanationSource=html.slice(html.indexOf('function stableQuestionExplanat
 const explain=new Function(explanationSource+';return stableQuestionExplanation')();
 assert.equal(explain({answer:'B',explanationKo:'정답: B. 예시'}),'정답: 예시');
 assert.equal(explain({answer:'B',explanationKo:'그대로 유지'}),'그대로 유지');
-const help=new Function('esc','library',explanationSource+html.slice(html.indexOf('const questionHintByLesson='),html.indexOf('function bankScreen()'))+';return questionHelpMarkup')(String,[]);
+const help=new Function('esc','library',explanationSource+html.slice(html.indexOf('const questionHintByLesson='),html.indexOf('function bankScreen('))+';return questionHelpMarkup')(String,[]);
 assert.equal(help({lessonIds:['L-D1-01'],explanationKo:'SECRET'},true),'');
 assert(!help({lessonIds:['L-D1-01'],explanationKo:'SECRET'},false).includes('SECRET'));
 assert(help({lessonIds:['L-D1-01'],explanationKo:'SECRET'},false,true).includes('SECRET'));
