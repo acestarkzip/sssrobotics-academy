@@ -133,7 +133,7 @@ groups=group(lessonsForGroup,'todo','Layer');assert.equal(groups.length,1);asser
 assert(ctx.productGuideItems().some(x=>x[0]==='스마트 맞춤 복습'));assert(ctx.productGuideItems().some(x=>x[1].includes('30개 레슨')));
 console.log('PASS: library-first navigation, grouped original indices, filter and guide refresh');
 
-const progressSource=html.slice(html.indexOf('function lessonState(l)'),html.indexOf('function lessonRow(l,i)'));
+const progressSource=html.slice(html.indexOf('function lessonState(l)'),html.indexOf('function lessonRow(l,i,'));
 const lessonStateFor=s=>new Function('state',progressSource+';return lessonState')(s);
 assert.equal(lessonStateFor({})({id:'a'}),'todo');
 assert.equal(lessonStateFor({readerPosition:{a:{section:'summary'}}})({id:'a'}),'progress');
