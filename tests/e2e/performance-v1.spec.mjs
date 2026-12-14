@@ -321,3 +321,33 @@ test('stage 8 flag persists once on success and retries on storage failure',asyn
   });
   expect(counts).toEqual({success:1,retry:2,flags:[]});
 });
+
+test('stage 9 scoped highlight renderer preserves all fields and current edits',async({page})=>{
+  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+  const result=await page.evaluate(async()=>{
+    await loadLibrary();let checked=0;
+    const previous=(l,field='ko')=>{let source=highlightSource(l,field),items=cleanHighlights(state.highlights).filter(x=>x.lesson===l.id&&(x.field||'ko')===field).map(x=>resolveHighlightRange(source,x)).filter(Boolean).sort((a,b)=>a.start-b.start),out='',pos=0;for(const x of items){if(x.start<pos)continue;out+=esc(source.slice(pos,x.start))+'<mark>'+esc(x.quote)+'</mark>';pos=x.end}return out+esc(source.slice(pos))};
+    state.highlights=library.flatMap(l=>['ko','summaryEn','term-0','phrase-0','point-0'].flatMap(field=>{const source=highlightSource(l,field);return source.length>=4?[{lesson:l.id,field,start:0,end:4,quote:source.slice(0,4)}]:[]}));
+    for(const l of library){const fields=['ko','summaryEn',...(l.keyTerms||[]).map((_,i)=>'term-'+i),...(l.keyPointsEn||[]).map((_,i)=>'point-'+i),...(l.examPhrasesKo||[]).map((_,i)=>'phrase-'+i)];const render=lessonHighlightRenderer(l);for(const field of fields){if(render(field)!==previous(l,field))return {checked,error:l.id+'/'+field};checked++}}
+    const l=library[0];libraryLesson(0);let el=app.querySelector('[data-highlight-field="ko"]');if(el.innerHTML!==previous(l))return {checked,error:'initial DOM'};
+    state.highlights=[];refreshHighlightFields(l);if(el.querySelector('mark')||el.innerHTML!==previous(l))return {checked,error:'edit DOM'};
+    return {checked,error:null};
+  });
+  expect(result.error).toBeNull();expect(result.checked).toBeGreaterThan(100);
+});
+test('stage 9 guided lesson sections match all-mode markup in every language',async({page})=>{
+  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+  const result=await page.evaluate(async()=>{
+    await loadLibrary();let checked=0;
+    for(const l of library)for(const lang of ['ko','en','both']){
+      if(!l.learningPath)continue;
+      const parse=html=>{const d=document.createElement('div');d.innerHTML=html;return [...d.firstElementChild.children].map(x=>x.outerHTML)};
+      const all=parse(guidedLessonMarkup(l,lang));
+      const split=['intro','core','application','check'].flatMap(part=>parse(guidedLessonMarkup(l,lang,part)));
+      if(JSON.stringify(all)!==JSON.stringify(split))return {checked,error:l.id+'/'+lang};
+      checked++;
+    }
+    return {checked,error:null};
+  });
+  expect(result.error).toBeNull();expect(result.checked).toBeGreaterThan(0);
+});
