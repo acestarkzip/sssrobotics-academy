@@ -223,3 +223,46 @@ test('dedicated round missing or invalid falls back to canonical complete bank',
   const d=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
   expect(d.ids.every(id=>id.startsWith('QM-10-'))).toBe(true);
 });
+
+test('stage 7 wrong-note filters match previous source membership and order',async({page})=>{
+  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+  const result=await page.evaluate(async()=>{
+    await loadBank();const pool=reviewPool();
+    let checked=0;
+    for(const ids of [[],pool.filter((q,i)=>i%3===0).map(q=>q.id),pool.map(q=>q.id)]){
+      state.bankWrong=ids;
+      for(const source of ['all','practice','mock','basic'])for(const domain of ['all',...Object.keys(domainNames)]){
+        wrongSource=source;wrongDomain=domain;
+        const expected=pool.filter(q=>ids.includes(q.id)&&(domain==='all'||q.domainId===domain)&&(source==='all'||(source==='practice'&&bank.some(x=>x.id===q.id))||(source==='mock'&&examBank.some(x=>x.id===q.id)))).map(q=>q.id);
+        if(JSON.stringify(wrongQuestions().map(q=>q.id))!==JSON.stringify(expected))return {checked,error:source+'/'+domain};
+        checked++;
+      }
+    }
+    wrongSource='all';wrongDomain='all';state.bankWrong=pool.slice(0,10).map(q=>q.id);renderBankWrong();
+    return {checked,error:null};
+  });
+  expect(result.error).toBeNull();expect(result.checked).toBeGreaterThan(40);
+  await expect(page.locator('details[data-wrong-explanation]')).toHaveCount(10);
+});
+test('stage 7 indexed glossary keeps search order and live learning status',async({page})=>{
+  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.evaluate(async()=>{await loadLibrary();glossaryPage()});
+  const result=await page.evaluate(()=>{
+    const terms=uniqueTerms(library),idx=glossaryIndex(library);let checked=0;
+    if(idx!==glossaryIndex(library))return {checked,error:'cache reuse'};
+    for(const status of ['known','review','new']){
+      state.termStatus=Object.fromEntries([[termKey(terms[0].term),status]]);
+      for(const query of ['', 'Stage','레이어','missing phrase',terms[0].term])for(const filter of ['all','known','review','new','unlearned']){
+        document.getElementById('glossaryFilter').value=filter;renderGlossary(query);
+        const key=query.trim().toLowerCase();
+        const expected=terms.map((t,i)=>({...t,i})).filter(t=>[t.term,t.ko,t.definitionKo].join(' ').toLowerCase().includes(key)&&(filter==='all'||(filter==='unlearned'?statusFor(state,t.term)!=='known':statusFor(state,t.term)===filter))).sort((a,b)=>a.term.localeCompare(b.term,'en')).map(t=>'openGlossaryCard('+t.i+')');
+        const actual=[...document.querySelectorAll('#glossaryList button')].map(b=>b.getAttribute('onclick'));
+        if(JSON.stringify(actual)!==JSON.stringify(expected))return {checked,error:status+'/'+query+'/'+filter};
+        if(document.getElementById('glossaryCount').textContent!==expected.length+' / '+terms.length+'개')return {checked,error:'count'};
+        checked++;
+      }
+    }
+    return {checked,error:null};
+  });
+  expect(result.error).toBeNull();expect(result.checked).toBe(75);
+});
