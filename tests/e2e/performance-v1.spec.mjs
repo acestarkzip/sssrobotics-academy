@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.use({serviceWorkers:'block'});
 
 // Scope counts to foreground requests, not the optional offline pre-cache.
-const isPack=url=>/\/content\/associate-v2\/(?:questions(?:\.[^/]+)?|mock-sets\.expansion)\.json$/.test(new URL(url).pathname);
+const isPack=url=>/\/content\/associate-v2\/(?:questions(?:\.[^/]+)?|mock-sets\.expansion|mock-rounds\/20261214-v1\/M(?:[1-9]|10))\.json$/.test(new URL(url).pathname);
 
 for (const size of [{width:390,height:844},{width:1280,height:900},{width:1080,height:1920}]) {
   test('cold exam menu defers packs and retains 10 forms '+size.width+'x'+size.height, async ({page})=>{
@@ -21,7 +21,8 @@ for (const size of [{width:390,height:844},{width:1280,height:900},{width:1080,h
     await page.locator('#fullMockMenu .mock-form').last().click();
     await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 55');
     await expect(page.locator('#bankClock')).toBeVisible();
-    expect(requests).toHaveLength(5);
+    expect(requests).toHaveLength(1);
+    expect(requests[0]).toContain('/mock-rounds/20261214-v1/M10.json');
     await page.locator('.answer-pick').first().click();
     await expect.poll(()=>page.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft.answers).length)).toBe(1);
     await page.reload();
@@ -47,7 +48,7 @@ test('failed cold load can be retried without starting a timer or overwriting a 
 });
 test('navigation while loading and duplicate clicks cannot create stale quiz',async({page})=>{
   let release;const gate=new Promise(r=>release=r);
-  await page.route('**/content/associate-v2/questions.json',async route=>{await gate;await route.continue()});
+  await page.route('**/mock-rounds/20261214-v1/M10.json',async route=>{await gate;await route.continue()});
   await page.goto('/');
   await expect(page.locator('.focus-hero')).toBeVisible();
   await page.locator('nav button[data-tab="bankMenu"]').click();
@@ -209,4 +210,16 @@ test('practice remains available if an unrelated dedicated exam download fails',
   await page.locator('#repeatMenu .mock-form').first().click();
   await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 55');
   await expect(page.locator('#bankClock')).toBeVisible();
+});
+
+test('dedicated round missing or invalid falls back to canonical complete bank',async({page})=>{
+  await page.route('**/mock-rounds/20261214-v1/M10.json',r=>r.fulfill({status:200,contentType:'application/json',body:'{"questions":[]}'}));
+  const requests=[];page.on('request',r=>{if(isPack(r.url()))requests.push(r.url())});
+  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.locator('nav button[data-tab="bankMenu"]').click();
+  await page.locator('#fullMockMenu .mock-form').last().click();
+  await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 55');
+  expect(requests).toHaveLength(6);
+  const d=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
+  expect(d.ids.every(id=>id.startsWith('QM-10-'))).toBe(true);
 });

@@ -16,4 +16,5 @@ jobs:
         with:
           node-version: '22'
       - run: node tools/check-home-index.mjs
+      - run: node tools/check-mock-rounds.mjs
       - run: node tools/check-performance-v1.mjs
