@@ -25,8 +25,11 @@ for (const size of [{width:390,height:844},{width:1280,height:900},{width:1080,h
     expect(requests[0]).toContain('/mock-rounds/20261214-v1/M10.json');
     await page.locator('.answer-pick').first().click();
     await expect.poll(()=>page.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft.answers).length)).toBe(1);
+    requests.length=0;
     await page.reload();
     await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 55');
+    expect(requests).toHaveLength(1);
+    expect(requests[0]).toContain('/mock-rounds/20261214-v1/M10.json');
     await expect.poll(()=>page.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft.answers).length)).toBe(1);
   });
 }
@@ -198,8 +201,10 @@ test('cold practice does not fetch dedicated exam files and restores saved answe
   await page.locator('.answer-pick').first().click();
   const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
   expect(Object.keys(before.answers)).toHaveLength(1);
+  requests.length=0;
   await page.reload();
   await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 10');
+  expect(requests.sort()).toEqual(['/content/associate-v2/questions.extra.json','/content/associate-v2/questions.json']);
   const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
   expect(after.id).toBe(before.id);expect(after.ids).toEqual(before.ids);expect(after.answers).toEqual(before.answers);
 });
@@ -265,4 +270,54 @@ test('stage 7 indexed glossary keeps search order and live learning status',asyn
     return {checked,error:null};
   });
   expect(result.error).toBeNull();expect(result.checked).toBe(75);
+});
+
+test('stage 8 dedicated resume preserves full draft and works without unrelated bank downloads',async({page})=>{
+  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.locator('nav button[data-tab="bankMenu"]').click();
+  await page.locator('#fullMockMenu .mock-form').last().click();
+  await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 55');
+  await page.locator('.answer-pick').first().click();
+  await page.locator('button[onclick="toggleBankFlag()"]').click();
+  await page.evaluate(()=>jumpBank(3));
+  const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
+  expect(before.flags).toEqual([0]);expect(before.pos).toBe(3);
+  await page.route('**/content/associate-v2/questions*.json',r=>r.abort());
+  await page.reload();
+  await expect(page.locator('.quiz-position')).toHaveText('문항 4 / 55');
+  const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
+  expect(after).toEqual(before);
+});
+test('stage 8 invalid partial revision falls back to complete canonical bank',async({page})=>{
+  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.locator('nav button[data-tab="bankMenu"]').click();
+  await page.locator('#fullMockMenu .mock-form').last().click();
+  await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 55');
+  await page.locator('.answer-pick').first().click();
+  const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
+  await page.route('**/mock-rounds/20261214-v1/M10.json',async r=>{
+    const response=await r.fetch(),data=await response.json();
+    data.questions[0].stem+=' changed revision';
+    await r.fulfill({response,json:data});
+  });
+  const requests=[];page.on('request',r=>{if(isPack(r.url()))requests.push(new URL(r.url()).pathname)});
+  await page.reload();await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 55');
+  expect(requests).toHaveLength(6);
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft)).toEqual(before);
+});
+test('stage 8 flag persists once on success and retries on storage failure',async({page})=>{
+  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.locator('nav button[data-tab="bankMenu"]').click();
+  await page.locator('#fullMockMenu .mock-form').last().click();
+  await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 55');
+  const counts=await page.evaluate(()=>{
+    const original=persistBankDraft;let calls=0;
+    try{
+      persistBankDraft=()=>{calls++;return original()};
+      toggleBankFlag();const success=calls;calls=0;
+      persistBankDraft=()=>{calls++;return calls===1?false:original()};
+      toggleBankFlag();return {success,retry:calls,flags:JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft.flags};
+    }finally{persistBankDraft=original}
+  });
+  expect(counts).toEqual({success:1,retry:2,flags:[]});
 });
