@@ -404,3 +404,39 @@ test('stage 10 highlight index preserves list order and original record indices'
   });
   expect(result.error).toBeNull();expect(result.checked).toBe(18);
 });
+
+test('stage 11 repeated reading appearance and navigation state avoid redundant DOM writes',async({page})=>{
+  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+  const result=await page.evaluate(()=>{
+    applyReadingSize();activeTab('home');
+    const observer=new MutationObserver(()=>{});
+    observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-reading-size']});
+    observer.observe(document.querySelector('meta[name="theme-color"]'),{attributes:true,attributeFilter:['content']});
+    for(const el of document.querySelectorAll('nav button[data-tab],.settings-trigger'))observer.observe(el,{attributes:true,attributeFilter:['aria-current','aria-expanded','aria-label']});
+    for(let i=0;i<10;i++){applyReadingSize();activeTab('home')}
+    const count=observer.takeRecords().length;observer.disconnect();
+    return {count,active:document.querySelector('nav button[aria-current="page"]')?.dataset.tab};
+  });
+  expect(result).toEqual({count:0,active:'home'});
+  await page.locator('.settings-trigger').click();
+  await expect(page.locator('.settings-trigger')).toHaveAttribute('aria-expanded','true');
+  await expect(page.locator('.settings-trigger')).toHaveAttribute('aria-current','page');
+  await page.locator('.settings-trigger').click();
+  await expect(page.locator('.settings-trigger')).toHaveAttribute('aria-expanded','false');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+});
+test('stage 11 scroll control remains usable after viewport rotation',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+  const button=page.locator('#scrollToTop');
+  await expect(button).toBeHidden();
+  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+  await expect(button).toBeVisible();
+  for(const size of [{width:844,height:390},{width:1280,height:900},{width:390,height:844}]){
+    await page.setViewportSize(size);
+    await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+    await expect(button).toBeVisible();
+    await expect.poll(()=>page.evaluate(()=>{const b=document.getElementById('scrollToTop').getBoundingClientRect(),nav=document.querySelector('nav[aria-label="주 메뉴"]').getBoundingClientRect();return b.bottom<=nav.top&&b.top>=0})).toBe(true);
+  }
+  await button.click();await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBeLessThan(480);await expect(button).toBeHidden();
+});
