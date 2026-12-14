@@ -38,6 +38,22 @@ jobs:
             console.log('ACADEMY_LIGHTHOUSE '+JSON.stringify({mode,scores:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)])),lcpMs:r.audits['largest-contentful-paint']?.numericValue,cls:r.audits['cumulative-layout-shift']?.numericValue,tbtMs:r.audits['total-blocking-time']?.numericValue}));
           }
           JS
+      - name: Additional mobile audit with compressed text responses
+        run: |
+          set -euo pipefail
+          python3 tests/e2e/serve-lighthouse-gzip.py 8766 > /tmp/academy-http-gzip.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" || true' EXIT
+          for i in {1..20}; do curl --fail --silent http://127.0.0.1:8766/ > /dev/null && break; sleep 1; done
+          curl --fail --silent --compressed -D performance-report/gzip-server-headers.txt http://127.0.0.1:8766/ -o /dev/null
+          grep -qi '^Content-Encoding: gzip' performance-report/gzip-server-headers.txt
+          npx --yes lighthouse@12.8.2 http://127.0.0.1:8766/ --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=performance-report/lighthouse-mobile-gzip.json --quiet
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const r=JSON.parse(fs.readFileSync('performance-report/lighthouse-mobile-gzip.json','utf8'));
+          if(r.runtimeError)throw Error(r.runtimeError.message);
+          console.log('ACADEMY_LIGHTHOUSE_GZIP '+JSON.stringify({score:Math.round(r.categories.performance.score*100),lcpMs:r.audits['largest-contentful-paint'].numericValue,tbtMs:r.audits['total-blocking-time'].numericValue,cls:r.audits['cumulative-layout-shift'].numericValue,documentBytes:r.audits['network-requests'].details.items.find(x=>x.resourceType==='Document')?.transferSize}));
+          JS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -62,6 +78,10 @@ jobs:
           done
           echo 'Production release/cache not confirmed; no cache purge or user data modification attempted.'
           exit 1
+      - name: Inspect public HTML compression (read-only, separate from version check)
+        run: |
+          curl --fail --silent --show-error --max-time 25 --compressed -D performance-report/live-html-headers.txt -o /dev/null -w 'ACADEMY_LIVE_HTML wire_bytes=%{size_download} http=%{http_code}\n' https://academy.sssrobotics.com/
+          grep -Ei '^(content-encoding|content-length|cache-control|vary):' performance-report/live-html-headers.txt || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
