@@ -191,7 +191,7 @@ for(const length of [299,300,301,500,501,2000,2001,2954,4000]){
  assert.deepEqual(clean({...legacy,expressions:[entry]}).expressions[0],entry);
 }
 assert.equal(langHelpers.cleanExpressions([{...lessonExpr,text:'A'.repeat(4001)}]).length,0);
-assert(!html.includes('translate.google.com'));assert(html.includes('onclick="installTranslationModel()"'));assert(html.includes('onclick="translateSelectedWord()"'));assert(html.includes('data-lesson-word onclick="showSelectedWord(true)"'));assert(html.includes('if(!x||x.timed||bankRun?.timed||!panel||!out)return'));assert(html.includes('function openSavedExpression(i)'));
+assert(!html.includes('translate.google.com'));assert(html.includes('onclick="installTranslationModel()"'));assert(html.includes('onclick="translateSelectedWord()"'));assert(html.includes('data-lesson-word onclick="showSelectedWord(true)"'));assert(html.includes('if(!x||x.timed||bankRun?.timed||!panel||panel.hidden||!out||btn?.disabled)return'));assert(html.includes('function openSavedExpression(i)'));
 console.log('PASS: in-app translator capability, simulated download and translation, curriculum context, saved translation and exam isolation');
 
 const settingsCode=extract("function settings(section='')",'function preset(');assert(settingsCode.indexOf('+feedbackSettings()')>=0);assert(!settingsCode.includes('settings-overview'));assert(!settingsCode.includes('settingsQuickNav()'));assert(settingsCode.indexOf('id="settingsVersion"')<settingsCode.indexOf('+feedbackSettings()'));assert(settingsCode.indexOf('+feedbackSettings()')<settingsCode.indexOf('+translationSettings()'));assert(settingsCode.indexOf('+translationSettings()')<settingsCode.indexOf('+settingsAccountIntro()'));
