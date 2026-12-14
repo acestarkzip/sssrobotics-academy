@@ -495,11 +495,11 @@ test('v1.1 unchanged PWA update notice retains its actual text node after refres
   expect(result).toEqual({sameText:true,sameTitle:true,count:0});
 });
 
-test('v1.1 stage 17 early PWA script discovery reuses the script request',async({page})=>{
+test('v1.1 stage 17 PWA script retains a single request without speculative preload',async({page})=>{
   const requests=[];page.on('request',r=>{if(new URL(r.url()).pathname==='/pwa.js')requests.push(r.url())});
   await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
   await expect(page.locator('#pwaUpdateText')).toContainText('실행 버전');
-  expect(await page.locator('link[rel="preload"][as="script"][href="pwa.js"]').count()).toBe(1);
+  expect(await page.locator('link[rel="preload"][as="script"][href="pwa.js"]').count()).toBe(0);
   expect(requests).toHaveLength(1);
   expect(await page.evaluate(()=>typeof AcademyPWA.check)).toBe('function');
 });
