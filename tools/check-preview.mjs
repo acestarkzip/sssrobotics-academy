@@ -269,7 +269,12 @@ const qs=[...read('questions.json'),...read('questions.extra.json'),...read('que
 assert.equal(qs.length,850);
 for(const q of qs){const d=curriculum.find(d=>d.id===q.domainId),o=d.objectives.find(o=>o.id===q.objectiveId);assert(o,q.id);assert.equal(topic.questionTopicCatalog[d.id].objectives[o.id].ko,o.titleKo);const both=topic.questionTopicMarkup(q,'both');assert(both.includes(esc(d.titleKo))&&both.includes(esc(o.titleKo))&&both.includes(esc(o.title)));const timed=topic.questionTopicMarkup(q,'both',true);assert(timed.includes(esc(d.title))&&!timed.includes('question-topic-objective')&&!timed.includes('세부 학습 목표'));assert(!topic.questionTopicMarkup(q,'ko').includes('question-topic-en'));assert(!topic.questionTopicMarkup(q,'en').includes('시험 영역'));}
 assert.equal(topic.questionTopicMarkup({domainId:'__proto__',objectiveId:'x'}),'');assert(!topic.questionTopicMarkup({domainId:'D2',objectiveId:'unknown'}).includes('question-topic-objective'));
-assert(html.includes('questionTopicMarkup(q,lang,m.timed)'));assert(html.includes("</summary>'+questionTopicMarkup(q,languageMode())"));
+assert(html.includes('questionTopicMarkup(q,lang,m.timed)'));const resultScreen=extract('function renderBankResult(m)','function filterResults(all)');
+assert(resultScreen.includes('const mode=languageMode()'));
+assert(resultScreen.includes('const resultBody=(q,i)=>questionTopicMarkup(q,mode)'));
+assert(resultScreen.includes("</summary>'+ (ok?'':resultBody(q,i))")||resultScreen.includes("</summary>'+ (ok?'':resultBody(q,i))".replace("'+ ","'+")));
+assert(resultScreen.includes("deferredResultBodies.set(d,()=>resultBody(m.qs[i],i))"));
+assert(html.includes("d.insertAdjacentHTML('beforeend',render())"));
 console.log('PASS: topic context for 850 questions, 30 objectives, language modes and timed exam guard');
 }
 
