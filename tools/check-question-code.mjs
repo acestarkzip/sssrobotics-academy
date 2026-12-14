@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const html=readFileSync('index.html','utf8');
 const start=html.indexOf('function questionCodeBlock(');
-const end=html.indexOf('function bankScreen()',start);
+const end=html.indexOf('function bankScreen(',start);
 assert.ok(start>=0&&end>start);
 const ctx=vm.createContext({esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')});
 vm.runInContext(html.slice(start,end),ctx);
