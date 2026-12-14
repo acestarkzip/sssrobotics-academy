@@ -42,3 +42,5 @@ assert.equal(parity,300);assert(nextMatch.index instanceof WeakMap);
 console.log('PASS: 300 bilingual lesson search comparisons; weak object-keyed index');
 
 requests=[];const partial=make();const [p1,p2]=await Promise.all([partial.loadPracticePacks(),partial.loadPracticePacks()]);assert.equal(p1,p2);assert.equal(requests.length,2);assert.deepEqual(p1.pool,expected.slice(0,300));assert.equal(partial.reviewPool().length,0);await partial.loadBank();assert.equal(requests.length,5);assert.deepEqual(partial.reviewPool(),expected);console.log('PASS: practice-only two requests, full-bank reuse and exact canonical 850-question parity');
+
+const coldMeta=JSON.parse(html.match(/const HOME_LESSON_INDEX=(\[[^\n]+\]);/)[1]);assert.deepEqual(coldMeta,files.get(course.lessons).lessons.slice().sort((a,b)=>a.order-b.order).map(({id,titleKo,domainId,title,estimatedMinutes})=>({id,titleKo,domainId,title,estimatedMinutes})));console.log('PASS: all 30 cold lesson list rows match canonical metadata exactly');
