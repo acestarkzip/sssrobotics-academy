@@ -7,7 +7,7 @@ test('installed offline cache retains lessons and saved timed exam',async({page,
   await expect(page.locator('.focus-hero')).toBeVisible();
   await expect.poll(()=>page.evaluate(()=>Boolean(navigator.serviceWorker.controller)),{timeout:45000}).toBe(true);
   const cached=await page.evaluate(async()=>{
-    const keys=await caches.keys(),name=keys.find(k=>k.startsWith('sss-academy-v78-'));
+    const keys=await caches.keys(),name=keys.find(k=>k.startsWith('sss-academy-v79-'));
     if(!name)return [];
     return (await (await caches.open(name)).keys()).map(r=>new URL(r.url).pathname);
   });

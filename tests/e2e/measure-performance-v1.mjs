@@ -97,8 +97,22 @@ async function measure(kind,scenario){
       const bodies=[...document.querySelectorAll('.result-detail')].map(d=>d.innerHTML).join('');
       return {initialMs,initialNodes,nodes,bodies};
     });
+    const wrong=await page.evaluate(async()=>{
+      state.bankWrong=reviewPool().slice(0,100).map(q=>q.id);
+      wrongSource='all';wrongDomain='all';
+      const start=performance.now();renderBankWrong();
+      const initialMs=performance.now()-start;
+      const cards=[...document.querySelectorAll('.wrong-page .wrong-group section.card > details')];
+      const initialNodes=cards.reduce((n,d)=>n+d.querySelectorAll('*').length,0);
+      for(const d of cards)d.open=true;
+      await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+      const nodes=cards.reduce((n,d)=>n+d.querySelectorAll('*').length,0);
+      return {initialMs,initialNodes,nodes,count:cards.length,bodies:cards.map(d=>d.innerHTML).join('')};
+    });
+    assert.equal(wrong.count,100,'wrong notes sample size');
+    const wrongHash=createHash('sha256').update(wrong.bodies).digest('hex');
     const hash=createHash('sha256').update(result.bodies).digest('hex');
-    const row={kind,scenario:scenario.name,homeMs:round(homeMs),lcpMs:round(initial.lcp),layoutShiftSum:round(initial.layoutShiftSum),cls:round(initial.cls),homeLessonRequests,lessonMs:round(lessonMs),homePlusLessonMs:round(homeMs+lessonMs),menuMs:round(menuMs),examMs:round(examMs),menuPlusExamMs:round(menuMs+examMs),menuRequests,totalPackRequests:packs.length-before,scrollFps:round(scroll.fps),scrollOver33ms:scroll.over33ms,resultMs:round(result.initialMs),resultInitialNodes:result.initialNodes,resultAllNodes:result.nodes,bodyHash:hash};
+    const row={kind,scenario:scenario.name,homeMs:round(homeMs),lcpMs:round(initial.lcp),layoutShiftSum:round(initial.layoutShiftSum),cls:round(initial.cls),homeLessonRequests,lessonMs:round(lessonMs),homePlusLessonMs:round(homeMs+lessonMs),menuMs:round(menuMs),examMs:round(examMs),menuPlusExamMs:round(menuMs+examMs),menuRequests,totalPackRequests:packs.length-before,scrollFps:round(scroll.fps),scrollOver33ms:scroll.over33ms,resultMs:round(result.initialMs),resultInitialNodes:result.initialNodes,resultAllNodes:result.nodes,bodyHash:hash,wrongMs:round(wrong.initialMs),wrongInitialNodes:wrong.initialNodes,wrongAllNodes:wrong.nodes,wrongHash};
     console.log('ACADEMY_PERF '+JSON.stringify(row));return row;
   } finally {await ctx.close()}
 }
@@ -108,7 +122,7 @@ try {
   const summary={};
   for(const s of scenarios){
     const b=measurements.filter(r=>r.scenario===s.name&&r.kind==='baseline'),c=measurements.filter(r=>r.scenario===s.name&&r.kind==='candidate');
-    const keys=['homeMs','lcpMs','layoutShiftSum','cls','homeLessonRequests','lessonMs','homePlusLessonMs','menuMs','examMs','menuPlusExamMs','menuRequests','totalPackRequests','scrollFps','scrollOver33ms','resultMs','resultInitialNodes','resultAllNodes'];
+    const keys=['homeMs','lcpMs','layoutShiftSum','cls','homeLessonRequests','lessonMs','homePlusLessonMs','menuMs','examMs','menuPlusExamMs','menuRequests','totalPackRequests','scrollFps','scrollOver33ms','resultMs','resultInitialNodes','resultAllNodes','wrongMs','wrongInitialNodes','wrongAllNodes'];
     summary[s.name]=Object.fromEntries(keys.map(k=>[k,{baseline:round(median(b.map(r=>r[k]))),candidate:round(median(c.map(r=>r[k])))}]));
   }
   fs.mkdirSync(path.join(candidate,'performance-report'),{recursive:true});
@@ -121,6 +135,9 @@ try {
     assert.equal(stats.resultAllNodes.candidate,stats.resultAllNodes.baseline,name+' full result DOM parity');
     const rows=measurements.filter(r=>r.scenario===name);
     assert.equal(new Set(rows.map(r=>r.bodyHash)).size,1,name+' full answer markup parity');
+    assert(stats.wrongInitialNodes.candidate<stats.wrongInitialNodes.baseline,name+' deferred wrong explanation DOM');
+    assert.equal(stats.wrongAllNodes.candidate,stats.wrongAllNodes.baseline,name+' all wrong explanations DOM parity');
+    assert.equal(new Set(rows.map(r=>r.wrongHash)).size,1,name+' wrong explanation markup parity');
     assert(stats.homeMs.candidate<=stats.homeMs.baseline*1.35+350,name+' home regression');
     assert.equal(stats.homeLessonRequests.candidate,0,name+' home must not load full lesson pack');
     assert(stats.homePlusLessonMs.candidate<=stats.homePlusLessonMs.baseline*1.35+600,name+' combined home/lesson regression');
