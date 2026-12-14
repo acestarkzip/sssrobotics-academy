@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const path='index.html',html=fs.readFileSync(path,'utf8');
 const lessons=JSON.parse(fs.readFileSync('content/associate-v2/lessons.json','utf8')).lessons.slice().sort((a,b)=>a.order-b.order);
-const expected=lessons.map(({id,titleKo,domainId})=>({id,titleKo,domainId}));
+const expected=lessons.map(({id,titleKo,domainId,title,estimatedMinutes})=>({id,titleKo,domainId,title,estimatedMinutes}));
 const pattern=/const HOME_LESSON_INDEX=([^\n]+);/;
 assert(pattern.test(html),'home metadata marker missing');
 const json=JSON.stringify(expected).replace(/</g,'\\u003c');
