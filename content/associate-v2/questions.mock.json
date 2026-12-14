@@ -860,8 +860,8 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "Which metadata setting removes a prim and its descendants from the composed stage without deleting any opinions?",
-      "stemKo": "오피니언을 지우지 않고 프림과 그 하위 프림을 합성된 스테이지에서 빠지게 하는 메타데이터 설정은 무엇입니까?",
+      "stem": "Which metadata setting excludes a prim from normal stage traversal and prevents composition of its descendants without deleting authored opinions?",
+      "stemKo": "작성된 오피니언을 삭제하지 않고 프림을 기본 스테이지 순회에서 제외하며 하위 프림의 합성을 막는 메타데이터 설정은 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -876,8 +876,8 @@
           "text": "active = false",
           "textKo": "active = false",
           "correct": true,
-          "explanationKo": "[정답] active = false로 비활성화하면 프림과 하위 프림이 스테이지 순회와 합성 결과에서 빠집니다. 원래 오피니언은 그대로 남습니다.",
-          "explanationEn": "active = false deactivates the prim and prevents composition of descendants."
+          "explanationKo": "[정답] active=false는 프림을 기본 순회에서 제외하고 자식 프림의 합성을 막습니다. 비활성 프림 자체는 조회 가능하며 작성된 오피니언은 유지됩니다.",
+          "explanationEn": "active=false excludes the inactive prim from normal traversal and prevents its descendants from composing. The inactive prim itself remains inspectable, and authored opinions are preserved."
         },
         {
           "id": "C",
@@ -897,7 +897,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. active = false가 프림을 비파괴로 빼냅니다.\n\n왜 그런가요?\n메타데이터 중에는 active처럼 합성 결과 자체를 바꾸는 것이 있습니다. 비활성화는 되돌리기도 쉽습니다. 더 강한 레이어에서 active = true로 바꾸면 다시 나타납니다.\n\n기억 팁: active = 켜고 끄는 스위치.\n\n다시 볼 곳: 레슨 「메타데이터」 본문 3번째 문단",
+      "explanationKo": "정답: B. active=false는 프림을 기본 순회에서 제외하고 자식 프림의 합성을 막습니다. 비활성 프림 자체는 조회 가능하며 작성된 오피니언은 유지됩니다.",
       "sourceIds": [
         "R07",
         "R06"
@@ -914,7 +914,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Deactivation suppresses descendants from the composed namespace and normal traversal without deleting authored specs. The inactive prim itself can still be inspected."
+      "explanationEn": "active=false excludes the inactive prim from normal traversal and prevents its descendants from composing. The inactive prim itself remains inspectable, and authored opinions are preserved."
     },
     {
       "id": "QM-01-015",
