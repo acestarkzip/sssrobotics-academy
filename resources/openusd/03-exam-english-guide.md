@@ -235,3 +235,17 @@
 5. 영어 해석 때문에 틀린 문제는 TASK 02의 오답 노트에서 원인을 **'영어 해석'**으로 분류해 따로 모읍니다.
 
 출처: NVIDIA 공식 시험 페이지(`SRC-EXAM`), NCA OpenUSD 스터디 가이드(`SRC-GUIDE`), [Learn OpenUSD Glossary](https://docs.nvidia.com/learn-openusd/latest/glossary.html) (`SRC-GLOSSARY`), [What Is LIVERPS?](https://docs.nvidia.com/learn-openusd/latest/creating-composition-arcs/strength-ordering/what-is-liverps.html) (`R12`).
+
+### 조건을 놓치지 않는 시험 영어
+
+| 표현 | 확인할 조건 |
+|---|---|
+| at most one | 최대 하나 (0개도 가능) |
+| no authored default or schema fallback | 작성 기본값과 스키마 폴백이 모두 없음 |
+| under linear interpolation | 선형 보간을 사용하는 조건 |
+| in classic Hydra | 클래식 Hydra 구조에서의 역할 |
+| subject to version and build options | 버전·빌드에 따라 제공 여부가 달라짐 |
+| contributing property specs | 기여 프로퍼티 스펙; 최종 값 출처와 동일하다고 단정하지 않음 |
+| unresolved target | 대상 경로가 해소되지 않음 |
+
+문장의 조건절을 먼저 표시한 다음 값을 판단하세요. 이러한 표현은 교육용 예시이며 실제 시험 문구를 예측하는 것이 아닙니다.

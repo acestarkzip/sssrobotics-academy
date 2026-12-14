@@ -21,6 +21,22 @@ jobs:
         env:
           BASE_SHA: '25a480f7e7970348b8f5dc9beff183a172bccb6f'
         run: git worktree add --detach "$RUNNER_TEMP/academy-baseline" "$BASE_SHA"
+      # Compare rendering implementations with identical question content. The original
+      # v1 code remains unchanged; intentional education edits must not be mistaken
+      # for missing/altered answer markup. Both servers use the candidate question
+      # packs, while all existing hash, DOM and timing assertions remain enforced.
+      - name: Align question fixtures for exact rendering parity
+        run: |
+          set -eu
+          for file in questions.json questions.extra.json questions.mock.json questions.mock.expansion.json; do
+            src="content/associate-v2/$file"
+            dst="$RUNNER_TEMP/academy-baseline/content/associate-v2/$file"
+            test -f "$src"
+            test -f "$dst"
+            cp "$src" "$dst"
+            cmp "$src" "$dst"
+          done
+          git -C "$RUNNER_TEMP/academy-baseline" diff --stat
       - name: Install locked browser dependencies
         working-directory: tests/e2e
         run: npm ci --no-audit --no-fund

@@ -1740,11 +1740,11 @@
         },
         {
           "id": "C",
-          "text": "They remain; set active true to restore",
-          "textKo": "남아 있다. active를 true로 복구",
+          "text": "Authored specs remain; descendants are not composed until reactivation",
+          "textKo": "작성된 스펙은 남고, 자식 프림은 재활성화할 때까지 합성되지 않는다",
           "correct": true,
-          "explanationKo": "[정답] active = false인 프림은 자식까지 스테이지에서 빠지지만 적어 둔 오피니언은 지워지지 않습니다. 다시 true로 바꾸면 자식과 함께 돌아옵니다.",
-          "explanationEn": "The original opinions remain, and reactivation can restore the prim and descendants."
+          "explanationKo": "[정답] 작성된 오피니언은 삭제되지 않습니다. 비활성 프림 자체는 조회할 수 있으나 기본 순회에서 제외되며 자식 프림은 합성되지 않습니다. 충분히 강한 active=true 오피니언을 작성하거나 비활성화를 제거하면 복구할 수 있습니다.",
+          "explanationEn": "The inactive prim itself remains inspectable, but normal traversal excludes it and its descendants are not composed. A sufficiently strong active=true opinion or removal of deactivation can restore them."
         },
         {
           "id": "D",
@@ -1756,7 +1756,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 비활성화는 되돌릴 수 있고 오피니언은 남아 있습니다.\n\n왜 그런가요?\nactive는 프림 메타데이터입니다. active = false로 지정한 프림은 그 아래 자식까지 스테이지에서 빠지지만, 적어 둔 오피니언은 지워지지 않아 다시 true로 바꾸면 돌아옵니다.\n\n기억 팁: active false = 잠시 빼기, 지우기 아님.\n\n다시 볼 곳: 레슨 「메타데이터」 · 복습 키워드: 프림과 프로퍼티 메타데이터",
+      "explanationKo": "정답: C. 작성된 오피니언은 삭제되지 않습니다. 비활성 프림 자체는 조회할 수 있으나 기본 순회에서 제외되며 자식 프림은 합성되지 않습니다. 충분히 강한 active=true 오피니언을 작성하거나 비활성화를 제거하면 복구할 수 있습니다.",
       "sourceIds": [
         "R07",
         "R06",
@@ -1773,7 +1773,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Deactivation preserves the original authored opinions. Setting active = false excludes the prim from normal traversal and prevents composition of its descendants, while the inactive prim itself remains inspectable. Removing the deactivation or authoring a sufficiently strong true opinion can restore the hierarchy. Remember: deactivation is reversible, not deletion."
+      "explanationEn": "The inactive prim itself remains inspectable, but normal traversal excludes it and its descendants are not composed. A sufficiently strong active=true opinion or removal of deactivation can restore them."
     },
     {
       "id": "Q-D2-053",
@@ -3040,11 +3040,11 @@
         },
         {
           "id": "C",
-          "text": "One per set, so two in total",
-          "textKo": "세트마다 하나, 모두 둘",
+          "text": "At most one per set, up to two in total",
+          "textKo": "세트마다 최대 하나, 모두 최대 둘",
           "correct": true,
-          "explanationKo": "[정답] 한 프림에 여러 배리언트 세트를 둘 수 있고 세트마다 한 번에 하나만 선택됩니다. 세트가 둘이면 선택도 두 개입니다.",
-          "explanationEn": "One gripper selection and one LOD selection can be active together, for two selections in total."
+          "explanationKo": "[정답] 각 배리언트 세트의 유효한 선택은 최대 하나입니다. 두 세트라면 최대 두 개를 선택할 수 있지만, 선택이 없는 세트도 가능합니다.",
+          "explanationEn": "Each variant set has at most one effective selection. With two sets, up to two selections can be active, but either set can have no selection."
         },
         {
           "id": "D",
@@ -3056,7 +3056,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 세트마다 하나씩 선택됩니다.\n\n왜 그런가요?\n배리언트 세트는 프림에 '선택 가능한 대안 묶음'을 붙이는 기능입니다. 한 프림에 여러 배리언트 세트(그리퍼, 색상, LOD)를 둘 수 있고, 세트마다 한 번에 하나만 선택됩니다.\n\n기억 팁: 세트당 하나.\n\n다시 볼 곳: 레슨 「배리언트 세트」 · 복습 키워드: 배리언트 세트와 배리언트",
+      "explanationKo": "정답: C. 각 배리언트 세트의 유효한 선택은 최대 하나입니다. 두 세트라면 최대 두 개를 선택할 수 있지만, 선택이 없는 세트도 가능합니다.",
       "sourceIds": [
         "R11",
         "R29"
@@ -3072,7 +3072,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Each variant set may have one selected variant at a time, so the robot can simultaneously select one gripper and one LOD configuration. Separate sets represent independent configuration dimensions. Remember: one selection per set, not per prim."
+      "explanationEn": "Each variant set has at most one effective selection. With two sets, up to two selections can be active, but either set can have no selection."
     },
     {
       "id": "Q-D2-073",
