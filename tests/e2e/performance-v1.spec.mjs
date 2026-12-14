@@ -162,3 +162,27 @@ test('repeated result and home rendering retains bounded heap and no extra resul
   await expect(page.locator('.focus-hero')).toBeVisible();
   console.log('ACADEMY_HEAP',JSON.stringify({before:before.usedSize,after:after.usedSize,cycles:25}));
 });
+
+test('wrong-note explanations load only on opening and remain identical after repeated toggles',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.evaluate(async()=>{await loadBank();state.bankWrong=reviewPool().slice(0,100).map(q=>q.id);renderBankWrong()});
+  const details=page.locator('details[data-wrong-explanation]');
+  await expect(details).toHaveCount(100);
+  await expect(details.locator('> :not(summary)')).toHaveCount(0);
+  const first=details.first(),summary=first.locator('summary');
+  await summary.click();
+  await expect(first.locator('> p')).toHaveCount(6);
+  const expected=await first.evaluate(d=>{
+    const q=reviewPool().find(q=>q.id===d.dataset.wrongExplanation);
+    const tmp=document.createElement('div');
+    tmp.innerHTML='<p>'+optionResult(q.options.find(o=>o.correct),q.id)+'</p><p>'+questionExplanationMarkup(q,languageMode())+'</p>'+q.options.map(o=>'<p><strong>'+(o.correct?'정답':'오답')+'</strong><br>'+studyBilingual(o.text,o.textKo,'both',q.id)+'<br>'+optionExplanationMarkup(o,languageMode(),q.id)+'</p>').join('');
+    return tmp.innerHTML;
+  });
+  expect(await first.evaluate(d=>[...d.children].slice(1).map(n=>n.outerHTML).join(''))).toBe(expected);
+  await summary.click();await summary.click();
+  await expect(first.locator('> p')).toHaveCount(6);
+  await expect(details.nth(1).locator('> p')).toHaveCount(0);
+  await page.locator('nav button[data-tab="home"]').click();
+  await expect(page.locator('.focus-hero')).toBeVisible();
+});
