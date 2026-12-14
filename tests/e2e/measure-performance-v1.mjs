@@ -1,0 +1,128 @@
+import { chromium } from 'playwright';
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {gzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {performance} from 'node:perf_hooks';
+
+const candidate=path.resolve(fileURLToPath(new URL('../../',import.meta.url)));
+const baseline=path.resolve(process.argv[2]||'');
+assert(fs.existsSync(path.join(baseline,'index.html'))&&baseline!==candidate,'baseline checkout required');
+const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.ico':'image/x-icon','.md':'text/markdown; charset=utf-8'};
+async function serve(root){
+  const cache=new Map();
+  const server=http.createServer((req,res)=>{
+    try {
+      const url=new URL(req.url,'http://localhost'),p=decodeURIComponent(url.pathname);
+      let f=path.resolve(root,'.'+p);
+      if(f!==root&&!f.startsWith(root+path.sep)){res.writeHead(403).end();return}
+      if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');
+      if(!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404).end();return}
+      const type=mime[path.extname(f)]||'application/octet-stream';
+      const gzip=/gzip/.test(req.headers['accept-encoding']||'')&&/^(text\/|application\/(?:javascript|json)|image\/svg)/.test(type);
+      const key=f+'|'+gzip;
+      if(!cache.has(key)){const data=fs.readFileSync(f);cache.set(key,gzip?gzipSync(data):data)}
+      const body=cache.get(key);
+      res.writeHead(200,{'Content-Type':type,'Content-Length':body.length,'Cache-Control':'no-cache',...(gzip?{'Content-Encoding':'gzip'}:{})});
+      res.end(body);
+    } catch {res.writeHead(500).end()}
+  });
+  await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  return {url:'http://127.0.0.1:'+server.address().port,close:()=>new Promise(r=>server.close(r))};
+}
+const sources={baseline:await serve(baseline),candidate:await serve(candidate)};
+const browser=await chromium.launch({headless:true});
+const scenarios=[{name:'mobile',width:390,height:844,throttle:true,runs:3},{name:'desktop',width:1280,height:900,throttle:false,runs:3},{name:'portrait',width:1080,height:1920,throttle:false,runs:1}];
+const measurements=[];
+const isPack=url=>/\/content\/associate-v2\/(?:questions(?:\.[^/]+)?|mock-sets\.expansion)\.json$/.test(new URL(url).pathname);
+const round=x=>Math.round(x*100)/100;
+async function measure(kind,scenario){
+  const base=sources[kind].url;
+  const ctx=await browser.newContext({viewport:{width:scenario.width,height:scenario.height},serviceWorkers:'block',reducedMotion:'reduce'});
+  await ctx.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+  const page=await ctx.newPage();
+  page.setDefaultTimeout(30000);
+  const cdp=await ctx.newCDPSession(page);
+  if(scenario.throttle){
+    await cdp.send('Network.enable');
+    await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:100,downloadThroughput:200000,uploadThroughput:96000});
+    await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+  }
+  const packs=[];
+  page.on('request',r=>{if(isPack(r.url()))packs.push(r.url())});
+  await page.addInitScript(()=>{
+    window.__academyPerf={lcp:0,layoutShiftSum:0};
+    try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__academyPerf.lcp=e.startTime}).observe({type:'largest-contentful-paint',buffered:true})}catch{}
+    try{new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__academyPerf.layoutShiftSum+=e.value}).observe({type:'layout-shift',buffered:true})}catch{}
+  });
+  try {
+    const t=performance.now();
+    await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+    await page.locator('.focus-hero').waitFor({state:'visible'});
+    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+    const homeMs=performance.now()-t;
+    const initial=await page.evaluate(()=>({...window.__academyPerf}));
+    await page.locator('nav button[data-tab="road"]').click();
+    await page.locator('#lessonList button.lesson-action').first().click();
+    await page.locator('.reader-section').first().waitFor({state:'visible'});
+    const scroll=await page.evaluate(async()=>{
+      const times=[];let prev=null;const extent=Math.max(0,document.documentElement.scrollHeight-innerHeight);
+      for(let i=0;i<90;i++)await new Promise(resolve=>requestAnimationFrame(now=>{
+        if(prev!==null)times.push(now-prev);prev=now;
+        scrollTo({top:extent*i/89,behavior:'instant'});resolve();
+      }));
+      return {fps:1000*times.length/times.reduce((a,b)=>a+b,0),over33ms:times.filter(x=>x>33.4).length,samples:times.length};
+    });
+    const before=packs.length,menuStart=performance.now();
+    await page.locator('nav button[data-tab="bankMenu"]').click();
+    await page.locator('#fullMockMenu .mock-form').last().waitFor({state:'visible'});
+    const menuMs=performance.now()-menuStart,menuRequests=packs.length-before;
+    const examStart=performance.now();
+    await page.locator('#fullMockMenu .mock-form').last().click();
+    await page.locator('.quiz-position').waitFor({state:'visible'});
+    assert.equal(await page.locator('.quiz-position').textContent(),'문항 1 / 55');
+    const examMs=performance.now()-examStart;
+    const result=await page.evaluate(()=>{
+      const qs=reviewPool().slice(0,55),answers=Object.fromEntries(qs.map((q,i)=>[i,q.answer]));
+      const start=performance.now();
+      renderBankResult({qs,answers,timed:true,started:Date.now()});
+      const initialMs=performance.now()-start;
+      const initialNodes=document.querySelectorAll('.result-detail *').length;
+      filterResults(true);
+      const nodes=document.querySelectorAll('.result-detail *').length;
+      const bodies=[...document.querySelectorAll('.result-detail')].map(d=>d.innerHTML).join('');
+      return {initialMs,initialNodes,nodes,bodies};
+    });
+    const hash=createHash('sha256').update(result.bodies).digest('hex');
+    const row={kind,scenario:scenario.name,homeMs:round(homeMs),lcpMs:round(initial.lcp),layoutShiftSum:round(initial.layoutShiftSum),menuMs:round(menuMs),examMs:round(examMs),menuPlusExamMs:round(menuMs+examMs),menuRequests,totalPackRequests:packs.length-before,scrollFps:round(scroll.fps),scrollOver33ms:scroll.over33ms,resultMs:round(result.initialMs),resultInitialNodes:result.initialNodes,resultAllNodes:result.nodes,bodyHash:hash};
+    console.log('ACADEMY_PERF '+JSON.stringify(row));return row;
+  } finally {await ctx.close()}
+}
+function median(a){const v=[...a].sort((x,y)=>x-y),m=Math.floor(v.length/2);return v.length%2?v[m]:(v[m-1]+v[m])/2}
+try {
+  for(const s of scenarios)for(let i=0;i<s.runs;i++)for(const k of (i%2?['candidate','baseline']:['baseline','candidate']))measurements.push(await measure(k,s));
+  const summary={};
+  for(const s of scenarios){
+    const b=measurements.filter(r=>r.scenario===s.name&&r.kind==='baseline'),c=measurements.filter(r=>r.scenario===s.name&&r.kind==='candidate');
+    const keys=['homeMs','lcpMs','layoutShiftSum','menuMs','examMs','menuPlusExamMs','menuRequests','totalPackRequests','scrollFps','scrollOver33ms','resultMs','resultInitialNodes','resultAllNodes'];
+    summary[s.name]=Object.fromEntries(keys.map(k=>[k,{baseline:round(median(b.map(r=>r[k]))),candidate:round(median(c.map(r=>r[k])))}]));
+  }
+  fs.mkdirSync(path.join(candidate,'performance-report'),{recursive:true});
+  fs.writeFileSync(path.join(candidate,'performance-report','comparison.json'),JSON.stringify({summary,measurements},null,2));
+  console.log('ACADEMY_PERF_SUMMARY '+JSON.stringify(summary));
+  for(const [name,stats] of Object.entries(summary)){
+    assert.equal(stats.menuRequests.candidate,0,name+' menu must not fetch question packs');
+    assert.equal(stats.totalPackRequests.candidate,5,name+' preserve five validated pack requests');
+    assert(stats.resultInitialNodes.candidate<stats.resultInitialNodes.baseline,name+' deferred result DOM');
+    assert.equal(stats.resultAllNodes.candidate,stats.resultAllNodes.baseline,name+' full result DOM parity');
+    const rows=measurements.filter(r=>r.scenario===name);
+    assert.equal(new Set(rows.map(r=>r.bodyHash)).size,1,name+' full answer markup parity');
+    assert(stats.homeMs.candidate<=stats.homeMs.baseline*1.35+350,name+' home regression');
+    assert(stats.menuPlusExamMs.candidate<=stats.menuPlusExamMs.baseline*1.3+500,name+' combined menu and exam regression');
+    if(name==='mobile')assert(stats.menuMs.candidate<stats.menuMs.baseline,name+' cold menu improvement');
+  }
+  console.log('PASS: controlled foreground performance comparison; not field metrics or Lighthouse');
+} finally {await browser.close();await Promise.all(Object.values(sources).map(s=>s.close()))}
