@@ -17417,8 +17417,8 @@
           "text": "The attribute's property stack",
           "textKo": "어트리뷰트의 property stack",
           "correct": true,
-          "explanationKo": "[정답] property stack은 그 어트리뷰트에 오피니언을 가진 레이어를 강한 순서로 보여 주어, 어느 레이어의 파랑이 이겼는지 찾을 수 있습니다.",
-          "explanationEn": "A property stack lists contributing property specs in strength order. Inspect the resolved value and query time as well; the top spec is not necessarily its source."
+          "explanationKo": "[정답] 기여 스펙을 프로퍼티 스택에서 확인하고 해당 시간의 실제 값과 값 해소 정보를 함께 조회하세요. 가장 위 스펙에 메타데이터만 있을 수도 있습니다.",
+          "explanationEn": "Inspect the property stack for contributing specs, then query the actual value and resolve information at the relevant time. A top spec might contain only metadata."
         },
         {
           "id": "B",
@@ -17446,7 +17446,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. property stack이 그 어트리뷰트의 오피니언을 강한 레이어부터 보여 줍니다.\n\n왜 그런가요?\n보이지 않는 오피니언을 진단할 때는 해당 어트리뷰트의 property stack을 보고, 내 레이어보다 강한 곳에 다른 값이 있는지 확인합니다.\n\n기억 팁: 누가 이겼나 = property stack.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 7단계 '값의 출처를 확인하는 도구'",
+      "explanationKo": "정답: A. 기여 스펙을 프로퍼티 스택에서 확인하고 해당 시간의 실제 값과 값 해소 정보를 함께 조회하세요. 가장 위 스펙에 메타데이터만 있을 수도 있습니다.",
       "sourceIds": [
         "R01",
         "R21"
@@ -17463,7 +17463,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "A property stack lists contributing property specs in strength order. Inspect the resolved value and query time as well; the top spec is not necessarily its source."
+      "explanationEn": "Inspect the property stack for contributing specs, then query the actual value and resolve information at the relevant time. A top spec might contain only metadata."
     },
     {
       "id": "QM-06-003",
@@ -17612,16 +17612,16 @@
           "text": "tool → /Cell/Arm_01/Tool; fixture may point to nothing",
           "textKo": "tool은 /Cell/Arm_01/Tool, fixture는 끊길 수 있음",
           "correct": true,
-          "explanationKo": "[정답] 레퍼런스된 서브트리 안의 타깃만 새 위치로 바뀝니다. 서브트리 밖의 /Fixtures/Table은 새 장면에 없을 수 있습니다.",
-          "explanationEn": "The internal tool target maps into the referenced subtree. An external target may be unmappable or dangling; do not rely on it resolving."
+          "explanationKo": "[정답] 내부 tool 타깃은 새 참조 경로로 매핑됩니다. 외부 fixture 타깃은 네임스페이스 매핑 실패로 제외될 수 있으며 원래 경로가 반드시 유지되는 것은 아닙니다.",
+          "explanationEn": "The internal target maps into the referenced subtree. An external target can fail namespace mapping and be omitted, rather than necessarily retaining its original path."
         },
         {
           "id": "B",
           "text": "Both targets are remapped under /Cell/Arm_01, so nothing can break",
           "textKo": "두 타깃 모두 /Cell/Arm_01 아래로 바뀌므로 깨질 일이 없다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 모든 경로가 따라온다] 리맵은 가져온 서브트리 안을 가리키는 타깃에만 적용됩니다. 바깥 경로는 그대로입니다.",
-          "explanationEn": "Targets outside the referenced subtree are not automatically brought along."
+          "explanationKo": "[오답] 레퍼런스에서 매핑할 수 있는 타깃만 유지됩니다. 외부 타깃은 자동으로 따라오지 않습니다.",
+          "explanationEn": "Only paths that can map through the reference are preserved; an external target is not automatically brought along."
         },
         {
           "id": "C",
@@ -17641,7 +17641,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 서브트리 안의 타깃은 리맵되고, 바깥 타깃은 그대로라 새 장면에서 끊길 수 있습니다.\n\n왜 그런가요?\n릴레이션십 타깃은 레퍼런스되면 새 위치에 맞게 자동 변환(remap)됩니다. 하지만 레퍼런스된 서브트리 '밖'을 가리키던 타깃은 새 장면에 존재하지 않을 수 있습니다. 에셋 안의 재질·부품처럼 함께 옮겨질 대상만 가리키는 것이 안전합니다.\n\n기억 팁: 안쪽은 따라오고, 바깥은 끊길 수 있다.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 · 복습 키워드: 왜 문자열 대신 릴레이션십을 쓸까",
+      "explanationKo": "정답: A. 내부 tool 타깃은 새 참조 경로로 매핑됩니다. 외부 fixture 타깃은 네임스페이스 매핑 실패로 제외될 수 있으며 원래 경로가 반드시 유지되는 것은 아닙니다.",
       "sourceIds": [
         "R03",
         "R28"
@@ -17658,7 +17658,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "The internal tool target maps into the referenced subtree. An external target may be unmappable or dangling; do not rely on it resolving."
+      "explanationEn": "The internal target maps into the referenced subtree. An external target can fail namespace mapping and be omitted, rather than necessarily retaining its original path."
     },
     {
       "id": "QM-06-006",
@@ -18215,20 +18215,20 @@
           "text": "Renderers hide it, but scene queries still find the station",
           "textKo": "렌더러에서만 숨고, 장면 조회에는 계속 나온다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 보이기 설정과 혼동] 그것은 visibility 설명입니다. active = false는 순회와 조회에서도 빠집니다.",
-          "explanationEn": "It is not merely rendering visibility; the inactive prim itself may still be queried explicitly."
+          "explanationKo": "[오답] 비활성화는 단순 렌더링 숨김이 아닙니다. 프림 자체는 조회할 수 있으나 자식은 합성되지 않습니다.",
+          "explanationEn": "Deactivation is not merely a rendering visibility change: descendants are not composed, while the inactive prim itself can still be queried."
         },
         {
           "id": "D",
-          "text": "It and its children leave the stage; active = true restores them",
-          "textKo": "자식과 함께 빠지고, active = true로 되돌릴 수 있다",
+          "text": "It remains queryable but is skipped by default traversal; descendants are not composed. A stronger active = true restores the subtree.",
+          "textKo": "프림 자체는 조회 가능하지만 기본 순회에서 제외되고 자식은 합성되지 않는다. 더 강한 active = true가 서브트리를 복원한다.",
           "correct": true,
-          "explanationKo": "[정답] 비활성화는 자식까지 스테이지에서 빼지만 적어 둔 오피니언은 남아 있어 다시 true로 바꾸면 돌아옵니다.",
-          "explanationEn": "Deactivation excludes the subtree from normal active traversal and removes composed descendants; a stronger active=true opinion can restore them. The inactive prim itself can still exist on the stage."
+          "explanationKo": "[정답] 비활성 프림 자체는 직접 조회할 수 있지만 기본 순회에서는 제외되고 자식은 합성되지 않습니다. 정의가 남아 있다면 더 강한 active=true로 다시 합성할 수 있습니다.",
+          "explanationEn": "An inactive prim itself remains queryable, while default traversal skips it and its descendants are not composed. Reactivation restores the subtree if its definitions remain available."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. active = false는 자식까지 빼지만 되돌릴 수 있습니다.\n\n왜 그런가요?\nactive는 프림 메타데이터입니다. false로 지정한 프림은 그 아래 자식까지 스테이지에서 빠지지만, 적어 둔 오피니언은 지워지지 않아 다시 true로 바꾸면 돌아옵니다. 메타데이터가 단순 주석이 아니라 해석에 영향을 준다는 예입니다.\n\n기억 팁: 비활성 = 잠시 빼 두기, 삭제 아님.\n\n다시 볼 곳: 레슨 「메타데이터」 · 복습 키워드: 프림과 프로퍼티 메타데이터",
+      "explanationKo": "정답: D. 비활성 프림 자체는 직접 조회할 수 있지만 기본 순회에서는 제외되고 자식은 합성되지 않습니다. 정의가 남아 있다면 더 강한 active=true로 다시 합성할 수 있습니다.",
       "sourceIds": [
         "R07",
         "R06"
@@ -18245,7 +18245,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Deactivation excludes the subtree from normal active traversal and removes composed descendants; a stronger active=true opinion can restore them. The inactive prim itself can still exist on the stage."
+      "explanationEn": "An inactive prim itself remains queryable, while default traversal skips it and its descendants are not composed. Reactivation restores the subtree if its definitions remain available."
     },
     {
       "id": "QM-06-015",
@@ -18991,11 +18991,11 @@
         },
         {
           "id": "C",
-          "text": "Exactly one per variant set",
-          "textKo": "배리언트 세트마다 정확히 하나",
+          "text": "At most one named variant per variant set",
+          "textKo": "배리언트 세트마다 최대 하나의 이름 있는 대안",
           "correct": true,
-          "explanationKo": "[정답] 세트마다 한 번에 하나만 선택됩니다. 다른 세트(색상 등)가 있다면 그 세트에서도 하나씩 고릅니다.",
-          "explanationEn": "At most one named variant is selected for a given set on a prim; an empty or missing selection is also possible."
+          "explanationKo": "[정답] 세트마다 유효한 이름 있는 선택은 최대 하나입니다. 작성 선택과 폴백 선택이 모두 없으면 어떤 대안도 합성되지 않습니다.",
+          "explanationEn": "A set can have at most one effective named selection. If no authored or fallback selection applies, no alternative is composed."
         },
         {
           "id": "D",
@@ -19007,7 +19007,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 배리언트 세트마다 한 번에 하나만 선택됩니다.\n\n왜 그런가요?\n한 프림에 여러 배리언트 세트(그리퍼, 색상, LOD)를 둘 수 있고, 세트마다 한 번에 하나만 선택됩니다. 선택이 없으면 그 세트의 어떤 배리언트도 적용되지 않습니다.\n\n기억 팁: 세트 하나 = 선택 하나.\n\n다시 볼 곳: 레슨 「배리언트 세트」 · 복습 키워드: 배리언트 세트와 배리언트",
+      "explanationKo": "정답: C. 세트마다 유효한 이름 있는 선택은 최대 하나입니다. 작성 선택과 폴백 선택이 모두 없으면 어떤 대안도 합성되지 않습니다.",
       "sourceIds": [
         "R11",
         "R29"
@@ -19024,7 +19024,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "At most one named variant is selected for a given set on a prim; an empty or missing selection is also possible."
+      "explanationEn": "A set can have at most one effective named selection. If no authored or fallback selection applies, no alternative is composed."
     },
     {
       "id": "QM-06-027",
@@ -19187,11 +19187,11 @@
         },
         {
           "id": "C",
-          "text": "light_fix.usda is not composed into the stage at all",
-          "textKo": "light_fix.usda가 스테이지에 합성되지 않았다",
+          "text": "The layer is not contributing a spec to this property; check participation, path and edit target.",
+          "textKo": "그 레이어가 이 프로퍼티에 스펙을 기여하지 않고 있다. 레이어 참여, 경로와 편집 대상을 확인한다.",
           "correct": true,
-          "explanationKo": "[정답] 스택에 그 레이어 항목이 전혀 없다면 레이어가 스테이지에 참여하지 않는 것입니다. 서브레이어 목록, 경로 오타, 해석 실패를 확인합니다.",
-          "explanationEn": "Check whether the layer actually contributes to that property and path. A missing layer is plausible; wrong paths, inactive branches or edit targets can also explain absence."
+          "explanationKo": "[정답] 스펙이 없다는 사실은 해당 기여가 없다는 단서이지 레이어 전체가 빠졌다는 증거가 아닙니다. 레이어 참여, 경로, 편집 대상, 페이로드와 배리언트를 확인하세요.",
+          "explanationEn": "A missing property spec is evidence that the expected contribution is absent, not proof that the entire layer is missing. Check layer participation, path, edit target, payloads and variants."
         },
         {
           "id": "D",
@@ -19203,7 +19203,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 스택에 그 레이어가 아예 없으면 레이어가 스테이지에 참여하지 않는 것입니다.\n\n왜 그런가요?\n진단은 대상 확인 → 레이어 참여 → 로드 → 배리언트 → 더 강한 오피니언 순서로 합니다. 레이어 참여 단계에서는 그 레이어가 실제로 스테이지에 포함되어 있는지(서브레이어 목록, 레퍼런스 경로 오타, 에셋 경로 해석 실패) 확인합니다. 가려진 경우라면 스택에 나타납니다.\n\n기억 팁: 스택에 없다 = 참여 안 함, 아래에 있다 = 가려짐.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 · 복습 키워드: 대상과 레이어 참여 확인",
+      "explanationKo": "정답: C. 스펙이 없다는 사실은 해당 기여가 없다는 단서이지 레이어 전체가 빠졌다는 증거가 아닙니다. 레이어 참여, 경로, 편집 대상, 페이로드와 배리언트를 확인하세요.",
       "sourceIds": [
         "R13",
         "R11"
@@ -19220,7 +19220,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Check whether the layer actually contributes to that property and path. A missing layer is plausible; wrong paths, inactive branches or edit targets can also explain absence."
+      "explanationEn": "A missing property spec is evidence that the expected contribution is absent, not proof that the entire layer is missing. Check layer participation, path, edit target, payloads and variants."
     },
     {
       "id": "QM-06-030",
@@ -19684,8 +19684,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "cell.usda references ./arm.usda, which has an asset path to ./tex/arm.png. The PNG file does not exist. A dependency scan of cell.usda counts linked layers, other assets and unresolved paths. What does it report?",
-      "stemKo": "cell.usda는 ./arm.usda를 레퍼런스하고, arm.usda에는 ./tex/arm.png를 가리키는 에셋 경로가 있습니다. PNG 파일은 없습니다. cell.usda의 의존성 검사가 연결된 레이어, 그 밖의 에셋, 해석되지 않은 경로 수를 셉니다. 결과는 무엇입니까?",
+      "stem": "cell.usda references ./arm.usda, which has an asset path to ./tex/arm.png. The PNG is missing. A dependency inventory counts the root plus referenced layers, resolved non-layer assets and unresolved paths separately. What does it report?",
+      "stemKo": "cell.usda가 ./arm.usda를 참조하고 arm.usda에 ./tex/arm.png 경로가 있으나 PNG가 없습니다. 루트 포함 레이어, 해소된 비레이어 에셋, 미해소 경로를 별도로 집계하면 결과는 무엇인가요?",
       "options": [
         {
           "id": "A",
@@ -19716,12 +19716,12 @@
           "text": "2 layers, 0 assets, 1 unresolved",
           "textKo": "레이어 2, 에셋 0, 미해석 1",
           "correct": true,
-          "explanationKo": "[정답] 레이어는 cell.usda와 arm.usda 2개, 텍스처는 파일이 없어 에셋 0개와 미해석 1개로 보고됩니다.",
-          "explanationEn": "If the root is included and assets count only resolved paths, cell and arm are two layers, no resolved image exists, and one path is unresolved. State that convention explicitly."
+          "explanationKo": "[정답] 명시된 루트 포함 집계 기준에서는 레이어 2개, 해소된 비레이어 에셋 0개, 미해소 텍스처 1개입니다. API와 집계 규칙에 따라 다른 숫자가 나올 수 있습니다.",
+          "explanationEn": "With the explicitly defined root-inclusive convention, there are two layers, zero resolved non-layer assets and one unresolved texture path. Other APIs or conventions may report different counts."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 레이어 2개(cell, arm), 없는 PNG는 미해석 1개로 보고됩니다.\n\n왜 그런가요?\n의존성 검사는 연결된 레이어, 텍스처 같은 에셋, 찾지 못한 경로를 나눠 보여 줍니다. 손으로 쓴 목록보다 빠짐이 적고, 미해석 경로를 납품 전에 잡을 수 있습니다.\n\n기억 팁: 있으면 에셋, 없으면 미해석.\n\n다시 볼 곳: 레슨 「버전 관리와 재현성」 · 복습 키워드: 의존성 목록을 자동으로 모으기",
+      "explanationKo": "정답: D. 명시된 루트 포함 집계 기준에서는 레이어 2개, 해소된 비레이어 에셋 0개, 미해소 텍스처 1개입니다. API와 집계 규칙에 따라 다른 숫자가 나올 수 있습니다.",
       "sourceIds": [
         "R15",
         "R14"
@@ -19739,7 +19739,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "If the root is included and assets count only resolved paths, cell and arm are two layers, no resolved image exists, and one path is unresolved. State that convention explicitly."
+      "explanationEn": "With the explicitly defined root-inclusive convention, there are two layers, zero resolved non-layer assets and one unresolved texture path. Other APIs or conventions may report different counts."
     },
     {
       "id": "QM-06-038",
@@ -20205,8 +20205,8 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "Which part of Hydra tracks what has changed and manages the list of things to draw?",
-      "stemKo": "Hydra에서 무엇이 바뀌었는지 추적하고 그릴 대상 목록을 관리하는 부분은 무엇입니까?",
+      "stem": "In classic Hydra (1.0), which part tracks what has changed and manages the list of things to draw?",
+      "stemKo": "클래식 Hydra(1.0)에서 변경 사항을 추적하고 그릴 대상 목록을 관리하는 부분은 무엇인가요?",
       "options": [
         {
           "id": "A",
@@ -20237,12 +20237,12 @@
           "text": "The render index",
           "textKo": "렌더 인덱스",
           "correct": true,
-          "explanationKo": "[정답] 렌더 인덱스는 무엇이 바뀌었는지 추적하고 그릴 대상을 관리하는 목록입니다. 비유하면 인쇄 대기열입니다.",
-          "explanationEn": "In the classic Hydra architecture, the render index manages renderable objects and associated change tracking. Hydra 2 scene-index architecture uses different interfaces."
+          "explanationKo": "[정답] 클래식 Hydra에서 렌더 인덱스가 그릴 대상과 변경 추적을 관리합니다. Hydra 2는 씬 인덱스 및 새로운 렌더러 인터페이스를 사용합니다.",
+          "explanationEn": "The render index manages renderable scene objects and change tracking in classic Hydra. Hydra 2 uses scene indexes and newer renderer interfaces."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 변경 추적과 그릴 대상 관리는 렌더 인덱스가 합니다.\n\n왜 그런가요?\nHydra는 씬 델리게이트(데이터 공급) → 렌더 인덱스(변경 관리) → 렌더 델리게이트(실제 그리기)의 세 부분으로 나뉩니다. USD 스테이지는 UsdImaging이 씬 델리게이트 역할을 합니다.\n\n기억 팁: 씬 → 인덱스 → 렌더.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'",
+      "explanationKo": "정답: D. 클래식 Hydra에서 렌더 인덱스가 그릴 대상과 변경 추적을 관리합니다. Hydra 2는 씬 인덱스 및 새로운 렌더러 인터페이스를 사용합니다.",
       "sourceIds": [
         "R18"
       ],
@@ -20258,7 +20258,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "In the classic Hydra architecture, the render index manages renderable objects and associated change tracking. Hydra 2 scene-index architecture uses different interfaces."
+      "explanationEn": "The render index manages renderable scene objects and change tracking in classic Hydra. Hydra 2 uses scene indexes and newer renderer interfaces."
     },
     {
       "id": "QM-06-046",
@@ -21466,15 +21466,15 @@
         },
         {
           "id": "D",
-          "text": "One typed schema; several API schemas",
-          "textKo": "타입 스키마 하나, API 스키마 여러 개",
+          "text": "At most one composed type name; multiple API schemas may apply",
+          "textKo": "합성 타입 이름은 최대 하나이며 API 스키마는 여러 개 적용 가능",
           "correct": true,
-          "explanationKo": "[정답] 프림은 하나의 타입만 가지며, API 스키마는 타입을 바꾸지 않고 여러 개 적용할 수 있습니다.",
-          "explanationEn": "A prim has one composed type name and may have multiple applied API schemas; untyped prims also exist."
+          "explanationKo": "[정답] 프림에 타입이 없을 수도 있습니다. 합성 타입 이름은 최대 하나이고 여러 적용 API 스키마를 함께 사용할 수 있습니다.",
+          "explanationEn": "A prim can be untyped; it has at most one composed type name and may have multiple applied API schemas."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 타입은 하나, API 스키마는 여러 개입니다.\n\n왜 그런가요?\n타입 스키마는 프림이 '무엇인지'를 정하므로 프림마다 하나뿐입니다. API 스키마는 타입을 바꾸지 않고 기능을 덧붙이며 여러 개를 함께 적용할 수 있습니다. 메시이면서 리지드 바디이자 충돌체가 될 수 있는 이유입니다.\n\n기억 팁: 직업 하나, 자격증 여러 개.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 · 복습 키워드: 타입 스키마(Typed / IsA): 프림이 무엇인지",
+      "explanationKo": "정답: D. 프림에 타입이 없을 수도 있습니다. 합성 타입 이름은 최대 하나이고 여러 적용 API 스키마를 함께 사용할 수 있습니다.",
       "sourceIds": [
         "R05",
         "R32"
@@ -21491,7 +21491,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "A prim has one composed type name and may have multiple applied API schemas; untyped prims also exist."
+      "explanationEn": "A prim can be untyped; it has at most one composed type name and may have multiple applied API schemas."
     },
     {
       "id": "QM-07-010",
@@ -23519,8 +23519,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A new stage is created and no stage metadata for units or up axis is authored. Which meters-per-unit and up-axis values do tools read as the fallback?",
-      "stemKo": "새 스테이지를 만들고 단위와 위쪽 축 메타데이터를 적지 않았습니다. 도구가 폴백으로 읽는 metersPerUnit과 upAxis 값은 무엇입니까?",
+      "stem": "A new stage has no authored units or up-axis metadata, and the standard site fallback is not customized. Which values do UsdGeom tools read?",
+      "stemKo": "새 스테이지에 단위·upAxis 메타데이터가 없고 사이트 기본 폴백을 변경하지 않았습니다. UsdGeom 도구가 읽는 값은 무엇인가요?",
       "options": [
         {
           "id": "A",
@@ -23551,12 +23551,12 @@
           "text": "0.01 and Y",
           "textKo": "0.01과 Y",
           "correct": true,
-          "explanationKo": "[정답] 적지 않으면 metersPerUnit은 0.01(센티미터), upAxis는 Y로 읽힙니다. 그래서 단위·축은 명시하는 것이 안전합니다.",
-          "explanationEn": "The standard defaults are 0.01 meters per unit and Y-up; the up-axis fallback can be configured by a site."
+          "explanationKo": "[정답] metersPerUnit 폴백은 0.01이며 기본 upAxis 폴백은 Y입니다. 사이트 설정으로 upAxis 폴백을 바꿀 수 있습니다.",
+          "explanationEn": "The metersPerUnit fallback is 0.01 and the standard up-axis fallback is Y; a site can configure the up-axis fallback."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 폴백은 metersPerUnit 0.01(센티미터), upAxis Y입니다.\n\n왜 그런가요?\n단위와 축을 적지 않으면 도구는 폴백(센티미터, Y-up)을 가정합니다. 미터·Z-up을 쓰는 로봇 데이터를 교환할 때 크기 100배 차이나 축 뒤집힘이 생기는 흔한 원인입니다. 또 metersPerUnit은 레퍼런스한 에셋을 자동으로 다시 스케일하지 않습니다.\n\n기억 팁: 적지 않으면 센티미터·Y-up.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 · 복습 키워드: 계약 항목 1: 단위·축과 공개 구조",
+      "explanationKo": "정답: D. metersPerUnit 폴백은 0.01이며 기본 upAxis 폴백은 Y입니다. 사이트 설정으로 upAxis 폴백을 바꿀 수 있습니다.",
       "sourceIds": [
         "R15",
         "R17"
@@ -23574,7 +23574,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "The standard defaults are 0.01 meters per unit and Y-up; the up-axis fallback can be configured by a site."
+      "explanationEn": "The metersPerUnit fallback is 0.01 and the standard up-axis fallback is Y; a site can configure the up-axis fallback."
     },
     {
       "id": "QM-07-042",
@@ -23650,16 +23650,16 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "You are explaining OpenUSD's value to a business manager. Which outcome is best matched to that stakeholder?",
-      "stemKo": "경영 관리자에게 OpenUSD의 가치를 설명하고 있습니다. 이 이해관계자에게 가장 잘 맞는 결과는 무엇입니까?",
+      "stem": "A business manager is concerned specifically about long-term dependence on a single software vendor. Which OpenUSD adoption outcome addresses that concern most directly?",
+      "stemKo": "경영자가 특정 소프트웨어 업체에 대한 장기 의존을 우려합니다. 이 우려를 가장 직접적으로 해결하는 OpenUSD 도입 성과는 무엇인가요?",
       "options": [
         {
           "id": "A",
           "text": "Less lock-in to one vendor through standard-based data",
           "textKo": "표준 기반 데이터로 특정 벤더 종속이 줄어든다",
           "correct": true,
-          "explanationKo": "[정답] 표준 기반 데이터가 특정 벤더 종속을 줄인다는 결과는 관리자가 관심을 갖는 결과입니다.",
-          "explanationEn": "Reduced vendor dependence is a business-level strategic outcome, although it is not guaranteed by using USD alone."
+          "explanationKo": "[정답] 필요 기능을 지원할 때 표준 기반 교환은 업체 종속을 줄일 수 있습니다. 다른 성과도 경영 가치가 있지만 제시된 의존 우려와 가장 직접적인 것은 A입니다.",
+          "explanationEn": "Standard-based exchange can reduce vendor dependence if required features are supported. The other outcomes may also have business value, but address different immediate goals."
         },
         {
           "id": "B",
@@ -23687,7 +23687,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 관리자에게는 표준 기반 데이터로 인한 벤더 종속 감소로 설명합니다.\n\n왜 그런가요?\nOpenUSD의 가치는 기능 목록이 아니라 누구에게 어떤 관찰 가능한 결과가 생기는가로 설명합니다. 엔지니어는 덮어쓰기 충돌 감소, 시뮬레이션 담당은 메모리 절감과 일괄 업데이트, 파이프라인 담당은 변환 단계 감소, 관리자는 특정 벤더 종속 감소에 관심이 있습니다.\n\n기억 팁: 듣는 사람마다 결과가 다르다.\n\n다시 볼 곳: 레슨 「이해관계자 가치」 · 복습 키워드: 기능이 아니라 결과로",
+      "explanationKo": "정답: A. 필요 기능을 지원할 때 표준 기반 교환은 업체 종속을 줄일 수 있습니다. 다른 성과도 경영 가치가 있지만 제시된 의존 우려와 가장 직접적인 것은 A입니다.",
       "sourceIds": [
         "R21",
         "R14"
@@ -23704,7 +23704,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Reduced vendor dependence is a business-level strategic outcome, although it is not guaranteed by using USD alone."
+      "explanationEn": "Standard-based exchange can reduce vendor dependence if required features are supported. The other outcomes may also have business value, but address different immediate goals."
     },
     {
       "id": "QM-07-044",
@@ -23780,8 +23780,8 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "In Hydra, which component hands USD stage data to Hydra?",
-      "stemKo": "Hydra에서 USD 스테이지 데이터를 Hydra에 넘겨주는 구성 요소는 무엇입니까?",
+      "stem": "In the classic Hydra scene-delegate architecture, which component adapts USD stage data for Hydra?",
+      "stemKo": "클래식 Hydra 씬 델리게이트 구조에서 USD 스테이지 데이터를 Hydra에 맞게 전달하는 구성 요소는 무엇인가요?",
       "options": [
         {
           "id": "A",
@@ -23804,8 +23804,8 @@
           "text": "UsdImaging, acting as the scene delegate",
           "textKo": "씬 델리게이트 역할을 하는 UsdImaging",
           "correct": true,
-          "explanationKo": "[정답] 씬 델리게이트는 장면 정보를 Hydra가 이해하는 형태로 넘겨주며, USD 스테이지는 UsdImaging이 이 역할을 합니다.",
-          "explanationEn": "In classic Hydra, UsdImaging adapts USD scene data via scene-delegate interfaces; modern Hydra also uses scene indexes."
+          "explanationKo": "[정답] 클래식 Hydra의 USD 장면 어댑터는 UsdImaging입니다. 최신 Hydra는 씬 인덱스 인터페이스도 사용합니다.",
+          "explanationEn": "UsdImaging provides USD scene adaptation in classic Hydra; modern Hydra also uses scene-index interfaces."
         },
         {
           "id": "D",
@@ -23817,7 +23817,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. USD 스테이지의 씬 델리게이트는 UsdImaging입니다.\n\n왜 그런가요?\nHydra는 씬 델리게이트, 렌더 인덱스, 렌더 델리게이트로 이루어집니다. 씬 델리게이트는 장면 정보를 Hydra가 이해하는 형태로 넘겨주고, USD 스테이지는 UsdImaging이 이 역할을 합니다. 렌더 인덱스는 변경 사항과 그릴 대상을 관리하고, 렌더 델리게이트가 실제 이미지를 만듭니다.\n\n기억 팁: USD → UsdImaging(씬 델리게이트) → 렌더 인덱스 → 렌더 델리게이트.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'",
+      "explanationKo": "정답: C. 클래식 Hydra의 USD 장면 어댑터는 UsdImaging입니다. 최신 Hydra는 씬 인덱스 인터페이스도 사용합니다.",
       "sourceIds": [
         "R18"
       ],
@@ -23833,7 +23833,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "In classic Hydra, UsdImaging adapts USD scene data via scene-delegate interfaces; modern Hydra also uses scene indexes."
+      "explanationEn": "UsdImaging provides USD scene adaptation in classic Hydra; modern Hydra also uses scene-index interfaces."
     },
     {
       "id": "QM-07-046",
@@ -23844,8 +23844,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "Besides Storm, which render delegates ship with OpenUSD as implementation examples?",
-      "stemKo": "Storm 외에 OpenUSD에 구현 예제로 들어 있는 렌더 델리게이트는 무엇입니까?",
+      "stem": "Besides Storm, which pair is known as example render delegate implementations in the OpenUSD source tree, subject to version and build options?",
+      "stemKo": "Storm 외에 OpenUSD 소스에서 구현 예제로 알려진 렌더 델리게이트 조합은 무엇인가요? 제공 여부는 버전 및 빌드 옵션에 따릅니다.",
       "options": [
         {
           "id": "A",
@@ -23860,8 +23860,8 @@
           "text": "HdEmbree and HdTiny",
           "textKo": "HdEmbree와 HdTiny",
           "correct": true,
-          "explanationKo": "[정답] OpenUSD에는 실시간 렌더 델리게이트 Storm(HdStorm) 외에 구현 예제인 HdEmbree, HdTiny가 들어 있습니다.",
-          "explanationEn": "HdEmbree and HdTiny are example render delegate implementations in the OpenUSD source distribution; availability depends on build options and version."
+          "explanationKo": "[정답] HdEmbree와 HdTiny는 구현 예제이며 모든 빌드에 설치된 플러그인이라고 보장할 수 없습니다.",
+          "explanationEn": "HdEmbree and HdTiny are example implementations, not guaranteed installed plugins in every build."
         },
         {
           "id": "C",
@@ -23881,7 +23881,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. OpenUSD에는 Storm 외에 예제 렌더 델리게이트 HdEmbree, HdTiny가 들어 있습니다.\n\n왜 그런가요?\nOpenUSD에는 실시간 렌더 델리게이트인 Storm(HdStorm)이 포함되어 있고 usdview가 이를 사용합니다. 구현 예제로 HdEmbree, HdTiny도 들어 있습니다. 여러 상용·오픈소스 렌더러도 자체 Hydra 렌더 델리게이트를 제공하므로 델리게이트만 바꿔 같은 장면을 다른 렌더러로 볼 수 있습니다.\n\n기억 팁: 기본 = Storm, 예제 = Embree·Tiny.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계 'OpenUSD에 들어 있는 렌더 델리게이트'",
+      "explanationKo": "정답: B. HdEmbree와 HdTiny는 구현 예제이며 모든 빌드에 설치된 플러그인이라고 보장할 수 없습니다.",
       "sourceIds": [
         "R18"
       ],
@@ -23897,7 +23897,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "HdEmbree and HdTiny are example render delegate implementations in the OpenUSD source distribution; availability depends on build options and version."
+      "explanationEn": "HdEmbree and HdTiny are example implementations, not guaranteed installed plugins in every build."
     },
     {
       "id": "QM-07-047",
@@ -24770,8 +24770,8 @@
           "text": "The first is remapped under /World/Robot_01; the second may break",
           "textKo": "첫째는 /World/Robot_01 아래로, 둘째는 깨질 수 있다",
           "correct": true,
-          "explanationKo": "[정답] 레퍼런스된 서브트리 안을 가리키던 타깃은 새 위치로 자동 변환됩니다. 서브트리 밖을 가리키던 타깃은 새 위치에서 존재하지 않을 수 있습니다.",
-          "explanationEn": "The target inside the referenced subtree maps to the new location; the external target may be unmappable or unresolved."
+          "explanationKo": "[정답] 내부 재질 타깃은 참조 위치로 매핑됩니다. 외부 타깃은 경로 매핑이나 해소가 실패할 수 있으며 유지된다고 보장할 수 없습니다.",
+          "explanationEn": "The internal material target maps to the reference destination. The external target can fail namespace mapping or resolution; it is not guaranteed to remain available."
         },
         {
           "id": "C",
@@ -24791,7 +24791,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 레퍼런스하면 서브트리 안의 타깃은 새 위치로 remap되고, 밖의 타깃은 깨질 수 있습니다.\n\n왜 그런가요?\n릴레이션십의 타깃 경로는 컴포지션 과정에서 의미가 유지됩니다. /Asset 안의 재질을 가리키는 릴레이션십이 있는 에셋을 /World/Robot_01로 레퍼런스하면 타깃 경로도 /World/Robot_01/... 로 자동 변환(remap)됩니다. 단, 레퍼런스된 서브트리 밖을 가리키던 타깃은 새 위치에서 존재하지 않을 수 있습니다.\n\n기억 팁: 안쪽 타깃은 따라오고, 바깥 타깃은 조심.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 · 복습 키워드: 왜 문자열 대신 릴레이션십을 쓸까",
+      "explanationKo": "정답: B. 내부 재질 타깃은 참조 위치로 매핑됩니다. 외부 타깃은 경로 매핑이나 해소가 실패할 수 있으며 유지된다고 보장할 수 없습니다.",
       "sourceIds": [
         "R03",
         "R28"
@@ -24808,7 +24808,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "The target inside the referenced subtree maps to the new location; the external target may be unmappable or unresolved."
+      "explanationEn": "The internal material target maps to the reference destination. The external target can fail namespace mapping or resolution; it is not guaranteed to remain available."
     },
     {
       "id": "QM-08-006",
@@ -25601,16 +25601,16 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "Within a single layer stack, which layer holds the strongest opinions?",
-      "stemKo": "하나의 레이어 스택 안에서 가장 강한 오피니언을 가진 레이어는 무엇입니까?",
+      "stem": "On a stage with an ordinary session layer and root layer, which listed layer supplies the strongest local opinions?",
+      "stemKo": "일반 세션 레이어와 루트 레이어가 있는 스테이지에서 제시된 레이어 중 가장 강한 로컬 오피니언을 제공하는 것은 무엇인가요?",
       "options": [
         {
           "id": "A",
           "text": "The session layer",
           "textKo": "세션 레이어",
           "correct": true,
-          "explanationKo": "[정답] 레이어 스택의 강도는 세션 레이어, 루트 레이어, subLayers 첫 번째, 두 번째 순입니다.",
-          "explanationEn": "An optional session layer has stronger local opinions than the root layer stack on the stage. Strictly, session and root are separate layer stacks in USD terminology."
+          "explanationKo": "[정답] 세션 레이어가 루트 레이어 스택보다 강한 로컬 오피니언을 제공합니다. 루트와 세션 레이어 스택은 엄밀히 구분되며 같은 목록에서는 앞쪽 서브레이어가 강합니다.",
+          "explanationEn": "The session layer has stronger local opinions than the root layer stack. Strictly, the root and session layer stacks are distinguishable, and earlier sibling sublayers are stronger than later ones."
         },
         {
           "id": "B",
@@ -25638,7 +25638,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 레이어 스택에서는 세션 레이어가 가장 강합니다.\n\n왜 그런가요?\n레이어 스택은 루트 레이어, 그 서브레이어들, 세션 레이어를 순서대로 묶은 목록입니다. 강한 순서는 세션 레이어 → 루트 레이어 → subLayers 첫 번째 → subLayers 두 번째입니다. subLayers 목록에서는 위에 적힌 것이 이깁니다.\n\n기억 팁: 세션 > 루트 > 위쪽 서브레이어.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 2단계 '첫 번째 순서: 레이어 스택 안에서'",
+      "explanationKo": "정답: A. 세션 레이어가 루트 레이어 스택보다 강한 로컬 오피니언을 제공합니다. 루트와 세션 레이어 스택은 엄밀히 구분되며 같은 목록에서는 앞쪽 서브레이어가 강합니다.",
       "sourceIds": [
         "R12",
         "R08"
@@ -25655,7 +25655,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "An optional session layer has stronger local opinions than the root layer stack on the stage. Strictly, session and root are separate layer stacks in USD terminology."
+      "explanationEn": "The session layer has stronger local opinions than the root layer stack. Strictly, the root and session layer stacks are distinguishable, and earlier sibling sublayers are stronger than later ones."
     },
     {
       "id": "QM-08-019",
@@ -28847,16 +28847,16 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A gripper's opening width has time samples {0: 2.0, 10: 4.0} and no default value. A tool reads it at Default time (no time code) and then at time 5. Which pair does it get?",
-      "stemKo": "그리퍼 열림 폭에 타임 샘플 {0: 2.0, 10: 4.0}이 있고 기본값은 없습니다. 도구가 Default 시간(타임코드 없음)과 시간 5에서 읽습니다. 결과는 무엇입니까?",
+      "stem": "A custom double opening-width attribute has samples {0: 2.0, 10: 4.0}, no authored default or schema fallback, and linear interpolation. What do Default and time 5 return?",
+      "stemKo": "사용자 정의 double 그리퍼 폭에 샘플 {0: 2.0, 10: 4.0}이 있고 작성 기본값·스키마 폴백은 없으며 선형 보간을 사용합니다. Default와 시간 5의 값은 무엇인가요?",
       "options": [
         {
           "id": "A",
           "text": "No value, then 3.0",
           "textKo": "값 없음, 그다음 3.0",
           "correct": true,
-          "explanationKo": "[정답] 기본값이 없으니 Default 조회는 값이 없고, 시간 5는 두 샘플 사이를 선형 보간해 3.0입니다.",
-          "explanationEn": "For an attribute without a default or fallback, Default time has no value. At time 5, assuming linear interpolation of these numeric samples, the value is 3."
+          "explanationKo": "[정답] 작성 기본값과 폴백이 없으므로 Default는 값이 없고, 시간 5는 선형 보간으로 3.0입니다.",
+          "explanationEn": "Default returns no value without an authored default or fallback; numeric time 5 linearly interpolates to 3.0."
         },
         {
           "id": "B",
@@ -28884,7 +28884,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. Default 조회는 기본값만 보므로 값 없음, 시간 5는 3.0입니다.\n\n왜 그런가요?\n기본값과 타임 샘플은 따로 저장됩니다. 애니메이션만 적고 Default로 확인하면 '값이 없다'고 나오는 흔한 실수의 원인입니다.\n\n기억 팁: Default = 기본값만 본다.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 · 복습 키워드: 기본값 ≠ 0프레임 값",
+      "explanationKo": "정답: A. 작성 기본값과 폴백이 없으므로 Default는 값이 없고, 시간 5는 선형 보간으로 3.0입니다.",
       "sourceIds": [
         "R06",
         "R13"
@@ -28901,7 +28901,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "For an attribute without a default or fallback, Default time has no value. At time 5, assuming linear interpolation of these numeric samples, the value is 3."
+      "explanationEn": "Default returns no value without an authored default or fallback; numeric time 5 linearly interpolates to 3.0."
     },
     {
       "id": "QM-09-014",
@@ -30274,8 +30274,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "Meshes in a robot asset bind materials through relationships targeting /Robot/Looks/Steel. The asset team moves the Looks scope to /Robot/Materials. What breaks?",
-      "stemKo": "로봇 에셋의 메시들이 /Robot/Looks/Steel을 가리키는 릴레이션십으로 재질을 바인딩합니다. 에셋팀이 Looks 스코프를 /Robot/Materials로 옮깁니다. 무엇이 깨집니까?",
+      "stem": "Meshes bind materials to /Robot/Looks/Steel. The asset team moves Looks to /Robot/Materials without migrating the existing relationship targets. What breaks?",
+      "stemKo": "메시 재질이 /Robot/Looks/Steel을 가리킵니다. 기존 릴레이션십 타깃을 갱신하지 않고 Looks를 /Robot/Materials로 옮겼습니다. 무엇이 깨지나요?",
       "options": [
         {
           "id": "A",
@@ -30306,12 +30306,12 @@
           "text": "Relationship targets that still point to /Robot/Looks/Steel",
           "textKo": "/Robot/Looks/Steel을 가리키는 릴레이션십 타깃",
           "correct": true,
-          "explanationKo": "[정답] 프림 경로를 바꾸면 경로 기반 오버라이드와 릴레이션십 타깃이 깨집니다. 재질 바인딩이 갈 곳을 잃습니다.",
-          "explanationEn": "Any relationship still targeting the former path can become unresolved; migrate the binding targets and validate downstream consumers."
+          "explanationKo": "[정답] 갱신하지 않은 릴레이션십 타깃은 해소되지 않을 수 있습니다. 네임스페이스 편집 도구로 일부 경로를 갱신할 수 있지만 이 문제에서는 갱신하지 않았습니다.",
+          "explanationEn": "Stale relationship targets may become unresolved. Namespace-edit tools may update certain targets, but this scenario explicitly leaves them unchanged."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 프림 경로를 바꾸면 경로 기반 오버라이드와 릴레이션십 타깃이 깨집니다.\n\n왜 그런가요?\n에셋의 프림 경로는 다른 팀이 의존하는 인터페이스입니다. 파일 이름을 바꾸면 레퍼런스/서브레이어의 에셋 경로가 깨지고, 프림 경로를 바꾸면 경로 기반 오버라이드와 릴레이션십 타깃이 깨집니다.\n\n기억 팁: 프림 경로 = 약속된 주소.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 · 복습 키워드: 파일 이름 변경 vs 프림 경로 변경",
+      "explanationKo": "정답: D. 갱신하지 않은 릴레이션십 타깃은 해소되지 않을 수 있습니다. 네임스페이스 편집 도구로 일부 경로를 갱신할 수 있지만 이 문제에서는 갱신하지 않았습니다.",
       "sourceIds": [
         "R15"
       ],
@@ -30327,7 +30327,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Any relationship still targeting the former path can become unresolved; migrate the binding targets and validate downstream consumers."
+      "explanationEn": "Stale relationship targets may become unresolved. Namespace-edit tools may update certain targets, but this scenario explicitly leaves them unchanged."
     },
     {
       "id": "QM-09-036",
@@ -30923,8 +30923,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "Which Hydra component receives information from the render index and the scene delegate and actually produces the image?",
-      "stemKo": "렌더 인덱스와 씬 델리게이트의 정보를 받아 실제로 이미지를 만드는 Hydra 구성 요소는 무엇입니까?",
+      "stem": "In classic Hydra, which component implements the renderer-specific integration that consumes scene data for image production?",
+      "stemKo": "클래식 Hydra에서 장면 데이터를 소비해 이미지 생성에 필요한 렌더러별 구현을 제공하는 구성 요소는 무엇인가요?",
       "options": [
         {
           "id": "A",
@@ -30939,8 +30939,8 @@
           "text": "The render delegate",
           "textKo": "렌더 델리게이트",
           "correct": true,
-          "explanationKo": "[정답] 렌더 델리게이트는 렌더 인덱스와 씬 델리게이트의 정보를 받아 실제 이미지를 만드는 렌더러 연결부입니다.",
-          "explanationEn": "In the classic architecture, the render delegate provides renderer-specific implementation; Hydra tasks and render passes participate in producing the image."
+          "explanationKo": "[정답] 클래식 Hydra의 렌더 델리게이트는 렌더러별 구현을 제공합니다. 실제 이미지 생성에는 렌더 패스와 태스크도 참여합니다.",
+          "explanationEn": "The render delegate implements renderer-specific behavior in classic Hydra; render passes and tasks also participate in producing the image."
         },
         {
           "id": "C",
@@ -30960,7 +30960,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 실제 이미지를 만드는 것은 렌더 델리게이트입니다.\n\n왜 그런가요?\n씬 델리게이트는 장면 정보를 넘겨주고(USD는 UsdImaging), 렌더 인덱스는 변경 사항과 그릴 대상을 관리합니다. 렌더 델리게이트(Render Delegate)는 렌더 인덱스와 씬 델리게이트의 정보를 받아 실제 이미지를 만드는 렌더러 연결부입니다. 비유로는 '프린터 드라이버'입니다.\n\n기억 팁: 렌더 델리게이트 = 프린터 드라이버.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'",
+      "explanationKo": "정답: B. 클래식 Hydra의 렌더 델리게이트는 렌더러별 구현을 제공합니다. 실제 이미지 생성에는 렌더 패스와 태스크도 참여합니다.",
       "sourceIds": [
         "R18"
       ],
@@ -30976,7 +30976,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "In the classic architecture, the render delegate provides renderer-specific implementation; Hydra tasks and render passes participate in producing the image."
+      "explanationEn": "The render delegate implements renderer-specific behavior in classic Hydra; render passes and tasks also participate in producing the image."
     },
     {
       "id": "QM-09-046",
@@ -32416,8 +32416,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "A conveyor belt's speed has time samples {10: 1.0, 20: 3.0} and no default. What values do queries at time 0 and at time 15 return?",
-      "stemKo": "컨베이어 벨트 speed에 타임 샘플 {10: 1.0, 20: 3.0}이 있고 기본값은 없습니다. 시간 0과 시간 15로 질의하면 어떤 값이 나옵니까?",
+      "stem": "A double conveyor-speed attribute has samples {10: 1.0, 20: 3.0}, no default and linear interpolation. What do numeric time 0 and time 15 return?",
+      "stemKo": "double 컨베이어 속도에 샘플 {10: 1.0, 20: 3.0}이 있고 기본값 없이 선형 보간을 사용합니다. 수치 시간 0과 15의 값은 무엇인가요?",
       "options": [
         {
           "id": "A",
@@ -32448,12 +32448,12 @@
           "text": "1.0 2.0",
           "textKo": "1.0 2.0",
           "correct": true,
-          "explanationKo": "[정답] 첫 샘플(시간 10) 이전인 시간 0에서는 경계 값 1.0이 유지되고, 시간 15는 1.0과 3.0 사이를 선형 보간한 2.0입니다.",
-          "explanationEn": "With linear interpolation for supported numeric values, time 0 yields the first sample, 1, and time 15 yields 2. A held stage would differ at the midpoint."
+          "explanationKo": "[정답] 첫 샘플 전에는 1.0을 유지하고 샘플 사이인 시간 15에서는 선형 보간하여 2.0입니다.",
+          "explanationEn": "Before the first sample, hold 1.0; between the samples, linearly interpolate to 2.0 at time 15."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 첫 샘플 이전과 마지막 샘플 이후에는 경계 값이 유지되고, 그 사이는 선형 보간됩니다.\n\n왜 그런가요?\n샘플 사이의 값은 보간됩니다. double/float 계열은 기본적으로 선형 보간되고, 보간할 수 없는 타입은 이전 값을 유지합니다. 첫 샘플 이전과 마지막 샘플 이후에는 경계 값이 유지됩니다.\n\n기억 팁: 앞뒤 바깥은 경계 값, 사이는 보간.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 · 복습 키워드: 샘플 사이의 값: 보간",
+      "explanationKo": "정답: D. 첫 샘플 전에는 1.0을 유지하고 샘플 사이인 시간 15에서는 선형 보간하여 2.0입니다.",
       "sourceIds": [
         "R06",
         "R13"
@@ -32470,7 +32470,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "With linear interpolation for supported numeric values, time 0 yields the first sample, 1, and time 15 yields 2. A held stage would differ at the midpoint."
+      "explanationEn": "Before the first sample, hold 1.0; between the samples, linearly interpolate to 2.0 at time 15."
     },
     {
       "id": "QM-10-014",
