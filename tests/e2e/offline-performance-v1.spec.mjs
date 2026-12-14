@@ -1,0 +1,31 @@
+import {test,expect} from '@playwright/test';
+test.use({serviceWorkers:'allow'});
+test('installed offline cache retains lessons and saved timed exam',async({page,context,browserName})=>{
+  test.skip(browserName!=='chromium','service worker lifecycle check uses Chromium; all browsers run the foreground suite');
+  test.setTimeout(90000);
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  await expect.poll(()=>page.evaluate(()=>Boolean(navigator.serviceWorker.controller)),{timeout:45000}).toBe(true);
+  const cached=await page.evaluate(async()=>{
+    const keys=await caches.keys(),name=keys.find(k=>k.startsWith('sss-academy-v77-'));
+    if(!name)return [];
+    return (await (await caches.open(name)).keys()).map(r=>new URL(r.url).pathname);
+  });
+  for(const p of ['index.html','content/associate-v2/lessons.json','content/associate-v2/questions.json','content/associate-v2/questions.mock.json','content/associate-v2/questions.extra.json','content/associate-v2/questions.mock.expansion.json','content/associate-v2/mock-sets.expansion.json','content/associate-v2/questions.previous-20261212.json','content/associate-v2/questions.previous-round4-20261212.json','content/associate-v2/questions.previous-round7-20261212.json'])expect(cached).toContain('/'+p);
+  await context.setOffline(true);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.locator('.focus-hero button.primary').click();
+  await expect(page.locator('#app h1')).toContainText('Stages, Layers, Prims and Properties');
+  await page.locator('nav button[data-tab="bankMenu"]').click();
+  await page.locator('#fullMockMenu .mock-form').last().click();
+  await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 55');
+  await page.locator('.answer-pick').first().click();
+  const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
+  expect(Object.keys(before.answers)).toHaveLength(1);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 55');
+  const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
+  expect(after.id).toBe(before.id);expect(after.end).toBe(before.end);expect(after.answers).toEqual(before.answers);
+  await context.setOffline(false);
+});

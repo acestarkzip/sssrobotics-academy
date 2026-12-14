@@ -24,3 +24,12 @@ const doc={getElementById:k=>k==='scrollToTop'?button:null,querySelector:s=>s.st
 new Function('window','document',part('function initScrollToTop(){',"window.matchMedia?.('(prefers-color-scheme: light)')")+';initScrollToTop()')(win,doc);
 reads=0;writes=0;for(let i=0;i<10;i++)events.scroll();assert.equal(frames.length,1);frames.shift()();assert.equal(reads,1);assert.equal(writes,0);win.scrollY=600;events.scroll();frames.shift()();assert.equal(hidden,false);assert.equal(writes,1);
 console.log('PASS: same 850-question pool, single-flight bank/lesson/legacy requests, retry, frame coalescing, unchanged scroll state produces no writes');
+
+const sw=read('sw.js');
+const first=sw.indexOf('async function cacheOptional('),last=sw.indexOf("self.addEventListener('install'",first);
+assert(first>=0&&last>first);
+let active=0,maxActive=0;const attempted=[];
+const fakeCache={add:async p=>{active++;maxActive=Math.max(maxActive,active);attempted.push(p);await Promise.resolve();active--;if(p==='bad')throw Error('optional unavailable')}};
+await new Function(sw.slice(first,last)+';return cacheOptional')()(fakeCache,['a','b','bad','c','d','e','f']);
+assert.equal(maxActive,3);assert.equal(attempted.length,7);assert.equal(new Set(attempted).size,7);
+console.log('PASS: bounded optional cache concurrency, all resources attempted even after individual failure');
