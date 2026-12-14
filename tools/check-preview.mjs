@@ -28,7 +28,8 @@ assert(/sss-academy-v[1-9]\d*/.test(sw), "Versioned service worker cache require
 console.log('PASS: syntax, legacy state, invalid input, resource HTML escaping, five documents and cache paths');
 
 const rendered=paths.map(p=>render(fs.readFileSync(p,'utf8')));
-assert.equal(rendered.reduce((s,x)=>s+(x.match(/<a href=/g)||[]).length,0),55);
+assert.equal(rendered.reduce((s,x)=>s+(x.match(/<a href=/g)||[]).length,0),59);
+for(const url of ['https://openusd.org/release/glossary.html','https://openusd.org/release/api/class_usd_attribute.html','https://openusd.org/release/api/class_usd_variant_set.html','https://openusd.org/release/api/_page__hydra__getting__started__guide.html'])assert(rendered[0].includes('<a href="'+url+'"'),url);
 assert.equal(rendered.reduce((s,x)=>s+(x.match(/<hr>/g)||[]).length,0),23);
 assert(rendered.every(x=>!/<p>---<\/p>|<code><strong>|<strong><code>|<h[234][^>]*>TASK \d+/.test(x)));
 assert(render('- one\n- two\n\n1. first\n2. second\n\n*italic*').includes('<ul><li>one</li><li>two</li></ul>'));
@@ -39,7 +40,7 @@ assert(!render('[x](https://example.com/"onclick="alert(1))').includes('<a '));
 assert(render('[x](https://example.com/)').includes('rel="noopener noreferrer"'));
 for(let i=0;i<rendered.length;i++)for(const m of rendered[i].matchAll(/<a href="[^"]*" data-resource="(-?\d+)" data-anchor="([^"]*)">/g)){const idx=Number(m[1]);if(m[2])assert(rendered[idx<0?i:idx].includes('id="'+m[2]+'"'),m[2])}
 assert(html.includes('.toolsgrid .resource-feature{grid-column:1/-1'));
-console.log('PASS: 55 links, 23 separators, list and inline syntax, internal anchors, unsafe link rejection and grid layout rule');
+console.log('PASS: 59 links including four new official references, 23 separators, list and inline syntax, internal anchors, unsafe link rejection and grid layout rule');
 
 const md=fs.readFileSync('resources/openusd/02-study-plans.md','utf8');
 const parse=new Function(extract('function parseStudyPlan(md,days)','function studyPlanCards')+'return parseStudyPlan')();
