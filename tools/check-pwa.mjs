@@ -80,3 +80,17 @@ console.log('PASS: single home installation CTA, one visible instruction, KakaoT
   nodes.pwaReload.click();assert.equal(reloads,0);assert.equal(alerts,1);
 }
 console.log('PASS: stage 12 coalesced PWA checks, visibility cooldown, manual/reconnect bypass, retry, offline and active exam protection');
+
+
+// Stage 15–16: unchanged update/installation notice must not replace live text nodes.
+{
+  const c=context('Android Chrome','Linux',5);let writes=0;
+  function observed(initial={}){const values={hidden:false,textContent:'',...initial};return Object.defineProperties({},Object.fromEntries(Object.keys(values).map(k=>[k,{get:()=>values[k],set:v=>{writes++;values[k]=v},configurable:true}])))}
+  for(const id of ['pwaUpdate','pwaUpdateText','pwaUpdateTitle','pwaReload','pwaTopInstall','pwaInstallCard','pwaHomeHint','pwaQuickGuide','settingsInstallCard'])c.nodes[id]=observed(id==='pwaQuickGuide'?{hidden:true}:{});
+  await c.api.init({build:'beta-2026.12.14.16',version:'rc-v1.0.0-2026.12.12'});
+  writes=0;for(let i=0;i<20;i++)c.api.refresh();
+  assert.equal(writes,0,'unchanged UI must not mutate text or hidden state');
+  assert.match(c.nodes.pwaUpdateText.textContent,/실행 버전/);
+  c.api.dismissUpdate();assert.equal(c.nodes.pwaUpdate.hidden,true);assert(writes>0);
+}
+console.log('PASS: mobile update notice unchanged refresh has zero redundant DOM writes');
