@@ -734,6 +734,7 @@ test('Design system: home icons, saved session priority and grouped settings', a
   await expect(page.locator('.ds-saved')).toHaveCount(0);
   await page.locator('nav button[data-tab="bankMenu"]').click();
   await page.locator('#practiceMenu button',{hasText:'OpenUSD 기초'}).click();
+  await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 10');
   await page.locator('.backline button').first().click();
   await page.locator('nav button[data-tab="home"]').click();
   await expect(page.locator('.ds-saved')).toBeVisible();

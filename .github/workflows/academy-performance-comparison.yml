@@ -1,0 +1,37 @@
+name: Academy controlled performance comparison
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tests/e2e/package-lock.json
+      - name: Prepare exact baseline
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: git worktree add --detach "$RUNNER_TEMP/academy-baseline" "$BASE_SHA"
+      - name: Install locked browser dependencies
+        working-directory: tests/e2e
+        run: npm ci --no-audit --no-fund
+      - name: Install Chromium
+        working-directory: tests/e2e
+        run: npx playwright install --with-deps chromium
+      - name: Measure baseline and candidate
+        run: node tests/e2e/measure-performance-v1.mjs "$RUNNER_TEMP/academy-baseline"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: academy-performance-comparison
+          path: performance-report/
+          retention-days: 7
