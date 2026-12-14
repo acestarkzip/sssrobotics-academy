@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(p,'utf8');
+const html=read('index.html');
+function part(a,b){const i=html.indexOf(a),j=html.indexOf(b,i+1);assert(i>=0&&j>i,a);return html.slice(i,j)}
+const root='content/associate-v2/';
+const course={lessons:root+'lessons.json',questions:root+'questions.json',mock:root+'questions.mock.json',practiceExtra:root+'questions.extra.json',mockExpansion:root+'questions.mock.expansion.json',mockSetsExpansion:root+'mock-sets.expansion.json'};
+const files=new Map([...Object.values(course),'content/questions.json'].map(p=>[p,JSON.parse(read(p))]));
+const build=fetch=>new Function('fetch','academyCourse','let bank=null,examBank=null,legacyBank=null,library=null;'+part('const dedicatedMockForms=','async function readQuestionPack(')+part('async function readQuestionPack(','let bankView=0')+part('async function loadLibrary()','let libraryView=0')+'return {loadBank,loadLibrary,loadLegacyBank,reviewPool,forms:expandedMockForms}')(fetch,()=>course);
+let requests=[],fail=false;
+const make=()=>build(async p=>{requests.push(p);return {ok:!fail,json:async()=>files.get(p)}});
+const api=make(),banks=await Promise.all([api.loadBank(),api.loadBank(),api.loadBank()]);
+assert.equal(requests.length,5);assert.equal(banks[0],banks[1]);assert.equal(banks[1],banks[2]);assert.equal(banks[0].length,300);assert.equal(api.reviewPool().length,850);assert.equal(Object.keys(api.forms).length,8);
+const expected=[...files.get(course.questions).questions,...files.get(course.practiceExtra).questions,...files.get(course.mock).questions,...files.get(course.mockExpansion).questions.filter(q=>!files.get(course.mock).questions.some(x=>x.id===q.id))];
+assert.deepEqual(api.reviewPool(),expected);
+requests=[];const lessons=await Promise.all([api.loadLibrary(),api.loadLibrary(),api.loadLibrary()]);assert.equal(requests.length,1);assert.equal(lessons[0],lessons[1]);assert.equal(lessons[0].length,30);
+requests=[];await Promise.all([api.loadLegacyBank(),api.loadLegacyBank()]);assert.equal(requests.length,1);
+const retry=make();fail=true;assert((await Promise.allSettled([retry.loadBank(),retry.loadBank()])).every(x=>x.status==='rejected'));fail=false;assert.equal((await retry.loadBank()).length,300);
+const events={},frames=[];let reads=0,writes=0,bottom='',hidden=true;
+const button={get hidden(){return hidden},set hidden(v){hidden=v;writes++},style:{get bottom(){return bottom},set bottom(v){bottom=v;writes++}},getBoundingClientRect:()=>({left:280,right:328,width:48,height:hidden?0:48}),addEventListener(){}};
+const nav={getBoundingClientRect:()=>{reads++;return {top:720,height:80}}};
+const win={scrollY:0,innerHeight:800,requestAnimationFrame:fn=>frames.push(fn),addEventListener:(k,fn)=>events[k]=fn};
+const doc={getElementById:k=>k==='scrollToTop'?button:null,querySelector:s=>s.startsWith('nav')?nav:null,documentElement:{style:{setProperty(){writes++}}}};
+new Function('window','document',part('function initScrollToTop(){',"window.matchMedia?.('(prefers-color-scheme: light)')")+';initScrollToTop()')(win,doc);
+reads=0;writes=0;for(let i=0;i<10;i++)events.scroll();assert.equal(frames.length,1);frames.shift()();assert.equal(reads,1);assert.equal(writes,0);win.scrollY=600;events.scroll();frames.shift()();assert.equal(hidden,false);assert.equal(writes,1);
+console.log('PASS: same 850-question pool, single-flight bank/lesson/legacy requests, retry, frame coalescing, unchanged scroll state produces no writes');
