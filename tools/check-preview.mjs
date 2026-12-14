@@ -295,7 +295,7 @@ assert(!explanations.questionExplanationMarkup(example,'en').replace(/<[^>]*>/g,
 assert(!explanations.questionExplanationMarkup(example,'ko').includes('A &lt; B'));
 assert(explanations.questionExplanationMarkup({answer:'A',explanationKo:'미번역'},'en').includes('English explanation not yet available.'));
 assert(explanations.optionExplanationMarkup({explanationEn:'Wrong because ...',explanationKo:'오답'},'en').includes('Wrong because'));
-for(const [a,b] of [['function renderBankResult(','function filterResults('],['function renderBankWrong(','function retryBank(']]){const v=extract(a,b);assert(v.includes('questionExplanationMarkup(q,languageMode())')&&v.includes('optionExplanationMarkup(o,languageMode(),q.id)'));}
+const resultReview=extract('function renderBankResult(','function filterResults(');assert(resultReview.includes('const mode=languageMode()')&&resultReview.includes('questionExplanationMarkup(q,mode)')&&resultReview.includes('optionExplanationMarkup(o,mode,q.id)'));const wrongReview=extract('function renderBankWrong(','function retryBank(');assert(wrongReview.includes('questionExplanationMarkup(q,languageMode())')&&wrongReview.includes('optionExplanationMarkup(o,languageMode(),q.id)'));
 const packs=['questions.json','questions.extra.json','questions.mock.json','questions.mock.expansion.json'].map(f=>JSON.parse(fs.readFileSync('content/associate-v2/'+f,'utf8')).questions);
 const legacyIds=new Set(packs[2].map(q=>q.id)),active=[...packs[0],...packs[1],...packs[2],...packs[3].filter(q=>!legacyIds.has(q.id))];
 assert.equal(active.length,850);const translated=active.filter(q=>q.explanationEn);assert(translated.length>=84);
