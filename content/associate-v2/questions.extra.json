@@ -1087,7 +1087,7 @@
           "text": "A second typed schema on the prim",
           "textKo": "프림에 둘째 타입 스키마 추가",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 타입 두 개] 프림은 타입 스키마를 하나만 가집니다. 컬렉션을 늘리는 방법도 아닙니다.",
+          "explanationKo": "[오답] 프림의 해소된 타입 이름은 하나이거나 비어 있을 수 있습니다. 타입의 상속 계층과 다중 적용 API의 이름별 인스턴스는 별개의 개념입니다.",
           "explanationEn": "A prim has one resolved type name; adding a second typed schema is not how collections are created."
         },
         {
@@ -1341,7 +1341,7 @@
           "text": "(0, 0, 0)",
           "textKo": "(0, 0, 0)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이전 값 유지] 이전 값 유지(held)는 string·bool처럼 보간할 수 없는 타입의 규칙입니다. double3는 선형 보간됩니다.",
+          "explanationKo": "[오답] 이전 값을 유지하는 Held 보간은 선형 보간을 지원하지 않는 타입뿐 아니라 스테이지가 Held로 설정된 경우에도 사용됩니다. 이 문제는 double3의 선형 보간을 명시합니다.",
           "explanationEn": "Holding the earlier sample is not the specified linear interpolation behavior for this floating-point vector."
         },
         {
@@ -1400,7 +1400,7 @@
           "text": "Playback stops with a collision error",
           "textKo": "충돌 오류로 재생이 멈춘다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 충돌 = 오류] 타임 샘플은 충돌을 검사하지 않습니다. 오류 없이 기록된 값이 재생됩니다.",
+          "explanationKo": "[오답] 저장된 위치 샘플의 평가 자체는 충돌 검사를 실행하지 않습니다. 별도의 런타임 검증이나 시뮬레이션이 없다면 새 장애물 때문에 자동으로 멈추지 않습니다.",
           "explanationEn": "Evaluating stored time samples does not itself perform collision checks or stop playback."
         },
         {
@@ -1429,7 +1429,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 타임 샘플은 기록된 값이라 장애물에 반응하지 않습니다.\n\n왜 그런가요?\n더 강한 레이어의 기본값이 약한 레이어의 샘플을 가리는 것처럼, 타임 샘플은 강도 규칙에 따라 고르는 '기록된 값'입니다. 타임 샘플은 물리 시뮬레이션 명령이 아니므로 장면이 바뀌어도 다시 계산되지 않습니다.\n\n기억 팁: 타임 샘플 = 녹화, 시뮬레이션 = 실시간 계산.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 · 복습 키워드: 강도와의 관계, 그리고 시뮬레이션과의 차이",
+      "explanationKo": "정답: D. 저장된 위치 타임 샘플을 재생합니다.\n\n기록된 위치를 평가하는 일반 재생만으로는 새 장애물에 대한 충돌 반응이 계산되지 않습니다. 물리 엔진이나 별도 동작 로직이 새 운동을 계산하고 필요하면 기록을 갱신해야 합니다. 타임 샘플 평가와 실시간 시뮬레이션을 구분하세요.\n\n복습: 기본값, 타임코드, 타임 샘플.",
       "sourceIds": [
         "R06",
         "R13",
@@ -1597,7 +1597,7 @@
           "text": "No unit, so loading stops with an error",
           "textKo": "단위가 없어 로딩이 오류로 멈춘다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 없음 = 오류] 작성하지 않아도 오류 없이 폴백 값으로 해석됩니다. 그래서 단위 문제가 조용히 숨어 있기 쉽습니다.",
+          "explanationKo": "[오답] 스테이지 단위 메타데이터가 없다는 사실만으로 열기가 실패하지는 않습니다. 다만 납품 검증에서는 명시적 단위를 요구할 수 있습니다.",
           "explanationEn": "The metadata has a fallback, so its absence does not inherently stop loading."
         },
         {
@@ -1626,7 +1626,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 작성하지 않으면 0.01(센티미터)입니다.\n\n왜 그런가요?\nmetersPerUnit은 1단위가 몇 미터인지 정하는 레이어 메타데이터입니다. 작성하지 않으면 UsdGeom 폴백은 0.01, 즉 센티미터이며, 값이 틀리면 로봇이 100배 크게 보일 수 있습니다.\n\n기억 팁: 단위 미작성 = 센티미터.\n\n다시 볼 곳: 레슨 「메타데이터」 · 복습 키워드: 메타데이터는 단순한 주석이 아니다",
+      "explanationKo": "정답: D. 단, 스테이지 전체에 유효한 metersPerUnit 작성값이 없을 때 0.01(센티미터)이 폴백입니다.\n\n이미 미터 기준으로 설정된 대상 스테이지에는 1.0이라는 단위가 적용됩니다. 원본 에셋 레이어의 단위 미작성만으로 대상 스테이지의 단위가 바뀌거나 좌표가 자동 변환되지는 않습니다. 공급사 원본의 실제 단위, 대상 스테이지의 단위 및 필요한 스케일 변환을 각각 확인하세요.\n\n복습: 스테이지 단위 메타데이터.",
       "sourceIds": [
         "R07",
         "R06",
@@ -1727,7 +1727,7 @@
           "text": "Only the parent left; children stay visible",
           "textKo": "부모만 빠지고 자식 프림은 계속 보인다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 자식 유지] 비활성 프림은 그 아래 자식까지 스테이지에서 빠집니다. 자식만 남아 보이지 않습니다.",
+          "explanationKo": "[오답] 부모의 비활성화는 자손의 합성을 막습니다. 비활성 프림 자체는 여전히 조회할 수 있지만 기본 순회에서는 제외됩니다.",
           "explanationEn": "Deactivating a parent also prevents composition of its descendants."
         },
         {
@@ -1743,7 +1743,7 @@
           "text": "They remain; set active true to restore",
           "textKo": "남아 있다. active를 true로 복구",
           "correct": true,
-          "explanationKo": "[정답] active = false인 프림은 자식까지 스테이지에서 빠지지만 적어 둔 오피니언은 지워지지 않습니다. 다시 true로 바꾸면 자식과 함께 돌아옵니다.",
+          "explanationKo": "[정답] 원래 작성 스펙은 삭제되지 않습니다. 비활성 오피니언을 제거하거나 충분히 강한 active=true를 작성하면 다른 합성 조건이 허용하는 범위에서 복구할 수 있습니다.",
           "explanationEn": "The original opinions remain, and reactivation can restore the prim and descendants."
         },
         {
@@ -1751,12 +1751,12 @@
           "text": "They must be re-imported from the source",
           "textKo": "원본 파일에서 처음부터 다시 가져와야 한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 복구 = 재작업] 오피니언이 남아 있으므로 다시 가져올 필요가 없습니다. active 값만 바꾸면 됩니다.",
+          "explanationKo": "[오답] 원본 스펙이 남아 있다면 다시 가져오는 대신 활성 상태의 해소 결과를 바꿀 수 있습니다.",
           "explanationEn": "Re-importing the source is unnecessary when the authored opinions remain intact."
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 비활성화는 되돌릴 수 있고 오피니언은 남아 있습니다.\n\n왜 그런가요?\nactive는 프림 메타데이터입니다. active = false로 지정한 프림은 그 아래 자식까지 스테이지에서 빠지지만, 적어 둔 오피니언은 지워지지 않아 다시 true로 바꾸면 돌아옵니다.\n\n기억 팁: active false = 잠시 빼기, 지우기 아님.\n\n다시 볼 곳: 레슨 「메타데이터」 · 복습 키워드: 프림과 프로퍼티 메타데이터",
+      "explanationKo": "정답: C. 작성 오피니언은 보존됩니다.\n\nactive=false는 원본 스펙의 삭제가 아닙니다. 비활성 프림 자체는 조회 가능하지만 기본 순회에서 제외되고 자손은 합성되지 않습니다. 비활성 오피니언을 제거하거나 충분히 강한 active=true를 작성하면 다른 합성 및 로드 조건에 따라 계층을 복구할 수 있습니다.\n\n복습: 프림 메타데이터와 컴포지션.",
       "sourceIds": [
         "R07",
         "R06",
