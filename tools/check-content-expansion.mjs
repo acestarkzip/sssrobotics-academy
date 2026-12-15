@@ -203,3 +203,24 @@ console.log('PASS: stage 10 targeted revision archive');
 for (const id of ['Q-D2-057','QM-05-002','QM-08-003']) assert(bilingualArchive.some(q=>q.id===id),id+' prior revision missing');
 assert(liveById.get('Q-D1-004').explanationKo.includes('실제 기여'));
 console.log('PASS: stage 11 provenance and strength qualifications');
+
+/* Stage 11: exercise actual revision-aware recovery with a mixed 55-item timed draft. */
+{
+ const src=html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'));
+ const recovery=new Function(src+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
+ for(const form of ['M5','M8']){
+  const current=merged.forms[form].map(id=>liveById.get(id));
+  const qs=current.map(q=>bilingualArchive.find(old=>old.id===q.id)||q);
+  assert(qs.some((q,i)=>recovery.questionRevision(q)!==recovery.questionRevision(current[i])));
+  const started=Date.now()-120000;
+  const session={id:'stage11-'+form,qs,orders:qs.map(q=>[q.options[2],q.options[0],q.options[3],q.options[1]]),answers:{0:qs[0].answer,12:qs[12].options[1].id},flags:[2,19,54],pos:19,timed:true,started,end:started+3600000,source:'bank',form};
+  const saved=recovery.serializeBank(session);
+  assert(saved);
+  assert.equal(recovery.restoreBankDraft(saved,liveQuestions),null);
+  const recovered=recovery.restoreBankDraft(saved,recovery.priorRevisionPool(saved,liveQuestions,bilingualArchive));
+  assert(recovered,form+' recovery failed');
+  assert.deepEqual(recovery.serializeBank(recovered),saved,form+' draft state changed');
+  assert.equal(recovery.restoreBankDraft(saved,recovery.priorRevisionPool(saved,liveQuestions,[])),null);
+ }
+ console.log('PASS: M5/M8 55-question mixed revisions, shuffled choices, answers, flags, position and timer preserved; missing archive fails closed');
+}
