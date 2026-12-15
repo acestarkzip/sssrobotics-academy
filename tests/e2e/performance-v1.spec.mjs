@@ -79,7 +79,7 @@ test('correct answer details are deferred only until show-all and are not duplic
   await expect(wrong.first().locator('> p.preserve').first()).toBeVisible();
   await page.locator('.result-filters button').last().click();
   await expect(correct.first()).toBeVisible();
-  await correct.first().locator('summary').click();
+  await correct.first().locator('> summary').click();
   await expect(correct.first().locator('> p.preserve').first()).toBeVisible();
   const count=await correct.locator('> :not(summary)').count();
   expect(count).toBeGreaterThan(0);
@@ -174,7 +174,7 @@ test('wrong-note explanations load only on opening and remain identical after re
   const details=page.locator('details[data-wrong-explanation]');
   await expect(details).toHaveCount(100);
   await expect(details.locator('> :not(summary)')).toHaveCount(0);
-  const first=details.first(),summary=first.locator('summary');
+  const first=details.first(),summary=first.locator('> summary');
   await summary.click();
   await expect(first.locator('> .beginner-result-explanation')).toHaveCount(1);
   await expect(first.locator('.beginner-selected-reason')).toHaveCount(0);
