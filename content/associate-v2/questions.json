@@ -383,11 +383,11 @@
           "textKo": "스테이지 레이어 스택에 있는 레이어 식별자들",
           "correct": false,
           "explanationKo": "[오답 · 함정: 프림과 레이어 혼동] 레이어 목록은 stage.GetLayerStack()으로 얻습니다. Traverse()는 레이어가 아니라 프림을 돕니다.",
-          "explanationEn": "GetLayerStack() examines contributing layers, whereas Traverse() visits qualifying prims in the composed scene. These are different views of the data."
+          "explanationEn": "GetLayerStack() lists the local session/root layer stack; Traverse() visits qualifying prims in the composed scene. GetUsedLayers() is a separate query for currently used layers."
         }
       ],
       "answer": "A",
-      "explanationKo": "왜 그런가요?\nstage.Traverse()는 스테이지의 프림(물체)을 차례로 보는 기본 도구입니다. 활성·로드·정의·비추상 조건을 만족하는 프림을 깊이 우선으로 방문하며, 메모리에만 있는 스테이지라도 만든 즉시 결과에 나타납니다.\n\n기억 팁: Traverse = 프림을 차례로 본다, GetLayerStack = 레이어를 본다.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "explanationKo": "왜 그런가요?\nstage.Traverse()는 스테이지의 프림(장면 노드)을 차례로 보는 기본 도구입니다. 활성·로드·정의·비추상 조건을 만족하는 프림을 깊이 우선으로 방문하며, 메모리에만 있는 스테이지라도 만든 즉시 결과에 나타납니다.\n\n기억 팁: Traverse = 프림을 차례로 본다, GetLayerStack = 레이어를 본다.\n\n관련 레슨에서 해당 개념을 복습하세요.",
       "sourceIds": [
         "R01",
         "R21",
@@ -764,7 +764,7 @@
           "text": "\"/Cell/Robot_01/Looks/Rubber\", remapped like a relationship target",
           "textKo": "\"/Cell/Robot_01/Looks/Rubber\". 릴레이션십 타깃처럼 리맵된다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 경로 모양이면 자동으로 바뀐다] 리맵은 릴레이션십 타깃 같은 '경로 타입' 값에만 일어납니다. string 값은 그대로입니다.",
+          "explanationKo": "[오답 · 함정: 경로 모양이면 자동으로 바뀐다] 컴포지션에서 매핑 가능한 릴레이션십 타깃 등은 장면 경로로 처리되지만 일반 string 값은 그 자체로 자동 리맵되지 않습니다.",
           "explanationEn": "A plain string does not receive relationship-target remapping."
         },
         {
@@ -772,7 +772,7 @@
           "text": "Nothing, because composition stops with an error",
           "textKo": "아무것도 없다. 컴포지션이 오류로 멈추기 때문이다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 맞지 않는 경로는 오류다] 문자열 값은 오류를 일으키지 않습니다. 조용히 옛 경로를 담은 채 남는 것이 오히려 문제입니다.",
+          "explanationKo": "[오답 · 함정: 맞지 않는 경로는 오류다] 일반 문자열의 내용이 장면 경로로 해석되지 않는다는 이유만으로 컴포지션 오류가 발생하지는 않습니다.",
           "explanationEn": "A string need not resolve as a path, so it does not automatically cause a composition error."
         },
         {
@@ -829,7 +829,7 @@
           "text": "References delete every relationship target in the asset",
           "textKo": "레퍼런스하면 에셋의 모든 릴레이션십 타깃이 삭제된다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 레퍼런스는 연결을 끊는다] 에셋 안쪽을 가리키는 타깃은 새 위치로 리맵되어 그대로 동작합니다. 삭제되지 않습니다.",
+          "explanationKo": "[오답 · 함정: 레퍼런스는 연결을 끊는다] 매핑 가능한 내부 타깃은 새 위치로 변환될 수 있습니다. 레퍼런스가 모든 타깃을 삭제하는 것은 아닙니다.",
           "explanationEn": "References do not delete every target; internal targets can map correctly."
         },
         {
@@ -837,7 +837,7 @@
           "text": "The target points to a prim outside the referenced subtree",
           "textKo": "타깃이 레퍼런스된 범위(서브트리) 밖의 프림을 가리킨다",
           "correct": true,
-          "explanationKo": "[정답] 레퍼런스는 에셋의 한 서브트리만 가져옵니다. 그 안을 가리키는 타깃은 리맵되지만, 밖을 가리키던 타깃은 새 씬에 그 경로가 없어 깨질 수 있습니다.",
+          "explanationKo": "[정답] 레퍼런스는 지정한 서브트리를 합성합니다. 그 범위 밖의 타깃은 매핑되지 않거나 새 씬에서 해석되지 않을 수 있습니다.",
           "explanationEn": "A target outside the referenced subtree may not be present at its expected path."
         },
         {
@@ -850,7 +850,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 레퍼런스된 범위 밖을 가리키는 타깃이기 때문입니다.\n\n왜 그런가요?\n에셋을 만들 때 릴레이션십이 에셋 내부(예: /Robot/Looks/...)만 가리키게 하면 어디에 레퍼런스하든 안전하게 리맵됩니다. 에셋 밖(예: /World/Looks)을 가리키면 새 씬에서 그 경로가 없을 수 있습니다.\n\n기억 팁: 에셋 안을 가리키면 따라 옮겨지고, 밖을 가리키면 끊길 수 있다.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 본문 4번째 문단",
+      "explanationKo": "정답: C. 레퍼런스된 서브트리 밖을 가리키는 타깃은 해석되지 않을 수 있습니다.\n\n왜 그런가요?\n에셋 내부 타깃은 해당 경로가 매핑 가능하고 합성 결과에 필요한 대상이 존재할 때 새 위치에서도 유효할 수 있습니다. 외부 타깃은 참조 범위를 벗어나므로 매핑되지 않거나 필요한 대상이 없을 수 있습니다. 내부 연결도 합성 및 로드 상태에 따라 검증해야 합니다.\n\n기억 팁: 내부 경로는 매핑 가능 여부를, 외부 경로는 참조 경계와 해석 결과를 확인하세요.\n\n복습: 어트리뷰트와 릴레이션십.",
       "sourceIds": [
         "R03",
         "R28"
@@ -1028,7 +1028,7 @@
           "text": "No target",
           "textKo": "타깃 없음",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 레퍼런스는 연결을 끊는다] 서브트리 안을 가리키는 타깃은 사라지지 않습니다. 밖을 가리킬 때만 깨질 수 있습니다.",
+          "explanationKo": "[오답 · 함정: 레퍼런스는 연결을 끊는다] 이 예제의 내부 타깃은 참조 경로와 함께 매핑됩니다. 실제 장면에서는 내부 타깃도 다른 오피니언이나 로드 상태 등의 영향을 받을 수 있으므로 확인해야 합니다.",
           "explanationEn": "An internal target does not disappear simply because of a reference."
         },
         {
@@ -1036,12 +1036,12 @@
           "text": "Error: relationships cannot cross a reference",
           "textKo": "오류: 릴레이션십은 레퍼런스를 넘을 수 없음",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 레퍼런스 경계에서 막힌다] 릴레이션십은 레퍼런스를 통해 정상적으로 합성됩니다.",
+          "explanationKo": "[오답 · 함정: 레퍼런스 경계에서 막힌다] 매핑 가능한 릴레이션십 타깃은 레퍼런스를 통해 합성될 수 있습니다.",
           "explanationEn": "Relationships can compose through references when the targets can be mapped."
         }
       ],
       "answer": "B",
-      "explanationKo": "왜 그런가요?\n레퍼런스는 에셋의 /Robot을 /Cell/Robot_01 자리에 붙입니다. 이때 에셋 안쪽을 가리키던 릴레이션십 타깃도 같은 규칙으로 경로가 바뀝니다. 같은 경로를 문자열로 적었다면 바뀌지 않았을 것입니다(문자열 경로 문제와 비교).\n\n기억 팁: rel 타깃은 따라 옮겨진다, 문자열은 안 옮겨진다.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "explanationKo": "정답: B. /Cell/Robot_01/Looks/Steel.\n\n왜 그런가요?\n이 예제처럼 /Robot 서브트리를 /Cell/Robot_01에 정상적으로 참조하고 다른 타깃 오피니언이 없다면, 내부 릴레이션십 타깃의 접두부 /Robot은 /Cell/Robot_01로 매핑됩니다. 일반 문자열 값은 이런 자동 매핑을 받지 않습니다. 실제 대상의 존재와 유효성은 별도로 확인합니다.\n\n기억 팁: 참조된 루트의 접두부를 바꾸고 내부 상대 경로를 유지합니다.\n\n복습: 어트리뷰트와 릴레이션십.",
       "sourceIds": [
         "R03",
         "R28",
@@ -1238,7 +1238,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. .usdz입니다.\n\n왜 그런가요?\n리뷰어나 고객에게 '이 파일 하나만 열면 된다'는 형태로 보낼 때 USDZ를 씁니다. 받는 쪽 도구가 USDZ를 지원하는지는 미리 확인합니다.\n\n기억 팁: 보내는 상자 = usdz.\n\n다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 본문 2번째 문단",
+      "explanationKo": "정답: C. .usdz입니다.\n\n왜 그런가요?\nUSDZ는 모델과 지원되는 텍스처 등 의존 파일을 함께 전달할 수 있는 패키지입니다. 패키징 과정에서 필요한 의존 파일이 실제로 포함되었는지와 수신 도구가 해당 데이터를 지원하는지 확인해야 합니다. 확장자만으로 완전한 전달을 보장하지는 않습니다.\n\n기억 팁: 보내는 상자 = usdz.\n\n복습: USD 파일 포맷.",
       "sourceIds": [
         "R04",
         "R33"
@@ -1336,7 +1336,7 @@
           "text": "Nothing changes; encoding does not affect strength",
           "textKo": "변하지 않는다. 인코딩은 강도와 관계없다",
           "correct": true,
-          "explanationKo": "[정답] 텍스트냐 바이너리냐는 저장 방식일 뿐입니다. 강도는 레이어 스택의 순서와 아크 종류로 정해집니다.",
+          "explanationKo": "[정답] 작성된 내용과 합성 위치를 유지한 채 인코딩만 바꾸면 강도는 달라지지 않습니다. 다른 파일명으로 저장했다면 참조 경로도 올바르게 유지해야 합니다.",
           "explanationEn": "Text and binary are storage encodings. The layer's position and the composition arcs determine strength."
         },
         {
@@ -1365,7 +1365,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 강도는 변하지 않습니다.\n\n왜 그런가요?\n같은 레이어를 텍스트로 저장하든 바이너리로 저장하든 내용(오피니언)은 같습니다. 어떤 값이 이길지는 레이어가 스택의 몇 번째에 있는지, 어떤 아크로 들어왔는지로만 정해집니다.\n\n기억 팁: 포맷은 '어떻게 저장하나', 강도는 '어디에 놓였나'.\n\n다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 핵심 요약",
+      "explanationKo": "정답: A. 인코딩 자체는 강도에 영향을 주지 않습니다.\n\n왜 그런가요?\n동일한 작성 내용과 합성 위치를 유지한 채 USDA를 USDC로 변환하면 강도는 그대로입니다. 파일 경로가 달라지면 서브레이어 연결이 계속 유효한지 확인하세요. 강도는 저장 포맷이 아니라 합성 구조에 의해 결정됩니다.\n\n기억 팁: 인코딩 변경과 합성 구조 변경은 구분합니다.\n\n복습: USD 파일 포맷.",
       "sourceIds": [
         "R04"
       ],
