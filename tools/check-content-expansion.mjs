@@ -226,3 +226,18 @@ console.log('PASS: stage 11 provenance and strength qualifications');
 }
 
 for(const id of ['Q-D1-073','Q-D2-069','QM-01-016','QM-08-011','QM-09-034']) assert(bilingualArchive.some(q=>q.id===id),id+' prior revision missing');
+
+/* Stage 14: preserve bilingual conditions in the active question pack. */
+for(const [id,answer,ko,en] of [
+ ['Q-D4-036','D',['기존 프로토타입','새 프로토타입'],['authored damage variant','reuse an existing prototype']],
+ ['QM-01-026','A',['독립적으로 복제','공유 레퍼런스'],['independently duplicated','Shared references']],
+ ['QM-04-031','A',['형제 서브레이어','더 강한 기여'],['sibling layers','ownership']],
+ ['QM-06-051','B',['원래 합성 아크','새 내부 레퍼런스'],['original authored asset reference','preserve scenegraph instancing']]
+]){
+ const q=liveById.get(id);
+ assert(q,id+' missing stage 14 question');
+ assert.equal(q.answer,answer);
+ for(const term of ko)assert(q.explanationKo.includes(term),id+' missing KO qualification '+term);
+ for(const term of en)assert(q.explanationEn.includes(term),id+' missing EN qualification '+term);
+}
+console.log('PASS: stage 14 targeted bilingual explanation conditions');
