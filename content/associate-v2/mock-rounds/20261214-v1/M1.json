@@ -1651,8 +1651,8 @@
           "text": "The body must be fixed three times; keep shared parts outside variants",
           "textKo": "본체를 세 번 고쳐야 한다. 공통 부분은 배리언트 밖에 둔다",
           "correct": true,
-          "explanationKo": "[정답] 공통 내용을 배리언트마다 복사하면 수정할 때 모든 배리언트를 고쳐야 합니다. 본체와 플랜지는 밖에, 그리퍼만 안에 둡니다.",
-          "explanationEn": "All duplicated body definitions would need updating; share them outside the variants."
+          "explanationKo": "[정답] 본체 정의가 세 배리언트에 독립적으로 복제되어 있다면 세 정의를 갱신해야 합니다. 공통 본체와 플랜지를 밖에 두면 중복을 줄일 수 있습니다.",
+          "explanationEn": "For independently duplicated body definitions, update each copy or factor the common body outside the alternatives. Shared references are a different design; they need not require three independent edits."
         },
         {
           "id": "B",
@@ -1680,7 +1680,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 공통 부분을 배리언트 밖으로 빼야 수정이 한 번으로 끝납니다.\n\n왜 그런가요?\n배리언트에는 '다른 부분'만 넣는 것이 설계 원칙입니다. 그래야 본체 수정이 모든 선택에 한 번에 반영되고, 중복도 사라집니다.\n\n기억 팁: 공통은 밖, 차이만 안.\n\n다시 볼 곳: 레슨 「배리언트 세트」 본문 4번째 문단",
+      "explanationKo": "정답: A. 독립적으로 복제한 본체 정의는 각각 갱신해야 합니다.\n\n왜 그런가요?\nOpenUSD는 독립 복사본을 자동 동기화하지 않습니다. 본체·플랜지처럼 공통인 정의를 배리언트 밖에 두고 그리퍼 차이만 작성하면 공통 변경을 한 곳에서 관리할 수 있습니다. 공유 레퍼런스로 연결된 경우는 독립 복제와 다릅니다.\n\n기억 팁: 공통은 밖, 차이만 안.\n\n다시 볼 곳: 레슨 「배리언트 세트」 · 설계 원칙",
       "sourceIds": [
         "R11",
         "R29"
@@ -1697,7 +1697,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Keep common robot structure outside the variant set and author only differences inside the alternatives. This reduces duplicated maintenance."
+      "explanationEn": "For independently duplicated body definitions, update each copy or factor the common body outside the alternatives. Shared references are a different design; they need not require three independent edits."
     },
     {
       "id": "QM-01-027",
