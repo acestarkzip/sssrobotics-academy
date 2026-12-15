@@ -150,7 +150,7 @@ const explanationSource=html.slice(html.indexOf('function stableQuestionExplanat
 const explain=new Function(explanationSource+';return stableQuestionExplanation')();
 assert.equal(explain({answer:'B',explanationKo:'정답: B. 예시'}),'정답: 예시');
 assert.equal(explain({answer:'B',explanationKo:'그대로 유지'}),'그대로 유지');
-const help=new Function('esc','library',explanationSource+html.slice(html.indexOf('const questionHintByLesson='),html.indexOf('function bankScreen('))+';return questionHelpMarkup')(String,[]);
+const help=new Function('esc','library','studyBilingual',explanationSource+html.slice(html.indexOf('const questionHintByLesson='),html.indexOf('function bankScreen('))+';return questionHelpMarkup')(String,[],v=>String(v));
 assert.equal(help({lessonIds:['L-D1-01'],explanationKo:'SECRET'},true),'');
 assert(!help({lessonIds:['L-D1-01'],explanationKo:'SECRET'},false).includes('SECRET'));
 assert(help({lessonIds:['L-D1-01'],explanationKo:'SECRET'},false,true).includes('SECRET'));
@@ -251,3 +251,13 @@ assert.equal(monthly.length,2);assert.equal(monthly[0].key,'2026-11');
 const repeatedQueue=ctx.examFocusQueue(practice,practice,['Q0','Q1','Q2','Q3','Q4','Q5','Q6'],empty.ranked,10,new Map([['Q6',5]]));
 assert.equal(repeatedQueue[0].id,'Q6');assert.equal(new Set(repeatedQueue.map(q=>q.id)).size,10);
 console.log('PASS: filtered date/mode analytics, weighted trend, outcome integrity, repeat prioritization and legacy records');
+
+// Associate audit v2: canonical files, fast mock shards and archived revisions must stay consistent.
+const auditArchive=JSON.parse(readFileSync('content/associate-v2/questions.previous-audit-v2-20261215.json','utf8')).questions;
+assert.equal(auditArchive.length,11);
+for(const previous of auditArchive){const current=live.get(previous.id);assert(current);assert.equal(current.answer,previous.answer);assert.deepEqual(current.options.map(o=>[o.id,o.correct]),previous.options.map(o=>[o.id,o.correct]));assert.notEqual(restore.questionRevision(current),restore.questionRevision(previous));}
+for(const previous of auditArchive){const started=Date.now();const timed=false;const attempt={id:'audit-v2-test',qs:[previous],orders:[previous.options],answers:{0:previous.answer},flags:[],pos:0,timed,started,end:0,source:'bank'};const saved=restore.serializeBank(attempt);assert(saved);const resumed=restore.restoreBankDraft(saved,restore.priorRevisionPool(saved,[...live.values()],auditArchive));assert(resumed);assert.equal(resumed.answers[0],previous.answer);assert.equal(resumed.qs[0].stem,previous.stem);}
+for(const q of activePacks[2])assert.deepEqual(q,activePacks[3].find(x=>x.id===q.id),q.id+' canonical mock mismatch');
+for(let i=1;i<=10;i++){const shard=JSON.parse(readFileSync('content/associate-v2/mock-rounds/20261214-v1/M'+i+'.json','utf8')).questions;assert.equal(shard.length,55);for(const q of shard)assert.deepEqual(q,live.get(q.id),q.id+' fast shard mismatch');}
+const englishHelp=help({...live.get('Q-D2-025'),explanationEn:'ENGLISH_SENTINEL'},false,true,'en');assert(englishHelp.includes('ENGLISH_SENTINEL'));assert(!englishHelp.includes(live.get('Q-D2-025').explanationKo));
+console.log('PASS: Associate v2 archive restoration, canonical mock/shard parity and English explanation');
