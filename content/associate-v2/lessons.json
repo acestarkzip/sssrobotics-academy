@@ -231,8 +231,8 @@
           "id": "CX-D1-02-a",
           "language": "usda",
           "title": "Attribute vs relationship on a robot gripper",
-          "code": "#usda 1.0\n\ndef Xform \"Gripper\"\n{\n    def Mesh \"Finger\"\n    {\n        float3[] extent = [(-0.01, -0.01, 0), (0.01, 0.01, 0.08)]\n        rel material:binding = </Gripper/Looks/Rubber>\n        string notes = \"/Gripper/Looks/Rubber\"\n    }\n\n    def Scope \"Looks\"\n    {\n        def Material \"Rubber\"\n        {\n        }\n    }\n}\n",
-          "explanationKo": "extent는 어트리뷰트, material:binding은 릴레이션십입니다. notes 문자열에 같은 경로를 적어도 재질 바인딩으로 동작하지 않고, 레퍼런스 시 리맵되지도 않습니다."
+          "code": "#usda 1.0\n\ndef Xform \"Gripper\"\n{\n    def Mesh \"Finger\" (\n        prepend apiSchemas = [\"MaterialBindingAPI\"]\n    )\n    {\n        float3[] extent = [(-0.01, -0.01, 0), (0.01, 0.01, 0.08)]\n        rel material:binding = </Gripper/Looks/Rubber>\n        string notes = \"/Gripper/Looks/Rubber\"\n    }\n\n    def Scope \"Looks\"\n    {\n        def Material \"Rubber\"\n        {\n        }\n    }\n}\n",
+          "explanationKo": "extent는 어트리뷰트, material:binding은 릴레이션십입니다. MaterialBindingAPI를 명시적으로 적용한 예입니다. notes 문자열에 같은 경로를 적어도 재질 바인딩이나 대상 경로 매핑이 되지 않습니다. 메시 점·면과 실제 셰이더가 생략된 데이터 구조 예시이며 완전한 렌더링 에셋은 아닙니다."
         },
         {
           "id": "CX-D1-02-b",
@@ -395,8 +395,8 @@
           "id": "CX-D1-03-b",
           "language": "shell",
           "title": "Common command-line conversions",
-          "code": "# print a binary layer as text\nusdcat robot.usdc\n\n# convert binary to text\nusdcat robot.usdc -o robot.usda\n\n# package an asset and its dependencies for delivery\nusdzip robot_delivery.usdz --arkitAsset robot.usd\n",
-          "explanationKo": "usdcat은 변환/출력, usdzip은 USDZ 패키지 생성 도구입니다. (도구 옵션은 USD 버전에 따라 다를 수 있으니 --help로 확인하세요.)"
+          "code": "# print a binary layer as text\nusdcat robot.usdc\n\n# convert binary to text\nusdcat robot.usdc -o robot.usda\n\n# Create an ARKit-oriented USDZ package (input asset/dependencies required)\n# Check usdzip --help for version-specific options\nusdzip robot_delivery.usdz --arkitAsset robot.usd\n",
+          "explanationKo": "OpenUSD 명령행 도구와 원본 robot.usdc/robot.usd 및 의존 파일이 준비되어 있어야 합니다. --arkitAsset은 ARKit 호환 전달용 패키징 옵션이며 모든 USDZ 패키징의 필수 옵션은 아닙니다. 설치 버전의 usdzip --help를 확인하세요."
         }
       ],
       "roboticsUseCaseKo": {
@@ -2684,7 +2684,7 @@
         "Asset resolvers (Ar) can map logical identifiers to specific versions.",
         "UsdUtils.ComputeAllDependencies() collects the layers, assets and unresolved paths a file depends on."
       ],
-      "explanationKo": "【이 레슨의 목표】\n최신 작업용 경로와 재현용 고정 버전을 구분하고 리뷰에 필요한 의존성 기록을 설명합니다.\n\n버전 관리에는 서로 다른 두 목적이 있습니다.\n\n1) 편의: '항상 최신 승인본을 쓰고 싶다' → robot/latest/robot.usd 같은 유동(floating) 경로\n2) 재현: '지난주 고객 리뷰 때 본 장면을 그대로 다시 열고 싶다' → robot/v1.4.0/robot.usd 처럼 고정(pinned)된 경로나 식별자\n\n유동 경로만 쓰면 시간이 지나 내용이 바뀌므로 과거 장면을 재현할 수 없습니다. 레이어 스택 구조만 저장해도, 그 안의 각 파일이 어떤 버전이었는지 모르면 재현이 불가능합니다.\n\n따라서 리뷰나 납품 시점에는 '이 결과물을 만든 모든 에셋과 의존성(텍스처 포함)의 정확한 버전 목록(매니페스트)'을 기록해야 합니다. OpenUSD의 에셋 해석기(Ar, Asset Resolver)를 커스터마이즈하면 논리적 식별자를 특정 버전으로 매핑하는 방식도 쓸 수 있습니다.\n\n승인 기록도 마찬가지입니다. 파일 이름에 _approved를 붙이는 것은 승인 기록이 아닙니다. 누가, 언제, 어떤 버전을 승인했는지가 기록되어야 합니다.\n\n【보충: 의존성 목록을 자동으로 모으는 도구】\n버전 매니페스트를 손으로 만들면 빠지는 파일이 생깁니다. Python의 UsdUtils.ComputeAllDependencies(파일 경로)는 그 파일이 서브레이어·레퍼런스·페이로드로 연결한 레이어와 텍스처 같은 에셋, 그리고 찾지 못한 경로를 한 번에 돌려줍니다. 이 결과를 정확한 버전 정보와 함께 기록하면 재현 가능한 매니페스트가 됩니다.\n\n【그림으로 보기】\n[작업 중] robot/latest → 오늘의 승인본\n[납품 기록] cell v5\n  ├ robot v1.4\n  ├ gripper v2.1\n  └ texture v3\n       ↓ 같은 식별자와 해석 환경\n[과거 리뷰를 다시 열 수 있는 조건]\n\n【로봇 실무에서 판단하기】\n고객이 지난주 로봇 셀을 다시 보여 달라고 요청했다고 가정합니다. cell.usda 자체는 같아도 robot/latest가 새 버전을 가리키면 그때의 장면이 아닐 수 있습니다. 당시 로봇, 그리퍼, 텍스처 버전과 경로 해석 설정을 기록하고 해당 버전을 실제로 보관해야 합니다. 외부 플러그인과 소비자 버전도 필요한 경우 기록합니다. 의존성 목록을 얻는 것 자체가 버전을 고정하는 것은 아닙니다.\n\n【스스로 확인】\nQ. 모든 레이어의 정확한 버전을 기록하지 않고 루트 파일만 보관하면 충분할까요?\nA. 아닙니다. 연결된 의존성이 변경될 수 있으므로 필요한 버전과 해석 환경을 함께 보존해야 합니다.\n\n【시험 영어】\npinned version = 고정 버전 / reproducible delivery = 재현 가능한 납품\n\n【심화 이해: 핵심 판단 기준】\n재현성은 고정된 이름만으로 확보되지 않습니다. 버전 내용이 실제로 보존되고 해석 환경이 재현되어야 합니다.\n\n【상황형 판단 실습】\n상황: 고객 승인 시점에는 그리퍼 v2.1과 텍스처 v3을 사용했는데, 일주일 후 latest 경로가 새 릴리스로 변경되었습니다.\n\n판단 절차\n① 고객 승인 시점의 루트와 의존 파일 버전을 기록합니다. ② 누락된 의존 경로를 찾아 해결하고 불변 릴리스를 보관합니다. ③ 필요한 리졸버 설정, 플러그인, 소비 도구 버전 및 선택 상태를 기록합니다. ④ 별도 환경에서 다시 열고 승인 기준에 맞는지 검사합니다.\n\n【혼동하기 쉬운 개념 비교】\n의존성 스캔 = 무엇이 필요한지 조사. 매니페스트 = 정확히 어떤 버전인지 기록. 재현 검사 = 해당 입력으로 결과를 다시 확보할 수 있는지 확인.\n\n【추가 스스로 확인】\nQ. 파일명에 v2를 붙였지만 같은 파일을 계속 덮어쓴다면 고정 버전일까요?\nA. 아닙니다. 이름이 고정되어도 내용이 바뀌면 과거 결과를 재현할 수 없습니다.\n\n【추가 시험 영어】\nimmutable release = 불변 릴리스",
+      "explanationKo": "【이 레슨의 목표】\n최신 작업용 경로와 재현용 고정 버전을 구분하고 리뷰에 필요한 의존성 기록을 설명합니다.\n\n버전 관리에는 서로 다른 두 목적이 있습니다.\n\n1) 편의: '항상 최신 승인본을 쓰고 싶다' → robot/latest/robot.usd 같은 유동(floating) 경로\n2) 재현: '지난주 고객 리뷰 때 본 장면을 그대로 다시 열고 싶다' → robot/v1.4.0/robot.usd 처럼 고정(pinned)된 경로나 식별자\n\n유동 경로만 쓰면 시간이 지나 내용이 바뀌므로 과거 장면을 재현할 수 없습니다. 레이어 스택 구조만 저장해도, 그 안의 각 파일이 어떤 버전이었는지 모르면 재현이 불가능합니다.\n\n따라서 리뷰나 납품 시점에는 '이 결과물을 만든 모든 에셋과 의존성(텍스처 포함)의 정확한 버전 목록(매니페스트)'을 기록해야 합니다. OpenUSD의 에셋 해석기(Ar, Asset Resolver)를 커스터마이즈하면 논리적 식별자를 특정 버전으로 매핑하는 방식도 쓸 수 있습니다.\n\n승인 기록도 마찬가지입니다. 파일 이름에 _approved를 붙이는 것은 승인 기록이 아닙니다. 누가, 언제, 어떤 버전을 승인했는지가 기록되어야 합니다.\n\n【보충: 의존성 목록을 자동으로 모으는 도구】\n버전 매니페스트를 손으로 만들면 빠지는 파일이 생깁니다. Python의 UsdUtils.ComputeAllDependencies(파일 경로)는 그 파일이 서브레이어·레퍼런스·페이로드로 연결한 레이어와 텍스처 같은 에셋, 그리고 찾지 못한 경로를 한 번에 돌려줍니다. 이 결과에 불변 버전 또는 파일 해시, 실제 파일 보존, 필요한 리졸버·도구 환경을 함께 기록하고 재개방 검증을 수행해야 재현 가능한 매니페스트가 됩니다.\n\n【그림으로 보기】\n[작업 중] robot/latest → 오늘의 승인본\n[납품 기록] cell v5\n  ├ robot v1.4\n  ├ gripper v2.1\n  └ texture v3\n       ↓ 같은 식별자와 해석 환경\n[과거 리뷰를 다시 열 수 있는 조건]\n\n【로봇 실무에서 판단하기】\n고객이 지난주 로봇 셀을 다시 보여 달라고 요청했다고 가정합니다. cell.usda 자체는 같아도 robot/latest가 새 버전을 가리키면 그때의 장면이 아닐 수 있습니다. 당시 로봇, 그리퍼, 텍스처 버전과 경로 해석 설정을 기록하고 해당 버전을 실제로 보관해야 합니다. 외부 플러그인과 소비자 버전도 필요한 경우 기록합니다. 의존성 목록을 얻는 것 자체가 버전을 고정하는 것은 아닙니다.\n\n【스스로 확인】\nQ. 모든 레이어의 정확한 버전을 기록하지 않고 루트 파일만 보관하면 충분할까요?\nA. 아닙니다. 연결된 의존성이 변경될 수 있으므로 필요한 버전과 해석 환경을 함께 보존해야 합니다.\n\n【시험 영어】\npinned version = 고정 버전 / reproducible delivery = 재현 가능한 납품\n\n【심화 이해: 핵심 판단 기준】\n재현성은 고정된 이름만으로 확보되지 않습니다. 버전 내용이 실제로 보존되고 해석 환경이 재현되어야 합니다.\n\n【상황형 판단 실습】\n상황: 고객 승인 시점에는 그리퍼 v2.1과 텍스처 v3을 사용했는데, 일주일 후 latest 경로가 새 릴리스로 변경되었습니다.\n\n판단 절차\n① 고객 승인 시점의 루트와 의존 파일 버전을 기록합니다. ② 누락된 의존 경로를 찾아 해결하고 불변 릴리스를 보관합니다. ③ 필요한 리졸버 설정, 플러그인, 소비 도구 버전 및 선택 상태를 기록합니다. ④ 별도 환경에서 다시 열고 승인 기준에 맞는지 검사합니다.\n\n【혼동하기 쉬운 개념 비교】\n의존성 스캔 = 무엇이 필요한지 조사. 매니페스트 = 정확히 어떤 버전인지 기록. 재현 검사 = 해당 입력으로 결과를 다시 확보할 수 있는지 확인.\n\n【추가 스스로 확인】\nQ. 파일명에 v2를 붙였지만 같은 파일을 계속 덮어쓴다면 고정 버전일까요?\nA. 아닙니다. 이름이 고정되어도 내용이 바뀌면 과거 결과를 재현할 수 없습니다.\n\n【추가 시험 영어】\nimmutable release = 불변 릴리스",
       "keyTerms": [
         {
           "term": "Pinned version",
@@ -2711,9 +2711,9 @@
         {
           "id": "CX-D3-04-a",
           "language": "python",
-          "title": "Record a dependency manifest for a review",
-          "code": "from pxr import Usd, Sdf, UsdUtils\nimport json, os, tempfile\n\nd = tempfile.mkdtemp()\nSdf.Layer.CreateNew(os.path.join(d, \"robot_v1.4.0.usda\")).Save()\nshot = Sdf.Layer.CreateNew(os.path.join(d, \"review_shot.usda\"))\nshot.subLayerPaths.append(\"./robot_v1.4.0.usda\")\nshot.Save()\n\nlayers, assets, unresolved = UsdUtils.ComputeAllDependencies(shot.identifier)\nmanifest = {\n    \"deliverable\": \"review_shot.usda\",\n    \"layers\": [os.path.basename(l.realPath) for l in layers],\n    \"unresolved\": list(unresolved),\n}\nprint(json.dumps(manifest, indent=2))\n",
-          "explanationKo": "UsdUtils.ComputeAllDependencies로 결과물이 의존하는 레이어/에셋을 수집해 리뷰 기록에 남길 수 있습니다."
+          "title": "Inventory local dependencies and fingerprint retained files",
+          "code": "from pxr import Sdf, UsdUtils, Usd\nfrom pathlib import Path\nimport hashlib, json, tempfile\n\nwith tempfile.TemporaryDirectory() as directory:\n    root = Path(directory)\n    asset = Sdf.Layer.CreateNew(str(root / \"robot_v1.4.0.usda\"))\n    asset.Save()\n    shot = Sdf.Layer.CreateNew(str(root / \"review_shot.usda\"))\n    shot.subLayerPaths.append(\"./robot_v1.4.0.usda\")\n    shot.Save()\n    layers, assets, unresolved = UsdUtils.ComputeAllDependencies(shot.identifier)\n\n    def record(path):\n        p = Path(str(path))\n        if not p.is_file():\n            return {\"path\": str(path), \"sha256\": None}\n        return {\"path\": str(p.relative_to(root)) if p.is_relative_to(root)\n                else str(p), \"sha256\": hashlib.sha256(p.read_bytes()).hexdigest()}\n\n    manifest = {\n        \"deliverable\": record(shot.realPath),\n        \"layers\": [record(layer.realPath) for layer in layers],\n        \"other_assets\": [record(path) for path in assets],\n        \"unresolved\": [str(path) for path in unresolved],\n        \"usd_version\": list(Usd.GetVersion()),\n    }\n    print(json.dumps(manifest, indent=2))\n",
+          "explanationKo": "로컬 실습 파일의 의존 레이어·기타 에셋·미해결 경로와 SHA-256 해시, OpenUSD 버전을 기록합니다. 해시는 실제 파일 내용을 식별하지만 파일 자체를 보관하지는 않습니다. 실제 배포에는 파일 또는 불변 버전 보존, 리졸버 환경 기록, 패키지·원격 에셋의 별도 처리, 수신 환경에서 재개방 검증이 추가로 필요합니다. 이 예제의 임시 파일은 실습 종료 후 삭제됩니다."
         },
         {
           "id": "CX-D3-04-b",
@@ -3160,7 +3160,7 @@
           "language": "python",
           "title": "A tiny guideline checker",
           "code": "from pxr import Usd, UsdGeom, Sdf\n\nlayer = Sdf.Layer.CreateAnonymous(\"gripper.usda\")\nlayer.ImportFromString(\"\"\"#usda 1.0\n(\n    defaultPrim = \"Gripper\"\n    upAxis = \"Z\"\n)\ndef Xform \"Gripper\" (\n    kind = \"component\"\n)\n{\n    def Mesh \"Body\"\n    {\n        asset sss:texture = @/Users/kim/Desktop/steel.png@\n    }\n}\n\"\"\")\nstage = Usd.Stage.Open(layer)\n\nproblems = []\nif not stage.GetDefaultPrim():\n    problems.append(\"missing defaultPrim\")\nif not stage.HasAuthoredMetadata(\"metersPerUnit\"):\n    problems.append(\"metersPerUnit not authored (fallback is 0.01 = cm)\")\nif UsdGeom.GetStageUpAxis(stage) != UsdGeom.Tokens.z:\n    problems.append(\"upAxis must be Z\")\nfor prim in stage.Traverse():\n    for attr in prim.GetAttributes():\n        v = attr.Get()\n        if isinstance(v, Sdf.AssetPath) and v.path.startswith(\"/\"):\n            problems.append(f\"absolute asset path on {attr.GetPath()}\")\nprint(problems or \"OK\")\n",
-          "explanationKo": "단위 미작성, 절대 경로 텍스처 같은 계약 위반을 자동으로 찾아냅니다. 실제 파이프라인에서는 usdchecker/UsdValidation 규칙과 함께 사용합니다."
+          "explanationKo": "단위 미작성과 POSIX 절대 에셋 경로를 찾아내는 작은 예제입니다. 완전한 검사기는 아닙니다. 실제 검증에는 Windows 경로, 에셋 배열, 타임 샘플, 리졸버 컨텍스트, 누락 의존성 및 프로젝트별 계약 규칙도 검사해야 합니다."
         },
         {
           "id": "CX-D3-07-b",
@@ -3563,7 +3563,7 @@
       "prerequisiteLessonIds": [
         "L-D4-01"
       ],
-      "summaryEn": "Hydra is OpenUSD's rendering framework. It sits between scene data and renderers. In classic Hydra, a scene delegate (UsdImaging for USD stages) provides scene information, the render index tracks changes and manages what will be drawn, and a render delegate (for example HdStorm, the real-time delegate used by usdview) produces images. Because of this split, an application integrates once and switches renderers by swapping delegates. Switching a render delegate does not itself author opinions into layers.\n\nApplied reasoning: Hydra connects scene data to renderer integration. A renderer change does not by itself author opinions into the scene. Classic delegate terminology and newer scene-index architecture should be distinguished when reading implementation documentation.\n\nDecision checkpoint: Distinguish classic Hydra terminology from newer scene-index implementations.",
+      "summaryEn": "Hydra is OpenUSD's rendering framework. It sits between scene data and renderers. In classic Hydra, a scene delegate (UsdImaging for USD stages) provides scene information, the render index tracks changes and manages what will be drawn, and a render delegate (for example HdStorm, the real-time delegate used by usdview) produces images. Each classic render index is associated with one render delegate. A compatible app may select another renderer when its plugin is supported. Hydra 2 also uses scene indexes; the classic three-role model is not the only architecture. Switching a render delegate does not itself author opinions into layers.\n\nApplied reasoning: Hydra connects scene data to renderer integration. A renderer change does not by itself author opinions into the scene. Classic delegate terminology and newer scene-index architecture should be distinguished when reading implementation documentation.\n\nDecision checkpoint: Distinguish classic Hydra terminology from newer scene-index implementations.",
       "keyPointsEn": [
         "Hydra sits between scene data and renderers.",
         "Three parts: scene delegate (UsdImaging for USD), render index, render delegate.",
@@ -3609,16 +3609,16 @@
         {
           "id": "CX-D4-02-a",
           "language": "text",
-          "title": "Hydra data flow",
-          "code": "USD Stage (layers composed)\n      |\n      v\nUsdImaging  (scene delegate: provides scene information)\n      |\n      v\n  Render index  (tracks changes, manages the scene)\n      |\n      +--> Storm render delegate      (real-time preview)\n      +--> Path-tracer render delegate (final-quality images)\n      +--> Custom delegate             (e.g. sensor simulation)",
-          "explanationKo": "Hydra의 데이터 흐름을 글자로 그린 그림입니다. 하나의 스테이지가 렌더 인덱스를 거쳐 여러 렌더 델리게이트로 갈 수 있습니다. 화살표가 모두 아래 방향(읽기)이라는 점에 주목하세요."
+          "title": "Classic Hydra data flow: one selected delegate",
+          "code": "Classic Hydra (conceptual flow; not runnable code)\nUSD Stage (composed scene data)\n        |\n        v\nUsdImaging / scene delegate\n        |\n        v\nRender index (manages renderable scene and changes)\n        |\n        v\nSelected render delegate (one per render index)\n        |\n        v\nRendered image (e.g. Storm)\n\nOther compatible renderers can be selected in a supported app.\nHydra 2 uses scene indexes; this is the classic model.",
+          "explanationKo": "클래식 Hydra의 역할을 보여 주는 개념도입니다. 렌더 인덱스 하나는 렌더 델리게이트 하나와 연결됩니다. 호환 렌더러를 선택할 수 있지만 동시에 여러 델리게이트가 같은 인덱스에 연결된다는 뜻은 아닙니다. Hydra 2의 씬 인덱스 방식과 구분하세요."
         },
         {
           "id": "CX-D4-02-b",
           "language": "shell",
           "title": "Choosing a renderer in usdview",
-          "code": "# open a stage in usdview (Hydra-based; uses HdStorm for real-time viewing)\nusdview robot_cell.usda\n\n# list or pick a different render delegate if plugins are installed\nusdview --renderer Storm robot_cell.usda\n",
-          "explanationKo": "usdview는 Hydra 기반 뷰어입니다. 기본은 Storm이고, 다른 렌더 델리게이트 플러그인이 설치되어 있으면 --renderer로 고를 수 있습니다. 설치 상태와 버전에 따라 선택지가 다릅니다."
+          "code": "# Open a stage (requires an installed usdview GUI and input file)\nusdview robot_cell.usda\n\n# Check available options and installed renderer names\nusdview --help\n\n# Choose Storm if supported by this build\nusdview --renderer Storm robot_cell.usda\n",
+          "explanationKo": "usdview는 GUI와 렌더러 플러그인이 설치된 OpenUSD 환경이 필요합니다. --help에서 해당 설치본의 옵션과 렌더러 이름을 확인한 뒤 Storm을 선택합니다. usd-core Python 패키지만으로 GUI 실행까지 보장되지는 않습니다."
         }
       ],
       "roboticsUseCaseKo": {
@@ -3740,7 +3740,7 @@
         "Store review settings explicitly (e.g. in a review layer) so others can reproduce them.",
         "Hydra compatibility means data can flow, not that every renderer interprets materials identically."
       ],
-      "explanationKo": "【이 레슨의 목표】\n인터랙티브 미리보기와 오프라인 시각화의 목적을 구분하고 재현 가능한 리뷰 조건을 구성합니다.\n\n리뷰어 A와 B가 '같은 USD 파일'을 열었는데 이미지가 다르게 보이는 일은 흔합니다. 비교 가능한 리뷰를 하려면 렌더링 환경 전체를 맞춰야 합니다.\n\n맞춰야 할 항목\n• 렌더 델리게이트와 버전 (Storm vs 패스 트레이서)\n• 렌더러 설정 (샘플 수, 해상도 등)\n• 컬러 매니지먼트 (색 공간, 디스플레이 변환)\n• 카메라 (어떤 카메라 프림, 초점 거리)\n• 조명 (어떤 조명 레이어 사용)\n• 씬 상태 (배리언트 선택, 페이로드 로드 여부, 타임코드, 세션 레이어 오버라이드)\n\nHydra 덕분에 여러 렌더러가 같은 데이터를 받을 수 있지만, '아키텍처 호환성 = 동일한 이미지'는 아닙니다. 렌더러마다 재질 해석, 조명 계산 방식이 다를 수 있습니다.\n\n실무 팁: 리뷰용 카메라·조명·배리언트 선택을 별도의 리뷰 레이어로 만들고, 렌더러 설정을 문서화해 함께 공유하면 재현성이 높아집니다.\n\n【그림으로 보기】\n[같은 합성 스테이지]\n   ├ 빠른 인터랙티브 렌더러 → 배치·조작 리뷰\n   └ 오프라인 렌더러 → 고품질 조명·재질 검토\n[비교 조건] 카메라 + 시간 + 조명 + 렌더 설정\n\n【로봇 실무에서 판단하기】\n로봇 셀의 위치와 간섭 가능성을 빠르게 살펴볼 때는 반응성이 중요한 인터랙티브 시각화를 사용할 수 있습니다. 고객에게 최종 재질과 조명을 보여줄 때는 더 많은 계산을 사용하는 오프라인 렌더링이 적합할 수 있습니다. 그러나 이미지가 같지 않다고 해서 USD 장면이 달라졌다고 단정할 수 없습니다. 먼저 같은 카메라와 시간, 배리언트, 로드 상태인지 확인하고 렌더러의 기능과 설정을 비교합니다. 실제 충돌 여부는 시각적 확인만으로 확정하지 않습니다.\n\n【스스로 확인】\nQ. Hydra를 지원하는 두 앱이 다른 색을 표시합니다. 파일 손상으로 판단할까요?\nA. 먼저 재질 지원, 컬러 매니지먼트와 렌더 설정 차이를 확인합니다.\n\n【시험 영어】\ninteractive visualization = 인터랙티브 시각화 / offline rendering = 오프라인 렌더링\n\n【심화 이해: 핵심 판단 기준】\n비교 가능한 시각화 리뷰에는 장면 상태와 렌더 환경을 함께 기록해야 합니다. 이미지의 일치와 데이터의 일치는 서로 다른 검증 목표입니다.\n\n【상황형 판단 실습】\n상황: 두 리뷰어가 같은 로봇 셀 파일을 열었지만 로봇 자세와 금속 표면의 색상이 다릅니다.\n\n판단 절차\n① 자세 차이는 시간, 배리언트, 세션 오피니언, 로드 및 시뮬레이션 상태부터 확인합니다. ② 색 차이는 재질 지원, 색 관리, 조명 및 렌더러 설정을 확인합니다. ③ 같은 카메라와 동일한 비교 조건에서 다시 렌더링합니다. ④ 실제 안전 간섭은 별도의 기하·물리 검사로 확인합니다.\n\n【혼동하기 쉬운 개념 비교】\n인터랙티브 리뷰 = 응답성과 조작 편의 중시. 오프라인 리뷰 = 이미지 품질 및 계산 정확도 중시. 같은 USD 파일이나 Hydra 호환성만으로 픽셀 일치를 보장할 수 없습니다.\n\n【추가 스스로 확인】\nQ. 카메라와 시간은 같지만 색 공간 설정이 다르면 이미지가 달라질 수 있을까요?\nA. 그렇습니다. 데이터 자체의 변경인지 렌더 환경의 차이인지 분리해서 조사합니다.\n\n【추가 시험 영어】\nreview configuration = 리뷰 구성",
+      "explanationKo": "【이 레슨의 목표】\n인터랙티브 미리보기와 오프라인 시각화의 목적을 구분하고 재현 가능한 리뷰 조건을 구성합니다.\n\n리뷰어 A와 B가 '같은 USD 파일'을 열었는데 이미지가 다르게 보이는 일은 흔합니다. 비교 가능한 리뷰를 하려면 렌더링 환경 전체를 맞춰야 합니다.\n\n맞춰야 할 항목\n• 렌더 델리게이트와 버전 (Storm vs 패스 트레이서)\n• 렌더러 설정 (샘플 수, 해상도 등)\n• 컬러 매니지먼트 (색 공간, 디스플레이 변환)\n• 카메라 (어떤 카메라 프림, 초점 거리)\n• 조명 (어떤 조명 레이어 사용)\n• 씬 상태 (배리언트 선택, 페이로드 로드 여부, 타임코드, 세션 레이어 오버라이드)\n\nHydra 덕분에 여러 렌더러가 같은 데이터를 받을 수 있지만, '아키텍처 호환성 = 동일한 이미지'는 아닙니다. 렌더러마다 재질 해석, 조명 계산 방식이 다를 수 있습니다.\n\n실무 팁: 리뷰용 카메라·조명·배리언트 선택을 별도의 리뷰 레이어로 만들고, 렌더러 설정을 문서화해 함께 공유하고 소비 앱에서 실제로 적용·검증하면 재현성이 높아집니다. 레이어의 doc 문자열 자체가 렌더러나 재생 시간을 설정하지는 않습니다.\n\n【그림으로 보기】\n[같은 합성 스테이지]\n   ├ 빠른 인터랙티브 렌더러 → 배치·조작 리뷰\n   └ 오프라인 렌더러 → 고품질 조명·재질 검토\n[비교 조건] 카메라 + 시간 + 조명 + 렌더 설정\n\n【로봇 실무에서 판단하기】\n로봇 셀의 위치와 간섭 가능성을 빠르게 살펴볼 때는 반응성이 중요한 인터랙티브 시각화를 사용할 수 있습니다. 고객에게 최종 재질과 조명을 보여줄 때는 더 많은 계산을 사용하는 오프라인 렌더링이 적합할 수 있습니다. 그러나 이미지가 같지 않다고 해서 USD 장면이 달라졌다고 단정할 수 없습니다. 먼저 같은 카메라와 시간, 배리언트, 로드 상태인지 확인하고 렌더러의 기능과 설정을 비교합니다. 실제 충돌 여부는 시각적 확인만으로 확정하지 않습니다.\n\n【스스로 확인】\nQ. Hydra를 지원하는 두 앱이 다른 색을 표시합니다. 파일 손상으로 판단할까요?\nA. 먼저 재질 지원, 컬러 매니지먼트와 렌더 설정 차이를 확인합니다.\n\n【시험 영어】\ninteractive visualization = 인터랙티브 시각화 / offline rendering = 오프라인 렌더링\n\n【심화 이해: 핵심 판단 기준】\n비교 가능한 시각화 리뷰에는 장면 상태와 렌더 환경을 함께 기록해야 합니다. 이미지의 일치와 데이터의 일치는 서로 다른 검증 목표입니다.\n\n【상황형 판단 실습】\n상황: 두 리뷰어가 같은 로봇 셀 파일을 열었지만 로봇 자세와 금속 표면의 색상이 다릅니다.\n\n판단 절차\n① 자세 차이는 시간, 배리언트, 세션 오피니언, 로드 및 시뮬레이션 상태부터 확인합니다. ② 색 차이는 재질 지원, 색 관리, 조명 및 렌더러 설정을 확인합니다. ③ 같은 카메라와 동일한 비교 조건에서 다시 렌더링합니다. ④ 실제 안전 간섭은 별도의 기하·물리 검사로 확인합니다.\n\n【혼동하기 쉬운 개념 비교】\n인터랙티브 리뷰 = 응답성과 조작 편의 중시. 오프라인 리뷰 = 이미지 품질 및 계산 정확도 중시. 같은 USD 파일이나 Hydra 호환성만으로 픽셀 일치를 보장할 수 없습니다.\n\n【추가 스스로 확인】\nQ. 카메라와 시간은 같지만 색 공간 설정이 다르면 이미지가 달라질 수 있을까요?\nA. 그렇습니다. 데이터 자체의 변경인지 렌더 환경의 차이인지 분리해서 조사합니다.\n\n【추가 시험 영어】\nreview configuration = 리뷰 구성",
       "keyTerms": [
         {
           "term": "Color management",
@@ -3764,7 +3764,7 @@
           "language": "usda",
           "title": "A review layer that pins scene state",
           "code": "#usda 1.0\n(\n    doc = \"Review setup v3: delegate=Storm, display=sRGB, time=48\"\n    subLayers = [\n        @./cell_layout.usda@\n    ]\n)\n\nover \"Cell\"\n{\n    over \"Robot_01\" (\n        variants = {\n            string gripper = \"suction\"\n        }\n    )\n    {\n    }\n}\n\ndef Camera \"ReviewCam\"\n{\n    float focalLength = 35\n    double3 xformOp:translate = (4, -4, 2)\n    uniform token[] xformOpOrder = [\"xformOp:translate\"]\n}\n\ndef DistantLight \"ReviewKey\"\n{\n    float inputs:intensity = 3\n}\n",
-          "explanationKo": "리뷰 카메라, 조명, 배리언트 선택을 한 레이어에 고정했습니다. 렌더러·색 관리 설정은 레이어 문서와 별도 리뷰 지침에 함께 기록합니다."
+          "explanationKo": "리뷰 레이어에 카메라 위치, 조명 강도와 배리언트 선택을 작성한 예시입니다. 실제 카메라 방향, 렌더러·색 관리 설정, 재생 시간 48은 소비 앱이나 별도 리뷰 지침에서 적용해야 합니다. doc 문자열만으로 해당 설정이 자동 적용되지 않으며, 참조되는 cell_layout.usda와 배리언트가 있어야 합니다."
         }
       ],
       "roboticsUseCaseKo": {
@@ -4486,8 +4486,8 @@
           "id": "CX-D4-08-a",
           "language": "python",
           "title": "Check which OpenUSD version a tool environment uses",
-          "code": "from pxr import Usd\n\nmajor, minor, patch = Usd.GetVersion()      # e.g. (0, 26, 11) for release 26.11\nprint(f\"OpenUSD runtime version: {minor}.{patch:02d}\")\n# Record this in acceptance tests: community standards do not replace\n# product- and version-specific verification.\n",
-          "explanationKo": "툴 환경의 USD 버전을 기록하는 것은 버전별 수용 테스트의 기본입니다."
+          "code": "from pxr import Usd\n\n# Keep the complete runtime version tuple, not a guessed product version.\nversion = Usd.GetVersion()\nprint(\"OpenUSD runtime version:\", \".\".join(map(str, version)))\n# Record separately the product version, plugins and acceptance-test results.\n",
+          "explanationKo": "설치된 OpenUSD 런타임의 버전 튜플 전체를 기록합니다. 도구 제품 버전, 플러그인 및 기능 지원은 이 값과 별도로 수용 테스트에서 확인합니다."
         }
       ],
       "roboticsUseCaseKo": {
