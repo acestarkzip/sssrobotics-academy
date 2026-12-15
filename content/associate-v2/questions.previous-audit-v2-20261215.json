@@ -1,0 +1,726 @@
+{
+  "schemaVersion": "1.1.0",
+  "note": "Pre-audit question revisions for restoring saved attempts; not used in new sessions.",
+  "questions": [
+    {
+      "id": "Q-D2-025",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "By default, what does Usd.Stage.Open(path) do with payloads?",
+      "stemKo": "기본 설정에서 Usd.Stage.Open(path)는 페이로드(Payload)를 어떻게 처리합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Loads all payloads",
+          "textKo": "모든 페이로드를 로드한다",
+          "correct": true,
+          "explanationKo": "[정답] 기본 로드 정책은 LoadAll입니다. 따로 지정하지 않으면 스테이지를 열 때 모든 페이로드를 불러옵니다.",
+          "explanationEn": "LoadAll is the default initial load policy and loads payload contents."
+        },
+        {
+          "id": "B",
+          "text": "Loads no payloads",
+          "textKo": "페이로드를 하나도 로드하지 않는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 페이로드는 기본이 꺼짐] 로드하지 않으려면 LoadNone을 직접 지정해야 합니다. 기본은 모두 로드입니다.",
+          "explanationEn": "LoadNone must be explicitly requested to start without payload contents."
+        },
+        {
+          "id": "C",
+          "text": "Deletes the payload arcs",
+          "textKo": "페이로드 아크를 삭제한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 열기가 파일을 바꾼다] 스테이지를 여는 것만으로 레이어 내용이 바뀌거나 아크가 지워지지 않습니다.",
+          "explanationEn": "Opening a stage does not delete authored payload arcs."
+        },
+        {
+          "id": "D",
+          "text": "Loads only payloads in .usdc files",
+          "textKo": ".usdc 파일 안의 페이로드만 로드한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 포맷에 따라 로드] 로드 여부는 파일 포맷과 관계없이 로드 정책으로 정해집니다.",
+          "explanationEn": "Initial loading is controlled by the load policy, not USDA versus USDC encoding."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 기본은 모든 페이로드를 로드합니다.\n\n왜 그런가요?\n페이로드는 '끌 수 있는' 레퍼런스이지 '꺼져 있는' 레퍼런스가 아닙니다. 끄려면 Usd.Stage.LoadNone으로 열거나 필요 없는 경로를 Unload해야 합니다.\n\n기억 팁: 기본 = LoadAll, 끄려면 LoadNone.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 2번째 문단",
+      "sourceIds": [
+        "R10"
+      ],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Usd.Stage.Open(path) uses LoadAll by default, so payload contents are initially loaded. To defer them, specify Usd.Stage.LoadNone or use suitable selective load and unload operations. Remember: payloads are load-controllable, not unloaded by default."
+    },
+    {
+      "id": "Q-D2-044",
+      "domainId": "D2",
+      "objectiveId": "2.6",
+      "lessonIds": [
+        "L-D2-06"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A prim's 'module' variant set has 'lift' selected, with 'conveyor' as the alternative. After stage.Flatten(), what does the flattened layer contain?",
+      "stemKo": "어떤 프림(Prim)의 'module' 배리언트 세트(Variant Set)에서 'lift'가 선택되어 있고 대안은 'conveyor'입니다. stage.Flatten() 뒤 평탄화(Flatten)된 레이어(Layer)에는 무엇이 들어 있습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Both variants with no selection, so the layer can be re-authored",
+          "textKo": "선택 없이 두 배리언트가 모두 남아 다시 고를 수 있다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 평탄화는 구조를 보존] Stage.Flatten 결과에는 배리언트 세트 구조가 남지 않습니다.",
+          "explanationEn": "Stage flattening does not retain the original unselected variant alternatives for re-authoring."
+        },
+        {
+          "id": "B",
+          "text": "Neither variant, because flattening drops all variant data",
+          "textKo": "평탄화는 배리언트 데이터를 버리므로 어느 쪽 오피니언도 없다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 배리언트는 통째로 버려진다] 선택된 lift의 오피니언은 결과에 구워져 남습니다. 버려지는 것은 대안입니다.",
+          "explanationEn": "The selected lift opinions remain in the composed snapshot; only retaining neither is incorrect."
+        },
+        {
+          "id": "C",
+          "text": "Both variants kept, with 'lift' still recorded as the selection",
+          "textKo": "두 배리언트가 모두 보존되고 'lift'가 선택으로 기록된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어 스택 평탄화와 혼동] 구조를 보존하는 것은 FlattenLayerStack에 가깝습니다. Stage.Flatten은 선택 결과만 굽습니다.",
+          "explanationEn": "Flattening a stage differs from flattening a layer stack; the stage result does not retain both variant alternatives."
+        },
+        {
+          "id": "D",
+          "text": "Only the baked 'lift' opinions, with no variant set left",
+          "textKo": "구워진 'lift' 오피니언만 있고 배리언트 세트는 없다",
+          "correct": true,
+          "explanationKo": "[정답] Flatten은 지금 보이는 합성 결과를 그대로 굽습니다. 선택된 lift 내용만 일반 오피니언으로 남고, conveyor와 세트 구조는 사라집니다.",
+          "explanationEn": "The active lift result is baked into the flattened layer, without the original variant set."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 선택된 'lift' 내용만 구워져 남습니다.\n\n왜 그런가요?\nStage.Flatten은 사진을 찍는 것과 같습니다. 지금 보이는 모습(lift)만 남고, 다른 선택지(conveyor)는 사진에 담기지 않습니다. 그래서 전달용으로 평탄화할 때는 대안을 잃는다는 점을 알고 써야 합니다.\n\n기억 팁: Flatten = 지금 모습만 찍은 사진.\n\n다시 볼 곳: 레슨 「배리언트 세트」 본문 5번째 문단",
+      "sourceIds": [
+        "R11",
+        "R29"
+      ],
+      "tags": [
+        "scope:advanced",
+        "skill:분석",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Stage.Flatten() captures the currently composed scene: the selected lift opinions are baked into the flattened result and the alternative conveyor configuration and variant set structure are not retained. This is useful for snapshots but removes the original selection flexibility. Remember: flatten captures the current composed result."
+    },
+    {
+      "id": "Q-D2-052",
+      "domainId": "D2",
+      "objectiveId": "2.7",
+      "lessonIds": [
+        "L-D2-07"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A prim's override is authored correctly in a participating layer, but the prim does not appear in stage.Traverse() at all. Which cause should you check?",
+      "stemKo": "어떤 프림(Prim)의 오버라이드가 참여 중인 레이어(Layer)에 올바르게 작성되어 있는데, 그 프림이 stage.Traverse()에 전혀 나타나지 않습니다. 어떤 원인을 확인해야 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Its values are time-sampled, which hides the prim from traversal",
+          "textKo": "값이 타임 샘플이라서 프림이 순회에서 숨겨진다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 애니메이션 프림은 숨는다] 타임 샘플 여부는 순회에 영향을 주지 않습니다.",
+          "explanationEn": "Time-sampled attributes do not cause a prim to be omitted from traversal."
+        },
+        {
+          "id": "B",
+          "text": "The prim has more properties than Traverse is able to visit",
+          "textKo": "프림의 프로퍼티 수가 Traverse가 방문할 수 있는 한도를 넘는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 큰 프림은 건너뛴다] 프로퍼티 개수에 따른 순회 제한은 없습니다.",
+          "explanationEn": "Default traversal does not exclude prims because they have too many properties."
+        },
+        {
+          "id": "C",
+          "text": "It or an ancestor is inactive, or it sits in an unloaded payload",
+          "textKo": "그 프림이나 조상이 비활성이거나, 언로드된 페이로드 안에 있다",
+          "correct": true,
+          "explanationKo": "[정답] active = false인 프림(과 그 하위)과 언로드된 페이로드의 내용은 기본 순회에 나오지 않습니다. 둘 다 확인할 항목입니다.",
+          "explanationEn": "Inactive prims and unloaded payload content can be absent from default traversal, making these relevant checks."
+        },
+        {
+          "id": "D",
+          "text": "The layer uses Z-up, so its prims are filtered out of traversal",
+          "textKo": "레이어가 Z-up이라 프림이 순회에서 걸러진다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 축 설정이 순회에 영향] upAxis는 방향 해석 정보일 뿐 순회 대상에 영향을 주지 않습니다.",
+          "explanationEn": "The upAxis setting describes the scene's coordinate convention, not traversal eligibility."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 비활성 상태와 로드 상태를 확인합니다.\n\n왜 그런가요?\n오피니언이 맞게 적혀 있어도 프림 자체가 합성 결과에 없으면 보이지 않습니다. 진단 체크리스트의 '레이어 참여'와 '로드 상태' 단계, 그리고 active 메타데이터를 확인합니다.\n\n기억 팁: 프림이 통째로 안 보이면 active와 로드 상태부터.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 본문 2번째 문단(2~3번 항목)",
+      "sourceIds": [
+        "R13",
+        "R10"
+      ],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Check whether the prim or an ancestor is inactive, or whether the prim belongs to unloaded payload content. Default traversal visits active, loaded, defined, non-abstract prims, so a correctly authored override does not guarantee the target appears in that traversal. Remember: inspect activation and loading when an entire prim is missing."
+    },
+    {
+      "id": "Q-D4-020",
+      "domainId": "D4",
+      "objectiveId": "4.4",
+      "lessonIds": [
+        "L-D4-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "What does Stage.Flatten() produce?",
+      "stemKo": "Stage.Flatten()은 무엇을 만듭니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A new sublayer stack that keeps the same composition arcs",
+          "textKo": "같은 컴포지션 아크를 유지한 새 서브레이어 스택",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 평탄화는 구조 정리] Flatten은 아크를 남기지 않습니다. 결과는 레이어 하나입니다.",
+          "explanationEn": "Stage flattening does not retain the original sublayer stack and its authoring structure."
+        },
+        {
+          "id": "B",
+          "text": "A rendered preview image of the current stage",
+          "textKo": "현재 스테이지를 렌더링한 미리보기 이미지",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: Flatten = 렌더] Flatten은 이미지가 아니라 USD 레이어를 만듭니다.",
+          "explanationEn": "Flattening produces USD scene data, not a rendered image."
+        },
+        {
+          "id": "C",
+          "text": "A USDZ package that keeps every variant and sublayer",
+          "textKo": "모든 배리언트와 서브레이어를 유지한 USDZ 패키지",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 평탄화 = 패키징] Flatten은 USDZ를 만들지 않고, 선택되지 않은 배리언트는 사라집니다.",
+          "explanationEn": "USDZ packaging is a separate operation, and unselected variant alternatives are not preserved by stage flattening."
+        },
+        {
+          "id": "D",
+          "text": "One layer with the arcs resolved into plain opinions",
+          "textKo": "아크가 일반 오피니언으로 풀린 레이어 하나",
+          "correct": true,
+          "explanationKo": "[정답] 합성 결과를 레이어 하나로 굽습니다. 레퍼런스·서브레이어 같은 아크는 사라지고 그 결과 값만 남습니다.",
+          "explanationEn": "A flattened layer captures the composed result rather than retaining the original external composition arcs."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 아크가 풀린 레이어 하나를 만듭니다.\n\n왜 그런가요?\nFlatten은 '지금 보이는 합성 결과를 사진처럼 굽기'입니다. 아크와 출처 정보가 사라지고, 배리언트는 선택된 것만 남습니다. 단순히 레이어 파일을 이어 붙이는 것과는 다릅니다.\n\n기억 팁: Flatten = 합성 결과를 한 장으로 굽기.\n\n다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 본문 3번째 문단",
+      "sourceIds": [
+        "R29"
+      ],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      },
+      "explanationEn": "Usd.Stage.Flatten() returns a layer representing the currently composed stage. It resolves most composition arcs into authored result data and retains only selected variant results, rather than preserving the original source-layer structure. Native instancing can be preserved through generated internal references. Remember: a flattened stage is a composed snapshot."
+    },
+    {
+      "id": "Q-D4-021",
+      "domainId": "D4",
+      "objectiveId": "4.4",
+      "lessonIds": [
+        "L-D4-04"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "How does UsdUtils.FlattenLayerStack differ from Usd.Stage.Flatten?",
+      "stemKo": "UsdUtils.FlattenLayerStack은 Usd.Stage.Flatten과 어떻게 다릅니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "FlattenLayerStack makes a USDZ package; Stage.Flatten makes a .usda",
+          "textKo": "FlattenLayerStack은 USDZ 패키지를, Stage.Flatten은 .usda를 만든다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름이 다르면 출력 형식이 다르다] 둘 다 레이어 하나를 만듭니다. USDZ 패키징은 별개의 작업입니다.",
+          "explanationEn": "Both operations produce a layer; neither inherently produces a USDZ package."
+        },
+        {
+          "id": "B",
+          "text": "FlattenLayerStack removes every variant set; Stage.Flatten keeps them",
+          "textKo": "FlattenLayerStack은 배리언트 세트를 없애고, Stage.Flatten은 유지한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 역할을 반대로 기억] 반대입니다. 배리언트 세트를 남기는 쪽이 FlattenLayerStack입니다.",
+          "explanationEn": "This reverses their roles: layer-stack flattening can preserve variant sets, while stage flattening bakes their selected results."
+        },
+        {
+          "id": "C",
+          "text": "FlattenLayerStack keeps variant sets; Stage.Flatten bakes them",
+          "textKo": "FlattenLayerStack은 배리언트 세트를 유지하고, Stage.Flatten은 구워 버린다",
+          "correct": true,
+          "explanationKo": "[정답] FlattenLayerStack은 레이어 스택(서브레이어)만 하나로 합치고 배리언트 같은 다른 아크는 남깁니다. Stage.Flatten은 모든 아크를 풀어 선택된 결과만 남깁니다.",
+          "explanationEn": "The layer-stack operation retains other composition structures, whereas stage flattening captures the composed result."
+        },
+        {
+          "id": "D",
+          "text": "They are identical; FlattenLayerStack is an older name for Stage.Flatten",
+          "textKo": "같다. FlattenLayerStack은 Stage.Flatten의 옛 이름일 뿐이다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 비슷한 이름 = 같은 기능] 둘은 합치는 범위가 다릅니다. 내보낸 결과에 남는 구조도 다릅니다.",
+          "explanationEn": "They flatten different scopes and are not interchangeable names for one operation."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. FlattenLayerStack은 배리언트를 남기고, Stage.Flatten은 굽습니다.\n\n왜 그런가요?\nStage.Flatten은 '합성 결과 전체를 사진 한 장으로', FlattenLayerStack은 '레이어 여러 장을 한 장으로 겹치기만'입니다. 도구가 어느 방식으로 내보내는지에 따라 하위 단계에서 남는 구조가 달라지므로 수용 테스트에서 확인합니다.\n\n기억 팁: Stage.Flatten = 전부 굽기, FlattenLayerStack = 레이어만 합치기.\n\n다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 【보충: 두 가지 평탄화】 문단",
+      "sourceIds": [
+        "R29",
+        "R16"
+      ],
+      "tags": [
+        "scope:advanced",
+        "skill:이해",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      },
+      "explanationEn": "UsdUtils.FlattenLayerStack combines the contributing layers of a layer stack while preserving other composition structures such as variant sets and references where applicable. Usd.Stage.Flatten resolves the composed stage into a snapshot, retaining the selected variant result rather than the editable alternatives. Remember: layer-stack flattening is narrower than stage flattening."
+    },
+    {
+      "id": "QM-01-001",
+      "domainId": "D1",
+      "objectiveId": "1.1",
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "You open cell.usda, which sublayers layout.usda and lighting.usda. What does stage.GetRootLayer() return?",
+      "stemKo": "cell.usda를 열었고, 이 파일은 layout.usda와 lighting.usda를 서브레이어로 가집니다. stage.GetRootLayer()는 무엇을 돌려줍니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The strongest sublayer, layout.usda, because it is listed first",
+          "textKo": "목록 맨 앞에 있어 가장 강한 서브레이어인 layout.usda",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 가장 강한 서브레이어 = 루트] 서브레이어 순서는 강도를 정할 뿐입니다. 루트 레이어는 스테이지를 열 때 시작점이 된 파일입니다.",
+          "explanationEn": "The first sublayer is stronger than later sublayers, but it is not the root."
+        },
+        {
+          "id": "B",
+          "text": "The layer for cell.usda, the file the stage was opened from",
+          "textKo": "스테이지를 열 때 시작점이 된 cell.usda 레이어",
+          "correct": true,
+          "explanationKo": "[정답] 루트 레이어는 스테이지를 연 파일 그 자체입니다. 서브레이어들은 루트 레이어가 연결한 레이어로, 루트 레이어와 함께 레이어 스택을 이룹니다.",
+          "explanationEn": "cell.usda was used to open the stage, so its layer is the root."
+        },
+        {
+          "id": "C",
+          "text": "A new anonymous layer that holds the composed result of all three",
+          "textKo": "세 파일을 합친 결과를 담은 새 익명 레이어",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 루트 = 합성 결과] 합성 결과는 스테이지이지 레이어가 아닙니다. 합친 결과를 레이어로 만들려면 Flatten을 따로 호출해야 합니다.",
+          "explanationEn": "Composition does not create a new flattened root layer on opening."
+        },
+        {
+          "id": "D",
+          "text": "The session layer, because it is stronger than every other layer",
+          "textKo": "다른 모든 레이어보다 강한 세션 레이어",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 가장 강한 레이어 = 루트] 세션 레이어는 루트보다 강하지만 루트 레이어가 아닙니다. GetSessionLayer()로 따로 얻습니다.",
+          "explanationEn": "A session layer can be stronger than the root without becoming the root."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 루트 레이어는 스테이지를 연 파일(cell.usda)입니다.\n\n왜 그런가요?\n스테이지는 루트 레이어에서 시작해 그 레이어가 연결한 서브레이어를 모두 합칩니다. 루트 레이어, 서브레이어, 세션 레이어는 각각 역할이 다르므로 '가장 강한 것'과 '시작점'을 섞지 않아야 합니다.\n\n기억 팁: 루트 = 내가 연 파일.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 5단계(루트 레이어와 세션 레이어)",
+      "sourceIds": [
+        "R01",
+        "R21"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M1",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "The root layer is the stage's entry layer, not necessarily the strongest layer. Sublayers and an optional session layer have distinct roles."
+    },
+    {
+      "id": "QM-01-008",
+      "domainId": "D1",
+      "objectiveId": "1.5",
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "What does UsdGeom.Sphere.Define(stage, \"/Ball\") do?",
+      "stemKo": "UsdGeom.Sphere.Define(stage, \"/Ball\")은 무엇을 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It applies a Sphere API schema to an existing prim at /Ball",
+          "textKo": "/Ball에 있는 기존 프림에 Sphere API 스키마를 적용한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: Define = Apply] Sphere는 타입 스키마입니다. API 스키마를 붙이는 것은 Apply이고, Define은 프림을 그 타입으로 정의합니다.",
+          "explanationEn": "Sphere is a typed schema, not an applied API schema."
+        },
+        {
+          "id": "B",
+          "text": "It reads /Ball and fails unless a Sphere is already authored",
+          "textKo": "/Ball을 읽기만 하며, Sphere가 이미 작성되어 있지 않으면 실패한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: Define = Get] 기존 프림을 읽기만 하는 것은 Get입니다. Define은 필요하면 프림을 새로 만듭니다.",
+          "explanationEn": "Define authors a definition rather than merely retrieving an existing prim."
+        },
+        {
+          "id": "C",
+          "text": "It defines a prim at /Ball (creating it if needed) typed as Sphere",
+          "textKo": "/Ball에 Sphere 타입 프림을 정의한다(없으면 새로 만든다)",
+          "correct": true,
+          "explanationKo": "[정답] 타입 스키마 클래스의 Define은 해당 경로에 그 타입의 프림을 정의합니다. 없으면 만들고, 있으면 타입을 Sphere로 정합니다.",
+          "explanationEn": "The operation defines /Ball with type Sphere, creating it if necessary."
+        },
+        {
+          "id": "D",
+          "text": "It writes a sphere mesh file named Ball.usda next to the stage",
+          "textKo": "스테이지 옆에 Ball.usda라는 구 메시 파일을 쓴다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 정의 = 파일 생성] Define은 현재 편집 대상 레이어에 프림을 작성할 뿐, 새 파일을 만들지 않습니다.",
+          "explanationEn": "The call authors scene data, not a separate sphere file."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 타입 스키마의 Define은 그 경로에 그 타입의 프림을 정의합니다.\n\n왜 그런가요?\n타입 스키마는 프림이 '무엇인지'를 정합니다. Sphere.Define은 def Sphere \"Ball\"을 작성하는 것과 같고, API 스키마는 Apply로 기존 프림에 기능을 덧붙입니다.\n\n기억 팁: 타입 = Define, API = Apply.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 본문 2~3번째 문단",
+      "sourceIds": [
+        "R05",
+        "R32"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M1",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "A typed schema Define call defines a prim with the corresponding type at a path. Applying an API schema is a different operation."
+    },
+    {
+      "id": "QM-01-021",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A stage was opened with everything loaded. You call stage.Unload(\"/Cell/Line2\"), where /Cell/Line2 has a payload. What is true afterwards?",
+      "stemKo": "모든 것을 로드한 상태로 스테이지를 열었습니다. 페이로드를 가진 /Cell/Line2에 stage.Unload(\"/Cell/Line2\")를 호출했습니다. 그 뒤에 맞는 설명은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "/Cell/Line2 is deleted from its layer and must be re-authored",
+          "textKo": "/Cell/Line2가 레이어에서 삭제되어 다시 작성해야 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 언로드 = 삭제] 언로드는 로드 상태만 바꿉니다. 어떤 레이어의 오피니언도 지우지 않습니다.",
+          "explanationEn": "Unload changes load state; it does not delete layer specs."
+        },
+        {
+          "id": "B",
+          "text": "The whole stage is closed and reopened with LoadNone",
+          "textKo": "스테이지 전체가 닫히고 LoadNone으로 다시 열린다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 언로드 = 전체 다시 열기] Unload는 지정한 경로의 페이로드만 내립니다. 다른 부분은 그대로입니다.",
+          "explanationEn": "There is no need to close and reopen the whole stage."
+        },
+        {
+          "id": "C",
+          "text": "/Cell/Line2 stays loaded, since payloads cannot be unloaded later",
+          "textKo": "페이로드는 나중에 언로드할 수 없으므로 /Cell/Line2는 로드된 채로 남는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 열 때만 정할 수 있다] 열 때뿐 아니라 연 뒤에도 Load/Unload로 작업 집합을 바꿀 수 있습니다.",
+          "explanationEn": "Payloads support explicit unloading after a stage opens."
+        },
+        {
+          "id": "D",
+          "text": "/Cell/Line2 remains, but the prims its payload brought in are gone",
+          "textKo": "/Cell/Line2는 남지만, 페이로드가 가져온 하위 프림은 사라진다",
+          "correct": true,
+          "explanationKo": "[정답] 페이로드 밖에 적힌 /Cell/Line2 자체(이름, kind 등)는 남고, 페이로드가 가져온 내용만 메모리에서 빠집니다.",
+          "explanationEn": "The payload-bearing prim remains; content supplied only by the payload is unloaded."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 프림은 남고 페이로드 내용만 빠집니다.\n\n왜 그런가요?\n페이로드는 '로드 제어가 가능한 레퍼런스'입니다. 언로드해도 무엇인지 알 수 있도록 kind나 assetInfo 같은 식별 정보는 페이로드 밖에 두는 것이 좋습니다.\n\n기억 팁: 언로드 = 내용만 내리고 이름표는 남긴다.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 2~3번째 문단",
+      "sourceIds": [
+        "R10",
+        "R09"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M1",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Unloading a payload removes its loaded contribution while retaining the locally authored payload-bearing prim and any other applicable opinions."
+    },
+    {
+      "id": "QM-02-013",
+      "domainId": "D1",
+      "objectiveId": "1.6",
+      "lessonIds": [
+        "L-D1-06"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A strong sublayer authors time samples {0: 1.0, 10: 3.0} for /G.w. A weaker sublayer authors only a default value of 9.0. What do w.Get(5) and w.Get(Usd.TimeCode.Default()) return?",
+      "stemKo": "강한 서브레이어는 /G.w에 타임 샘플 {0: 1.0, 10: 3.0}을, 약한 서브레이어는 기본값 9.0만 작성합니다. w.Get(5)와 w.Get(Usd.TimeCode.Default())는 각각 무엇을 돌려줍니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "9.0 and 9.0, because a default value always wins over samples",
+          "textKo": "9.0과 9.0. 기본값은 항상 샘플보다 우선하기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 기본값이 언제나 이긴다] 숫자 시간 질의에서는 강한 레이어의 타임 샘플이 쓰입니다. 강도가 먼저입니다.",
+          "explanationEn": "A weaker default does not override the stronger numeric time-sample source."
+        },
+        {
+          "id": "B",
+          "text": "2.0 and 9.0; Default ignores samples and finds the default",
+          "textKo": "2.0과 9.0. Default 질의는 기본값만 본다",
+          "correct": true,
+          "explanationKo": "[정답] 시간 5에서는 강한 레이어의 샘플이 보간되어 2.0입니다. Default 시간 질의는 타임 샘플을 무시하므로 약한 레이어의 기본값 9.0이 나옵니다.",
+          "explanationEn": "The numeric query returns the midpoint 2.0, while the default query returns 9.0."
+        },
+        {
+          "id": "C",
+          "text": "2.0 and 2.0, because the stronger layer decides both queries",
+          "textKo": "2.0과 2.0. 강한 레이어가 두 질의를 모두 정하기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 강한 레이어가 전부 정한다] 강한 레이어에는 기본값이 없습니다. Default 질의는 샘플을 쓰지 않습니다.",
+          "explanationEn": "The stronger layer supplies numeric samples but no authored default, so it does not supply 2.0 for the Default query."
+        },
+        {
+          "id": "D",
+          "text": "2.0 and None, because the strong layer has no default value",
+          "textKo": "2.0과 None. 강한 레이어에는 기본값이 없기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 강한 레이어에 없으면 없다] 기본값 오피니언은 약한 레이어에 있습니다. 값을 찾을 때는 모든 레이어를 봅니다.",
+          "explanationEn": "The default query can find the weaker layer's authored default; it is not necessarily empty."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 시간 5는 강한 샘플 보간값 2.0, Default는 약한 레이어의 기본값 9.0입니다.\n\n왜 그런가요?\n기본값과 타임 샘플은 별개의 값입니다. Default 시간 질의는 기본값 오피니언만 보고, 숫자 시간 질의는 가장 강한 타임 샘플을 씁니다. 그래서 두 질의의 답이 다른 레이어에서 나올 수 있습니다.\n\n기억 팁: Default 질의 = 기본값만 본다.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 3번째와 6번째 문단",
+      "sourceIds": [
+        "R06",
+        "R13"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M2",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "At numeric time 5, the stronger samples interpolate from 1.0 to 3.0, producing 2.0. A Default time query ignores numeric samples and finds the weaker authored default of 9.0. The two queries can resolve from different contributing layers. Remember: default time is distinct from numeric time."
+    },
+    {
+      "id": "QM-02-027",
+      "domainId": "D2",
+      "objectiveId": "2.6",
+      "lessonIds": [
+        "L-D2-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A 'lod' variant set selects 'high', and the 'high' variant contains a payload with the heavy mesh. The stage is opened with Usd.Stage.LoadNone. Is the heavy mesh loaded?",
+      "stemKo": "'lod' 배리언트 세트가 'high'를 선택하고 있고, 'high' 배리언트 안에는 무거운 메시를 담은 페이로드가 있습니다. 스테이지를 Usd.Stage.LoadNone으로 열었습니다. 무거운 메시가 로드됩니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "No; the variant applies, but its payload stays unloaded until loaded",
+          "textKo": "아니다. 배리언트는 적용되지만 페이로드는 로드 전까지 언로드다",
+          "correct": true,
+          "explanationKo": "[정답] 배리언트 선택과 로드 상태는 별개입니다. 선택된 배리언트의 페이로드도 LoadNone이면 stage.Load()로 불러올 때까지 로드되지 않습니다.",
+          "explanationEn": "The variant can contribute its authored payload arc without loading the heavy payload contents."
+        },
+        {
+          "id": "B",
+          "text": "Yes; selecting a variant always forces its payloads to load",
+          "textKo": "그렇다. 배리언트를 선택하면 그 페이로드는 항상 강제로 로드된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 선택 = 로드] 선택은 어떤 오피니언을 쓸지 정할 뿐, 로드 정책을 무시하지 않습니다.",
+          "explanationEn": "Selecting a variant does not override the stage's payload load rules."
+        },
+        {
+          "id": "C",
+          "text": "Yes, because payloads inside variants are treated as references",
+          "textKo": "그렇다. 배리언트 안의 페이로드는 레퍼런스로 취급되기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 위치가 아크 종류를 바꾼다] 페이로드는 어디에 있든 페이로드입니다. 로드 제어가 그대로 적용됩니다.",
+          "explanationEn": "A payload authored inside a variant still has payload semantics."
+        },
+        {
+          "id": "D",
+          "text": "No, because a variant cannot contain a payload",
+          "textKo": "아니다. 배리언트 안에는 페이로드를 넣을 수 없기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 배리언트엔 값만] 배리언트에는 값, 자식 프림, 레퍼런스, 페이로드 등 어떤 오피니언이든 넣을 수 있습니다.",
+          "explanationEn": "Variants may author payloads as well as other composition opinions."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 선택된 배리언트의 페이로드도 로드 정책을 따릅니다.\n\n왜 그런가요?\n배리언트는 '무엇을 쓸지', 페이로드는 '언제 로드할지'를 정합니다. 둘을 조합하면 고해상도를 고른 상태에서도 필요할 때까지 메모리를 아낄 수 있습니다.\n\n기억 팁: 선택 ≠ 로드.\n\n다시 볼 곳: 레슨 「배리언트 세트」 본문 3번째 문단",
+      "sourceIds": [
+        "R11",
+        "R29"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M2",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "The high variant is selected, but its payload remains unloaded under LoadNone until an applicable load operation is requested. Selecting a configuration and loading its payload content are independent composition controls. Remember: selection is not loading."
+    },
+    {
+      "id": "QM-02-028",
+      "domainId": "D2",
+      "objectiveId": "2.7",
+      "lessonIds": [
+        "L-D2-07"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "attr.GetPropertyStack() for your attribute shows two specs: the first comes from the session layer, the second from your shot layer. The stage shows the session value. Why?",
+      "stemKo": "어트리뷰트의 attr.GetPropertyStack() 결과에 스펙 두 개가 나옵니다. 첫 번째는 세션 레이어, 두 번째는 내 샷 레이어에서 왔습니다. 스테이지에는 세션 값이 보입니다. 이유는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The shot layer is corrupt, so USD skips its opinions",
+          "textKo": "샷 레이어가 손상되어 USD가 그 오피니언을 건너뛰기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 안 보이면 손상] 스택에 나온다는 것은 정상적으로 읽혔다는 뜻입니다. 순서상 약할 뿐입니다.",
+          "explanationEn": "The stated evidence indicates a competing stronger opinion, not a corrupt shot layer."
+        },
+        {
+          "id": "B",
+          "text": "GetPropertyStack lists the weakest spec first",
+          "textKo": "GetPropertyStack이 가장 약한 스펙을 먼저 보여 주기 때문",
+          "correct": false,
+          "explanationKo": "[오답] 프로퍼티 스택은 강한 순서로 기여 스펙을 나열하지만 첫 스펙이 항상 해소된 값의 출처는 아닙니다.",
+          "explanationEn": "The property stack is ordered strongest first, although value resolution also depends on the authored value and query context."
+        },
+        {
+          "id": "C",
+          "text": "The session layer is stronger than the root layer stack",
+          "textKo": "세션 레이어가 루트 레이어 스택보다 강하기 때문",
+          "correct": true,
+          "explanationKo": "[정답] 세션 레이어는 루트보다 강합니다. 도구나 스크립트가 세션 레이어에 임시로 쓴 값이 내 값을 가리고 있습니다.",
+          "explanationEn": "A stronger session-layer value accounts for the displayed result in this example."
+        },
+        {
+          "id": "D",
+          "text": "Session values are always shown until the stage is saved",
+          "textKo": "스테이지를 저장하기 전까지는 항상 세션 값이 보이기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 저장하면 바뀐다] 저장 여부와 관계없이 강도 때문입니다. 세션 레이어는 기본적으로 저장되지도 않습니다.",
+          "explanationEn": "Saving the stage does not inherently remove or weaken a session opinion."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 세션 레이어가 더 강해 내 값을 가리고 있습니다.\n\n왜 그런가요?\nGetPropertyStack()은 기여하는 스펙을 강한 순으로 보여 줍니다. 세션 레이어의 임시 값을 지우거나, 의도한 레이어에 다시 작성해 해결합니다.\n\n기억 팁: 기여 스펙 목록과 실제 해소 값은 구분합니다. 이 예에서는 세션 값이 실제로 표시된다는 전제가 있습니다.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 본문 2번째 문단 5번 항목",
+      "sourceIds": [
+        "R13",
+        "R11"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M2",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "The session layer is stronger than the root layer stack, so its authored value can mask the shot-layer value in the stated scenario. Inspect the resolved value source and remove or revise the temporary session opinion if it is unintended. A property stack lists contributing specs in strength order, but the first spec is not universally the resolved value source. Remember: inspect both stack and resolved source."
+    }
+  ]
+}
