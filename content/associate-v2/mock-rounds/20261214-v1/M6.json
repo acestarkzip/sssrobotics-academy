@@ -1657,10 +1657,10 @@
         },
         {
           "id": "C",
-          "text": "Exactly one per variant set",
-          "textKo": "배리언트 세트마다 정확히 하나",
+          "text": "At most one named variant per set; no selection is also possible",
+          "textKo": "세트마다 유효한 이름의 배리언트는 최대 하나이며, 선택이 없을 수도 있다",
           "correct": true,
-          "explanationKo": "[정답] 세트마다 한 번에 하나만 선택됩니다. 다른 세트(색상 등)가 있다면 그 세트에서도 하나씩 고릅니다.",
+          "explanationKo": "[정답] 한 세트의 유효한 대안은 최대 하나 선택됩니다. 선택이 없거나 명시적으로 차단되면 해당 대안이 적용되지 않을 수 있습니다. 다른 세트의 선택은 별개입니다.",
           "explanationEn": "At most one named variant is selected for a given set on a prim; an empty or missing selection is also possible."
         },
         {
@@ -1673,7 +1673,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 배리언트 세트마다 한 번에 하나만 선택됩니다.\n\n왜 그런가요?\n한 프림에 여러 배리언트 세트(그리퍼, 색상, LOD)를 둘 수 있고, 세트마다 한 번에 하나만 선택됩니다. 선택이 없으면 그 세트의 어떤 배리언트도 적용되지 않습니다.\n\n기억 팁: 세트 하나 = 선택 하나.\n\n다시 볼 곳: 레슨 「배리언트 세트」 · 복습 키워드: 배리언트 세트와 배리언트",
+      "explanationKo": "정답: C. 배리언트 세트마다 유효한 이름의 대안은 최대 하나 선택됩니다. 선택이 없고 적용 가능한 폴백도 없다면 해당 세트의 대안은 합성되지 않습니다. 여러 레이어의 선택 오피니언은 동시에 여러 대안을 적용하지 않습니다.",
       "sourceIds": [
         "R11",
         "R29"

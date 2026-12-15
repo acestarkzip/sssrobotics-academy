@@ -89,7 +89,7 @@ for(const id of ['Q-D1-067','Q-D4-051','QM-09-046']){
 assert(!liveById.get('Q-D1-002').explanationKo.includes('오답 A는'));
 assert(!liveById.get('Q-D4-010').explanationKo.includes('선택지 A의 함정'));
 const bilingualArchive=read('content/associate-v2/questions.previous-bilingual-v4-20261215.json').questions;
-assert.equal(bilingualArchive.length,41);
+assert.equal(bilingualArchive.length,48);
 const revisionStart=html.indexOf('function questionRevision('),revisionEnd=html.indexOf('function cleanBankDraft(',revisionStart);
 vm.runInContext(html.slice(revisionStart,revisionEnd),ctx);
 for(const old of bilingualArchive){
@@ -98,7 +98,7 @@ for(const old of bilingualArchive){
  assert.deepEqual(current.options.map(o=>[o.id,o.correct]),old.options.map(o=>[o.id,o.correct]));
  assert.notEqual(ctx.questionRevision(current),ctx.questionRevision(old));
 }
-assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',41)"));
+assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',48)"));
 console.log('PASS: 850 canonical bilingual question and explanation fields, 3400 options, objective links, answer IDs, targeted language parity and archived prior revisions');
 
 /* v4.0 stage 2: guard targeted Korean technical qualifications. */
@@ -250,3 +250,8 @@ for(const [id,key,fragment] of [["Q-D1-038","D","successfully"],["Q-D4-012","C",
 assert(liveById.get('QM-04-031').stem.includes('participating sibling'));
 assert(liveById.get('QM-06-051').stem.includes('original authored external reference'));
 for(const id of ['QM-04-031','QM-06-051'])assert(bilingualArchive.some(q=>q.id===id));
+
+/* Stage 18: archived prior identities and variant selection exceptions. */
+for(const id of ["Q-D1-054","Q-D2-030","Q-D2-044","Q-D2-074","Q-D2-075","QM-06-026","QM-09-028"])assert(bilingualArchive.some(q=>q.id===id),id+' previous version missing');
+assert(liveById.get('QM-06-026').options.find(o=>o.correct).text.includes('At most one'));
+assert(liveById.get('QM-09-028').stem.includes('Stage.Flatten()'));

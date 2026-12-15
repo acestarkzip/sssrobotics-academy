@@ -1766,8 +1766,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A downstream team must keep switching a forklift's LOD variants after delivery. You plan to send them a flattened single-layer file. What happens?",
-      "stemKo": "하위 팀이 납품 후에도 지게차의 LOD 배리언트를 계속 바꿔야 합니다. 평탄화한 단일 레이어 파일을 보내려 합니다. 어떻게 됩니까?",
+      "stem": "A downstream team must keep switching a forklift's LOD variants after delivery. You plan to deliver a single layer produced by flattening the whole composed stage using Stage.Flatten(). What happens to the original LOD choices?",
+      "stemKo": "후속 팀이 납품 뒤에도 지게차의 LOD 배리언트를 계속 바꿔야 합니다. 전체 합성 스테이지를 Stage.Flatten()으로 평탄화한 단일 레이어를 납품하려 합니다. 원래 LOD 대안들은 어떻게 됩니까?",
       "options": [
         {
           "id": "A",
@@ -1779,8 +1779,8 @@
         },
         {
           "id": "B",
-          "text": "Only the selected LOD is baked; the other choices are lost",
-          "textKo": "선택된 LOD만 구워지고 나머지 대안은 사라진다",
+          "text": "The selected LOD result is baked; the original selectable alternatives are lost",
+          "textKo": "선택된 LOD 결과는 구워지고 원래 선택 가능한 대안들은 사라진다",
           "correct": true,
           "explanationKo": "[정답] Flatten으로 단일 레이어를 만들면 현재 선택된 배리언트 내용만 구워지고 나머지 대안은 사라집니다.",
           "explanationEn": "Flattening the whole stage normally bakes the effective selected variant; preserve the original layered asset for downstream selection."
@@ -1803,7 +1803,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 평탄화하면 선택된 배리언트만 남으므로, 대안을 계속 골라야 하면 평탄화하지 않습니다.\n\n왜 그런가요?\nFlatten으로 단일 레이어를 만들면 현재 선택된 배리언트 내용만 구워지고(baked) 나머지 대안은 사라집니다. 대안을 계속 고를 수 있어야 하는 에셋은 평탄화해서 넘기면 안 됩니다.\n\n기억 팁: 평탄화 = 지금 선택만 남김.\n\n다시 볼 곳: 레슨 「배리언트 세트」 · 복습 키워드: 평탄화하면 선택된 것만 남는다",
+      "explanationKo": "정답: B. 전체 스테이지 평탄화는 현재 해소된 합성 결과를 기록하고 원래 배리언트 세트를 제거합니다. 후속 팀이 LOD를 계속 선택하려면 원본 구조를 유지해야 합니다. 레이어 스택만 평탄화하는 연산은 구분합니다.",
       "sourceIds": [
         "R11",
         "R29"

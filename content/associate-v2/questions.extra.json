@@ -3152,8 +3152,8 @@
       "options": [
         {
           "id": "A",
-          "text": "No variant at all",
-          "textKo": "아무것도 적용되지 않는다",
+          "text": "No alternative from this color variant set",
+          "textKo": "해당 color 세트의 어떤 대안도 적용되지 않는다",
           "correct": true,
           "explanationKo": "[정답] 선택이 없으면 그 세트의 어떤 배리언트도 적용되지 않습니다. 첫 번째 배리언트를 자동으로 고르는 일도 없습니다.",
           "explanationEn": "Without a selection or fallback, none of the alternatives is composed."
@@ -3211,8 +3211,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "Before delivery, a vendor flattens a robot asset whose 'gripper' variant set has suction selected. Later the client wants the magnetic gripper. What is the situation?",
-      "stemKo": "협력사가 납품 전에 'gripper' 배리언트 세트에서 suction이 선택된 로봇 에셋을 평탄화했습니다. 나중에 고객이 magnetic 그리퍼를 원합니다. 상황은 어떻습니까?",
+      "stem": "Before delivery, a vendor flattens the whole composed stage using Stage.Flatten() with the suction gripper selected. Later the client wants to select the magnetic gripper using the delivered layer. What is the situation?",
+      "stemKo": "협력사가 suction 그리퍼가 선택된 전체 합성 스테이지를 Stage.Flatten()으로 평탄화하여 납품했습니다. 고객이 납품된 레이어에서 magnetic 그리퍼를 선택하려 합니다. 어떤 상황입니까?",
       "options": [
         {
           "id": "A",
@@ -3232,8 +3232,8 @@
         },
         {
           "id": "C",
-          "text": "Only suction remains; get the source",
-          "textKo": "suction만 구워졌다. 원본을 받아야 한다",
+          "text": "The snapshot retains the suction result; obtain the selectable source or another magnetic asset",
+          "textKo": "스냅샷에는 suction 결과가 남는다. 선택 가능한 원본 또는 magnetic 에셋을 확보한다",
           "correct": true,
           "explanationKo": "[정답] 평탄화하면 현재 선택된 배리언트 내용만 구워지고 나머지 대안은 사라집니다. 대안을 고르려면 평탄화하지 않은 에셋이 필요합니다.",
           "explanationEn": "Only the suction result remains in the flattened asset, so the source is needed to select magnetic."
@@ -3248,7 +3248,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 평탄화하면 선택된 배리언트만 남습니다.\n\n왜 그런가요?\nFlatten으로 단일 레이어를 만들면 현재 선택된 배리언트 내용만 구워지고(baked) 나머지 대안은 사라집니다. 대안을 계속 고를 수 있어야 하는 에셋은 평탄화해서 넘기면 안 됩니다.\n\n기억 팁: 대안이 필요한 에셋은 평탄화 금지.\n\n다시 볼 곳: 레슨 「배리언트 세트」 · 복습 키워드: 평탄화하면 선택된 것만 남는다",
+      "explanationKo": "정답: C. 전체 스테이지 평탄화는 현재 합성 결과를 기록하고 원래 배리언트 세트와 미선택 대안을 제거합니다. suction 결과는 남지만 납품 레이어에서 원래 세트의 magnetic을 선택할 수 없습니다. 선택 가능한 원본이나 magnetic 구성이 담긴 다른 에셋이 필요합니다. 레이어 스택 평탄화는 별도 연산입니다.",
       "sourceIds": [
         "R11",
         "R29"

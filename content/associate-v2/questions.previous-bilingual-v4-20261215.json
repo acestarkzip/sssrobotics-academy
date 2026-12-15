@@ -2658,6 +2658,458 @@
         "reviewedOn": "2026-12-11"
       },
       "explanationEn": "B describes the original authored asset reference: stage flattening resolves it, while local layer-stack flattening retains it. Stage flattening may generate new internal references to preserve scenegraph instancing; these are not the original asset arc."
+    },
+    {
+      "id": "Q-D1-054",
+      "domainId": "D1",
+      "objectiveId": "1.7",
+      "lessonIds": [
+        "L-D1-07"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A pneumatic gripper's air pressure changes during each cycle. A developer stored it as prim metadata. What is the best correction?",
+      "stemKo": "공압 그리퍼의 공기 압력이 사이클마다 변합니다. 개발자가 이를 프림(Prim) 메타데이터(Metadata)로 저장했습니다. 가장 적절한 수정은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Store it as a time-sampled attribute; metadata cannot vary over time",
+          "textKo": "타임 샘플 어트리뷰트로 저장한다. 메타데이터는 시간에 따라 변할 수 없다",
+          "correct": true,
+          "explanationKo": "[정답] 메타데이터는 타임 샘플을 가질 수 없습니다. 시간에 따라 변하는 압력 같은 값은 타임 샘플이 있는 어트리뷰트에 적어야 합니다.",
+          "explanationEn": "Attributes support typed numeric values and time samples; metadata does not support time samples."
+        },
+        {
+          "id": "B",
+          "text": "Store it in the layer's customLayerData so it can change per frame",
+          "textKo": "프레임마다 바뀔 수 있도록 레이어의 customLayerData에 저장한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어 메타데이터는 시간 변화 가능] customLayerData도 메타데이터라서 시간에 따라 변하지 않습니다. 같은 문제가 반복됩니다.",
+          "explanationEn": "customLayerData is also metadata, so it does not create a time-varying pressure curve."
+        },
+        {
+          "id": "C",
+          "text": "Keep it in metadata, but write one separate sublayer for each frame",
+          "textKo": "메타데이터에 두되, 프레임마다 서브레이어를 하나씩 만든다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 파일을 늘려 시간 표현] 프레임마다 레이어를 만들면 관리가 매우 어렵고, 메타데이터를 잘못 쓴 문제도 그대로입니다.",
+          "explanationEn": "Creating separate layers for every frame is not the appropriate representation of changing numeric values."
+        },
+        {
+          "id": "D",
+          "text": "Store it as a relationship whose targets change every frame",
+          "textKo": "프레임마다 타깃이 바뀌는 릴레이션십으로 저장한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 연결로 값 표현] 릴레이션십은 타임 샘플을 가질 수 없고 숫자 값을 담지도 않습니다.",
+          "explanationEn": "Relationships target scene paths and do not hold numeric time samples."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 타임 샘플 어트리뷰트로 옮깁니다.\n\n왜 그런가요?\n메타데이터에는 숫자 시간별 값을 질의하는 타임 샘플 축이 없습니다. 편집이나 합성으로 메타데이터를 변경할 수 있다는 점과는 별개입니다. 압력의 시간별 기록은 타입 있는 어트리뷰트에 작성하고 소비 도구에서 해석해야 합니다.\n\n기억 팁: 시간별 값은 어트리뷰트, 메타데이터도 편집은 가능.\n\n다시 볼 곳: 레슨 「메타데이터」 · 추가 기술 조건",
+      "sourceIds": [
+        "R07",
+        "R06"
+      ],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Use a typed time-sampled attribute for recorded pressure. Metadata can be edited or overridden, but it has no numeric-time sampling axis. A compatible consumer interprets the pressure data."
+    },
+    {
+      "id": "Q-D2-030",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A teammate proposes turning every reference in a small 12-prim test scene into a payload \"for performance\", and believes this also fixes broken absolute texture paths. What is the best assessment?",
+      "stemKo": "팀원이 프림(Prim) 12개짜리 작은 테스트 장면의 모든 레퍼런스(Reference)를 \"성능을 위해\" 페이로드(Payload)로 바꾸자고 하며, 이렇게 하면 깨진 절대 텍스처 경로도 고쳐진다고 믿습니다. 가장 적절한 평가는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Correct, because payloads always speed up scenes and re-resolve paths",
+          "textKo": "맞다. 페이로드는 항상 장면을 빠르게 하고 경로를 다시 해석하기 때문",
+          "correct": false,
+          "explanationKo": "[오답] 페이로드의 성능 효과는 장면과 실제 로드 정책에 따라 다르며 경로를 자동 복구하지 않습니다.",
+          "explanationEn": "Payloads do not guarantee faster performance or automatically repair broken texture paths."
+        },
+        {
+          "id": "B",
+          "text": "Payloads only add load control; they will not fix non-portable paths",
+          "textKo": "페이로드는 로드 제어만 더할 뿐, 이식성 없는 경로를 고치지 못한다",
+          "correct": true,
+          "explanationKo": "[정답] 페이로드는 '불러올지 말지'를 정하는 장치입니다. 모든 레퍼런스에 필요한 것도 아니고, 깨진 절대 경로는 상대 경로 등으로 따로 고쳐야 합니다.",
+          "explanationEn": "Use payloads where deferred loading is valuable; repair non-portable asset paths independently."
+        },
+        {
+          "id": "C",
+          "text": "Correct, because payload opinions are stronger than reference ones",
+          "textKo": "맞다. 페이로드 오피니언이 레퍼런스 오피니언보다 강하기 때문",
+          "correct": false,
+          "explanationKo": "[오답] 적용되는 합성 강도 순서에서 레퍼런스(R)가 페이로드(P)보다 강합니다. 강도는 성능 향상을 보장하지 않습니다.",
+          "explanationEn": "In the applicable composition strength ordering, references outrank payloads; this does not predict performance."
+        },
+        {
+          "id": "D",
+          "text": "Incorrect, because payloads are unable to target external files",
+          "textKo": "틀렸다. 페이로드는 외부 파일을 가리킬 수 없기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 결론은 맞지만 이유가 틀림] 페이로드도 외부 파일을 가리킵니다. 반대하는 이유가 잘못되었습니다.",
+          "explanationEn": "Payloads can target external files, so this objection gives the wrong reason."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 페이로드는 로드 제어이며 경로를 자동 수정하지 않습니다.\n\n왜 그런가요?\n페이로드는 필요할 때 무거운 내용을 로드하도록 설계할 수 있습니다. 성능 향상은 장면 구조, 로드 정책, 사용 환경에 따라 달라지므로 실제로 측정합니다. 깨진 텍스처 경로는 에셋 식별자·리졸버·패키징을 별도로 검증해야 합니다. 같은 합성 조건에서 레퍼런스는 페이로드보다 강하지만 강도가 성능을 보장하지는 않습니다.\n\n기억 팁: 선택 로드와 경로 해석은 별개.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 · 추가 기술 조건",
+      "sourceIds": [
+        "R10",
+        "R09"
+      ],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Payloads provide loading control, not automatic repair of asset paths. Replacing every reference in a small scene may offer little benefit, particularly if all payloads are loaded anyway. Address broken absolute texture paths separately using portable asset identifiers and appropriate resolution rules. Remember: payloads control loading, not path repair."
+    },
+    {
+      "id": "Q-D2-044",
+      "domainId": "D2",
+      "objectiveId": "2.6",
+      "lessonIds": [
+        "L-D2-06"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A prim's 'module' variant set has 'lift' selected, with 'conveyor' as the alternative. After stage.Flatten(), what does the flattened layer contain?",
+      "stemKo": "어떤 프림(Prim)의 'module' 배리언트 세트(Variant Set)에서 'lift'가 선택되어 있고 대안은 'conveyor'입니다. stage.Flatten() 뒤 평탄화(Flatten)된 레이어(Layer)에는 무엇이 들어 있습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Both variants with no selection, so the layer can be re-authored",
+          "textKo": "선택 없이 두 배리언트가 모두 남아 다시 고를 수 있다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 평탄화는 구조를 보존] Stage.Flatten 결과에는 배리언트 세트 구조가 남지 않습니다.",
+          "explanationEn": "Stage flattening does not retain the original unselected variant alternatives for re-authoring."
+        },
+        {
+          "id": "B",
+          "text": "Neither variant, because flattening drops all variant data",
+          "textKo": "평탄화는 배리언트 데이터를 버리므로 어느 쪽 오피니언도 없다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 배리언트는 통째로 버려진다] 선택된 lift의 오피니언은 결과에 구워져 남습니다. 버려지는 것은 대안입니다.",
+          "explanationEn": "The selected lift opinions remain in the composed snapshot; only retaining neither is incorrect."
+        },
+        {
+          "id": "C",
+          "text": "Both variants kept, with 'lift' still recorded as the selection",
+          "textKo": "두 배리언트가 모두 보존되고 'lift'가 선택으로 기록된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어 스택 평탄화와 혼동] 구조를 보존하는 것은 FlattenLayerStack에 가깝습니다. Stage.Flatten은 선택 결과만 굽습니다.",
+          "explanationEn": "Flattening a stage differs from flattening a layer stack; the stage result does not retain both variant alternatives."
+        },
+        {
+          "id": "D",
+          "text": "Only the baked 'lift' opinions, with no variant set left",
+          "textKo": "구워진 'lift' 오피니언만 있고 배리언트 세트는 없다",
+          "correct": true,
+          "explanationKo": "[정답] Flatten은 지금 보이는 합성 결과를 그대로 굽습니다. 선택된 lift 내용만 일반 오피니언으로 남고, conveyor와 세트 구조는 사라집니다.",
+          "explanationEn": "The active lift result is baked into the flattened layer, without the original variant set."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 선택된 'lift' 내용만 구워져 남습니다.\n\n왜 그런가요?\nStage.Flatten은 사진을 찍는 것과 같습니다. 지금 보이는 모습(lift)만 남고, 다른 선택지(conveyor)는 사진에 담기지 않습니다. 그래서 전달용으로 평탄화할 때는 대안을 잃는다는 점을 알고 써야 합니다.\n\n기억 팁: Flatten = 지금 모습만 찍은 사진.\n\n다시 볼 곳: 레슨 「배리언트 세트」 본문 5번째 문단",
+      "sourceIds": [
+        "R11",
+        "R29"
+      ],
+      "tags": [
+        "scope:advanced",
+        "skill:분석",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Stage.Flatten() captures the currently composed scene: the selected lift opinions are baked into the flattened result and the alternative conveyor configuration and variant set structure are not retained. This is useful for snapshots but removes the original selection flexibility. Remember: flatten captures the current composed result."
+    },
+    {
+      "id": "Q-D2-074",
+      "domainId": "D2",
+      "objectiveId": "2.6",
+      "lessonIds": [
+        "L-D2-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "An asset defines a 'color' variant set with red, blue and green, but no layer authors a selection and there is no fallback. What is applied?",
+      "stemKo": "에셋에 red, blue, green이 있는 'color' 배리언트 세트를 정의했지만, 어느 레이어도 선택을 적지 않았고 폴백도 없습니다. 무엇이 적용됩니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "No variant at all",
+          "textKo": "아무것도 적용되지 않는다",
+          "correct": true,
+          "explanationKo": "[정답] 선택이 없으면 그 세트의 어떤 배리언트도 적용되지 않습니다. 첫 번째 배리언트를 자동으로 고르는 일도 없습니다.",
+          "explanationEn": "Without a selection or fallback, none of the alternatives is composed."
+        },
+        {
+          "id": "B",
+          "text": "red, the first one defined",
+          "textKo": "처음 정의한 red",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 첫 번째 자동 선택] 첫 번째 배리언트가 자동으로 선택되지 않습니다. 그래서 에셋에서 기본 선택을 정해 두는 것이 안전합니다.",
+          "explanationEn": "Being defined first does not automatically select red."
+        },
+        {
+          "id": "C",
+          "text": "All three, blended together",
+          "textKo": "세 가지를 섞은 결과",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 모두 적용] 배리언트는 섞이지 않고 세트마다 하나만 선택됩니다. 선택이 없으면 아무것도 적용되지 않습니다.",
+          "explanationEn": "Variants are alternatives, not values that are automatically blended together."
+        },
+        {
+          "id": "D",
+          "text": "The variant that was authored last in the file",
+          "textKo": "파일에 마지막으로 작성된 배리언트",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 마지막 것 적용] 작성 순서로 고르지 않습니다. 선택도 폴백도 없으면 어떤 배리언트도 적용되지 않습니다.",
+          "explanationEn": "Authoring order alone does not select a variant."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 선택이 없으면 어떤 배리언트도 적용되지 않습니다.\n\n왜 그런가요?\n배리언트 세트를 만들어 두기만 하고 어느 레이어에도 선택을 적지 않으면(폴백 선택도 없으면) 그 세트의 어떤 배리언트도 적용되지 않습니다. 그래서 에셋 파일에서 기본 선택을 정해 둡니다.\n\n기억 팁: 선택 없음 = 적용 없음.\n\n다시 볼 곳: 레슨 「배리언트 세트」 · 복습 키워드: 선택이 없으면 아무 배리언트도 적용되지 않는다",
+      "sourceIds": [
+        "R11",
+        "R29"
+      ],
+      "tags": [
+        "practice-extra",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "With no authored variant selection and no configured fallback, none of the color variants contributes its opinions. The first or last defined alternative is not automatically selected. Author a deliberate default selection when an asset needs an initial appearance. Remember: no selection or fallback means no selected variant."
+    },
+    {
+      "id": "Q-D2-075",
+      "domainId": "D2",
+      "objectiveId": "2.6",
+      "lessonIds": [
+        "L-D2-06"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "Before delivery, a vendor flattens a robot asset whose 'gripper' variant set has suction selected. Later the client wants the magnetic gripper. What is the situation?",
+      "stemKo": "협력사가 납품 전에 'gripper' 배리언트 세트에서 suction이 선택된 로봇 에셋을 평탄화했습니다. 나중에 고객이 magnetic 그리퍼를 원합니다. 상황은 어떻습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "All variants were merged into one mesh",
+          "textKo": "모든 배리언트가 메시 하나로 합쳐졌다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 평탄화 = 병합] 평탄화는 대안들을 섞지 않습니다. 선택된 내용만 남기고 나머지를 버립니다.",
+          "explanationEn": "Flattening does not blend every variant into one mesh; it captures the selected result."
+        },
+        {
+          "id": "B",
+          "text": "Just change the selection to magnetic",
+          "textKo": "선택만 magnetic으로 바꾸면 된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 선택은 남음] 평탄화된 레이어에는 배리언트 세트가 남아 있지 않습니다. 바꿀 선택 자체가 없습니다.",
+          "explanationEn": "The original gripper variant set is not retained as a selectable set by stage flattening."
+        },
+        {
+          "id": "C",
+          "text": "Only suction remains; get the source",
+          "textKo": "suction만 구워졌다. 원본을 받아야 한다",
+          "correct": true,
+          "explanationKo": "[정답] 평탄화하면 현재 선택된 배리언트 내용만 구워지고 나머지 대안은 사라집니다. 대안을 고르려면 평탄화하지 않은 에셋이 필요합니다.",
+          "explanationEn": "Only the suction result remains in the flattened asset, so the source is needed to select magnetic."
+        },
+        {
+          "id": "D",
+          "text": "Magnetic loads lazily like a payload",
+          "textKo": "magnetic은 페이로드처럼 나중에 로드된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 대안 = 지연 로드] 선택되지 않은 배리언트는 평탄화 때 사라집니다. 나중에 불러올 데이터로 남지 않습니다.",
+          "explanationEn": "An unselected alternative is not retained as a lazily loaded payload by stage flattening."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 평탄화하면 선택된 배리언트만 남습니다.\n\n왜 그런가요?\nFlatten으로 단일 레이어를 만들면 현재 선택된 배리언트 내용만 구워지고(baked) 나머지 대안은 사라집니다. 대안을 계속 고를 수 있어야 하는 에셋은 평탄화해서 넘기면 안 됩니다.\n\n기억 팁: 대안이 필요한 에셋은 평탄화 금지.\n\n다시 볼 곳: 레슨 「배리언트 세트」 · 복습 키워드: 평탄화하면 선택된 것만 남는다",
+      "sourceIds": [
+        "R11",
+        "R29"
+      ],
+      "tags": [
+        "practice-extra",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "A flattened stage retains the composed suction configuration, not the original selectable magnetic alternative. To switch grippers, the client needs the unflattened source or another asset containing the desired configuration. Remember: stage flattening bakes the selected result."
+    },
+    {
+      "id": "QM-06-026",
+      "domainId": "D2",
+      "objectiveId": "2.6",
+      "lessonIds": [
+        "L-D2-06"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "A cart prim has a variant set 'load' with variants empty, half and full. How many of these variants can be selected at once on that prim?",
+      "stemKo": "카트 프림에 empty, half, full 배리언트를 가진 'load' 배리언트 세트가 있습니다. 이 프림에서 한 번에 몇 개를 선택할 수 있습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "All three, combined in order",
+          "textKo": "세 개 모두, 순서대로 합쳐진다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 배리언트는 쌓인다] 배리언트 세트는 대안 묶음입니다. 여러 개를 동시에 합치지 않습니다.",
+          "explanationEn": "Variants in one set are alternatives, not simultaneously stacked selections."
+        },
+        {
+          "id": "B",
+          "text": "Two at most, one per layer",
+          "textKo": "레이어마다 하나씩 최대 두 개",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어마다 하나] 선택은 여러 레이어에 적힐 수 있지만, 결과로 적용되는 선택은 가장 강한 하나입니다.",
+          "explanationEn": "A stronger selection opinion resolves to one selection, not one selection per contributing layer."
+        },
+        {
+          "id": "C",
+          "text": "Exactly one per variant set",
+          "textKo": "배리언트 세트마다 정확히 하나",
+          "correct": true,
+          "explanationKo": "[정답] 세트마다 한 번에 하나만 선택됩니다. 다른 세트(색상 등)가 있다면 그 세트에서도 하나씩 고릅니다.",
+          "explanationEn": "At most one named variant is selected for a given set on a prim; an empty or missing selection is also possible."
+        },
+        {
+          "id": "D",
+          "text": "None until the first variant loads automatically",
+          "textKo": "첫 번째 배리언트가 자동으로 로드되기 전까지 0개",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 첫 번째가 자동 선택] 선택이 없으면 어떤 배리언트도 적용되지 않습니다. 첫 번째를 자동으로 고르는 일은 없습니다.",
+          "explanationEn": "Variants do not automatically load the first choice simply because a set exists."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 배리언트 세트마다 한 번에 하나만 선택됩니다.\n\n왜 그런가요?\n한 프림에 여러 배리언트 세트(그리퍼, 색상, LOD)를 둘 수 있고, 세트마다 한 번에 하나만 선택됩니다. 선택이 없으면 그 세트의 어떤 배리언트도 적용되지 않습니다.\n\n기억 팁: 세트 하나 = 선택 하나.\n\n다시 볼 곳: 레슨 「배리언트 세트」 · 복습 키워드: 배리언트 세트와 배리언트",
+      "sourceIds": [
+        "R11",
+        "R29"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M6",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "At most one named variant is selected for a given set on a prim; an empty or missing selection is also possible."
+    },
+    {
+      "id": "QM-09-028",
+      "domainId": "D2",
+      "objectiveId": "2.6",
+      "lessonIds": [
+        "L-D2-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A downstream team must keep switching a forklift's LOD variants after delivery. You plan to send them a flattened single-layer file. What happens?",
+      "stemKo": "하위 팀이 납품 후에도 지게차의 LOD 배리언트를 계속 바꿔야 합니다. 평탄화한 단일 레이어 파일을 보내려 합니다. 어떻게 됩니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "All LOD variants are kept and remain switchable afterwards",
+          "textKo": "모든 LOD 배리언트가 유지되어 나중에도 바꿀 수 있다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 평탄화해도 선택 가능] 평탄화하면 배리언트 세트가 사라집니다. 남는 것은 지금 선택된 LOD의 내용뿐입니다.",
+          "explanationEn": "Whole-stage flattening generally removes switchable variant definitions and selections from the composed result."
+        },
+        {
+          "id": "B",
+          "text": "Only the selected LOD is baked; the other choices are lost",
+          "textKo": "선택된 LOD만 구워지고 나머지 대안은 사라진다",
+          "correct": true,
+          "explanationKo": "[정답] Flatten으로 단일 레이어를 만들면 현재 선택된 배리언트 내용만 구워지고 나머지 대안은 사라집니다.",
+          "explanationEn": "Flattening the whole stage normally bakes the effective selected variant; preserve the original layered asset for downstream selection."
+        },
+        {
+          "id": "C",
+          "text": "Each LOD variant becomes a separate sublayer in the file",
+          "textKo": "LOD 배리언트마다 파일 안의 별도 서브레이어가 된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 배리언트 → 레이어] 평탄화 결과는 레이어 하나입니다. 배리언트가 서브레이어로 바뀌지 않습니다.",
+          "explanationEn": "Variants are not automatically converted into separate sublayers."
+        },
+        {
+          "id": "D",
+          "text": "The file refuses to flatten until variants are removed",
+          "textKo": "배리언트를 지울 때까지 파일이 평탄화를 거부한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 평탄화 불가] 배리언트가 있어도 평탄화는 됩니다. 선택된 것만 남을 뿐입니다.",
+          "explanationEn": "A selected variant can be flattened without removing the variant set manually first."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 평탄화하면 선택된 배리언트만 남으므로, 대안을 계속 골라야 하면 평탄화하지 않습니다.\n\n왜 그런가요?\nFlatten으로 단일 레이어를 만들면 현재 선택된 배리언트 내용만 구워지고(baked) 나머지 대안은 사라집니다. 대안을 계속 고를 수 있어야 하는 에셋은 평탄화해서 넘기면 안 됩니다.\n\n기억 팁: 평탄화 = 지금 선택만 남김.\n\n다시 볼 곳: 레슨 「배리언트 세트」 · 복습 키워드: 평탄화하면 선택된 것만 남는다",
+      "sourceIds": [
+        "R11",
+        "R29"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M9",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Flattening the whole stage normally bakes the effective selected variant; preserve the original layered asset for downstream selection."
     }
   ]
 }

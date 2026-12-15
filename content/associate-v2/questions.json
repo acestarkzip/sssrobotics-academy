@@ -3442,8 +3442,8 @@
       "options": [
         {
           "id": "A",
-          "text": "Store it as a time-sampled attribute; metadata cannot vary over time",
-          "textKo": "타임 샘플 어트리뷰트로 저장한다. 메타데이터는 시간에 따라 변할 수 없다",
+          "text": "Use a typed time-sampled attribute; metadata has no numeric-time sample axis",
+          "textKo": "타입이 있는 타임 샘플 어트리뷰트를 사용한다. 메타데이터에는 숫자 시간별 샘플 축이 없다",
           "correct": true,
           "explanationKo": "[정답] 메타데이터는 타임 샘플을 가질 수 없습니다. 시간에 따라 변하는 압력 같은 값은 타임 샘플이 있는 어트리뷰트에 적어야 합니다.",
           "explanationEn": "Attributes support typed numeric values and time samples; metadata does not support time samples."
@@ -3453,7 +3453,7 @@
           "text": "Store it in the layer's customLayerData so it can change per frame",
           "textKo": "프레임마다 바뀔 수 있도록 레이어의 customLayerData에 저장한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 레이어 메타데이터는 시간 변화 가능] customLayerData도 메타데이터라서 시간에 따라 변하지 않습니다. 같은 문제가 반복됩니다.",
+          "explanationKo": "[오답] customLayerData도 메타데이터이므로 숫자 시간별 값을 저장하는 타임 샘플 축이 없습니다. 편집이나 합성으로 변경할 수 있는 것과 다릅니다.",
           "explanationEn": "customLayerData is also metadata, so it does not create a time-varying pressure curve."
         },
         {
@@ -5379,8 +5379,8 @@
         },
         {
           "id": "B",
-          "text": "Payloads only add load control; they will not fix non-portable paths",
-          "textKo": "페이로드는 로드 제어만 더할 뿐, 이식성 없는 경로를 고치지 못한다",
+          "text": "Payloads provide deferred loading, not automatic path repair or guaranteed performance",
+          "textKo": "페이로드는 지연 로드를 제공하지만 경로를 자동 복구하거나 성능 향상을 보장하지 않는다",
           "correct": true,
           "explanationKo": "[정답] 페이로드는 '불러올지 말지'를 정하는 장치입니다. 모든 레퍼런스에 필요한 것도 아니고, 깨진 절대 경로는 상대 경로 등으로 따로 고쳐야 합니다.",
           "explanationEn": "Use payloads where deferred loading is valuable; repair non-portable asset paths independently."
@@ -6285,15 +6285,15 @@
         },
         {
           "id": "D",
-          "text": "Only the baked 'lift' opinions, with no variant set left",
-          "textKo": "구워진 'lift' 오피니언만 있고 배리언트 세트는 없다",
+          "text": "The composed lift result without the original selectable variant set",
+          "textKo": "원래 선택 가능한 배리언트 세트 없이 합성된 lift 결과",
           "correct": true,
-          "explanationKo": "[정답] Flatten은 지금 보이는 합성 결과를 그대로 굽습니다. 선택된 lift 내용만 일반 오피니언으로 남고, conveyor와 세트 구조는 사라집니다.",
+          "explanationKo": "[정답] 선택된 lift에서 실제 합성된 내용과 다른 유효한 합성 결과를 저장하며 원래 대안 구조는 사라집니다.",
           "explanationEn": "The active lift result is baked into the flattened layer, without the original variant set."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 선택된 'lift' 내용만 구워져 남습니다.\n\n왜 그런가요?\nStage.Flatten은 사진을 찍는 것과 같습니다. 지금 보이는 모습(lift)만 남고, 다른 선택지(conveyor)는 사진에 담기지 않습니다. 그래서 전달용으로 평탄화할 때는 대안을 잃는다는 점을 알고 써야 합니다.\n\n기억 팁: Flatten = 지금 모습만 찍은 사진.\n\n다시 볼 곳: 레슨 「배리언트 세트」 본문 5번째 문단",
+      "explanationKo": "정답: D. Stage.Flatten()은 현재 해소된 합성 결과를 기록합니다. lift의 유효한 결과는 남지만 원래 배리언트 세트와 conveyor 대안은 보존되지 않습니다. 공통 로봇 구조나 더 강한 오피니언 등 다른 유효한 합성 데이터도 결과에 포함됩니다. 원래 대안을 수정하려면 원본 구조를 보존해야 합니다.",
       "sourceIds": [
         "R11",
         "R29"
@@ -6311,7 +6311,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Stage.Flatten() captures the currently composed scene: the selected lift opinions are baked into the flattened result and the alternative conveyor configuration and variant set structure are not retained. This is useful for snapshots but removes the original selection flexibility. Remember: flatten captures the current composed result."
+      "explanationEn": "Stage.Flatten records the resolved composed result, including effective opinions from the selected lift variant and other contributing opinions. It removes the original selectable variant set and conveyor alternative. The result is not restricted to data authored inside lift."
     },
     {
       "id": "Q-D2-045",
