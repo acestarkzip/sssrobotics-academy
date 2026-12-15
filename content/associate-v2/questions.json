@@ -4741,7 +4741,7 @@
           "text": "A sublayer placed last in the stack",
           "textKo": "스택 맨 뒤에 둔 서브레이어",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 약한 자리 = 안 불러옴] 맨 뒤 서브레이어는 약할 뿐 항상 합성됩니다. 메모리 사용은 그대로입니다.",
+          "explanationKo": "[오답] 서브레이어 목록의 뒤쪽은 강도가 약할 뿐 선택 로드되는 것은 아닙니다. 경로 해석·뮤트 등 참여 조건과 메모리 사용은 별도로 판단합니다.",
           "explanationEn": "Placing a sublayer last makes its opinions weaker, not selectively unloaded."
         },
         {
@@ -4749,7 +4749,7 @@
           "text": "A \"none\" variant selection stored in customData",
           "textKo": "customData에 적은 \"none\" 배리언트 선택",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 메모로 선택] customData는 컴포지션에 쓰이지 않습니다. 배리언트 선택은 정식 선택 메타데이터로 적어야 합니다.",
+          "explanationKo": "[오답] 임의의 customData 메모는 정식 배리언트 선택이나 로드 규칙을 작성하지 않습니다.",
           "explanationEn": "An arbitrary customData note does not author a real variant selection or implement load control."
         },
         {
@@ -4868,7 +4868,7 @@
           "text": "Inherit from a class prim that holds the tilt",
           "textKo": "기울기를 가진 클래스 프림을 인헤릿한다",
           "correct": true,
-          "explanationKo": "[정답] 클래스 프림의 값을 고치면 인헤릿한 40개가 모두 바뀝니다. 특정 로봇은 로컬 값을 적으면 L이 I보다 강하므로 예외가 됩니다.",
+          "explanationKo": "[정답] 클래스 각도 오피니언은 인헤릿으로 공유할 수 있습니다. 해당 값에 더 강한 오피니언이 없다면 클래스 변경이 반영되고, 직접 로컬 값으로 개별 예외를 둘 수 있습니다.",
           "explanationEn": "An inherits arc shares the class tilt value, and stronger local opinions allow exceptions."
         },
         {
@@ -4884,7 +4884,7 @@
           "text": "Put the tilt in a payload so every robot loads the same value",
           "textKo": "모든 로봇이 같은 값을 로드하도록 기울기를 페이로드에 둔다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 같이 불러오면 공유] 페이로드는 로드 제어 장치입니다. 값을 여러 프림에 퍼뜨리지 않습니다.",
+          "explanationKo": "[오답] 페이로드는 합성 아크로서 로드를 제어합니다. 공유 클래스와 로컬 예외를 두려는 요구에는 인헤릿이 적합합니다.",
           "explanationEn": "Payloads manage loading, not class-based propagation of one shared value."
         }
       ],
@@ -4924,7 +4924,7 @@
           "text": "Payloads for everything, so reviewers load only what they need",
           "textKo": "모두 페이로드로 만들어 리뷰어가 필요한 것만 로드하게 한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 페이로드가 만능] 페이로드는 로드 제어만 합니다. 부서 기여를 조립하거나 상태를 바꾸는 요구는 해결하지 못합니다.",
+          "explanationKo": "[오답] 페이로드는 합성과 로드 제어를 제공하지만 그 자체만으로 부서별 작성 책임과 이름 붙은 상태 선택을 해결하지 않습니다.",
           "explanationEn": "Payloads address selective loading but do not alone solve departmental composition or state selection."
         },
         {
@@ -4953,7 +4953,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 서브레이어 + instanceable 레퍼런스 + 배리언트 세트입니다.\n\n왜 그런가요?\n요구사항 문장을 세 조각으로 나눠 각각 아크로 번역합니다. '부서별 기여'는 서브레이어, '똑같은 것 200개'는 레퍼런스(반복이 많으면 instanceable), '상태 전환'은 배리언트 세트입니다.\n\n기억 팁: 문장을 쪼개고, 조각마다 아크 하나.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 본문 2~3번째 문단",
+      "explanationKo": "정답: C. 서브레이어 + instanceable 레퍼런스 + 배리언트 세트입니다.\n\n왜 그런가요?\n요구사항 문장을 세 조각으로 나눠 각각 아크로 번역합니다. '부서별 기여'는 서브레이어, '똑같은 것 200개'는 레퍼런스(반복이 많으면 instanceable), '상태 전환'은 배리언트 세트입니다.\n\n기억 팁: 문장을 쪼개고, 조각마다 아크 하나.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 본문 2~3번째 문단\n\ninstanceable은 동등한 합성 구조를 공유할 수 있을 때 유용합니다. 상태 배리언트가 다르면 별도 프로토타입이 필요할 수 있고 인스턴스 하위 편집에는 제약이 있습니다.",
       "sourceIds": [
         "R08",
         "R09",
@@ -6936,7 +6936,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 서브레이어는 보통 한 팀의 워크스트림입니다.\n\n왜 그런가요?\n샷의 subLayers 목록을 보면 '어떤 팀들이 이 장면에 기여하는가'가 보여야 합니다. 예: [sim_setup.usda, lighting.usda, layout.usda]. 이렇게 나누면 동시에 작업해도 서로의 파일을 덮어쓰지 않습니다.\n\n기억 팁: 서브레이어 하나 = 팀 하나의 책임.\n\n다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 본문 2번째 문단(레이어 배치)",
+      "explanationKo": "정답: C. 서브레이어는 보통 한 팀의 워크스트림입니다.\n\n왜 그런가요?\n샷의 subLayers 목록을 보면 '어떤 팀들이 이 장면에 기여하는가'가 보여야 합니다. 예: [sim_setup.usda, lighting.usda, layout.usda]. 이렇게 나누면 동시에 작업해도 서로의 파일을 덮어쓰지 않습니다.\n\n기억 팁: 서브레이어 하나 = 팀 하나의 책임.\n\n다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 본문 2번째 문단(레이어 배치)\n\n팀별 한 레이어는 책임 중심 설계의 예시이지 필수 규칙이 아닙니다. 하나의 팀도 승인 단계나 데이터 수명에 따라 여러 레이어를 가질 수 있습니다.",
       "sourceIds": [
         "R14"
       ],
@@ -6986,7 +6986,7 @@
           "text": "USD refuses to open a stage once it has more than 32 sublayers",
           "textKo": "USD는 서브레이어가 32개를 넘는 스테이지를 열지 않는다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 숨은 개수 제한] 그런 제한은 없습니다. 열리기는 하지만 관리가 불가능해집니다.",
+          "explanationKo": "[오답] 일반적인 32개 서브레이어 제한은 없습니다. 레이어 수만으로 열기 성공·실패를 단정할 수 없으며 핵심 문제는 책임과 이력 관리입니다.",
           "explanationEn": "OpenUSD has no general 32-sublayer limit of this kind."
         },
         {
@@ -7062,7 +7062,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. safety_review.usda를 목록 앞쪽에 둡니다.\n\n왜 그런가요?\n레이어 스택에서는 '먼저 적힌 레이어가 더 강하다'고 기억하면 됩니다. 충돌할 때 이겨야 하는 워크스트림을 더 강한 위치에 두는 것이 강도 설계입니다.\n\n기억 팁: subLayers는 앞이 강하다.\n\n다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 본문 2번째 문단(강도 순서)",
+      "explanationKo": "정답: A. safety_review.usda를 목록 앞쪽에 둡니다.\n\n왜 그런가요?\n레이어 스택에서는 '먼저 적힌 레이어가 더 강하다'고 기억하면 됩니다. 충돌할 때 이겨야 하는 워크스트림을 더 강한 위치에 두는 것이 강도 설계입니다.\n\n기억 팁: subLayers는 앞이 강하다.\n\n다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 본문 2번째 문단(강도 순서)\n\n같은 부모 목록에서 두 값이 유효하고 더 강한 경쟁 오피니언이 없다는 조건입니다. 스테이지에 안전 제한값이 해소되었다고 실제 로봇의 안전 제어가 검증된 것은 아닙니다.",
       "sourceIds": [
         "R14",
         "R12"
@@ -7160,7 +7160,7 @@
           "text": "A sublayer per team, with agreed property namespaces",
           "textKo": "팀별 서브레이어와 합의된 프로퍼티 네임스페이스",
           "correct": true,
-          "explanationKo": "[정답] 팀마다 레이어를 두고 physics:..., sensor:...처럼 쓸 프로퍼티 이름 영역을 나눠 두면, 같은 프림에서도 충돌 없이 작업하고 책임이 분명합니다.",
+          "explanationKo": "[정답] 팀별 레이어와 프로퍼티 소유권을 합의하면 병렬 편집을 지원합니다. 표준 스키마 이름은 유지하고 커스텀 센서 속성에 합의된 네임스페이스를 사용합니다.",
           "explanationEn": "Separate layers and agreed namespaces or property ownership keep concurrent contributions organized."
         },
         {
@@ -7189,7 +7189,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 팀별 서브레이어와 프로퍼티 네임스페이스 합의가 맞습니다.\n\n왜 그런가요?\n같은 프림을 두 팀이 쓸 때도 원칙은 같습니다. 파일(레이어)을 나누고, 프로퍼티 이름 앞에 팀 영역을 붙여 미리 합의하면 충돌이 생겨도 누구 책임인지 바로 알 수 있습니다.\n\n기억 팁: 파일은 팀별로, 이름은 네임스페이스로.\n\n다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 【보충: 같은 프림을 두 팀이 함께 쓸 때】 문단",
+      "explanationKo": "정답: A. 팀별 서브레이어와 프로퍼티 네임스페이스 합의가 맞습니다.\n\n왜 그런가요?\n같은 프림을 두 팀이 쓸 때도 원칙은 같습니다. 파일(레이어)을 나누고, 프로퍼티 이름 앞에 팀 영역을 붙여 미리 합의하면 충돌이 생겨도 누구 책임인지 바로 알 수 있습니다.\n\n기억 팁: 파일은 팀별로, 이름은 네임스페이스로.\n\n다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 【보충: 같은 프림을 두 팀이 함께 쓸 때】 문단\n\n표준 스키마 속성의 이름을 팀별로 임의 변경하지 마세요. physics:mass 같은 정의는 유지하고, 커스텀 센서 속성에 합의된 네임스페이스를 적용합니다. 레이어 분리만으로 모든 충돌이 사라지는 것은 아닙니다.",
       "sourceIds": [
         "R14"
       ],

@@ -1165,7 +1165,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "왜 그런가요?\n타입 스키마는 프림이 '무엇인지'를 정합니다. IsA() 검사는 그 타입과 상위 타입을 확인하며, API 스키마는 타입을 바꾸지 않고 기능만 덧붙입니다.\n\n기억 팁: IsA = 타입 확인, API = 기능 추가.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "explanationKo": "정답: D. Yes / No입니다.\n\nCube는 Gprim 계열에 속하므로 IsA(Gprim)은 True입니다. Cube와 Mesh는 다른 타입이므로 IsA(Mesh)는 False입니다. 적절한 리지드 바디 API를 적용해도 타입 이름과 상속 관계는 그대로입니다.\n\n복습: 타입 스키마와 상속 관계.",
       "sourceIds": [
         "R05",
         "R32",
@@ -1465,7 +1465,7 @@
           "text": "0.0 90.0",
           "textKo": "0.0 90.0",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 약한 샘플 사용] 강한 레이어에 샘플이 있으므로 약한 레이어의 샘플은 쓰이지 않습니다. 강도는 시간마다 따로 고르지 않습니다.",
+          "explanationKo": "[오답] 이 일반적인 스칼라 샘플 사례에서는 강한 유효 샘플 출처를 먼저 선택합니다.",
           "explanationEn": "This incorrectly uses the weaker layer's samples instead of the stronger sample source."
         },
         {
@@ -1473,7 +1473,7 @@
           "text": "30.0 30.0",
           "textKo": "30.0 30.0",
           "correct": true,
-          "explanationKo": "[정답] 강한 레이어에 타임 샘플이 있으면 그 샘플만 쓰고 약한 쪽 샘플과 섞지 않습니다. 샘플이 하나뿐이라 모든 시간에서 경계 값 30.0이 유지됩니다.",
+          "explanationKo": "[정답] 강한 출처에 시간 50의 30.0 하나만 있으므로 숫자 시간 0과 100에서 경계값 30.0을 유지합니다.",
           "explanationEn": "A single stronger sample is held outside its sample range, giving 30.0 at both requested times."
         },
         {
@@ -1481,7 +1481,7 @@
           "text": "0.0 30.0",
           "textKo": "0.0 30.0",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 샘플 병합] 두 레이어의 샘플을 합쳐 읽은 결과입니다. OpenUSD는 강한 쪽 샘플만 쓰고 약한 쪽과 섞지 않습니다.",
+          "explanationKo": "[오답] 이 사례의 일반 스칼라 샘플은 두 레이어의 샘플을 섞지 않습니다. 값 클립 등 별도 규칙은 구분합니다.",
           "explanationEn": "The stronger and weaker ordinary sample sequences are not merged to construct this result."
         },
         {
@@ -1494,7 +1494,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "왜 그런가요?\n더 강한 레이어에 기본값만 있으면 약한 레이어의 타임 샘플은 가려지고, 강한 쪽에 타임 샘플이 있으면 그 샘플만 씁니다. 샘플 범위 밖에서는 경계 값이 유지됩니다.\n\n기억 팁: 강한 쪽 샘플이 있으면 약한 쪽 샘플은 통째로 무시.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "explanationKo": "정답: B. 30.0 / 30.0입니다.\n\n일반 스칼라 샘플의 강한 유효 출처를 먼저 선택합니다. 시간 50에 30.0 하나만 있으므로 0과 100에서 경계값 30.0을 유지합니다. 시간마다 약한 샘플을 끌어오지 않습니다. 값 클립과 특수 합성 값은 별도 규칙을 따릅니다.\n\n복습: 강도와 샘플 범위.",
       "sourceIds": [
         "R06",
         "R13",
