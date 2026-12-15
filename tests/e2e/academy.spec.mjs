@@ -204,10 +204,13 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     await page.locator('nav button[data-tab="bankMenu"]').click();
     await page.locator('#app button.primary', { hasText: '무작위 실전 모의고사' }).click();
 
-    // Strict English-only mode + active timer
+    // Switchable mock display, with English-only simulation still available.
     await expect(page.locator('#bankClock')).toHaveText(/\d+:\d+/);
-    await expect(page.locator('.language-segment')).toHaveCount(0);
+    await expect(page.locator('.language-segment button')).toHaveCount(3);
+    await page.locator('.language-segment button',{hasText:'English'}).click();
     await expect(page.locator('.translation')).toHaveCount(0);
+    await expect(page.locator('.question-help,.focused-answer-review')).toHaveCount(0);
+    await expect(page.locator('#wordToolbar button[onclick*="showSelectedWord"]')).toHaveCount(0);
 
     // Focused quiz footer: single bar flush at viewport bottom, global nav & scrollToTop hidden
     const footerAudit = await page.evaluate(() => {
@@ -1058,4 +1061,132 @@ test('Beginner v3 stage 4: paired language blocks, direct language switching and
     expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
   }
   await expect(page.locator('.reader-reading-settings [data-reading-size="large"]')).toHaveAttribute('aria-pressed','true');
+});
+
+
+test('Beginner v3.1: detailed explanation navigation preserves all source text and highlight offsets',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.locator('nav button[data-tab="road"]').click();
+  await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
+  await page.locator('#lessonList .lesson-action').first().click();
+  const counts=await page.evaluate(()=>{
+    let ko=0,en=0;
+    for(const l of library)for(const field of ['ko','summaryEn']){
+      const source=highlightSource(l,field),rows=readerDetailTopics(source,field);
+      if(rows.length<2||rows.some((r,i)=>r.offset<0||r.offset>=source.length||(i>0&&r.offset<=rows[i-1].offset)))return {error:l.id+'/'+field};
+      if(field==='ko')ko+=rows.length;else en+=rows.length;
+    }
+    return {error:null,ko,en};
+  });
+  expect(counts).toEqual({error:null,ko:251,en:76});
+  await page.locator('#readerJump').selectOption('explanation');
+  const original=await page.locator('#highlightText').textContent();
+  const offset=await page.evaluate(()=>readerDetailTopics(library[0].explanationKo,'ko').at(-1).offset);
+  await page.locator('#readerDetail-ko').selectOption(String(offset));
+  expect(await page.locator('#highlightText').textContent()).toBe(original);
+  expect(await page.evaluate(()=>state.readerPosition[library[0].id].section)).toBe('explanation');
+  const reached=await page.evaluate(off=>{const p=document.querySelector('#highlightText'),walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode()){if(off<n.length){const r=document.createRange();r.setStart(n,off);r.setEnd(n,off+1);const rect=r.getBoundingClientRect();return rect.top>=0&&rect.top<innerHeight}off-=n.length}return false},offset);
+  expect(reached).toBe(true);
+  await page.locator('#readerJump').selectOption('english');
+  const english=await page.locator('[data-highlight-field="summaryEn"]').textContent();
+  const enOffset=await page.evaluate(()=>readerDetailTopics(library[0].summaryEn,'summaryEn').at(-1).offset);
+  await page.locator('#readerDetail-summaryEn').selectOption(String(enOffset));
+  expect(await page.locator('[data-highlight-field="summaryEn"]').textContent()).toBe(english);
+  expect(await page.evaluate(()=>state.readerPosition[library[0].id].section)).toBe('english');
+  for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:800});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
+  }
+});
+
+
+test('Beginner v3.1: pre-intro terminology, dense passage cues and related lesson bridge',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.locator('nav button[data-tab="road"]').click();
+  await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
+  await page.locator('#lessonList .lesson-action').first().click();
+  const audit=await page.evaluate(()=>{
+    let added=0,cues=0;const d=document.createElement('div');
+    for(const l of library){
+      const extra=beginnerExtraTerms[l.id];
+      if(!extra||extra.some(x=>!x.trim()))return {error:l.id+'/terms'};
+      added++;
+      const dense=l.explanationKo.split(/\n\s*\n/).filter(p=>p.length>300);
+      const configured=beginnerLongBlockCues[l.id]||[];
+      if(configured.length!==dense.length||dense.some(p=>!configured.some(x=>x.source===p)))return {error:l.id+'/dense'};
+      for(const mode of ['ko','en','both']){
+        d.innerHTML=beginnerPrimerMarkup(l,mode,library);
+        if(![...d.querySelectorAll('dt')].some(t=>t.textContent===extra[0]))return {error:l.id+'/primer'};
+        d.innerHTML=beginnerLongBlockMarkup(l,mode);
+        if(d.querySelectorAll('.beginner-long-block-item').length!==dense.length)return {error:l.id+'/cues'};
+        if((mode==='ko'&&d.querySelector('[lang="en"]'))||(mode==='en'&&d.querySelector('[lang="ko"]')))return {error:l.id+'/language'};
+        d.innerHTML=beginnerReviewBridge(l,mode);
+        if(!d.querySelector('.beginner-review-bridge'))return {error:l.id+'/bridge'};
+      }
+      if(beginnerLongBlockMarkup({...l,explanationKo:'Revised source'},'both')!=='')return {error:l.id+'/stale'};
+      cues+=dense.length;
+    }
+    return {error:null,added,cues};
+  });
+  expect(audit).toEqual({error:null,added:30,cues:18});
+  expect(await page.evaluate(()=>!!(document.querySelector('.beginner-primer').compareDocumentPosition(document.querySelector('.guided-lesson'))&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  await page.locator('#readerJump').selectOption('explanation');
+  const source=await page.locator('#highlightText').textContent();
+  await page.locator('.beginner-long-block-guide > summary').click();
+  await expect(page.locator('.beginner-long-block-item')).toHaveCount(2);
+  expect(await page.locator('#highlightText').textContent()).toBe(source);
+  await page.locator('nav button[data-tab="bankMenu"]').click();
+  await page.locator('#practiceMenu button',{hasText:'OpenUSD 기초'}).click();
+  await page.locator('.answer-pick').first().click();
+  await page.locator('button.related-lesson').first().click();
+  await expect(page.locator('.beginner-review-bridge').first()).toBeVisible();
+  await page.locator('.backline button').first().click();
+  await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 10');
+});
+
+test('Timed mock language switches preserve answers, deadline, shuffle, flags and resume in repeat A and full M1',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.locator('nav button[data-tab="bankMenu"]').click();
+  for(const form of ['A','M1']){
+    const menu=page.locator(form==='A'?'#repeatMenu':'#fullMockMenu');
+    await menu.locator('button.mock-form').first().click();
+    await expect(page.locator('#bankClock')).toHaveText(/\d+:\d+/);
+    await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 55');
+    await page.locator('.answer-pick').nth(1).click();
+    await page.locator('button.bookmarkcompact',{hasText:/검토/}).click();
+    await page.locator('.question-navigator > summary').click();
+    const snapshot=await page.evaluate(()=>JSON.stringify(serializeBank(bankRun)));
+    for(const [mode,label] of [['ko','한국어'],['both','한영 병행'],['en','English'],['both','한영 병행']]){
+      await page.locator('.language-segment button',{hasText:label}).click();
+      await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 55');
+      await expect(page.locator('.answer-pick').nth(1)).toHaveAttribute('aria-pressed','true');
+      await expect(page.locator('.question-navigator')).toHaveAttribute('open','');
+      await expect(page.locator('.question-help,.focused-answer-review,.question-topic-objective')).toHaveCount(0);
+      await expect(page.locator('#wordToolbar button[onclick*="showSelectedWord"]')).toHaveCount(0);
+      expect(await page.evaluate(()=>JSON.stringify(serializeBank(bankRun)))).toBe(snapshot);
+      const audit=await page.evaluate(()=>{const q=bankRun.qs[bankRun.pos],stem=document.querySelector('.quiz-stem');return {mode:languageMode(),text:stem.textContent,en:q.stem,ko:q.stemKo,options:[...document.querySelectorAll('.answer-copy')].map(n=>n.textContent),order:bankRun.orders[bankRun.pos].map(o=>({en:o.text,ko:o.textKo})),leaked:[...document.querySelectorAll('.selectable-english')].some(n=>n.dataset.ko)}});
+      expect(audit.mode).toBe(mode);expect(audit.leaked).toBe(false);
+      const display=(en,ko)=>mode==='en'?en:mode==='ko'?ko:(en.trim()===ko.trim()?en:en+ko);
+      expect(audit.text).toBe(display(audit.en,audit.ko));expect(audit.options).toEqual(audit.order.map(o=>display(o.en,o.ko)));
+    }
+    await page.reload();
+    if(await page.locator('.saved-session button',{hasText:'이어서 풀기'}).isVisible())await page.locator('.saved-session button',{hasText:'이어서 풀기'}).click();
+    await expect(page.locator('#bankClock')).toHaveText(/\d+:\d+/);
+    expect(await page.evaluate(()=>JSON.stringify(serializeBank(bankRun)))).toBe(snapshot);
+    await expect(page.locator('.language-segment button',{hasText:'한영 병행'})).toHaveAttribute('aria-pressed','true');
+    await expect(page.locator('.answer-pick').nth(1)).toHaveAttribute('aria-pressed','true');
+    for(const width of [320,390,768,1280]){
+      await page.setViewportSize({width,height:800});
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
+    }
+    await page.locator('.question-navigator > summary').click();
+    page.once('dialog',d=>d.accept());
+    await page.locator('.question-navigator button',{hasText:/제출 \(/}).click();
+    await expect(page.locator('#app h1')).toHaveText('학습 결과');
+    await page.locator('.phase3-result-hero button',{hasText:'학습 목록으로'}).click();
+    await expect(page.locator('#repeatMenu')).toBeVisible();
+  }
 });

@@ -145,7 +145,9 @@ assert(html.includes('wordTools(m.timed)'));assert(html.includes('if(!x||x.timed
 
 const studyMarkup=new Function('esc',extract('function studyBilingual(en,ko,mode,id,timed=false)','function bindWordSelection')+'return {studyBilingual,wordTools}')(esc);
 assert(!studyMarkup.studyBilingual('Stage','SECRET_KO','en','Q-D1-001',true).includes('SECRET_KO'));
-assert(!studyMarkup.wordTools(true).includes('showSelectedWord'));assert(studyMarkup.wordTools(false).includes('showSelectedWord'));assert(html.includes('class="answer-pick"'));assert(html.includes('class="answer-copy"'));console.log('PASS: timed mode does not render translation, separate selectable option text and answer buttons');
+assert(!studyMarkup.wordTools(true).includes('showSelectedWord'));assert(studyMarkup.wordTools(false).includes('showSelectedWord'));assert(html.includes('class="answer-pick"'));assert(html.includes('class="answer-copy"'));console.log('PASS: timed English helper hides translation metadata and timed word tools block assistance');
+const mockText=new Function('esc','studyBilingual',extract('function mockQuestionText(','function bankScreen(')+'return mockQuestionText')(esc,studyMarkup.studyBilingual);
+assert(!mockText('Stage','스테이지','en','Q-D1-001',true).includes('스테이지'));assert(mockText('Stage','스테이지','both','Q-D1-001',true).includes('스테이지'));assert(!mockText('Stage','스테이지','ko','Q-D1-001',true).includes('Stage'));assert(mockText('Stage','','ko','Q-D1-001',true).includes('Stage'));assert(mockText('Stage','스테이지','both','Q-D1-001',true).includes('data-ko=""'));
 
 assert(html.includes('onclick="toggleSettings()"'));assert(html.includes('aria-expanded="false"'));assert(html.includes('설정 닫기 및 이전 화면 복귀'));assert(html.includes('class="focus-tools"'));assert(html.includes('.focus-home{display:grid;gap:14px}'));assert(html.includes('academy-apple-touch.png'));console.log('PASS: settings toggle and previous-view history, branded icon reference and home section spacing');
 
@@ -174,8 +176,10 @@ assert.equal(group.outerHTML,'<picker>');assert.equal(menuCount,0);assert.equal(
 setLang(local,{timed:false},fakeApp,fakeWindow,()=>true,()=>{},()=>'<picker>',()=>{renderCount++;nav={open:false}},()=>{menuCount++})('ko','quiz');
 assert.equal(renderCount,1);assert.equal(nav.open,true);assert.deepEqual(scrollCalls,[640]);
 setLang(local,{timed:true},fakeApp,fakeWindow,()=>true,()=>{},()=>'<picker>',()=>{renderCount++},()=>{menuCount++})('en','quiz');
-assert.equal(local.questionLanguage,'ko');assert.equal(renderCount,1);
-console.log('PASS: practice language toggle keeps scroll and navigator, bilingual review, lesson expression storage, timed mode remains English');
+assert.equal(local.questionLanguage,'en');assert.equal(renderCount,2);
+assert.deepEqual(scrollCalls,[640,640]);
+setLang(local,{timed:true},fakeApp,fakeWindow,()=>true,()=>{},()=>'<picker>',()=>{renderCount++},()=>{menuCount++})('ko','settings');assert.equal(local.questionLanguage,'en');assert.equal(renderCount,2);
+console.log('PASS: quiz language toggle keeps scroll and navigator, timed non-quiz changes blocked');
 
 const translatorHelpers=new Function('expressionKey','expressionLookup','esc',extract('let localTranslator=null','async function translateSelectedWord()')+'return {translatorAvailable,prepareLocalTranslator,translationError,wordRelatedTerms,wordContext,wordContextMarkup}')(s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/^[\s.,;:!?]+|[\s.,;:!?]+$/g,''),langHelpers.expressionLookup,esc);
 const nativeOld=globalThis.Translator;
@@ -278,7 +282,7 @@ assert.equal(Object.values(topic.questionTopicCatalog).reduce((n,d)=>n+Object.ke
 const read=p=>JSON.parse(fs.readFileSync('content/associate-v2/'+p,'utf8')).questions;
 const qs=[...read('questions.json'),...read('questions.extra.json'),...read('questions.mock.json'),...read('questions.mock.expansion.json').filter(q=>!/^QM-0[12]-/.test(q.id))];
 assert.equal(qs.length,850);
-for(const q of qs){const d=curriculum.find(d=>d.id===q.domainId),o=d.objectives.find(o=>o.id===q.objectiveId);assert(o,q.id);assert.equal(topic.questionTopicCatalog[d.id].objectives[o.id].ko,o.titleKo);const both=topic.questionTopicMarkup(q,'both');assert(both.includes(esc(d.titleKo))&&both.includes(esc(o.titleKo))&&both.includes(esc(o.title)));const timed=topic.questionTopicMarkup(q,'both',true);assert(timed.includes(esc(d.title))&&!timed.includes('question-topic-objective')&&!timed.includes('세부 학습 목표'));assert(!topic.questionTopicMarkup(q,'ko').includes('question-topic-en'));assert(!topic.questionTopicMarkup(q,'en').includes('시험 영역'));}
+for(const q of qs){const d=curriculum.find(d=>d.id===q.domainId),o=d.objectives.find(o=>o.id===q.objectiveId);assert(o,q.id);assert.equal(topic.questionTopicCatalog[d.id].objectives[o.id].ko,o.titleKo);const both=topic.questionTopicMarkup(q,'both');assert(both.includes(esc(d.titleKo))&&both.includes(esc(o.titleKo))&&both.includes(esc(o.title)));const timed=topic.questionTopicMarkup(q,'both',true);assert(timed.includes(esc(d.title))&&timed.includes(esc(d.titleKo))&&!timed.includes('question-topic-objective')&&!timed.includes('세부 학습 목표'));assert(!topic.questionTopicMarkup(q,'ko').includes('question-topic-en'));assert(!topic.questionTopicMarkup(q,'en').includes('시험 영역'));}
 assert.equal(topic.questionTopicMarkup({domainId:'__proto__',objectiveId:'x'}),'');assert(!topic.questionTopicMarkup({domainId:'D2',objectiveId:'unknown'}).includes('question-topic-objective'));
 assert(html.includes('questionTopicMarkup(q,lang,m.timed)'));const resultScreen=extract('function renderBankResult(m)','function filterResults(all)');
 assert(resultScreen.includes('const mode=languageMode()'));
