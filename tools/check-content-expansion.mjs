@@ -149,3 +149,21 @@ for(const [id,terms] of Object.entries({
 }
 assert(liveById.get('Q-D4-051').options.find(o=>o.correct).explanationEn.includes('scene-index'));
 console.log('PASS: stage 5 rationale coverage and targeted qualifications; short English rationale triage',shortByDomain);
+
+/* Stage 6: all active question links; targeted API-name coverage screen. */
+assert.equal(lessons.length,30);
+const apiTokens=s=>[...new Set(s.match(/\b(?:[A-Za-z_]\w*\.)?(?:Get[A-Z]\w*|Set[A-Z]\w*|Compute[A-Z]\w*|FlattenLayerStack|Flatten|TraverseAll|Traverse|Create[A-Z]\w*|OpenMasked|LoadNone|LoadAll|DefinePrim|OverridePrim|RemovePrim|AddReference|AddPayload|AddInherit|AddSpecialize|Is[A-Z]\w*)\b/g)||[])].map(t=>t.split('.').pop());
+let apiQuestionCount=0;
+for(const q of liveQuestions){
+ const linked=q.lessonIds.map(id=>lessonById.get(id));
+ assert(linked.length&&linked.every(l=>l&&l.objectiveIds.includes(q.objectiveId)),q.id+' lesson link');
+ const tokens=apiTokens([q.stem,q.code?.code,q.options.find(o=>o.correct)?.text].filter(Boolean).join(' '));
+ if(tokens.length)apiQuestionCount++;
+ const body=linked.map(l=>[l.summaryEn,l.explanationKo,...l.keyPointsEn,...l.codeExamples.map(c=>c.code)].join(' ')).join(' ');
+ for(const token of tokens)assert(body.includes(token),q.id+' API token missing in linked lesson: '+token);
+}
+assert(apiQuestionCount>=18,'API coverage screen unexpectedly shrank');
+for(const l of lessons)assert(l.questionIds.every(id=>liveById.get(id)?.lessonIds.includes(l.id)),l.id+' stale curated question reference');
+for(const q of merged.practice)for(const o of q.options)assert(explanationWordCount(o.explanationEn)>7,q.id+'/'+o.id+' concise practice rationale regression');
+assert(liveById.get('Q-D3-056').explanationKo.includes('유니코드'));
+console.log('PASS: 850 question/objective/lesson links, 30 curated reverse links, targeted API lexical coverage and practice rationale triage');
