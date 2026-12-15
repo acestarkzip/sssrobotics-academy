@@ -421,3 +421,9 @@ assert.equal(settingsGoal.changeSettingsGoal('11'),false);
 assert.equal(goalState.dailyGoal,4);
 assert.match(settingsGoal.settingsGoalMarkup(),/value="4" selected/);
 console.log('PASS: settings daily goal validation and save rollback');
+
+assert(html.includes('readerOptionalSections'));
+assert(html.includes('openReaderSection(readerElement(key))'));
+assert(html.includes("!node.closest('details.reader-disclosure:not([open])')"));
+assert(html.includes('reader-focus-actions'));
+console.log('PASS: focused lesson disclosure, section navigation and visible checkpoint guards');

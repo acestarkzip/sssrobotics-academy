@@ -186,8 +186,9 @@ for(const q of d1Practice){
     const n=normalizeHint(answer);
     if(n.length>=4)assert(!normalizeHint(hint).includes(n),q.id+' first hint repeats correct choice');
   }
-  assert.notEqual(normalizeHint(third.text),normalizeHint(right.text),q.id+' invalid English distractor');
-  assert.notEqual(normalizeHint(third.textKo),normalizeHint(right.textKo),q.id+' invalid Korean distractor');
+  const optionIdentity=s=>String(s||'').normalize('NFC').trim(); // USDA punctuation and case are significant.
+  assert.notEqual(optionIdentity(third.text),optionIdentity(right.text),q.id+' invalid English distractor');
+  assert.notEqual(optionIdentity(third.textKo),optionIdentity(right.textKo),q.id+' invalid Korean distractor');
 
   assert(!staged.includes(q.explanationKo),q.id+' premature explanation');
   assert(help({...q,stem:q.stem+' revised'},false,false,'ko').includes('레슨 공통 힌트'));
