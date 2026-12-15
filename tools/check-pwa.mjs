@@ -143,6 +143,6 @@ assert(!code.includes('package=com.android.chrome'));assert.match(context('Andro
  await win.AcademyPWA.startInstall();
  assert.equal(calls,1);
  assert.match(nodes.pwaHomeStatus.textContent,/승인/);
- assert(html.indexOf('__academyEarlyInstallCapture')<html.indexOf('<link rel="manifest"'));
+ assert(html.indexOf('__academyEarlyInstallCapture')<html.indexOf('<link rel="manifest"')); const earlyScript=html.match(/<script id="academy-early-install">([\s\S]*?)<\/script>/)[1]; new vm.Script(earlyScript);
 }
 console.log('PASS: Samsung early install event, direct native prompt, delayed availability, manual fallback and installed suppression');
