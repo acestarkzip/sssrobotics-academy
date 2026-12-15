@@ -192,6 +192,203 @@
         "reviewedOn": "2026-12-11"
       },
       "explanationEn": "Storm is the usual real-time rasterization renderer available in usdview; the actual renderer can depend on build and selection."
+    },
+    {
+      "id": "Q-D1-041",
+      "domainId": "D1",
+      "objectiveId": "1.6",
+      "lessonIds": [
+        "L-D1-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "An attribute has time samples {0: 0.0, 24: 0.08} and no default value. What does attr.Get() (the Default time) return?",
+      "stemKo": "어떤 어트리뷰트(Attribute)에 타임 샘플(Time Sample) {0: 0.0, 24: 0.08}이 있고 기본값(Default Value)은 없습니다. attr.Get()(Default 시간)은 무엇을 반환합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "0.0, because the first time sample acts as the default",
+          "textKo": "0.0. 첫 번째 타임 샘플이 기본값 역할을 하기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 첫 샘플 = 기본값] Default 시간 질의는 타임 샘플을 보지 않습니다. 첫 샘플이 기본값으로 바뀌지도 않습니다.",
+          "explanationEn": "The first time sample is not automatically a time-independent default."
+        },
+        {
+          "id": "B",
+          "text": "None, because no default value is authored",
+          "textKo": "None. 기본값이 작성되지 않았기 때문",
+          "correct": true,
+          "explanationKo": "[정답 · 전제] 스키마 폴백도 없다고 가정하면 Default 질의는 None을 반환합니다. 폴백이 정의된 어트리뷰트는 예외입니다.",
+          "explanationEn": "Without an authored default or schema fallback, a default-time query has no value and returns None in Python. The fallback assumption is necessary."
+        },
+        {
+          "id": "C",
+          "text": "0.04, the value halfway between the samples",
+          "textKo": "0.04. 두 샘플의 중간값",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 시간 없이도 보간한다] 보간은 숫자 시간으로 질의할 때만 일어납니다. Default 시간에는 보간할 기준이 없습니다.",
+          "explanationEn": "Interpolation requires a numeric time between samples. A default-time query supplies no such time."
+        },
+        {
+          "id": "D",
+          "text": "0.08, because the last sample is kept",
+          "textKo": "0.08. 마지막 샘플 값이 유지되기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 마지막 값이 남는다] 마지막 샘플이 유지되는 것은 숫자 시간이 샘플 범위를 넘어설 때의 규칙입니다. Default 질의와는 관계가 없습니다.",
+          "explanationEn": "Holding the last sample beyond its time range applies to numeric time queries, not default-time queries."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "이 문제는 별도의 스키마 폴백값도 없는 어트리뷰트를 가정하면 None이 정답입니다.\n\n왜 그런가요?\nPython의 attr.Get()은 숫자 시간 0이 아니라 Default 시간을 요청합니다. 타임 샘플만 있고 기본값도 스키마 폴백도 없다면 반환할 값이 없습니다. 단, 스키마에 폴백값이 정의되어 있으면 Default 시간에 그 값이 해소될 수 있습니다.\n\n예: Get(0)은 첫 샘플을, Get(12)는 해당 숫자 시간의 값을 요청합니다.\n\n복습: 기본값과 타임 샘플.",
+      "sourceIds": [
+        "R06",
+        "R13"
+      ],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Under the intended assumption of no schema fallback, attr.Get() returns None because it queries Default time and there is no authored default. Numeric samples do not become default values. A schema-defined fallback can supply a value, so the absence of an authored default alone is not sufficient to guarantee None in every schema."
+    },
+    {
+      "id": "Q-D1-075",
+      "domainId": "D1",
+      "objectiveId": "1.6",
+      "lessonIds": [
+        "L-D1-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A vector attribute has samples (0,0,0) at time 0 and (10,20,0) at 10. With linear interpolation, what value resolves at time 5?",
+      "stemKo": "벡터 어트리뷰트의 시간 0 값은 (0,0,0), 시간 10 값은 (10,20,0)입니다. 선형 보간일 때 시간 5의 값은?",
+      "options": [
+        {
+          "id": "A",
+          "text": "(10, 20, 0)",
+          "textKo": "(10, 20, 0)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 다음 값 선택] 샘플 사이에서 다음 샘플 값을 미리 쓰지 않습니다. 가운데 시간에는 가운데 값이 나옵니다.",
+          "explanationEn": "The later endpoint is not returned directly for a midpoint under linear interpolation."
+        },
+        {
+          "id": "B",
+          "text": "(0, 0, 0)",
+          "textKo": "(0, 0, 0)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이전 값 유지] 이전 값 유지(held)는 string·bool처럼 보간할 수 없는 타입의 규칙입니다. double3는 선형 보간됩니다.",
+          "explanationEn": "Holding the earlier sample is not the specified linear interpolation behavior for this floating-point vector."
+        },
+        {
+          "id": "C",
+          "text": "(5, 10, 0)",
+          "textKo": "(5, 10, 0)",
+          "correct": true,
+          "explanationKo": "[정답] 실수 벡터의 각 성분을 절반씩 보간하면 X=5, Y=10, Z=0입니다.",
+          "explanationEn": "Time 5 is halfway from 0 to 10. Interpolate X from 0 to 10, Y from 0 to 20, and Z from 0 to 0 independently to obtain (5, 10, 0)."
+        },
+        {
+          "id": "D",
+          "text": "(5, 5, 0)",
+          "textKo": "(5, 5, 0)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 성분 하나만 보간] 각 성분이 따로 보간됩니다. y 성분은 0에서 20 사이의 가운데인 10이 됩니다.",
+          "explanationEn": "The Y component moves from 0 to 20, so its midpoint is 10 rather than 5."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "선형 보간이 가능한 실수 벡터를 전제로 하면 결과는 (5, 10, 0)입니다.\n\n왜 그런가요?\n시간 5는 시간 0과 10의 가운데입니다. 각 벡터 성분을 따로 계산하면 X=(0+10)/2=5, Y=(0+20)/2=10, Z=(0+0)/2=0입니다. 정수 벡터처럼 선형 보간을 지원하지 않는 타입이나 Held 모드에서는 결과가 달라질 수 있습니다.\n\n복습: 기본값, 타임코드, 타임 샘플.",
+      "sourceIds": [
+        "R06",
+        "R13",
+        "R30"
+      ],
+      "tags": [
+        "practice-extra",
+        "skill:적용",
+        "associate:concept"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "With linear interpolation of a floating-point vector, time 5 is halfway between the two samples. Interpolate each component independently: (0+10)/2 = 5, (0+20)/2 = 10 and (0+0)/2 = 0. The result is (5, 10, 0). Remember: interpolate each component."
+    },
+    {
+      "id": "QM-01-014",
+      "domainId": "D1",
+      "objectiveId": "1.7",
+      "lessonIds": [
+        "L-D1-07"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Which metadata setting removes a prim and its descendants from the composed stage without deleting any opinions?",
+      "stemKo": "오피니언을 지우지 않고 프림과 그 하위 프림을 합성된 스테이지에서 빠지게 하는 메타데이터 설정은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "kind = \"subcomponent\"",
+          "textKo": "kind = \"subcomponent\"",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: kind로 숨긴다] kind는 모델 계층에서의 역할을 표시할 뿐입니다. 프림을 스테이지에서 빼지 않습니다.",
+          "explanationEn": "kind classifies model organization; it does not deactivate a prim."
+        },
+        {
+          "id": "B",
+          "text": "active = false",
+          "textKo": "active = false",
+          "correct": true,
+          "explanationKo": "[정답] active = false로 비활성화하면 프림과 하위 프림이 스테이지 순회와 합성 결과에서 빠집니다. 원래 오피니언은 그대로 남습니다.",
+          "explanationEn": "active = false deactivates the prim and prevents composition of descendants."
+        },
+        {
+          "id": "C",
+          "text": "instanceable = true",
+          "textKo": "instanceable = true",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 인스턴스 = 숨김] instanceable은 같은 에셋의 구조를 공유하게 할 뿐입니다. 프림은 장면에 그대로 있습니다.",
+          "explanationEn": "instanceable enables eligible scenegraph instancing, not deactivation."
+        },
+        {
+          "id": "D",
+          "text": "customData = { bool hidden = 1 }",
+          "textKo": "customData = { bool hidden = 1 }",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 주석이 동작을 바꾼다] customData는 주석입니다. USD는 이 값을 보고 프림을 빼지 않습니다.",
+          "explanationEn": "Custom data named hidden has no built-in deactivation semantics."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. active = false가 프림을 비파괴로 빼냅니다.\n\n왜 그런가요?\n메타데이터 중에는 active처럼 합성 결과 자체를 바꾸는 것이 있습니다. 비활성화는 되돌리기도 쉽습니다. 더 강한 레이어에서 active = true로 바꾸면 다시 나타납니다.\n\n기억 팁: active = 켜고 끄는 스위치.\n\n다시 볼 곳: 레슨 「메타데이터」 본문 3번째 문단",
+      "sourceIds": [
+        "R07",
+        "R06"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M1",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Deactivation suppresses descendants from the composed namespace and normal traversal without deleting authored specs. The inactive prim itself can still be inspected."
     }
   ]
 }

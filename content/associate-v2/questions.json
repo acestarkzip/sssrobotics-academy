@@ -2604,8 +2604,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "An attribute has time samples {0: 0.0, 24: 0.08} and no default value. What does attr.Get() (the Default time) return?",
-      "stemKo": "어떤 어트리뷰트(Attribute)에 타임 샘플(Time Sample) {0: 0.0, 24: 0.08}이 있고 기본값(Default Value)은 없습니다. attr.Get()(Default 시간)은 무엇을 반환합니까?",
+      "stem": "A custom attribute has time samples {0: 0.0, 24: 0.08}, no authored default and no schema fallback. What does attr.Get() (the Default time) return in Python?",
+      "stemKo": "커스텀 어트리뷰트에 타임 샘플 {0: 0.0, 24: 0.08}이 있고 작성된 기본값과 스키마 폴백값은 없습니다. Python에서 attr.Get()(Default 시간)은 무엇을 반환합니까?",
       "options": [
         {
           "id": "A",
@@ -2617,8 +2617,8 @@
         },
         {
           "id": "B",
-          "text": "None, because no default value is authored",
-          "textKo": "None. 기본값이 작성되지 않았기 때문",
+          "text": "None, because neither a default nor a schema fallback is available",
+          "textKo": "None. 작성된 기본값과 스키마 폴백값이 모두 없기 때문",
           "correct": true,
           "explanationKo": "[정답 · 전제] 스키마 폴백도 없다고 가정하면 Default 질의는 None을 반환합니다. 폴백이 정의된 어트리뷰트는 예외입니다.",
           "explanationEn": "Without an authored default or schema fallback, a default-time query has no value and returns None in Python. The fallback assumption is necessary."

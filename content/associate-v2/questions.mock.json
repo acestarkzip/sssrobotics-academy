@@ -230,7 +230,7 @@
           "textKo": "실수 세 개로 이루어진 타입 값 color3f",
           "correct": true,
           "explanationKo": "[정답] 어트리뷰트는 타입이 정해진 값을 담습니다. RGB 색은 실수 세 개로 이루어진 color3f로 저장하는 것이 일반적입니다.",
-          "explanationEn": "color3f represents three floating-point color components."
+          "explanationEn": "RGB uses three floating-point components for red, green and blue; color3f expresses that typed color."
         },
         {
           "id": "D",
@@ -352,7 +352,7 @@
           "textKo": "재질은 조명에 반응하므로 UsdLux",
           "correct": false,
           "explanationKo": "[오답 · 함정: 빛과 관련 = 조명 도메인] UsdLux는 DistantLight, DomeLight 같은 조명을 정의합니다. 재질은 다루지 않습니다.",
-          "explanationEn": "UsdLux describes lights, not material binding."
+          "explanationEn": "UsdLux describes illumination, while material definitions and bindings belong to UsdShade."
         },
         {
           "id": "C",
@@ -360,7 +360,7 @@
           "textKo": "재질은 스키닝된 메시와 함께 변형되므로 UsdSkel",
           "correct": false,
           "explanationKo": "[오답 · 함정: 함께 움직인다 = 같은 도메인] UsdSkel은 스켈레톤과 스키닝을 다룹니다. 재질 정의와는 관계가 없습니다.",
-          "explanationEn": "UsdSkel describes skeletal animation and skinning."
+          "explanationEn": "UsdSkel describes skeletons and skinning rather than material networks or bindings."
         },
         {
           "id": "D",
@@ -737,7 +737,7 @@
           "textKo": "2초. 초당 24 타임코드이므로 48 타임코드는 2초",
           "correct": true,
           "explanationKo": "[정답] 길이(48 타임코드)를 timeCodesPerSecond(24)로 나누면 2초입니다.",
-          "explanationEn": "The arithmetic and time mapping are correct."
+          "explanationEn": "Divide 48 time codes by 24 time codes per second to obtain two seconds."
         },
         {
           "id": "B",
@@ -860,8 +860,8 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "Which metadata setting removes a prim and its descendants from the composed stage without deleting any opinions?",
-      "stemKo": "오피니언을 지우지 않고 프림과 그 하위 프림을 합성된 스테이지에서 빠지게 하는 메타데이터 설정은 무엇입니까?",
+      "stem": "Which metadata setting excludes a prim from default traversal and prevents its descendants from being composed, without deleting authored opinions?",
+      "stemKo": "작성된 오피니언을 지우지 않고 프림을 기본 순회에서 제외하며 그 하위 프림의 합성을 막는 메타데이터 설정은 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -876,8 +876,8 @@
           "text": "active = false",
           "textKo": "active = false",
           "correct": true,
-          "explanationKo": "[정답] active = false로 비활성화하면 프림과 하위 프림이 스테이지 순회와 합성 결과에서 빠집니다. 원래 오피니언은 그대로 남습니다.",
-          "explanationEn": "active = false deactivates the prim and prevents composition of descendants."
+          "explanationKo": "[정답] 비활성 프림은 스테이지에 남지만 기본 순회에서는 제외되고, 하위 프림은 합성되지 않습니다. 작성된 오피니언은 삭제되지 않습니다.",
+          "explanationEn": "active=false excludes the inactive prim from default traversal and prevents its descendants from composing, while retaining the prim itself and authored specs."
         },
         {
           "id": "C",
@@ -885,7 +885,7 @@
           "textKo": "instanceable = true",
           "correct": false,
           "explanationKo": "[오답 · 함정: 인스턴스 = 숨김] instanceable은 같은 에셋의 구조를 공유하게 할 뿐입니다. 프림은 장면에 그대로 있습니다.",
-          "explanationEn": "instanceable enables eligible scenegraph instancing, not deactivation."
+          "explanationEn": "Instanceable allows eligible repeated structures to share a prototype; it does not deactivate a prim."
         },
         {
           "id": "D",
@@ -897,7 +897,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. active = false가 프림을 비파괴로 빼냅니다.\n\n왜 그런가요?\n메타데이터 중에는 active처럼 합성 결과 자체를 바꾸는 것이 있습니다. 비활성화는 되돌리기도 쉽습니다. 더 강한 레이어에서 active = true로 바꾸면 다시 나타납니다.\n\n기억 팁: active = 켜고 끄는 스위치.\n\n다시 볼 곳: 레슨 「메타데이터」 본문 3번째 문단",
+      "explanationKo": "active = false는 원래 오피니언을 삭제하지 않고 비활성화합니다.\n\n비활성 프림 자체는 스테이지에 남아 직접 조회할 수 있지만 기본 순회에서 제외됩니다. 그 하위 프림은 합성되지 않습니다. 더 강한 active = true 오피니언으로 재활성화할 수 있습니다. 단순히 화면에서 숨기는 visibility와 구분하세요.\n\n복습: 메타데이터.",
       "sourceIds": [
         "R07",
         "R06"
@@ -914,7 +914,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Deactivation suppresses descendants from the composed namespace and normal traversal without deleting authored specs. The inactive prim itself can still be inspected."
+      "explanationEn": "An active=false opinion excludes the prim itself from default traversal and prevents composition of its descendants. The inactive prim remains on the stage and can be inspected directly; authored specs are retained. Reactivation can restore the subtree. Visibility is a separate mechanism."
     },
     {
       "id": "QM-01-015",
@@ -1007,7 +1007,7 @@
           "textKo": "프림마다 하나를 고르는 대안 묶음",
           "correct": false,
           "explanationKo": "[오답 · 함정: 서브레이어 = 배리언트] 대안 중 하나를 고르는 것은 배리언트 세트입니다.",
-          "explanationEn": "A variant set provides named alternatives."
+          "explanationEn": "Named alternatives belong to variant sets; sublayers contribute opinions at corresponding paths."
         },
         {
           "id": "C",
@@ -1023,7 +1023,7 @@
           "textKo": "메타데이터만 더하고, 프림은 로드할 때까지 빠져 있다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 서브레이어 = 페이로드] 로드 여부를 고르는 것은 페이로드입니다. 서브레이어는 바로 모두 합쳐집니다.",
-          "explanationEn": "Sublayers do not use payload-style load control."
+          "explanationEn": "Sublayers contribute through the layer stack rather than the selective loading policy used for payloads."
         }
       ],
       "answer": "C",
@@ -1064,7 +1064,7 @@
           "textKo": "페이로드를 통해 필요할 때 로드되는 레이어",
           "correct": false,
           "explanationKo": "[오답 · 함정: L = Load] 로드 제어는 P(Payloads)입니다. L은 가장 강한 단계입니다.",
-          "explanationEn": "Loading on demand describes payloads, not Local."
+          "explanationEn": "Deferred loading is associated with Payloads (P); Local means directly authored opinions in the layer stack."
         },
         {
           "id": "B",
@@ -1080,7 +1080,7 @@
           "textKo": "레퍼런스로 가져온 라이브러리 에셋",
           "correct": false,
           "explanationKo": "[오답 · 함정: L = Library] 레퍼런스는 R입니다. 레퍼런스로 가져온 오피니언은 로컬보다 약합니다.",
-          "explanationEn": "References correspond to R."
+          "explanationEn": "References introduce asset content; Local means directly authored opinions in the current layer stack."
         },
         {
           "id": "D",
@@ -1129,7 +1129,7 @@
           "textKo": "파란색. 샷의 로컬 선택이 레퍼런스로 온 선택보다 강하기 때문",
           "correct": true,
           "explanationKo": "[정답] 배리언트 선택도 오피니언입니다. 샷 레이어에 직접 적은 선택(Local)이 레퍼런스로 가져온 에셋의 선택보다 강합니다.",
-          "explanationEn": "The local selection overrides the referenced selection."
+          "explanationEn": "The shot's directly authored blue selection overrides the referenced red selection in this scenario."
         },
         {
           "id": "B",
@@ -1137,7 +1137,7 @@
           "textKo": "빨간색. 에셋 자신의 기본 선택이 항상 우선하기 때문",
           "correct": false,
           "explanationKo": "[오답 · 함정: 원본이 우선] 에셋의 기본 선택은 레퍼런스로 들어오므로 더 약합니다. 그래서 씬에서 바꿀 수 있습니다.",
-          "explanationEn": "An asset's selection is not unconditionally strongest."
+          "explanationEn": "The referenced asset supplies a default choice; a stronger local selection can override it non-destructively."
         },
         {
           "id": "C",
@@ -1145,7 +1145,7 @@
           "textKo": "둘 다 섞인다. 선택 두 개가 평균되기 때문",
           "correct": false,
           "explanationKo": "[오답 · 함정: 오피니언이 섞인다] 같은 값에 오피니언이 여럿이면 가장 강한 하나만 씁니다. 섞이지 않습니다.",
-          "explanationEn": "Variant selection is not a color-blending operation."
+          "explanationEn": "Resolve the effective variant selection by strength, rather than blending two alternatives' colors."
         },
         {
           "id": "D",
@@ -1211,7 +1211,7 @@
           "textKo": "10. 인헤릿 값과 로컬 값이 더해지기 때문",
           "correct": false,
           "explanationKo": "[오답 · 함정: 오피니언이 합산된다] 오피니언은 더해지지 않습니다. 가장 강한 하나만 최종 값이 됩니다.",
-          "explanationEn": "Scalar opinions are not added together."
+          "explanationEn": "Resolve competing scalar opinions by strength, not addition; the local and inherited values are not summed."
         },
         {
           "id": "D",
@@ -1392,7 +1392,7 @@
           "textKo": "레퍼런스한 Arm 하위 트리에서 온 /Cell/Arm_01/Wrist만",
           "correct": true,
           "explanationKo": "[정답] 레퍼런스는 지정한 프림(/Robot/Arm)의 내용을 참조하는 프림 위치로 가져옵니다. 그래서 Arm의 자식 Wrist만 나타납니다.",
-          "explanationEn": "Wrist maps to /Cell/Arm_01/Wrist."
+          "explanationEn": "Referencing /Robot/Arm at /Cell/Arm_01 maps Wrist into that subtree, not unrelated siblings."
         },
         {
           "id": "B",
@@ -1522,7 +1522,7 @@
           "textKo": "아니다. 프림은 배리언트 세트를 정확히 하나만 가질 수 있다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 세트도 하나만] '하나만 선택'은 세트 안의 배리언트에 대한 규칙입니다. 세트 자체는 여러 개를 둘 수 있습니다.",
-          "explanationEn": "There is no one-set-per-prim restriction."
+          "explanationEn": "A prim can have multiple variant sets; the one-selection rule applies within each individual set."
         },
         {
           "id": "B",
@@ -1660,7 +1660,7 @@
           "textKo": "USD가 세 사본을 자동으로 맞춰 주므로 할 일이 없다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 복사본이 연결되어 있다] 배리언트 안의 내용은 서로 독립된 오피니언입니다. 자동으로 동기화되지 않습니다.",
-          "explanationEn": "Separate authored copies are not automatically synchronized."
+          "explanationEn": "Independently authored copies do not update automatically; put common content outside variants."
         },
         {
           "id": "C",
@@ -1847,7 +1847,7 @@
           "textKo": "USD가 가장 비슷한 이름을 찾아 /Cell/Robot_01을 옮긴다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 비슷하면 찾아 준다] 경로는 정확히 일치해야 합니다. USD는 이름을 추측하지 않습니다.",
-          "explanationEn": "USD does not perform fuzzy path matching."
+          "explanationEn": "USD uses exact prim paths rather than fuzzy matching; compare the authored and composed paths."
         },
         {
           "id": "B",
@@ -2059,7 +2059,7 @@
           "textKo": "두 상자가 같은 USD 파일에 저장된다는 것",
           "correct": false,
           "explanationKo": "[오답 · 함정: 화살표 = 같은 파일] 화살표는 저장 위치가 아니라 넘겨주는 관계를 나타냅니다.",
-          "explanationEn": "A handoff can cross file boundaries."
+          "explanationEn": "A handoff describes artifact transfer; producer and consumer need not use the same file."
         },
         {
           "id": "D",
@@ -2067,7 +2067,7 @@
           "textKo": "핸드오프. 생산자가 소비자에게 산출물을 넘기는 것",
           "correct": true,
           "explanationKo": "[정답] 화살표는 누가 무엇을 누구에게 넘기는지를 보여 줍니다. 좋은 다이어그램은 화살표에 넘기는 데이터와 검사를 적습니다.",
-          "explanationEn": "The arrow shows the producer-to-consumer transfer."
+          "explanationEn": "The arrow indicates transfer from producer to consumer; label the artifact and acceptance checks."
         }
       ],
       "answer": "D",
@@ -2172,8 +2172,8 @@
           "text": "Prim names must not start with a digit",
           "textKo": "프림 이름은 숫자로 시작할 수 없다",
           "correct": true,
-          "explanationKo": "[정답] 프림 이름은 영문자, 숫자, 밑줄로 이루어지며 숫자로 시작하면 안 됩니다. Gripper_2nd처럼 바꾸면 됩니다.",
-          "explanationEn": "The leading digit is the problem."
+          "explanationKo": "[정답] 2nd_Gripper는 숫자로 시작하므로 유효하지 않습니다. Gripper_2nd처럼 바꿀 수 있습니다. 현대 OpenUSD의 유니코드 지원과 팀의 ASCII 호환 규칙은 별개입니다.",
+          "explanationEn": "The initial digit makes 2nd_Gripper invalid; Gripper_2nd satisfies a conservative ASCII naming convention."
         },
         {
           "id": "B",
@@ -2181,7 +2181,7 @@
           "textKo": "프림 이름에는 밑줄을 쓸 수 없다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 밑줄은 금지] 밑줄은 프림 이름에 쓸 수 있는 문자입니다. 문제는 맨 앞의 숫자입니다.",
-          "explanationEn": "Underscores are allowed in identifiers."
+          "explanationEn": "Underscores are permitted in prim identifiers; the initial digit is the problem here."
         },
         {
           "id": "C",
@@ -2189,7 +2189,7 @@
           "textKo": "프림 이름은 대문자만 써야 한다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 대문자 규칙] 대소문자는 규칙상 제한이 없습니다. gripper처럼 소문자로 시작해도 유효합니다.",
-          "explanationEn": "Lowercase letters are allowed."
+          "explanationEn": "Lowercase letters are allowed, such as gripper; the initial digit causes this failure."
         },
         {
           "id": "D",
@@ -2197,11 +2197,11 @@
           "textKo": "프림 이름은 여덟 글자로 제한된다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 길이 제한] 그런 짧은 길이 제한은 없습니다. 이름이 길어도 규칙에 맞는 문자면 유효합니다.",
-          "explanationEn": "There is no eight-character identifier limit here."
+          "explanationEn": "There is no eight-character naming rule here; the leading digit violates identifier syntax."
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 프림 이름은 숫자로 시작할 수 없습니다.\n\n왜 그런가요?\n프림 이름 규칙은 영문자, 숫자, 밑줄이며 숫자로 시작하지 않는 것입니다. 공백과 하이픈도 쓸 수 없습니다. 변환기는 원본 이름을 규칙에 맞게 바꾸는 규칙(예: 앞에 밑줄이나 글자 붙이기)을 정해 두어야 합니다.\n\n기억 팁: 글자·숫자·밑줄만, 숫자로 시작 금지.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 본문 4번째 문단",
+      "explanationKo": "프림 이름 2nd_Gripper는 숫자로 시작하므로 유효하지 않습니다. 호환성을 위한 보수적 ASCII 명명 규칙은 영문자·숫자·밑줄을 사용하고 숫자로 시작하지 않는 것입니다. 예: Gripper_2nd. OpenUSD 24.03부터 유효한 유니코드 식별자도 지원하므로 영문자만 가능하다고 일반화하지 않습니다.\n\n복습: 명명 규칙과 에셋 인터페이스.",
       "sourceIds": [
         "R15"
       ],
@@ -2367,7 +2367,7 @@
           "textKo": "각 도구가 제각각 해석하는 customData 메모",
           "correct": false,
           "explanationKo": "[오답 · 함정: 주석이면 충분] customData는 의미와 기본값을 정의하지 않습니다. 도구마다 다르게 해석할 수 있습니다.",
-          "explanationEn": "Independent parsing can produce inconsistent interpretations."
+          "explanationEn": "Independently interpreted annotations can lead to inconsistent semantics without a shared documented contract."
         },
         {
           "id": "B",
@@ -2497,7 +2497,7 @@
           "textKo": "모든 렌더러에서 에셋이 더 빨리 로드되게 한다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 메타데이터 = 성능] defaultPrim은 성능 설정이 아닙니다. 로드 속도와 관계가 없습니다.",
-          "explanationEn": "defaultPrim does not guarantee renderer speed."
+          "explanationEn": "defaultPrim identifies a default external reference target; it does not guarantee renderer speed."
         },
         {
           "id": "B",
@@ -2505,7 +2505,7 @@
           "textKo": "어느 프림이 제작용으로 승인되었는지 표시한다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 기본 = 승인] 승인은 따로 기록해야 합니다. defaultPrim은 승인 정보를 담지 않습니다.",
-          "explanationEn": "It is not a production approval flag."
+          "explanationEn": "defaultPrim identifies a composition entry point, not approval status; record approval against an exact revision."
         },
         {
           "id": "C",
@@ -2513,7 +2513,7 @@
           "textKo": "로드할 때 에셋의 단위를 소비자의 단위로 바꿔 준다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 메타데이터가 변환한다] 단위는 metersPerUnit의 일이고, 그것도 자동 변환은 하지 않습니다.",
-          "explanationEn": "It does not convert units."
+          "explanationEn": "defaultPrim selects a target prim, not a unit conversion; unit conventions require separate handling."
         },
         {
           "id": "D",
@@ -2708,7 +2708,7 @@
           "textKo": "거절한다. 페이로드는 로딩 제어이므로 셰이더 컴파일 시간을 겨냥한다",
           "correct": true,
           "explanationKo": "[정답] 측정된 병목(셰이더 컴파일)과 제안한 기능(로드 제어)이 맞지 않습니다. 셰이더 캐시나 렌더러 설정처럼 병목에 맞는 해결책을 찾습니다.",
-          "explanationEn": "Investigate shader compilation or renderer-side optimization instead."
+          "explanationEn": "Payloads control loading, not shader compilation itself; investigate the measured shader bottleneck and remeasure."
         },
         {
           "id": "D",
@@ -2895,7 +2895,7 @@
           "textKo": "선택한 렌더러로 화면에 최종 픽셀을 그린다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 씬 델리게이트 = 렌더 델리게이트] 픽셀을 만드는 것은 렌더 델리게이트입니다.",
-          "explanationEn": "Rendering pixels is the renderer-side task."
+          "explanationEn": "In traditional Hydra, the scene delegate supplies scene data; rendering is a renderer-side responsibility."
         },
         {
           "id": "C",
@@ -3153,7 +3153,7 @@
           "textKo": "도구 뷰포트에서 그리퍼가 매끄럽게 렌더링되는지 확인한다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 잘 보이면 된다] 화면 표시는 배리언트 구조가 보존되는지 알려 주지 않습니다.",
-          "explanationEn": "Viewport performance does not establish variant preservation."
+          "explanationEn": "Smooth viewport rendering does not demonstrate editable variant preservation; inspect the output's variant structure."
         },
         {
           "id": "C",
@@ -3210,7 +3210,7 @@
           "textKo": "가져오기가 되니 중요한 건 다 된 것이므로 모든 곳에 도입한다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 가져오기 = 호환] 데이터 방향별로 확인해야 합니다. 내보내기에서 필요한 데이터가 사라집니다.",
-          "explanationEn": "Import success does not establish export fidelity."
+          "explanationEn": "Import success does not establish export fidelity; test both directions against required data."
         },
         {
           "id": "B",
@@ -3275,7 +3275,7 @@
           "textKo": "충실한 파일이 최적화된 파일보다 항상 작기 때문",
           "correct": false,
           "explanationKo": "[오답 · 함정: 충실 = 작다] 충실한 추출은 오히려 원본 정보를 많이 담아 더 클 수 있습니다.",
-          "explanationEn": "Faithfulness does not guarantee smaller files."
+          "explanationEn": "Preserving source information can increase file size; fidelity does not guarantee smaller deliverables."
         },
         {
           "id": "B",
@@ -3283,7 +3283,7 @@
           "textKo": "원본 도구 없이도 소비자별 결과물을 다시 만들도록",
           "correct": true,
           "explanationKo": "[정답] 1단계에서 원본 구조와 단위를 그대로 보존해 두면, 2단계에서 소비자마다 필요한 변환을 원본 도구로 돌아가지 않고 반복할 수 있습니다.",
-          "explanationEn": "Preserved source meaning supports repeated downstream adaptations."
+          "explanationEn": "Preserving source structure and units lets downstream adaptations be regenerated without repeating extraction."
         },
         {
           "id": "C",
@@ -3478,7 +3478,7 @@
           "textKo": "결과가 좋아 보일 때까지 계속 늘리는, 끝나는 날이 없는 데모",
           "correct": false,
           "explanationKo": "[오답 · 함정: 좋은 결과가 나올 때까지] 기간과 기준이 없으면 결과를 믿을 수 없습니다.",
-          "explanationEn": "An open-ended demo can bias the evaluation."
+          "explanationEn": "An open-ended trial can bias evaluation; define duration, baseline and acceptance criteria before measuring."
         },
         {
           "id": "C",
@@ -3494,7 +3494,7 @@
           "textKo": "측정 없이 기능 스크린샷만 담은 슬라이드",
           "correct": false,
           "explanationKo": "[오답 · 함정: 보여 주면 설득된다] 스크린샷은 효과의 증거가 아닙니다. 목표 결과를 측정해야 합니다.",
-          "explanationEn": "Screenshots alone do not measure workflow benefit."
+          "explanationEn": "Screenshots show appearance rather than workflow benefit; compare outcome metrics against a baseline."
         }
       ],
       "answer": "C",
@@ -3817,8 +3817,8 @@
           "text": "Error: only one target is allowed",
           "textKo": "오류: 타깃 하나만 허용",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 타깃은 하나뿐] 타깃 수에는 제한이 없습니다. 제한되는 것은 타임 샘플(불가)입니다.",
-          "explanationEn": "A single relationship may contain several targets."
+          "explanationKo": "[오답 · 함정: 타깃은 하나뿐] 릴레이션십은 여러 타깃 경로를 가질 수 있습니다. 다만 타깃 목록에 타임 샘플을 작성하는 것은 지원하지 않습니다.",
+          "explanationEn": "A relationship can hold multiple target paths; target lists themselves do not support time samples."
         }
       ],
       "answer": "B",
@@ -3926,7 +3926,7 @@
           "textKo": "레퍼런스된 모든 에셋을 robot.usda 하나로 평탄화한다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 변환 = 평탄화] 포맷 변환은 레이어 하나의 표기 방식만 바꿉니다. 아크를 풀어 합치는 것은 평탄화입니다.",
-          "explanationEn": "The command does not request composition flattening."
+          "explanationEn": "Format conversion without flattening changes layer representation rather than resolving the original composition arcs."
         },
         {
           "id": "B",
@@ -6406,7 +6406,7 @@
           "textKo": "Storm이 프레임워크이고, Hydra는 거기에 꽂히는 렌더러 하나다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 역할을 반대로] 반대입니다. 프레임워크가 Hydra이고, Storm이 렌더 델리게이트입니다.",
-          "explanationEn": "This reverses the framework and renderer roles."
+          "explanationEn": "Hydra is the rendering framework and Storm is a renderer integrated with it, not the reverse."
         },
         {
           "id": "C",
@@ -6672,7 +6672,7 @@
           "textKo": "한나절에 시험하기 가장 쉬운 기능들",
           "correct": false,
           "explanationKo": "[오답 · 함정: 쉬운 것부터] 쉬운 항목만 보면 정작 중요한 데이터 손실을 놓칩니다.",
-          "explanationEn": "Convenient tests may omit important data-loss risks."
+          "explanationEn": "Tests should follow required features and data-loss risks; convenience alone may miss critical requirements."
         },
         {
           "id": "D",
@@ -6851,7 +6851,7 @@
           "textKo": "아니다. 인스턴싱된 프림은 페이로드를 가질 수 없다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 둘은 배타적] 인스턴스 안에 페이로드를 둘 수 있습니다. 두 기능은 서로 다른 문제를 다룹니다.",
-          "explanationEn": "Instanced asset structures can contain payload arcs."
+          "explanationEn": "Native instanceable structures can contain payload arcs; structural sharing and selective loading address different concerns."
         },
         {
           "id": "B",
@@ -6924,7 +6924,7 @@
           "textKo": "변경 후 팀이 도달하려는 목표",
           "correct": false,
           "explanationKo": "[오답 · 함정: 기준값 = 목표] 목표는 기대 결과입니다. 기준값은 변경 전 현재 상태입니다.",
-          "explanationEn": "The target describes the intended future result."
+          "explanationEn": "A target is an intended future result; a baseline records the measured starting condition."
         },
         {
           "id": "C",
