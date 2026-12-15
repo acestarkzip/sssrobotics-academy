@@ -4006,11 +4006,11 @@
           "text": "They give the data an agreed meaning that every tool can read",
           "textKo": "모든 도구가 읽을 수 있는 합의된 의미를 데이터에 준다",
           "correct": true,
-          "explanationKo": "[정답] 스키마는 이름, 타입, 의미를 미리 합의한 설계도입니다. 도구들이 같은 스키마를 이해해야 데이터가 같은 뜻으로 해석됩니다."
+          "explanationKo": "[정답 · 조건] 같은 스키마를 지원하는 도구 사이에서 데이터의 이름·타입·의미를 일관되게 해석할 수 있습니다. 모든 도구의 자동 지원을 보장하지는 않습니다."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 스키마의 가치는 '합의된 의미'입니다.\n\n왜 그런가요?\n같은 숫자라도 스키마가 없으면 도구마다 다르게 해석할 수 있습니다. 모든 소비자가 같은 스키마를 지원해야 데이터가 같은 뜻으로 읽힙니다.\n\n기억 팁: 스키마 = 공용 사전.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 1단계 '스키마는 합의된 의미를 주는 설계도'",
+      "explanationKo": "스키마는 프로퍼티의 이름·타입·폴백값과 의도된 의미를 합의하는 데이터 계약입니다. 같은 스키마를 지원하는 도구 사이에서 의미를 일관되게 해석할 수 있습니다. 모든 USD 지원 도구가 모든 스키마나 그 실행 동작까지 지원하는 것은 아닙니다.\n\n복습: 타입 스키마와 API 스키마.",
       "sourceIds": [
         "R05",
         "R32"
@@ -4247,11 +4247,11 @@
           "text": "One unit in the layer's values represents one meter",
           "textKo": "레이어 값의 1단위가 1미터를 뜻한다",
           "correct": true,
-          "explanationKo": "[정답] metersPerUnit은 '값 1이 몇 미터인가'를 선언합니다. 1.0이면 미터, 0.01이면 센티미터, 0.001이면 밀리미터입니다."
+          "explanationKo": "[정답 · 조건] 유효한 스테이지 metersPerUnit이 1.0이면 세계 공간에서 길이 1단위는 1미터입니다. 임의의 서브레이어에 쓴 값이 스테이지의 단위를 자동으로 결정하는 것은 아닙니다."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. metersPerUnit = 1.0은 값 1이 1미터라는 선언입니다.\n\n왜 그런가요?\n작성하지 않으면 UsdGeom 폴백은 0.01(센티미터)입니다. 단위가 다른 데이터를 합칠 때는 USD가 바꿔 주지 않으므로 직접 맞춰야 합니다.\n\n기억 팁: metersPerUnit = 1단위가 몇 m?\n\n다시 볼 곳: 레슨 「메타데이터」 1단계 '레이어 메타데이터'",
+      "explanationKo": "metersPerUnit = 1.0은 스테이지의 길이 단위 1이 1미터라는 선언입니다. 이 메타데이터는 스테이지 수준이며 루트 레이어 또는 세션 레이어에 작성합니다. 참조한 에셋의 숫자 좌표를 자동 변환하지 않습니다. 작성되지 않았다면 UsdGeom 폴백은 0.01(센티미터)입니다.\n\n복습: 스테이지 메타데이터와 단위.",
       "sourceIds": [
         "R07",
         "R06"
@@ -7678,7 +7678,7 @@
           "text": "0.1 m, because one unit is one millimeter",
           "textKo": "0.1 m. 1단위가 1밀리미터이기 때문이다",
           "correct": true,
-          "explanationKo": "[정답] metersPerUnit = 0.001은 1단위가 0.001 m, 즉 1 mm라는 뜻입니다. 100단위 × 0.001 m = 0.1 m입니다.",
+          "explanationKo": "[정답 · 전제] 별도 스케일 변환이 없다면 한 변은 100 × 0.001 m = 0.1 m입니다. 세계 공간 크기를 계산할 때는 누적 변환도 확인해야 합니다.",
           "explanationEn": "Each unit represents one millimeter, so 100 units equal 0.1 meters."
         },
         {
@@ -7707,7 +7707,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 100 × 0.001 m = 0.1 m입니다.\n\n왜 그런가요?\nmetersPerUnit은 장면의 1단위가 몇 미터인지 알려 주는 레이어 메타데이터입니다. upAxis는 위쪽 축만 정하고 크기와 관계없습니다. 값이 틀리면 로봇이 100배 크게 보이거나 누워 보일 수 있습니다.\n\n기억 팁: 실제 크기 = 값 × metersPerUnit.\n\n다시 볼 곳: 레슨 「메타데이터」 · 복습 키워드: 레이어 메타데이터",
+      "explanationKo": "별도의 크기 변환이 없는 큐브의 한 변은 100 × 0.001 m = 0.1 m(10 cm)입니다. metersPerUnit은 스테이지의 길이 단위, upAxis는 위쪽 축을 선언합니다. 로컬 size 값과 세계 공간의 실제 크기는 상위 프림이나 큐브에 스케일 변환이 있으면 달라질 수 있습니다.\n\n복습: 스테이지 메타데이터.",
       "sourceIds": [
         "R07",
         "R06"
@@ -9132,12 +9132,12 @@
           "text": "Agreed types and fallbacks shared by all consumers",
           "textKo": "모든 소비자가 공유하는 타입·폴백 값",
           "correct": true,
-          "explanationKo": "[정답] 커스텀 프로퍼티는 타입·기본값·검증 규칙이 강제되지 않습니다. 여러 소비자가 같은 정의를 공유하려면 스키마가 필요합니다.",
+          "explanationKo": "[정답] 커스텀 어트리뷰트는 타입을 가질 수 있지만, 이름만으로 공유 스키마 정의와 스키마 폴백을 제공하지는 않습니다.",
           "explanationEn": "A custom property alone does not provide a registered shared schema definition and fallback contract."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 커스텀 프로퍼티는 가볍지만, 공유되는 정의(이름·타입·폴백)는 강제하지 않습니다.\n\n왜 그런가요?\n확장 판단 순서는 기존 스키마 확인 → 커스텀 프로퍼티 → 커스텀 스키마입니다. 한 도구만 쓰면 커스텀 프로퍼티와 문서화로 충분하지만, 여러 소비자가 같은 의미로 읽어야 하면 프로퍼티 이름·타입·폴백이 정의된 스키마를 고려합니다.\n\n기억 팁: 프로퍼티 = 빠름, 스키마 = 합의.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 2단계 '커스텀 프로퍼티: 빠르고 가볍다'",
+      "explanationKo": "커스텀 어트리뷰트도 USD의 명시적인 데이터 타입을 가질 수 있습니다. 그러나 네임스페이스 이름만으로는 모든 소비자가 공유하는 등록 스키마 정의나 스키마 폴백값이 생기지 않습니다. 기존 스키마가 없는지 먼저 확인한 뒤 커스텀 프로퍼티와 문서화 또는 등록 스키마를 선택합니다.\n\n복습: 커스텀 프로퍼티와 커스텀 스키마.",
       "sourceIds": [
         "R20",
         "R05"
@@ -14830,7 +14830,7 @@
           "text": "Hide it with visibility, or only in a session layer, not via active",
           "textKo": "active가 아니라 가시성(visibility)이나 세션 레이어에서만 숨긴다",
           "correct": true,
-          "explanationKo": "[정답] active = false는 프림과 하위 계층을 합성 결과에서 빼 버립니다. 보이지만 않게 하려면 가시성을 쓰고, 잠깐이면 세션 레이어에 둡니다.",
+          "explanationKo": "[정답] 표시만 숨기려면 visibility를 사용합니다. 임시 검토용이면 그 visibility 오피니언을 세션 레이어에 작성할 수 있습니다. active=false는 프림 자체를 기본 순회에서 제외하고 하위 프림의 합성을 막습니다. 세션 레이어에 active=false를 작성해도 이 순회 문제는 발생합니다.",
           "explanationEn": "Visibility changes display without the normal traversal consequences of deactivation."
         },
         {
@@ -16859,7 +16859,7 @@
           "text": "Delegates only read the stage; look for what else saved the files",
           "textKo": "델리게이트는 읽기만 하므로 파일을 저장한 다른 원인을 찾는다",
           "correct": true,
-          "explanationKo": "[정답] 렌더 델리게이트는 레이어에 오피니언을 쓰지 않습니다. 시각이 바뀌었다면 저장 동작을 한 다른 도구나 스크립트를 찾아야 합니다.",
+          "explanationKo": "[정답] 렌더 델리게이트 교체 자체는 USD 레이어를 저장하는 작업이 아닙니다. 수정 시각이 달라졌다면 호스트 앱이나 다른 프로세스의 저장 동작을 확인합니다.",
           "explanationEn": "The renderer switch alone is not evidence of an authored file change; investigate other saving activity."
         },
         {
@@ -16872,7 +16872,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 렌더 델리게이트는 읽기만 하므로 파일을 저장한 다른 원인을 찾습니다.\n\n왜 그런가요?\nHydra의 데이터 흐름은 스테이지 → 씬 델리게이트 → 렌더 인덱스 → 렌더 델리게이트 → 이미지로 한 방향입니다. 렌더 델리게이트에서 스테이지 쪽으로 다시 써 넣지 않습니다.\n\n기억 팁: 렌더러는 읽기만 한다.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 3단계 '데이터가 흐르는 방향', 5단계 '시험 포인트 세 가지'",
+      "explanationKo": "렌더 델리게이트 교체 자체는 USD 레이어에 오피니언을 작성하는 작업이 아닙니다. 파일 수정 시각이 달라졌다면 호스트 앱의 설정 저장, 자동 저장 또는 다른 프로세스를 조사해야 합니다. 전통적인 Hydra의 장면 전달 구조와 최신 Scene Index 기반 구조는 구분하며, 어느 경우에도 렌더러 교체만으로 파일 저장 원인을 단정할 수 없습니다.\n\n복습: Hydra와 렌더 델리게이트.",
       "sourceIds": [
         "R18"
       ],
@@ -19330,7 +19330,7 @@
           "text": "light_fix.usda is not composed into the stage at all",
           "textKo": "light_fix.usda가 스테이지에 합성되지 않았다",
           "correct": true,
-          "explanationKo": "[정답] 스택에 그 레이어 항목이 전혀 없다면 레이어가 스테이지에 참여하지 않는 것입니다. 서브레이어 목록, 경로 오타, 해석 실패를 확인합니다.",
+          "explanationKo": "[정답 · 진단 후보] 선택지 중 레이어 참여 여부가 확인할 대상입니다. 해당 프로퍼티의 스택에 없다는 사실은 그 레이어가 스테이지 어디에도 참여하지 않는다는 증거는 아닙니다.",
           "explanationEn": "Check whether the layer actually contributes to that property and path. A missing layer is plausible; wrong paths, inactive branches or edit targets can also explain absence."
         },
         {
@@ -19343,7 +19343,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 스택에 그 레이어가 아예 없으면 레이어가 스테이지에 참여하지 않는 것입니다.\n\n왜 그런가요?\n진단은 대상 확인 → 레이어 참여 → 로드 → 배리언트 → 더 강한 오피니언 순서로 합니다. 레이어 참여 단계에서는 그 레이어가 실제로 스테이지에 포함되어 있는지(서브레이어 목록, 레퍼런스 경로 오타, 에셋 경로 해석 실패) 확인합니다. 가려진 경우라면 스택에 나타납니다.\n\n기억 팁: 스택에 없다 = 참여 안 함, 아래에 있다 = 가려짐.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 · 복습 키워드: 대상과 레이어 참여 확인",
+      "explanationKo": "특정 프로퍼티의 스택에 light_fix.usda가 없다면 해당 경로·프로퍼티의 기여 여부를 확인해야 합니다. 레이어가 스테이지에 참여하지 않는 것은 가능한 원인이지만, 잘못된 경로·편집 대상, 선택되지 않은 배리언트, 로드되지 않은 가지도 원인이 될 수 있습니다. 이 목록만으로 레이어 전체가 스테이지에 참여하지 않는다고 확정하지 않습니다.\n\n복습: 오피니언 진단.",
       "sourceIds": [
         "R13",
         "R11"
@@ -20417,7 +20417,7 @@
           "text": "Nothing; render delegates only read the data",
           "textKo": "없다. 렌더 델리게이트는 읽기만 한다",
           "correct": true,
-          "explanationKo": "[정답] 렌더 델리게이트는 레이어에 오피니언을 쓰지 않습니다. 렌더러 교체는 USD 데이터 변경이 아닙니다.",
+          "explanationKo": "[정답 · 범위] 렌더러 교체 자체는 레이어 변경이 아닙니다. 호스트 앱에서 별도로 설정을 저장할 수 있습니다.",
           "explanationEn": "Switching the render delegate itself need not modify authored USD layers; a host application may separately persist settings."
         },
         {
@@ -20446,7 +20446,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 렌더러를 바꿔도 USD 레이어는 바뀌지 않습니다.\n\n왜 그런가요?\nHydra의 데이터 흐름은 스테이지 → 씬 델리게이트 → 렌더 인덱스 → 렌더 델리게이트 → 이미지의 한 방향입니다. 렌더 델리게이트는 레이어에 오피니언을 쓰지 않으므로 렌더러 교체는 USD 데이터 변경이 아닙니다.\n\n기억 팁: 렌더러는 읽기만 한다.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 3단계 '데이터가 흐르는 방향', 5단계 '시험 포인트 세 가지'",
+      "explanationKo": "렌더 델리게이트를 교체하는 행위 자체는 USD 레이어에 오피니언을 작성하지 않습니다. 다만 호스트 애플리케이션은 렌더러 설정이나 별도 편집을 저장할 수 있으므로 파일이 절대 변경되지 않는다는 의미는 아닙니다. 전통적인 Hydra 구조와 최신 Scene Index 기반 구조도 구분합니다.\n\n복습: Hydra와 렌더 델리게이트.",
       "sourceIds": [
         "R18"
       ],
