@@ -105,6 +105,8 @@ console.log('PASS: 850 canonical bilingual question and explanation fields, 3400
 for(const [id,parts] of Object.entries({
  'Q-D1-005':['Stage.Save()','선택적'],
  'Q-D1-040':['framesPerSecond','폴백'],
+ 'QM-06-012':['framesPerSecond','폴백'],
+ 'QM-08-012':['framesPerSecond','폴백'],
  'Q-D2-024':['합성 진단','다른 아크'],
  'Q-D2-051':['GetResolveInfo(time)','항상'],
  'Q-D3-041':['리졸버','수신 환경'],
