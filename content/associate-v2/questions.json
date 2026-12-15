@@ -1733,8 +1733,8 @@
           "text": "The viewer deleted the physics data when it opened the file",
           "textKo": "뷰어가 파일을 열면서 물리 데이터를 지웠다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 모르는 데이터는 사라진다] 이해하지 못하는 스키마 데이터는 무시될 뿐 파일에서 지워지지 않습니다. 물리를 아는 도구로 열면 그대로 있습니다.",
-          "explanationEn": "Ignoring unsupported physics data does not by itself delete authored data from the source layer."
+          "explanationKo": "[오답] 지원하지 않는 데이터를 화면에서 사용하지 않는다는 사실만으로 원본 레이어의 작성 데이터가 삭제되었다고 판단할 수 없습니다. 단, 다른 포맷으로 변환하거나 다시 내보낼 때는 지원되지 않는 데이터가 누락될 수 있으므로 별도로 검증합니다.",
+          "explanationEn": "A viewer ignoring unsupported data does not by itself delete authored data in the source layer. Conversion or re-export may lose unsupported fields; verify that separately."
         },
         {
           "id": "D",
@@ -1746,7 +1746,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 확인된 것은 지오메트리를 읽을 수 있다는 사실뿐입니다.\n\n왜 그런가요?\nUSD는 '무엇이 있는지'를 기술(description)하고, 움직임은 런타임이 실행(behavior)합니다. 물리 기능이 없는 뷰어는 조인트 데이터를 무시하고 형상만 그립니다. 그래서 '열린다'만으로 '동작도 같다'고 말할 수 없습니다.\n\n기억 팁: 열린다 ≠ 동작한다.\n\n다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 본문 4번째 문단",
+      "explanationKo": "정답: A. 이번 관찰로 확인된 것은 뷰어가 해당 형상을 읽고 표시했다는 점입니다.\n\n왜 그런가요?\nUSD는 조인트와 물리 속성을 기술합니다. 물리 기능이 없는 뷰어에서 형상이 보여도 조인트 동작, 접촉, 충돌 계산이 검증된 것은 아닙니다. 해당 스키마를 지원하는 런타임에서 별도로 확인해야 합니다. 파일을 여는 것과 데이터를 보존하여 다시 내보내는 것도 구분합니다.\n\n기억 팁: 화면 표시 ≠ 물리 동작 검증 ≠ 재내보내기 검증.\n\n복습: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」.",
       "sourceIds": [
         "R21",
         "R27"
@@ -1762,7 +1762,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "The successful display establishes only that the viewer can read and render the geometry. OpenUSD describes the scene; a compatible runtime must interpret physics schemas and calculate behavior. A viewer without physics support cannot demonstrate that the joints will simulate correctly. Remember: opening a file is not the same as reproducing its behavior."
+      "explanationEn": "The observation demonstrates that this viewer can read and display the geometry in this asset. It does not establish joint behavior, contact, or collision support. Test those in a compatible physics runtime. Opening and rendering an asset also does not establish that unsupported data will survive conversion or re-export."
     },
     {
       "id": "Q-D1-028",
@@ -2952,8 +2952,8 @@
           "text": "The samples automatically drive the physics solver during playback",
           "textKo": "재생하면 샘플이 물리 솔버를 자동으로 구동한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 기록 = 명령] 타임 샘플은 솔버에 주는 명령이 아닙니다. 재생하면 기록된 값이 그대로 보일 뿐입니다.",
-          "explanationEn": "Time samples are recorded scene values, not automatically commands to a physics solver."
+          "explanationKo": "[오답] 기록된 타임 샘플은 시간별 데이터입니다. 애플리케이션이 해당 값을 제어 입력으로 해석하도록 구현할 수 있지만, 샘플 작성 자체가 물리 솔버를 자동으로 구동하지는 않습니다.",
+          "explanationEn": "A runtime may be implemented to interpret sampled values as control inputs, but authoring the samples alone does not automatically drive a physics solver."
         },
         {
           "id": "D",
@@ -2965,7 +2965,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 타임 샘플은 값의 기록이지 물리 명령이 아닙니다.\n\n왜 그런가요?\n타임 샘플은 '이 시간에 이 값이었다'는 기록입니다. 재생하면 그리퍼가 기록대로 열리고 닫히는 모습은 볼 수 있지만, 물체를 잡는 힘이나 미끄러짐 같은 물리 결과는 런타임이 계산해야 나옵니다.\n\n기억 팁: 타임 샘플 = 녹화, 시뮬레이션 = 생방송.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 6번째 문단",
+      "explanationKo": "정답: D. 타임 샘플은 시간별 값을 기술하며 물리 계산은 호환 런타임의 역할입니다.\n\n왜 그런가요?\n그리퍼 개폐량을 기록하면 애플리케이션에서 해당 값의 시간별 변화를 읽을 수 있습니다. 하지만 그 기록만으로 새로운 접촉, 힘, 미끄러짐이 계산되지는 않습니다. 기록값을 제어 입력으로 사용할 수도 있지만 이를 해석하고 적용하는 런타임 로직이 필요합니다.\n\n기억 팁: 기록된 상태를 읽는 것과 물리 상태를 새로 계산하는 것은 다릅니다.\n\n복습: 기본값, 타임코드, 타임 샘플.",
       "sourceIds": [
         "R06"
       ],
@@ -2980,7 +2980,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Time samples record attribute values at particular times. They can represent a recorded gripper-opening sequence but do not, by themselves, reproduce forces, contact, slipping, or other physics behavior. A compatible runtime must calculate such outcomes. Remember: recorded animation is not the same as a new simulation."
+      "explanationEn": "Time samples describe attribute values at numeric times. A runtime may read them for animation or interpret them as control inputs if implemented to do so. Authoring samples alone does not recompute contacts, forces, or slipping; those require a compatible simulation runtime."
     },
     {
       "id": "Q-D1-047",
@@ -5835,16 +5835,16 @@
           "text": "Move both layers into a payload so that the conflict is hidden",
           "textKo": "충돌이 보이지 않도록 두 레이어를 페이로드로 옮긴다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 숨기면 해결] 페이로드로 옮겨도 충돌은 그대로입니다. 문제를 더 찾기 어렵게 만들 뿐입니다.",
-          "explanationEn": "Moving the conflict behind a payload does not resolve the competing intentions."
+          "explanationKo": "[오답] 페이로드로 옮기면 로드 경계와 합성 구조가 달라질 수 있지만, 두 팀의 의도 충돌이 자동으로 합의되는 것은 아닙니다.",
+          "explanationEn": "Moving data behind a payload can change load boundaries and composition structure, but it cannot establish agreement about the intended placement."
         },
         {
           "id": "D",
           "text": "Average the two positions so neither team's work is lost",
           "textKo": "어느 팀 작업도 잃지 않도록 두 위치를 평균한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 평균이 공평] USD는 값을 평균하지 않고, 평균 위치는 두 팀 누구의 의도와도 맞지 않습니다.",
-          "explanationEn": "USD does not average conflicting position opinions, and an average may satisfy neither team's intent."
+          "explanationKo": "[오답] 문제의 경쟁하는 위치 값은 자동 평균되지 않습니다. 수동 평균은 별도 설계 결정이며, 팀이 합의하지 않으면 원하는 결과라는 보장이 없습니다.",
+          "explanationEn": "Competing opinions on the stated position do not automatically average. A manually chosen average is a separate design decision that still needs agreement."
         }
       ],
       "answer": "A",
@@ -6081,8 +6081,8 @@
           "text": "In a separate 'shared' variant that is always selected",
           "textKo": "항상 선택되는 'shared'라는 별도 배리언트에",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 공통 배리언트를 만든다] 한 세트에서는 하나만 선택되므로 'shared'를 고르면 그리퍼를 고를 수 없습니다.",
-          "explanationEn": "Selecting a shared variant in the same set would prevent selection of a gripper variant at the same time."
+          "explanationKo": "[오답] 같은 gripper 세트에서는 유효한 이름의 대안이 최대 하나 선택됩니다. 그 세트에서 shared를 선택하면 다른 그리퍼 대안을 동시에 선택할 수 없습니다. 별도의 세트나 공통 원본을 사용하는 설계는 다른 경우입니다.",
+          "explanationEn": "Within the same gripper set, at most one valid named alternative can be selected. Selecting shared there prevents selecting a gripper alternative in that same set. A separate set or shared referenced asset is a different design."
         },
         {
           "id": "C",
@@ -6102,7 +6102,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 공통 부분은 배리언트 밖, 차이만 안에 둡니다.\n\n왜 그런가요?\n배리언트는 '서로 다른 부분'만 담아야 합니다. 공통 부분까지 각 배리언트에 복사하면 중복이 생기고, 공통 부분을 고칠 때 모든 배리언트를 고쳐야 합니다.\n\n기억 팁: 같은 것은 밖에 한 번, 다른 것만 안에.\n\n다시 볼 곳: 레슨 「배리언트 세트」 본문 4번째 문단",
+      "explanationKo": "정답: A. 이 설계에서는 공통 장착 플랜지를 배리언트 밖에 한 번 작성하고 선택별 차이를 안에 두는 것이 적절합니다.\n\n왜 그런가요?\n독립 복사본을 각 대안에 작성하면 공통 부분을 변경할 때마다 복사본을 관리해야 합니다. 공통 원본을 재사용하면 중복 관리와 불일치 위험을 줄일 수 있습니다. 이는 효율적인 설계 패턴이지 OpenUSD가 강제하는 문법 규칙은 아닙니다.\n\n기억 팁: 공통 구조는 공유하고 대안별 차이는 분리하세요.\n\n복습: 배리언트 세트.",
       "sourceIds": [
         "R11"
       ],
@@ -6117,7 +6117,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Author the shared mounting flange once outside the gripper variants. Each variant should contain only the opinions specific to that gripper, minimizing duplication and allowing the common flange to be updated in one place. Remember: shared content outside, differences inside."
+      "explanationEn": "For this design, author the shared flange once outside the gripper variants and place alternative-specific changes inside. Independent copies require repeated maintenance; shared references can also avoid duplication. This is a recommended authoring pattern, not a mandatory OpenUSD syntax rule."
     },
     {
       "id": "Q-D2-042",
