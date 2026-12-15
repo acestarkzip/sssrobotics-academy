@@ -925,7 +925,8 @@ test('Beginner v3: 30 distinct bilingual primers, prerequisites and compact resp
         const d=document.createElement('div');d.innerHTML=beginnerPrimerMarkup(l,lang,library);
         const root=d.querySelector('.beginner-primer');
         if(!root||root.dataset.primerId!==l.id||root.querySelectorAll('dt').length<2||!root.querySelector('.beginner-takeaway'))return {error:l.id+'/'+lang,checked:details.length};
-        if((lang==='ko'&&root.querySelector('[lang="en"]'))||(lang==='en'&&root.querySelector('[lang="ko"]'))||(lang==='both'&&(!root.querySelector('[lang="ko"]')||!root.querySelector('[lang="en"]'))))return {error:l.id+'/language',checked:details.length};
+        if((lang==='ko'&&root.querySelector('[lang="en"]:not([data-highlight-field^="primer-name-"])'))||(lang==='en'&&root.querySelector('[lang="ko"]'))||(lang==='both'&&(!root.querySelector('[lang="ko"]')||!root.querySelector('[lang="en"]'))))return {error:l.id+'/language',checked:details.length};
+        if(root.querySelectorAll('dt [data-highlight-field^="primer-name-"][lang="en"]').length!==root.querySelectorAll('dt').length)return {error:l.id+'/selectable terminology',checked:details.length};
         if(root.querySelectorAll('.beginner-prereqs button').length!==(l.prerequisiteLessonIds||[]).length)return {error:l.id+'/prereqs',checked:details.length};
         if(lang==='ko'){if(seen.has(root.querySelector('p').textContent))return {error:'duplicate scenario',checked:details.length};seen.add(root.querySelector('p').textContent)}
         details.push(l.id+'/'+lang);
