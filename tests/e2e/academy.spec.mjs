@@ -926,7 +926,8 @@ test('Beginner v3: 30 distinct bilingual primers, prerequisites and compact resp
         const root=d.querySelector('.beginner-primer');
         if(!root||root.dataset.primerId!==l.id||root.querySelectorAll('dt').length<2||!root.querySelector('.beginner-takeaway'))return {error:l.id+'/'+lang,checked:details.length};
         const extra=beginnerExtraTerms[l.id];if(!extra||root.querySelectorAll('dt').length!==beginnerPrimerData[l.id].terms.length+1||![...root.querySelectorAll('dt')].some(el=>el.textContent===extra[0]))return {error:l.id+'/'+lang+'/extra-term',checked:details.length};
-        if((lang==='ko'&&root.querySelector('[lang="en"]'))||(lang==='en'&&root.querySelector('[lang="ko"]'))||(lang==='both'&&(!root.querySelector('[lang="ko"]')||!root.querySelector('[lang="en"]'))))return {error:l.id+'/language',checked:details.length};
+        if((lang==='ko'&&root.querySelector('[lang="en"]:not([data-highlight-field^="primer-name-"])'))||(lang==='en'&&root.querySelector('[lang="ko"]'))||(lang==='both'&&(!root.querySelector('[lang="ko"]')||!root.querySelector('[lang="en"]'))))return {error:l.id+'/language',checked:details.length};
+        if(root.querySelectorAll('dt [data-highlight-field^="primer-name-"][lang="en"]').length!==root.querySelectorAll('dt').length)return {error:l.id+'/selectable terminology',checked:details.length};
         if(root.querySelectorAll('.beginner-prereqs button').length!==(l.prerequisiteLessonIds||[]).length)return {error:l.id+'/prereqs',checked:details.length};
         if(lang==='ko'){if(seen.has(root.querySelector('p').textContent))return {error:'duplicate scenario',checked:details.length};seen.add(root.querySelector('p').textContent)}
         details.push(l.id+'/'+lang);
@@ -1150,4 +1151,90 @@ test('Archived M6 timed draft restores exact previous revision after reload', as
  const actual=await page.evaluate(()=>({draft:serializeBank(bankRun),prior:bankRun.priorRevision}));
  expect(actual.prior).toBe(true);
  expect(actual.draft).toEqual(saved);
+});
+
+test('Selection recovery: all 30 guided lessons retain exact bilingual source fields', async ({page})=>{
+  test.setTimeout(120000);
+  const errors=trackErrors(page);
+  await page.goto('/');
+  await page.locator('nav button[data-tab="road"]').click();
+  await expect(page.locator('#lessonList button.lesson-action')).toHaveCount(30);
+  const result=await page.evaluate(()=>{
+    state.questionLanguage='both';
+    let count=0;
+    for(let i=0;i<library.length;i++){
+      libraryLesson(i);
+      const lesson=library[i],fields=[...app.querySelectorAll('[data-highlight-field]')];
+      for(const key of ['guide-intro-en','guide-intro-ko','guide-core-en','guide-application-en','guide-question-en','guide-answer-en','primer-intro-en','primer-tip-en','diagram-guide-en']){
+        if(!fields.some(el=>el.dataset.highlightField===key))return {lesson:lesson.id,missing:key};
+      }
+      const seen=new Set();
+      for(const el of fields){
+        const field=el.dataset.highlightField;
+        if(seen.has(field)||el.textContent!==highlightSource(lesson,field)||!el.textContent.trim())return {lesson:lesson.id,invalid:field};
+        seen.add(field);count++;
+      }
+    }
+    libraryLesson(0);
+    return {count};
+  });
+  expect(result.count).toBeGreaterThan(300);
+  expect(errors).toEqual([]);
+});
+
+test('Selection recovery: guided text can translate, save, highlight and survive language changes',async({page})=>{
+  const errors=trackErrors(page);
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/');
+  await page.locator('nav button[data-tab="road"]').click();
+  await page.locator('#lessonList button.lesson-action').first().click();
+  await page.evaluate(()=>setQuestionLanguage('both','lesson'));
+  const field=page.locator('[data-highlight-field="guide-intro-en"]');
+  const quote=await field.textContent();
+  const select=async(locator)=>{
+    await locator.scrollIntoViewIfNeeded();
+    await locator.evaluate(el=>{const r=document.createRange();r.selectNodeContents(el);const s=window.getSelection();s.removeAllRanges();s.addRange(r);document.dispatchEvent(new Event('selectionchange'))});
+  };
+  await select(field);
+  await expect(page.locator('#selectionToolbar')).toBeVisible();
+  await expect(page.locator('#selectionToolbar button').filter({hasText:'번역'})).toBeVisible();
+  await page.locator('#selectionToolbar button').filter({hasText:'번역'}).click();
+  await expect(page.locator('#wordPanel .word-translation')).toBeVisible();
+  await page.locator('#wordPanel button').filter({hasText:'내 단어장에 저장'}).click();
+  await page.locator('#wordPanel button').filter({hasText:'닫기'}).click();
+  await select(field);
+  await page.locator('#selectionToolbar [data-highlight-action]').click();
+  await expect(field.locator('mark')).toHaveText(quote);
+  await page.evaluate(()=>setQuestionLanguage('en','lesson'));
+  await expect(field.locator('mark')).toHaveText(quote);
+  await page.evaluate(()=>setQuestionLanguage('both','lesson'));
+  const ko=page.locator('[data-highlight-field="guide-intro-ko"]');
+  await select(ko);
+  await expect(page.locator('#selectionToolbar button').filter({hasText:'번역'})).toBeHidden();
+  await page.locator('#selectionToolbar [data-highlight-action]').click();
+  await expect(ko.locator('mark')).toBeVisible();
+  const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')));
+  expect(stored.highlights.some(x=>x.field==='guide-intro-en'&&x.quote===quote)).toBe(true);
+  expect(stored.highlights.some(x=>x.field==='guide-intro-ko')).toBe(true);
+  expect(stored.expressions.some(x=>x.text===quote.trim()&&x.translation)).toBe(true);
+  await page.reload();
+  await expect(field.locator('mark')).toHaveText(quote);
+  expect(errors).toEqual([]);
+});
+
+test('Selection recovery: practice hints are selectable; timed tools still suppress translation',async({page})=>{
+  await page.goto('/');
+  await page.locator('nav button[data-tab="road"]').click();
+  await page.locator('#lessonList button.lesson-action').first().click();
+  await page.locator('.lesson-actions button.primary').click();
+  await expect(page.locator('.quiz-position')).toBeVisible();
+  await page.evaluate(()=>setQuestionLanguage('both','quiz'));
+  await page.locator('.focused-hint > summary').click();
+  const hint=page.locator('.focused-hint .hint-stage p .selectable-english').first();
+  await expect(hint).toBeVisible();
+  await hint.scrollIntoViewIfNeeded();
+  await hint.evaluate(el=>{const r=document.createRange();r.selectNodeContents(el);const s=window.getSelection();s.removeAllRanges();s.addRange(r);document.dispatchEvent(new Event('selectionchange'))});
+  await expect(page.locator('#wordToolbar')).toBeVisible();
+  await expect(page.locator('#wordToolbar button').filter({hasText:'번역'})).toBeVisible();
+  expect(await page.evaluate(()=>{const q=bankRun.qs[bankRun.pos];return questionHelpMarkup(q,true)===''&&!wordTools(true).includes('showSelectedWord')})).toBe(true);
 });
