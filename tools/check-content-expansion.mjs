@@ -100,3 +100,23 @@ for(const old of bilingualArchive){
 }
 assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',3)"));
 console.log('PASS: 850 canonical bilingual question and explanation fields, 3400 options, objective links, answer IDs, targeted language parity and archived prior revisions');
+
+/* v4.0 stage 2: guard targeted Korean technical qualifications. */
+for(const [id,parts] of Object.entries({
+ 'Q-D1-005':['Stage.Save()','선택적'],
+ 'Q-D1-040':['framesPerSecond','폴백'],
+ 'Q-D2-024':['합성 진단','다른 아크'],
+ 'Q-D2-051':['GetResolveInfo(time)','항상'],
+ 'Q-D3-041':['리졸버','수신 환경'],
+ 'Q-D3-059':['환경','검증'],
+ 'Q-D4-009':['빌드','사용자 선택'],
+ 'Q-D4-012':['Hydra 1.x','씬 인덱스'],
+ 'Q-D4-050':['전통적인','씬 인덱스'],
+ 'Q-D4-052':['호환','플러그인']
+})){
+ const q=liveById.get(id);assert(q,id);
+ for(const part of parts)assert(q.explanationKo.includes(part),id+' missing '+part);
+}
+const focused=JSON.parse(html.match(/const focusedHintsByQuestion=(\{[^\n]+\});/)[1]);
+for(const q of merged.practice)assert.equal(focused[q.id]?.[0],q.stem,q.id+' stale focused hint stem');
+console.log('PASS: v4.0 stage 2 technical qualification regression and all 300 focused hint stems');
