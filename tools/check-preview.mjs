@@ -62,14 +62,17 @@ const renderedHighlight=new Function('esc','state',extract('function cleanHighli
 assert.equal(renderedHighlight({id:'L-D1-01',explanationKo:'<x> test'}),'<mark>&lt;x&gt;</mark> test');
 assert(html.includes('class="settings-trigger"'));assert(html.includes('flash-controls'));assert(html.includes('function glossaryPage()'));assert(html.includes('function filterResults(all)'));console.log('PASS: 5 distinct mock forms (A/B/C nonoverlapping, D/E reused), highlights sanitation/escaping, new UI hooks');
 
-const focusedReview=new Function('studyBilingual','questionExplanationMarkup','relatedLessonButton','optionExplanationMarkup','questionCodeBlock',extract('function focusedAnswerReview(','const questionTopicCatalog=')+';return focusedAnswerReview')((en,ko)=>esc(en),()=> 'CORE_EXPLANATION',()=>'<button>RELATED_LESSON</button>',()=> 'OPTION_EXPLANATION',()=> '<code>ORIGINAL_CODE</code>');
-const focusedQuestion={id:'TEST',answer:'B',stem:'Original question',options:[{id:'A',text:'Wrong',correct:false},{id:'B',text:'Right',correct:true}]};
+const focusedReview=new Function('esc','studyBilingual','questionExplanationMarkup','relatedLessonButton','optionExplanationMarkup','questionCodeBlock',extract('const beginnerPrimerData=','function beginnerPrimerMarkup(')+extract('function beginnerGuidePair(','function beginnerGuideLabel(')+extract('function beginnerReviewLabel(','const questionTopicCatalog=')+';return focusedAnswerReview')(esc,(en,ko)=>esc(en),()=> 'CORE_EXPLANATION',()=>'<button>RELATED_LESSON</button>',o=> 'OPTION_EXPLANATION_'+o.id,()=> '<code>ORIGINAL_CODE</code>');
+const focusedQuestion={id:'TEST',answer:'B',stem:'Original question',lessonIds:['L-D1-01'],options:[{id:'A',text:'Wrong',correct:false},{id:'B',text:'Right',correct:true}]};
 const reviewSession={orders:[focusedQuestion.options.slice().reverse()],answers:{0:'B'}};
 const correctReview=focusedReview(focusedQuestion,reviewSession,0,'en');
-assert(correctReview.includes('정답입니다'));assert(correctReview.includes('정답 · A'));assert(correctReview.includes('CORE_EXPLANATION'));assert(correctReview.includes('RELATED_LESSON'));
-assert.match(correctReview,/<details class="focused-review-detail"><summary>선택지별 상세 해설/);
+assert(correctReview.includes('정답입니다'));assert(correctReview.includes('정답 · A'));assert(correctReview.includes('CORE_EXPLANATION'));assert(correctReview.includes('RELATED_LESSON'));assert(!correctReview.includes('data-selected-option='));
+assert.match(correctReview,/<details class="focused-review-detail beginner-review-options"><summary>All option explanations/);
 assert.match(correctReview,/<details class="focused-review-detail"><summary>문제 원문 및 한국어 번역/);
-assert(focusedReview(focusedQuestion,{...reviewSession,answers:{0:'A'}},0,'en').includes('오답입니다'));
+assert(correctReview.includes('Related lesson guidance, not a question-specific explanation'));
+const focusedWrongReview=focusedReview(focusedQuestion,{...reviewSession,answers:{0:'A'}},0,'en');
+assert(focusedWrongReview.includes('오답입니다'));assert.match(focusedWrongReview,/data-selected-option="A"[\s\S]*?OPTION_EXPLANATION_A/);
+assert(!focusedWrongReview.includes('data-selected-option="B"'));
 assert(extract('function bankScreen(','function bankBackLabel').includes('!m.timed&&m.answers[i]!==undefined?focusedAnswerReview(q,m,i,lang)'));assert(!extract('function mockScreen()','function pickMock').includes('q.explanationKo'));console.log('PASS: feedback placed in bank practice, legacy mock unchanged');
 
 const draftCode=extract('function questionRevision(q)','function persistBankDraft');
@@ -295,7 +298,7 @@ assert(!screen.includes('>이전</button>')&&!screen.includes('>다음</button>'
 assert(screen.includes("i===m.qs.length-1?'submitBank()':'jumpBank("));
 assert(screen.includes('onclick="submitBank()"')&&screen.includes('question-navigator'));
 const focusedReviewSource=extract('function focusedAnswerReview(','const questionTopicCatalog=');
-assert(screen.includes('!m.timed&&m.answers[i]!==undefined?focusedAnswerReview(q,m,i,lang)')&&focusedReviewSource.includes('questionExplanationMarkup(q,lang)')&&focusedReviewSource.includes('optionExplanationMarkup(o,lang,q.id)'));
+assert(screen.includes('!m.timed&&m.answers[i]!==undefined?focusedAnswerReview(q,m,i,lang)')&&focusedReviewSource.includes('questionExplanationMarkup(q,lang)')&&focusedReviewSource.includes('beginnerReviewOptions(q,m.orders[i],lang,true)')&&extract('function beginnerReviewOptions(','function beginnerResultExplanation(').includes('optionExplanationMarkup(o,mode,q.id)'));
 const explanations=new Function('esc',extract('function studyBilingual(','function wordTools(')+extract('function stableQuestionExplanation(','function libraryLesson(')+';return {questionExplanationMarkup,optionExplanationMarkup}')(esc);
 const example={answer:'B',explanationKo:'정답: B. 예시',explanationEn:'A < B'};
 assert(explanations.questionExplanationMarkup(example,'both').includes('A &lt; B'));
@@ -304,7 +307,7 @@ assert(!explanations.questionExplanationMarkup(example,'en').replace(/<[^>]*>/g,
 assert(!explanations.questionExplanationMarkup(example,'ko').includes('A &lt; B'));
 assert(explanations.questionExplanationMarkup({answer:'A',explanationKo:'미번역'},'en').includes('English explanation not yet available.'));
 assert(explanations.optionExplanationMarkup({explanationEn:'Wrong because ...',explanationKo:'오답'},'en').includes('Wrong because'));
-const resultReview=extract('function renderBankResult(','function filterResults(');assert(resultReview.includes('const mode=languageMode()')&&resultReview.includes('questionExplanationMarkup(q,mode)')&&resultReview.includes('optionExplanationMarkup(o,mode,q.id)'));const wrongReview=extract('function renderBankWrong(','function retryBank(');assert(wrongReview.includes('questionExplanationMarkup(q,languageMode())')&&wrongReview.includes('optionExplanationMarkup(o,languageMode(),q.id)'));
+const resultReview=extract('function renderBankResult(','function filterResults(');const sharedResult=extract('function beginnerResultExplanation(','function focusedAnswerReview(');const sharedOptions=extract('function beginnerReviewOptions(','function beginnerResultExplanation(');assert(resultReview.includes('const mode=languageMode()')&&resultReview.includes('beginnerResultExplanation(q,mode,m.answers[i],m.orders?.[i])')&&sharedResult.includes('questionExplanationMarkup(q,mode)')&&sharedResult.includes('beginnerReviewOptions(q,options||q.options,mode,Array.isArray(options))')&&sharedOptions.includes('optionExplanationMarkup(o,mode,q.id)'));const wrongReview=extract('function renderBankWrong(','function retryBank(');assert(wrongReview.includes('beginnerResultExplanation(q,languageMode(),undefined)'));
 const packs=['questions.json','questions.extra.json','questions.mock.json','questions.mock.expansion.json'].map(f=>JSON.parse(fs.readFileSync('content/associate-v2/'+f,'utf8')).questions);
 const legacyIds=new Set(packs[2].map(q=>q.id)),active=[...packs[0],...packs[1],...packs[2],...packs[3].filter(q=>!legacyIds.has(q.id))];
 assert.equal(active.length,850);const translated=active.filter(q=>q.explanationEn);assert(translated.length>=84);

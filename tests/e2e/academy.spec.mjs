@@ -899,3 +899,163 @@ test('Information hierarchy v2: all 30 readers, resource purposes and workspace 
   const supportOrder=await page.locator('#app').evaluate(el=>[...el.querySelectorAll('#settingsVersion,.feedback-card,.translation-settings')].map(n=>n.id||n.classList[1]));
   expect(supportOrder).toEqual(['settingsVersion','feedback-card','translation-settings']);
 });
+
+
+test('Beginner v3: 30 distinct bilingual primers, prerequisites and compact responsive layout', async ({page})=>{
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  const result=await page.evaluate(async()=>{
+    await loadLibrary();
+    const seen=new Set(),details=[];
+    for(const l of library){
+      for(const lang of ['ko','en','both']){
+        const d=document.createElement('div');d.innerHTML=beginnerPrimerMarkup(l,lang,library);
+        const root=d.querySelector('.beginner-primer');
+        if(!root||root.dataset.primerId!==l.id||root.querySelectorAll('dt').length<2||!root.querySelector('.beginner-takeaway'))return {error:l.id+'/'+lang,checked:details.length};
+        if((lang==='ko'&&root.querySelector('[lang="en"]'))||(lang==='en'&&root.querySelector('[lang="ko"]'))||(lang==='both'&&(!root.querySelector('[lang="ko"]')||!root.querySelector('[lang="en"]'))))return {error:l.id+'/language',checked:details.length};
+        if(root.querySelectorAll('.beginner-prereqs button').length!==(l.prerequisiteLessonIds||[]).length)return {error:l.id+'/prereqs',checked:details.length};
+        if(lang==='ko'){if(seen.has(root.querySelector('p').textContent))return {error:'duplicate scenario',checked:details.length};seen.add(root.querySelector('p').textContent)}
+        details.push(l.id+'/'+lang);
+      }
+    }
+    return {error:null,checked:details.length,unique:seen.size};
+  });
+  expect(result).toEqual({error:null,checked:90,unique:30});
+  await page.locator('nav button[data-tab="road"]').click();
+  await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
+  await page.locator('#lessonList .lesson-action').nth(1).click();
+  await expect(page.locator('.beginner-primer')).toBeVisible();
+  for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:800});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
+  }
+  await page.locator('.beginner-prereqs summary').click();
+  await page.locator('.beginner-prereqs button').first().click();
+  await expect(page.locator('.beginner-primer')).toHaveAttribute('data-primer-id','L-D1-01');
+  await expect(page.locator('#readerJump')).toBeVisible();
+});
+
+
+test('Beginner v3 stage 2: all figures and example reading cues in three languages',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  const result=await page.evaluate(async()=>{
+    await loadLibrary();let figures=0,examples=0;const ids=new Set();
+    for(const l of library)for(const mode of ['ko','en','both']){
+      const d=document.createElement('div');d.innerHTML=conceptFigureMarkup(l,mode);
+      const guide=d.querySelector('.beginner-diagram-guide');
+      if(!guide||!guide.querySelector('span[lang]'))return {error:l.id+'/diagram'};
+      if((mode==='ko'&&guide.querySelector('[lang="en"]'))||(mode==='en'&&guide.querySelector('[lang="ko"]'))||(mode==='both'&&(!guide.querySelector('[lang="en"]')||!guide.querySelector('[lang="ko"]'))))return {error:l.id+'/language'};
+      figures++;
+      for(const t of l.codeExamples){
+        d.innerHTML=beginnerCodeMarkup(t,mode);const c=d.querySelector('[data-code-guide]');
+        if(!c||c.dataset.codeGuide!==t.id||!t.code.includes(c.querySelector('code').textContent))return {error:t.id+'/token'};
+        if((mode==='ko'&&c.querySelector('[lang="en"]'))||(mode==='en'&&c.querySelector('[lang="ko"]'))||(mode==='both'&&(!c.querySelector('[lang="en"]')||!c.querySelector('[lang="ko"]'))))return {error:t.id+'/language'};
+        if(beginnerCodeMarkup({...t,code:'unrelated'},mode)!=='')return {error:t.id+'/stale'};
+        examples++;ids.add(t.id);
+      }
+    }
+    return {error:null,figures,examples,unique:ids.size,expected:library.reduce((n,l)=>n+l.codeExamples.length,0)};
+  });
+  expect(result).toEqual({error:null,figures:90,examples:159,unique:53,expected:53});
+  await page.locator('nav button[data-tab="road"]').click();
+  await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
+  await page.locator('#lessonList .lesson-action').first().click();
+  await expect(page.locator('.beginner-diagram-guide')).toBeVisible();
+  await page.locator('[data-concept-lesson] .presets button').filter({hasText:'English'}).click();
+  await expect(page.locator('.beginner-diagram-guide [lang="en"]')).toBeVisible();
+  await expect(page.locator('.beginner-diagram-guide [lang="ko"]')).toHaveCount(0);
+  await page.locator('#readerJump').selectOption('examples');
+  const sample=page.locator('[data-reader-section="examples"] details').first();
+  await sample.locator('summary').click();
+  await expect(sample.locator('.beginner-code-guide')).toBeVisible();
+  const original=await page.evaluate(()=>library[0].codeExamples[0].code);
+  expect(await sample.locator('pre code').textContent()).toBe(original);
+});
+
+
+test('Beginner v3 stage 3: selected-answer reasoning, all question explanations and timed exam guard',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  const result=await page.evaluate(async()=>{
+    await loadBank();let checked=0,choices=0;const d=document.createElement('div');
+    const normalize=html=>{const tmp=document.createElement('div');tmp.innerHTML=html;return tmp.innerHTML};
+    for(const q of reviewPool())for(const mode of ['ko','en','both']){
+      if(beginnerSelectedReason(q,undefined,mode)||beginnerSelectedReason(q,q.answer,mode))return {error:q.id+'/false attribution'};
+      const wrong=q.options.filter(o=>o.id!==q.answer&&o.correct===false);
+      for(const o of wrong){
+        d.innerHTML=beginnerSelectedReason(q,o.id,mode);const row=d.querySelector('.beginner-selected-reason');
+        if(!row||row.dataset.selectedOption!==o.id||row.querySelector('.beginner-review-explanation').innerHTML!==normalize(optionExplanationMarkup(o,mode,q.id)))return {error:q.id+'/wrong rationale'};
+        choices++;
+      }
+      d.innerHTML=beginnerResultExplanation(q,mode,undefined);
+      if(d.querySelector('.beginner-selected-reason')||d.querySelector('.beginner-review-options').open||d.querySelectorAll('[data-review-option]').length!==q.options.length||d.querySelector('.beginner-result-explanation > .beginner-review-explanation').innerHTML!==normalize(questionExplanationMarkup(q,mode)))return {error:q.id+'/review'};
+      if(q.lessonIds.some(id=>Object.hasOwn(beginnerPrimerData,id))&&!d.querySelector('.beginner-review-concept'))return {error:q.id+'/concept'};
+      if(questionHelpMarkup(q,true,false,mode)!=='')return {error:q.id+'/timed'};
+      checked++;
+    }
+    return {error:null,checked,choices,total:reviewPool().length};
+  });
+  expect(result.error).toBeNull();expect(result.total).toBe(850);expect(result.checked).toBe(2550);expect(result.choices).toBe(7650);
+  await page.locator('nav button[data-tab="bankMenu"]').click();
+  await page.locator('#practiceMenu button',{hasText:'OpenUSD 기초'}).click();
+  await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 10');
+  await expect(page.locator('.beginner-selected-reason,.beginner-review-concept')).toHaveCount(0);
+  const choice=await page.evaluate(()=>bankRun.orders[0].findIndex(o=>o.correct===false));
+  await page.locator('.answer-pick').nth(choice).click();
+  await expect(page.locator('.beginner-selected-reason')).toBeVisible();
+  await expect(page.locator('.beginner-review-options')).not.toHaveAttribute('open','');
+  await expect(page.locator('.beginner-review-concept')).toBeVisible();
+  for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:800});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
+  }
+});
+
+
+test('Beginner v3 stage 4: paired language blocks, direct language switching and preserved reading state',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.locator('nav button[data-tab="road"]').click();
+  await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
+  await page.locator('#lessonList .lesson-action').first().click();
+  const coverage=await page.evaluate(()=>{
+    let count=0;const d=document.createElement('div');
+    for(const l of library){
+      d.innerHTML=guidedLessonMarkup(l,'both');
+      const pairs=[...d.querySelectorAll('.reader-language-pair')];
+      if(pairs.length!==6||pairs.some(p=>p.children.length!==2||p.children[0].lang!=='en'||p.children[1].lang!=='ko'))return {error:l.id, count};
+      for(const [p,v] of pairs.map((p,i)=>[p,[l.learningPath.goal,l.learningPath.intro,l.learningPath.core,l.learningPath.application,l.learningPath.check.question,l.learningPath.check.answer][i]])){
+        if(p.children[0].textContent!==v.en||p.children[1].textContent!==v.ko)return {error:l.id+'/source',count};
+      }
+      count+=pairs.length;
+    }
+    return {error:null,count};
+  });
+  expect(coverage).toEqual({error:null,count:180});
+  await page.locator('.reader-language-controls button').filter({hasText:'한영 병행'}).click();
+  await expect(page.locator('.guided-lesson .reader-language-pair').first()).toBeVisible();
+  await page.locator('.reader-reading-settings > summary').click();
+  await page.locator('.reader-reading-settings [data-reading-size="large"]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-reading-size','large');
+  await page.locator('#readerJump').selectOption('explanation');
+  await expect(page.locator('#highlightText')).toBeVisible();
+  await page.locator('#lessonNote').fill('Beginner v3 language switch note');
+  await page.locator('#readerJump').selectOption('explanation');
+  const before=await page.evaluate(()=>({depth:history.state.depth,top:document.querySelector('[data-reader-section="explanation"]').getBoundingClientRect().top,content:document.querySelector('#highlightText').textContent}));
+  await page.evaluate(()=>setQuestionLanguage('en','lesson'));
+  await expect(page.locator('.reader-language-controls button').filter({hasText:'English'})).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('.guided-lesson p[lang="ko"]')).toHaveCount(0);
+  await expect(page.locator('[data-reader-section="explanation"] .reader-source-note')).toBeVisible();
+  await expect(page.locator('#lessonNote')).toHaveValue('Beginner v3 language switch note');
+  await expect(page.locator('#readerJump')).toHaveValue('explanation');
+  const after=await page.evaluate(()=>({depth:history.state.depth,top:document.querySelector('[data-reader-section="explanation"]').getBoundingClientRect().top,content:document.querySelector('#highlightText').textContent}));
+  expect(after.depth).toBe(before.depth);expect(after.content).toBe(before.content);expect(Math.abs(after.top-before.top)).toBeLessThan(100);
+  await page.locator('.reader-language-controls button').filter({hasText:'한국어'}).click();
+  await expect(page.locator('.guided-lesson p[lang="en"]')).toHaveCount(0);
+  for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:800});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
+  }
+  await expect(page.locator('.reader-reading-settings [data-reading-size="large"]')).toHaveAttribute('aria-pressed','true');
+});

@@ -79,7 +79,7 @@ test('correct answer details are deferred only until show-all and are not duplic
   await expect(wrong.first().locator('> p.preserve').first()).toBeVisible();
   await page.locator('.result-filters button').last().click();
   await expect(correct.first()).toBeVisible();
-  await correct.first().locator('summary').click();
+  await correct.first().locator('> summary').click();
   await expect(correct.first().locator('> p.preserve').first()).toBeVisible();
   const count=await correct.locator('> :not(summary)').count();
   expect(count).toBeGreaterThan(0);
@@ -174,19 +174,26 @@ test('wrong-note explanations load only on opening and remain identical after re
   const details=page.locator('details[data-wrong-explanation]');
   await expect(details).toHaveCount(100);
   await expect(details.locator('> :not(summary)')).toHaveCount(0);
-  const first=details.first(),summary=first.locator('summary');
+  const first=details.first(),summary=first.locator('> summary');
   await summary.click();
-  await expect(first.locator('> p')).toHaveCount(6);
-  const expected=await first.evaluate(d=>{
+  await expect(first.locator('> .beginner-result-explanation')).toHaveCount(1);
+  await expect(first.locator('.beginner-selected-reason')).toHaveCount(0);
+  await expect(first.locator('.beginner-review-options')).not.toHaveAttribute('open','');
+  const semantic=await first.evaluate(d=>{
     const q=reviewPool().find(q=>q.id===d.dataset.wrongExplanation);
-    const tmp=document.createElement('div');
-    tmp.innerHTML='<p>'+optionResult(q.options.find(o=>o.correct),q.id)+'</p><p>'+questionExplanationMarkup(q,languageMode())+'</p>'+q.options.map(o=>'<p><strong>'+(o.correct?'정답':'오답')+'</strong><br>'+studyBilingual(o.text,o.textKo,'both',q.id)+'<br>'+optionExplanationMarkup(o,languageMode(),q.id)+'</p>').join('');
-    return tmp.innerHTML;
+    const normalize=html=>{const tmp=document.createElement('div');tmp.innerHTML=html;return tmp.innerHTML};
+    return {
+      answer:d.querySelector('.beginner-result-answer').innerHTML===normalize(studyBilingual(q.options.find(o=>o.correct).text,q.options.find(o=>o.correct).textKo,languageMode(),q.id)),
+      core:d.querySelector('.beginner-result-explanation > .beginner-review-explanation').innerHTML===normalize(questionExplanationMarkup(q,languageMode())),
+      options:q.options.every(o=>d.querySelector('[data-review-option="'+o.id+'"] .beginner-review-explanation')?.innerHTML===normalize(optionExplanationMarkup(o,languageMode(),q.id)))
+    };
   });
-  expect(await first.evaluate(d=>[...d.children].slice(1).map(n=>n.outerHTML).join(''))).toBe(expected);
+  expect(semantic).toEqual({answer:true,core:true,options:true});
+  const expected=await first.evaluate(d=>[...d.children].slice(1).map(n=>n.outerHTML).join(''));
   await summary.click();await summary.click();
-  await expect(first.locator('> p')).toHaveCount(6);
-  await expect(details.nth(1).locator('> p')).toHaveCount(0);
+  await expect(first.locator('> .beginner-result-explanation')).toHaveCount(1);
+  expect(await first.evaluate(d=>[...d.children].slice(1).map(n=>n.outerHTML).join(''))).toBe(expected);
+  await expect(details.nth(1).locator('> :not(summary)')).toHaveCount(0);
   await page.locator('nav button[data-tab="home"]').click();
   await expect(page.locator('.focus-hero')).toBeVisible();
 });
