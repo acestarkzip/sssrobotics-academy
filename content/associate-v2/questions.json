@@ -299,7 +299,7 @@
           "text": "The session layer created with the stage",
           "textKo": "스테이지와 함께 만들어지는 세션 레이어(Session Layer)",
           "correct": true,
-          "explanationKo": "[정답] 세션 레이어는 스테이지를 열 때 함께 생기는 임시 레이어로, 루트 레이어보다 강하고 기본적으로 저장되지 않습니다. 뷰어에서 잠깐 숨겨 보기 같은 '이번만 적용할 변경'에 씁니다.",
+          "explanationKo": "[정답] 세션 레이어가 있는 경우 루트 레이어 스택보다 강합니다. Stage.Save()는 세션 레이어와 그 서브레이어를 저장하지 않습니다. 임시 뷰어 설정 등에 활용할 수 있습니다.",
           "explanationEn": "A session layer is stronger than the root and is normally not saved by Stage.Save()."
         },
         {
@@ -320,7 +320,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 세션 레이어입니다.\n\n왜 그런가요?\n레이어 스택의 강도는 세션 레이어 > 루트 레이어 > 서브레이어(앞쪽이 강함) 순입니다. 세션 레이어는 스테이지마다 하나씩 생기는 임시 작업 공간이라 파일과 함께 저장되지 않습니다.\n\n기억 팁: 세션 = 이번 세션에만 쓰는 임시 메모, 그래서 가장 위에 놓이고 저장되지 않는다.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 5단계",
+      "explanationKo": "정답: B. 세션 레이어입니다.\n\n왜 그런가요?\n세션 레이어가 있는 경우 루트 레이어 스택보다 강한 오피니언을 작성할 수 있습니다. Stage.Save()는 세션 레이어와 그 서브레이어를 저장 대상에서 제외합니다. 세션 레이어는 선택적이며, 명시적으로 저장하는 기능과 일반 저장은 구분해야 합니다.\n\n기억 팁: 세션 레이어 = 임시 작업에 유용하며 일반 Stage.Save()의 대상이 아니다.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 5단계",
       "sourceIds": [
         "R01",
         "R21",
@@ -2548,7 +2548,7 @@
           "text": "framesPerSecond",
           "textKo": "framesPerSecond",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이름이 비슷하면 같은 역할] framesPerSecond는 재생할 때의 속도 힌트입니다. 타임코드를 초로 바꾸는 기준은 아닙니다.",
+          "explanationKo": "[오답] framesPerSecond는 주로 재생 속도 힌트입니다. timeCodesPerSecond가 지정되지 않으면 폴백으로 사용될 수 있지만 시간 좌표를 초로 변환하는 기준 자체는 유효한 timeCodesPerSecond입니다.",
           "explanationEn": "framesPerSecond is primarily a playback-rate hint. It can supply a fallback when timeCodesPerSecond is not authored, but timeCodesPerSecond is the direct conversion rate."
         },
         {
@@ -2564,7 +2564,7 @@
           "text": "timeCodesPerSecond",
           "textKo": "timeCodesPerSecond",
           "correct": true,
-          "explanationKo": "[정답] 이름 그대로 '1초당 타임코드 수'입니다. 작성하지 않으면 24이므로, 0~48은 2초 분량이 됩니다.",
+          "explanationKo": "[정답] 1초당 타임코드 수입니다. 유효한 값이 24라면 0~48은 2초 간격입니다. 미작성 시 framesPerSecond의 폴백도 고려합니다.",
           "explanationEn": "timeCodesPerSecond directly defines the conversion between time codes and seconds."
         },
         {
@@ -2577,7 +2577,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. timeCodesPerSecond가 타임코드와 초를 연결합니다.\n\n왜 그런가요?\n타임코드는 단위가 없는 숫자입니다. 이 숫자가 실제 몇 초인지는 레이어의 timeCodesPerSecond가 정하며, 작성하지 않으면 24입니다.\n\n기억 팁: timeCodes 'Per Second' = 1초에 몇 칸.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 5번째 문단",
+      "explanationKo": "정답: C. timeCodesPerSecond가 타임코드와 초를 연결합니다.\n\n왜 그런가요?\n타임코드는 단위 없는 시간 좌표입니다. 유효한 timeCodesPerSecond가 24라면 0~48의 간격은 2초입니다. timeCodesPerSecond를 작성하지 않으면 framesPerSecond가 폴백으로 사용될 수 있으며, 둘 다 지정하지 않은 일반적인 기본값은 24입니다.\n\n기억 팁: timeCodesPerSecond = 1초에 몇 타임코드. framesPerSecond의 폴백 역할도 기억하세요.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 5번째 문단",
       "sourceIds": [
         "R06"
       ],
@@ -5005,7 +5005,7 @@
           "text": "The stage refuses to open and raises an exception",
           "textKo": "스테이지가 열리지 않고 예외가 발생한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 오류 = 전체 실패] 스테이지는 정상적으로 열립니다. 그 레퍼런스 하나만 해석되지 않고 경고가 남습니다.",
+          "explanationKo": "[오답] 유효하지 않은 레퍼런스가 있다고 해서 스테이지 전체가 반드시 열리지 않는 것은 아닙니다. 합성 오류를 확인하고 다른 기여 데이터와 구분합니다.",
           "explanationEn": "An unresolved reference does not necessarily make the entire stage fail to open."
         },
         {
@@ -5013,12 +5013,12 @@
           "text": "It does not resolve: an error is reported and nothing is added",
           "textKo": "해석되지 않는다. 오류가 보고되고 아무것도 합성되지 않는다",
           "correct": true,
-          "explanationKo": "[정답] 가져올 프림을 정할 수 없으므로 '해석되지 않은 레퍼런스' 오류가 보고되고, 그 프림 아래에는 아무 내용도 생기지 않습니다.",
+          "explanationKo": "[정답] 대상 프림을 찾을 수 없어 이 레퍼런스가 기여하는 내용은 없습니다. 합성 오류가 보고되며 기존 로컬 또는 다른 아크의 내용은 남을 수 있습니다.",
           "explanationEn": "Without a valid defaultPrim or explicit path, the reference is unresolved and contributes no content."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 레퍼런스가 해석되지 않고 아무것도 합성되지 않습니다.\n\n왜 그런가요?\n프림 경로를 생략한 레퍼런스는 대상 파일의 defaultPrim을 씁니다. defaultPrim이 없으면 대상이 없으므로 조용히 빈 프림이 됩니다. 그래서 에셋 파일에는 defaultPrim을 꼭 지정합니다.\n\n기억 팁: 경로 없는 레퍼런스는 defaultPrim이 있어야 동작한다.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 1번째 문단",
+      "explanationKo": "정답: D. 이 레퍼런스는 해석되지 않아 해당 아크로부터 내용이 합성되지 않습니다.\n\n왜 그런가요?\n외부 레퍼런스에서 대상 프림 경로를 생략하면 참조 레이어의 defaultPrim이 필요합니다. 유효한 defaultPrim이 없으면 합성 진단 메시지가 발생합니다. 스테이지 전체가 반드시 열리지 않는 것은 아니며, 대상 프림에 기존 로컬 데이터나 다른 아크의 데이터가 있다면 남을 수 있습니다.\n\n기억 팁: 경로 생략 = 유효한 defaultPrim 필요. 실패한 아크와 스테이지 전체 실패를 구분하세요.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 1번째 문단",
       "sourceIds": [
         "R09",
         "R07"
@@ -6724,7 +6724,7 @@
           "text": "A stronger layer hides yours; settle ownership or reorder on purpose",
           "textKo": "더 강한 레이어가 내 값을 가린다. 소유권을 정하거나 순서를 의도적으로 바꾼다",
           "correct": true,
-          "explanationKo": "[정답] 프로퍼티 스택의 맨 위가 이긴 오피니언입니다. 내 값은 들어와 있지만 가려졌으므로, 누가 이 값을 소유할지 정하고 구조를 조정합니다.",
+          "explanationKo": "[정답] 이 사례에서는 스택과 실제 해소 값 5를 함께 확인했으므로 강한 오피니언이 내 값을 가립니다. 일반적으로 스택 첫 항목만으로 값을 단정하지 않습니다.",
           "explanationEn": "The stronger contribution explains the resolved value of 5; ownership and ordering should be reviewed intentionally."
         },
         {
@@ -6745,7 +6745,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 더 강한 레이어가 내 값을 가리고 있습니다.\n\n왜 그런가요?\n프로퍼티 스택은 강한 순서로 정렬된 출처 목록입니다. 맨 위 site_override.usda의 5가 이기고, 내 12는 그 아래에 있어 가려졌습니다. 해결은 삭제가 아니라 소유권 합의와 의도적인 순서 조정입니다.\n\n기억 팁: 스택 맨 위 = 승자.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 본문 2번째 문단(5번 항목)",
+      "explanationKo": "정답: B. 문제의 조건에서는 더 강한 레이어의 5가 내 값 12를 가립니다.\n\n왜 그런가요?\n프로퍼티 스택은 강한 순서로 기여 스펙을 보여 줍니다. 이 사례에서는 실제 해소 값도 5이므로 site_override.usda의 오피니언이 이긴다고 판단할 수 있습니다. 일반적으로 스택 맨 위의 스펙이 항상 최종 값을 제공하는 것은 아닙니다. 질의 시간, 기본값·타임 샘플·폴백과 GetResolveInfo(time)를 함께 확인하세요. 다른 팀의 레이어를 지우기보다 소유권과 합성 구조를 합의합니다.\n\n기억 팁: 스택은 단서, 실제 해소 값과 출처가 결론입니다.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 본문 2번째 문단(5번 항목)",
       "sourceIds": [
         "R13"
       ],
@@ -9392,7 +9392,7 @@
           "text": "Relative (anchored) paths to dependencies packaged with the asset",
           "textKo": "함께 패키징한 의존 파일을 가리키는 상대(anchored) 경로",
           "correct": true,
-          "explanationKo": "[정답] 상대 경로는 에셋 파일 위치를 기준으로 해석되므로 폴더째 옮겨도 그대로 동작합니다.",
+          "explanationKo": "[정답] 레이어 기준 상대 경로와 동일한 디렉터리 구조를 유지하면 이식성이 높아집니다. 리졸버 환경과 의존 파일의 실제 존재 여부도 확인해야 합니다.",
           "explanationEn": "Layer-relative paths to accompanying assets can remain valid when the complete folder moves."
         },
         {
@@ -9408,7 +9408,7 @@
           "text": "Paths stored in string attributes instead of asset-valued attributes",
           "textKo": "asset 타입 어트리뷰트 대신 문자열 어트리뷰트에 적어 둔 경로",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 문자열이 더 유연] 문자열은 에셋 해석과 의존성 수집 대상이 아닙니다. 패키징할 때 빠집니다.",
+          "explanationKo": "[오답] 일반 문자열은 USD의 에셋 값으로 자동 인식되지 않습니다. 별도 사용자 정의 처리 없이 에셋 의존성 수집에 기대면 누락될 수 있습니다.",
           "explanationEn": "Ordinary string values are not equivalent to asset-valued properties for standard asset resolution and dependency discovery."
         },
         {
@@ -9421,7 +9421,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 함께 패키징한 파일을 상대 경로로 가리킵니다.\n\n왜 그런가요?\n가이드라인의 의존성 항목은 '상대 경로 사용, 텍스처 동봉, 외부 절대 경로 금지'입니다. 그래야 납품 폴더를 어디에 두든 같은 결과가 나옵니다.\n\n기억 팁: 상대 경로 + 동봉 = 이식성.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 본문 2번째 문단(의존성)",
+      "explanationKo": "정답: A. 동봉한 의존 파일을 레이어에 기준점을 둔 상대 경로로 가리킵니다.\n\n왜 그런가요?\n예를 들어 ./textures/base.png처럼 작성 레이어 기준으로 해석되는 경로를 사용하고 의존 파일과 상대적인 디렉터리 구조를 함께 유지하면 다른 환경으로 옮기기 쉽습니다. 단순 상대 경로도 리졸버 설정에 따라 해석 방식이 다를 수 있습니다. 수신 환경에서 모든 의존성이 해석되는지 실제로 열어 검증하세요.\n\n기억 팁: 기준 경로 + 의존 파일 + 수신 환경 검증.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 본문 2번째 문단(의존성)",
       "sourceIds": [
         "R15",
         "R17"
@@ -10417,7 +10417,7 @@
           "text": "Storm",
           "textKo": "Storm",
           "correct": true,
-          "explanationKo": "[정답] Storm(HdStorm)은 OpenUSD에 포함된 실시간 렌더 델리게이트이고, usdview가 기본으로 사용합니다.",
+          "explanationKo": "[정답] Storm은 usdview에서 일반적으로 사용할 수 있는 실시간 래스터화 렌더러입니다. 실제 렌더러는 빌드와 설정에 따라 달라질 수 있습니다.",
           "explanationEn": "Storm is the included real-time renderer used by usdview."
         },
         {
@@ -10438,7 +10438,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. Storm(HdStorm)입니다.\n\n왜 그런가요?\nOpenUSD에는 실시간 렌더 델리게이트 Storm이 들어 있고, usdview가 이를 사용합니다. 오답 선택지 세 개는 모두 OpenUSD에 실제로 있는 이름이라 헷갈리기 쉽습니다. Crate는 파일 저장 방식, UsdImaging은 씬 델리게이트, Hydra는 프레임워크입니다.\n\n기억 팁: Hydra(구조) 위에서 Storm(렌더러)이 그린다.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계",
+      "explanationKo": "정답: B. Storm(HdStorm)입니다.\n\n왜 그런가요?\nStorm은 OpenUSD에 포함된 실시간 래스터화 렌더러로 usdview에서 일반적으로 사용됩니다. 실제 선택되는 렌더러는 빌드와 사용자 선택에 따라 달라질 수 있습니다. Crate는 파일 인코딩, UsdImaging은 USD 장면과 렌더링 시스템의 연결, Hydra는 프레임워크입니다.\n\n기억 팁: Hydra는 구조, Storm은 렌더러.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계",
       "sourceIds": [
         "R18"
       ],
@@ -10621,7 +10621,7 @@
           "text": "USD stage → scene delegate (UsdImaging) → render index → render delegate",
           "textKo": "스테이지 → 씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트",
           "correct": true,
-          "explanationKo": "[정답] 씬 델리게이트가 장면 정보를 넘기고, 렌더 인덱스가 변경을 관리하고, 렌더 델리게이트가 이미지를 만듭니다.",
+          "explanationKo": "[정답] 전통적인 Hydra 구조에서 씬 델리게이트가 장면 데이터를 제공하고 렌더 인덱스가 변경을 관리하며 렌더 델리게이트가 렌더링합니다.",
           "explanationEn": "The scene delegate exposes stage data, the render index coordinates scene information, and the render delegate renders it."
         },
         {
@@ -10629,12 +10629,12 @@
           "text": "USD stage → render delegate directly, without a scene delegate or render index",
           "textKo": "USD 스테이지에서 렌더 델리게이트로 바로 전달 (씬 델리게이트와 렌더 인덱스 없이)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 중간 단계 생략] Hydra 구조에서는 씬 델리게이트와 렌더 인덱스를 거칩니다. 이 중간 단계 덕분에 렌더러를 바꿔 끼울 수 있습니다.",
+          "explanationKo": "[오답] 문제의 전통적 구조에서는 씬 델리게이트와 렌더 인덱스의 역할을 생략할 수 없습니다. 최신 씬 인덱스 구조와 구분하세요.",
           "explanationEn": "The intermediate interfaces in traditional Hydra enable separation of scene integration from renderer implementation."
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 스테이지 → 씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트입니다.\n\n왜 그런가요?\n비유로 정리하면 '문서 → 인쇄용 데이터로 변환 → 인쇄 대기열 → 프린터 드라이버' 순서입니다. 방향은 항상 데이터에서 그림 쪽 한 방향입니다.\n\n기억 팁: '넘기고(씬) → 관리하고(인덱스) → 그린다(렌더)'.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2–3단계",
+      "explanationKo": "정답: C. 전통적인 Hydra 1.x 구조에서는 스테이지 → 씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트 순서로 이해할 수 있습니다.\n\n왜 그런가요?\n이는 기존 구조에서 장면 데이터를 노출하고 변경을 관리하고 렌더링하는 역할을 구별하기 위한 교육용 흐름입니다. 최신 Hydra는 씬 인덱스 기반 아키텍처도 사용하므로 모든 버전이 이 구조를 그대로 따른다고 일반화하지 않습니다.\n\n기억 팁: 기존 구조에서는 데이터 제공 → 관리 → 렌더링.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2–3단계",
       "sourceIds": [
         "R18"
       ],
