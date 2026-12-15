@@ -389,6 +389,845 @@
         "reviewedOn": "2026-12-11"
       },
       "explanationEn": "Deactivation suppresses descendants from the composed namespace and normal traversal without deleting authored specs. The inactive prim itself can still be inspected."
+    },
+    {
+      "id": "QM-02-010",
+      "domainId": "D1",
+      "objectiveId": "1.5",
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Why do schemas matter when several tools exchange the same robot data?",
+      "stemKo": "여러 도구가 같은 로봇 데이터를 주고받을 때 스키마가 중요한 이유는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "They make every file smaller, so transfers finish faster",
+          "textKo": "모든 파일을 작게 만들어 전송이 빨리 끝나게 하기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 스키마 = 압축] 스키마는 크기를 줄이는 기능이 아닙니다. 의미를 정의하는 설계도입니다.",
+          "explanationEn": "Schema definitions are not primarily a file-compression mechanism."
+        },
+        {
+          "id": "B",
+          "text": "They lock files so that only one tool can edit them at a time",
+          "textKo": "파일을 잠가 한 번에 한 도구만 편집하게 하기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 스키마 = 잠금] 스키마는 접근을 제어하지 않습니다. 동시 편집 문제는 레이어와 소유권으로 다룹니다.",
+          "explanationEn": "Schemas do not implement exclusive access or file-locking policies."
+        },
+        {
+          "id": "C",
+          "text": "They guarantee every tool renders the robot identically",
+          "textKo": "모든 도구가 로봇을 똑같이 렌더링하도록 보장하기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 같은 스키마 = 같은 결과] 스키마는 의미를 맞출 뿐, 렌더러나 시뮬레이터의 결과가 같다는 보장은 아닙니다.",
+          "explanationEn": "Shared schema semantics do not guarantee identical rendering results across implementations."
+        },
+        {
+          "id": "D",
+          "text": "They give the data an agreed meaning that every tool can read",
+          "textKo": "모든 도구가 읽을 수 있는 합의된 의미를 데이터에 준다",
+          "correct": true,
+          "explanationKo": "[정답 · 조건] 같은 스키마를 지원하는 도구 사이에서 데이터의 이름·타입·의미를 일관되게 해석할 수 있습니다. 모든 도구의 자동 지원을 보장하지는 않습니다.",
+          "explanationEn": "A common schema gives supported tools an agreed interpretation of the exchanged data."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "스키마는 프로퍼티의 이름·타입·폴백값과 의도된 의미를 합의하는 데이터 계약입니다. 같은 스키마를 지원하는 도구 사이에서 의미를 일관되게 해석할 수 있습니다. 모든 USD 지원 도구가 모든 스키마나 그 실행 동작까지 지원하는 것은 아닙니다.\n\n복습: 타입 스키마와 API 스키마.",
+      "sourceIds": [
+        "R05",
+        "R32"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M2",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Schemas provide shared definitions for property names, types, fallbacks and intended semantics. Tools that support the same schema can interpret exchanged data consistently at the data-model level, although their runtime behavior can differ. Remember: a schema is a shared data contract."
+    },
+    {
+      "id": "QM-02-014",
+      "domainId": "D1",
+      "objectiveId": "1.7",
+      "lessonIds": [
+        "L-D1-07"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A layer authors metersPerUnit = 1.0. What does this mean?",
+      "stemKo": "레이어에 metersPerUnit = 1.0이 작성되어 있습니다. 이것은 무슨 뜻입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Every prim in the layer is exactly one meter tall",
+          "textKo": "레이어의 모든 프림 높이가 정확히 1미터다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 단위 = 크기] metersPerUnit은 단위를 선언할 뿐, 물체의 크기를 정하지 않습니다.",
+          "explanationEn": "Objects can have arbitrary authored dimensions regardless of the unit convention."
+        },
+        {
+          "id": "B",
+          "text": "The layer's values are converted into meters on load",
+          "textKo": "레이어의 값이 로드될 때 미터로 변환된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 선언 = 자동 변환] USD는 단위를 자동 변환하지 않습니다. 값의 해석 방법만 알려 줍니다.",
+          "explanationEn": "Declaring the unit metadata does not itself rescale existing geometry."
+        },
+        {
+          "id": "C",
+          "text": "The stage plays back at one time code per second",
+          "textKo": "스테이지가 초당 타임코드 하나로 재생된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 단위 = 시간] 시간 비율은 timeCodesPerSecond가 정합니다. metersPerUnit은 길이 단위입니다.",
+          "explanationEn": "timeCodesPerSecond describes a time conversion, not a linear-unit convention."
+        },
+        {
+          "id": "D",
+          "text": "One unit in the layer's values represents one meter",
+          "textKo": "레이어 값의 1단위가 1미터를 뜻한다",
+          "correct": true,
+          "explanationKo": "[정답 · 조건] 유효한 스테이지 metersPerUnit이 1.0이면 세계 공간에서 길이 1단위는 1미터입니다. 임의의 서브레이어에 쓴 값이 스테이지의 단위를 자동으로 결정하는 것은 아닙니다.",
+          "explanationEn": "One unit represents one meter when metersPerUnit is 1.0."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "metersPerUnit = 1.0은 스테이지의 길이 단위 1이 1미터라는 선언입니다. 이 메타데이터는 스테이지 수준이며 루트 레이어 또는 세션 레이어에 작성합니다. 참조한 에셋의 숫자 좌표를 자동 변환하지 않습니다. 작성되지 않았다면 UsdGeom 폴백은 0.01(센티미터)입니다.\n\n복습: 스테이지 메타데이터와 단위.",
+      "sourceIds": [
+        "R07",
+        "R06"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M2",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "metersPerUnit = 1.0 declares that one unit of stage length corresponds to one meter. It describes the stage's linear-unit convention rather than forcing all objects to have a particular size or automatically converting their numeric geometry. Remember: metersPerUnit is a scale convention."
+    },
+    {
+      "id": "QM-03-015",
+      "domainId": "D1",
+      "objectiveId": "1.7",
+      "lessonIds": [
+        "L-D1-07"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A stage authors upAxis = \"Z\" and metersPerUnit = 0.001. A cube prim has size = 100. How large is the cube in meters?",
+      "stemKo": "스테이지에 upAxis = \"Z\"와 metersPerUnit = 0.001이 작성되어 있습니다. 큐브 프림의 size = 100입니다. 큐브의 크기는 몇 미터입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "0.1 m, because one unit is one millimeter",
+          "textKo": "0.1 m. 1단위가 1밀리미터이기 때문이다",
+          "correct": true,
+          "explanationKo": "[정답 · 전제] 별도 스케일 변환이 없다면 한 변은 100 × 0.001 m = 0.1 m입니다. 세계 공간 크기를 계산할 때는 누적 변환도 확인해야 합니다.",
+          "explanationEn": "Each unit represents one millimeter, so 100 units equal 0.1 meters."
+        },
+        {
+          "id": "B",
+          "text": "100 m, because USD values are always in meters",
+          "textKo": "100 m. USD 값은 항상 미터이기 때문이다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 단위는 항상 미터] 단위는 metersPerUnit이 정합니다. 작성하지 않으면 폴백은 0.01(센티미터)이고, 미터가 기본이 아닙니다.",
+          "explanationEn": "USD length values are not universally interpreted as meters."
+        },
+        {
+          "id": "C",
+          "text": "1 m, because the fallback unit is the centimeter",
+          "textKo": "1 m. 폴백 단위가 센티미터이기 때문이다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 작성된 값보다 폴백 우선] 폴백 0.01은 metersPerUnit이 없을 때만 씁니다. 이 스테이지는 0.001을 작성했습니다.",
+          "explanationEn": "The centimeter fallback does not apply when an explicit 0.001 convention is authored."
+        },
+        {
+          "id": "D",
+          "text": "It cannot be known, because upAxis = Z changes the scale",
+          "textKo": "upAxis = Z가 크기를 바꾸므로 알 수 없다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 축이 크기를 바꾼다] upAxis는 위쪽 방향만 정합니다. 크기 해석은 metersPerUnit만으로 계산합니다.",
+          "explanationEn": "The up-axis declaration does not change the calculation of linear size."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "별도의 크기 변환이 없는 큐브의 한 변은 100 × 0.001 m = 0.1 m(10 cm)입니다. metersPerUnit은 스테이지의 길이 단위, upAxis는 위쪽 축을 선언합니다. 로컬 size 값과 세계 공간의 실제 크기는 상위 프림이나 큐브에 스케일 변환이 있으면 달라질 수 있습니다.\n\n복습: 스테이지 메타데이터.",
+      "sourceIds": [
+        "R07",
+        "R06"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M3",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "The cube's untransformed edge length is 100 times 0.001 meters, or 0.1 m (10 cm). The authored metersPerUnit value overrides the fallback. Z-up defines orientation and does not change the linear conversion. Remember: meters = stage units times metersPerUnit."
+    },
+    {
+      "id": "QM-05-015",
+      "domainId": "D1",
+      "objectiveId": "1.7",
+      "lessonIds": [
+        "L-D1-07"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "To 'temporarily hide' a robot, a team authors active = false on it in the shipped layout layer. Downstream scripts then cannot find the robot when they traverse the stage. What is the better approach?",
+      "stemKo": "로봇을 '잠시 숨기려고' 팀이 배포된 레이아웃 레이어에 active = false를 적었습니다. 그 뒤 하위 스크립트가 스테이지를 순회할 때 로봇을 찾지 못합니다. 더 나은 방법은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Hide it with visibility, or only in a session layer, not via active",
+          "textKo": "active가 아니라 가시성(visibility)이나 세션 레이어에서만 숨긴다",
+          "correct": true,
+          "explanationKo": "[정답] 표시만 숨기려면 visibility를 사용합니다. 임시 검토용이면 그 visibility 오피니언을 세션 레이어에 작성할 수 있습니다. active=false는 프림 자체를 기본 순회에서 제외하고 하위 프림의 합성을 막습니다. 세션 레이어에 active=false를 작성해도 이 순회 문제는 발생합니다.",
+          "explanationEn": "Visibility changes display without the normal traversal consequences of deactivation."
+        },
+        {
+          "id": "B",
+          "text": "Keep active = false; scripts should read the layer files directly",
+          "textKo": "active = false를 유지하고 스크립트가 레이어 파일을 직접 읽게 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 스크립트를 바꾸면 된다] 합성 결과에서 프림을 빼는 것이 원래 의도(숨기기)와 다릅니다. 원인을 고쳐야 합니다.",
+          "explanationEn": "Reading source layers directly would avoid the symptom rather than correct the inappropriate deactivation."
+        },
+        {
+          "id": "C",
+          "text": "Delete the robot prim from the asset file instead",
+          "textKo": "대신 에셋 파일에서 로봇 프림을 삭제한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 삭제로 숨기기] 원본 삭제는 비파괴 원칙을 깨고 다른 샷에도 영향을 줍니다.",
+          "explanationEn": "Deleting the source asset is destructive and can affect other shots."
+        },
+        {
+          "id": "D",
+          "text": "Set active = false in customData so it is only a note",
+          "textKo": "active = false를 customData에 적어 메모로만 남긴다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 메모로 숨긴다] customData는 동작에 영향을 주지 않습니다. 숨기기 효과가 없습니다.",
+          "explanationEn": "An application may interpret customData, but a note named active does not set built-in active metadata or visibility."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "표시만 숨길 때는 visibility를 사용하고 임시 변경은 세션 레이어에 기록하는 방법을 고려합니다.\n\nactive=false인 프림은 스테이지에 남아 있지만 기본 순회에서 제외되며, 하위 프림은 합성되지 않습니다. 따라서 후속 스크립트가 기본 순회로 로봇을 찾지 못할 수 있습니다. UsdGeom의 visibility는 렌더링 가시성과 관련된 별도 속성입니다.\n\n복습: 메타데이터.",
+      "sourceIds": [
+        "R07",
+        "R06"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M5",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "For a visual hide operation, author visibility rather than deactivating the prim. An inactive prim is excluded from normal traversal and its descendants are not composed; a session-layer visibility opinion can make a temporary review change."
+    },
+    {
+      "id": "QM-05-046",
+      "domainId": "D4",
+      "objectiveId": "4.2",
+      "lessonIds": [
+        "L-D4-02"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "After switching a viewer from Storm to a path-tracing delegate, a teammate claims 'the renderer modified our USD files, because the file timestamps changed.' What is the best response?",
+      "stemKo": "뷰어를 Storm에서 패스 트레이싱 델리게이트로 바꾼 뒤, 동료가 '파일 수정 시각이 바뀌었으니 렌더러가 USD 파일을 수정했다'고 말합니다. 가장 알맞은 대응은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Agree; path tracers bake lighting into the layers",
+          "textKo": "동의한다. 패스 트레이서는 조명을 레이어에 구워 넣는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 렌더러가 굽는다] 렌더 델리게이트는 데이터를 읽기만 합니다. 레이어에 오피니언을 쓰지 않습니다.",
+          "explanationEn": "Path tracing computes images and does not inherently bake lighting into USD layers."
+        },
+        {
+          "id": "B",
+          "text": "Agree; switching delegates converts layers to the new renderer",
+          "textKo": "동의한다. 델리게이트를 바꾸면 레이어가 새 렌더러용으로 변환된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 델리게이트 교체 = 변환] 렌더러 교체는 USD 데이터 변경이 아닙니다.",
+          "explanationEn": "Switching render delegates does not require converting the authored layer files."
+        },
+        {
+          "id": "C",
+          "text": "Delegates only read the stage; look for what else saved the files",
+          "textKo": "델리게이트는 읽기만 하므로 파일을 저장한 다른 원인을 찾는다",
+          "correct": true,
+          "explanationKo": "[정답] 렌더 델리게이트 교체 자체는 USD 레이어를 저장하는 작업이 아닙니다. 수정 시각이 달라졌다면 호스트 앱이나 다른 프로세스의 저장 동작을 확인합니다.",
+          "explanationEn": "The renderer switch alone is not evidence of an authored file change; investigate other saving activity."
+        },
+        {
+          "id": "D",
+          "text": "Revert to Storm, since only Storm is allowed to read USD",
+          "textKo": "Storm만 USD를 읽을 수 있으니 Storm으로 되돌린다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: Storm만 허용] 여러 렌더러가 Hydra 렌더 델리게이트를 제공하며 모두 같은 데이터를 읽을 수 있습니다.",
+          "explanationEn": "Storm is not the only renderer that can consume USD scene data."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "렌더 델리게이트 교체 자체는 USD 레이어에 오피니언을 작성하는 작업이 아닙니다. 파일 수정 시각이 달라졌다면 호스트 앱의 설정 저장, 자동 저장 또는 다른 프로세스를 조사해야 합니다. 전통적인 Hydra의 장면 전달 구조와 최신 Scene Index 기반 구조는 구분하며, 어느 경우에도 렌더러 교체만으로 파일 저장 원인을 단정할 수 없습니다.\n\n복습: Hydra와 렌더 델리게이트.",
+      "sourceIds": [
+        "R18"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M5",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Switching a Hydra render delegate is not in itself an operation that authors USD layer changes. Investigate application save operations or other processes that changed the timestamps instead of assuming the delegate wrote the files."
+    },
+    {
+      "id": "QM-06-046",
+      "domainId": "D4",
+      "objectiveId": "4.2",
+      "lessonIds": [
+        "L-D4-02"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A reviewer switches the viewport from Storm to a path-tracing render delegate. What happens to the USD layers of the scene?",
+      "stemKo": "리뷰어가 뷰포트를 Storm에서 패스 트레이싱 렌더 델리게이트로 바꿉니다. 장면의 USD 레이어에는 무슨 일이 일어납니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Nothing; render delegates only read the data",
+          "textKo": "없다. 렌더 델리게이트는 읽기만 한다",
+          "correct": true,
+          "explanationKo": "[정답 · 범위] 렌더러 교체 자체는 레이어 변경이 아닙니다. 호스트 앱에서 별도로 설정을 저장할 수 있습니다.",
+          "explanationEn": "Switching the render delegate itself need not modify authored USD layers; a host application may separately persist settings."
+        },
+        {
+          "id": "B",
+          "text": "The new renderer rewrites materials into its own format",
+          "textKo": "새 렌더러가 재질을 자기 형식으로 다시 써 넣는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 렌더러가 데이터를 고친다] 데이터 흐름은 한 방향입니다. 렌더 델리게이트에서 스테이지로 다시 써 넣지 않습니다.",
+          "explanationEn": "A delegate consumes scene data and does not inherently rewrite authored materials."
+        },
+        {
+          "id": "C",
+          "text": "A renderer opinion is added to the session layer",
+          "textKo": "세션 레이어에 렌더러 오피니언이 추가된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 렌더러 선택 = 오피니언] 렌더러 선택은 앱의 설정입니다. 레이어에 오피니언으로 기록되지 않습니다.",
+          "explanationEn": "A delegate switch does not require a new session-layer opinion."
+        },
+        {
+          "id": "D",
+          "text": "The root layer must be re-saved for the new renderer",
+          "textKo": "새 렌더러를 쓰려면 루트 레이어를 다시 저장해야 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 렌더러마다 파일이 다르다] 같은 데이터를 여러 렌더러가 받을 수 있게 하는 것이 Hydra의 목적입니다.",
+          "explanationEn": "Re-saving the root layer is not required by the switch itself."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "렌더 델리게이트를 교체하는 행위 자체는 USD 레이어에 오피니언을 작성하지 않습니다. 다만 호스트 애플리케이션은 렌더러 설정이나 별도 편집을 저장할 수 있으므로 파일이 절대 변경되지 않는다는 의미는 아닙니다. 전통적인 Hydra 구조와 최신 Scene Index 기반 구조도 구분합니다.\n\n복습: Hydra와 렌더 델리게이트.",
+      "sourceIds": [
+        "R18"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M6",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Switching the render delegate itself need not modify authored USD layers; a host application may separately persist settings."
+    },
+    {
+      "id": "QM-06-029",
+      "domainId": "D2",
+      "objectiveId": "2.7",
+      "lessonIds": [
+        "L-D2-07"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A lighting artist's intensity opinion in light_fix.usda is not visible. The attribute's list of contributing opinions (its property stack) has no entry from light_fix.usda at all. What is the most likely cause?",
+      "stemKo": "light_fix.usda에 적은 조명 강도 오피니언이 보이지 않습니다. 이 어트리뷰트에 기여하는 오피니언 목록(property stack)에 light_fix.usda 항목이 아예 없습니다. 가장 가능성 높은 원인은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A stronger layer hides it; move light_fix.usda up",
+          "textKo": "더 강한 레이어가 가리고 있으니 light_fix.usda를 위로 올린다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 항상 강도 문제] 더 강한 레이어에 가려진 경우라면 스택에 light_fix.usda가 아래쪽에라도 나타납니다.",
+          "explanationEn": "A weaker but contributing property spec would normally appear in the property stack."
+        },
+        {
+          "id": "B",
+          "text": "The value is time-sampled but queried at Default time",
+          "textKo": "타임 샘플로 작성했는데 Default 시간으로 질의했다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 질의 시간 문제] 질의 시간이 달라도 스펙 자체는 스택에 나옵니다. 아예 없다는 증상과 맞지 않습니다.",
+          "explanationEn": "Time sampling can affect resolved values but does not by itself establish that a spec is missing."
+        },
+        {
+          "id": "C",
+          "text": "light_fix.usda is not composed into the stage at all",
+          "textKo": "light_fix.usda가 스테이지에 합성되지 않았다",
+          "correct": true,
+          "explanationKo": "[정답 · 진단 후보] 선택지 중 레이어 참여 여부가 확인할 대상입니다. 해당 프로퍼티의 스택에 없다는 사실은 그 레이어가 스테이지 어디에도 참여하지 않는다는 증거는 아닙니다.",
+          "explanationEn": "Check whether the layer actually contributes to that property and path. A missing layer is plausible; wrong paths, inactive branches or edit targets can also explain absence."
+        },
+        {
+          "id": "D",
+          "text": "The renderer cached an old intensity value",
+          "textKo": "렌더러가 예전 intensity 값을 캐시했다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 화면 캐시 탓] GetPropertyStack()은 렌더러와 무관하게 합성 결과를 보여 줍니다. 스택에 없다는 것은 합성 단계의 문제입니다.",
+          "explanationEn": "A renderer cache cannot remove a property spec from USD composition."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "특정 프로퍼티의 스택에 light_fix.usda가 없다면 해당 경로·프로퍼티의 기여 여부를 확인해야 합니다. 레이어가 스테이지에 참여하지 않는 것은 가능한 원인이지만, 잘못된 경로·편집 대상, 선택되지 않은 배리언트, 로드되지 않은 가지도 원인이 될 수 있습니다. 이 목록만으로 레이어 전체가 스테이지에 참여하지 않는다고 확정하지 않습니다.\n\n복습: 오피니언 진단.",
+      "sourceIds": [
+        "R13",
+        "R11"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M6",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Check whether the layer actually contributes to that property and path. A missing layer is plausible; wrong paths, inactive branches or edit targets can also explain absence."
+    },
+    {
+      "id": "QM-06-024",
+      "domainId": "D2",
+      "objectiveId": "2.5",
+      "lessonIds": [
+        "L-D2-05"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "The layout team must move Robot_04 without editing the robot asset file. What should they author?",
+      "stemKo": "레이아웃 팀이 로봇 에셋 파일을 고치지 않고 Robot_04를 옮겨야 합니다. 무엇을 작성해야 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A full copy of the robot with the new position",
+          "textKo": "새 위치를 적은 로봇 전체 사본",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 전체를 다시 적어야 한다] 전체를 복사하면 원본이 업데이트될 때 사본이 따라가지 못합니다.",
+          "explanationEn": "Copying the whole robot duplicates structure and maintenance; an override can record just changed placement."
+        },
+        {
+          "id": "B",
+          "text": "A new robot asset version with the moved position",
+          "textKo": "위치를 옮긴 새 로봇 에셋 버전",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 위치는 에셋의 일부] 셀 안의 배치는 레이아웃 팀의 책임입니다. 에셋 버전을 바꿀 일이 아닙니다.",
+          "explanationEn": "A new asset version is unnecessary for scene-specific placement."
+        },
+        {
+          "id": "C",
+          "text": "A def Robot_04 that replaces the referenced prim",
+          "textKo": "레퍼런스된 프림을 대신할 def Robot_04",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: def로 덮어쓴다] 바꿀 부분만 덧붙이는 키워드는 over입니다. 원래 프림을 대체하는 방식은 비파괴 협업의 취지와 맞지 않습니다.",
+          "explanationEn": "A def does not inherently replace a referenced prim; a full definition is unnecessary here."
+        },
+        {
+          "id": "D",
+          "text": "An over for Robot_04 in layout.usda, position only",
+          "textKo": "layout.usda에 위치만 적은 over",
+          "correct": true,
+          "explanationKo": "[정답] 바꿀 부분만 over로 적는 희소 오버라이드입니다. 원본이 업데이트되어도 이 위치 오피니언만 유지됩니다.",
+          "explanationEn": "An over at the composed prim path can author only the needed transform in the layout layer."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 필요한 부분만 over로 적는 희소 오버라이드를 씁니다.\n\n왜 그런가요?\n비파괴 협업은 남의 원본을 고치지 않고 내 레이어에 내 오피니언만 작성하는 방식입니다. layout.usda에 over \"Robot_01\" { 위치 }처럼 필요한 부분만 적으면, 에셋이 업데이트되어도 바뀐 부분만 유지됩니다.\n\n기억 팁: 바꿀 것만 over로.\n\n다시 볼 곳: 레슨 「비파괴 협업」 · 복습 키워드: 희소(sparse) 오버라이드",
+      "sourceIds": [
+        "R14"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M6",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "An over at the composed prim path can author only the needed transform in the layout layer."
+    },
+    {
+      "id": "QM-02-038",
+      "domainId": "D3",
+      "objectiveId": "3.6",
+      "lessonIds": [
+        "L-D3-06"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A shot was handed to a render farm with its layers but without a dependency list. The farm's images show missing-texture colors on the robots. What is the root cause and the fix?",
+      "stemKo": "샷을 레이어만 넣어 렌더 팜에 넘겼고 의존성 목록은 없었습니다. 렌더 팜 이미지의 로봇에 텍스처 누락 색이 보입니다. 근본 원인과 해결책은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Textures were never delivered; list and send every dependency",
+          "textKo": "텍스처가 전달되지 않았다. 의존성을 모두 나열해 함께 보낸다",
+          "correct": true,
+          "explanationKo": "[정답] 레이어만 넘기면 텍스처 같은 에셋 의존성이 빠질 수 있습니다. ComputeAllDependencies 등으로 빠짐없이 모아 목록과 함께 넘깁니다.",
+          "explanationEn": "Collecting and delivering the missing texture dependencies addresses the likely cause in the stated scenario."
+        },
+        {
+          "id": "B",
+          "text": "The farm's renderer is broken and must be replaced",
+          "textKo": "렌더 팜의 렌더러가 고장 나 교체해야 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 결과가 이상하면 도구 탓] 누락 색은 파일을 찾지 못했다는 신호입니다. 근거 없이 렌더러를 의심한 것입니다.",
+          "explanationEn": "The symptoms do not establish a defective renderer; first inspect asset resolution and missing files."
+        },
+        {
+          "id": "C",
+          "text": "The layers were in .usdc; resend them as .usda",
+          "textKo": "레이어가 .usdc였으니 .usda로 다시 보낸다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 포맷 탓] 인코딩은 텍스처를 찾는 일과 관계가 없습니다. 텍스처 파일이 함께 가야 합니다.",
+          "explanationEn": "Changing USDC to USDA does not automatically supply missing textures or repair their identifiers."
+        },
+        {
+          "id": "D",
+          "text": "Textures cannot be used with USD at all; bake colors into meshes",
+          "textKo": "USD에서는 텍스처를 아예 쓸 수 없으니 색을 메시에 구워 넣는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: USD는 텍스처 미지원] USD는 텍스처를 에셋 경로로 참조합니다. 파일이 함께 가지 않은 것이 문제입니다.",
+          "explanationEn": "USD supports texture assets through asset-valued properties and material networks."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 텍스처 의존성이 빠졌으므로 모두 모아 함께 넘깁니다.\n\n왜 그런가요?\n핸드오프의 흔한 실패는 '레이어는 갔는데 텍스처는 안 간' 경우입니다. 의존성 목록을 만들고, 받는 환경에서 경로가 해석되는지 확인합니다.\n\n기억 팁: 레이어 + 텍스처 + 버전을 한 묶음으로.\n\n다시 볼 곳: 레슨 「의존성과 핸드오프」 본문 2~3번째 문단",
+      "sourceIds": [
+        "R16",
+        "R15"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M2",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "The symptoms suggest missing or unresolved texture dependencies in the render-farm environment. Collect required textures and other assets, provide an explicit dependency manifest, and verify that asset identifiers resolve correctly in the receiving environment. Remember: delivering USD layers alone may not deliver their appearance."
+    },
+    {
+      "id": "QM-03-024",
+      "domainId": "D2",
+      "objectiveId": "2.5",
+      "lessonIds": [
+        "L-D2-05"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "To move one robot for a single shot, an artist opens the shared robot asset file and edits its position there. What is the main problem?",
+      "stemKo": "한 샷에서 로봇 하나를 옮기려고, 아티스트가 공유 로봇 에셋 파일을 열어 그 안의 위치를 고쳤습니다. 주된 문제는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Position values cannot be stored inside shared asset files at all",
+          "textKo": "위치 값은 공유 에셋 파일 안에는 아예 저장할 수 없다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 에셋에는 위치가 없다] 에셋 파일에도 변환 값을 적을 수 있습니다. 문제는 '어디에' 적었느냐입니다.",
+          "explanationEn": "Transform values can be stored in an asset layer; the problem is editing the shared source for a local requirement."
+        },
+        {
+          "id": "B",
+          "text": "The edit will be lost, because assets are reloaded read-only",
+          "textKo": "에셋은 읽기 전용으로 다시 로드되므로 수정이 사라진다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 에셋은 수정해도 반영되지 않는다] 저장된 수정은 반영됩니다. 오히려 그래서 다른 곳까지 영향을 받습니다.",
+          "explanationEn": "A saved source edit can propagate to consumers, which is precisely the risk."
+        },
+        {
+          "id": "C",
+          "text": "The robot will appear twice, once at each of the positions",
+          "textKo": "로봇이 옛 위치와 새 위치에 하나씩, 두 번 나타난다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 수정하면 사본이 생긴다] 위치를 고친다고 프림이 복제되지 않습니다. 같은 프림의 값이 바뀔 뿐입니다.",
+          "explanationEn": "Changing a transform does not automatically duplicate the prim."
+        },
+        {
+          "id": "D",
+          "text": "Every shot using the asset changes, against the owner's plans",
+          "textKo": "에셋을 쓰는 모든 샷이 바뀌고 소유 팀 작업과 충돌한다",
+          "correct": true,
+          "explanationKo": "[정답] 원본을 직접 고치면 비파괴 원칙이 깨집니다. 모든 사용처에 퍼지고, 소유 팀이 다음 버전을 내면 내 수정이 덮어써질 수도 있습니다.",
+          "explanationEn": "The shared edit can affect other shots and conflict with the asset owner's intended release."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 원본을 고치면 모든 사용처에 영향이 퍼지고 소유권이 깨집니다.\n\n왜 그런가요?\n비파괴 협업은 남의 원본 파일을 고치지 않고 내 레이어에 내 오피니언만 적는 방식입니다. 한 샷의 위치 변경은 그 샷의 layout 레이어에 over로 적어야 다른 샷과 에셋 팀에 영향을 주지 않습니다.\n\n기억 팁: 남의 파일은 읽기만, 내 변경은 내 레이어에.\n\n다시 볼 곳: 레슨 「비파괴 협업」 · 복습 키워드: 비파괴 협업이란",
+      "sourceIds": [
+        "R14"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M3",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Editing the shared source for a shot-specific placement risks changing every dependent shot that does not override that transform, and violates the asset team's ownership boundary. Author the placement in the shot's own layout layer instead. Remember: local requirements belong in local overrides."
+    },
+    {
+      "id": "QM-06-022",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A script opens plant.usd without passing any load option. The plant has 40 machines behind payloads. What is loaded?",
+      "stemKo": "스크립트가 로드 옵션 없이 plant.usd를 엽니다. 공장에는 페이로드로 연결된 기계 40대가 있습니다. 무엇이 로드됩니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "All 40 payloads, because loading everything is the default",
+          "textKo": "모두 로드하는 것이 기본이므로 페이로드 40개 전부",
+          "correct": true,
+          "explanationKo": "[정답] Usd.Stage.Open(path)는 기본적으로 모든 페이로드를 로드합니다. 로드하지 않으려면 Usd.Stage.LoadNone을 넘겨야 합니다.",
+          "explanationEn": "Usd.Stage.Open defaults to LoadAll, so these reachable payloads load unless other restrictions intervene."
+        },
+        {
+          "id": "B",
+          "text": "None of them, because payloads stay unloaded by default",
+          "textKo": "페이로드는 기본적으로 로드되지 않으므로 하나도 없다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 페이로드 = 기본 미로드] 기본 동작은 모두 로드입니다. LoadNone을 줘야 로드하지 않고 엽니다.",
+          "explanationEn": "Payloads are loadable by default unless a LoadNone or other limiting policy is used."
+        },
+        {
+          "id": "C",
+          "text": "Only the first payload in file order",
+          "textKo": "파일 순서상 첫 번째 페이로드만",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 순서대로 하나씩] 기본 열기는 순서와 관계없이 모든 페이로드를 로드합니다.",
+          "explanationEn": "Loading is not limited to the first payload."
+        },
+        {
+          "id": "D",
+          "text": "Only payloads whose prims are marked instanceable",
+          "textKo": "instanceable로 표시된 프림의 페이로드만",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 인스턴싱이 로드를 정한다] instanceable은 공유 여부를 정합니다. 로드 여부와는 별개입니다.",
+          "explanationEn": "Instanceability is not the criterion for default payload loading."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 기본 열기는 모든 페이로드를 로드합니다.\n\n왜 그런가요?\nUsd.Stage.Open(path)는 기본적으로 모든 페이로드를 로드합니다. Usd.Stage.Open(path, Usd.Stage.LoadNone)은 페이로드를 로드하지 않고 열고, 이후 stage.Load(경로)로 필요한 것만 불러옵니다.\n\n기억 팁: 기본은 전부, LoadNone은 하나도.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 · 복습 키워드: 코드로 로드 제어하기",
+      "sourceIds": [
+        "R10",
+        "R09"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M6",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Usd.Stage.Open defaults to LoadAll, so these reachable payloads load unless other restrictions intervene."
+    },
+    {
+      "id": "QM-07-025",
+      "domainId": "D2",
+      "objectiveId": "2.5",
+      "lessonIds": [
+        "L-D2-05"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A layout artist's script accidentally had the robot asset layer as its edit target while moving Robot_02. What is the main problem?",
+      "stemKo": "레이아웃 아티스트의 스크립트가 Robot_02를 옮기는 동안 실수로 로봇 에셋 레이어를 편집 대상으로 잡고 있었습니다. 가장 큰 문제는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The asset team's file changed, affecting every scene using it",
+          "textKo": "에셋 팀 파일이 바뀌어 그 에셋을 쓰는 모든 씬에 영향이 간다",
+          "correct": true,
+          "explanationKo": "[정답] 편집 대상을 잘못 지정하면 남의 레이어를 수정하게 됩니다. 비파괴 협업이 깨지고 다른 씬까지 바뀝니다.",
+          "explanationEn": "Writing to a writable asset edit target can modify shared source data and affect its other consumers."
+        },
+        {
+          "id": "B",
+          "text": "Nothing; edits always go to the session layer anyway",
+          "textKo": "문제없다. 수정은 어차피 항상 세션 레이어로 간다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 항상 세션에 쓴다] 수정은 편집 대상으로 지정된 레이어에 기록됩니다.",
+          "explanationEn": "Edits go to the selected edit target, not automatically to the session layer."
+        },
+        {
+          "id": "C",
+          "text": "The move is lost, because asset layers are read-only",
+          "textKo": "에셋 레이어는 읽기 전용이라 이동이 사라진다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 남의 파일은 못 고친다] 편집 대상으로 지정하면 그 레이어에 실제로 기록됩니다. 그래서 위험합니다.",
+          "explanationEn": "Referenced layers are not inherently read-only; an incorrect edit target may modify shared source data."
+        },
+        {
+          "id": "D",
+          "text": "Only the viewer cache is wrong until the stage is reloaded from disk",
+          "textKo": "스테이지를 디스크에서 다시 열 때까지 뷰어 캐시만 잘못 보인다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 화면 문제] 캐시 문제가 아니라 다른 팀 파일에 데이터가 적힌 문제입니다.",
+          "explanationEn": "This is a potential authored-data change rather than merely a cache issue."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 편집 대상이 잘못되면 남의 레이어(에셋 파일)를 고치게 됩니다.\n\n왜 그런가요?\nPython API에서는 stage.SetEditTarget(layer)로 오피니언이 기록될 레이어를 정합니다. 편집 대상을 잘못 지정하면 남의 레이어를 수정하거나, 약한 레이어에 써서 결과가 보이지 않는 문제가 생깁니다. 레이아웃 변경은 layout.usda에 희소 오버라이드로 적어야 합니다.\n\n기억 팁: 쓰기 전에 편집 대상부터 확인.\n\n다시 볼 곳: 레슨 「비파괴 협업」 · 복습 키워드: 편집 대상(Edit Target) 정하기",
+      "sourceIds": [
+        "R14"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M7",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Writing to a writable asset edit target can modify shared source data and affect its other consumers."
+    },
+    {
+      "id": "QM-08-045",
+      "domainId": "D4",
+      "objectiveId": "4.2",
+      "lessonIds": [
+        "L-D4-02"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "In a Hydra-enabled application, you want to view the same robot cell with a different renderer. What do you change?",
+      "stemKo": "Hydra를 지원하는 애플리케이션에서 같은 로봇 셀을 다른 렌더러로 보고 싶습니다. 무엇을 바꿉니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The scene delegate, replacing UsdImaging with the renderer",
+          "textKo": "UsdImaging을 렌더러로 바꿔 씬 델리게이트를 교체한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 씬 델리게이트 = 렌더러] 씬 델리게이트는 장면을 넘기는 쪽입니다. 렌더러 연결부는 렌더 델리게이트입니다.",
+          "explanationEn": "The scene adapter supplies scene data; it is not replaced by a renderer in the classic model."
+        },
+        {
+          "id": "B",
+          "text": "The scene's layers, rewriting them for the new renderer",
+          "textKo": "새 렌더러에 맞게 씬의 레이어를 다시 작성한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 렌더러마다 데이터] 같은 USD 데이터를 여러 렌더러가 받을 수 있습니다. 레이어를 고칠 필요가 없습니다.",
+          "explanationEn": "Switching renderer does not inherently require rewriting authored scene layers."
+        },
+        {
+          "id": "C",
+          "text": "Only the render delegate; the USD data stays the same",
+          "textKo": "렌더 델리게이트만 바꾼다. USD 데이터는 그대로다",
+          "correct": true,
+          "explanationKo": "[정답] Hydra를 지원하는 앱에서는 델리게이트만 바꿔 같은 장면을 다른 렌더러로 볼 수 있습니다. 렌더러 교체는 USD 데이터 변경이 아닙니다.",
+          "explanationEn": "Select another supported renderer/render delegate; application-specific settings may also need adjustment."
+        },
+        {
+          "id": "D",
+          "text": "The file format, saving the stage as .usdc for that renderer",
+          "textKo": "그 렌더러용으로 스테이지를 .usdc로 저장해 포맷을 바꾼다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 렌더러마다 포맷] 파일 포맷은 렌더러 선택과 관계없습니다. 같은 스테이지를 어느 렌더 델리게이트로든 볼 수 있습니다.",
+          "explanationEn": "Changing native USD encoding is unnecessary merely to switch renderer."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. Hydra 앱에서는 렌더 델리게이트만 바꿔 같은 장면을 다른 렌더러로 봅니다.\n\n왜 그런가요?\nOpenUSD에는 Storm이 포함되어 있고, 여러 상용·오픈소스 렌더러도 자체 Hydra 렌더 델리게이트를 제공합니다. 그래서 Hydra를 지원하는 앱에서는 델리게이트만 바꿔 같은 장면을 다른 렌더러로 볼 수 있습니다. 렌더러 교체는 USD 데이터 변경이 아닙니다.\n\n기억 팁: 렌더러 교체 = 델리게이트 교체.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계 'OpenUSD에 들어 있는 렌더 델리게이트', 5단계 '시험 포인트 세 가지'",
+      "sourceIds": [
+        "R18"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M8",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Select another supported renderer/render delegate; application-specific settings may also need adjustment."
     }
   ]
 }

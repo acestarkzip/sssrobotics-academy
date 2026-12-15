@@ -1575,15 +1575,15 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A layout artist's script accidentally had the robot asset layer as its edit target while moving Robot_02. What is the main problem?",
-      "stemKo": "레이아웃 아티스트의 스크립트가 Robot_02를 옮기는 동안 실수로 로봇 에셋 레이어를 편집 대상으로 잡고 있었습니다. 가장 큰 문제는 무엇입니까?",
+      "stem": "A layout artist's script accidentally writes a transform to a writable shared robot asset edit target and saves it while moving Robot_02. What is the main problem?",
+      "stemKo": "레이아웃 작업자의 스크립트가 Robot_02를 옮기면서 실수로 쓰기 가능한 공유 로봇 에셋을 편집 대상으로 지정해 변환을 작성하고 저장했습니다. 주요 문제는 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "The asset team's file changed, affecting every scene using it",
-          "textKo": "에셋 팀 파일이 바뀌어 그 에셋을 쓰는 모든 씬에 영향이 간다",
+          "text": "The shared asset changed and may affect other scenes that use it without overriding that transform",
+          "textKo": "공유 에셋이 바뀌어 해당 변환을 오버라이드하지 않은 다른 사용 씬에 영향을 줄 수 있다",
           "correct": true,
-          "explanationKo": "[정답] 편집 대상을 잘못 지정하면 남의 레이어를 수정하게 됩니다. 비파괴 협업이 깨지고 다른 씬까지 바뀝니다.",
+          "explanationKo": "[정답] 쓰기 가능한 공유 에셋에 작성하고 저장하면 원본이 바뀌며, 해당 변환을 오버라이드하지 않은 다른 씬에도 영향을 줄 수 있습니다. 편집 대상을 레이아웃 레이어로 지정해야 합니다.",
           "explanationEn": "Writing to a writable asset edit target can modify shared source data and affect its other consumers."
         },
         {
@@ -1612,7 +1612,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 편집 대상이 잘못되면 남의 레이어(에셋 파일)를 고치게 됩니다.\n\n왜 그런가요?\nPython API에서는 stage.SetEditTarget(layer)로 오피니언이 기록될 레이어를 정합니다. 편집 대상을 잘못 지정하면 남의 레이어를 수정하거나, 약한 레이어에 써서 결과가 보이지 않는 문제가 생깁니다. 레이아웃 변경은 layout.usda에 희소 오버라이드로 적어야 합니다.\n\n기억 팁: 쓰기 전에 편집 대상부터 확인.\n\n다시 볼 곳: 레슨 「비파괴 협업」 · 복습 키워드: 편집 대상(Edit Target) 정하기",
+      "explanationKo": "쓰기 가능한 공유 에셋에 작성하고 저장하면 원본이 바뀌며, 해당 변환을 오버라이드하지 않은 다른 씬에도 영향을 줄 수 있습니다. 편집 대상을 레이아웃 레이어로 지정해야 합니다.\n\n복습: 연결된 레슨.",
       "sourceIds": [
         "R14"
       ],

@@ -89,7 +89,7 @@ for(const id of ['Q-D1-067','Q-D4-051','QM-09-046']){
 assert(!liveById.get('Q-D1-002').explanationKo.includes('오답 A는'));
 assert(!liveById.get('Q-D4-010').explanationKo.includes('선택지 A의 함정'));
 const bilingualArchive=read('content/associate-v2/questions.previous-bilingual-v4-20261215.json').questions;
-assert.equal(bilingualArchive.length,6);
+assert.equal(bilingualArchive.length,19);
 const revisionStart=html.indexOf('function questionRevision('),revisionEnd=html.indexOf('function cleanBankDraft(',revisionStart);
 vm.runInContext(html.slice(revisionStart,revisionEnd),ctx);
 for(const old of bilingualArchive){
@@ -98,7 +98,7 @@ for(const old of bilingualArchive){
  assert.deepEqual(current.options.map(o=>[o.id,o.correct]),old.options.map(o=>[o.id,o.correct]));
  assert.notEqual(ctx.questionRevision(current),ctx.questionRevision(old));
 }
-assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',6)"));
+assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',19)"));
 console.log('PASS: 850 canonical bilingual question and explanation fields, 3400 options, objective links, answer IDs, targeted language parity and archived prior revisions');
 
 /* v4.0 stage 2: guard targeted Korean technical qualifications. */
@@ -175,3 +175,24 @@ assert(liveById.get('Q-D1-075').stem.includes('double3'));
 assert(liveById.get('QM-01-014').stem.includes('default traversal'));
 assert(liveById.get('QM-01-014').explanationEn.includes('inactive prim remains'));
 console.log('PASS: stage 7 targeted rationale and assumption guards');
+
+/* v4.0 stage 9: question revision and exact mock parity. */
+const stage9Ids=['QM-02-010','QM-02-014','QM-03-015','QM-05-015','QM-05-046','QM-06-046','QM-06-029','QM-06-024','QM-02-038','QM-03-024','QM-06-022','QM-07-025','QM-08-045'];
+for(const id of stage9Ids){
+ const q=liveById.get(id),old=bilingualArchive.find(a=>a.id===id);
+ assert(q&&old,id+' missing revision');
+ assert.notEqual(ctx.questionRevision(q),ctx.questionRevision(old),id+' stale revision');
+ assert.equal(q.answer,old.answer);
+ assert.deepEqual(q.options.map(o=>[o.id,o.correct]),old.options.map(o=>[o.id,o.correct]));
+}
+assert(liveById.get('QM-06-024').options.find(o=>o.id==='D').textKo.includes('Robot_04'));
+assert(liveById.get('QM-03-015').stem.includes('no scale transform'));
+assert(liveById.get('QM-06-022').stem.includes('No population mask'));
+assert(liveById.get('QM-06-029').options.find(o=>o.correct).text.includes('this property'));
+assert(liveById.get('QM-05-015').options.find(o=>o.correct).text.includes('that visibility opinion'));
+for(let i=1;i<=10;i++){
+ const shard=read('content/associate-v2/mock-rounds/20261214-v1/M'+i+'.json').questions;
+ assert.equal(shard.length,55);
+ for(const q of shard)assert.deepEqual(q,liveById.get(q.id),q.id+' mock shard drift');
+}
+console.log('PASS: stage 9 archived revisions and exact 550-question mock parity');
