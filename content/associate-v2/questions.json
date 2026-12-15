@@ -6551,7 +6551,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 'wideLens'가 실제로 선택되어 있는지 확인합니다.\n\n왜 그런가요?\n진단 체크리스트의 네 번째 항목입니다. 오피니언이 배리언트 안에 있으면 그 배리언트가 선택되었을 때만 보입니다. 선택은 더 강한 레이어가 바꿨을 수도 있으니 선택 오피니언도 함께 확인합니다.\n\n기억 팁: 배리언트 안 값이 안 보이면 선택부터.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 본문 2번째 문단(4번 항목)",
+      "explanationKo": "정답: C. wideLens가 실제로 해소된 배리언트 선택인지 확인합니다.\n\n선택되지 않은 배리언트의 오피니언은 해당 선택을 통해 합성되지 않습니다. 더 강한 레이어가 선택을 바꾸었는지 확인하세요. wideLens가 선택되어 있어도 더 강한 프로퍼티 오피니언이나 질의 시간 때문에 예상 값이 보이지 않을 수 있으므로 값 해소를 별도로 조사합니다.\n\n복습: 보이지 않는 오피니언 진단.",
       "sourceIds": [
         "R13",
         "R11"
@@ -6567,7 +6567,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Check whether wideLens is actually the composed variant selection. Opinions inside an unselected variant do not contribute, and a stronger layer may have overridden the expected selection. Remember: when a variant opinion is missing, check the current selection first."
+      "explanationEn": "Check the composed variant selection first. If wideLens is not selected, its opinions do not contribute through that selection. A stronger selection opinion may change the choice. Even when wideLens is selected, inspect stronger property opinions and query time before concluding its value must win."
     },
     {
       "id": "Q-D2-049",

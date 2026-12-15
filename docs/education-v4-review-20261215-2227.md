@@ -1,0 +1,1 @@
+Reviewed Q-D2-048 against L-D2-07 and https://openusd.org/release/api/class_usd_stage.html . Clarified selection versus winning value in both languages. D3-012, 013, 014 inspected but not marked: further official workflow/identifier checks needed. Help rendering not verified, no help marks. No stem, answer, option order, lesson or mock changes. HOLD.
