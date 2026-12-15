@@ -899,3 +899,38 @@ test('Information hierarchy v2: all 30 readers, resource purposes and workspace 
   const supportOrder=await page.locator('#app').evaluate(el=>[...el.querySelectorAll('#settingsVersion,.feedback-card,.translation-settings')].map(n=>n.id||n.classList[1]));
   expect(supportOrder).toEqual(['settingsVersion','feedback-card','translation-settings']);
 });
+
+
+test('Beginner v3: 30 distinct bilingual primers, prerequisites and compact responsive layout', async ({page})=>{
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  const result=await page.evaluate(async()=>{
+    await loadLibrary();
+    const seen=new Set(),details=[];
+    for(const l of library){
+      for(const lang of ['ko','en','both']){
+        const d=document.createElement('div');d.innerHTML=beginnerPrimerMarkup(l,lang,library);
+        const root=d.querySelector('.beginner-primer');
+        if(!root||root.dataset.primerId!==l.id||root.querySelectorAll('dt').length<2||!root.querySelector('.beginner-takeaway'))return {error:l.id+'/'+lang,checked:details.length};
+        if((lang==='ko'&&root.querySelector('[lang="en"]'))||(lang==='en'&&root.querySelector('[lang="ko"]'))||(lang==='both'&&(!root.querySelector('[lang="ko"]')||!root.querySelector('[lang="en"]'))))return {error:l.id+'/language',checked:details.length};
+        if(root.querySelectorAll('.beginner-prereqs button').length!==(l.prerequisiteLessonIds||[]).length)return {error:l.id+'/prereqs',checked:details.length};
+        if(lang==='ko'){if(seen.has(root.querySelector('p').textContent))return {error:'duplicate scenario',checked:details.length};seen.add(root.querySelector('p').textContent)}
+        details.push(l.id+'/'+lang);
+      }
+    }
+    return {error:null,checked:details.length,unique:seen.size};
+  });
+  expect(result).toEqual({error:null,checked:90,unique:30});
+  await page.locator('nav button[data-tab="road"]').click();
+  await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
+  await page.locator('#lessonList .lesson-action').nth(1).click();
+  await expect(page.locator('.beginner-primer')).toBeVisible();
+  for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:800});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
+  }
+  await page.locator('.beginner-prereqs summary').click();
+  await page.locator('.beginner-prereqs button').first().click();
+  await expect(page.locator('.beginner-primer')).toHaveAttribute('data-primer-id','L-D1-01');
+  await expect(page.locator('#readerJump')).toBeVisible();
+});
