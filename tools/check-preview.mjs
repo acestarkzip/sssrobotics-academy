@@ -298,7 +298,7 @@ assert(!screen.includes('>이전</button>')&&!screen.includes('>다음</button>'
 assert(screen.includes("i===m.qs.length-1?'submitBank()':'jumpBank("));
 assert(screen.includes('onclick="submitBank()"')&&screen.includes('question-navigator'));
 const focusedReviewSource=extract('function focusedAnswerReview(','const questionTopicCatalog=');
-assert(screen.includes('!m.timed&&m.answers[i]!==undefined?focusedAnswerReview(q,m,i,lang)')&&focusedReviewSource.includes('questionExplanationMarkup(q,lang)')&&focusedReviewSource.includes('optionExplanationMarkup(o,lang,q.id)'));
+assert(screen.includes('!m.timed&&m.answers[i]!==undefined?focusedAnswerReview(q,m,i,lang)')&&focusedReviewSource.includes('questionExplanationMarkup(q,lang)')&&focusedReviewSource.includes('beginnerReviewOptions(q,m.orders[i],lang,true)')&&extract('function beginnerReviewOptions(','function beginnerResultExplanation(').includes('optionExplanationMarkup(o,mode,q.id)'));
 const explanations=new Function('esc',extract('function studyBilingual(','function wordTools(')+extract('function stableQuestionExplanation(','function libraryLesson(')+';return {questionExplanationMarkup,optionExplanationMarkup}')(esc);
 const example={answer:'B',explanationKo:'정답: B. 예시',explanationEn:'A < B'};
 assert(explanations.questionExplanationMarkup(example,'both').includes('A &lt; B'));
