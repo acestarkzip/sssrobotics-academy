@@ -164,9 +164,9 @@ assert.equal(live.size,850);
 const focusedHints=JSON.parse(html.match(/const focusedHintsByQuestion=(\{[^\n]+\});/)[1]);
 const d1Practice=[...activePacks[0],...activePacks[1]].filter(q=>['D1','D2','D3','D4'].includes(q.domainId));
 const focusedConcepts=JSON.parse(html.match(/const questionConceptByItem=(\{[^\n]+\});/)[1]);
-const specificPractice=d1Practice.filter(q=>q.domainId==='D1');
-assert.equal(specificPractice.length,81);assert.equal(Object.keys(focusedConcepts).length,81);
-for(const idx of [1,2,3,4])assert.equal(new Set(Object.values(focusedConcepts).map(v=>v[idx])).size,81);
+const specificPractice=d1Practice.filter(q=>['D1','D2'].includes(q.domainId));
+assert.equal(specificPractice.length,159);assert.equal(Object.keys(focusedConcepts).length,159);
+for(const idx of [1,2,3,4])assert.equal(new Set(Object.values(focusedConcepts).map(v=>v[idx])).size,159);
 for(const q of specificPractice){const [stem,k,e,hk,he]=focusedConcepts[q.id];assert.equal(stem,q.stem,q.id);for(const [mode,concept,clue] of [['ko',k,hk],['en',e,he]]){const before=help(q,false,false,mode);assert(before.includes(concept)&&before.includes(clue),q.id);assert(!before.includes('Common misconception · review')&&!before.includes('대표 오개념 · 복습'),q.id);const old=help({...q,stem:q.stem+' revised'},false,false,mode);assert(!old.includes(clue),q.id+' stale concept');}}
 
 assert.equal(d1Practice.length,300);
