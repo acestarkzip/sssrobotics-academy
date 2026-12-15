@@ -1856,7 +1856,7 @@
           "text": "light_fix.usda is not composed into the stage at all",
           "textKo": "light_fix.usda가 스테이지에 합성되지 않았다",
           "correct": true,
-          "explanationKo": "[정답] 스택에 그 레이어 항목이 전혀 없다면 레이어가 스테이지에 참여하지 않는 것입니다. 서브레이어 목록, 경로 오타, 해석 실패를 확인합니다.",
+          "explanationKo": "[정답 · 진단 후보] 선택지 중 레이어 참여 여부가 확인할 대상입니다. 해당 프로퍼티의 스택에 없다는 사실은 그 레이어가 스테이지 어디에도 참여하지 않는다는 증거는 아닙니다.",
           "explanationEn": "Check whether the layer actually contributes to that property and path. A missing layer is plausible; wrong paths, inactive branches or edit targets can also explain absence."
         },
         {
@@ -1869,7 +1869,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 스택에 그 레이어가 아예 없으면 레이어가 스테이지에 참여하지 않는 것입니다.\n\n왜 그런가요?\n진단은 대상 확인 → 레이어 참여 → 로드 → 배리언트 → 더 강한 오피니언 순서로 합니다. 레이어 참여 단계에서는 그 레이어가 실제로 스테이지에 포함되어 있는지(서브레이어 목록, 레퍼런스 경로 오타, 에셋 경로 해석 실패) 확인합니다. 가려진 경우라면 스택에 나타납니다.\n\n기억 팁: 스택에 없다 = 참여 안 함, 아래에 있다 = 가려짐.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 · 복습 키워드: 대상과 레이어 참여 확인",
+      "explanationKo": "특정 프로퍼티의 스택에 light_fix.usda가 없다면 해당 경로·프로퍼티의 기여 여부를 확인해야 합니다. 레이어가 스테이지에 참여하지 않는 것은 가능한 원인이지만, 잘못된 경로·편집 대상, 선택되지 않은 배리언트, 로드되지 않은 가지도 원인이 될 수 있습니다. 이 목록만으로 레이어 전체가 스테이지에 참여하지 않는다고 확정하지 않습니다.\n\n복습: 오피니언 진단.",
       "sourceIds": [
         "R13",
         "R11"
@@ -2943,7 +2943,7 @@
           "text": "Nothing; render delegates only read the data",
           "textKo": "없다. 렌더 델리게이트는 읽기만 한다",
           "correct": true,
-          "explanationKo": "[정답] 렌더 델리게이트는 레이어에 오피니언을 쓰지 않습니다. 렌더러 교체는 USD 데이터 변경이 아닙니다.",
+          "explanationKo": "[정답 · 범위] 렌더러 교체 자체는 레이어 변경이 아닙니다. 호스트 앱에서 별도로 설정을 저장할 수 있습니다.",
           "explanationEn": "Switching the render delegate itself need not modify authored USD layers; a host application may separately persist settings."
         },
         {
@@ -2972,7 +2972,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 렌더러를 바꿔도 USD 레이어는 바뀌지 않습니다.\n\n왜 그런가요?\nHydra의 데이터 흐름은 스테이지 → 씬 델리게이트 → 렌더 인덱스 → 렌더 델리게이트 → 이미지의 한 방향입니다. 렌더 델리게이트는 레이어에 오피니언을 쓰지 않으므로 렌더러 교체는 USD 데이터 변경이 아닙니다.\n\n기억 팁: 렌더러는 읽기만 한다.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 3단계 '데이터가 흐르는 방향', 5단계 '시험 포인트 세 가지'",
+      "explanationKo": "렌더 델리게이트를 교체하는 행위 자체는 USD 레이어에 오피니언을 작성하지 않습니다. 다만 호스트 애플리케이션은 렌더러 설정이나 별도 편집을 저장할 수 있으므로 파일이 절대 변경되지 않는다는 의미는 아닙니다. 전통적인 Hydra 구조와 최신 Scene Index 기반 구조도 구분합니다.\n\n복습: Hydra와 렌더 델리게이트.",
       "sourceIds": [
         "R18"
       ],

@@ -930,7 +930,7 @@
           "text": "Hide it with visibility, or only in a session layer, not via active",
           "textKo": "active가 아니라 가시성(visibility)이나 세션 레이어에서만 숨긴다",
           "correct": true,
-          "explanationKo": "[정답] active = false는 프림과 하위 계층을 합성 결과에서 빼 버립니다. 보이지만 않게 하려면 가시성을 쓰고, 잠깐이면 세션 레이어에 둡니다.",
+          "explanationKo": "[정답] 표시만 숨기려면 visibility를 사용합니다. 임시 검토용이면 그 visibility 오피니언을 세션 레이어에 작성할 수 있습니다. active=false는 프림 자체를 기본 순회에서 제외하고 하위 프림의 합성을 막습니다. 세션 레이어에 active=false를 작성해도 이 순회 문제는 발생합니다.",
           "explanationEn": "Visibility changes display without the normal traversal consequences of deactivation."
         },
         {
@@ -2959,7 +2959,7 @@
           "text": "Delegates only read the stage; look for what else saved the files",
           "textKo": "델리게이트는 읽기만 하므로 파일을 저장한 다른 원인을 찾는다",
           "correct": true,
-          "explanationKo": "[정답] 렌더 델리게이트는 레이어에 오피니언을 쓰지 않습니다. 시각이 바뀌었다면 저장 동작을 한 다른 도구나 스크립트를 찾아야 합니다.",
+          "explanationKo": "[정답] 렌더 델리게이트 교체 자체는 USD 레이어를 저장하는 작업이 아닙니다. 수정 시각이 달라졌다면 호스트 앱이나 다른 프로세스의 저장 동작을 확인합니다.",
           "explanationEn": "The renderer switch alone is not evidence of an authored file change; investigate other saving activity."
         },
         {
@@ -2972,7 +2972,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 렌더 델리게이트는 읽기만 하므로 파일을 저장한 다른 원인을 찾습니다.\n\n왜 그런가요?\nHydra의 데이터 흐름은 스테이지 → 씬 델리게이트 → 렌더 인덱스 → 렌더 델리게이트 → 이미지로 한 방향입니다. 렌더 델리게이트에서 스테이지 쪽으로 다시 써 넣지 않습니다.\n\n기억 팁: 렌더러는 읽기만 한다.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 3단계 '데이터가 흐르는 방향', 5단계 '시험 포인트 세 가지'",
+      "explanationKo": "렌더 델리게이트 교체 자체는 USD 레이어에 오피니언을 작성하는 작업이 아닙니다. 파일 수정 시각이 달라졌다면 호스트 앱의 설정 저장, 자동 저장 또는 다른 프로세스를 조사해야 합니다. 전통적인 Hydra의 장면 전달 구조와 최신 Scene Index 기반 구조는 구분하며, 어느 경우에도 렌더러 교체만으로 파일 저장 원인을 단정할 수 없습니다.\n\n복습: Hydra와 렌더 델리게이트.",
       "sourceIds": [
         "R18"
       ],
