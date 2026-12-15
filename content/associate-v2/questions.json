@@ -492,7 +492,7 @@
           "textKo": "가장 최근에 저장된 레이어 파일을 찾는다. 마지막 편집이 이기기 때문이다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 최근 저장이 이긴다] 저장 시각은 강도와 관계없습니다. 강도는 레이어 스택 순서와 컴포지션 아크로 정해집니다.",
-          "explanationEn": "File modification time does not determine strength."
+          "explanationEn": "Saving a layer more recently does not make its opinions stronger. Strength depends on the composition structure; inspect the actual contributing specs and value source."
         },
         {
           "id": "B",
@@ -623,7 +623,7 @@
           "textKo": "조인트 각도 같은 타임 샘플 숫자 값",
           "correct": false,
           "explanationKo": "[오답 · 함정: 어트리뷰트와 혼동] 시간에 따라 변하는 숫자는 어트리뷰트가 담습니다. 릴레이션십은 타임 샘플을 가질 수 없습니다.",
-          "explanationEn": "Time-sampled numeric values belong in attributes."
+          "explanationEn": "Joint angles are typed numeric values that may vary over time, so they belong in an attribute with time samples. A relationship stores target paths, not numeric samples."
         },
         {
           "id": "B",
@@ -822,7 +822,7 @@
           "textKo": "릴레이션십은 레이어를 .usdc로 저장했을 때만 동작한다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 포맷이 기능을 정한다] 텍스트든 바이너리든 릴레이션십은 똑같이 동작합니다.",
-          "explanationEn": "USDA and USDC support relationship semantics."
+          "explanationEn": "USDA text and USDC binary encode the same relationship semantics. Inspect whether the target can map into the referenced namespace rather than converting the file format."
         },
         {
           "id": "B",
@@ -846,7 +846,7 @@
           "textKo": "컴포지션을 통과하려면 타깃에 타임 샘플이 있어야 한다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 어트리뷰트 규칙을 적용] 릴레이션십은 타임 샘플을 가질 수 없고, 해석 여부와도 관계가 없습니다.",
-          "explanationEn": "Relationships do not support time-sampled targets."
+          "explanationEn": "Relationships do not support time-sampled targets. The missing target should be diagnosed through namespace mapping and composition, not by adding time samples."
         }
       ],
       "answer": "C",
@@ -886,7 +886,7 @@
           "textKo": "릴레이션십은 프림에 붙는 메타데이터의 한 종류다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 메타데이터와 혼동] 릴레이션십은 어트리뷰트와 함께 프로퍼티의 한 종류입니다. 메타데이터가 아닙니다.",
-          "explanationEn": "Relationships are properties, not prim metadata."
+          "explanationEn": "A relationship is one of the two kinds of prim property, alongside attributes. Metadata describes scene elements; a relationship specifically represents target links."
         },
         {
           "id": "B",
@@ -1088,7 +1088,7 @@
           "textKo": ".usdc",
           "correct": false,
           "explanationKo": "[오답 · 함정: c를 code로 착각] .usdc의 c는 Crate라는 바이너리 형식입니다. 사람이 읽을 수 없습니다.",
-          "explanationEn": "USDC is a binary encoding."
+          "explanationEn": "USDC uses the binary crate encoding, which is not ordinary text for line-by-line review. Use USDA when a readable text representation is required."
         },
         {
           "id": "C",
@@ -1104,7 +1104,7 @@
           "textKo": ".usda",
           "correct": true,
           "explanationKo": "[정답] .usda의 a는 ASCII(텍스트)입니다. 언제나 텍스트 편집기로 읽을 수 있습니다.",
-          "explanationEn": "USDA is the readable text encoding."
+          "explanationEn": "The .usda extension identifies the text representation of USD. A text editor can inspect valid USDA syntax directly, unlike binary USDC."
         }
       ],
       "answer": "D",
@@ -1662,7 +1662,7 @@
           "textKo": "UsdLux",
           "correct": false,
           "explanationKo": "[오답 · 함정: 도메인 이름 혼동] UsdLux는 조명 스키마입니다. 캐릭터의 뼈대와는 관계가 없습니다.",
-          "explanationEn": "UsdLux defines lighting schemas, not character skeletons."
+          "explanationEn": "UsdLux describes scene illumination, such as distant and dome lights. Skeletons, joint animation and skinning data belong to UsdSkel."
         },
         {
           "id": "C",
@@ -7922,7 +7922,7 @@
           "textKo": "경로를 계약으로 다룬다: 공지, 경로 매핑, 의존 샷 검증",
           "correct": true,
           "explanationKo": "[정답] 공개 경로는 하위 팀과의 약속입니다. 바꿀 때는 미리 알리고, 어느 경로가 어디로 갔는지 표를 주고, 그 경로를 쓰는 샷을 확인합니다.",
-          "explanationEn": "Coordinated migration and validation protect downstream work."
+          "explanationEn": "Downstream overrides and target paths may depend on the old public hierarchy. Announce the change, supply a path migration map, and validate dependent shots before release."
         },
         {
           "id": "B",
@@ -8136,7 +8136,7 @@
           "textKo": "누가 어느 버전을 언제 승인했는지 리뷰 시스템에 기록한다",
           "correct": true,
           "explanationKo": "[정답] 승인 기록에는 승인자, 시점, 정확한 버전이 있어야 합니다. 나중에 '무엇이 승인되었나'를 증명할 수 있습니다.",
-          "explanationEn": "A revision-linked approval log is auditable."
+          "explanationEn": "An approval record must identify the person, time and exact approved revision. This lets reviewers distinguish an approved immutable release from later changes."
         }
       ],
       "answer": "D",
@@ -8176,7 +8176,7 @@
           "textKo": "UsdSkel",
           "correct": false,
           "explanationKo": "[오답 · 함정: 'Us'로 시작하면 핵심 모듈] UsdSkel은 스켈레톤과 스키닝 스키마입니다. 경로 해석과는 관계가 없습니다.",
-          "explanationEn": "UsdSkel defines skeletal animation and skinning schemas."
+          "explanationEn": "UsdSkel defines skeletons, skinning and skeletal animation. Asset identifier resolution is handled by Ar and the configured asset resolver, not this schema family."
         },
         {
           "id": "B",
@@ -8313,7 +8313,7 @@
           "textKo": "앞으로는 샷을 .usdc로 저장해 내용을 고정한다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 바이너리 = 동결] 인코딩을 바꿔도 latest 경로는 여전히 바뀌는 내용을 가리킵니다.",
-          "explanationEn": "Binary encoding does not freeze external dependencies."
+          "explanationEn": "Converting the shot to binary USDC does not freeze external references. A mutable latest path can still resolve to newer assets; retain and pin exact input revisions."
         },
         {
           "id": "C",
@@ -9737,7 +9737,7 @@
           "textKo": "샷의 모든 레퍼런스를 페이로드로 한꺼번에 바꾼다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 페이로드가 만능] 페이로드는 로딩 문제용입니다. 서로 덮어쓰는 문제는 그대로 남습니다.",
-          "explanationEn": "Payloads control loading, not team edit ownership."
+          "explanationEn": "Payloads control which content is loaded. They do not assign ownership of authored opinions; define workstream responsibilities and edit targets to address overwrites."
         }
       ],
       "answer": "C",
