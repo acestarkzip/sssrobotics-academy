@@ -1011,3 +1011,51 @@ test('Beginner v3 stage 3: selected-answer reasoning, all question explanations 
     expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
   }
 });
+
+
+test('Beginner v3 stage 4: paired language blocks, direct language switching and preserved reading state',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.locator('nav button[data-tab="road"]').click();
+  await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
+  await page.locator('#lessonList .lesson-action').first().click();
+  const coverage=await page.evaluate(()=>{
+    let count=0;const d=document.createElement('div');
+    for(const l of library){
+      d.innerHTML=guidedLessonMarkup(l,'both');
+      const pairs=[...d.querySelectorAll('.reader-language-pair')];
+      if(pairs.length!==6||pairs.some(p=>p.children.length!==2||p.children[0].lang!=='en'||p.children[1].lang!=='ko'))return {error:l.id, count};
+      for(const [p,v] of pairs.map((p,i)=>[p,[l.learningPath.goal,l.learningPath.intro,l.learningPath.core,l.learningPath.application,l.learningPath.check.question,l.learningPath.check.answer][i]])){
+        if(p.children[0].textContent!==v.en||p.children[1].textContent!==v.ko)return {error:l.id+'/source',count};
+      }
+      count+=pairs.length;
+    }
+    return {error:null,count};
+  });
+  expect(coverage).toEqual({error:null,count:180});
+  await page.locator('.reader-language-controls button').filter({hasText:'한영 병행'}).click();
+  await expect(page.locator('.guided-lesson .reader-language-pair').first()).toBeVisible();
+  await page.locator('.reader-reading-settings > summary').click();
+  await page.locator('.reader-reading-settings [data-reading-size="large"]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-reading-size','large');
+  await page.locator('#readerJump').selectOption('explanation');
+  await expect(page.locator('#highlightText')).toBeVisible();
+  await page.locator('#lessonNote').fill('Beginner v3 language switch note');
+  await page.locator('#readerJump').selectOption('explanation');
+  const before=await page.evaluate(()=>({depth:history.state.depth,top:document.querySelector('[data-reader-section="explanation"]').getBoundingClientRect().top,content:document.querySelector('#highlightText').textContent}));
+  await page.evaluate(()=>setQuestionLanguage('en','lesson'));
+  await expect(page.locator('.reader-language-controls button').filter({hasText:'English'})).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('.guided-lesson p[lang="ko"]')).toHaveCount(0);
+  await expect(page.locator('[data-reader-section="explanation"] .reader-source-note')).toBeVisible();
+  await expect(page.locator('#lessonNote')).toHaveValue('Beginner v3 language switch note');
+  await expect(page.locator('#readerJump')).toHaveValue('explanation');
+  const after=await page.evaluate(()=>({depth:history.state.depth,top:document.querySelector('[data-reader-section="explanation"]').getBoundingClientRect().top,content:document.querySelector('#highlightText').textContent}));
+  expect(after.depth).toBe(before.depth);expect(after.content).toBe(before.content);expect(Math.abs(after.top-before.top)).toBeLessThan(100);
+  await page.locator('.reader-language-controls button').filter({hasText:'한국어'}).click();
+  await expect(page.locator('.guided-lesson p[lang="en"]')).toHaveCount(0);
+  for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:800});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
+  }
+  await expect(page.locator('.reader-reading-settings [data-reading-size="large"]')).toHaveAttribute('aria-pressed','true');
+});
