@@ -89,7 +89,7 @@ for(const id of ['Q-D1-067','Q-D4-051','QM-09-046']){
 assert(!liveById.get('Q-D1-002').explanationKo.includes('오답 A는'));
 assert(!liveById.get('Q-D4-010').explanationKo.includes('선택지 A의 함정'));
 const bilingualArchive=read('content/associate-v2/questions.previous-bilingual-v4-20261215.json').questions;
-assert.equal(bilingualArchive.length,23);
+assert.equal(bilingualArchive.length,26);
 const revisionStart=html.indexOf('function questionRevision('),revisionEnd=html.indexOf('function cleanBankDraft(',revisionStart);
 vm.runInContext(html.slice(revisionStart,revisionEnd),ctx);
 for(const old of bilingualArchive){
@@ -98,7 +98,7 @@ for(const old of bilingualArchive){
  assert.deepEqual(current.options.map(o=>[o.id,o.correct]),old.options.map(o=>[o.id,o.correct]));
  assert.notEqual(ctx.questionRevision(current),ctx.questionRevision(old));
 }
-assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',23)"));
+assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',26)"));
 console.log('PASS: 850 canonical bilingual question and explanation fields, 3400 options, objective links, answer IDs, targeted language parity and archived prior revisions');
 
 /* v4.0 stage 2: guard targeted Korean technical qualifications. */
@@ -199,3 +199,7 @@ console.log('PASS: stage 9 archived revisions and exact 550-question mock parity
 
 for (const id of ['Q-D2-025','Q-D3-030','Q-D3-063','QM-09-038']) assert(bilingualArchive.some(q=>q.id===id),id+' prior revision missing');
 console.log('PASS: stage 10 targeted revision archive');
+
+for (const id of ['Q-D2-057','QM-05-002','QM-08-003']) assert(bilingualArchive.some(q=>q.id===id),id+' prior revision missing');
+assert(liveById.get('Q-D1-004').explanationKo.includes('실제 기여'));
+console.log('PASS: stage 11 provenance and strength qualifications');
