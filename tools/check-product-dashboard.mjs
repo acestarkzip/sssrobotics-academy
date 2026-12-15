@@ -254,7 +254,7 @@ console.log('PASS: filtered date/mode analytics, weighted trend, outcome integri
 
 // Associate audit v2: canonical files, fast mock shards and archived revisions must stay consistent.
 const auditArchive=JSON.parse(readFileSync('content/associate-v2/questions.previous-audit-v2-20261215.json','utf8')).questions;
-assert.equal(auditArchive.length,11);
+assert.equal(auditArchive.length,22);
 for(const previous of auditArchive){const current=live.get(previous.id);assert(current);assert.equal(current.answer,previous.answer);assert.deepEqual(current.options.map(o=>[o.id,o.correct]),previous.options.map(o=>[o.id,o.correct]));assert.notEqual(restore.questionRevision(current),restore.questionRevision(previous));}
 for(const previous of auditArchive){const started=Date.now();const timed=false;const attempt={id:'audit-v2-test',qs:[previous],orders:[previous.options],answers:{0:previous.answer},flags:[],pos:0,timed,started,end:0,source:'bank'};const saved=restore.serializeBank(attempt);assert(saved);const resumed=restore.restoreBankDraft(saved,restore.priorRevisionPool(saved,[...live.values()],auditArchive));assert(resumed);assert.equal(resumed.answers[0],previous.answer);assert.equal(resumed.qs[0].stem,previous.stem);}
 for(const q of activePacks[2])assert.deepEqual(q,activePacks[3].find(x=>x.id===q.id),q.id+' canonical mock mismatch');
