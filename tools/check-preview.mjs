@@ -70,9 +70,9 @@ assert(correctReview.includes('정답입니다'));assert(correctReview.includes(
 assert.match(correctReview,/<details class="focused-review-detail beginner-review-options"><summary>All option explanations/);
 assert.match(correctReview,/<details class="focused-review-detail"><summary>문제 원문 및 한국어 번역/);
 assert(correctReview.includes('Related lesson guidance, not a question-specific explanation'));
-const wrongReview=focusedReview(focusedQuestion,{...reviewSession,answers:{0:'A'}},0,'en');
-assert(wrongReview.includes('오답입니다'));assert.match(wrongReview,/data-selected-option="A"[\s\S]*?OPTION_EXPLANATION_A/);
-assert(!wrongReview.includes('data-selected-option="B"'));
+const focusedWrongReview=focusedReview(focusedQuestion,{...reviewSession,answers:{0:'A'}},0,'en');
+assert(focusedWrongReview.includes('오답입니다'));assert.match(focusedWrongReview,/data-selected-option="A"[\s\S]*?OPTION_EXPLANATION_A/);
+assert(!focusedWrongReview.includes('data-selected-option="B"'));
 assert(extract('function bankScreen(','function bankBackLabel').includes('!m.timed&&m.answers[i]!==undefined?focusedAnswerReview(q,m,i,lang)'));assert(!extract('function mockScreen()','function pickMock').includes('q.explanationKo'));console.log('PASS: feedback placed in bank practice, legacy mock unchanged');
 
 const draftCode=extract('function questionRevision(q)','function persistBankDraft');
