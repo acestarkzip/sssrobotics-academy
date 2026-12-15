@@ -110,3 +110,39 @@ assert(!code.includes('package=com.android.chrome'));assert.match(context('Andro
  assert.match(c.api.installPage(),/id="pwaInstallInstructions" hidden/);
  assert.match(c.api.installPage(),/버전 및 업데이트/);
 }
+
+/* Samsung native install: early event capture, native prompt, fallback, and accepted outcome. */
+{
+ const c=context('Android SamsungBrowser/28.0 Chrome','Linux',5);
+ Object.assign(c.nodes,{pwaQuickGuide:{hidden:true},pwaQuickGuideText:{textContent:''},pwaHomeHint:{hidden:false,textContent:''},pwaHomeStatus:{hidden:true,textContent:''},pwaNativeCard:{hidden:true},pwaPageInstall:{hidden:true,textContent:''},pwaInstallReady:{textContent:''},pwaInstallStatus:{hidden:true,textContent:''}});
+ await c.api.init();
+ assert.match(c.api.installPage(),/주소창 설치 아이콘/);
+ assert.match(c.api.installPage(),/설치 상태 확인/);
+ assert.equal(c.nodes.pwaNativeCard.hidden,false);
+ await c.api.startInstall();
+ assert.equal(c.nodes.pwaQuickGuide.hidden,false);
+ assert.match(c.nodes.pwaQuickGuideText.textContent,/주소창의 \+/);
+ let calls=0;
+ c.handlers.beforeinstallprompt({preventDefault(){},prompt(){calls++;return Promise.resolve({outcome:'accepted'})}});
+ assert.equal(c.nodes.pwaQuickGuide.hidden,true);
+ assert.equal(c.nodes.pwaPageInstall.textContent,'앱 설치하기');
+ await c.api.startInstall();
+ assert.equal(calls,1);
+ assert.match(c.nodes.pwaHomeStatus.textContent,/승인/);
+ c.handlers.appinstalled();
+ assert.equal(c.api.homeCard(),'');
+}
+{
+ const nodes={pwaHomeStatus:{hidden:true,textContent:''}},handlers={};
+ let calls=0,removed=false;
+ const early={prompt(){calls++;return Promise.resolve({outcome:'accepted'})}};
+ const win={__academyEarlyInstallEvent:early,__academyEarlyInstallCapture(){},removeEventListener(n){removed=n==='beforeinstallprompt'},addEventListener(n,f){handlers[n]=f},matchMedia:()=>({matches:false,addEventListener(){}})};
+ vm.runInNewContext(code,{window:win,navigator:{userAgent:'Android SamsungBrowser',platform:'Linux'},document:{getElementById:id=>nodes[id]??null},location:{protocol:'file:'}});
+ assert(removed);assert.equal(win.__academyEarlyInstallEvent,undefined);
+ await win.AcademyPWA.init();
+ await win.AcademyPWA.startInstall();
+ assert.equal(calls,1);
+ assert.match(nodes.pwaHomeStatus.textContent,/승인/);
+ assert(html.indexOf('__academyEarlyInstallCapture')<html.indexOf('<link rel="manifest"'));
+}
+console.log('PASS: Samsung early install event, direct native prompt, delayed availability, manual fallback and installed suppression');
