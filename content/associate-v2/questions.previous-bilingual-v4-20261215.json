@@ -1485,6 +1485,201 @@
         "reviewedOn": "2026-12-11"
       },
       "explanationEn": "A codeless schema can define schema properties using generated resources and plugin registration metadata without compiled C++ schema classes; consumers still need to load those definitions and understand the semantics."
+    },
+    {
+      "id": "Q-D2-057",
+      "domainId": "D2",
+      "objectiveId": "2.2",
+      "lessonIds": [
+        "L-D2-02"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Two sublayers disagree on a value, and safety.usda was re-saved more recently than layout.usda. Does the newer save make its opinion stronger?",
+      "stemKo": "두 서브레이어가 한 값에 대해 서로 다른 오피니언을 가졌고, safety.usda가 layout.usda보다 더 최근에 다시 저장되었습니다. 최근 저장 때문에 그 오피니언이 더 강해집니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "No; only structure decides",
+          "textKo": "아니다. 저장 시각이 아니라 구조가 정한다",
+          "correct": true,
+          "explanationKo": "[정답] 강도는 '어디에, 어떤 방식으로 연결되었는가'로 정해집니다. 저장 시각이나 파일 이름과는 무관합니다.",
+          "explanationEn": "Composition structure, rather than the save timestamp, determines strength."
+        },
+        {
+          "id": "B",
+          "text": "Yes; the latest save always wins",
+          "textKo": "그렇다. 가장 최근 저장이 늘 이긴다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 최신 = 강함] 저장 시각은 강도 판단에 쓰이지 않습니다. 같은 구조라면 다시 저장해도 결과가 바뀌지 않습니다.",
+          "explanationEn": "OpenUSD does not use latest-save-wins as its composition strength rule."
+        },
+        {
+          "id": "C",
+          "text": "Yes, if the name sorts first",
+          "textKo": "이름이 알파벳순으로 앞서면 그렇다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름순 = 강도] 파일 이름의 순서도 강도와 무관합니다. 서브레이어 목록에 적힌 순서가 기준입니다.",
+          "explanationEn": "Alphabetical ordering of filenames does not replace authored sublayer order."
+        },
+        {
+          "id": "D",
+          "text": "Only if both layers are .usdc",
+          "textKo": "두 레이어가 모두 .usdc일 때만 그렇다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 포맷 조건] 포맷 역시 강도와 관계없습니다. 저장 시각과 포맷 모두 결과에 영향을 주지 않습니다.",
+          "explanationEn": "Binary encoding does not make timestamps relevant to composition strength."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 강도는 구조로 정해지며 저장 시각과 무관합니다.\n\n왜 그런가요?\n같은 값에 오피니언이 여러 개면 가장 강한 하나가 최종 값이 됩니다. 강도는 레이어 스택에서의 위치와 아크 종류로 정해지며 저장 시각이나 파일 이름과는 무관합니다.\n\n기억 팁: 다시 저장해도 강도는 그대로.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 핵심 먼저: 3줄 요약",
+      "sourceIds": [
+        "R12",
+        "R08",
+        "R10"
+      ],
+      "tags": [
+        "practice-extra",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Resaving a layer does not change its composition strength merely by changing its modification timestamp. Strength follows the authored composition structure, including sublayer ordering and relevant arcs. Remember: newer is not necessarily stronger."
+    },
+    {
+      "id": "QM-05-002",
+      "domainId": "D1",
+      "objectiveId": "1.1",
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A colleague flattened a shot into one layer to share it. You now need to know which department set the robot's speed. What is the problem?",
+      "stemKo": "동료가 샷을 공유하려고 레이어 하나로 평탄화(flatten)했습니다. 이제 로봇 속도를 어느 부서가 정했는지 알아야 합니다. 무엇이 문제입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Flattening changes the speed value, so it is no longer correct",
+          "textKo": "평탄화가 속도 값을 바꿔서 더 이상 정확하지 않다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 평탄화 = 값 변경] 평탄화는 합성 결과 값을 그대로 굽습니다. 값이 틀어지는 것이 아닙니다.",
+          "explanationEn": "Flattening is intended to preserve the composed value, not change it."
+        },
+        {
+          "id": "B",
+          "text": "The flattened file cannot be opened without the original layers",
+          "textKo": "평탄화한 파일은 원래 레이어 없이 열 수 없다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 평탄화 결과는 의존적] 평탄화 결과는 레이어 하나로 독립적으로 열립니다.",
+          "explanationEn": "The flattened layer no longer requires the original composition layers to resolve the same authored opinions, although external assets may remain."
+        },
+        {
+          "id": "C",
+          "text": "A per-attribute history in the flat file lists each department",
+          "textKo": "평탄화 파일 안의 어트리뷰트별 이력이 부서를 모두 보여 준다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 출처 이력이 남는다] 평탄화하면 레이어 구분이 없어져 어트리뷰트별 출처 목록도 한 레이어만 남습니다.",
+          "explanationEn": "A flattened property does not retain a complete history of the original contributing layers."
+        },
+        {
+          "id": "D",
+          "text": "Flattening merged all layers, so the source of each value is lost",
+          "textKo": "모든 레이어를 하나로 합쳐 각 값의 출처 정보가 사라졌다",
+          "correct": true,
+          "explanationKo": "[정답] 평탄화하면 모든 레이어가 하나로 합쳐져 출처가 사라집니다. 출처를 찾으려면 원래 레이어 스택에서 GetPropertyStack()을 써야 합니다.",
+          "explanationEn": "The original authorship must be investigated on the unflattened stage, for example with GetPropertyStack()."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 평탄화하면 출처 정보가 사라지므로 원래 스테이지에서 추적해야 합니다.\n\n왜 그런가요?\n'이 값은 어느 레이어에서 왔는가'는 attr.GetPropertyStack()이나 usdview로 확인합니다. 평탄화한 결과에는 레이어가 하나뿐이라 어느 부서가 값을 정했는지 알 수 없습니다.\n\n기억 팁: 출처 추적은 평탄화 전에.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 7단계 '값의 출처를 확인하는 도구'",
+      "sourceIds": [
+        "R01",
+        "R21"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M5",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Flattening preserves the resolved scene description but removes the original layer-by-layer composition history. Inspect the original stage and the attribute property stack to identify the department that authored the speed."
+    },
+    {
+      "id": "QM-08-003",
+      "domainId": "D1",
+      "objectiveId": "1.1",
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A teammate wants to know which layer supplied a robot's final color. They propose flattening the stage and reading the flat file. Why will this not answer the question?",
+      "stemKo": "동료가 로봇의 최종 색을 어느 레이어가 정했는지 알고 싶어 합니다. 스테이지를 평탄화해서 평탄화된 파일을 읽어 보자고 제안합니다. 이 방법으로 답을 얻을 수 없는 이유는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A flattened file always resets every color to its fallback value",
+          "textKo": "평탄화된 파일은 모든 색을 항상 폴백 값으로 되돌린다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 평탄화 = 초기화] 평탄화는 합성 결과를 그대로 굽습니다. 값을 초기화하지 않습니다.",
+          "explanationEn": "Flattening normally preserves resolved scene values rather than resetting them to fallbacks."
+        },
+        {
+          "id": "B",
+          "text": "Flattening is not allowed at all on stages that contain sublayers",
+          "textKo": "서브레이어가 있는 스테이지는 아예 평탄화할 수 없다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 평탄화 금지] 서브레이어가 있어도 평탄화할 수 있습니다. 문제는 결과에 출처가 남지 않는다는 점입니다.",
+          "explanationEn": "A stage with sublayers can be flattened; resolving composed state differs from saving authored layers."
+        },
+        {
+          "id": "C",
+          "text": "Flattening merges every layer into one, so the source is lost",
+          "textKo": "평탄화는 모든 레이어를 하나로 합쳐 출처 정보가 사라진다",
+          "correct": true,
+          "explanationKo": "[정답] 평탄화하면 모든 레이어가 하나로 합쳐져 어느 레이어에서 왔는지 알 수 없습니다. 출처 확인에는 GetPropertyStack()이나 usdview를 씁니다.",
+          "explanationEn": "Flattening the stage resolves much of the composition into a new layer, losing the original opinion provenance. Inspect property stacks and resolve information instead."
+        },
+        {
+          "id": "D",
+          "text": "Flattening keeps the layers but hides them inside the session layer",
+          "textKo": "평탄화는 레이어를 유지하되 세션 레이어 안에 숨긴다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어가 숨겨질 뿐] 평탄화하면 레이어 구분 자체가 없어집니다. 세션 레이어와도 관계없습니다.",
+          "explanationEn": "Flattening does not preserve the original layers in a hidden session layer."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 평탄화하면 출처 정보가 사라지므로, 값의 출처는 GetPropertyStack()이나 usdview로 확인합니다.\n\n왜 그런가요?\nattr.GetPropertyStack()은 오피니언을 준 레이어를 강한 순서대로 보여 주고, usdview에서도 프로퍼티를 선택하면 같은 정보를 볼 수 있습니다. 반대로 스테이지를 평탄화(Flatten)하면 모든 레이어가 하나로 합쳐져 출처 정보가 사라지므로 출처 확인에는 쓸 수 없습니다.\n\n기억 팁: 출처를 찾을 때는 합치지 말고 쌓인 그대로 본다.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 7단계 '값의 출처를 확인하는 도구'",
+      "sourceIds": [
+        "R01",
+        "R21"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M8",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Flattening the stage resolves much of the composition into a new layer, losing the original opinion provenance. Inspect property stacks and resolve information instead."
     }
   ]
 }
