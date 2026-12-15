@@ -838,7 +838,7 @@
           "textKo": "타깃이 레퍼런스된 범위(서브트리) 밖의 프림을 가리킨다",
           "correct": true,
           "explanationKo": "[정답] 레퍼런스는 지정한 서브트리를 합성합니다. 그 범위 밖의 타깃은 매핑되지 않거나 새 씬에서 해석되지 않을 수 있습니다.",
-          "explanationEn": "A target outside the referenced subtree may not be present at its expected path."
+          "explanationEn": "A target outside the referenced subtree may fail namespace mapping or resolution; the presence of a similarly named prim in the receiving scene does not by itself guarantee a valid mapped target."
         },
         {
           "id": "D",
@@ -1060,7 +1060,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "The source subtree /Robot maps onto /Cell/Robot_01. The internal material target maps with that subtree, preserving the semantic link."
+      "explanationEn": "With a successful reference of /Robot onto /Cell/Robot_01 and no competing target opinions, the internal target maps to /Cell/Robot_01/Looks/Steel. The relative descendant path is preserved; target existence and validity must still be checked."
     },
     {
       "id": "Q-D1-017",
