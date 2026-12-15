@@ -1096,3 +1096,49 @@ test('Beginner v3.1: detailed explanation navigation preserves all source text a
     expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
   }
 });
+
+
+test('Beginner v3.1: pre-intro terminology, dense passage cues and related lesson bridge',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.locator('nav button[data-tab="road"]').click();
+  await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
+  await page.locator('#lessonList .lesson-action').first().click();
+  const audit=await page.evaluate(()=>{
+    let added=0,cues=0;const d=document.createElement('div');
+    for(const l of library){
+      const extra=beginnerExtraTerms[l.id];
+      if(!extra||extra.some(x=>!x.trim()))return {error:l.id+'/terms'};
+      added++;
+      const dense=l.explanationKo.split(/\n\s*\n/).filter(p=>p.length>300);
+      const configured=beginnerLongBlockCues[l.id]||[];
+      if(configured.length!==dense.length||dense.some(p=>!configured.some(x=>x.source===p)))return {error:l.id+'/dense'};
+      for(const mode of ['ko','en','both']){
+        d.innerHTML=beginnerPrimerMarkup(l,mode,library);
+        if(![...d.querySelectorAll('dt')].some(t=>t.textContent===extra[0]))return {error:l.id+'/primer'};
+        d.innerHTML=beginnerLongBlockMarkup(l,mode);
+        if(d.querySelectorAll('.beginner-long-block-item').length!==dense.length)return {error:l.id+'/cues'};
+        if((mode==='ko'&&d.querySelector('[lang="en"]'))||(mode==='en'&&d.querySelector('[lang="ko"]')))return {error:l.id+'/language'};
+        d.innerHTML=beginnerReviewBridge(l,mode);
+        if(!d.querySelector('.beginner-review-bridge'))return {error:l.id+'/bridge'};
+      }
+      if(beginnerLongBlockMarkup({...l,explanationKo:'Revised source'},'both')!=='')return {error:l.id+'/stale'};
+      cues+=dense.length;
+    }
+    return {error:null,added,cues};
+  });
+  expect(audit).toEqual({error:null,added:30,cues:18});
+  expect(await page.evaluate(()=>!!(document.querySelector('.beginner-primer').compareDocumentPosition(document.querySelector('.guided-lesson'))&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  await page.locator('#readerJump').selectOption('explanation');
+  const source=await page.locator('#highlightText').textContent();
+  await page.locator('.beginner-long-block-guide > summary').click();
+  await expect(page.locator('.beginner-long-block-item')).toHaveCount(2);
+  expect(await page.locator('#highlightText').textContent()).toBe(source);
+  await page.locator('nav button[data-tab="bankMenu"]').click();
+  await page.locator('#practiceMenu button',{hasText:'OpenUSD 기초'}).click();
+  await page.locator('.answer-pick').first().click();
+  await page.locator('button.related-lesson').first().click();
+  await expect(page.locator('.beginner-review-bridge').first()).toBeVisible();
+  await page.locator('.backline button').first().click();
+  await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 10');
+});
