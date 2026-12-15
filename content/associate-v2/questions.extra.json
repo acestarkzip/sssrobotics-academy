@@ -809,7 +809,7 @@
         {
           "id": "A",
           "text": "UsdShade",
-          "textKo": "UsdShade(재질)",
+          "textKo": "UsdShade",
           "correct": false,
           "explanationKo": "[오답 · 함정: 재질 = 조명] UsdShade는 재질, 셰이더, 재질 바인딩을 다룹니다. 조명 프림은 UsdLux에 속합니다.",
           "explanationEn": "UsdShade provides material, shader and binding schemas rather than these light types."
@@ -817,15 +817,15 @@
         {
           "id": "B",
           "text": "UsdLux",
-          "textKo": "UsdLux(조명)",
+          "textKo": "UsdLux",
           "correct": true,
           "explanationKo": "[정답] UsdLux는 DistantLight, DomeLight, RectLight 같은 조명을 다루는 스키마 도메인입니다. 이름의 Lux가 빛을 뜻한다고 기억하면 쉽습니다.",
-          "explanationEn": "The named lighting schemas belong to UsdLux."
+          "explanationEn": "DistantLight, DomeLight and RectLight describe light sources in the UsdLux schema family. Classify these by their illumination function, not by their individual type names."
         },
         {
           "id": "C",
           "text": "UsdGeom",
-          "textKo": "UsdGeom(형상)",
+          "textKo": "UsdGeom",
           "correct": false,
           "explanationKo": "[오답 · 함정: 형상 = 조명] UsdGeom은 메시, Xform, 기본 도형, 카메라를 다룹니다. 조명 종류는 이 도메인에 없습니다.",
           "explanationEn": "UsdGeom defines geometry, transforms, cameras and related scene data, not these lighting schemas."
@@ -833,10 +833,10 @@
         {
           "id": "D",
           "text": "UsdSkel",
-          "textKo": "UsdSkel(스켈레톤)",
+          "textKo": "UsdSkel",
           "correct": false,
           "explanationKo": "[오답 · 함정: 이름만 비슷] UsdSkel은 스켈레톤과 스키닝, 스켈레탈 애니메이션을 다룹니다. 조명과는 관계가 없습니다.",
-          "explanationEn": "UsdSkel describes skeletons, skinning and skeletal animation."
+          "explanationEn": "UsdSkel describes skeletons, skinning and skeletal animation. It does not define the named light sources, which belong to UsdLux."
         }
       ],
       "answer": "B",
@@ -1216,10 +1216,10 @@
         },
         {
           "id": "C",
-          "text": "Nothing; tools must share the schema",
-          "textKo": "그대로다. 툴이 스키마를 공유해야 한다",
+          "text": "Encoding alone does not add support for the custom schema",
+          "textKo": "인코딩 변경만으로 커스텀 스키마 지원이 생기지 않는다",
           "correct": true,
-          "explanationKo": "[정답] 인코딩을 바꾼다고 없던 의미가 생기지는 않습니다. 모든 소비자 툴이 같은 스키마를 이해해야 데이터가 같은 뜻으로 해석됩니다.",
+          "explanationKo": "[정답] USDA와 USDC는 인코딩이 다릅니다. 작성된 타입 이름과 속성을 보존할 수 있지만 등록된 스키마 정의나 도구의 의미 해석 기능을 자동으로 추가하지는 않습니다.",
           "explanationEn": "The custom schema still needs to be available and supported by each relevant consumer."
         },
         {
@@ -1232,7 +1232,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 인코딩 변환은 스키마 의미를 만들어 주지 않습니다.\n\n왜 그런가요?\n스키마는 USD 데이터에 합의된 의미를 주는 설계도입니다. 모든 소비자(툴)가 같은 스키마를 이해해야 하며, usda에서 usdc로 인코딩을 바꾼다고 없던 의미가 생기지는 않습니다.\n\n기억 팁: 의미는 스키마 공유에서, 포맷 변환에서가 아니다.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 · 복습 키워드: 스키마는 합의된 의미를 주는 설계도",
+      "explanationKo": "정답: C. 인코딩 변경만으로 스키마 지원이 생기지 않습니다.\n\n왜 그런가요?\n작성된 커스텀 속성은 일반 USD API로 읽을 수 있는 경우가 있습니다. 그러나 등록된 타입 정의, 폴백, 업무 의미 또는 동작을 이용하려면 해당 정의와 소비 도구의 지원이 필요합니다. 텍스트를 바이너리로 바꾸어도 이 차이는 사라지지 않습니다.\n\n기억 팁: 인코딩 ≠ 스키마 등록 ≠ 의미 해석.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」",
       "sourceIds": [
         "R05",
         "R32",
@@ -1325,8 +1325,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A vector attribute has samples (0,0,0) at time 0 and (10,20,0) at 10. With linear interpolation, what value resolves at time 5?",
-      "stemKo": "벡터 어트리뷰트의 시간 0 값은 (0,0,0), 시간 10 값은 (10,20,0)입니다. 선형 보간일 때 시간 5의 값은?",
+      "stem": "A double3 vector attribute has samples (0,0,0) at time 0 and (10,20,0) at 10. With linear interpolation, what value resolves at time 5?",
+      "stemKo": "double3 실수 벡터 어트리뷰트의 시간 0 값은 (0,0,0), 시간 10 값은 (10,20,0)입니다. 선형 보간일 때 시간 5의 값은 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -1349,8 +1349,8 @@
           "text": "(5, 10, 0)",
           "textKo": "(5, 10, 0)",
           "correct": true,
-          "explanationKo": "[정답] double 계열은 샘플 사이를 선형 보간합니다. 5는 0과 10의 가운데이므로 각 성분이 절반씩 움직여 (5, 10, 0)이 됩니다.",
-          "explanationEn": "Component-wise linear interpolation yields (5, 10, 0)."
+          "explanationKo": "[정답] 실수 벡터의 각 성분을 절반씩 보간하면 X=5, Y=10, Z=0입니다.",
+          "explanationEn": "Time 5 is halfway from 0 to 10. Interpolate X from 0 to 10, Y from 0 to 20, and Z from 0 to 0 independently to obtain (5, 10, 0)."
         },
         {
           "id": "D",
@@ -1362,7 +1362,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "왜 그런가요?\n샘플 사이의 값은 보간됩니다. double/float 계열은 기본적으로 선형 보간되고, string·token·bool·int처럼 보간할 수 없는 타입은 이전 값을 유지(held)합니다.\n\n기억 팁: 실수는 선형, 글자·정수는 유지.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "explanationKo": "선형 보간이 가능한 실수 벡터를 전제로 하면 결과는 (5, 10, 0)입니다.\n\n왜 그런가요?\n시간 5는 시간 0과 10의 가운데입니다. 각 벡터 성분을 따로 계산하면 X=(0+10)/2=5, Y=(0+20)/2=10, Z=(0+0)/2=0입니다. 정수 벡터처럼 선형 보간을 지원하지 않는 타입이나 Held 모드에서는 결과가 달라질 수 있습니다.\n\n복습: 기본값, 타임코드, 타임 샘플.",
       "sourceIds": [
         "R06",
         "R13",
@@ -2049,10 +2049,10 @@
       "options": [
         {
           "id": "A",
-          "text": "No; only structure decides",
-          "textKo": "아니다. 저장 시각이 아니라 구조가 정한다",
+          "text": "No; resaving alone does not change composition strength",
+          "textKo": "아니다. 다시 저장하는 것만으로 합성 강도가 바뀌지 않는다",
           "correct": true,
-          "explanationKo": "[정답] 강도는 '어디에, 어떤 방식으로 연결되었는가'로 정해집니다. 저장 시각이나 파일 이름과는 무관합니다.",
+          "explanationKo": "[정답] 저장 시각 자체는 강도 규칙이 아닙니다. 작성 내용과 연결 구조가 같다면 다시 저장해도 강도는 같습니다.",
           "explanationEn": "Composition structure, rather than the save timestamp, determines strength."
         },
         {
@@ -2081,7 +2081,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 강도는 구조로 정해지며 저장 시각과 무관합니다.\n\n왜 그런가요?\n같은 값에 오피니언이 여러 개면 가장 강한 하나가 최종 값이 됩니다. 강도는 레이어 스택에서의 위치와 아크 종류로 정해지며 저장 시각이나 파일 이름과는 무관합니다.\n\n기억 팁: 다시 저장해도 강도는 그대로.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 핵심 먼저: 3줄 요약",
+      "explanationKo": "정답: A. 저장 시각 자체는 합성 강도를 바꾸지 않습니다.\n\n왜 그런가요?\n단순 스칼라 값의 충돌에서 유효한 값 소스는 레이어 및 아크의 강도와 값 해소 규칙에 따라 결정됩니다. 리스트 편집과 딕셔너리 메타데이터에는 별도의 합성 규칙이 있습니다. 저장 시각만 최신이라고 오피니언이 더 강해지지 않습니다. 저장하면서 실제 내용을 바꾼 경우와 구분하세요.\n\n기억 팁: 최신 저장 시각 ≠ 더 강한 오피니언.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 핵심 먼저: 3줄 요약",
       "sourceIds": [
         "R12",
         "R08",
@@ -2117,8 +2117,8 @@
           "text": "2.0",
           "textKo": "2.0",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 값 합산] OpenUSD는 오피니언을 더하지 않습니다. 가장 강한 오피니언 하나만 최종 값이 됩니다.",
-          "explanationEn": "Competing scalar opinions are not added together."
+          "explanationKo": "[오답 · 함정: 값 합산] 같은 속성의 경쟁하는 스칼라 값을 합하지 않습니다. 문제의 조건에서는 강도가 높은 출처의 값이 선택됩니다.",
+          "explanationEn": "Adding 1.5 and 0.5 would give 2.0, but scalar attribute resolution here chooses the stronger authored value rather than adding competing values."
         },
         {
           "id": "B",
@@ -2146,7 +2146,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "왜 그런가요?\n아크끼리는 LIVRPS 순서로 비교합니다. 로컬(L) > 인헤릿(I) > 배리언트(V) > 레퍼런스(R) > 페이로드(P) > 스페셜라이즈(S)이며, 값을 합치거나 평균내지 않습니다.\n\n기억 팁: 회사 표준(I)이 납품 원본(R)을 이긴다.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "explanationKo": "이 사례의 속도는 0.5입니다.\n\n왜 그런가요?\n같은 프림에서 직접 비교하는 조건이라면 클래스의 Inherits(I)가 외부 에셋의 Reference(R)보다 강합니다. 더 강한 Local Opinion은 없으므로 클래스에 적힌 0.5가 해소됩니다. 숫자의 크기나 합계가 기준이 아닙니다.\n\n기억 팁: LIVERPS에서 I는 Reference보다 앞에 있습니다. 이전 자료에서는 Relocates를 제외한 LIVRPS 표기도 볼 수 있습니다.\n\n복습: 컴포지션 강도 순서.",
       "sourceIds": [
         "R12",
         "R08",
@@ -2165,7 +2165,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "The resolved speed is 0.5. In the stated direct comparison, the inherits opinion from the class is stronger than the reference opinion according to LIVRPS. No stronger local opinion is present. Remember: I precedes R."
+      "explanationEn": "In the stated direct same-prim comparison, Inherits is stronger than References and there is no stronger local value. The scalar speed resolves to 0.5, not the larger value or the sum. Modern LIVERPS includes Relocates; older materials may use LIVRPS. Do not treat this mnemonic as a substitute for inspecting the full composition graph in more complex cases."
     },
     {
       "id": "Q-D2-059",
@@ -2577,7 +2577,7 @@
           "textKo": "파일 포맷에 따라 다르다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 포맷 = 강도] 포맷은 강도와 관계가 없습니다. 아크 종류가 순서를 정합니다.",
-          "explanationEn": "File encoding does not determine composition strength."
+          "explanationEn": "USDA versus USDC changes the representation of layer data, not the composition arc's strength. References precede payloads in the stated comparison."
         },
         {
           "id": "B",
@@ -2585,7 +2585,7 @@
           "textKo": "페이로드가 더 강하다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 나중 로드 = 강함] 나중에 불러온다고 강해지지 않습니다. LIVRPS에서 P는 R 다음 칸입니다.",
-          "explanationEn": "Loading later does not make the payload stronger than the reference."
+          "explanationEn": "A payload can be loaded later, but loading time is not composition precedence. In the same-prim comparison the reference is stronger."
         },
         {
           "id": "C",
@@ -2593,7 +2593,7 @@
           "textKo": "둘의 강도가 똑같다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 같은 아크] 페이로드는 레퍼런스와 비슷하지만 강도는 따로 정해져 있습니다. 같은 칸이 아닙니다.",
-          "explanationEn": "References and payloads have distinct strength positions in the mnemonic."
+          "explanationEn": "Although both arcs can introduce an asset hierarchy, they occupy distinct strength positions. References precede payloads."
         },
         {
           "id": "D",
@@ -2601,11 +2601,11 @@
           "textKo": "페이로드가 더 약하다",
           "correct": true,
           "explanationKo": "[정답] 강도 순서에서 페이로드(P)는 레퍼런스(R)보다 약합니다. 둘이 같은 값을 다르게 적으면 레퍼런스 쪽이 이깁니다.",
-          "explanationEn": "Payloads are weaker than references in the direct comparison."
+          "explanationEn": "A reference outranks a payload in this direct same-prim comparison. Payload load control does not change its relative strength."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. P는 R보다 약합니다.\n\n왜 그런가요?\n페이로드는 '로드 제어가 가능한 레퍼런스'이지만 강도 순서에서는 별도 칸입니다. LIVRPS에서 페이로드(P)는 레퍼런스(R)보다 약합니다.\n\n기억 팁: LIVR-P-S: P는 R 뒤.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 · 복습 키워드: 주의: 페이로드는 만능이 아니다",
+      "explanationKo": "같은 프림에서 직접 비교하는 조건에서는 Payload가 Reference보다 약합니다.\n\n왜 그런가요?\n둘 다 다른 에셋 계층을 가져올 수 있지만 Payload에는 선택적 로드 제어가 있습니다. 로드 여부는 강도와 별개의 개념입니다. LIVERPS 순서에서 Reference는 Payload보다 앞에 있습니다.\n\n예: 두 아크가 같은 속성에 값을 제공하고 다른 강한 오피니언이 없다면 Reference 값이 우선합니다.\n\n복습: 레퍼런스와 페이로드.",
       "sourceIds": [
         "R10",
         "R09",
@@ -2835,10 +2835,10 @@
       "options": [
         {
           "id": "A",
-          "text": "Only its own layer",
-          "textKo": "자기 레이어만",
+          "text": "The layer or layers assigned to that team's authoring responsibility",
+          "textKo": "해당 팀의 작성 책임에 따라 배정된 레이어",
           "correct": true,
-          "explanationKo": "[정답] 비파괴 협업은 남의 원본 파일을 직접 고치지 않고 내 레이어에 내 오피니언만 작성하는 방식입니다. 최종 씬은 이 레이어들을 합성합니다.",
+          "explanationKo": "[정답] 합의된 소유권과 편집 대상에 따라 담당 레이어에 작성합니다. 한 팀이 여러 레이어를 담당하거나 승인된 공유 레이어를 편집할 수도 있습니다.",
           "explanationEn": "Separate owned layers preserve the source and support concurrent authoring."
         },
         {
@@ -2867,7 +2867,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 각 팀은 자기 레이어에만 씁니다.\n\n왜 그런가요?\n비파괴 협업이란 '남의 원본 파일을 직접 고치지 않고, 내 레이어에 내 오피니언만 작성하는 방식'입니다. 에셋 팀, 레이아웃 팀, 조명 팀이 각자 레이어를 소유하고, 최종 씬이 이를 서브레이어나 레퍼런스로 합성합니다.\n\n기억 팁: 내 파일에 내 오피니언만.\n\n다시 볼 곳: 레슨 「비파괴 협업」 · 복습 키워드: 비파괴 협업이란",
+      "explanationKo": "정답: A. 합의된 작성 책임에 따라 담당 레이어를 편집합니다.\n\n왜 그런가요?\n비파괴 협업은 원본을 보존하면서 필요한 의견을 별도 레이어에 기록하는 방식입니다. 팀별 레이어는 좋은 설계 패턴이지만 USD가 팀당 파일 하나를 강제하지는 않습니다. 소유권과 편집 대상을 합의하면 여러 레이어도 안전하게 관리할 수 있습니다.\n\n기억 팁: 담당 레이어와 올바른 편집 대상.\n\n다시 볼 곳: 레슨 「비파괴 협업」",
       "sourceIds": [
         "R14"
       ],
@@ -2882,7 +2882,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "In the described non-destructive workflow, each team authors its own layer according to the agreed ownership model. The final stage combines those contributions while shared source assets remain intact. Remember: author in your own layer."
+      "explanationEn": "Author in the layer or layers assigned by the agreed ownership policy. Separate authoring preserves source data; OpenUSD does not mandate exactly one layer per team."
     },
     {
       "id": "Q-D2-070",
@@ -2988,7 +2988,7 @@
           "text": "No; USD reports it as an error",
           "textKo": "아니다. USD가 오류로 보고한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 충돌 = 오류] 서로 다른 오피니언은 오류가 아닙니다. 강도 규칙으로 조용히 하나가 선택됩니다.",
+          "explanationKo": "[오답] 같은 스칼라 속성에 서로 다른 오피니언을 작성하는 것은 정상적인 합성 사례이며, 그 사실만으로 합성 오류가 발생하는 것은 아닙니다. 강도 규칙은 값 해소를 결정하지만 업무상의 의도 충돌은 사람이 해결해야 합니다.",
           "explanationEn": "Different opinions on one scalar property are normal and can resolve without a composition error."
         }
       ],
@@ -3152,8 +3152,8 @@
       "options": [
         {
           "id": "A",
-          "text": "No variant at all",
-          "textKo": "아무것도 적용되지 않는다",
+          "text": "No alternative from this color variant set",
+          "textKo": "해당 color 세트의 어떤 대안도 적용되지 않는다",
           "correct": true,
           "explanationKo": "[정답] 선택이 없으면 그 세트의 어떤 배리언트도 적용되지 않습니다. 첫 번째 배리언트를 자동으로 고르는 일도 없습니다.",
           "explanationEn": "Without a selection or fallback, none of the alternatives is composed."
@@ -3211,8 +3211,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "Before delivery, a vendor flattens a robot asset whose 'gripper' variant set has suction selected. Later the client wants the magnetic gripper. What is the situation?",
-      "stemKo": "협력사가 납품 전에 'gripper' 배리언트 세트에서 suction이 선택된 로봇 에셋을 평탄화했습니다. 나중에 고객이 magnetic 그리퍼를 원합니다. 상황은 어떻습니까?",
+      "stem": "Before delivery, a vendor flattens the whole composed stage using Stage.Flatten() with the suction gripper selected. Later the client wants to select the magnetic gripper using the delivered layer. What is the situation?",
+      "stemKo": "협력사가 suction 그리퍼가 선택된 전체 합성 스테이지를 Stage.Flatten()으로 평탄화하여 납품했습니다. 고객이 납품된 레이어에서 magnetic 그리퍼를 선택하려 합니다. 어떤 상황입니까?",
       "options": [
         {
           "id": "A",
@@ -3232,8 +3232,8 @@
         },
         {
           "id": "C",
-          "text": "Only suction remains; get the source",
-          "textKo": "suction만 구워졌다. 원본을 받아야 한다",
+          "text": "The snapshot retains the suction result; obtain the selectable source or another magnetic asset",
+          "textKo": "스냅샷에는 suction 결과가 남는다. 선택 가능한 원본 또는 magnetic 에셋을 확보한다",
           "correct": true,
           "explanationKo": "[정답] 평탄화하면 현재 선택된 배리언트 내용만 구워지고 나머지 대안은 사라집니다. 대안을 고르려면 평탄화하지 않은 에셋이 필요합니다.",
           "explanationEn": "Only the suction result remains in the flattened asset, so the source is needed to select magnetic."
@@ -3248,7 +3248,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 평탄화하면 선택된 배리언트만 남습니다.\n\n왜 그런가요?\nFlatten으로 단일 레이어를 만들면 현재 선택된 배리언트 내용만 구워지고(baked) 나머지 대안은 사라집니다. 대안을 계속 고를 수 있어야 하는 에셋은 평탄화해서 넘기면 안 됩니다.\n\n기억 팁: 대안이 필요한 에셋은 평탄화 금지.\n\n다시 볼 곳: 레슨 「배리언트 세트」 · 복습 키워드: 평탄화하면 선택된 것만 남는다",
+      "explanationKo": "정답: C. 전체 스테이지 평탄화는 현재 합성 결과를 기록하고 원래 배리언트 세트와 미선택 대안을 제거합니다. suction 결과는 남지만 납품 레이어에서 원래 세트의 magnetic을 선택할 수 없습니다. 선택 가능한 원본이나 magnetic 구성이 담긴 다른 에셋이 필요합니다. 레이어 스택 평탄화는 별도 연산입니다.",
       "sourceIds": [
         "R11",
         "R29"
@@ -3872,7 +3872,7 @@
           "textKo": "둘 다 릴리스 식별자",
           "correct": false,
           "explanationKo": "[오답 · 함정: 이름 = 버전] 릴리스 식별자는 v1.4.0처럼 어떤 버전인지를 나타냅니다. 두 이름 모두 버전 정보가 아닙니다.",
-          "explanationEn": "Neither value necessarily identifies a release version."
+          "explanationEn": "GripperTwoFinger identifies the asset, and /Cell/Robot_03/Gripper identifies placement in a scene. Neither necessarily records a release revision such as v1.4.0."
         },
         {
           "id": "C",
@@ -3934,8 +3934,8 @@
           "text": "Invalid / Valid / Invalid",
           "textKo": "무효 / 유효 / 무효",
           "correct": true,
-          "explanationKo": "[정답] 프림 이름은 영문자, 숫자, 밑줄만 쓰고 숫자로 시작하지 않아야 합니다. 공백과 하이픈이 있는 이름과 숫자로 시작하는 이름은 False입니다.",
-          "explanationEn": "Only Arm_Link_2 is valid among the three examples."
+          "explanationKo": "[정답] 이 세 ASCII 예시에서는 Arm_Link_2만 유효합니다. 공백·하이픈과 숫자로 시작하는 이름은 허용되지 않습니다. 최신 OpenUSD에서는 유효한 유니코드 식별자도 지원하므로 영문자만 가능하다고 일반화하지 않습니다.",
+          "explanationEn": "Of these three ASCII examples, Arm_Link_2 alone is valid. Spaces and hyphens are invalid and a digit cannot start an identifier; modern OpenUSD also supports valid Unicode identifiers."
         },
         {
           "id": "C",
@@ -3951,11 +3951,11 @@
           "textKo": "무효 / 무효 / 무효",
           "correct": false,
           "explanationKo": "[오답 · 함정: 밑줄 불가] 밑줄은 프림 이름에 쓸 수 있습니다. 'Arm_Link_2'는 유효한 이름입니다.",
-          "explanationEn": "Underscores are permitted, so Arm_Link_2 is valid."
+          "explanationEn": "An underscore is allowed in a prim identifier, and Arm_Link_2 starts with a letter. The other examples contain a space and hyphen or start with a digit."
         }
       ],
       "answer": "B",
-      "explanationKo": "왜 그런가요?\n프림 이름은 영문자, 숫자, 밑줄을 사용하고(공백·하이픈 불가) 숫자로 시작하지 않는 것이 규칙입니다. 그래서 CAD 이름 'Arm-Link 2'는 Arm_Link_2처럼 바꿔야 합니다.\n\n기억 팁: 영문·숫자·밑줄, 숫자로 시작 금지.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "explanationKo": "세 예시의 유효성은 Invalid / Valid / Invalid입니다.\n\nArm-Link 2에는 하이픈과 공백이 있고, Arm_Link_2는 문자로 시작하며 밑줄을 사용합니다. 2nd_Arm은 숫자로 시작합니다. 호환성을 위한 보수적 팀 규칙으로 영문자·숫자·밑줄을 쓰고 숫자로 시작하지 않는 방식을 사용할 수 있습니다. OpenUSD 24.03부터 유효한 유니코드 식별자도 지원하므로 이것을 모든 버전의 영문자 제한으로 오해하지 마세요.\n\n복습: 명명 규칙과 에셋 인터페이스.",
       "sourceIds": [
         "R15"
       ],
@@ -3972,7 +3972,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "The validity sequence is Invalid, Valid, Invalid. In these ASCII examples, USD prim identifiers cannot contain spaces or hyphens and cannot begin with a digit. Arm_Link_2 uses a valid leading letter and permitted underscores and digits. Remember: use valid identifiers rather than raw CAD labels."
+      "explanationEn": "Of the three ASCII examples, only Arm_Link_2 is valid: Arm-Link 2 has a hyphen and space, and 2nd_Arm starts with a digit. A conservative team naming convention can use letters, digits and underscores without starting with a digit. Modern OpenUSD also permits valid Unicode identifiers."
     },
     {
       "id": "Q-D3-057",
@@ -4118,7 +4118,7 @@
           "text": "No; a version manifest is needed",
           "textKo": "없다. 버전 매니페스트가 필요하다",
           "correct": true,
-          "explanationKo": "[정답] 레이어 스택 구조만으로는 각 파일의 버전을 알 수 없습니다. 모든 에셋과 의존성(텍스처 포함)의 정확한 버전 목록이 있어야 재현할 수 있습니다.",
+          "explanationKo": "[정답] 레이어 구조만으로는 파일 내용의 버전을 보장하지 못합니다. 정확한 의존성 버전과 필요한 환경을 기록하고 재개방하여 검증합니다.",
           "explanationEn": "An exact version manifest is needed to recover the same contributing asset contents."
         },
         {
@@ -4147,7 +4147,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 구조만으로는 재현할 수 없고 버전 매니페스트가 필요합니다.\n\n왜 그런가요?\n레이어 스택 구조만 저장해도 각 파일이 어떤 버전이었는지 모르면 재현이 불가능합니다. 리뷰나 납품 시점에는 이 결과물을 만든 모든 에셋과 의존성(텍스처 포함)의 정확한 버전 목록(매니페스트)을 기록해야 합니다.\n\n기억 팁: 재현 = 구조 + 버전 목록.\n\n다시 볼 곳: 레슨 「버전 관리와 재현성」 · 복습 키워드: 구조만으로는 재현할 수 없다",
+      "explanationKo": "정답: A. 구조만으로는 동일한 입력을 보장할 수 없으며 버전 매니페스트가 필요합니다.\n\n왜 그런가요?\n같은 파일 경로라도 내용은 달라질 수 있습니다. 정확한 레이어와 텍스처 등의 버전 또는 해시를 고정하고, 필요하면 리졸버 설정과 도구·플러그인 환경도 기록하세요. 실제 수신 환경에서 다시 열어 재현성을 확인해야 합니다.\n\n기억 팁: 재현성 = 구조 + 고정된 입력 + 필요한 환경 + 검증.\n\n다시 볼 곳: 레슨 「버전 관리와 재현성」 · 복습 키워드: 구조만으로는 재현할 수 없다",
       "sourceIds": [
         "R15",
         "R14"
@@ -4381,10 +4381,10 @@
         },
         {
           "id": "B",
-          "text": "Consumers must install and support it",
-          "textKo": "소비자마다 설치하고 해석을 구현해야 한다",
+          "text": "Consumers need the registered definition and support for the intended meaning",
+          "textKo": "소비 도구에 등록된 스키마 정의와 의미 해석 지원이 필요하다",
           "correct": true,
-          "explanationKo": "[정답] 스키마를 만들었다고 다른 앱이 자동으로 의미를 이해하지는 않습니다. 각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현해야 합니다.",
+          "explanationKo": "[정답] 코드리스 스키마도 등록할 리소스가 필요하며, 등록 자체가 업무 동작을 구현하지는 않습니다. 이미 작성된 어트리뷰트를 읽는 것과 등록된 스키마 정의 및 의미를 사용하는 것을 구분합니다.",
           "explanationEn": "The consumer needs the schema definition available and relevant semantic or behavior support."
         },
         {
@@ -4405,7 +4405,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 각 소비자가 플러그인을 설치하고 해석을 구현해야 합니다.\n\n왜 그런가요?\n스키마를 만들면 배포·버전 관리·문서화 등 유지보수 책임이 생깁니다. 또 스키마를 만들었다고 다른 애플리케이션이 자동으로 그 의미를 이해하지는 않으며, 각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현해야 합니다.\n\n기억 팁: 스키마 배포 ≠ 자동 지원.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 · 복습 키워드: 스키마에는 책임이 따른다",
+      "explanationKo": "정답: B. 등록된 정의와 의미 해석 지원이 필요합니다.\n\n왜 그런가요?\n코드리스 스키마는 컴파일된 C++ 스키마 클래스 없이 정의할 수 있지만, 소비 환경이 정의 리소스를 찾아 등록해야 스키마의 폴백 등 등록된 계약을 사용할 수 있습니다. 업무 의미나 동작은 별도 지원이 필요합니다. 배포·버전 관리·문서화도 필요합니다.\n\n기억 팁: 코드리스 ≠ 자동 지원.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」",
       "sourceIds": [
         "R20",
         "R05"
@@ -4856,7 +4856,7 @@
           "textKo": "볼트마다 customData",
           "correct": false,
           "explanationKo": "[오답 · 함정: 기록 = 최적화] customData는 자유 기록입니다. 대량 복제의 메모리 문제와 관계가 없습니다.",
-          "explanationEn": "customData annotations do not implement repeated-geometry sharing."
+          "explanationEn": "customData can record metadata about each bolt, but it does not by itself share repeated geometry. PointInstancer represents large numbers of simple copies using prototypes and instance data."
         }
       ],
       "answer": "A",
@@ -5247,7 +5247,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 변경 추적·그릴 대상 관리는 렌더 인덱스입니다.\n\n왜 그런가요?\nHydra는 세 부분으로 이뤄집니다. 씬 델리게이트는 장면 정보를 넘기고(USD는 UsdImaging), 렌더 인덱스는 변경을 추적하고 그릴 대상을 관리하며, 렌더 델리게이트는 실제 이미지를 만드는 렌더러 연결부입니다.\n\n기억 팁: 인쇄 대기열 = 렌더 인덱스.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'",
+      "explanationKo": "정답: B. 전통적인 Hydra 구조에서 렌더 인덱스가 변경 추적과 렌더링 대상 관리를 담당합니다.\n\n왜 그런가요?\n기존 씬 델리게이트 구조에서는 장면 데이터 제공, 변경 및 대상 관리, 렌더링 구현의 역할을 구분합니다. 최신 Hydra에서는 씬 인덱스 기반 데이터 전달도 사용합니다. 인쇄 대기열 비유는 기존 렌더 인덱스의 관리 역할을 기억하는 데만 사용합니다.\n\n기억 팁: 기존 구조의 관리·변경 추적 = 렌더 인덱스.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'",
       "sourceIds": [
         "R18"
       ],
@@ -5273,44 +5273,44 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "When usdview displays a USD stage through Hydra, which component acts as the scene delegate for that stage?",
-      "stemKo": "usdview가 Hydra를 통해 USD 스테이지를 표시할 때, 그 스테이지의 씬 델리게이트 역할을 하는 구성 요소는 무엇입니까?",
+      "stem": "In the traditional Hydra scene-delegate architecture, which OpenUSD component supplies the USD stage data to Hydra?",
+      "stemKo": "전통적인 Hydra 씬 델리게이트 아키텍처에서 USD 스테이지 데이터를 Hydra에 제공하는 OpenUSD 구성 요소는 무엇입니까?",
       "options": [
         {
           "id": "A",
           "text": "HdEmbree",
-          "textKo": "HdEmbree(예제 렌더러)",
+          "textKo": "HdEmbree",
           "correct": false,
           "explanationKo": "[오답 · 함정: 예제 렌더러] HdEmbree는 OpenUSD에 들어 있는 렌더 델리게이트 구현 예제입니다. 씬 델리게이트 역할이 아닙니다.",
-          "explanationEn": "HdEmbree is a rendering implementation rather than the USD scene delegate."
+          "explanationEn": "HdEmbree is a renderer-side implementation. It consumes scene data through Hydra rather than serving as the traditional USD scene delegate."
         },
         {
           "id": "B",
           "text": "Storm (HdStorm)",
-          "textKo": "Storm(HdStorm 렌더러)",
+          "textKo": "Storm (HdStorm)",
           "correct": false,
           "explanationKo": "[오답 · 함정: 델리게이트 혼동] Storm은 이미지를 그리는 렌더 델리게이트입니다. 장면 정보를 넘기는 씬 델리게이트가 아닙니다.",
-          "explanationEn": "Storm is a renderer, not the component exposing stage data to Hydra."
+          "explanationEn": "Storm is a rendering backend. The traditional USD scene integration supplies data that the renderer consumes; these are different responsibilities."
         },
         {
           "id": "C",
           "text": "UsdImaging",
-          "textKo": "UsdImaging(이미징 계층)",
+          "textKo": "UsdImaging",
           "correct": true,
           "explanationKo": "[정답] USD 스테이지의 장면 정보를 Hydra가 이해하는 형태로 넘기는 씬 델리게이트 역할은 UsdImaging이 합니다.",
-          "explanationEn": "UsdImaging supplies USD-to-Hydra scene integration in the architecture described."
+          "explanationEn": "UsdImaging provides USD-to-Hydra integration in the traditional scene-delegate model. Newer Hydra scene-index architectures use a different data-flow organization."
         },
         {
           "id": "D",
           "text": "UsdShade",
-          "textKo": "UsdShade(재질 스키마)",
+          "textKo": "UsdShade",
           "correct": false,
           "explanationKo": "[오답 · 함정: 스키마 = 델리게이트] UsdShade는 재질과 셰이더를 다루는 스키마 도메인입니다. Hydra 연결 구성 요소가 아닙니다.",
-          "explanationEn": "UsdShade is a schema domain for materials and shaders, not the USD scene delegate."
+          "explanationEn": "UsdShade describes materials, shaders, and their connections; it is not the integration component that supplies the composed USD scene to Hydra."
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. USD 스테이지의 씬 델리게이트는 UsdImaging입니다.\n\n왜 그런가요?\n데이터는 USD 스테이지 → 씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트(Storm 등) → 이미지 방향으로 흐릅니다. 화살표는 한 방향이며 렌더 델리게이트는 스테이지에 다시 쓰지 않습니다.\n\n기억 팁: USD → UsdImaging → 인덱스 → 렌더러.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'",
+      "explanationKo": "정답: C. 전통적인 Hydra 아키텍처에서 UsdImaging은 USD 스테이지 데이터를 Hydra에 연결합니다.\n\n왜 그런가요?\n데이터는 USD 스테이지 → 씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트(Storm 등) → 이미지 방향으로 흐릅니다. 화살표는 한 방향이며 렌더 델리게이트는 스테이지에 다시 쓰지 않습니다.\n\n기억 팁: USD → UsdImaging → 인덱스 → 렌더러.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'\n\n참고: 최신 Hydra 아키텍처에서는 씬 인덱스(Scene Index) 기반 데이터 전달도 사용합니다.",
       "sourceIds": [
         "R18"
       ],
@@ -5344,7 +5344,7 @@
           "text": "Viewing the same scene with that renderer",
           "textKo": "같은 장면을 그 렌더러로 보기",
           "correct": true,
-          "explanationKo": "[정답] Hydra를 지원하는 앱에서는 델리게이트만 바꿔 같은 장면을 다른 렌더러로 볼 수 있습니다. 앱마다 연결 코드를 새로 만들 필요가 줄어듭니다.",
+          "explanationKo": "[정답] 호환되는 렌더 델리게이트가 설치되어 지원되는 경우 같은 장면을 다른 렌더러로 볼 수 있습니다. 결과가 동일하다는 보장은 없습니다.",
           "explanationEn": "The delegate connects the renderer to Hydra so a compatible application can render the scene with it."
         },
         {
@@ -5373,7 +5373,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 델리게이트만 바꿔 같은 장면을 그 렌더러로 볼 수 있습니다.\n\n왜 그런가요?\n여러 상용·오픈소스 렌더러가 자체 Hydra 렌더 델리게이트를 제공하므로, Hydra를 지원하는 앱에서는 델리게이트만 바꿔 같은 장면을 다른 렌더러로 볼 수 있습니다. OpenUSD에는 Storm(HdStorm)과 예제인 HdEmbree, HdTiny가 들어 있습니다.\n\n기억 팁: 렌더러 교체 = 델리게이트 교체, 데이터는 그대로.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계 'OpenUSD에 들어 있는 렌더 델리게이트'",
+      "explanationKo": "정답: A. 해당 렌더 델리게이트를 사용할 수 있는 호환 앱에서 같은 장면을 그 렌더러로 볼 수 있습니다.\n\n왜 그런가요?\nHydra는 공통 인터페이스를 통해 렌더러 선택을 지원합니다. 다만 플러그인이 실제 설치되어 있고 앱·버전과 호환되어야 합니다. 동일 장면을 사용하더라도 렌더러마다 지원 기능이나 결과 이미지가 다를 수 있습니다.\n\n기억 팁: 공통 인터페이스는 연결을 돕지만 무조건 호환되거나 같은 그림이 되는 것은 아닙니다.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계 'OpenUSD에 들어 있는 렌더 델리게이트'",
       "sourceIds": [
         "R18"
       ],
@@ -5665,7 +5665,7 @@
           "textKo": "평탄화하면 파일이 .usdz로 바뀐다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 평탄화 = 패키징] 평탄화는 포맷을 바꾸지 않습니다. 레이어와 아크를 한 레이어로 굽는 작업입니다.",
-          "explanationEn": "Flattening and USDZ packaging are separate operations."
+          "explanationEn": "Flattening resolves scene composition into a layer; USDZ is a packaging format. Flattening alone does not create a USDZ package or preserve editable layer structure."
         },
         {
           "id": "B",

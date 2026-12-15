@@ -68,3 +68,190 @@ assert.equal(ctx.cleanBankDraft({...draft,ids:[...draft.ids,'QM-11-001'] }),null
 console.log('PASS: 850 questions, 10 forms, legacy M1/M2 revisions, saved M10 draft, invalid pack rejection');
 
 {const menu=html.split('async function bankMenu()')[1].split('function weightedMock')[0];const steps=['STEP 01 · 영역별 개념 연습','STEP 02 · 반복 학습 모의고사','STEP 03 · 실전 평가 모의고사','STEP 04 · 결과 분석 및 오답 복습'];let previous=-1;for(const step of steps){const pos=menu.indexOf(step);assert.ok(pos>previous);previous=pos;}assert.ok(menu.includes('onclick="report()"'));assert.ok(menu.includes('onclick="wrong()"'));}
+
+/* v4: validate live (canonical) bilingual fields without claiming semantic equivalence. */
+const liveQuestions=[...merged.practice,...merged.exam];
+const lessonById=new Map(lessons.map(l=>[l.id,l]));
+const textPresent=v=>typeof v==='string'&&v.trim().length>0;
+for(const q of liveQuestions){
+ for(const k of ['stem','stemKo','explanationEn','explanationKo'])assert(textPresent(q[k]),q.id+' missing '+k);
+ for(const o of q.options)for(const k of ['text','textKo','explanationEn','explanationKo'])assert(textPresent(o[k]),q.id+'/'+o.id+' missing '+k);
+ for(const k of ['text','textKo'])assert.equal(new Set(q.options.map(o=>o[k].trim())).size,4,q.id+' duplicate '+k);
+ for(const id of q.lessonIds)assert(lessonById.get(id)?.objectiveIds.includes(q.objectiveId),q.id+' objective/lesson mismatch');
+ const letter=q.explanationKo.match(/^정답\s*[:：]\s*([A-D])\b/);
+ if(letter)assert.equal(letter[1],q.answer,q.id+' canonical answer mismatch');
+}
+const liveById=new Map(liveQuestions.map(q=>[q.id,q]));
+for(const id of ['Q-D1-067','Q-D4-051','QM-09-046']){
+ const q=liveById.get(id);
+ for(const o of q.options)assert.equal(o.textKo,o.text,id+' schema/renderer identifiers must match both languages');
+}
+assert(!liveById.get('Q-D1-002').explanationKo.includes('오답 A는'));
+assert(!liveById.get('Q-D4-010').explanationKo.includes('선택지 A의 함정'));
+const bilingualArchive=read('content/associate-v2/questions.previous-bilingual-v4-20261215.json').questions;
+assert.equal(bilingualArchive.length,48);
+const revisionStart=html.indexOf('function questionRevision('),revisionEnd=html.indexOf('function cleanBankDraft(',revisionStart);
+vm.runInContext(html.slice(revisionStart,revisionEnd),ctx);
+for(const old of bilingualArchive){
+ const current=liveById.get(old.id);
+ assert(current);assert.equal(current.answer,old.answer);
+ assert.deepEqual(current.options.map(o=>[o.id,o.correct]),old.options.map(o=>[o.id,o.correct]));
+ assert.notEqual(ctx.questionRevision(current),ctx.questionRevision(old));
+}
+assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',48)"));
+console.log('PASS: 850 canonical bilingual question and explanation fields, 3400 options, objective links, answer IDs, targeted language parity and archived prior revisions');
+
+/* v4.0 stage 2: guard targeted Korean technical qualifications. */
+for(const [id,parts] of Object.entries({
+ 'Q-D1-005':['Stage.Save()','선택적'],
+ 'Q-D1-040':['framesPerSecond','폴백'],
+ 'QM-06-012':['framesPerSecond','폴백'],
+ 'QM-08-012':['framesPerSecond','폴백'],
+ 'Q-D2-024':['합성 진단','다른 아크'],
+ 'Q-D2-051':['GetResolveInfo(time)','항상'],
+ 'Q-D3-041':['리졸버','수신 환경'],
+ 'Q-D3-059':['환경','검증'],
+ 'Q-D4-009':['빌드','사용자 선택'],
+ 'Q-D4-012':['Hydra 1.x','씬 인덱스'],
+ 'Q-D4-050':['전통적인','씬 인덱스'],
+ 'Q-D4-052':['호환','플러그인']
+})){
+ const q=liveById.get(id);assert(q,id);
+ for(const part of parts)assert(q.explanationKo.includes(part),id+' missing '+part);
+}
+const focused=JSON.parse(html.match(/const focusedHintsByQuestion=(\{[^\n]+\});/)[1]);
+for(const q of merged.practice)assert.equal(focused[q.id]?.[0],q.stem,q.id+' stale focused hint stem');
+console.log('PASS: v4.0 stage 2 technical qualification regression and all 300 focused hint stems');
+
+/* Stage 5: explanation coverage and readability triage (not a semantic certification). */
+const explanationWordCount=s=>s.trim().split(/\s+/u).length;
+const shortByDomain={D1:0,D2:0,D3:0,D4:0};
+for(const q of liveQuestions){
+  assert(q.lessonIds.length>0,q.id+' missing lesson');
+  for(const key of ['explanationKo','explanationEn']){
+    assert.equal(new Set(q.options.map(o=>o[key].normalize('NFKC').trim())).size,4,q.id+' duplicated option rationale '+key);
+  }
+  for(const o of q.options)if(explanationWordCount(o.explanationEn)<=7)shortByDomain[q.domainId]++;
+}
+const shortBaseline={D1:73,D2:53,D3:39,D4:36};
+for(const [domain,count] of Object.entries(shortByDomain))assert(count<=shortBaseline[domain],domain+' terse English rationale count regressed');
+for(const [id,terms] of Object.entries({
+ 'Q-D1-012':['서브트리','외부 타깃'],
+ 'Q-D1-041':['폴백','None'],
+ 'Q-D1-075':['실수 벡터','Held'],
+ 'Q-D2-058':['LIVERPS','같은 프림'],
+ 'Q-D2-065':['선택적 로드','LIVERPS'],
+ 'Q-D3-020':['배포 정책','불변 버전'],
+ 'Q-D3-023':['매니페스트','해시']
+})){
+  const q=liveById.get(id);
+  for(const term of terms)assert(q.explanationKo.includes(term),id+' missing reasoning qualification '+term);
+}
+assert(liveById.get('Q-D4-051').options.find(o=>o.correct).explanationEn.includes('scene-index'));
+console.log('PASS: stage 5 rationale coverage and targeted qualifications; short English rationale triage',shortByDomain);
+
+/* Stage 6: all active question links; targeted API-name coverage screen. */
+assert.equal(lessons.length,30);
+const apiTokens=s=>[...new Set(s.match(/\b(?:[A-Za-z_]\w*\.)?(?:Get[A-Z]\w*|Set[A-Z]\w*|Compute[A-Z]\w*|FlattenLayerStack|Flatten|TraverseAll|Traverse|Create[A-Z]\w*|OpenMasked|LoadNone|LoadAll|DefinePrim|OverridePrim|RemovePrim|AddReference|AddPayload|AddInherit|AddSpecialize|Is[A-Z]\w*)\b/g)||[])].map(t=>t.split('.').pop());
+let apiQuestionCount=0;
+for(const q of liveQuestions){
+ const linked=q.lessonIds.map(id=>lessonById.get(id));
+ assert(linked.length&&linked.every(l=>l&&l.objectiveIds.includes(q.objectiveId)),q.id+' lesson link');
+ const tokens=apiTokens([q.stem,q.code?.code,q.options.find(o=>o.correct)?.text].filter(Boolean).join(' '));
+ if(tokens.length)apiQuestionCount++;
+ const body=linked.map(l=>[l.summaryEn,l.explanationKo,...l.keyPointsEn,...l.codeExamples.map(c=>c.code)].join(' ')).join(' ');
+ for(const token of tokens)assert(body.includes(token),q.id+' API token missing in linked lesson: '+token);
+}
+assert(apiQuestionCount>=18,'API coverage screen unexpectedly shrank');
+for(const l of lessons)assert(l.questionIds.every(id=>liveById.get(id)?.lessonIds.includes(l.id)),l.id+' stale curated question reference');
+for(const q of merged.practice)for(const o of q.options)assert(explanationWordCount(o.explanationEn)>7,q.id+'/'+o.id+' concise practice rationale regression');
+assert(liveById.get('Q-D3-056').explanationKo.includes('유니코드'));
+console.log('PASS: 850 question/objective/lesson links, 30 curated reverse links, targeted API lexical coverage and practice rationale triage');
+
+/* Stage 7: explanation triage and explicit question assumptions. */
+for(const q of liveQuestions)for(const o of q.options)assert(explanationWordCount(o.explanationEn)>7,q.id+'/'+o.id+' concise rationale regression');
+assert(liveById.get('Q-D1-041').stem.includes('no schema fallback'));
+assert(liveById.get('Q-D1-075').stem.includes('double3'));
+assert(liveById.get('QM-01-014').stem.includes('default traversal'));
+assert(liveById.get('QM-01-014').explanationEn.includes('inactive prim remains'));
+console.log('PASS: stage 7 targeted rationale and assumption guards');
+
+/* v4.0 stage 9: question revision and exact mock parity. */
+const stage9Ids=['QM-02-010','QM-02-014','QM-03-015','QM-05-015','QM-05-046','QM-06-046','QM-06-029','QM-06-024','QM-02-038','QM-03-024','QM-06-022','QM-07-025','QM-08-045'];
+for(const id of stage9Ids){
+ const q=liveById.get(id),old=bilingualArchive.find(a=>a.id===id);
+ assert(q&&old,id+' missing revision');
+ assert.notEqual(ctx.questionRevision(q),ctx.questionRevision(old),id+' stale revision');
+ assert.equal(q.answer,old.answer);
+ assert.deepEqual(q.options.map(o=>[o.id,o.correct]),old.options.map(o=>[o.id,o.correct]));
+}
+assert(liveById.get('QM-06-024').options.find(o=>o.id==='D').textKo.includes('Robot_04'));
+assert(liveById.get('QM-03-015').stem.includes('no scale transform'));
+assert(liveById.get('QM-06-022').stem.includes('No population mask'));
+assert(liveById.get('QM-06-029').options.find(o=>o.correct).text.includes('this property'));
+assert(liveById.get('QM-05-015').options.find(o=>o.correct).text.includes('that visibility opinion'));
+for(let i=1;i<=10;i++){
+ const shard=read('content/associate-v2/mock-rounds/20261214-v1/M'+i+'.json').questions;
+ assert.equal(shard.length,55);
+ for(const q of shard)assert.deepEqual(q,liveById.get(q.id),q.id+' mock shard drift');
+}
+console.log('PASS: stage 9 archived revisions and exact 550-question mock parity');
+
+for (const id of ['Q-D2-025','Q-D3-030','Q-D3-063','QM-09-038']) assert(bilingualArchive.some(q=>q.id===id),id+' prior revision missing');
+console.log('PASS: stage 10 targeted revision archive');
+
+for (const id of ['Q-D2-057','QM-05-002','QM-08-003']) assert(bilingualArchive.some(q=>q.id===id),id+' prior revision missing');
+assert(liveById.get('Q-D1-004').explanationKo.includes('실제 기여'));
+console.log('PASS: stage 11 provenance and strength qualifications');
+
+/* Stage 11: exercise actual revision-aware recovery with a mixed 55-item timed draft. */
+{
+ const src=html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'));
+ const recovery=new Function(src+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
+ for(const form of ['M5','M8']){
+  const current=merged.forms[form].map(id=>liveById.get(id));
+  const qs=current.map(q=>bilingualArchive.find(old=>old.id===q.id)||q);
+  assert(qs.some((q,i)=>recovery.questionRevision(q)!==recovery.questionRevision(current[i])));
+  const started=Date.now()-120000;
+  const session={id:'stage11-'+form,qs,orders:qs.map(q=>[q.options[2],q.options[0],q.options[3],q.options[1]]),answers:{0:qs[0].answer,12:qs[12].options[1].id},flags:[2,19,54],pos:19,timed:true,started,end:started+3600000,source:'bank',form};
+  const saved=recovery.serializeBank(session);
+  assert(saved);
+  assert.equal(recovery.restoreBankDraft(saved,liveQuestions),null);
+  const recovered=recovery.restoreBankDraft(saved,recovery.priorRevisionPool(saved,liveQuestions,bilingualArchive));
+  assert(recovered,form+' recovery failed');
+  assert.deepEqual(recovery.serializeBank(recovered),saved,form+' draft state changed');
+  assert.equal(recovery.restoreBankDraft(saved,recovery.priorRevisionPool(saved,liveQuestions,[])),null);
+ }
+ console.log('PASS: M5/M8 55-question mixed revisions, shuffled choices, answers, flags, position and timer preserved; missing archive fails closed');
+}
+
+for(const id of ['Q-D1-073','Q-D2-069','QM-01-016','QM-08-011','QM-09-034']) assert(bilingualArchive.some(q=>q.id===id),id+' prior revision missing');
+
+/* Stage 14: preserve bilingual conditions in the active question pack. */
+for(const [id,answer,ko,en] of [
+ ['Q-D4-036','D',['기존 프로토타입','새 프로토타입'],['authored damage variant','reuse an existing prototype']],
+ ['QM-01-026','A',['독립적으로 복제','공유 레퍼런스'],['independently duplicated','Shared references']],
+ ['QM-04-031','A',['형제 서브레이어','더 강한 기여'],['sibling layers','ownership']],
+ ['QM-06-051','B',['원래 합성 아크','새 내부 레퍼런스'],['original authored asset reference','preserve scenegraph instancing']]
+]){
+ const q=liveById.get(id);
+ assert(q,id+' missing stage 14 question');
+ assert.equal(q.answer,answer);
+ for(const term of ko)assert(q.explanationKo.includes(term),id+' missing KO qualification '+term);
+ for(const term of en)assert(q.explanationEn.includes(term),id+' missing EN qualification '+term);
+}
+console.log('PASS: stage 14 targeted bilingual explanation conditions');
+
+/* Stage 16: preserve prior question identities and precise conditions. */
+for(const id of ["Q-D1-008","Q-D1-038","Q-D2-008","Q-D2-024","Q-D2-052","Q-D4-012","Q-D4-020","Q-D4-033"]){const q=liveById.get(id);assert(q,id+' missing stage 16 question');assert(bilingualArchive.some(v=>v.id===id),id+' missing exact previous revision');}
+for(const [id,key,fragment] of [["Q-D1-038","D","successfully"],["Q-D4-012","C","Hydra 1.x"],["Q-D4-033","D","identical instancing keys"]]){const q=liveById.get(id);assert.equal(q.answer,key);assert(q.stem.includes(fragment),id+' missing condition');}
+
+/* Stage 18: clarified conditions and prior revision protection. */
+assert(liveById.get('QM-04-031').stem.includes('participating sibling'));
+assert(liveById.get('QM-06-051').stem.includes('original authored external reference'));
+for(const id of ['QM-04-031','QM-06-051'])assert(bilingualArchive.some(q=>q.id===id));
+
+/* Stage 18: archived prior identities and variant selection exceptions. */
+for(const id of ["Q-D1-054","Q-D2-030","Q-D2-044","Q-D2-074","Q-D2-075","QM-06-026","QM-09-028"])assert(bilingualArchive.some(q=>q.id===id),id+' previous version missing');
+assert(liveById.get('QM-06-026').options.find(o=>o.correct).text.includes('At most one'));
+assert(liveById.get('QM-09-028').stem.includes('Stage.Flatten()'));

@@ -199,6 +199,36 @@ assert(html.includes('focusedAnswerReview(q,m,i,lang)'));
 assert(html.includes('선택지별 상세 해설'));
 console.log('PASS: 300 bilingual focused hints and progressive help, revision guard and exam restriction');
 
+const itemConcepts=JSON.parse(html.match(/const questionConceptByItem=(\{[^\n]+\});/)[1]);
+assert.equal(Object.keys(itemConcepts).length,300);
+for(const field of [1,2,3,4])assert.equal(new Set(Object.values(itemConcepts).map(v=>v[field])).size,300);
+for(const q of d1Practice){
+  const [stem,conceptKo,conceptEn,reasonKo,reasonEn]=itemConcepts[q.id];
+  assert.equal(stem,q.stem,q.id);
+  const right=q.options.find(o=>o.correct===true&&o.id===q.answer);
+  const wrong=q.options.find(o=>o.correct===false&&o.id!==q.answer&&o.text);
+  const clean=v=>String(v||'').replace(/^\s*\[(?:정답|오답)(?:\s*[^\]]*)?\]\s*/u,'');
+  for(const mode of ['ko','en','both']){
+    const pre=help(q,false,false,mode),post=help(q,false,true,mode);
+    if(mode!=='en'){assert(pre.includes(conceptKo)&&pre.includes(reasonKo),q.id+' KO concept');assert(post.includes(clean(right.explanationKo))&&post.includes(clean(wrong.explanationKo)),q.id+' KO rationale');}
+    if(mode!=='ko'){assert(pre.includes(conceptEn)&&pre.includes(reasonEn),q.id+' EN concept');assert(post.includes(right.explanationEn)&&post.includes(wrong.explanationEn),q.id+' EN rationale');}
+    assert(!pre.includes('Reasoning for this question')&&!pre.includes('이 문항의 판단 근거'),q.id+' premature rationale');
+    assert.equal(help(q,true,false,mode),'',q.id+' timed help');
+    assert.equal(help(q,true,true,mode),'',q.id+' timed help after answer');
+    const stale=help({...q,stem:q.stem+' revised'},false,false,mode);
+    assert(stale.includes(mode==='en'?'Lesson-level concept check':'레슨 공통 판단 기준'),q.id+' stale concept');
+    assert(!stale.includes(mode==='en'?conceptEn:conceptKo),q.id+' stale concept exposure');
+  }
+}
+for(const id of ['Q-D2-039','Q-D2-058','Q-D4-051','Q-D1-067']){
+  const q=live.get(id);
+  assert(q&&itemConcepts[id][0]===q.stem,id);
+}
+assert(!focusedHints['Q-D2-058'].slice(1).some(t=>/0\.5|1\.5/.test(t)));
+assert(!itemConcepts['Q-D2-058'].slice(1).some(t=>/0\.5|1\.5/.test(t)));
+console.log('PASS: 300 item-specific bilingual concepts and 900 language-mode checks, feedback gates and stale-item guards');
+
+
 for(const q of live.values())assert(!/^\s*(?:정답\s*[:：]\s*|정답은\s*)[A-D](?=\s|[.．):：]|$)/u.test(explain(q)),q.id+' stale answer letter');
 assert(help({lessonIds:['L-D1-01'],answer:'B',explanationKo:'정답: B. 예시'},false,true).includes('정답: 예시'));assert.equal(archived.length,125);assert.equal([...live.values()].filter(q=>q.code?.language==='python').length,0);
 assert(archived.every(q=>live.get(q.id)?.answer===q.answer));

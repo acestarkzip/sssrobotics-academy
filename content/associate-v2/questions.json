@@ -34,7 +34,7 @@
           "text": "The composed result of a root layer and the layers it brings in",
           "textKo": "루트 레이어와 그 레이어가 연결한 레이어들을 합친 결과",
           "correct": true,
-          "explanationKo": "[정답] 스테이지는 처음 연 파일(루트 레이어)과 그 파일이 연결한 레이어들의 오피니언을 합친 최종 장면입니다. 뷰어나 시뮬레이터에 보이는 것이 바로 스테이지입니다.",
+          "explanationKo": "[정답] 루트 레이어와 기여하는 레이어의 오피니언을 합성한 장면에 접근하는 객체입니다. 세션 레이어와 로드 상태도 결과에 영향을 줄 수 있습니다.",
           "explanationEn": "The stage exposes the composed result of the root and other contributing layers."
         },
         {
@@ -50,12 +50,12 @@
           "text": "The top-level prim, such as /World, that groups all other prims",
           "textKo": "/World처럼 다른 모든 프림을 묶는 최상위 프림",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 최상위 프림을 스테이지로 착각] /World 같은 최상위 프림도 스테이지 안에 있는 물체 하나일 뿐입니다. 스테이지는 프림이 아니라 모든 프림을 담고 있는 합성 결과입니다.",
+          "explanationKo": "[오답] /World는 스테이지 안의 주소를 가진 프림입니다. 프림은 물체뿐 아니라 그룹, 재질 등의 노드도 표현할 수 있으며 스테이지 자체와는 다릅니다.",
           "explanationEn": "/World is an example of a prim path within a stage, not the entire stage."
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 스테이지는 레이어들을 합쳐 만든 최종 장면입니다.\n\n왜 그런가요?\n레이어는 내용을 적어 둔 '재료'이고, 컴포지션(합성) 규칙으로 레이어들을 합친 '완성된 장면'이 스테이지입니다. 투명 필름(레이어)을 겹쳐 위에서 본 그림이 스테이지라고 생각하면 됩니다.\n\n기억 팁: 파일(레이어)은 재료, 스테이지는 결과.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 1–2단계",
+      "explanationKo": "정답: B. 스테이지는 루트 레이어에서 시작하여 합성 규칙과 로드 상태에 따라 여러 오피니언을 해소한 장면에 접근하게 하는 객체입니다.\n\n왜 그런가요?\n레이어는 작성 정보의 저장 단위이고, 스테이지는 합성된 장면을 읽는 인터페이스입니다. 세션 레이어가 있는 경우에도 합성에 기여하며, 아직 로드되지 않은 페이로드의 상세 내용은 포함되지 않을 수 있습니다.\n\n기억 팁: 레이어는 작성 재료, 스테이지는 합성 결과에 접근하는 객체입니다.",
       "sourceIds": [
         "R01",
         "R21",
@@ -108,7 +108,7 @@
           "text": "A typed value, such as a size or mass, stored on a prim",
           "textKo": "크기나 질량처럼 프림에 저장된, 타입이 있는 값",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 어트리뷰트와 혼동] 타입이 있는 값은 어트리뷰트(Attribute)입니다. 레이어 안에 어트리뷰트 값이 적혀 있을 수는 있지만, 레이어 자체가 값은 아닙니다.",
+          "explanationKo": "[오답] 질량 같은 타입 있는 값은 어트리뷰트에 저장되는 값입니다. 어트리뷰트 자체는 값을 담는 프로퍼티이며 레이어는 그 작성 정보를 저장하는 단위입니다.",
           "explanationEn": "A typed value is an attribute value; it may be authored in a layer."
         },
         {
@@ -121,7 +121,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 레이어는 오피니언을 적어 둔 문서입니다.\n\n왜 그런가요?\n레이어 = 재료(문서), 스테이지 = 레이어를 합친 결과. 이 구분이 OpenUSD 전체의 출발점입니다. 오답 A는 스테이지, B는 배리언트, C는 어트리뷰트를 설명한 문장입니다.\n\n기억 팁: 네 단어를 짝지어 기억하세요. 레이어-문서, 스테이지-결과, 프림-물체, 프로퍼티-데이터.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 1단계",
+      "explanationKo": "정답: D. 레이어는 오피니언을 저장하는 문서입니다.\n\n왜 그런가요?\n레이어는 보통 USD 파일로 저장되지만 메모리의 익명 레이어일 수도 있습니다. 스테이지는 합성 결과에 접근하고, 프림은 장면 노드이며, 프로퍼티는 값을 담거나 다른 대상을 가리킵니다.\n\n기억 팁: 레이어=작성 문서, 스테이지=합성 장면, 프림=주소 있는 노드, 프로퍼티=값 또는 연결.",
       "sourceIds": [
         "R01",
         "R21",
@@ -174,7 +174,7 @@
           "text": "References and payloads",
           "textKo": "레퍼런스(Reference)와 페이로드(Payload)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 아크와 혼동] 레퍼런스와 페이로드는 다른 파일의 내용을 가져오는 컴포지션 아크, 즉 '연결 방법'입니다. 데이터를 담는 프로퍼티가 아닙니다.",
+          "explanationKo": "[오답] 레퍼런스와 페이로드는 원본 프림의 내용을 다른 위치에 합성하는 아크입니다. 외부 에셋뿐 아니라 내부 프림을 대상으로 할 수도 있으며 프로퍼티의 종류는 아닙니다.",
           "explanationEn": "References and payloads are composition mechanisms, not property types."
         },
         {
@@ -182,7 +182,7 @@
           "text": "Metadata fields and time samples",
           "textKo": "메타데이터(Metadata) 필드와 타임 샘플(Time Sample)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 부가 정보와 혼동] 메타데이터는 프로퍼티와 따로 붙는 부가 정보이고, 타임 샘플은 어트리뷰트가 시간에 따라 가지는 값입니다. 둘 다 프로퍼티의 종류가 아닙니다.",
+          "explanationKo": "[오답] 메타데이터는 프림·프로퍼티·레이어 등에 붙는 부가 정보입니다. 타임 샘플은 어트리뷰트에 작성되는 숫자 시간별 값입니다. 두 항목 모두 프로퍼티 종류는 아닙니다.",
           "explanationEn": "Metadata fields and time samples are not separate property kinds; time samples can hold attribute values."
         }
       ],
@@ -240,7 +240,7 @@
           "text": "All four: shot, layout, lighting and robot",
           "textKo": "네 개 모두: shot, layout, lighting, robot",
           "correct": true,
-          "explanationKo": "[정답] shot·layout·lighting은 같은 레이어 스택으로, robot.usda는 레퍼런스로 /Cell/Robot에 오피니언을 줄 수 있습니다. 한 프림이 여러 레이어의 내용을 모으는 것이 OpenUSD의 기본 동작입니다.",
+          "explanationKo": "[정답] 연결된 네 레이어가 해당 경로에 의견을 작성하고 레퍼런스 대상이 정상 해석된다면 모두 기여할 수 있습니다. 연결되었다는 사실만으로 실제 값이 작성되었거나 선택되었음을 보장하지는 않습니다.",
           "explanationEn": "All four layers can contribute to the same composed prim."
         },
         {
@@ -253,7 +253,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 네 레이어 모두 /Cell/Robot에 오피니언을 줄 수 있습니다.\n\n왜 그런가요?\nshot.usda, layout.usda, lighting.usda는 하나의 레이어 스택을 이루고, robot.usda는 레퍼런스로 연결됩니다. 이 네 곳의 오피니언이 모두 모여 /Cell/Robot의 최종 모습이 정해집니다. (스테이지를 열면 생기는 세션 레이어도 참여할 수 있습니다.)\n\n기억 팁: 한 물체의 값은 여러 파일이 나눠서 정한다.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 6단계",
+      "explanationKo": "정답: C. 네 레이어 모두 /Cell/Robot에 오피니언을 줄 수 있습니다.\n\n왜 그런가요?\nshot.usda와 두 서브레이어는 같은 레이어 스택의 경로를 사용하고, robot.usda는 유효한 레퍼런스 대상의 경로를 /Cell/Robot에 대응시킵니다. 각 레이어가 해당 경로에 유효한 오피니언을 작성했다면 기여할 수 있습니다. 실제 기여 여부와 최종 값은 합성 및 값 해소 규칙에 따릅니다.\n\n기억 팁: 연결 가능성, 실제 기여, 최종 값은 서로 다릅니다.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 6단계",
       "sourceIds": [
         "R01",
         "R21",
@@ -299,7 +299,7 @@
           "text": "The session layer created with the stage",
           "textKo": "스테이지와 함께 만들어지는 세션 레이어(Session Layer)",
           "correct": true,
-          "explanationKo": "[정답] 세션 레이어는 스테이지를 열 때 함께 생기는 임시 레이어로, 루트 레이어보다 강하고 기본적으로 저장되지 않습니다. 뷰어에서 잠깐 숨겨 보기 같은 '이번만 적용할 변경'에 씁니다.",
+          "explanationKo": "[정답] 세션 레이어가 있는 경우 루트 레이어 스택보다 강합니다. Stage.Save()는 세션 레이어와 그 서브레이어를 저장하지 않습니다. 임시 뷰어 설정 등에 활용할 수 있습니다.",
           "explanationEn": "A session layer is stronger than the root and is normally not saved by Stage.Save()."
         },
         {
@@ -320,7 +320,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 세션 레이어입니다.\n\n왜 그런가요?\n레이어 스택의 강도는 세션 레이어 > 루트 레이어 > 서브레이어(앞쪽이 강함) 순입니다. 세션 레이어는 스테이지마다 하나씩 생기는 임시 작업 공간이라 파일과 함께 저장되지 않습니다.\n\n기억 팁: 세션 = 이번 세션에만 쓰는 임시 메모, 그래서 가장 위에 놓이고 저장되지 않는다.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 5단계",
+      "explanationKo": "정답: B. 세션 레이어입니다.\n\n왜 그런가요?\n세션 레이어가 있는 경우 루트 레이어 스택보다 강한 오피니언을 작성할 수 있습니다. Stage.Save()는 세션 레이어와 그 서브레이어를 저장 대상에서 제외합니다. 세션 레이어는 선택적이며, 명시적으로 저장하는 기능과 일반 저장은 구분해야 합니다.\n\n기억 팁: 세션 레이어 = 임시 작업에 유용하며 일반 Stage.Save()의 대상이 아니다.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 5단계",
       "sourceIds": [
         "R01",
         "R21",
@@ -359,7 +359,7 @@
           "textKo": "/World, /World/Robot, /World/Robot/Base와 각각의 타입 이름",
           "correct": true,
           "explanationKo": "[정답] 이 예제처럼 기본 순회 조건을 충족하는 프림은 메모리에서도 저장 전에 방문할 수 있습니다. 기본 순회는 활성·로드·정의·비추상 프림을 깊이 우선으로 방문합니다.",
-          "explanationEn": "All three prims are visited with their authored type names."
+          "explanationEn": "The three defined, active, loaded, non-abstract prims are visited depth-first: the two Xform parents and their Cube child. The stage need not be saved."
         },
         {
           "id": "B",
@@ -367,7 +367,7 @@
           "textKo": "아무것도 출력되지 않는다. 메모리 스테이지는 저장하기 전에는 프림이 없기 때문이다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 저장해야 존재한다] Define()한 프림은 그 즉시 스테이지에 있습니다. 저장은 디스크에 기록하는 일일 뿐, 프림이 생기는 조건이 아닙니다.",
-          "explanationEn": "In-memory prims exist before saving."
+          "explanationEn": "Creating prims modifies the in-memory stage immediately. Saving serializes the layer to storage; it is not a prerequisite for traversal."
         },
         {
           "id": "C",
@@ -375,7 +375,7 @@
           "textKo": "/World/Robot/Base만. Traverse는 지오메트리가 있는 마지막 프림만 돌려주기 때문이다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 눈에 보이는 것만 센다] Traverse는 Xform처럼 그룹 역할만 하는 프림도 방문합니다. 지오메트리 여부로 걸러 내지 않습니다.",
-          "explanationEn": "Traversal is not restricted to leaf prims with geometry."
+          "explanationEn": "Default traversal includes qualifying parent prims as well as leaf prims. Xform parents do not have to contain geometry themselves."
         },
         {
           "id": "D",
@@ -383,7 +383,7 @@
           "textKo": "스테이지 레이어 스택에 있는 레이어 식별자들",
           "correct": false,
           "explanationKo": "[오답 · 함정: 프림과 레이어 혼동] 레이어 목록은 stage.GetLayerStack()으로 얻습니다. Traverse()는 레이어가 아니라 프림을 돕니다.",
-          "explanationEn": "Layer-stack inspection is different from prim traversal."
+          "explanationEn": "GetLayerStack() examines contributing layers, whereas Traverse() visits qualifying prims in the composed scene. These are different views of the data."
         }
       ],
       "answer": "A",
@@ -454,7 +454,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 파일과 프림은 일대일로 대응하지 않습니다.\n\n왜 그런가요?\n로봇 하나의 모양, 위치, 색이 서로 다른 파일에서 올 수 있고, 반대로 배치 파일 하나에 물체 수백 개가 들어 있을 수 있습니다. 물체를 세려면 파일이 아니라 스테이지의 프림을 봐야 합니다.\n\n기억 팁: 물체를 세려면 파일 목록이 아니라 스테이지의 프림 목록을 본다.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 6단계",
+      "explanationKo": "정답: A. 파일과 프림은 일대일로 대응하지 않습니다.\n\n왜 그런가요?\n여러 레이어가 같은 합성 경로에 오피니언을 제공할 수도 있고 한 레이어가 여러 프림을 정의할 수도 있습니다. 프림에는 그룹, 재질, 조명 등도 있으므로 실제 물리적 물체 수를 구하려면 목적에 맞는 프림 유형과 포함 범위를 정해 조사해야 합니다.\n\n기억 팁: 파일 수 ≠ 프림 수 ≠ 물리적 물체 수.",
       "sourceIds": [
         "R01",
         "R21",
@@ -492,14 +492,14 @@
           "textKo": "가장 최근에 저장된 레이어 파일을 찾는다. 마지막 편집이 이기기 때문이다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 최근 저장이 이긴다] 저장 시각은 강도와 관계없습니다. 강도는 레이어 스택 순서와 컴포지션 아크로 정해집니다.",
-          "explanationEn": "File modification time does not determine strength."
+          "explanationEn": "Saving a layer more recently does not make its opinions stronger. Strength depends on the composition structure; inspect the actual contributing specs and value source."
         },
         {
           "id": "B",
           "text": "Flatten the stage and look at the flattened layer for the source",
           "textKo": "스테이지를 평탄화(Flatten)한 뒤, 평탄화된 레이어에서 출처를 찾는다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 평탄화하면 출처가 보인다] 평탄화하면 모든 오피니언이 최종 값 하나로 합쳐져 레이어 하나에 남습니다. 값이 어디서 왔는지에 대한 정보는 오히려 사라집니다.",
+          "explanationKo": "[오답] Stage.Flatten은 합성된 장면 설명을 새 레이어에 기록하지만 원래 프로퍼티별 레이어 기여 관계를 그대로 보존하지 않습니다. 숫자 시간별 값이나 다른 종류의 데이터도 있을 수 있으므로 모든 정보를 단일 스칼라 값으로 합친다고 이해하면 안 됩니다.",
           "explanationEn": "Flattening preserves composed results but discards much of the original authoring provenance."
         },
         {
@@ -512,8 +512,8 @@
         },
         {
           "id": "D",
-          "text": "Inspect the attribute's property stack, strongest opinion first",
-          "textKo": "어트리뷰트의 프로퍼티 스택을 강한 순서대로 확인한다",
+          "text": "Inspect contributing property specs in strength order and verify the resolved value source",
+          "textKo": "기여하는 프로퍼티 스펙을 강도 순서로 조사하고 실제 값의 해소 출처를 확인한다",
           "correct": true,
           "explanationKo": "[정답] 제시된 방법 중 프로퍼티 스택을 조사하는 것이 가장 적절한 첫 단계입니다. 기여 스펙의 강도와 위치를 살피되 최종 값의 출처는 질의 시간 및 값 해소 정보와 함께 확인합니다. 맨 위 스펙이 항상 최종 값의 출처는 아닙니다.",
           "explanationEn": "The property stack helps identify contributing specs in strength order; verify the actual value source."
@@ -623,7 +623,7 @@
           "textKo": "조인트 각도 같은 타임 샘플 숫자 값",
           "correct": false,
           "explanationKo": "[오답 · 함정: 어트리뷰트와 혼동] 시간에 따라 변하는 숫자는 어트리뷰트가 담습니다. 릴레이션십은 타임 샘플을 가질 수 없습니다.",
-          "explanationEn": "Time-sampled numeric values belong in attributes."
+          "explanationEn": "Joint angles are typed numeric values that may vary over time, so they belong in an attribute with time samples. A relationship stores target paths, not numeric samples."
         },
         {
           "id": "B",
@@ -700,7 +700,7 @@
           "textKo": "token visibility = \"inherited\"",
           "correct": false,
           "explanationKo": "[오답 · 함정: 특별한 이름이면 다르다] visibility는 token 타입의 어트리뷰트입니다. 이름이 익숙하다고 종류가 달라지지 않습니다.",
-          "explanationEn": "visibility here is a token attribute."
+          "explanationEn": "The keyword token specifies an attribute type; visibility stores a token value rather than an object target. It is not declared with rel."
         },
         {
           "id": "C",
@@ -708,7 +708,7 @@
           "textKo": "double size = 0.5",
           "correct": false,
           "explanationKo": "[오답 · 함정: 첫 줄이 선언이다] double 타입의 평범한 어트리뷰트입니다. 값(0.5)을 담고 있습니다.",
-          "explanationEn": "size is a double-valued attribute."
+          "explanationEn": "The keyword double specifies a numeric attribute type, and 0.5 is its value. A relationship instead uses rel to declare a target link."
         },
         {
           "id": "D",
@@ -716,7 +716,7 @@
           "textKo": "rel material:binding = </Looks/Steel>",
           "correct": true,
           "explanationKo": "[정답] 줄 앞의 rel 키워드와 꺾쇠 경로(</...>)가 릴레이션십의 표시입니다.",
-          "explanationEn": "rel material:binding declares a relationship to /Looks/Steel."
+          "explanationEn": "The rel keyword declares a relationship; </Looks/Steel> is a scene object path, not a quoted string. The relationship can participate in composition path mapping."
         }
       ],
       "answer": "D",
@@ -756,8 +756,8 @@
           "text": "Still \"/Robot/Looks/Rubber\", because strings are not remapped",
           "textKo": "그대로 \"/Robot/Looks/Rubber\". 문자열은 리맵되지 않는다",
           "correct": true,
-          "explanationKo": "[정답] 문자열은 USD가 해석하지 않는 글자일 뿐이라 레퍼런스할 때 바뀌지 않습니다. 그래서 새 위치(/Cell/Robot_01/...)를 가리키지 못합니다.",
-          "explanationEn": "The literal string remains /Robot/Looks/Rubber."
+          "explanationKo": "[정답] 문자열은 경로처럼 보여도 일반 문자 데이터입니다. 레퍼런스로 프림 위치를 옮겨도 그 문자열은 자동 변환되지 않습니다.",
+          "explanationEn": "The original characters remain /Robot/Looks/Rubber because a string attribute has no relationship-target namespace mapping semantics."
         },
         {
           "id": "B",
@@ -785,7 +785,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 문자열은 그대로 \"/Robot/Looks/Rubber\"입니다.\n\n왜 그런가요?\n레퍼런스로 에셋을 다른 경로에 붙이면, 릴레이션십 타깃은 새 경로로 자동 변환되지만 문자열 속 경로는 바뀌지 않습니다. 그래서 연결 관계는 문자열이 아니라 릴레이션십으로 적어야 합니다.\n\n기억 팁: 연결은 rel로. 문자열 경로는 옮기면 깨진다.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 본문 4번째 문단",
+      "explanationKo": "문자열 어트리뷰트에 적은 /Robot/Looks/Rubber는 그대로 남습니다.\n\n왜 그런가요?\n일반 문자열은 글자 데이터이므로 레퍼런스가 경로를 바꾸어도 자동 수정되지 않습니다. 반면 참조된 서브트리 안의 해석 가능한 릴레이션십 타깃은 새 네임스페이스에 맞게 변환됩니다. 외부 타깃까지 항상 해석되는 것은 아닙니다.\n\n예: /Robot을 /Cell/Robot_01에 참조하면 내부 연결 경로는 새 위치에 맞게 변환될 수 있지만 문자열은 원래 글자 그대로입니다.\n\n복습: 어트리뷰트와 릴레이션십.",
       "sourceIds": [
         "R03",
         "R28"
@@ -802,7 +802,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "A string containing a path remains text when an asset is referenced. Relationship target paths have composition mapping semantics that plain strings lack."
+      "explanationEn": "A plain string is stored as text and is not automatically rewritten when a reference changes the prim namespace. A relationship target within the referenced subtree can be mapped into the new namespace, but targets outside that subtree may fail to compose. Use relationship targets for semantic scene links rather than assuming that path-shaped strings are automatically remapped."
     },
     {
       "id": "Q-D1-013",
@@ -822,7 +822,7 @@
           "textKo": "릴레이션십은 레이어를 .usdc로 저장했을 때만 동작한다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 포맷이 기능을 정한다] 텍스트든 바이너리든 릴레이션십은 똑같이 동작합니다.",
-          "explanationEn": "USDA and USDC support relationship semantics."
+          "explanationEn": "USDA text and USDC binary encode the same relationship semantics. Inspect whether the target can map into the referenced namespace rather than converting the file format."
         },
         {
           "id": "B",
@@ -846,7 +846,7 @@
           "textKo": "컴포지션을 통과하려면 타깃에 타임 샘플이 있어야 한다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 어트리뷰트 규칙을 적용] 릴레이션십은 타임 샘플을 가질 수 없고, 해석 여부와도 관계가 없습니다.",
-          "explanationEn": "Relationships do not support time-sampled targets."
+          "explanationEn": "Relationships do not support time-sampled targets. The missing target should be diagnosed through namespace mapping and composition, not by adding time samples."
         }
       ],
       "answer": "C",
@@ -886,14 +886,14 @@
           "textKo": "릴레이션십은 프림에 붙는 메타데이터의 한 종류다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 메타데이터와 혼동] 릴레이션십은 어트리뷰트와 함께 프로퍼티의 한 종류입니다. 메타데이터가 아닙니다.",
-          "explanationEn": "Relationships are properties, not prim metadata."
+          "explanationEn": "A relationship is one of the two kinds of prim property, alongside attributes. Metadata describes scene elements; a relationship specifically represents target links."
         },
         {
           "id": "B",
           "text": "A relationship holds one target, and that target can be animated",
           "textKo": "릴레이션십은 타깃을 하나만 가지며, 그 타깃을 애니메이션할 수 있다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 하나만, 시간에 따라 바뀜] 두 부분이 모두 틀렸습니다. 타깃은 여러 개일 수 있고, 시간에 따라 바꿀 수 없습니다.",
+          "explanationKo": "[오답] 대상은 여러 개일 수 있고, 타임 샘플을 통한 애니메이션은 지원하지 않습니다. 편집으로 대상 목록 자체를 변경하는 것은 가능합니다.",
           "explanationEn": "There can be multiple targets, and they cannot be time-sampled."
         },
         {
@@ -914,7 +914,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 여러 타깃은 가능, 타임 샘플은 불가입니다.\n\n왜 그런가요?\n릴레이션십은 '무엇과 연결되어 있는가'라는 구조 정보라서 프레임마다 바뀌는 값으로 다루지 않습니다. 시간에 따라 바뀌어야 하는 정보는 어트리뷰트로 표현합니다.\n\n기억 팁: 릴레이션십: 여러 개 OK, 시간 변화 NO.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 본문 3번째 문단, 핵심 요약",
+      "explanationKo": "정답: D. 여러 타깃은 가능하고 타임 샘플은 불가입니다.\n\n왜 그런가요?\n릴레이션십은 값이 아니라 대상 경로를 담는 프로퍼티입니다. 대상이 없거나 하나 또는 여러 개일 수 있습니다. 편집이나 재합성으로 대상 목록을 변경할 수는 있지만 타임코드별 값을 저장하는 타임 샘플 기능은 없습니다.\n\n기억 팁: 대상 목록 변경과 시간별 애니메이션은 다릅니다.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 · 추가 기술 조건",
       "sourceIds": [
         "R28"
       ],
@@ -929,7 +929,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "A relationship is a property with one or more target paths. It cannot store time samples."
+      "explanationEn": "A relationship is a prim property whose target list may contain zero, one or multiple paths. It is not time-sampled. Editing or recomposition can change its target list, which is different from animation at numeric time codes."
     },
     {
       "id": "Q-D1-015",
@@ -1021,7 +1021,7 @@
           "textKo": "/Cell/Robot_01/Looks/Steel",
           "correct": true,
           "explanationKo": "[정답] </Robot/Looks/Steel>은 에셋 내부를 가리키므로, /Robot이 /Cell/Robot_01로 옮겨질 때 타깃도 함께 리맵됩니다.",
-          "explanationEn": "The target becomes /Cell/Robot_01/Looks/Steel."
+          "explanationEn": "The reference maps the source root /Robot to /Cell/Robot_01. Its internal target /Robot/Looks/Steel follows the same mapping, so the new target is /Cell/Robot_01/Looks/Steel."
         },
         {
           "id": "C",
@@ -1088,7 +1088,7 @@
           "textKo": ".usdc",
           "correct": false,
           "explanationKo": "[오답 · 함정: c를 code로 착각] .usdc의 c는 Crate라는 바이너리 형식입니다. 사람이 읽을 수 없습니다.",
-          "explanationEn": "USDC is a binary encoding."
+          "explanationEn": "USDC uses the binary crate encoding, which is not ordinary text for line-by-line review. Use USDA when a readable text representation is required."
         },
         {
           "id": "C",
@@ -1104,7 +1104,7 @@
           "textKo": ".usda",
           "correct": true,
           "explanationKo": "[정답] .usda의 a는 ASCII(텍스트)입니다. 언제나 텍스트 편집기로 읽을 수 있습니다.",
-          "explanationEn": "USDA is the readable text encoding."
+          "explanationEn": "The .usda extension identifies the text representation of USD. A text editor can inspect valid USDA syntax directly, unlike binary USDC."
         }
       ],
       "answer": "D",
@@ -1145,7 +1145,7 @@
           "textKo": "내용이 텍스트일 수도, 바이너리일 수도 있다",
           "correct": true,
           "explanationKo": "[정답] .usd는 인코딩을 드러내지 않는 범용 확장자입니다. 파일 이름을 바꾸지 않고도 내부 인코딩을 바꿀 수 있습니다.",
-          "explanationEn": "The contents may be text or binary."
+          "explanationEn": "The .usd extension can represent either USDA text or USDC crate encoding. A pipeline can convert the actual encoding while retaining the same external filename."
         },
         {
           "id": "B",
@@ -1153,7 +1153,7 @@
           "textKo": "다른 파일을 묶은 zip 패키지다",
           "correct": false,
           "explanationKo": "[오답 · 함정: usdz와 혼동] 여러 파일을 하나로 묶는 zip 패키지는 .usdz입니다. .usd는 레이어 하나를 담는 파일입니다.",
-          "explanationEn": "A ZIP-based USD package uses .usdz."
+          "explanationEn": "A delivery package that bundles USD layers and supported resources uses .usdz. A .usd file is not inherently a ZIP package."
         },
         {
           "id": "C",
@@ -1161,7 +1161,7 @@
           "textKo": "항상 일반 ASCII 텍스트다",
           "correct": false,
           "explanationKo": "[오답 · 함정: usda와 혼동] 항상 텍스트인 것은 .usda입니다. .usd는 텍스트일 수도 바이너리일 수도 있습니다.",
-          "explanationEn": "The always-text extension is .usda."
+          "explanationEn": "The .usda extension specifically identifies the readable text representation. The general .usd extension does not identify text versus binary."
         },
         {
           "id": "D",
@@ -1282,7 +1282,7 @@
           "textKo": "안의 파일을 압축하지 않고 저장한 zip 아카이브다",
           "correct": true,
           "explanationKo": "[정답] USDZ는 압축하지 않은(stored) zip이라, 압축을 풀지 않고도 안의 데이터를 그 자리에서 읽을 수 있습니다.",
-          "explanationEn": "The archive uses uncompressed stored entries."
+          "explanationEn": "USDZ stores ZIP entries without ZIP compression and imposes packaging requirements for direct access. Its purpose is bundling assets for delivery, not guaranteed file-size reduction."
         },
         {
           "id": "C",
@@ -1662,7 +1662,7 @@
           "textKo": "UsdLux",
           "correct": false,
           "explanationKo": "[오답 · 함정: 도메인 이름 혼동] UsdLux는 조명 스키마입니다. 캐릭터의 뼈대와는 관계가 없습니다.",
-          "explanationEn": "UsdLux defines lighting schemas, not character skeletons."
+          "explanationEn": "UsdLux describes scene illumination, such as distant and dome lights. Skeletons, joint animation and skinning data belong to UsdSkel."
         },
         {
           "id": "C",
@@ -1733,8 +1733,8 @@
           "text": "The viewer deleted the physics data when it opened the file",
           "textKo": "뷰어가 파일을 열면서 물리 데이터를 지웠다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 모르는 데이터는 사라진다] 이해하지 못하는 스키마 데이터는 무시될 뿐 파일에서 지워지지 않습니다. 물리를 아는 도구로 열면 그대로 있습니다.",
-          "explanationEn": "Ignoring unsupported physics data does not by itself delete authored data from the source layer."
+          "explanationKo": "[오답] 지원하지 않는 데이터를 화면에서 사용하지 않는다는 사실만으로 원본 레이어의 작성 데이터가 삭제되었다고 판단할 수 없습니다. 단, 다른 포맷으로 변환하거나 다시 내보낼 때는 지원되지 않는 데이터가 누락될 수 있으므로 별도로 검증합니다.",
+          "explanationEn": "A viewer ignoring unsupported data does not by itself delete authored data in the source layer. Conversion or re-export may lose unsupported fields; verify that separately."
         },
         {
           "id": "D",
@@ -1746,7 +1746,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 확인된 것은 지오메트리를 읽을 수 있다는 사실뿐입니다.\n\n왜 그런가요?\nUSD는 '무엇이 있는지'를 기술(description)하고, 움직임은 런타임이 실행(behavior)합니다. 물리 기능이 없는 뷰어는 조인트 데이터를 무시하고 형상만 그립니다. 그래서 '열린다'만으로 '동작도 같다'고 말할 수 없습니다.\n\n기억 팁: 열린다 ≠ 동작한다.\n\n다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 본문 4번째 문단",
+      "explanationKo": "정답: A. 이번 관찰로 확인된 것은 뷰어가 해당 형상을 읽고 표시했다는 점입니다.\n\n왜 그런가요?\nUSD는 조인트와 물리 속성을 기술합니다. 물리 기능이 없는 뷰어에서 형상이 보여도 조인트 동작, 접촉, 충돌 계산이 검증된 것은 아닙니다. 해당 스키마를 지원하는 런타임에서 별도로 확인해야 합니다. 파일을 여는 것과 데이터를 보존하여 다시 내보내는 것도 구분합니다.\n\n기억 팁: 화면 표시 ≠ 물리 동작 검증 ≠ 재내보내기 검증.\n\n복습: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」.",
       "sourceIds": [
         "R21",
         "R27"
@@ -1762,7 +1762,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "The successful display establishes only that the viewer can read and render the geometry. OpenUSD describes the scene; a compatible runtime must interpret physics schemas and calculate behavior. A viewer without physics support cannot demonstrate that the joints will simulate correctly. Remember: opening a file is not the same as reproducing its behavior."
+      "explanationEn": "The observation demonstrates that this viewer can read and display the geometry in this asset. It does not establish joint behavior, contact, or collision support. Test those in a compatible physics runtime. Opening and rendering an asset also does not establish that unsupported data will survive conversion or re-export."
     },
     {
       "id": "Q-D1-028",
@@ -2411,8 +2411,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "A Cube prim is given both rigid body and collision API schemas. What are its type and applied schemas afterward?",
-      "stemKo": "Cube 프림에 리지드 바디와 충돌 API 스키마를 적용합니다. 이후 타입 및 적용된 스키마는?",
+      "stem": "A plain Cube prim with no other applied API schemas receives PhysicsRigidBodyAPI and PhysicsCollisionAPI successfully. Which type and two applied APIs should be present, regardless of list display order?",
+      "stemKo": "다른 적용 API 스키마가 없는 기본 Cube 프림에 PhysicsRigidBodyAPI와 PhysicsCollisionAPI를 성공적으로 적용합니다. 목록의 표시 순서와 무관하게 어떤 타입과 두 API가 존재해야 합니까?",
       "options": [
         {
           "id": "A",
@@ -2443,12 +2443,12 @@
           "text": "Cube ['PhysicsRigidBodyAPI', 'PhysicsCollisionAPI']",
           "textKo": "Cube ['PhysicsRigidBodyAPI', 'PhysicsCollisionAPI']",
           "correct": true,
-          "explanationKo": "[정답] 타입은 Cube 그대로이고, 적용한 두 API 스키마가 적용한 순서대로 나열됩니다.",
-          "explanationEn": "The prim's type stays Cube and both applied API schemas are present in the scenario."
+          "explanationKo": "[정답] Cube 타입과 두 API의 존재를 구분합니다. 목록의 표시 순서는 판단 기준이 아닙니다.",
+          "explanationEn": "Cube remains the type; both specified applied APIs are present, independent of displayed order."
         }
       ],
       "answer": "D",
-      "explanationKo": "왜 그런가요?\nGetTypeName()은 IsA 타입 이름을, GetAppliedSchemas()는 apiSchemas에 기록된 API 스키마 목록을 돌려줍니다. API를 두 번 적용해도 타입은 바뀌지 않습니다.\n\n기억 팁: GetTypeName = 정체성, GetAppliedSchemas = 붙인 기능.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "explanationKo": "정답: D. 두 물리 API가 성공적으로 적용되어도 Cube 타입은 유지됩니다. GetTypeName()은 타입 이름, GetAppliedSchemas()는 적용 API 목록을 반환합니다. 목록에는 프림 정의에 내장된 API도 포함될 수 있으며 표시 순서는 판단 기준이 아닙니다.",
       "sourceIds": [
         "R05",
         "R32"
@@ -2466,7 +2466,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "The Cube remains a Cube, with both PhysicsRigidBodyAPI and PhysicsCollisionAPI applied. GetTypeName() returns the prim's type name, whereas GetAppliedSchemas() reports its applied schemas. Applying a second distinct API does not replace the first. Remember: type name identifies the prim; applied schemas describe added capabilities."
+      "explanationEn": "The Cube type remains unchanged and both successfully applied physics APIs are present. GetAppliedSchemas() can include built-in APIs from the prim definition. List order is not part of the question."
     },
     {
       "id": "Q-D1-039",
@@ -2548,7 +2548,7 @@
           "text": "framesPerSecond",
           "textKo": "framesPerSecond",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이름이 비슷하면 같은 역할] framesPerSecond는 재생할 때의 속도 힌트입니다. 타임코드를 초로 바꾸는 기준은 아닙니다.",
+          "explanationKo": "[오답] framesPerSecond는 주로 재생 속도 힌트입니다. timeCodesPerSecond가 지정되지 않으면 폴백으로 사용될 수 있지만 시간 좌표를 초로 변환하는 기준 자체는 유효한 timeCodesPerSecond입니다.",
           "explanationEn": "framesPerSecond is primarily a playback-rate hint. It can supply a fallback when timeCodesPerSecond is not authored, but timeCodesPerSecond is the direct conversion rate."
         },
         {
@@ -2564,7 +2564,7 @@
           "text": "timeCodesPerSecond",
           "textKo": "timeCodesPerSecond",
           "correct": true,
-          "explanationKo": "[정답] 이름 그대로 '1초당 타임코드 수'입니다. 작성하지 않으면 24이므로, 0~48은 2초 분량이 됩니다.",
+          "explanationKo": "[정답] 1초당 타임코드 수입니다. 유효한 값이 24라면 0~48은 2초 간격입니다. 미작성 시 framesPerSecond의 폴백도 고려합니다.",
           "explanationEn": "timeCodesPerSecond directly defines the conversion between time codes and seconds."
         },
         {
@@ -2577,7 +2577,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. timeCodesPerSecond가 타임코드와 초를 연결합니다.\n\n왜 그런가요?\n타임코드는 단위가 없는 숫자입니다. 이 숫자가 실제 몇 초인지는 레이어의 timeCodesPerSecond가 정하며, 작성하지 않으면 24입니다.\n\n기억 팁: timeCodes 'Per Second' = 1초에 몇 칸.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 5번째 문단",
+      "explanationKo": "정답: C. timeCodesPerSecond가 타임코드와 초를 연결합니다.\n\n왜 그런가요?\n타임코드는 단위 없는 시간 좌표입니다. 유효한 timeCodesPerSecond가 24라면 0~48의 간격은 2초입니다. timeCodesPerSecond를 작성하지 않으면 framesPerSecond가 폴백으로 사용될 수 있으며, 둘 다 지정하지 않은 일반적인 기본값은 24입니다.\n\n기억 팁: timeCodesPerSecond = 1초에 몇 타임코드. framesPerSecond의 폴백 역할도 기억하세요.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 5번째 문단",
       "sourceIds": [
         "R06"
       ],
@@ -2604,8 +2604,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "An attribute has time samples {0: 0.0, 24: 0.08} and no default value. What does attr.Get() (the Default time) return?",
-      "stemKo": "어떤 어트리뷰트(Attribute)에 타임 샘플(Time Sample) {0: 0.0, 24: 0.08}이 있고 기본값(Default Value)은 없습니다. attr.Get()(Default 시간)은 무엇을 반환합니까?",
+      "stem": "A custom attribute has time samples {0: 0.0, 24: 0.08}, no authored default and no schema fallback. What does attr.Get() (the Default time) return in Python?",
+      "stemKo": "커스텀 어트리뷰트에 타임 샘플 {0: 0.0, 24: 0.08}이 있고 작성된 기본값과 스키마 폴백값은 없습니다. Python에서 attr.Get()(Default 시간)은 무엇을 반환합니까?",
       "options": [
         {
           "id": "A",
@@ -2617,11 +2617,11 @@
         },
         {
           "id": "B",
-          "text": "None, because no default value is authored",
-          "textKo": "None. 기본값이 작성되지 않았기 때문",
+          "text": "None, because neither a default nor a schema fallback is available",
+          "textKo": "None. 작성된 기본값과 스키마 폴백값이 모두 없기 때문",
           "correct": true,
-          "explanationKo": "[정답] 시간 인자 없이 Get()을 부르면 Default 시간으로 질의합니다. 이때는 기본값만 보므로, 기본값이 없으면 None입니다.",
-          "explanationEn": "Without a default or fallback, the default-time query has no value and returns None."
+          "explanationKo": "[정답 · 전제] 스키마 폴백도 없다고 가정하면 Default 질의는 None을 반환합니다. 폴백이 정의된 어트리뷰트는 예외입니다.",
+          "explanationEn": "Without an authored default or schema fallback, a default-time query has no value and returns None in Python. The fallback assumption is necessary."
         },
         {
           "id": "C",
@@ -2641,7 +2641,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 기본값이 없으므로 None입니다.\n\n왜 그런가요?\nGet()은 시간 인자가 없으면 Default 시간으로 질의합니다. Default 질의는 기본값을, 숫자 시간 질의는 타임 샘플을 봅니다. 이 어트리뷰트에는 타임 샘플만 있어서 Default 질의 결과는 비어 있습니다.\n\n기억 팁: Get() = 기본값 칸, Get(12) = 타임 샘플 칸.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 3번째 문단과 【보충】 문단",
+      "explanationKo": "이 문제는 별도의 스키마 폴백값도 없는 어트리뷰트를 가정하면 None이 정답입니다.\n\n왜 그런가요?\nPython의 attr.Get()은 숫자 시간 0이 아니라 Default 시간을 요청합니다. 타임 샘플만 있고 기본값도 스키마 폴백도 없다면 반환할 값이 없습니다. 단, 스키마에 폴백값이 정의되어 있으면 Default 시간에 그 값이 해소될 수 있습니다.\n\n예: Get(0)은 첫 샘플을, Get(12)는 해당 숫자 시간의 값을 요청합니다.\n\n복습: 기본값과 타임 샘플.",
       "sourceIds": [
         "R06",
         "R13"
@@ -2658,7 +2658,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "With no authored default and no schema fallback, Get() at Usd.TimeCode.Default() returns None in Python. A default-time query does not retrieve or interpolate numeric time samples. Remember: Get() asks for the default; Get(12) asks for a numeric time."
+      "explanationEn": "Under the intended assumption of no schema fallback, attr.Get() returns None because it queries Default time and there is no authored default. Numeric samples do not become default values. A schema-defined fallback can supply a value, so the absence of an authored default alone is not sufficient to guarantee None in every schema."
     },
     {
       "id": "Q-D1-042",
@@ -2871,8 +2871,8 @@
           "text": "The weaker layer's interpolated value, since samples always beat defaults",
           "textKo": "약한 레이어 샘플을 보간한 값. 샘플은 항상 기본값을 이기기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 샘플이 기본값보다 우선] '샘플 먼저'는 같은 레이어 안에서의 규칙입니다. 레이어끼리는 강도 순서가 먼저 적용됩니다.",
-          "explanationEn": "Time samples do not automatically win against a stronger authored default."
+          "explanationKo": "[오답 · 함정: 샘플이 무조건 우선] 숫자 시간의 값 해소에서는 먼저 강한 값 출처를 확인합니다. 이 사례의 강한 기본값이 약한 타임 샘플을 가립니다.",
+          "explanationEn": "A time sample is not inherently stronger than a default from another layer. Resolve the stronger applicable value source first, then evaluate numeric time."
         },
         {
           "id": "B",
@@ -2895,8 +2895,8 @@
           "text": "The average of the stronger default and the weaker samples",
           "textKo": "강한 기본값과 약한 샘플 값의 평균",
           "correct": false,
-          "explanationKo": "[오답 · 함정: USD가 값을 섞는다] USD는 오피니언을 평균하지 않습니다. 가장 강한 하나가 이깁니다.",
-          "explanationEn": "USD does not average stronger and weaker authored value opinions."
+          "explanationKo": "[오답 · 함정: 값을 평균한다] 이 문제는 단일 어트리뷰트의 값 해소입니다. 강한 기본값과 약한 샘플을 평균하지 않습니다. 다른 종류의 메타데이터에는 별도의 합성 규칙이 있을 수 있습니다.",
+          "explanationEn": "This is scalar attribute value resolution, not arithmetic averaging. The stronger default supplies the result; list-editable fields and dictionaries follow their own composition rules."
         }
       ],
       "answer": "B",
@@ -2952,8 +2952,8 @@
           "text": "The samples automatically drive the physics solver during playback",
           "textKo": "재생하면 샘플이 물리 솔버를 자동으로 구동한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 기록 = 명령] 타임 샘플은 솔버에 주는 명령이 아닙니다. 재생하면 기록된 값이 그대로 보일 뿐입니다.",
-          "explanationEn": "Time samples are recorded scene values, not automatically commands to a physics solver."
+          "explanationKo": "[오답] 기록된 타임 샘플은 시간별 데이터입니다. 애플리케이션이 해당 값을 제어 입력으로 해석하도록 구현할 수 있지만, 샘플 작성 자체가 물리 솔버를 자동으로 구동하지는 않습니다.",
+          "explanationEn": "A runtime may be implemented to interpret sampled values as control inputs, but authoring the samples alone does not automatically drive a physics solver."
         },
         {
           "id": "D",
@@ -2965,7 +2965,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 타임 샘플은 값의 기록이지 물리 명령이 아닙니다.\n\n왜 그런가요?\n타임 샘플은 '이 시간에 이 값이었다'는 기록입니다. 재생하면 그리퍼가 기록대로 열리고 닫히는 모습은 볼 수 있지만, 물체를 잡는 힘이나 미끄러짐 같은 물리 결과는 런타임이 계산해야 나옵니다.\n\n기억 팁: 타임 샘플 = 녹화, 시뮬레이션 = 생방송.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 6번째 문단",
+      "explanationKo": "정답: D. 타임 샘플은 시간별 값을 기술하며 물리 계산은 호환 런타임의 역할입니다.\n\n왜 그런가요?\n그리퍼 개폐량을 기록하면 애플리케이션에서 해당 값의 시간별 변화를 읽을 수 있습니다. 하지만 그 기록만으로 새로운 접촉, 힘, 미끄러짐이 계산되지는 않습니다. 기록값을 제어 입력으로 사용할 수도 있지만 이를 해석하고 적용하는 런타임 로직이 필요합니다.\n\n기억 팁: 기록된 상태를 읽는 것과 물리 상태를 새로 계산하는 것은 다릅니다.\n\n복습: 기본값, 타임코드, 타임 샘플.",
       "sourceIds": [
         "R06"
       ],
@@ -2980,7 +2980,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Time samples record attribute values at particular times. They can represent a recorded gripper-opening sequence but do not, by themselves, reproduce forces, contact, slipping, or other physics behavior. A compatible runtime must calculate such outcomes. Remember: recorded animation is not the same as a new simulation."
+      "explanationEn": "Time samples describe attribute values at numeric times. A runtime may read them for animation or interpret them as control inputs if implemented to do so. Authoring samples alone does not recompute contacts, forces, or slipping; those require a compatible simulation runtime."
     },
     {
       "id": "Q-D1-047",
@@ -3442,8 +3442,8 @@
       "options": [
         {
           "id": "A",
-          "text": "Store it as a time-sampled attribute; metadata cannot vary over time",
-          "textKo": "타임 샘플 어트리뷰트로 저장한다. 메타데이터는 시간에 따라 변할 수 없다",
+          "text": "Use a typed time-sampled attribute; metadata has no numeric-time sample axis",
+          "textKo": "타입이 있는 타임 샘플 어트리뷰트를 사용한다. 메타데이터에는 숫자 시간별 샘플 축이 없다",
           "correct": true,
           "explanationKo": "[정답] 메타데이터는 타임 샘플을 가질 수 없습니다. 시간에 따라 변하는 압력 같은 값은 타임 샘플이 있는 어트리뷰트에 적어야 합니다.",
           "explanationEn": "Attributes support typed numeric values and time samples; metadata does not support time samples."
@@ -3453,7 +3453,7 @@
           "text": "Store it in the layer's customLayerData so it can change per frame",
           "textKo": "프레임마다 바뀔 수 있도록 레이어의 customLayerData에 저장한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 레이어 메타데이터는 시간 변화 가능] customLayerData도 메타데이터라서 시간에 따라 변하지 않습니다. 같은 문제가 반복됩니다.",
+          "explanationKo": "[오답] customLayerData도 메타데이터이므로 숫자 시간별 값을 저장하는 타임 샘플 축이 없습니다. 편집이나 합성으로 변경할 수 있는 것과 다릅니다.",
           "explanationEn": "customLayerData is also metadata, so it does not create a time-varying pressure curve."
         },
         {
@@ -3474,7 +3474,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 타임 샘플 어트리뷰트로 옮깁니다.\n\n왜 그런가요?\n메타데이터는 시간 축이 없는 정보(단위, 분류, 메모)를 위한 것입니다. 압력처럼 시간에 따라 변하는 값은 어트리뷰트에 타임 샘플로 기록해야 도구들이 시간별로 읽을 수 있습니다.\n\n기억 팁: 변하는 값 = 타임 샘플 어트리뷰트.\n\n다시 볼 곳: 레슨 「메타데이터」 본문 4번째 문단",
+      "explanationKo": "정답: A. 타임 샘플 어트리뷰트로 옮깁니다.\n\n왜 그런가요?\n메타데이터에는 숫자 시간별 값을 질의하는 타임 샘플 축이 없습니다. 편집이나 합성으로 메타데이터를 변경할 수 있다는 점과는 별개입니다. 압력의 시간별 기록은 타입 있는 어트리뷰트에 작성하고 소비 도구에서 해석해야 합니다.\n\n기억 팁: 시간별 값은 어트리뷰트, 메타데이터도 편집은 가능.\n\n다시 볼 곳: 레슨 「메타데이터」 · 추가 기술 조건",
       "sourceIds": [
         "R07",
         "R06"
@@ -3490,7 +3490,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Store changing pressure values as a time-sampled attribute. Metadata describes information without a time-sample axis, so it is not suitable for a pressure curve that varies over a cycle. Time samples let applications query the recorded pressure at numeric times. Remember: changing numeric data belongs in attributes."
+      "explanationEn": "Use a typed time-sampled attribute for recorded pressure. Metadata can be edited or overridden, but it has no numeric-time sampling axis. A compatible consumer interprets the pressure data."
     },
     {
       "id": "Q-D2-001",
@@ -3962,11 +3962,11 @@
         },
         {
           "id": "B",
-          "text": "It remaps prims to new paths and ranks between variants and references",
-          "textKo": "프림을 새 경로로 옮기며, 강도는 배리언트와 레퍼런스 사이다",
+          "text": "It remaps eligible prims introduced through composition arcs and ranks between variants and references",
+          "textKo": "컴포지션 아크로 도입된 이동 가능한 프림의 경로를 재매핑하며 강도는 배리언트와 레퍼런스 사이다",
           "correct": true,
-          "explanationKo": "[정답] 리로케이트는 합성된 프림의 경로(네임스페이스 위치)를 바꿉니다. LIVERPS에서 E로, V와 R 사이에 있습니다.",
-          "explanationEn": "Relocates changes composed prim paths and occupies the E position between V and R in LIVERPS."
+          "explanationKo": "[정답] 원격 레이어 스택에서 도입된 이동 가능한 경로를 재매핑하며 E는 V와 R 사이입니다.",
+          "explanationEn": "Relocates remap eligible composed paths; E is between V and R."
         },
         {
           "id": "C",
@@ -3986,7 +3986,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 리로케이트는 프림 경로를 옮기며, 강도는 V와 R 사이입니다.\n\n왜 그런가요?\n최신 OpenUSD는 LIVRPS에 리로케이트(Relocates)를 더해 LIVERPS라고도 씁니다. 레퍼런스로 가져온 프림을 장면 안의 다른 경로에 보이게 할 때 쓰는 고급 기능입니다.\n\n기억 팁: LIVERPS의 E = rElocates, V와 R 사이.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 【참고: LIVERPS】 문단",
+      "explanationKo": "정답: B. 리로케이트는 합성 아크를 통해 원격 레이어 스택에서 도입된 이동 가능한 프림의 경로를 로컬 네임스페이스에 재매핑합니다. 임의의 로컬 프림을 옮기는 일반 명령이 아닙니다. LIVERPS에서 E는 V와 R 사이입니다.",
       "sourceIds": [
         "R12"
       ],
@@ -4003,7 +4003,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Relocates remaps composed prim paths within the scene namespace. In the extended LIVERPS strength mnemonic, the E represents relocates, positioned between variant sets and references. It can be used to move referenced namespace content without editing its source. Remember: E sits between V and R."
+      "explanationEn": "Relocates remap eligible composed prim paths introduced from a remote layer stack into the local namespace, subject to namespace constraints. This is not arbitrary local prim renaming. In LIVERPS, E is between V and R."
     },
     {
       "id": "Q-D2-009",
@@ -5005,20 +5005,20 @@
           "text": "The stage refuses to open and raises an exception",
           "textKo": "스테이지가 열리지 않고 예외가 발생한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 오류 = 전체 실패] 스테이지는 정상적으로 열립니다. 그 레퍼런스 하나만 해석되지 않고 경고가 남습니다.",
+          "explanationKo": "[오답] 유효하지 않은 레퍼런스가 있다고 해서 스테이지 전체가 반드시 열리지 않는 것은 아닙니다. 합성 오류를 확인하고 다른 기여 데이터와 구분합니다.",
           "explanationEn": "An unresolved reference does not necessarily make the entire stage fail to open."
         },
         {
           "id": "D",
-          "text": "It does not resolve: an error is reported and nothing is added",
-          "textKo": "해석되지 않는다. 오류가 보고되고 아무것도 합성되지 않는다",
+          "text": "The reference cannot resolve, a composition diagnostic is reported, and that reference contributes no content",
+          "textKo": "해당 레퍼런스가 해소되지 않아 컴포지션 진단이 보고되고 해당 참조의 콘텐츠가 기여하지 않는다",
           "correct": true,
-          "explanationKo": "[정답] 가져올 프림을 정할 수 없으므로 '해석되지 않은 레퍼런스' 오류가 보고되고, 그 프림 아래에는 아무 내용도 생기지 않습니다.",
+          "explanationKo": "[정답] 대상 프림을 찾을 수 없어 이 레퍼런스가 기여하는 내용은 없습니다. 합성 오류가 보고되며 기존 로컬 또는 다른 아크의 내용은 남을 수 있습니다.",
           "explanationEn": "Without a valid defaultPrim or explicit path, the reference is unresolved and contributes no content."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 레퍼런스가 해석되지 않고 아무것도 합성되지 않습니다.\n\n왜 그런가요?\n프림 경로를 생략한 레퍼런스는 대상 파일의 defaultPrim을 씁니다. defaultPrim이 없으면 대상이 없으므로 조용히 빈 프림이 됩니다. 그래서 에셋 파일에는 defaultPrim을 꼭 지정합니다.\n\n기억 팁: 경로 없는 레퍼런스는 defaultPrim이 있어야 동작한다.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 1번째 문단",
+      "explanationKo": "정답: D. 이 레퍼런스는 해석되지 않아 해당 아크로부터 내용이 합성되지 않습니다.\n\n왜 그런가요?\n외부 레퍼런스에서 대상 프림 경로를 생략하면 참조 레이어의 defaultPrim이 필요합니다. 유효한 defaultPrim이 없으면 합성 진단 메시지가 발생합니다. 스테이지 전체가 반드시 열리지 않는 것은 아니며, 대상 프림에 기존 로컬 데이터나 다른 아크의 데이터가 있다면 남을 수 있습니다.\n\n기억 팁: 경로 생략 = 유효한 defaultPrim 필요. 실패한 아크와 스테이지 전체 실패를 구분하세요.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 1번째 문단",
       "sourceIds": [
         "R09",
         "R07"
@@ -5052,11 +5052,11 @@
       "options": [
         {
           "id": "A",
-          "text": "Loads all payloads",
-          "textKo": "모든 페이로드를 로드한다",
+          "text": "Uses LoadAll as its initial load policy",
+          "textKo": "초기 로드 정책으로 LoadAll을 사용한다",
           "correct": true,
-          "explanationKo": "[정답] 기본 로드 정책은 LoadAll입니다. 따로 지정하지 않으면 스테이지를 열 때 모든 페이로드를 불러옵니다.",
-          "explanationEn": "LoadAll is the default initial load policy and loads payload contents."
+          "explanationKo": "[정답] 기본 초기 로드 정책은 LoadAll입니다. 활성 프림에서 도달할 수 있고 에셋 경로를 해석할 수 있는 페이로드를 로드합니다. 파일 누락이나 비활성 프림까지 해결해 주는 것은 아닙니다.",
+          "explanationEn": "LoadAll is the default initial load policy; reachable active payloads with resolvable assets can be loaded."
         },
         {
           "id": "B",
@@ -5084,7 +5084,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 기본은 모든 페이로드를 로드합니다.\n\n왜 그런가요?\n페이로드는 '끌 수 있는' 레퍼런스이지 '꺼져 있는' 레퍼런스가 아닙니다. 끄려면 Usd.Stage.LoadNone으로 열거나 필요 없는 경로를 Unload해야 합니다.\n\n기억 팁: 기본 = LoadAll, 끄려면 LoadNone.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 2번째 문단",
+      "explanationKo": "정답: A. 기본 초기 로드 정책은 LoadAll입니다.\n\n왜 그런가요?\n페이로드는 로드를 제어할 수 있는 컴포지션 아크입니다. 정상적으로 해석되는 활성 경로의 페이로드는 기본적으로 로드하지만, 파일이 없거나 경로를 해석할 수 없으면 LoadAll이어도 내용을 가져오지 못합니다. 로드를 미루려면 Usd.Stage.LoadNone을 지정하거나 필요한 경로를 선택적으로 Load/Unload합니다.\n\n기억 팁: 기본 정책 = LoadAll, 모든 에셋의 로드 성공을 보장하지는 않음.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」",
       "sourceIds": [
         "R10"
       ],
@@ -5100,7 +5100,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Usd.Stage.Open(path) uses LoadAll by default, so payload contents are initially loaded. To defer them, specify Usd.Stage.LoadNone or use suitable selective load and unload operations. Remember: payloads are load-controllable, not unloaded by default."
+      "explanationEn": "Usd.Stage.Open(path) defaults to LoadAll. This selects the initial load policy, not a guarantee that unresolved assets or inactive branches will compose. Use LoadNone or selective load/unload operations to control the working set."
     },
     {
       "id": "Q-D2-026",
@@ -5374,13 +5374,13 @@
           "text": "Correct, because payloads always speed up scenes and re-resolve paths",
           "textKo": "맞다. 페이로드는 항상 장면을 빠르게 하고 경로를 다시 해석하기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 페이로드 = 성능 만능] 작은 장면에서는 이점이 거의 없습니다. 페이로드는 경로를 고쳐 주지도 않습니다.",
+          "explanationKo": "[오답] 페이로드의 성능 효과는 장면과 실제 로드 정책에 따라 다르며 경로를 자동 복구하지 않습니다.",
           "explanationEn": "Payloads do not guarantee faster performance or automatically repair broken texture paths."
         },
         {
           "id": "B",
-          "text": "Payloads only add load control; they will not fix non-portable paths",
-          "textKo": "페이로드는 로드 제어만 더할 뿐, 이식성 없는 경로를 고치지 못한다",
+          "text": "Payloads provide deferred loading, not automatic path repair or guaranteed performance",
+          "textKo": "페이로드는 지연 로드를 제공하지만 경로를 자동 복구하거나 성능 향상을 보장하지 않는다",
           "correct": true,
           "explanationKo": "[정답] 페이로드는 '불러올지 말지'를 정하는 장치입니다. 모든 레퍼런스에 필요한 것도 아니고, 깨진 절대 경로는 상대 경로 등으로 따로 고쳐야 합니다.",
           "explanationEn": "Use payloads where deferred loading is valuable; repair non-portable asset paths independently."
@@ -5390,8 +5390,8 @@
           "text": "Correct, because payload opinions are stronger than reference ones",
           "textKo": "맞다. 페이로드 오피니언이 레퍼런스 오피니언보다 강하기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: P가 R보다 강하다] LIVRPS에서 페이로드(P)는 레퍼런스(R)보다 약합니다. 강도와 성능은 관계도 없습니다.",
-          "explanationEn": "References outrank payloads in LIVRPS, and strength ordering is not a performance guarantee."
+          "explanationKo": "[오답] 적용되는 합성 강도 순서에서 레퍼런스(R)가 페이로드(P)보다 강합니다. 강도는 성능 향상을 보장하지 않습니다.",
+          "explanationEn": "In the applicable composition strength ordering, references outrank payloads; this does not predict performance."
         },
         {
           "id": "D",
@@ -5403,7 +5403,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 페이로드는 로드 제어일 뿐, 경로 문제를 해결하지 않습니다.\n\n왜 그런가요?\n페이로드는 큰 장면에서 메모리를 아끼는 도구입니다. 작은 장면에서는 얻는 것이 거의 없고, 텍스처 경로가 깨진 문제는 경로를 이식 가능하게(상대 경로, 검색 경로) 고쳐야 해결됩니다.\n\n기억 팁: 페이로드 = 로드 스위치, 경로 수리 도구 아님.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 4번째 문단",
+      "explanationKo": "정답: B. 페이로드는 로드 제어이며 경로를 자동 수정하지 않습니다.\n\n왜 그런가요?\n페이로드는 필요할 때 무거운 내용을 로드하도록 설계할 수 있습니다. 성능 향상은 장면 구조, 로드 정책, 사용 환경에 따라 달라지므로 실제로 측정합니다. 깨진 텍스처 경로는 에셋 식별자·리졸버·패키징을 별도로 검증해야 합니다. 같은 합성 조건에서 레퍼런스는 페이로드보다 강하지만 강도가 성능을 보장하지는 않습니다.\n\n기억 팁: 선택 로드와 경로 해석은 별개.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 · 추가 기술 조건",
       "sourceIds": [
         "R10",
         "R09"
@@ -5835,16 +5835,16 @@
           "text": "Move both layers into a payload so that the conflict is hidden",
           "textKo": "충돌이 보이지 않도록 두 레이어를 페이로드로 옮긴다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 숨기면 해결] 페이로드로 옮겨도 충돌은 그대로입니다. 문제를 더 찾기 어렵게 만들 뿐입니다.",
-          "explanationEn": "Moving the conflict behind a payload does not resolve the competing intentions."
+          "explanationKo": "[오답] 페이로드로 옮기면 로드 경계와 합성 구조가 달라질 수 있지만, 두 팀의 의도 충돌이 자동으로 합의되는 것은 아닙니다.",
+          "explanationEn": "Moving data behind a payload can change load boundaries and composition structure, but it cannot establish agreement about the intended placement."
         },
         {
           "id": "D",
           "text": "Average the two positions so neither team's work is lost",
           "textKo": "어느 팀 작업도 잃지 않도록 두 위치를 평균한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 평균이 공평] USD는 값을 평균하지 않고, 평균 위치는 두 팀 누구의 의도와도 맞지 않습니다.",
-          "explanationEn": "USD does not average conflicting position opinions, and an average may satisfy neither team's intent."
+          "explanationKo": "[오답] 문제의 경쟁하는 위치 값은 자동 평균되지 않습니다. 수동 평균은 별도 설계 결정이며, 팀이 합의하지 않으면 원하는 결과라는 보장이 없습니다.",
+          "explanationEn": "Competing opinions on the stated position do not automatically average. A manually chosen average is a separate design decision that still needs agreement."
         }
       ],
       "answer": "A",
@@ -6081,8 +6081,8 @@
           "text": "In a separate 'shared' variant that is always selected",
           "textKo": "항상 선택되는 'shared'라는 별도 배리언트에",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 공통 배리언트를 만든다] 한 세트에서는 하나만 선택되므로 'shared'를 고르면 그리퍼를 고를 수 없습니다.",
-          "explanationEn": "Selecting a shared variant in the same set would prevent selection of a gripper variant at the same time."
+          "explanationKo": "[오답] 같은 gripper 세트에서는 유효한 이름의 대안이 최대 하나 선택됩니다. 그 세트에서 shared를 선택하면 다른 그리퍼 대안을 동시에 선택할 수 없습니다. 별도의 세트나 공통 원본을 사용하는 설계는 다른 경우입니다.",
+          "explanationEn": "Within the same gripper set, at most one valid named alternative can be selected. Selecting shared there prevents selecting a gripper alternative in that same set. A separate set or shared referenced asset is a different design."
         },
         {
           "id": "C",
@@ -6102,7 +6102,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 공통 부분은 배리언트 밖, 차이만 안에 둡니다.\n\n왜 그런가요?\n배리언트는 '서로 다른 부분'만 담아야 합니다. 공통 부분까지 각 배리언트에 복사하면 중복이 생기고, 공통 부분을 고칠 때 모든 배리언트를 고쳐야 합니다.\n\n기억 팁: 같은 것은 밖에 한 번, 다른 것만 안에.\n\n다시 볼 곳: 레슨 「배리언트 세트」 본문 4번째 문단",
+      "explanationKo": "정답: A. 이 설계에서는 공통 장착 플랜지를 배리언트 밖에 한 번 작성하고 선택별 차이를 안에 두는 것이 적절합니다.\n\n왜 그런가요?\n독립 복사본을 각 대안에 작성하면 공통 부분을 변경할 때마다 복사본을 관리해야 합니다. 공통 원본을 재사용하면 중복 관리와 불일치 위험을 줄일 수 있습니다. 이는 효율적인 설계 패턴이지 OpenUSD가 강제하는 문법 규칙은 아닙니다.\n\n기억 팁: 공통 구조는 공유하고 대안별 차이는 분리하세요.\n\n복습: 배리언트 세트.",
       "sourceIds": [
         "R11"
       ],
@@ -6117,7 +6117,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Author the shared mounting flange once outside the gripper variants. Each variant should contain only the opinions specific to that gripper, minimizing duplication and allowing the common flange to be updated in one place. Remember: shared content outside, differences inside."
+      "explanationEn": "For this design, author the shared flange once outside the gripper variants and place alternative-specific changes inside. Independent copies require repeated maintenance; shared references can also avoid duplication. This is a recommended authoring pattern, not a mandatory OpenUSD syntax rule."
     },
     {
       "id": "Q-D2-042",
@@ -6285,15 +6285,15 @@
         },
         {
           "id": "D",
-          "text": "Only the baked 'lift' opinions, with no variant set left",
-          "textKo": "구워진 'lift' 오피니언만 있고 배리언트 세트는 없다",
+          "text": "The composed lift result without the original selectable variant set",
+          "textKo": "원래 선택 가능한 배리언트 세트 없이 합성된 lift 결과",
           "correct": true,
-          "explanationKo": "[정답] Flatten은 지금 보이는 합성 결과를 그대로 굽습니다. 선택된 lift 내용만 일반 오피니언으로 남고, conveyor와 세트 구조는 사라집니다.",
+          "explanationKo": "[정답] 선택된 lift에서 실제 합성된 내용과 다른 유효한 합성 결과를 저장하며 원래 대안 구조는 사라집니다.",
           "explanationEn": "The active lift result is baked into the flattened layer, without the original variant set."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 선택된 'lift' 내용만 구워져 남습니다.\n\n왜 그런가요?\nStage.Flatten은 사진을 찍는 것과 같습니다. 지금 보이는 모습(lift)만 남고, 다른 선택지(conveyor)는 사진에 담기지 않습니다. 그래서 전달용으로 평탄화할 때는 대안을 잃는다는 점을 알고 써야 합니다.\n\n기억 팁: Flatten = 지금 모습만 찍은 사진.\n\n다시 볼 곳: 레슨 「배리언트 세트」 본문 5번째 문단",
+      "explanationKo": "정답: D. Stage.Flatten()은 현재 해소된 합성 결과를 기록합니다. lift의 유효한 결과는 남지만 원래 배리언트 세트와 conveyor 대안은 보존되지 않습니다. 공통 로봇 구조나 더 강한 오피니언 등 다른 유효한 합성 데이터도 결과에 포함됩니다. 원래 대안을 수정하려면 원본 구조를 보존해야 합니다.",
       "sourceIds": [
         "R11",
         "R29"
@@ -6311,7 +6311,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Stage.Flatten() captures the currently composed scene: the selected lift opinions are baked into the flattened result and the alternative conveyor configuration and variant set structure are not retained. This is useful for snapshots but removes the original selection flexibility. Remember: flatten captures the current composed result."
+      "explanationEn": "Stage.Flatten records the resolved composed result, including effective opinions from the selected lift variant and other contributing opinions. It removes the original selectable variant set and conveyor alternative. The result is not restricted to data authored inside lift."
     },
     {
       "id": "Q-D2-045",
@@ -6724,7 +6724,7 @@
           "text": "A stronger layer hides yours; settle ownership or reorder on purpose",
           "textKo": "더 강한 레이어가 내 값을 가린다. 소유권을 정하거나 순서를 의도적으로 바꾼다",
           "correct": true,
-          "explanationKo": "[정답] 프로퍼티 스택의 맨 위가 이긴 오피니언입니다. 내 값은 들어와 있지만 가려졌으므로, 누가 이 값을 소유할지 정하고 구조를 조정합니다.",
+          "explanationKo": "[정답] 이 사례에서는 스택과 실제 해소 값 5를 함께 확인했으므로 강한 오피니언이 내 값을 가립니다. 일반적으로 스택 첫 항목만으로 값을 단정하지 않습니다.",
           "explanationEn": "The stronger contribution explains the resolved value of 5; ownership and ordering should be reviewed intentionally."
         },
         {
@@ -6745,7 +6745,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 더 강한 레이어가 내 값을 가리고 있습니다.\n\n왜 그런가요?\n프로퍼티 스택은 강한 순서로 정렬된 출처 목록입니다. 맨 위 site_override.usda의 5가 이기고, 내 12는 그 아래에 있어 가려졌습니다. 해결은 삭제가 아니라 소유권 합의와 의도적인 순서 조정입니다.\n\n기억 팁: 스택 맨 위 = 승자.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 본문 2번째 문단(5번 항목)",
+      "explanationKo": "정답: B. 문제의 조건에서는 더 강한 레이어의 5가 내 값 12를 가립니다.\n\n왜 그런가요?\n프로퍼티 스택은 강한 순서로 기여 스펙을 보여 줍니다. 이 사례에서는 실제 해소 값도 5이므로 site_override.usda의 오피니언이 이긴다고 판단할 수 있습니다. 일반적으로 스택 맨 위의 스펙이 항상 최종 값을 제공하는 것은 아닙니다. 질의 시간, 기본값·타임 샘플·폴백과 GetResolveInfo(time)를 함께 확인하세요. 다른 팀의 레이어를 지우기보다 소유권과 합성 구조를 합의합니다.\n\n기억 팁: 스택은 단서, 실제 해소 값과 출처가 결론입니다.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 본문 2번째 문단(5번 항목)",
       "sourceIds": [
         "R13"
       ],
@@ -6771,8 +6771,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "A prim's override is authored correctly in a participating layer, but the prim does not appear in stage.Traverse() at all. Which cause should you check?",
-      "stemKo": "어떤 프림(Prim)의 오버라이드가 참여 중인 레이어(Layer)에 올바르게 작성되어 있는데, 그 프림이 stage.Traverse()에 전혀 나타나지 않습니다. 어떤 원인을 확인해야 합니까?",
+      "stem": "A prim's override is authored correctly in a participating layer, but the prim is missing from the stage's default traversal of active, loaded, defined, non-abstract prims. Which cause should you check?",
+      "stemKo": "프림의 오버라이드가 참여 레이어에 올바르게 작성되어 있지만, 활성·로드·정의 상태이며 추상 프림이 아닌 대상을 방문하는 기본 순회에서 프림이 나타나지 않습니다. 어떤 원인을 확인해야 합니까?",
       "options": [
         {
           "id": "A",
@@ -6808,7 +6808,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 비활성 상태와 로드 상태를 확인합니다.\n\n왜 그런가요?\n오피니언이 맞게 적혀 있어도 프림 자체가 합성 결과에 없으면 보이지 않습니다. 진단 체크리스트의 '레이어 참여'와 '로드 상태' 단계, 그리고 active 메타데이터를 확인합니다.\n\n기억 팁: 프림이 통째로 안 보이면 active와 로드 상태부터.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 본문 2번째 문단(2~3번 항목)",
+      "explanationKo": "정답: C. 비활성 상태와 로드 상태를 확인합니다.\n\n왜 그런가요?\n오피니언이 맞게 적혀 있어도 프림 자체가 합성 결과에 없으면 보이지 않습니다. 진단 체크리스트의 '레이어 참여'와 '로드 상태' 단계, 그리고 active 메타데이터를 확인합니다.\n\n기억 팁: 프림이 통째로 안 보이면 active와 로드 상태부터.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 본문 2번째 문단(2~3번 항목)\n\n기본 순회는 활성·로드·정의된 비추상 프림을 대상으로 합니다. 프림이 정의되지 않았거나 추상 클래스인 경우도 별도로 확인하세요.",
       "sourceIds": [
         "R13",
         "R10"
@@ -7922,7 +7922,7 @@
           "textKo": "경로를 계약으로 다룬다: 공지, 경로 매핑, 의존 샷 검증",
           "correct": true,
           "explanationKo": "[정답] 공개 경로는 하위 팀과의 약속입니다. 바꿀 때는 미리 알리고, 어느 경로가 어디로 갔는지 표를 주고, 그 경로를 쓰는 샷을 확인합니다.",
-          "explanationEn": "Coordinated migration and validation protect downstream work."
+          "explanationEn": "Downstream overrides and target paths may depend on the old public hierarchy. Announce the change, supply a path migration map, and validate dependent shots before release."
         },
         {
           "id": "B",
@@ -8056,8 +8056,8 @@
           "text": "Convenient, but its content changes over time, so it is not reproducible",
           "textKo": "편리하지만 내용이 시간에 따라 바뀌어 재현할 수 없다",
           "correct": true,
-          "explanationKo": "[정답] latest는 항상 최신 승인본을 따라가서 편리합니다. 대신 과거 장면을 똑같이 다시 열 수는 없습니다.",
-          "explanationEn": "Floating paths can change their resolved content."
+          "explanationKo": "[정답] 유동 경로는 최신 버전을 따라가도록 설정할 수 있지만 동일 경로가 다른 내용을 가리킬 수 있습니다. 불변 버전과 의존성을 기록해야 과거 상태를 검증할 수 있습니다.",
+          "explanationEn": "A mutable latest path can resolve to a different revision after publication. It is convenient for updates, but reliable reproduction requires recorded immutable inputs and a suitable resolver context."
         },
         {
           "id": "C",
@@ -8077,7 +8077,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 편리하지만 재현할 수 없습니다.\n\n왜 그런가요?\n버전 관리에는 두 목적이 있습니다. '항상 최신을 쓰고 싶다'(편의, latest 같은 유동 경로)와 '그때 장면을 그대로 열고 싶다'(재현, v1.4.0 같은 고정 경로)입니다. 상황에 따라 골라 씁니다.\n\n기억 팁: latest = 편의, v1.4.0 = 재현.\n\n다시 볼 곳: 레슨 「버전 관리와 재현성」 본문 2~3번째 문단",
+      "explanationKo": "latest 경로는 최신 배포본을 따라가도록 운영할 수 있어 편리하지만, 경로만으로 과거 결과의 재현성을 보장할 수 없습니다.\n\n왜 그런가요?\n오늘 latest가 v1.4.0을 가리키고 내일 v1.5.0을 가리키도록 바뀌면 동일한 샷 파일도 다른 에셋을 읽을 수 있습니다. latest라는 이름 자체가 자동 갱신을 수행하는 것은 아니며 실제 매핑과 배포 정책에 달려 있습니다.\n\n재현이 중요하면 불변 버전 또는 해시와 필요한 의존성, 해석 환경을 기록하고 재개방하여 검증합니다.\n\n복습: 버전 관리와 재현성.",
       "sourceIds": [
         "R14"
       ],
@@ -8136,7 +8136,7 @@
           "textKo": "누가 어느 버전을 언제 승인했는지 리뷰 시스템에 기록한다",
           "correct": true,
           "explanationKo": "[정답] 승인 기록에는 승인자, 시점, 정확한 버전이 있어야 합니다. 나중에 '무엇이 승인되었나'를 증명할 수 있습니다.",
-          "explanationEn": "A revision-linked approval log is auditable."
+          "explanationEn": "An approval record must identify the person, time and exact approved revision. This lets reviewers distinguish an approved immutable release from later changes."
         }
       ],
       "answer": "D",
@@ -8176,7 +8176,7 @@
           "textKo": "UsdSkel",
           "correct": false,
           "explanationKo": "[오답 · 함정: 'Us'로 시작하면 핵심 모듈] UsdSkel은 스켈레톤과 스키닝 스키마입니다. 경로 해석과는 관계가 없습니다.",
-          "explanationEn": "UsdSkel defines skeletal animation and skinning schemas."
+          "explanationEn": "UsdSkel defines skeletons, skinning and skeletal animation. Asset identifier resolution is handled by Ar and the configured asset resolver, not this schema family."
         },
         {
           "id": "B",
@@ -8249,7 +8249,7 @@
           "textKo": "누락 의존성을 해결하고 필요한 에셋의 불변 버전 또는 해시를 고정한 뒤 재개방하여 매니페스트를 검증한다",
           "correct": true,
           "explanationKo": "[정답] 의존성 검사는 목록을 제공하고 버전 고정 및 재현 검증은 동일한 입력을 다시 확보할 수 있게 합니다.",
-          "explanationEn": "An immutable, verified dependency manifest supports reproducibility."
+          "explanationEn": "A dependency manifest records the exact resources needed to recreate the release. Resolve missing resources, pin immutable revisions or verify hashes, and reopen using the intended resolver context to test completeness."
         },
         {
           "id": "C",
@@ -8269,7 +8269,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 누락 의존성을 해결하고 필요한 에셋의 불변 버전 또는 해시를 고정한 뒤 재개방하여 매니페스트를 검증한다\n\n왜 그런가요?\n의존성 검사는 목록을 제공하고 버전 고정 및 재현 검증은 동일한 입력을 다시 확보할 수 있게 합니다.\n\n다시 볼 곳: 레슨 「버전 관리와 재현성」 · 복습 키워드: 의존성 및 버전 매니페스트",
+      "explanationKo": "의존성 검사 결과를 출발점으로 삼아 누락 경로를 해결하고, 필요한 리소스의 불변 버전이나 해시를 기록한 뒤 다시 열어 확인해야 합니다.\n\n왜 그런가요?\n매니페스트(Manifest)는 장면을 만드는 데 사용한 입력 목록입니다. 루트 레이어뿐 아니라 연결된 레이어, 텍스처 등의 정확한 리비전도 필요합니다. 해시는 동일 내용인지 확인하는 데 도움이 되지만 실제 파일에 접근할 수 있어야 합니다.\n\n예: robot.usd v1.4.0과 steel.png의 고정 리비전을 기록하고, 다른 환경에서도 같은 리소스가 해석되는지 검증합니다.\n\n복습: 버전 관리와 재현성.",
       "sourceIds": [
         "R15"
       ],
@@ -8313,7 +8313,7 @@
           "textKo": "앞으로는 샷을 .usdc로 저장해 내용을 고정한다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 바이너리 = 동결] 인코딩을 바꿔도 latest 경로는 여전히 바뀌는 내용을 가리킵니다.",
-          "explanationEn": "Binary encoding does not freeze external dependencies."
+          "explanationEn": "Converting the shot to binary USDC does not freeze external references. A mutable latest path can still resolve to newer assets; retain and pin exact input revisions."
         },
         {
           "id": "C",
@@ -8622,7 +8622,7 @@
           "text": "When you want every application to understand the data automatically",
           "textKo": "모든 애플리케이션이 데이터를 자동으로 이해하기를 원할 때",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 스키마 = 자동 호환] 스키마를 만들어도 각 도구가 설치하고 지원해야 이해합니다. 자동으로 되지 않습니다.",
+          "explanationKo": "[오답] 스키마를 정의하거나 등록해도 각 소비 앱의 업무 의미 해석과 동작 구현은 별도로 필요합니다.",
           "explanationEn": "A custom schema does not automatically teach every application how to interpret or execute its semantics."
         },
         {
@@ -8630,7 +8630,7 @@
           "text": "When you want the data to render faster in the viewport",
           "textKo": "뷰포트에서 데이터를 더 빨리 렌더링하고 싶을 때",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 스키마 = 성능] 스키마는 데이터의 의미를 정합니다. 렌더 성능과는 관계가 없습니다.",
+          "explanationKo": "[오답] 스키마는 데이터 계약을 정의하며 뷰포트 성능 향상을 보장하지 않습니다.",
           "explanationEn": "A schema specifies a data model rather than guaranteeing faster viewport rendering."
         },
         {
@@ -8646,12 +8646,12 @@
           "text": "Whenever any new property is added to an asset, however small",
           "textKo": "에셋에 새 프로퍼티를 추가할 때마다(아무리 작아도)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 모든 확장은 스키마로] 소비자가 하나뿐인 값은 커스텀 프로퍼티로 충분합니다. 스키마는 유지보수 비용이 큽니다.",
+          "explanationKo": "[오답] 작은 내부 확장은 문서화한 커스텀 프로퍼티로 충분할 수 있습니다. 유지보수 비용과 소비자 요구를 비교합니다.",
           "explanationEn": "Not every custom property requires a schema; a narrow internal use can be handled with documentation and a typed attribute."
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 여러 소비자가 같은 의미를 공유해야 할 때입니다.\n\n왜 그런가요?\n스키마의 가치는 '합의된 의미'입니다. 여러 도구가 같은 데이터를 같은 뜻으로 읽어야 할 때 그 합의를 문서가 아닌 정의 파일로 강제하는 것이 스키마입니다.\n\n기억 팁: 공유 의미가 기준.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 본문 4번째 문단(3단계)",
+      "explanationKo": "정답: C. 여러 소비자가 공통 이름·타입·폴백의 계약을 필요로 할 때 커스텀 스키마를 고려합니다. 먼저 표준 스키마를 확인하고, 간단한 내부 데이터는 문서화한 커스텀 프로퍼티로 해결할 수 있습니다. 스키마 정의 및 등록은 데이터 계약을 제공하지만 앱의 업무 의미 해석이나 물리 동작을 자동 구현하지는 않습니다.",
       "sourceIds": [
         "R05",
         "R20"
@@ -8683,10 +8683,10 @@
       "options": [
         {
           "id": "A",
-          "text": "Each consumer must install the schema and implement support for it",
-          "textKo": "각 소비자가 스키마를 설치하고 지원 기능을 구현해야 한다",
+          "text": "Consumers need access to the shared schema definition and support for its intended meaning",
+          "textKo": "소비 도구에 공유 스키마 정의와 그 의미에 대한 지원이 필요하다",
           "correct": true,
-          "explanationKo": "[정답] 스키마는 '읽는 법'을 정의할 뿐입니다. 협력사 도구마다 스키마 플러그인을 설치하고 그 값을 해석하는 기능을 만들어야 합니다.",
+          "explanationKo": "[정답] 등록된 스키마 정의는 이름·타입·폴백을 공유하는 수단입니다. 일반 USD API로 이미 작성된 속성을 읽는 것과 가반하중의 업무 의미를 이해하는 것은 별개입니다. 스키마 기반 기능이 필요하면 해당 정의를 사용할 수 있어야 하며, 업무 규칙은 소비 도구가 지원해야 합니다.",
           "explanationEn": "Each consumer needs the relevant schema registration or plugin and support for its intended semantics."
         },
         {
@@ -8715,7 +8715,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 각 소비자가 스키마를 설치하고 지원해야 합니다.\n\n왜 그런가요?\n스키마는 사전과 같습니다. 사전을 만들어 공개해도 상대가 그 사전을 갖고 읽는 법을 익혀야 뜻이 통합니다. 그리고 사전을 만든 쪽에는 배포, 버전 관리, 문서화 책임이 생깁니다.\n\n기억 팁: 스키마 공개 ≠ 모두가 이해.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 본문 5번째 문단",
+      "explanationKo": "정답: A. 소비 도구에 공유 정의와 의미 해석 지원이 필요합니다.\n\n왜 그런가요?\n스키마를 공개하는 것만으로 다른 도구의 동작이 바뀌지 않습니다. 이미 작성된 속성은 일반 USD API로 읽을 수 있는 경우도 있지만, 스키마의 등록된 폴백이나 의미를 이용하려면 해당 정의와 소비 도구의 지원이 필요합니다. 배포·문서화·버전 관리와 소비 도구 검증이 중요합니다.\n\n기억 팁: 공개 ≠ 등록 ≠ 의미 해석.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」",
       "sourceIds": [
         "R05",
         "R20"
@@ -8731,7 +8731,7 @@
         ],
         "reviewedOn": "2026-12-10"
       },
-      "explanationEn": "Publishing SssPayloadAPI establishes a shared data definition, not universal tool behavior. Partner tools must have the schema available and implement the interpretation needed for payload ratings. The publisher must also manage documentation, distribution and versions. Remember: a published schema is not automatic interoperability."
+      "explanationEn": "Publishing a schema does not create application behavior. Authored attributes may be readable through generic USD APIs without schema registration; consumers relying on the registered definition need access to it and must support the intended business semantics."
     },
     {
       "id": "Q-D3-031",
@@ -9013,7 +9013,7 @@
           "text": "Track which checks depend on which inputs; rerun only those affected",
           "textKo": "검사별 입력 의존성을 기록해 영향받는 검사만 다시 실행한다",
           "correct": true,
-          "explanationKo": "[정답] 검사마다 의존하는 입력을 기록해 두면, 바뀐 입력에 연결된 검사만 골라 다시 돌릴 수 있습니다.",
+          "explanationKo": "[정답] 신뢰할 수 있는 입력-검사 의존성 목록을 사용해 영향을 받는 검사를 찾습니다. 불확실하면 범위를 넓혀 검증합니다.",
           "explanationEn": "A check-to-input dependency map supports targeted revalidation after a change."
         },
         {
@@ -9034,7 +9034,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 검사와 입력의 의존 관계를 기록해 영향받는 것만 다시 실행합니다.\n\n왜 그런가요?\n'입력이 바뀌면 관련 검사를 다시'가 원칙입니다. 어떤 검사가 어떤 입력을 쓰는지 알고 있으면, 메시가 바뀌었을 때 충돌체·UV 검사만 다시 돌리고 무관한 검사는 건너뛸 수 있습니다.\n\n기억 팁: 검사마다 '무엇에 의존하나'를 적어 둔다.\n\n다시 볼 곳: 레슨 「의존성과 핸드오프」 본문 4번째 문단과 【보충】 문단 ③",
+      "explanationKo": "정답: B. 검사별 입력·버전·환경 의존성을 기록합니다. 변경된 입력에서 영향을 받는 검사를 찾아 다시 실행하고, 나머지 검사의 기존 근거는 실제 의존성이 변하지 않았을 때만 재사용합니다. 의존성 목록이 불완전하거나 영향 범위가 불명확하면 검사를 넓혀야 합니다.",
       "sourceIds": [
         "R16"
       ],
@@ -9049,7 +9049,7 @@
         ],
         "reviewedOn": "2026-12-10"
       },
-      "explanationEn": "Record which validation checks depend on which input assets or properties. When an input changes, invalidate and rerun the affected checks rather than blindly repeating every unrelated check. This approach requires a reliable dependency map. Remember: track inputs for each check."
+      "explanationEn": "Record which validation checks depend on which input assets or properties. When an input changes, invalidate and rerun the affected checks rather than blindly repeating every unrelated check. This approach requires a reliable dependency map. Remember: track inputs for each check. If dependencies are incomplete or uncertain, broaden the revalidation scope."
     },
     {
       "id": "Q-D3-036",
@@ -9392,7 +9392,7 @@
           "text": "Relative (anchored) paths to dependencies packaged with the asset",
           "textKo": "함께 패키징한 의존 파일을 가리키는 상대(anchored) 경로",
           "correct": true,
-          "explanationKo": "[정답] 상대 경로는 에셋 파일 위치를 기준으로 해석되므로 폴더째 옮겨도 그대로 동작합니다.",
+          "explanationKo": "[정답] 레이어 기준 상대 경로와 동일한 디렉터리 구조를 유지하면 이식성이 높아집니다. 리졸버 환경과 의존 파일의 실제 존재 여부도 확인해야 합니다.",
           "explanationEn": "Layer-relative paths to accompanying assets can remain valid when the complete folder moves."
         },
         {
@@ -9408,7 +9408,7 @@
           "text": "Paths stored in string attributes instead of asset-valued attributes",
           "textKo": "asset 타입 어트리뷰트 대신 문자열 어트리뷰트에 적어 둔 경로",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 문자열이 더 유연] 문자열은 에셋 해석과 의존성 수집 대상이 아닙니다. 패키징할 때 빠집니다.",
+          "explanationKo": "[오답] 일반 문자열은 USD의 에셋 값으로 자동 인식되지 않습니다. 별도 사용자 정의 처리 없이 에셋 의존성 수집에 기대면 누락될 수 있습니다.",
           "explanationEn": "Ordinary string values are not equivalent to asset-valued properties for standard asset resolution and dependency discovery."
         },
         {
@@ -9421,7 +9421,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 함께 패키징한 파일을 상대 경로로 가리킵니다.\n\n왜 그런가요?\n가이드라인의 의존성 항목은 '상대 경로 사용, 텍스처 동봉, 외부 절대 경로 금지'입니다. 그래야 납품 폴더를 어디에 두든 같은 결과가 나옵니다.\n\n기억 팁: 상대 경로 + 동봉 = 이식성.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 본문 2번째 문단(의존성)",
+      "explanationKo": "정답: A. 동봉한 의존 파일을 레이어에 기준점을 둔 상대 경로로 가리킵니다.\n\n왜 그런가요?\n예를 들어 ./textures/base.png처럼 작성 레이어 기준으로 해석되는 경로를 사용하고 의존 파일과 상대적인 디렉터리 구조를 함께 유지하면 다른 환경으로 옮기기 쉽습니다. 단순 상대 경로도 리졸버 설정에 따라 해석 방식이 다를 수 있습니다. 수신 환경에서 모든 의존성이 해석되는지 실제로 열어 검증하세요.\n\n기억 팁: 기준 경로 + 의존 파일 + 수신 환경 검증.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 본문 2번째 문단(의존성)",
       "sourceIds": [
         "R15",
         "R17"
@@ -9593,8 +9593,8 @@
           "text": "customData",
           "textKo": "customData",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 표시만 하면 최적화] customData는 메모입니다. 메모리 사용에 영향을 주지 않습니다.",
-          "explanationEn": "customData annotations do not implement memory-sharing optimizations."
+          "explanationKo": "[오답 · 함정: 메타데이터가 자동 최적화] customData는 사용자 정의 정보를 기록하는 기능입니다. 그 정보만 작성한다고 동일 선반의 씬 구조가 자동 공유되지는 않습니다.",
+          "explanationEn": "customData records application-defined metadata. It does not automatically make the repeated shelf hierarchies share a prototype or implement the requested memory optimization."
         },
         {
           "id": "C",
@@ -9737,7 +9737,7 @@
           "textKo": "샷의 모든 레퍼런스를 페이로드로 한꺼번에 바꾼다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 페이로드가 만능] 페이로드는 로딩 문제용입니다. 서로 덮어쓰는 문제는 그대로 남습니다.",
-          "explanationEn": "Payloads control loading, not team edit ownership."
+          "explanationEn": "Payloads control which content is loaded. They do not assign ownership of authored opinions; define workstream responsibilities and edit targets to address overwrites."
         }
       ],
       "answer": "C",
@@ -10417,7 +10417,7 @@
           "text": "Storm",
           "textKo": "Storm",
           "correct": true,
-          "explanationKo": "[정답] Storm(HdStorm)은 OpenUSD에 포함된 실시간 렌더 델리게이트이고, usdview가 기본으로 사용합니다.",
+          "explanationKo": "[정답] Storm은 usdview에서 일반적으로 사용할 수 있는 실시간 래스터화 렌더러입니다. 실제 렌더러는 빌드와 설정에 따라 달라질 수 있습니다.",
           "explanationEn": "Storm is the included real-time renderer used by usdview."
         },
         {
@@ -10438,7 +10438,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. Storm(HdStorm)입니다.\n\n왜 그런가요?\nOpenUSD에는 실시간 렌더 델리게이트 Storm이 들어 있고, usdview가 이를 사용합니다. 오답 선택지 세 개는 모두 OpenUSD에 실제로 있는 이름이라 헷갈리기 쉽습니다. Crate는 파일 저장 방식, UsdImaging은 씬 델리게이트, Hydra는 프레임워크입니다.\n\n기억 팁: Hydra(구조) 위에서 Storm(렌더러)이 그린다.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계",
+      "explanationKo": "정답: B. Storm(HdStorm)입니다.\n\n왜 그런가요?\nStorm은 OpenUSD에 포함된 실시간 래스터화 렌더러로 usdview에서 일반적으로 사용됩니다. 실제 선택되는 렌더러는 빌드와 사용자 선택에 따라 달라질 수 있습니다. Crate는 파일 인코딩, UsdImaging은 USD 장면과 렌더링 시스템의 연결, Hydra는 프레임워크입니다.\n\n기억 팁: Hydra는 구조, Storm은 렌더러.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계",
       "sourceIds": [
         "R18"
       ],
@@ -10504,7 +10504,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 한 번 연결하고 델리게이트만 바꿔 렌더러를 전환할 수 있습니다.\n\n왜 그런가요?\n분리의 이점은 재사용입니다. 앱 쪽과 렌더러 쪽이 각각 Hydra에만 맞추면 되므로, 서로를 일일이 알 필요가 없습니다. 단, 연결이 된다고 이미지가 똑같아지는 것은 아닙니다(선택지 A의 함정).\n\n기억 팁: 분리 = 한 번 연결, 여러 렌더러.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 1–2단계",
+      "explanationKo": "정답: D. 한 번 연결하고 델리게이트만 바꿔 렌더러를 전환할 수 있습니다.\n\n왜 그런가요?\n분리의 이점은 재사용입니다. 앱 쪽과 렌더러 쪽이 각각 Hydra에만 맞추면 되므로, 서로를 일일이 알 필요가 없습니다. 단, 연결이 된다고 이미지가 똑같아지는 것은 아닙니다(렌더러마다 결과가 다를 수 있음).\n\n기억 팁: 분리 = 한 번 연결, 여러 렌더러.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 1–2단계",
       "sourceIds": [
         "R18"
       ],
@@ -10597,8 +10597,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "Which sequence best describes how data flows when a USD stage is viewed through Hydra?",
-      "stemKo": "USD 스테이지(Stage)를 Hydra로 볼 때 데이터가 흐르는 순서를 가장 잘 설명한 것은 무엇입니까?",
+      "stem": "In the traditional Hydra 1.x scene-delegate architecture, which sequence best describes the conceptual flow from a composed USD stage to rendering?",
+      "stemKo": "전통적인 Hydra 1.x 씬 델리게이트 아키텍처에서 합성된 USD 스테이지부터 렌더링까지의 개념적 흐름을 가장 잘 설명하는 순서는 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -10621,7 +10621,7 @@
           "text": "USD stage → scene delegate (UsdImaging) → render index → render delegate",
           "textKo": "스테이지 → 씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트",
           "correct": true,
-          "explanationKo": "[정답] 씬 델리게이트가 장면 정보를 넘기고, 렌더 인덱스가 변경을 관리하고, 렌더 델리게이트가 이미지를 만듭니다.",
+          "explanationKo": "[정답] 전통적인 Hydra 구조에서 씬 델리게이트가 장면 데이터를 제공하고 렌더 인덱스가 변경을 관리하며 렌더 델리게이트가 렌더링합니다.",
           "explanationEn": "The scene delegate exposes stage data, the render index coordinates scene information, and the render delegate renders it."
         },
         {
@@ -10629,12 +10629,12 @@
           "text": "USD stage → render delegate directly, without a scene delegate or render index",
           "textKo": "USD 스테이지에서 렌더 델리게이트로 바로 전달 (씬 델리게이트와 렌더 인덱스 없이)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 중간 단계 생략] Hydra 구조에서는 씬 델리게이트와 렌더 인덱스를 거칩니다. 이 중간 단계 덕분에 렌더러를 바꿔 끼울 수 있습니다.",
+          "explanationKo": "[오답] 문제의 전통적 구조에서는 씬 델리게이트와 렌더 인덱스의 역할을 생략할 수 없습니다. 최신 씬 인덱스 구조와 구분하세요.",
           "explanationEn": "The intermediate interfaces in traditional Hydra enable separation of scene integration from renderer implementation."
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 스테이지 → 씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트입니다.\n\n왜 그런가요?\n비유로 정리하면 '문서 → 인쇄용 데이터로 변환 → 인쇄 대기열 → 프린터 드라이버' 순서입니다. 방향은 항상 데이터에서 그림 쪽 한 방향입니다.\n\n기억 팁: '넘기고(씬) → 관리하고(인덱스) → 그린다(렌더)'.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2–3단계",
+      "explanationKo": "정답: C. 전통적인 Hydra 1.x 구조에서는 스테이지 → 씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트 순서로 이해할 수 있습니다.\n\n왜 그런가요?\n이는 기존 구조에서 장면 데이터를 노출하고 변경을 관리하고 렌더링하는 역할을 구별하기 위한 교육용 흐름입니다. 최신 Hydra는 씬 인덱스 기반 아키텍처도 사용하므로 모든 버전이 이 구조를 그대로 따른다고 일반화하지 않습니다.\n\n기억 팁: 기존 구조에서는 데이터 제공 → 관리 → 렌더링.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2–3단계",
       "sourceIds": [
         "R18"
       ],
@@ -11116,7 +11116,7 @@
           "text": "A new sublayer stack that keeps the same composition arcs",
           "textKo": "같은 컴포지션 아크를 유지한 새 서브레이어 스택",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 평탄화는 구조 정리] Flatten은 아크를 남기지 않습니다. 결과는 레이어 하나입니다.",
+          "explanationKo": "[오답] 원래 서브레이어 스택을 유지하는 연산이 아닙니다. 인스턴싱 보존용 내부 레퍼런스가 생성될 수 있다는 예외와 구분합니다.",
           "explanationEn": "Stage flattening does not retain the original sublayer stack and its authoring structure."
         },
         {
@@ -11137,15 +11137,15 @@
         },
         {
           "id": "D",
-          "text": "One layer with the arcs resolved into plain opinions",
-          "textKo": "아크가 일반 오피니언으로 풀린 레이어 하나",
+          "text": "One layer capturing the composed result, with most original arcs resolved",
+          "textKo": "대부분의 원래 아크가 해소된 합성 결과 레이어 하나",
           "correct": true,
-          "explanationKo": "[정답] 합성 결과를 레이어 하나로 굽습니다. 레퍼런스·서브레이어 같은 아크는 사라지고 그 결과 값만 남습니다.",
-          "explanationEn": "A flattened layer captures the composed result rather than retaining the original external composition arcs."
+          "explanationKo": "[정답] 현재 합성 결과를 한 레이어에 기록합니다. 원래 합성 아크와 인스턴싱을 보존하기 위한 새 내부 레퍼런스를 구분합니다.",
+          "explanationEn": "The output captures the composed result in one layer. New internal references can preserve scenegraph instancing; they are distinct from original source arcs."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 아크가 풀린 레이어 하나를 만듭니다.\n\n왜 그런가요?\nFlatten은 '지금 보이는 합성 결과를 사진처럼 굽기'입니다. 아크와 출처 정보가 사라지고, 배리언트는 선택된 것만 남습니다. 단순히 레이어 파일을 이어 붙이는 것과는 다릅니다.\n\n기억 팁: Flatten = 합성 결과를 한 장으로 굽기.\n\n다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 본문 3번째 문단",
+      "explanationKo": "정답: D. 현재 합성 결과를 하나의 레이어로 기록합니다. 원래 서브레이어, 레퍼런스, 배리언트 등의 아크 구조는 해소되지만 씬그래프 인스턴싱을 보존하기 위한 새로운 내부 레퍼런스가 생성될 수 있습니다. 선택되지 않은 배리언트는 보존되지 않습니다. 렌더링이나 USDZ 패키징과도 다릅니다.",
       "sourceIds": [
         "R29"
       ],
@@ -11663,7 +11663,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 형상과 재질이 맞게 보이면 충분합니다.\n\n왜 그런가요?\n상호운용성은 '모든 것을 완벽히 왕복'이 아니라 '이 경계에서 무엇이 살아남아야 하는가'를 정하는 것입니다. 시뮬레이션용이라면 조인트·질량·충돌체가, 시각화용이라면 형상·재질이 핵심입니다.\n\n기억 팁: 수용 기준은 소비자 목적에 맞춘다.\n\n다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 본문 1번째, 4번째 문단",
+      "explanationKo": "정답: D. 이 고객에게 필요한 형상과 재질의 시각적 충실도를 대상 뷰어에서 확인합니다.\n\n왜 그런가요?\n수용 기준은 소비자의 목적과 합의된 요구사항에 맞춥니다. 보기 전용이라면 필요한 형상·재질의 외관, 허용 오차 및 관찰 조건을 정하고 검사합니다. 편집 가능한 물리 데이터 왕복은 별도 요구가 없다면 필수가 아닙니다. 다른 고객이나 용도에서는 추가 기준이 필요할 수 있습니다.\n\n기억 팁: 목적 → 요구사항 → 검증 기준.\n\n복습: 상호운용성과 데이터 교환.",
       "sourceIds": [
         "R16"
       ],
@@ -11915,8 +11915,8 @@
           "text": "Both only change how prims are colored in the viewport",
           "textKo": "둘 다 뷰포트에서 프림 색만 바꾼다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 표시 기능] 둘 다 색과는 관계가 없습니다. 메모리와 로딩에 관한 기능입니다.",
-          "explanationEn": "Neither mechanism is primarily a viewport-color control."
+          "explanationKo": "[오답 · 함정: 뷰포트 색상 기능] 페이로드는 어떤 내용을 로드할지 결정하고 인스턴싱은 반복 구조를 공유합니다. 둘 다 색상을 지정하기 위한 기능은 아닙니다.",
+          "explanationEn": "Viewport color comes from scene properties and rendering behavior. Payloads control content loading; instancing shares equivalent scene structure. Neither is a dedicated color-setting mechanism."
         }
       ],
       "answer": "A",
@@ -11948,8 +11948,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "100 racks reference the same asset and are marked instanceable. How many prototypes does the stage create?",
-      "stemKo": "랙 100개가 같은 에셋을 레퍼런스(Reference)하고 instanceable로 표시되어 있습니다. 스테이지(Stage)는 프로토타입(Prototype)을 몇 개 만듭니까?",
+      "stem": "100 racks reference the same asset, are valid native instances, and have identical instancing keys (including the same composition, variant selections and relevant load rules). Considering only these racks, how many prototypes do they share?",
+      "stemKo": "랙 100개가 같은 에셋을 참조하며 유효한 네이티브 인스턴스입니다. 합성 구조, 배리언트 선택 및 관련 로드 규칙을 포함한 인스턴싱 키가 모두 같습니다. 이 랙들만 고려할 때 공유하는 프로토타입은 몇 개입니까?",
       "options": [
         {
           "id": "A",
@@ -11980,12 +11980,12 @@
           "text": "1",
           "textKo": "1",
           "correct": true,
-          "explanationKo": "[정답] 100개 모두 컴포지션이 같으므로 하나의 프로토타입을 공유합니다. stage.GetPrototypes()로 확인할 수 있습니다.",
-          "explanationEn": "With equivalent composition, all 100 rack instances can share one prototype, which can be inspected with stage.GetPrototypes()."
+          "explanationKo": "[정답] 동일한 인스턴싱 키를 가진 실제 인스턴스 100개는 하나의 프로토타입을 공유합니다. 다른 랙과 무관한 스테이지의 프로토타입은 계산하지 않습니다.",
+          "explanationEn": "The 100 valid native instances with identical instancing keys share one prototype. Unrelated prototypes are outside the question."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 프로토타입은 1개입니다.\n\n왜 그런가요?\n프로토타입 수는 인스턴스 수가 아니라 '서로 다른 컴포지션의 종류 수'입니다. 100개가 모두 같은 에셋, 같은 배리언트 선택이면 하나를 공유합니다. 배리언트 선택이 다른 랙이 있으면 그만큼 프로토타입이 늘어납니다.\n\n기억 팁: 프로토타입 수 = 서로 다른 구성의 수.\n\n다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 본문 3번째 문단",
+      "explanationKo": "정답: D. 문제의 100개 랙은 모두 유효한 네이티브 인스턴스이고 인스턴싱 키가 동일하므로 이 랙들은 하나의 프로토타입을 공유합니다. 동일한 에셋 경로만으로 공유가 보장되지는 않습니다. 배리언트 선택 또는 관련 로드 규칙이 달라지면 다른 기존 프로토타입을 재사용하거나 새 프로토타입을 생성할 수 있습니다.",
       "sourceIds": [
         "R26"
       ],
@@ -12178,12 +12178,12 @@
           "text": "Give that rack its own variant selection, or de-instance only it",
           "textKo": "그 랙만 다른 배리언트를 고르거나 인스턴싱을 해제한다",
           "correct": true,
-          "explanationKo": "[정답] 파손 배리언트를 고르면 그 랙만 별도 프로토타입을 쓰고, 나머지는 계속 공유합니다. 한 개만 해제하는 방법도 있습니다.",
-          "explanationEn": "A separate variant configuration or de-instancing the single exceptional rack supports the unique damage state."
+          "explanationKo": "[정답] 적절한 파손 배리언트가 있다면 선택합니다. 기존 호환 프로토타입을 재사용하거나 새 프로토타입이 생성될 수 있습니다. 대안이 없다면 해당 랙만 인스턴싱을 해제하고 수정합니다.",
+          "explanationEn": "Select an authored damage variant on the instance root if available; the changed key may reuse an existing prototype or create a new one. Otherwise de-instance that rack and author its descendant change."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 그 랙만 다른 배리언트를 고르거나 인스턴싱을 해제합니다.\n\n왜 그런가요?\n인스턴싱의 이점(공유)과 개별 편집 필요 사이의 균형 문제입니다. 다른 배리언트를 고른 랙은 별도 프로토타입이 생기므로, 예외가 적을 때는 이 방법이 메모리 이점을 대부분 지킵니다.\n\n기억 팁: 예외는 배리언트로, 공유는 유지.\n\n다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 본문 4번째 문단",
+      "explanationKo": "정답: D. 인스턴스 루트에 작성된 파손 배리언트가 있다면 선택합니다. 없다면 해당 랙만 인스턴싱을 해제하고 적절한 편집 대상 레이어에 하위 선반 변경을 작성합니다.\n\n왜 그런가요?\n인스턴스 프록시는 직접 편집할 수 없습니다. 배리언트 선택으로 인스턴스 키가 달라지면 호환되는 기존 프로토타입을 재사용하거나 새 프로토타입을 생성할 수 있습니다.\n\n기억 팁: 예외는 개별 구성으로, 다른 랙의 공유는 유지.\n\n다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 · 개별 편집의 조건",
       "sourceIds": [
         "R26",
         "R11"
@@ -12201,7 +12201,7 @@
         ],
         "reviewedOn": "2026-12-10"
       },
-      "explanationEn": "Select an authored damage variant for the exceptional rack, if available, or disable instanceability only for that rack and author its unique changes. A different variant may create a distinct prototype, while the unaffected racks continue sharing their original structure. Remember: isolate exceptions without sacrificing sharing elsewhere."
+      "explanationEn": "Select an authored damage variant on the instance root if available; the changed key may reuse an existing prototype or create a new one. Otherwise de-instance that rack and author its descendant change."
     },
     {
       "id": "Q-D4-037",

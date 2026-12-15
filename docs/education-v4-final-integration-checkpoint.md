@@ -1,0 +1,12 @@
+# v4.0 integration checkpoint — HOLD
+Date: 2026-12-15 (KST). Production main: 08332a24692605232ece5ef6f941659b9d4bdf8d. Education #150: 4caeb0cc85e4f9f9867282dca08cf2c04cb1a82c. Stacked selection recovery #152: f94597a6cb412d6a040ad495780a2e321b3316da.
+## Main reconciliation
+Main and #152 diverged by 10 and 148 commits; main-only changed paths are index.html, release.json, sw.js, tests/e2e/academy.spec.mjs, tools/check-lesson-diagrams.mjs, tools/check-preview.mjs, tools/check-product-dashboard.mjs. Readback: diagrams and preview guards have identical blob SHAs; E2E and dashboard guard retain all main lines and add candidate coverage. In index.html selection source and primer rendering extend main to extra terms; questionHelpMarkup retains selectable bilingual rendering and timed exclusion, with question-specific concept/feedback; resumeBank retains original archives and adds 48 v4 archived questions. Candidate worker includes new archive. Candidate build .31/cache v131 supersede .30/v130. Retain candidate content, do not overwrite it with main.
+## Remaining PRs
+- #135: separately reconcile unique education quality workflow/check, performance comparison, examples audit, historical archive and semantic D1 notes; do not replace newer bank packs.
+- #139: question-specific help exists in candidate; compare records for residual unique changes and stale stem guards.
+- #140: compare active question/lesson revisions and historical archive by ID/revision; never wholesale copy old shards.
+- #143: compare subtopic navigation and readability additions separately; candidate contains extra terminology and evaluation protocol.
+## Verified versus pending
+Main four push workflows success; #150 four PR workflows success; #152 only lesson runtime workflow observed (49509826452 success). Full main-target CI required. Stage22 ledger report: 54/850 author-level semantic reviews, 26/300 help reviews, 40/63 absolute-choice flags reviewed; screening flags are not defect count. 796/850, 274/300 and 23 flags remain; independent review not complete. Stage22 flags QM-06-009, QM-05-017, Q-D1-009 and unresolved QM-01-026 require targeted follow-up. Do not mark full semantic review complete from structural checks.
+Release gates: resolve remaining unique changes; all main-target CI including 3 browser engines; previous timed draft recovery, highlights/vocabulary, offline/account sync; real Samsung/Chrome/Safari and live translation; production version/cache only after approval. No production merge/deploy while HOLD.

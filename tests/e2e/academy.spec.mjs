@@ -925,6 +925,7 @@ test('Beginner v3: 30 distinct bilingual primers, prerequisites and compact resp
         const d=document.createElement('div');d.innerHTML=beginnerPrimerMarkup(l,lang,library);
         const root=d.querySelector('.beginner-primer');
         if(!root||root.dataset.primerId!==l.id||root.querySelectorAll('dt').length<2||!root.querySelector('.beginner-takeaway'))return {error:l.id+'/'+lang,checked:details.length};
+        const extra=beginnerExtraTerms[l.id];if(!extra||root.querySelectorAll('dt').length!==beginnerPrimerData[l.id].terms.length+1||![...root.querySelectorAll('dt')].some(el=>el.textContent===extra[0]))return {error:l.id+'/'+lang+'/extra-term',checked:details.length};
         if((lang==='ko'&&root.querySelector('[lang="en"]:not([data-highlight-field^="primer-name-"])'))||(lang==='en'&&root.querySelector('[lang="ko"]'))||(lang==='both'&&(!root.querySelector('[lang="ko"]')||!root.querySelector('[lang="en"]'))))return {error:l.id+'/language',checked:details.length};
         if(root.querySelectorAll('dt [data-highlight-field^="primer-name-"][lang="en"]').length!==root.querySelectorAll('dt').length)return {error:l.id+'/selectable terminology',checked:details.length};
         if(root.querySelectorAll('.beginner-prereqs button').length!==(l.prerequisiteLessonIds||[]).length)return {error:l.id+'/prereqs',checked:details.length};
@@ -1095,6 +1096,62 @@ test('Samsung Internet installation: manual fallback and native prompt when avai
  await expect(page.locator('#pwaTopInstall')).toBeHidden();
 });
 
+test('Beginner v3.1: detailed explanation navigation preserves all source text and highlight offsets',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.locator('nav button[data-tab="road"]').click();
+  await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
+  await page.locator('#lessonList .lesson-action').first().click();
+  const counts=await page.evaluate(()=>{
+    let ko=0,en=0;
+    for(const l of library)for(const field of ['ko','summaryEn']){
+      const source=highlightSource(l,field),rows=readerDetailTopics(source,field);
+      if(rows.length<2||rows.some((r,i)=>r.offset<0||r.offset>=source.length||(i>0&&r.offset<=rows[i-1].offset)))return {error:l.id+'/'+field};
+      if(field==='ko')ko+=rows.length;else en+=rows.length;
+    }
+    return {error:null,ko,en};
+  });
+  expect(counts.error).toBeNull();
+  expect(counts.ko).toBeGreaterThanOrEqual(60);
+  expect(counts.en).toBeGreaterThanOrEqual(60);
+  await page.locator('#readerJump').selectOption('explanation');
+  const original=await page.locator('#highlightText').textContent();
+  const offset=await page.evaluate(()=>readerDetailTopics(library[0].explanationKo,'ko').at(-1).offset);
+  await page.locator('#readerDetail-ko').selectOption(String(offset));
+  expect(await page.locator('#highlightText').textContent()).toBe(original);
+  expect(await page.evaluate(()=>state.readerPosition[library[0].id].section)).toBe('explanation');
+  const reached=await page.evaluate(off=>{const p=document.querySelector('#highlightText'),walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode()){if(off<n.length){const r=document.createRange();r.setStart(n,off);r.setEnd(n,off+1);const rect=r.getBoundingClientRect();return rect.top>=0&&rect.top<innerHeight}off-=n.length}return false},offset);
+  expect(reached).toBe(true);
+  await page.locator('#readerJump').selectOption('english');
+  const english=await page.locator('[data-highlight-field="summaryEn"]').textContent();
+  const enOffset=await page.evaluate(()=>readerDetailTopics(library[0].summaryEn,'summaryEn').at(-1).offset);
+  await page.locator('#readerDetail-summaryEn').selectOption(String(enOffset));
+  expect(await page.locator('[data-highlight-field="summaryEn"]').textContent()).toBe(english);
+  expect(await page.evaluate(()=>state.readerPosition[library[0].id].section)).toBe('english');
+  for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:800});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
+  }
+});
+
+// Stage 18: synthetic archived M6 timed draft through actual app recovery.
+test('Archived M6 timed draft restores exact previous revision after reload', async ({page})=>{
+ await page.goto('/');
+ const saved=await page.evaluate(async()=>{
+  const data=await (await fetch('content/associate-v2/mock-rounds/20261214-v1/M6.json')).json();const current=Array.isArray(data)?data:data.questions;
+  const archive=(await (await fetch('content/associate-v2/questions.previous-bilingual-v4-20261215.json')).json()).questions;
+  const prior=archive.find(q=>q.id==='QM-06-051');const qs=current.map(q=>q.id===prior.id?prior:q);const pos=qs.findIndex(q=>q.id===prior.id);
+  const now=Date.now();const draft=serializeBank({id:'stage18-archive-m6',qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:'A'},flags:[0,pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form:'M6'});
+  const stored=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sss-academy-v1',JSON.stringify(stored));return draft;
+ });
+ expect(saved.ids).toHaveLength(55);
+ await page.reload();
+ await page.evaluate(()=>resumeBank());
+ await expect(page.locator('.quiz-position')).toBeVisible();
+ const actual=await page.evaluate(()=>({draft:serializeBank(bankRun),prior:bankRun.priorRevision}));
+ expect(actual.prior).toBe(true);
+ expect(actual.draft).toEqual(saved);
+});
 
 test('Selection recovery: all 30 guided lessons retain exact bilingual source fields', async ({page})=>{
   test.setTimeout(120000);
