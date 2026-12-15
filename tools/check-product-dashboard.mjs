@@ -165,10 +165,13 @@ assert.equal(live.size,850);
 const focusedHints=JSON.parse(html.match(/const focusedHintsByQuestion=(\{[^\n]+\});/)[1]);
 const d1Practice=[...activePacks[0],...activePacks[1]].filter(q=>['D1','D2','D3','D4'].includes(q.domainId));
 assert.equal(d1Practice.length,300);
-assert.equal(Object.keys(focusedHints).length,d1Practice.length);
-assert.equal(new Set(Object.values(focusedHints).map(v=>v[1])).size,d1Practice.length);
-assert.equal(new Set(Object.values(focusedHints).map(v=>v[2])).size,d1Practice.length);
-for(const q of d1Practice){
+const stage10MockIds=["QM-02-010","QM-02-014","QM-03-015","QM-05-015","QM-05-046","QM-06-046","QM-06-029","QM-06-024","QM-02-038","QM-03-024","QM-06-022","QM-07-025","QM-08-045"];
+const focusedItems=[...d1Practice,...stage10MockIds.map(id=>live.get(id))];
+assert.equal(focusedItems.length,313);assert(focusedItems.every(Boolean));
+assert.equal(Object.keys(focusedHints).length,focusedItems.length);
+assert.equal(new Set(Object.values(focusedHints).map(v=>v[1])).size,focusedItems.length);
+assert.equal(new Set(Object.values(focusedHints).map(v=>v[2])).size,focusedItems.length);
+for(const q of focusedItems){
   const [stem,ko,en]=focusedHints[q.id];
   assert.equal(stem,q.stem,q.id);
   assert(ko.trim()&&en.trim(),q.id);
@@ -196,12 +199,12 @@ for(const q of d1Practice){
 }
 assert(html.includes('focusedAnswerReview(q,m,i,lang)'));
 assert(html.includes('선택지별 상세 해설'));
-console.log('PASS: 300 bilingual focused hints and progressive help, revision guard and exam restriction');
+console.log('PASS: 313 bilingual focused hints and progressive help, revision guard and exam restriction');
 
 const itemConcepts=JSON.parse(html.match(/const questionConceptByItem=(\{[^\n]+\});/)[1]);
-assert.equal(Object.keys(itemConcepts).length,300);
-for(const field of [1,2,3,4])assert.equal(new Set(Object.values(itemConcepts).map(v=>v[field])).size,300);
-for(const q of d1Practice){
+assert.equal(Object.keys(itemConcepts).length,313);
+for(const field of [1,2,3,4])assert.equal(new Set(Object.values(itemConcepts).map(v=>v[field])).size,313);
+for(const q of focusedItems){
   const [stem,conceptKo,conceptEn,reasonKo,reasonEn]=itemConcepts[q.id];
   assert.equal(stem,q.stem,q.id);
   const right=q.options.find(o=>o.correct===true&&o.id===q.answer);
@@ -225,7 +228,7 @@ for(const id of ['Q-D2-039','Q-D2-058','Q-D4-051','Q-D1-067']){
 }
 assert(!focusedHints['Q-D2-058'].slice(1).some(t=>/0\.5|1\.5/.test(t)));
 assert(!itemConcepts['Q-D2-058'].slice(1).some(t=>/0\.5|1\.5/.test(t)));
-console.log('PASS: 300 item-specific bilingual concepts and 900 language-mode checks, feedback gates and stale-item guards');
+console.log('PASS: 313 item-specific bilingual concepts and 939 language-mode checks, feedback gates and stale-item guards');
 
 
 for(const q of live.values())assert(!/^\s*(?:정답\s*[:：]\s*|정답은\s*)[A-D](?=\s|[.．):：]|$)/u.test(explain(q)),q.id+' stale answer letter');
@@ -282,3 +285,16 @@ assert.equal(monthly.length,2);assert.equal(monthly[0].key,'2026-11');
 const repeatedQueue=ctx.examFocusQueue(practice,practice,['Q0','Q1','Q2','Q3','Q4','Q5','Q6'],empty.ranked,10,new Map([['Q6',5]]));
 assert.equal(repeatedQueue[0].id,'Q6');assert.equal(new Set(repeatedQueue.map(q=>q.id)).size,10);
 console.log('PASS: filtered date/mode analytics, weighted trend, outcome integrity, repeat prioritization and legacy records');
+
+/* Stage 10: all 850 canonical items use valid lesson or item help, never in timed exams. */
+for(const q of live.values())for(const mode of ['ko','en','both']){
+ const pre=help(q,false,false,mode),post=help(q,false,true,mode);
+ assert(pre.includes('question-help')&&post.includes('question-help'),q.id+' help');
+ assert(!pre.includes('Reasoning for this question')&&!pre.includes('이 문항의 판단 근거'),q.id+' premature rationale');
+ assert.equal(help(q,true,false,mode),'',q.id+' timed pre');assert.equal(help(q,true,true,mode),'',q.id+' timed post');
+ if(!focusedHints[q.id])assert(pre.includes(mode==='en'?'Lesson-level hint':'레슨 공통 힌트'),q.id+' fallback label');
+ const correct=q.options.find(o=>o.correct),wrong=q.options.find(o=>!o.correct);
+ if(mode!=='ko')assert(post.includes(correct.explanationEn)&&post.includes(wrong.explanationEn),q.id+' EN rationales');
+ if(mode!=='en'){const clean=v=>String(v||'').replace(/^\s*\[(?:정답|오답)(?:\s*[^\]]*)?\]\s*/u,'');assert(post.includes(clean(correct.explanationKo))&&post.includes(clean(wrong.explanationKo)),q.id+' KO rationales');}
+}
+console.log('PASS: all 850 questions, three modes, timed gating and rationale integration');
