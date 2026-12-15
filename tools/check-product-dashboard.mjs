@@ -160,6 +160,26 @@ const activePacks=['questions.json','questions.extra.json','questions.mock.json'
 const live=new Map([...activePacks[0],...activePacks[1],...activePacks[3],...activePacks[2]].map(q=>[q.id,q]));
 const archived=JSON.parse(readFileSync('content/associate-v2/questions.previous-20261212.json','utf8')).questions;
 assert.equal(live.size,850);
+// Focused hint coverage: all current D1 practice questions, both languages, no answer before submission.
+const focusedHints=JSON.parse(html.match(/const focusedHintsByQuestion=(\{[^\n]+\});/)[1]);
+const d1Practice=[...activePacks[0],...activePacks[1]].filter(q=>q.domainId==='D1');
+assert.equal(d1Practice.length,81);
+assert.equal(Object.keys(focusedHints).length,d1Practice.length);
+assert.equal(new Set(Object.values(focusedHints).map(v=>v[1])).size,d1Practice.length);
+assert.equal(new Set(Object.values(focusedHints).map(v=>v[2])).size,d1Practice.length);
+for(const q of d1Practice){
+  const [stem,ko,en]=focusedHints[q.id];
+  assert.equal(stem,q.stem,q.id);
+  assert(ko.trim()&&en.trim(),q.id);
+  assert(help(q,false,false,'ko').includes(ko),q.id);
+  assert(help(q,false,false,'en').includes(en),q.id);
+  assert.equal(help(q,true,false,'both'),'');
+  assert(help({...q,stem:q.stem+' revised'},false,false,'ko').includes('레슨 공통 힌트'));
+}
+assert(html.includes('focusedAnswerReview(q,m,i,lang)'));
+assert(html.includes('선택지별 상세 해설'));
+console.log('PASS: 81 bilingual focused D1 hints, revision guard and exam restriction');
+
 for(const q of live.values())assert(!/^\s*(?:정답\s*[:：]\s*|정답은\s*)[A-D](?=\s|[.．):：]|$)/u.test(explain(q)),q.id+' stale answer letter');
 assert(help({lessonIds:['L-D1-01'],answer:'B',explanationKo:'정답: B. 예시'},false,true).includes('정답: 예시'));assert.equal(archived.length,125);assert.equal([...live.values()].filter(q=>q.code?.language==='python').length,0);
 assert(archived.every(q=>live.get(q.id)?.answer===q.answer));
