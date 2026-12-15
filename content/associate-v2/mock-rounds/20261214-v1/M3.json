@@ -933,7 +933,7 @@
           "text": "0.1 m, because one unit is one millimeter",
           "textKo": "0.1 m. 1단위가 1밀리미터이기 때문이다",
           "correct": true,
-          "explanationKo": "[정답] metersPerUnit = 0.001은 1단위가 0.001 m, 즉 1 mm라는 뜻입니다. 100단위 × 0.001 m = 0.1 m입니다.",
+          "explanationKo": "[정답 · 전제] 별도 스케일 변환이 없다면 한 변은 100 × 0.001 m = 0.1 m입니다. 세계 공간 크기를 계산할 때는 누적 변환도 확인해야 합니다.",
           "explanationEn": "Each unit represents one millimeter, so 100 units equal 0.1 meters."
         },
         {
@@ -962,7 +962,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 100 × 0.001 m = 0.1 m입니다.\n\n왜 그런가요?\nmetersPerUnit은 장면의 1단위가 몇 미터인지 알려 주는 레이어 메타데이터입니다. upAxis는 위쪽 축만 정하고 크기와 관계없습니다. 값이 틀리면 로봇이 100배 크게 보이거나 누워 보일 수 있습니다.\n\n기억 팁: 실제 크기 = 값 × metersPerUnit.\n\n다시 볼 곳: 레슨 「메타데이터」 · 복습 키워드: 레이어 메타데이터",
+      "explanationKo": "별도의 크기 변환이 없는 큐브의 한 변은 100 × 0.001 m = 0.1 m(10 cm)입니다. metersPerUnit은 스테이지의 길이 단위, upAxis는 위쪽 축을 선언합니다. 로컬 size 값과 세계 공간의 실제 크기는 상위 프림이나 큐브에 스케일 변환이 있으면 달라질 수 있습니다.\n\n복습: 스테이지 메타데이터.",
       "sourceIds": [
         "R07",
         "R06"
@@ -2387,12 +2387,12 @@
           "text": "Agreed types and fallbacks shared by all consumers",
           "textKo": "모든 소비자가 공유하는 타입·폴백 값",
           "correct": true,
-          "explanationKo": "[정답] 커스텀 프로퍼티는 타입·기본값·검증 규칙이 강제되지 않습니다. 여러 소비자가 같은 정의를 공유하려면 스키마가 필요합니다.",
+          "explanationKo": "[정답] 커스텀 어트리뷰트는 타입을 가질 수 있지만, 이름만으로 공유 스키마 정의와 스키마 폴백을 제공하지는 않습니다.",
           "explanationEn": "A custom property alone does not provide a registered shared schema definition and fallback contract."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 커스텀 프로퍼티는 가볍지만, 공유되는 정의(이름·타입·폴백)는 강제하지 않습니다.\n\n왜 그런가요?\n확장 판단 순서는 기존 스키마 확인 → 커스텀 프로퍼티 → 커스텀 스키마입니다. 한 도구만 쓰면 커스텀 프로퍼티와 문서화로 충분하지만, 여러 소비자가 같은 의미로 읽어야 하면 프로퍼티 이름·타입·폴백이 정의된 스키마를 고려합니다.\n\n기억 팁: 프로퍼티 = 빠름, 스키마 = 합의.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 2단계 '커스텀 프로퍼티: 빠르고 가볍다'",
+      "explanationKo": "커스텀 어트리뷰트도 USD의 명시적인 데이터 타입을 가질 수 있습니다. 그러나 네임스페이스 이름만으로는 모든 소비자가 공유하는 등록 스키마 정의나 스키마 폴백값이 생기지 않습니다. 기존 스키마가 없는지 먼저 확인한 뒤 커스텀 프로퍼티와 문서화 또는 등록 스키마를 선택합니다.\n\n복습: 커스텀 프로퍼티와 커스텀 스키마.",
       "sourceIds": [
         "R20",
         "R05"
