@@ -844,3 +844,58 @@ test('Page back controls: identical box, centered chevron and return navigation 
   await expect(page.locator('.phase3-exam-heading')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+
+test('Information hierarchy v2: all 30 readers, resource purposes and workspace groups', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.locator('nav button[data-tab="road"]').click();
+  await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
+  await page.locator('#lessonList .lesson-action').first().click();
+  await expect(page.locator('.phase3-lesson-hero')).toBeVisible();
+  const readers = await page.evaluate(() => {
+    const result=[];
+    for(let i=0;i<30;i++){
+      window.libraryLesson(i);
+      const root=document.getElementById('app');
+      result.push({
+        stages: root.querySelectorAll('.beginner-stage').length,
+        duplicateNumbers: root.querySelectorAll('.guided-step h3 > span').length,
+        toc: !!root.querySelector('#readerJump'),
+        focus: !!root.querySelector('#readerFocus'),
+        guide: !!root.querySelector('.reader-tool-guide'),
+        practice: !!root.querySelector('[data-reader-section="practice"]')
+      });
+    }
+    return result;
+  });
+  expect(readers).toHaveLength(30);
+  for(const reader of readers) expect(reader).toEqual({stages:5,duplicateNumbers:0,toc:true,focus:true,guide:true,practice:true});
+  await page.locator('nav button[data-tab="home"]').click();
+  await page.locator('.focus-tools button').filter({hasText:'학습 자료실'}).click();
+  await expect(page.locator('.resource-purpose')).toHaveCount(3);
+  await expect(page.locator('.resource-purpose .lessonlink')).toHaveCount(5);
+  for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:800});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1)).toBe(false);
+  }
+  await page.setViewportSize({width:390,height:800});
+  await page.locator('.resource-purpose .lessonlink').filter({hasText:'시험 영어 가이드'}).click();
+  const toc=page.locator('details.resource-toc');
+  await expect(toc.locator('summary')).toBeVisible();
+  await expect(toc.locator('a').first()).toBeHidden();
+  await toc.locator('summary').click();
+  await expect(toc.locator('a').first()).toBeVisible();
+  const anchor=await toc.locator('a').first().getAttribute('data-anchor');
+  await toc.locator('a').first().click();
+  expect(await page.evaluate(id=>!!document.getElementById(id)?.closest('details.resource-chapter')?.open,anchor)).toBe(true);
+  await page.locator('nav button[data-tab="home"]').click();
+  await page.locator('.focus-tools button').filter({hasText:'나의 학습 공간'}).click();
+  await expect(page.locator('.focus-region-heading')).toHaveText(['학습 활동 및 분석','계정 및 기록 관리']);
+  await expect(page.locator('.weekly-panel')).toBeVisible();
+  await page.locator('.settings-trigger').click();
+  await expect(page.locator('.focus-region-heading')).toHaveText(['앱 업데이트 · 지원','계정 · 기록 · 앱 관리']);
+  const supportOrder=await page.locator('#app').evaluate(el=>[...el.querySelectorAll('#settingsVersion,.feedback-card,.translation-settings')].map(n=>n.id||n.classList[1]));
+  expect(supportOrder).toEqual(['settingsVersion','feedback-card','translation-settings']);
+});
