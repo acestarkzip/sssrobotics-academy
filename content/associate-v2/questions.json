@@ -2706,7 +2706,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 선형 보간으로 0.04가 나옵니다.\n\n왜 그런가요?\n샘플 사이의 값은 보간됩니다. double/float 계열은 기본이 선형(Linear) 보간이고, 스테이지 보간을 Held로 바꾸면 이전 값이 유지됩니다.\n\n기억 팁: 실수는 선을 긋고(Linear), 정수·문자는 계단(Held).\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 4번째 문단",
+      "explanationKo": "정답: A. 0.04입니다.\n\n질의 시간 12는 0과 24 사이의 절반입니다. 기본 선형 보간 설정에서 double 값은 0.0 + (0.08 - 0.0) × (12/24) = 0.04가 됩니다. Held 설정이라면 앞선 샘플 0.0이 유지됩니다.\n\n복습: 기본값, 타임코드, 타임 샘플.",
       "sourceIds": [
         "R06",
         "R30"
@@ -2835,7 +2835,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 기본값 2.0이 반환됩니다.\n\n왜 그런가요?\n숫자 시간 질의는 먼저 타임 샘플을 보고, 샘플이 없으면 기본값을 돌려줍니다. 기본값만 있는 어트리뷰트는 어떤 시간으로 물어도 같은 값입니다.\n\n기억 팁: 샘플이 없으면 기본값이 늘 답.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 【보충: 타임 샘플이 없으면 기본값이 모든 시간의 값】 문단",
+      "explanationKo": "정답: C. 2.0입니다.\n\n이 사례는 해소된 값 출처에 기본값 2.0만 있고 시간 샘플은 없는 경우입니다. 숫자 시간 100에서도 그 기본값을 사용합니다. 일반적인 값 해소에서는 오피니언의 강도와 해소된 값 출처를 먼저 고려해야 하며, 작성값이 없으면 스키마 폴백 또는 값 없음도 가능합니다.\n\n복습: 기본값과 숫자 시간 질의.",
       "sourceIds": [
         "R06",
         "R13"
@@ -2879,7 +2879,7 @@
           "text": "0.05, because the stronger default hides the weaker samples",
           "textKo": "0.05. 강한 레이어의 기본값이 약한 샘플을 가리기 때문",
           "correct": true,
-          "explanationKo": "[정답] USD는 가장 강한 레이어의 오피니언을 씁니다. 강한 레이어에 기본값만 있으면 약한 레이어의 타임 샘플은 보이지 않습니다.",
+          "explanationKo": "[정답] 이 사례에서는 강한 기본값 0.05가 약한 타임 샘플을 가립니다. 레이어에 작성된 모든 필드가 무조건 같은 방식으로 해소되는 것은 아닙니다.",
           "explanationEn": "The stronger default supplies 0.05 and masks the weaker animation at time 12."
         },
         {
@@ -2900,7 +2900,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 강한 레이어의 기본값 0.05가 나옵니다.\n\n왜 그런가요?\n값을 고를 때 USD는 먼저 '어느 레이어가 가장 강한가'를 봅니다. 가장 강한 레이어에 기본값만 있으면 그 값이 모든 시간에 쓰이고, 약한 레이어의 애니메이션은 가려집니다. 애니메이션이 갑자기 멈춘 것처럼 보이는 흔한 원인입니다.\n\n기억 팁: 강도가 먼저, 샘플·기본값 구분은 그다음.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 6번째 문단",
+      "explanationKo": "정답: B. 0.05입니다.\n\n이 사례의 스칼라 어트리뷰트에서는 더 강한 적용 가능한 값 출처인 기본값이 약한 시간 샘플을 가립니다. 약한 샘플과 강한 기본값을 평균하거나 자동으로 혼합하지 않습니다. 시간 질의는 해소된 값 출처를 기준으로 평가합니다.\n\n복습: 값 해소와 시간 샘플.",
       "sourceIds": [
         "R13",
         "R06"
@@ -2999,7 +2999,7 @@
           "text": "upAxis",
           "textKo": "upAxis",
           "correct": true,
-          "explanationKo": "[정답] upAxis는 레이어 전체에 대해 '어느 축이 위쪽인가(Y 또는 Z)'를 알려 주는 레이어 메타데이터입니다.",
+          "explanationKo": "[정답] upAxis는 스테이지의 위쪽 축(Y 또는 Z)을 나타내는 메타데이터입니다. 개별 프림의 변환값이 아니며, 보통 에셋의 루트 레이어에 작성합니다.",
           "explanationEn": "upAxis records the up-axis convention for the stage as Y or Z."
         },
         {
@@ -3142,7 +3142,7 @@
           "text": "In the prim's customData dictionary",
           "textKo": "프림의 customData 딕셔너리",
           "correct": true,
-          "explanationKo": "[정답] customData는 프로젝트 고유 정보를 키-값으로 적어 두는 메타데이터 딕셔너리입니다. 팀이 합의한 키를 쓰면 도구들이 같은 뜻으로 읽습니다.",
+          "explanationKo": "[정답] customData는 프로젝트 고유 키-값 메타데이터를 담습니다. 팀이 키의 의미를 합의하고 소비 도구가 이를 해석해야 일관된 의미를 가집니다.",
           "explanationEn": "customData provides key-value metadata for project-specific annotations, including agreed ownership information."
         },
         {
@@ -3205,7 +3205,7 @@
           "text": "None; the stage fails to open",
           "textKo": "없음. 스테이지가 열리지 않는다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 필수 값이 없으면 오류] 폴백 값이 있으므로 스테이지는 정상적으로 열립니다. 그래서 오히려 단위 실수를 놓치기 쉽습니다.",
+          "explanationKo": "[오답] 단위 메타데이터가 없다는 이유만으로 스테이지 열기가 실패하지는 않습니다. 다른 오류가 없다면 UsdGeom의 폴백을 적용할 수 있습니다.",
           "explanationEn": "The missing metadata does not stop the stage from opening because a fallback exists."
         },
         {
@@ -3218,7 +3218,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 폴백은 0.01(센티미터)입니다.\n\n왜 그런가요?\n단위를 적지 않아도 파일은 열리지만 센티미터로 해석됩니다. 미터 단위로 작업하는 로봇 팀은 metersPerUnit = 1을 꼭 작성해야 크기 오류를 막을 수 있습니다.\n\n기억 팁: 안 적으면 cm.\n\n다시 볼 곳: 레슨 「메타데이터」 본문 3번째 문단",
+      "explanationKo": "정답: D. 0.01입니다(1 장면 단위 = 1cm).\n\n미터 단위 수치를 의도한 로봇 에셋이라면 metersPerUnit = 1.0을 명시하세요. 메타데이터만 바꾼다고 기존 좌표의 수치가 자동 변환되는 것은 아닙니다. 서로 다른 단위의 에셋을 조합할 때는 적절한 변환을 별도로 적용합니다.\n\n복습: 메타데이터.",
       "sourceIds": [
         "R24",
         "R07"
@@ -3254,7 +3254,7 @@
           "text": "defaultPrim",
           "textKo": "defaultPrim",
           "correct": true,
-          "explanationKo": "[정답] defaultPrim은 '이 파일을 통째로 가져가면 이 프림을 주겠다'는 표시입니다. 에셋 레이어에는 지정해 두는 것이 좋은 관행입니다.",
+          "explanationKo": "[정답] defaultPrim은 에셋 경로만 지정한 레퍼런스가 선택할 기본 대상 프림을 나타냅니다. 모든 프림을 통째로 가져온다는 뜻은 아닙니다.",
           "explanationEn": "defaultPrim identifies the default prim to bring in through an asset-only reference."
         },
         {
@@ -3318,7 +3318,7 @@
           "text": "Composition skips layers whose approved flag is missing or false",
           "textKo": "approved 플래그가 없거나 false인 레이어는 컴포지션이 건너뛴다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: USD가 주석을 해석한다] 컴포지션은 customData 내용을 해석하지 않습니다. 승인 여부와 상관없이 레이어를 합칩니다.",
+          "explanationKo": "[오답] 임의의 approved 키만으로 OpenUSD의 기본 컴포지션이 레이어를 건너뛰지는 않습니다. 별도 파이프라인이 그 키를 해석해 정책을 적용할 수 있습니다.",
           "explanationEn": "USD composition does not automatically skip layers based on an arbitrary approved entry in customData."
         },
         {
@@ -3334,7 +3334,7 @@
           "text": "Only approved users are able to open the stage",
           "textKo": "승인된 사용자만 스테이지를 열 수 있다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 메타데이터 = 권한 설정] USD에는 customData로 접근을 막는 기능이 없습니다. 누구나 파일을 열 수 있습니다.",
+          "explanationKo": "[오답] customData 플래그 자체는 접근 권한을 변경하지 않습니다. 실제 파일 접근은 운영체제·저장소·서비스의 권한 정책을 따릅니다.",
           "explanationEn": "customData does not grant or revoke permission to open a stage."
         },
         {
@@ -3397,7 +3397,7 @@
           "text": "Adding a note entry to the prim's customData dictionary",
           "textKo": "프림의 customData 딕셔너리에 메모 항목을 추가하는 것",
           "correct": false,
-          "explanationKo": "[오답 · 함정: customData도 컴포지션에 쓰인다] customData는 설명용 메모입니다. 컴포지션은 그 내용을 해석하지 않습니다.",
+          "explanationKo": "[오답] 임의의 메모 키는 기본 컴포지션 구조를 바꾸지 않습니다. 외부 도구가 별도로 해석할 수는 있습니다.",
           "explanationEn": "An arbitrary note in customData does not affect built-in composition unless an external tool acts on it."
         },
         {
@@ -3405,12 +3405,12 @@
           "text": "Changing a variant selection or setting active = false",
           "textKo": "배리언트 선택을 바꾸거나 active = false로 설정하는 것",
           "correct": true,
-          "explanationKo": "[정답] 배리언트 선택은 어떤 오피니언 묶음을 쓸지 정하고, active = false는 프림을 합성 결과에서 빼 버립니다. 둘 다 스테이지 내용을 바꿉니다.",
+          "explanationKo": "[정답] 배리언트 선택은 참여할 대안 오피니언을 바꿀 수 있습니다. active = false는 프림을 비활성화해 기본 순회에서 제외하고 자손의 합성을 막습니다. 비활성 프림 자체는 여전히 조회할 수 있습니다.",
           "explanationEn": "Variant selection determines which alternative opinions participate, while active controls prim activation and descendant composition."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 배리언트 선택과 active는 합성 결과를 바꿉니다.\n\n왜 그런가요?\n메타데이터가 모두 단순 메모는 아닙니다. 레퍼런스, 배리언트 선택, instanceable, active처럼 컴포지션이나 해석에 직접 영향을 주는 필드가 있습니다. doc이나 customData는 설명용입니다.\n\n기억 팁: 메모형 메타데이터와 동작형 메타데이터를 구분하세요.\n\n다시 볼 곳: 레슨 「메타데이터」 본문 3번째 문단",
+      "explanationKo": "정답: D. 배리언트 선택과 active는 합성 결과에 영향을 줍니다.\n\n배리언트 선택은 어떤 대안의 오피니언이 참여하는지를 바꿀 수 있습니다. active = false로 비활성화하면 기본 순회에서 해당 프림이 제외되고 그 자손은 합성되지 않습니다. 비활성 프림 자체는 조회할 수 있습니다. 삭제와 비활성화를 혼동하지 마세요.\n\n복습: 메타데이터와 컴포지션.",
       "sourceIds": [
         "R07"
       ],
