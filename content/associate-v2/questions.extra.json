@@ -1349,8 +1349,8 @@
           "text": "(5, 10, 0)",
           "textKo": "(5, 10, 0)",
           "correct": true,
-          "explanationKo": "[정답] double 계열은 샘플 사이를 선형 보간합니다. 5는 0과 10의 가운데이므로 각 성분이 절반씩 움직여 (5, 10, 0)이 됩니다.",
-          "explanationEn": "Component-wise linear interpolation yields (5, 10, 0)."
+          "explanationKo": "[정답] 실수 벡터의 각 성분을 절반씩 보간하면 X=5, Y=10, Z=0입니다.",
+          "explanationEn": "Time 5 is halfway from 0 to 10. Interpolate X from 0 to 10, Y from 0 to 20, and Z from 0 to 0 independently to obtain (5, 10, 0)."
         },
         {
           "id": "D",
@@ -1362,7 +1362,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "왜 그런가요?\n샘플 사이의 값은 보간됩니다. double/float 계열은 기본적으로 선형 보간되고, string·token·bool·int처럼 보간할 수 없는 타입은 이전 값을 유지(held)합니다.\n\n기억 팁: 실수는 선형, 글자·정수는 유지.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "explanationKo": "선형 보간이 가능한 실수 벡터를 전제로 하면 결과는 (5, 10, 0)입니다.\n\n왜 그런가요?\n시간 5는 시간 0과 10의 가운데입니다. 각 벡터 성분을 따로 계산하면 X=(0+10)/2=5, Y=(0+20)/2=10, Z=(0+0)/2=0입니다. 정수 벡터처럼 선형 보간을 지원하지 않는 타입이나 Held 모드에서는 결과가 달라질 수 있습니다.\n\n복습: 기본값, 타임코드, 타임 샘플.",
       "sourceIds": [
         "R06",
         "R13",
@@ -2117,8 +2117,8 @@
           "text": "2.0",
           "textKo": "2.0",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 값 합산] OpenUSD는 오피니언을 더하지 않습니다. 가장 강한 오피니언 하나만 최종 값이 됩니다.",
-          "explanationEn": "Competing scalar opinions are not added together."
+          "explanationKo": "[오답 · 함정: 값 합산] 같은 속성의 경쟁하는 스칼라 값을 합하지 않습니다. 문제의 조건에서는 강도가 높은 출처의 값이 선택됩니다.",
+          "explanationEn": "Adding 1.5 and 0.5 would give 2.0, but scalar attribute resolution here chooses the stronger authored value rather than adding competing values."
         },
         {
           "id": "B",
@@ -2146,7 +2146,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "왜 그런가요?\n아크끼리는 LIVRPS 순서로 비교합니다. 로컬(L) > 인헤릿(I) > 배리언트(V) > 레퍼런스(R) > 페이로드(P) > 스페셜라이즈(S)이며, 값을 합치거나 평균내지 않습니다.\n\n기억 팁: 회사 표준(I)이 납품 원본(R)을 이긴다.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "explanationKo": "이 사례의 속도는 0.5입니다.\n\n왜 그런가요?\n같은 프림에서 직접 비교하는 조건이라면 클래스의 Inherits(I)가 외부 에셋의 Reference(R)보다 강합니다. 더 강한 Local Opinion은 없으므로 클래스에 적힌 0.5가 해소됩니다. 숫자의 크기나 합계가 기준이 아닙니다.\n\n기억 팁: LIVERPS에서 I는 Reference보다 앞에 있습니다. 이전 자료에서는 Relocates를 제외한 LIVRPS 표기도 볼 수 있습니다.\n\n복습: 컴포지션 강도 순서.",
       "sourceIds": [
         "R12",
         "R08",
@@ -2165,7 +2165,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "The resolved speed is 0.5. In the stated direct comparison, the inherits opinion from the class is stronger than the reference opinion according to LIVRPS. No stronger local opinion is present. Remember: I precedes R."
+      "explanationEn": "In the stated direct same-prim comparison, Inherits is stronger than References and there is no stronger local value. The scalar speed resolves to 0.5, not the larger value or the sum. Modern LIVERPS includes Relocates; older materials may use LIVRPS. Do not treat this mnemonic as a substitute for inspecting the full composition graph in more complex cases."
     },
     {
       "id": "Q-D2-059",
@@ -2577,7 +2577,7 @@
           "textKo": "파일 포맷에 따라 다르다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 포맷 = 강도] 포맷은 강도와 관계가 없습니다. 아크 종류가 순서를 정합니다.",
-          "explanationEn": "File encoding does not determine composition strength."
+          "explanationEn": "USDA versus USDC changes the representation of layer data, not the composition arc's strength. References precede payloads in the stated comparison."
         },
         {
           "id": "B",
@@ -2585,7 +2585,7 @@
           "textKo": "페이로드가 더 강하다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 나중 로드 = 강함] 나중에 불러온다고 강해지지 않습니다. LIVRPS에서 P는 R 다음 칸입니다.",
-          "explanationEn": "Loading later does not make the payload stronger than the reference."
+          "explanationEn": "A payload can be loaded later, but loading time is not composition precedence. In the same-prim comparison the reference is stronger."
         },
         {
           "id": "C",
@@ -2593,7 +2593,7 @@
           "textKo": "둘의 강도가 똑같다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 같은 아크] 페이로드는 레퍼런스와 비슷하지만 강도는 따로 정해져 있습니다. 같은 칸이 아닙니다.",
-          "explanationEn": "References and payloads have distinct strength positions in the mnemonic."
+          "explanationEn": "Although both arcs can introduce an asset hierarchy, they occupy distinct strength positions. References precede payloads."
         },
         {
           "id": "D",
@@ -2601,11 +2601,11 @@
           "textKo": "페이로드가 더 약하다",
           "correct": true,
           "explanationKo": "[정답] 강도 순서에서 페이로드(P)는 레퍼런스(R)보다 약합니다. 둘이 같은 값을 다르게 적으면 레퍼런스 쪽이 이깁니다.",
-          "explanationEn": "Payloads are weaker than references in the direct comparison."
+          "explanationEn": "A reference outranks a payload in this direct same-prim comparison. Payload load control does not change its relative strength."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. P는 R보다 약합니다.\n\n왜 그런가요?\n페이로드는 '로드 제어가 가능한 레퍼런스'이지만 강도 순서에서는 별도 칸입니다. LIVRPS에서 페이로드(P)는 레퍼런스(R)보다 약합니다.\n\n기억 팁: LIVR-P-S: P는 R 뒤.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 · 복습 키워드: 주의: 페이로드는 만능이 아니다",
+      "explanationKo": "같은 프림에서 직접 비교하는 조건에서는 Payload가 Reference보다 약합니다.\n\n왜 그런가요?\n둘 다 다른 에셋 계층을 가져올 수 있지만 Payload에는 선택적 로드 제어가 있습니다. 로드 여부는 강도와 별개의 개념입니다. LIVERPS 순서에서 Reference는 Payload보다 앞에 있습니다.\n\n예: 두 아크가 같은 속성에 값을 제공하고 다른 강한 오피니언이 없다면 Reference 값이 우선합니다.\n\n복습: 레퍼런스와 페이로드.",
       "sourceIds": [
         "R10",
         "R09",
@@ -5282,7 +5282,7 @@
           "textKo": "HdEmbree",
           "correct": false,
           "explanationKo": "[오답 · 함정: 예제 렌더러] HdEmbree는 OpenUSD에 들어 있는 렌더 델리게이트 구현 예제입니다. 씬 델리게이트 역할이 아닙니다.",
-          "explanationEn": "HdEmbree is a rendering implementation rather than the USD scene delegate."
+          "explanationEn": "HdEmbree is a renderer-side implementation. It consumes scene data through Hydra rather than serving as the traditional USD scene delegate."
         },
         {
           "id": "B",
@@ -5290,7 +5290,7 @@
           "textKo": "Storm (HdStorm)",
           "correct": false,
           "explanationKo": "[오답 · 함정: 델리게이트 혼동] Storm은 이미지를 그리는 렌더 델리게이트입니다. 장면 정보를 넘기는 씬 델리게이트가 아닙니다.",
-          "explanationEn": "Storm is a renderer, not the component exposing stage data to Hydra."
+          "explanationEn": "Storm is a rendering backend. The traditional USD scene integration supplies data that the renderer consumes; these are different responsibilities."
         },
         {
           "id": "C",
@@ -5298,7 +5298,7 @@
           "textKo": "UsdImaging",
           "correct": true,
           "explanationKo": "[정답] USD 스테이지의 장면 정보를 Hydra가 이해하는 형태로 넘기는 씬 델리게이트 역할은 UsdImaging이 합니다.",
-          "explanationEn": "UsdImaging supplies USD-to-Hydra scene integration in the architecture described."
+          "explanationEn": "UsdImaging provides USD-to-Hydra integration in the traditional scene-delegate model. Newer Hydra scene-index architectures use a different data-flow organization."
         },
         {
           "id": "D",
@@ -5306,7 +5306,7 @@
           "textKo": "UsdShade",
           "correct": false,
           "explanationKo": "[오답 · 함정: 스키마 = 델리게이트] UsdShade는 재질과 셰이더를 다루는 스키마 도메인입니다. Hydra 연결 구성 요소가 아닙니다.",
-          "explanationEn": "UsdShade is a schema domain for materials and shaders, not the USD scene delegate."
+          "explanationEn": "UsdShade describes materials, shaders, and their connections; it is not the integration component that supplies the composed USD scene to Hydra."
         }
       ],
       "answer": "C",
