@@ -1216,10 +1216,10 @@
         },
         {
           "id": "C",
-          "text": "Nothing; tools must share the schema",
-          "textKo": "그대로다. 툴이 스키마를 공유해야 한다",
+          "text": "Encoding alone does not add support for the custom schema",
+          "textKo": "인코딩 변경만으로 커스텀 스키마 지원이 생기지 않는다",
           "correct": true,
-          "explanationKo": "[정답] 인코딩을 바꾼다고 없던 의미가 생기지는 않습니다. 모든 소비자 툴이 같은 스키마를 이해해야 데이터가 같은 뜻으로 해석됩니다.",
+          "explanationKo": "[정답] USDA와 USDC는 인코딩이 다릅니다. 작성된 타입 이름과 속성을 보존할 수 있지만 등록된 스키마 정의나 도구의 의미 해석 기능을 자동으로 추가하지는 않습니다.",
           "explanationEn": "The custom schema still needs to be available and supported by each relevant consumer."
         },
         {
@@ -1232,7 +1232,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 인코딩 변환은 스키마 의미를 만들어 주지 않습니다.\n\n왜 그런가요?\n스키마는 USD 데이터에 합의된 의미를 주는 설계도입니다. 모든 소비자(툴)가 같은 스키마를 이해해야 하며, usda에서 usdc로 인코딩을 바꾼다고 없던 의미가 생기지는 않습니다.\n\n기억 팁: 의미는 스키마 공유에서, 포맷 변환에서가 아니다.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 · 복습 키워드: 스키마는 합의된 의미를 주는 설계도",
+      "explanationKo": "정답: C. 인코딩 변경만으로 스키마 지원이 생기지 않습니다.\n\n왜 그런가요?\n작성된 커스텀 속성은 일반 USD API로 읽을 수 있는 경우가 있습니다. 그러나 등록된 타입 정의, 폴백, 업무 의미 또는 동작을 이용하려면 해당 정의와 소비 도구의 지원이 필요합니다. 텍스트를 바이너리로 바꾸어도 이 차이는 사라지지 않습니다.\n\n기억 팁: 인코딩 ≠ 스키마 등록 ≠ 의미 해석.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」",
       "sourceIds": [
         "R05",
         "R32",
@@ -2835,10 +2835,10 @@
       "options": [
         {
           "id": "A",
-          "text": "Only its own layer",
-          "textKo": "자기 레이어만",
+          "text": "The layer or layers assigned to that team's authoring responsibility",
+          "textKo": "해당 팀의 작성 책임에 따라 배정된 레이어",
           "correct": true,
-          "explanationKo": "[정답] 비파괴 협업은 남의 원본 파일을 직접 고치지 않고 내 레이어에 내 오피니언만 작성하는 방식입니다. 최종 씬은 이 레이어들을 합성합니다.",
+          "explanationKo": "[정답] 합의된 소유권과 편집 대상에 따라 담당 레이어에 작성합니다. 한 팀이 여러 레이어를 담당하거나 승인된 공유 레이어를 편집할 수도 있습니다.",
           "explanationEn": "Separate owned layers preserve the source and support concurrent authoring."
         },
         {
@@ -2867,7 +2867,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 각 팀은 자기 레이어에만 씁니다.\n\n왜 그런가요?\n비파괴 협업이란 '남의 원본 파일을 직접 고치지 않고, 내 레이어에 내 오피니언만 작성하는 방식'입니다. 에셋 팀, 레이아웃 팀, 조명 팀이 각자 레이어를 소유하고, 최종 씬이 이를 서브레이어나 레퍼런스로 합성합니다.\n\n기억 팁: 내 파일에 내 오피니언만.\n\n다시 볼 곳: 레슨 「비파괴 협업」 · 복습 키워드: 비파괴 협업이란",
+      "explanationKo": "정답: A. 합의된 작성 책임에 따라 담당 레이어를 편집합니다.\n\n왜 그런가요?\n비파괴 협업은 원본을 보존하면서 필요한 의견을 별도 레이어에 기록하는 방식입니다. 팀별 레이어는 좋은 설계 패턴이지만 USD가 팀당 파일 하나를 강제하지는 않습니다. 소유권과 편집 대상을 합의하면 여러 레이어도 안전하게 관리할 수 있습니다.\n\n기억 팁: 담당 레이어와 올바른 편집 대상.\n\n다시 볼 곳: 레슨 「비파괴 협업」",
       "sourceIds": [
         "R14"
       ],
@@ -2882,7 +2882,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "In the described non-destructive workflow, each team authors its own layer according to the agreed ownership model. The final stage combines those contributions while shared source assets remain intact. Remember: author in your own layer."
+      "explanationEn": "Author in the layer or layers assigned by the agreed ownership policy. Separate authoring preserves source data; OpenUSD does not mandate exactly one layer per team."
     },
     {
       "id": "Q-D2-070",
