@@ -178,6 +178,17 @@ for(const q of d1Practice){
   assert(staged.includes('Step 1')&&staged.includes('Step 2')&&staged.includes('Step 3'),q.id);
   const third=q.options.find(o=>o.correct===false&&o.id!==q.answer&&o.text);
   assert(third&&staged.includes(third.text),q.id+' distractor');
+  // Stage 1 should not repeat the entire correct choice verbatim (short tokens excluded).
+  const right=q.options.find(o=>o.correct===true&&o.id===q.answer);
+  assert(right,q.id+' consistent answer key');
+  const normalizeHint=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[^a-z0-9가-힣]+/g,' ').trim();
+  for(const [answer,hint] of [[right.textKo,ko],[right.text,en]]){
+    const n=normalizeHint(answer);
+    if(n.length>=4)assert(!normalizeHint(hint).includes(n),q.id+' first hint repeats correct choice');
+  }
+  assert.notEqual(normalizeHint(third.text),normalizeHint(right.text),q.id+' invalid English distractor');
+  assert.notEqual(normalizeHint(third.textKo),normalizeHint(right.textKo),q.id+' invalid Korean distractor');
+
   assert(!staged.includes(q.explanationKo),q.id+' premature explanation');
   assert(help({...q,stem:q.stem+' revised'},false,false,'ko').includes('레슨 공통 힌트'));
 }
