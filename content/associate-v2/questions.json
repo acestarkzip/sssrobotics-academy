@@ -7547,7 +7547,7 @@
           "text": "Edge labels for what each handoff carries and which checks passed",
           "textKo": "전달 내용과 통과한 검사를 적은 화살표 라벨",
           "correct": true,
-          "explanationKo": "[정답] 전달마다 '무엇이 넘어갔고 어떤 검사를 통과했는지' 적혀 있으면, 어느 지점에서 데이터가 빠졌는지 바로 찾을 수 있습니다.",
+          "explanationKo": "[정답] 전달 데이터와 검사 결과를 기록하면 문제가 발생했을 가능성이 높은 인계 경계를 좁힐 수 있습니다. 실제 원인은 검사 로그와 대상 시뮬레이터에서 추가 확인해야 합니다.",
           "explanationEn": "Handoff labels describing contents and passed checks help locate the failed publication boundary."
         },
         {
@@ -7568,7 +7568,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 전달 내용과 검사 결과를 적은 화살표 라벨입니다.\n\n왜 그런가요?\n좋은 다이어그램은 문제 추적 도구가 됩니다. 각 화살표에 '조인트 포함, 단위 검사 통과'처럼 적혀 있으면, 그 정보가 없는 화살표가 의심 지점입니다.\n\n기억 팁: 화살표 라벨 = 추적 단서.\n\n다시 볼 곳: 레슨 「워크플로 다이어그램」 본문 2번째 문단(화살표 라벨)",
+      "explanationKo": "정답: B. 전달 내용과 검사 결과를 표시한 화살표 라벨입니다.\n\n조인트 정의와 단위 검사 결과처럼 실제 인계 정보를 기록하면 누락 또는 미검증 지점을 좁힐 수 있습니다. 다이어그램만으로 원인이 확정되는 것은 아니므로 검사 로그와 실제 소비 도구에서 재현하여 확인합니다.\n\n복습: 워크플로 다이어그램.",
       "sourceIds": [
         "R16"
       ],
@@ -7631,7 +7631,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. Gripper_L이 유효한 이름입니다.\n\n왜 그런가요?\n프림 이름은 영문자·숫자·밑줄만 쓰고, 숫자로 시작하지 않습니다. 공백과 하이픈은 쓸 수 없습니다. 이 규칙은 에셋 가이드라인에 넣고 자동으로 검사하는 것이 좋습니다.\n\n기억 팁: 문자로 시작, 문자·숫자·밑줄만.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 본문 4번째 문단",
+      "explanationKo": "정답: D. Gripper_L입니다.\n\nASCII 식별자는 영문자 또는 밑줄로 시작하고 이후 숫자도 사용할 수 있습니다. 공백과 하이픈은 허용되지 않습니다. OpenUSD 24.03부터 유효한 유니코드 XID 식별자도 지원하므로 ASCII만 허용된다고 일반화하지 않습니다. 구형 도구와의 호환성을 위해 팀에서 ASCII 규칙을 정할 수 있습니다. Python의 Sdf.Path.IsValidIdentifier(name)으로 단일 이름을 검사하세요.\n\n복습: 명명 규칙과 에셋 인터페이스.",
       "sourceIds": [
         "R15"
       ],
@@ -7667,7 +7667,7 @@
           "text": "Downstream overrides and relationships rely on those paths",
           "textKo": "하위 팀의 오버라이드와 릴레이션십이 그 경로에 의존하기 때문",
           "correct": true,
-          "explanationKo": "[정답] 다른 팀의 over와 릴레이션십 타깃은 프림 경로를 주소로 씁니다. 경로가 바뀌면 그 작업이 엉뚱한 곳을 가리킵니다.",
+          "explanationKo": "[정답] 하위 오버라이드와 릴레이션십은 프림 경로를 사용합니다. 공개 경로가 변경되면 기존 수정이 새 프림에 적용되지 않거나 타깃이 해소되지 않을 수 있으므로 의존성을 조사하고 마이그레이션해야 합니다.",
           "explanationEn": "Downstream opinions and relationship targets use prim paths, so stable paths preserve their intended connections."
         },
         {
@@ -7675,7 +7675,7 @@
           "text": "Prim paths determine the file size of the layer",
           "textKo": "프림 경로가 레이어 파일 크기를 결정하기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 경로 = 저장 공간] 경로 길이는 파일 크기와 사실상 관계가 없습니다.",
+          "explanationKo": "[오답] 이름 길이가 저장 크기에 영향을 줄 수는 있지만 공개 경로를 인터페이스로 관리하는 이유는 하위 의존성의 안정성입니다.",
           "explanationEn": "Path names are not treated as an interface because of their impact on file size."
         },
         {
@@ -7696,7 +7696,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 하위 작업이 그 경로를 주소로 쓰기 때문입니다.\n\n왜 그런가요?\n공개 프림 경로는 집 주소와 같습니다. 주소를 바꾸면 그 주소로 보내던 우편물(오버라이드, 릴레이션십)이 전달되지 않습니다. 그래서 바꿀 때는 미리 알리고 계획해야 합니다.\n\n기억 팁: 공개 경로 = 집 주소.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 본문 1번째 문단",
+      "explanationKo": "정답: A. 하위 작업이 공개 경로를 주소로 사용하기 때문입니다.\n\n공개 프림 경로가 변경되면 기존 오버라이드가 옛 경로에 남거나 릴레이션십 타깃이 해소되지 않을 수 있습니다. 호환 경로를 유지하거나 의존성을 조사해 마이그레이션하고 실제 합성 결과를 검증해야 합니다.\n\n복습: 명명 규칙과 에셋 인터페이스.",
       "sourceIds": [
         "R15"
       ],

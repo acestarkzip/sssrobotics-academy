@@ -1,0 +1,3 @@
+# D3 workflow and identifier review — HOLD
+
+Reviewed Q-D3-012/013/014 bilingual stems, choices, explanations and L-D3-02/03 against NVIDIA study guide sections 3.2/3.3 and https://docs.omniverse.nvidia.com/usd/code-docs/usd-exchange-sdk/3.0.1/docs/authoring-usd.html and https://docs.nvidia.com/learn-openusd/latest/asset-structure/asset-structure-principles/asset-interface-pt1.html . Three explanation-only corrections. Hints 012/014 directly paraphrase answers; 013 needs post-answer UI verification; no help completion marks. No stem, answer, choice, lesson or mock changes. Independent review and device validation pending.
