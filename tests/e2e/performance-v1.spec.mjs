@@ -447,7 +447,7 @@ test('stage 13 lesson selection resolves live toolbar and ignores removed lesson
     await loadLibrary();
     const oldNodes=[];let valid=0;
     for(let i=0;i<12;i++){
-      libraryLesson(i%library.length);
+      libraryLesson(i%library.length);jumpReader('english');
       const toolbar=document.getElementById('selectionToolbar'),body=app.querySelector('[data-highlight-field="summaryEn"]');
       const text=[...body.childNodes].find(n=>n.nodeType===3&&n.textContent.length>=5);
       if(!text)return {error:'missing text',valid};
@@ -531,4 +531,25 @@ test('stage 18 cold metadata does not replace a newer route and full search is e
  await page.locator('#lessonSearch').fill('Stage');
  const expected=await page.evaluate(()=>library.filter(l=>lessonMatches(l,'Stage')).length);
  await expect(page.locator('#lessonList .learning-row')).toHaveCount(expected);
+});
+
+test('focused lesson reader preserves all 30 lessons, disclosures and selection tools',async({page})=>{
+  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+  const result=await page.evaluate(async()=>{
+    await loadLibrary();const expected=['diagram','terms','explanation','english','robotics','compare','summary','mistakes','phrases','notes','practice','examples'];let checked=0;
+    for(let i=0;i<library.length;i++){
+      libraryLesson(i);
+      const groups=[...app.querySelectorAll('details.reader-disclosure')];
+      if(groups.length!==7||groups.some(d=>d.open))return {checked,error:'initial disclosure '+library[i].id};
+      if(expected.some(k=>!readerElement(k)))return {checked,error:'missing section '+library[i].id};
+      if(document.getElementById('selectionToolbar').closest('details.reader-disclosure')||document.getElementById('wordPanel').closest('details.reader-disclosure'))return {checked,error:'hidden selection tools'};
+      jumpReader('english');
+      if(!readerElement('english').closest('details.reader-disclosure').open||state.readerPosition[library[i].id]?.section!=='english')return {checked,error:'resume'};
+      setReaderExpanded(true);if(groups.some(d=>!d.open))return {checked,error:'expand'};
+      setReaderExpanded(false);if(groups.some(d=>d.open))return {checked,error:'collapse'};
+      checked++;
+    }
+    return {checked,error:null};
+  });
+  expect(result).toEqual({checked:30,error:null});
 });
