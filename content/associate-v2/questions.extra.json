@@ -4381,10 +4381,10 @@
         },
         {
           "id": "B",
-          "text": "Consumers must install and support it",
-          "textKo": "소비자마다 설치하고 해석을 구현해야 한다",
+          "text": "Consumers need the registered definition and support for the intended meaning",
+          "textKo": "소비 도구에 등록된 스키마 정의와 의미 해석 지원이 필요하다",
           "correct": true,
-          "explanationKo": "[정답] 스키마를 만들었다고 다른 앱이 자동으로 의미를 이해하지는 않습니다. 각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현해야 합니다.",
+          "explanationKo": "[정답] 코드리스 스키마도 등록할 리소스가 필요하며, 등록 자체가 업무 동작을 구현하지는 않습니다. 이미 작성된 어트리뷰트를 읽는 것과 등록된 스키마 정의 및 의미를 사용하는 것을 구분합니다.",
           "explanationEn": "The consumer needs the schema definition available and relevant semantic or behavior support."
         },
         {
@@ -4405,7 +4405,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 각 소비자가 플러그인을 설치하고 해석을 구현해야 합니다.\n\n왜 그런가요?\n스키마를 만들면 배포·버전 관리·문서화 등 유지보수 책임이 생깁니다. 또 스키마를 만들었다고 다른 애플리케이션이 자동으로 그 의미를 이해하지는 않으며, 각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현해야 합니다.\n\n기억 팁: 스키마 배포 ≠ 자동 지원.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 · 복습 키워드: 스키마에는 책임이 따른다",
+      "explanationKo": "정답: B. 등록된 정의와 의미 해석 지원이 필요합니다.\n\n왜 그런가요?\n코드리스 스키마는 컴파일된 C++ 스키마 클래스 없이 정의할 수 있지만, 소비 환경이 정의 리소스를 찾아 등록해야 스키마의 폴백 등 등록된 계약을 사용할 수 있습니다. 업무 의미나 동작은 별도 지원이 필요합니다. 배포·버전 관리·문서화도 필요합니다.\n\n기억 팁: 코드리스 ≠ 자동 지원.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」",
       "sourceIds": [
         "R20",
         "R05"
