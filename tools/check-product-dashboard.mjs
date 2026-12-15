@@ -108,8 +108,9 @@ assert(homeHtml.indexOf('homeExamTitle()')<homeHtml.indexOf('examFocusReadiness(
 assert.equal((homeHtml.match(/homeGuideEntry\(\)/g)||[]).length,1);
 assert(html.includes('NVIDIA-Certified Associate: OpenUSD Foundations and Workflows <span>(NCA-OFW)</span>'));
 assert(!homeHtml.includes('examFocusSmart()'));assert(!homeHtml.includes('examFocusTrend()'));
-const readinessSource=html.slice(html.indexOf('function examFocusReadiness('),html.indexOf('function examFocusSmart('));
-const readinessMarkup=new Function('examFocusModel','examFocusBars','esc',readinessSource+';return examFocusReadiness')(()=>({weighted:null,covered:0,latest:null}),()=>'<div>FULL DOMAIN BARS</div>',String);
+const readinessSource=html.slice(html.indexOf('function cleanSessionOutcomes('),html.indexOf('function sessionOutcomes('))+html.slice(html.indexOf('function observedAttemptStats('),html.indexOf('function examFocusSmart('));
+const readinessMarkup=new Function('examFocusModel','examFocusBars','esc','state','today',readinessSource+';return examFocusReadiness')(()=>({weighted:null,covered:0,latest:null}),()=>'<div>FULL DOMAIN BARS</div>',String,{bankHistory:[]},()=>date);
+assert(readinessMarkup(true).includes('기록상 첫 응답'));assert(readinessMarkup(true).includes('반복 응답'));
 assert(readinessMarkup(true).includes('분석 가능 영역'));assert(readinessMarkup(true).includes('FULL DOMAIN BARS'));assert(readinessMarkup(true).includes('최근 실전 모의고사'));assert(!readinessMarkup(true).includes('스마트 맞춤 복습'));assert.equal((readinessMarkup(true).match(/onclick="report\(\)"/g)||[]).length,1);
 assert(readinessMarkup(false).includes('FULL DOMAIN BARS'));assert(readinessMarkup(false).includes('스마트 맞춤 복습'));
 assert(ctx.productGuideItems().some(x=>x[0]==='스마트 맞춤 복습'&&x[2]==='report()'));
