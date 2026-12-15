@@ -1534,7 +1534,7 @@
           "text": "UsdLux",
           "textKo": "UsdLux",
           "correct": true,
-          "explanationKo": "[정답] Lux는 빛의 밝기 단위(럭스)에서 온 이름입니다. DistantLight, DomeLight, RectLight 같은 조명 스키마가 모두 UsdLux에 있습니다.",
+          "explanationKo": "[정답] UsdLux는 조명 스키마 도메인입니다. DistantLight, DomeLight, RectLight가 여기에 속합니다. lux는 조도 단위라는 점을 기억 단서로 활용하세요.",
           "explanationEn": "UsdLux provides lighting schemas such as DistantLight, DomeLight, and RectLight."
         },
         {
@@ -1555,7 +1555,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 조명은 UsdLux 도메인에 있습니다.\n\n왜 그런가요?\nOpenUSD는 분야별로 스키마를 묶어 도메인으로 제공합니다. 형상은 UsdGeom, 재질은 UsdShade, 조명은 UsdLux, 뼈대 애니메이션은 UsdSkel, 물리는 UsdPhysics입니다.\n\n기억 팁: Lux(럭스) = 밝기 = 조명.\n\n다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 본문 2번째 문단(도메인 목록)",
+      "explanationKo": "정답: B. 조명은 UsdLux 도메인에 있습니다.\n\n왜 그런가요?\nOpenUSD는 분야별로 스키마를 묶어 도메인으로 제공합니다. 형상은 UsdGeom, 재질은 UsdShade, 조명은 UsdLux, 뼈대 애니메이션은 UsdSkel, 물리는 UsdPhysics입니다.\n\n기억 팁: lux(럭스)는 조도 단위 → UsdLux는 조명.\n\n다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 본문 2번째 문단(도메인 목록)",
       "sourceIds": [
         "R21",
         "R31"
@@ -1936,7 +1936,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 툴 B의 물리 스키마 지원과 런타임부터 확인합니다.\n\n왜 그런가요?\n로봇이 보인다는 것은 형상을 읽었다는 뜻입니다. 움직임까지 재현하려면 (1) 해당 스키마를 이해하고 (2) 그 동작을 실행할 런타임이 있어야 합니다. 기술과 실행을 나눠 생각하면 원인이 '받는 쪽 지원'임을 알 수 있습니다.\n\n기억 팁: 보인다 = 읽었다, 움직인다 = 지원·런타임이 있다.\n\n다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 본문 3~4번째 문단",
+      "explanationKo": "정답: C. 툴 B의 물리 스키마 지원과 런타임부터 확인합니다.\n\n형상이 보인다는 사실은 해당 시각화 기능이 작동했음을 보여 줄 뿐, 물리 데이터의 전체 해석이나 정확성을 보장하지 않습니다. 지원이 확인되면 조인트 타깃·제약 조건과 런타임 설정을 추가 검증하세요.\n\n기억 팁: 표시 성공 ≠ 물리 검증 성공.\n\n복습: 기술과 실행의 구분.",
       "sourceIds": [
         "R27",
         "R21"
@@ -1952,7 +1952,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "First check whether tool B understands the authored physics schemas and has a compatible physics runtime. Rendering a robot confirms that its geometry can be read, not that its joints can be simulated. Interoperability requires both shared data semantics and runtime support. Remember: visible means readable; motion requires interpretation and execution."
+      "explanationEn": "First check whether tool B supports the authored physics schemas and a compatible runtime. Visible geometry demonstrates the observed display capability, not that all physics data was read or that it is valid. Then inspect joint targets, constraints and runtime settings if support exists."
     },
     {
       "id": "Q-D1-031",
@@ -1979,7 +1979,7 @@
           "text": "Whether the prim's payload is loaded",
           "textKo": "프림의 페이로드가 로드되었는지",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 스키마가 로딩까지 결정] 페이로드 로드 여부는 스테이지를 열 때의 로드 정책으로 정합니다. 스키마와는 관계가 없습니다.",
+          "explanationKo": "[오답] 페이로드 참여 여부는 초기 로드 정책과 이후 로드 규칙 및 합성 조건으로 결정됩니다. 타입 스키마가 직접 정하지 않습니다.",
           "explanationEn": "Payload loading is governed by stage loading policies and load rules, not the prim's typed schema."
         },
         {
@@ -2000,7 +2000,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 타입 스키마는 프림이 '무엇인지'를 정합니다.\n\n왜 그런가요?\ndef Mesh, def Xform처럼 def 뒤에 오는 이름이 타입 스키마입니다. 한 프림은 타입을 하나만 가집니다. 타입을 바꾸지 않고 기능을 덧붙이는 것은 API 스키마입니다.\n\n기억 팁: IsA = '나는 ~이다'(정체성), API = '~도 할 수 있다'(기능).\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 본문 2번째 문단",
+      "explanationKo": "정답: A. 타입 스키마는 프림이 '무엇인지'를 정합니다.\n\n왜 그런가요?\ndef Mesh, def Xform처럼 def 뒤에 오는 이름이 타입 스키마입니다. 프림에는 해소된 타입 이름이 하나 있거나 비어 있을 수 있습니다. 타입 이름과 스키마의 상속 계층은 구분합니다. 타입을 바꾸지 않고 기능을 덧붙이는 것은 API 스키마입니다.\n\n기억 팁: IsA = '나는 ~이다'(정체성), API = '~도 할 수 있다'(기능).\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 본문 2번째 문단",
       "sourceIds": [
         "R05"
       ],
@@ -2058,12 +2058,12 @@
           "text": "As a string attribute on the prim: string schema = \"PhysicsRigidBodyAPI\"",
           "textKo": "프림에 만든 string 어트리뷰트로: string schema = \"PhysicsRigidBodyAPI\"",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이름만 적으면 적용된다] 이런 문자열 어트리뷰트는 아무 효과가 없습니다. USD는 apiSchemas 메타데이터를 보고 적용 여부를 판단합니다.",
+          "explanationKo": "[오답] 임의의 string 어트리뷰트는 그 자체로 API 스키마를 적용하지 않습니다. 적용 API는 apiSchemas 메타데이터로 기록합니다.",
           "explanationEn": "An arbitrary string attribute named schema does not apply an API schema. USD uses the apiSchemas metadata."
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. API 스키마는 apiSchemas 메타데이터에 기록됩니다.\n\n왜 그런가요?\n타입 이름 자리는 IsA 스키마 하나만 쓸 수 있습니다. 그래서 API 스키마는 따로 apiSchemas라는 메타데이터 목록에 '붙인 기능'으로 적힙니다. prepend는 목록 앞에 추가한다는 리스트 편집 방식입니다.\n\n기억 팁: 타입은 def 뒤, 기능은 apiSchemas 안.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 본문 3번째 문단",
+      "explanationKo": "정답: C. API 스키마는 apiSchemas 메타데이터에 기록됩니다.\n\n왜 그런가요?\n타입 이름 자리는 IsA 스키마 하나만 쓸 수 있습니다. 그래서 적용 API 스키마는 따로 apiSchemas라는 메타데이터 목록에 '붙인 기능'으로 적힙니다. prepend는 목록 앞에 추가한다는 리스트 편집 방식입니다.\n\n기억 팁: 타입은 def 뒤, 기능은 apiSchemas 안.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 본문 3번째 문단",
       "sourceIds": [
         "R05",
         "R32"
@@ -2256,7 +2256,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. CollectionAPI가 다중 적용 API 스키마입니다.\n\n왜 그런가요?\nAPI 스키마는 단일 적용과 다중 적용으로 나뉩니다. 다중 적용 스키마는 'SchemaName:instanceName' 형태로 인스턴스 이름을 붙여, 한 프림에 여러 개를 동시에 둘 수 있습니다.\n\n기억 팁: 이름표를 붙여 여러 번 = 다중 적용.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 본문 3번째 문단(단일·다중 적용 목록)",
+      "explanationKo": "정답: A. CollectionAPI가 다중 적용 API 스키마입니다.\n\n왜 그런가요?\n적용 API 스키마는 단일 적용과 다중 적용으로 나뉩니다. 적용 기록 없이 인터페이스를 제공하는 비적용 API 스키마도 있습니다. 다중 적용 스키마는 'SchemaName:instanceName' 형태로 인스턴스 이름을 붙여, 한 프림에 여러 개를 동시에 둘 수 있습니다.\n\n기억 팁: 이름표를 붙여 여러 번 = 다중 적용.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 본문 3번째 문단(단일·다중 적용 목록)",
       "sourceIds": [
         "R05"
       ],
@@ -2362,7 +2362,7 @@
           "text": "A prim can have several typed schemas but only one API schema",
           "textKo": "프림은 타입 스키마를 여러 개, API 스키마는 하나만 가질 수 있다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 개수 규칙이 반대] 반대입니다. 타입은 하나뿐이고, API 스키마는 여러 개를 붙일 수 있습니다.",
+          "explanationKo": "[오답] 해소된 타입 이름과 적용 API 목록은 별개입니다. 타입 이름은 하나이거나 비어 있을 수 있고, 적합한 API를 여러 개 적용할 수 있습니다.",
           "explanationEn": "The relationship is reversed: one prim type name and potentially several applied API schemas."
         },
         {
@@ -2383,7 +2383,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 타입은 하나, API 스키마는 여러 개입니다.\n\n왜 그런가요?\n타입 스키마는 프림의 정체성이라 하나만 가질 수 있습니다. API 스키마는 기능을 덧붙이는 것이라 필요한 만큼 적용합니다. 그래서 하나의 메시가 동시에 리지드 바디이자 충돌체가 될 수 있습니다.\n\n기억 팁: 정체성은 하나, 기능은 여러 개.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 【보충: 타입은 하나, API 스키마는 여러 개】 문단",
+      "explanationKo": "정답: C. 하나의 해소된 타입 이름과 여러 적용 API 스키마를 구분합니다.\n\n프림의 타입 이름은 하나이거나 비어 있을 수 있습니다. 타입 이름은 스키마 상속 계층 전체와 다릅니다. 적용 가능한 API 스키마는 여러 개 존재할 수 있으며 실제 동작에는 소비 애플리케이션의 지원이 필요합니다.\n\n복습: 타입 스키마와 적용 API 스키마.",
       "sourceIds": [
         "R05",
         "R31"
@@ -3517,8 +3517,8 @@
           "text": "Permanently merging every referenced file into one new file",
           "textKo": "레퍼런스된 모든 파일을 새 파일 하나로 영구 병합하는 과정",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 합성 = 평탄화] 파일 하나로 굽는 것은 평탄화(Flatten)입니다. 컴포지션은 원본 파일을 그대로 두고 열 때마다 합칩니다.",
-          "explanationEn": "Writing the composed result into one layer describes flattening, not ordinary composition."
+          "explanationKo": "[오답] 스테이지 평탄화는 합성된 장면 설명을 새 레이어에 기록하는 기능입니다. 모든 외부 의존 파일을 물리적으로 하나로 합친다는 뜻은 아닙니다. 일반 컴포지션은 원본을 병합하지 않아도 됩니다.",
+          "explanationEn": "Flattening writes a composed result into a new layer; it is not ordinary composition or a guarantee of physically merging every external asset dependency."
         },
         {
           "id": "C",
@@ -3653,7 +3653,7 @@
           "text": "Sublayers",
           "textKo": "서브레이어(Sublayer)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 레이어 단위면 켜고 끌 수 있다] 서브레이어에는 로드/언로드 스위치가 없습니다. 목록에 있으면 항상 합성됩니다.",
+          "explanationKo": "[오답] 서브레이어는 페이로드 로드·언로드 규칙으로 직접 제어하는 대상이 아닙니다. 경로가 해석되고 뮤트되지 않는 등 참여 조건을 만족해야 합성에 기여합니다.",
           "explanationEn": "Sublayers are part of the layer stack and are not individually controlled by payload load and unload rules."
         },
         {
@@ -3666,7 +3666,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 로드 제어가 되는 레퍼런스는 페이로드입니다.\n\n왜 그런가요?\n레퍼런스와 페이로드는 둘 다 다른 파일의 프림을 가져옵니다. 차이는 페이로드만 '지금은 불러오지 않기'를 고를 수 있다는 점입니다. 무거운 메시를 필요할 때만 불러올 때 씁니다.\n\n기억 팁: Payload = 짐(load)을 실을지 고른다.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 본문 2번째 문단(페이로드 항목)",
+      "explanationKo": "정답: A. 페이로드는 레퍼런스와 유사한 합성 아크에 로드 제어를 더합니다.\n\n외부 또는 내부 프림을 참조하는 구조에서 페이로드는 로드 정책으로 해당 내용의 참여를 제어할 수 있습니다. 예를 들어 LoadNone으로 열고 필요한 상세 형상을 나중에 로드할 수 있습니다. 경로 해석과 다른 합성 조건은 별도로 확인합니다.\n\n복습: 컴포지션 메커니즘 개요.",
       "sourceIds": [
         "R10"
       ],
@@ -3700,7 +3700,7 @@
           "text": "Variant sets cannot contain references, only attribute values",
           "textKo": "배리언트 세트는 레퍼런스를 담을 수 없고 어트리뷰트 값만 담는다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 배리언트 = 값 묶음] 배리언트 안에는 레퍼런스, 페이로드, 자식 프림까지 어떤 오피니언이든 넣을 수 있습니다.",
+          "explanationKo": "[오답] 배리언트에는 값뿐 아니라 레퍼런스, 페이로드, 자식 프림 정의 등 허용되는 장면 오피니언을 작성할 수 있습니다. 각 아크의 합성 제약은 적용됩니다.",
           "explanationEn": "A variant can author more than attribute values, including references, payloads and child prim definitions."
         },
         {
@@ -3773,7 +3773,7 @@
           "text": "Payloads",
           "textKo": "페이로드(Payload)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 많은 프림 = 페이로드] 페이로드는 로드 여부를 제어할 뿐입니다. 한 곳의 수정을 여러 프림에 퍼뜨리지 않습니다.",
+          "explanationKo": "[오답] 페이로드는 내용을 합성하고 로드 여부를 제어하는 아크입니다. 공유 클래스의 변경 전파를 위한 인헤릿과는 역할이 다릅니다.",
           "explanationEn": "Payloads control content loading and do not provide class-based propagation of edits."
         },
         {
@@ -3781,7 +3781,7 @@
           "text": "Inherits",
           "textKo": "인헤릿(Inherits)",
           "correct": true,
-          "explanationKo": "[정답] 인헤릿한 모든 프림은 클래스 프림의 오피니언을 받습니다. 그래서 클래스를 한 번 고치면 50개 볼트 모두에 반영됩니다.",
+          "explanationKo": "[정답] 인헤릿을 사용하는 프림은 공유 클래스 오피니언을 합성에 제공받을 수 있습니다. 더 강한 오피니언이 없다면 변경된 값이 해소 결과에 반영됩니다.",
           "explanationEn": "All bolt prims inheriting the class can receive its revised opinions, subject to stronger overrides."
         },
         {
@@ -3794,7 +3794,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 클래스에서 한 번 고쳐 모두에 전파하는 아크는 인헤릿입니다.\n\n왜 그런가요?\n인헤릿은 회사 표준 지침과 같습니다. 표준(클래스 프림)을 바꾸면 그 표준을 따르는 모든 프림이 함께 바뀝니다. 각 프림에 직접 적은 로컬 값이 있으면 그 값이 더 강합니다.\n\n기억 팁: Inherits = 회사 표준을 따른다.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 본문 2번째 문단(인헤릿 항목)",
+      "explanationKo": "정답: C. 인헤릿은 공유 클래스의 오피니언을 여러 프림에 제공하는 데 적합합니다.\n\n클래스를 수정하면 이를 상속하는 프림들의 합성 결과에 변경이 반영될 수 있습니다. 단, 각 볼트에 더 강한 오피니언이 있으면 해당 값은 그대로일 수 있습니다. 공유 정의의 수정과 최종 해소 값의 변경을 구분하세요.\n\n복습: 컴포지션 메커니즘 개요.",
       "sourceIds": [
         "R12",
         "SRC-TR-ARCS"
