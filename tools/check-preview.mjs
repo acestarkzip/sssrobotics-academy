@@ -62,14 +62,17 @@ const renderedHighlight=new Function('esc','state',extract('function cleanHighli
 assert.equal(renderedHighlight({id:'L-D1-01',explanationKo:'<x> test'}),'<mark>&lt;x&gt;</mark> test');
 assert(html.includes('class="settings-trigger"'));assert(html.includes('flash-controls'));assert(html.includes('function glossaryPage()'));assert(html.includes('function filterResults(all)'));console.log('PASS: 5 distinct mock forms (A/B/C nonoverlapping, D/E reused), highlights sanitation/escaping, new UI hooks');
 
-const focusedReview=new Function('studyBilingual','questionExplanationMarkup','relatedLessonButton','optionExplanationMarkup','questionCodeBlock',extract('function focusedAnswerReview(','const questionTopicCatalog=')+';return focusedAnswerReview')((en,ko)=>esc(en),()=> 'CORE_EXPLANATION',()=>'<button>RELATED_LESSON</button>',()=> 'OPTION_EXPLANATION',()=> '<code>ORIGINAL_CODE</code>');
-const focusedQuestion={id:'TEST',answer:'B',stem:'Original question',options:[{id:'A',text:'Wrong',correct:false},{id:'B',text:'Right',correct:true}]};
+const focusedReview=new Function('esc','studyBilingual','questionExplanationMarkup','relatedLessonButton','optionExplanationMarkup','questionCodeBlock',extract('const beginnerPrimerData=','function beginnerPrimerMarkup(')+extract('function beginnerGuidePair(','function beginnerGuideLabel(')+extract('function beginnerReviewLabel(','const questionTopicCatalog=')+';return focusedAnswerReview')(esc,(en,ko)=>esc(en),()=> 'CORE_EXPLANATION',()=>'<button>RELATED_LESSON</button>',o=> 'OPTION_EXPLANATION_'+o.id,()=> '<code>ORIGINAL_CODE</code>');
+const focusedQuestion={id:'TEST',answer:'B',stem:'Original question',lessonIds:['L-D1-01'],options:[{id:'A',text:'Wrong',correct:false},{id:'B',text:'Right',correct:true}]};
 const reviewSession={orders:[focusedQuestion.options.slice().reverse()],answers:{0:'B'}};
 const correctReview=focusedReview(focusedQuestion,reviewSession,0,'en');
-assert(correctReview.includes('정답입니다'));assert(correctReview.includes('정답 · A'));assert(correctReview.includes('CORE_EXPLANATION'));assert(correctReview.includes('RELATED_LESSON'));
-assert.match(correctReview,/<details class="focused-review-detail"><summary>선택지별 상세 해설/);
+assert(correctReview.includes('정답입니다'));assert(correctReview.includes('정답 · A'));assert(correctReview.includes('CORE_EXPLANATION'));assert(correctReview.includes('RELATED_LESSON'));assert(!correctReview.includes('data-selected-option='));
+assert.match(correctReview,/<details class="focused-review-detail beginner-review-options"><summary>All option explanations/);
 assert.match(correctReview,/<details class="focused-review-detail"><summary>문제 원문 및 한국어 번역/);
-assert(focusedReview(focusedQuestion,{...reviewSession,answers:{0:'A'}},0,'en').includes('오답입니다'));
+assert(correctReview.includes('Related lesson guidance, not a question-specific explanation'));
+const wrongReview=focusedReview(focusedQuestion,{...reviewSession,answers:{0:'A'}},0,'en');
+assert(wrongReview.includes('오답입니다'));assert.match(wrongReview,/data-selected-option="A"[\s\S]*?OPTION_EXPLANATION_A/);
+assert(!wrongReview.includes('data-selected-option="B"'));
 assert(extract('function bankScreen(','function bankBackLabel').includes('!m.timed&&m.answers[i]!==undefined?focusedAnswerReview(q,m,i,lang)'));assert(!extract('function mockScreen()','function pickMock').includes('q.explanationKo'));console.log('PASS: feedback placed in bank practice, legacy mock unchanged');
 
 const draftCode=extract('function questionRevision(q)','function persistBankDraft');
