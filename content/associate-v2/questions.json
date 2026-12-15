@@ -512,8 +512,8 @@
         },
         {
           "id": "D",
-          "text": "Inspect the attribute's property stack, strongest opinion first",
-          "textKo": "어트리뷰트의 프로퍼티 스택을 강한 순서대로 확인한다",
+          "text": "Inspect contributing property specs in strength order and verify the resolved value source",
+          "textKo": "기여하는 프로퍼티 스펙을 강도 순서로 조사하고 실제 값의 해소 출처를 확인한다",
           "correct": true,
           "explanationKo": "[정답] 제시된 방법 중 프로퍼티 스택을 조사하는 것이 가장 적절한 첫 단계입니다. 기여 스펙의 강도와 위치를 살피되 최종 값의 출처는 질의 시간 및 값 해소 정보와 함께 확인합니다. 맨 위 스펙이 항상 최종 값의 출처는 아닙니다.",
           "explanationEn": "The property stack helps identify contributing specs in strength order; verify the actual value source."
@@ -2411,8 +2411,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "A Cube prim is given both rigid body and collision API schemas. What are its type and applied schemas afterward?",
-      "stemKo": "Cube 프림에 리지드 바디와 충돌 API 스키마를 적용합니다. 이후 타입 및 적용된 스키마는?",
+      "stem": "A plain Cube prim with no other applied API schemas receives PhysicsRigidBodyAPI and PhysicsCollisionAPI successfully. Which type and two applied APIs should be present, regardless of list display order?",
+      "stemKo": "다른 적용 API 스키마가 없는 기본 Cube 프림에 PhysicsRigidBodyAPI와 PhysicsCollisionAPI를 성공적으로 적용합니다. 목록의 표시 순서와 무관하게 어떤 타입과 두 API가 존재해야 합니까?",
       "options": [
         {
           "id": "A",
@@ -2443,12 +2443,12 @@
           "text": "Cube ['PhysicsRigidBodyAPI', 'PhysicsCollisionAPI']",
           "textKo": "Cube ['PhysicsRigidBodyAPI', 'PhysicsCollisionAPI']",
           "correct": true,
-          "explanationKo": "[정답] 타입은 Cube 그대로이고, 적용한 두 API 스키마가 적용한 순서대로 나열됩니다.",
-          "explanationEn": "The prim's type stays Cube and both applied API schemas are present in the scenario."
+          "explanationKo": "[정답] Cube 타입은 유지되고 두 물리 API가 모두 존재합니다. 목록 순서와 다른 스키마의 존재 여부를 일반화하지 않습니다.",
+          "explanationEn": "The type stays Cube and both stated API schemas are present; the question does not test ordering."
         }
       ],
       "answer": "D",
-      "explanationKo": "왜 그런가요?\nGetTypeName()은 IsA 타입 이름을, GetAppliedSchemas()는 apiSchemas에 기록된 API 스키마 목록을 돌려줍니다. API를 두 번 적용해도 타입은 바뀌지 않습니다.\n\n기억 팁: GetTypeName = 정체성, GetAppliedSchemas = 붙인 기능.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "explanationKo": "Cube 타입은 그대로이고 두 물리 API가 적용됩니다. 적용 API의 표시 순서는 이 문항의 판단 기준이 아닙니다. 실제 GetAppliedSchemas()에는 명시적으로 적용한 API뿐 아니라 스키마 정의에 의해 내장된 API도 포함될 수 있습니다. 타입과 적용 API는 구분합니다.",
       "sourceIds": [
         "R05",
         "R32"
@@ -2466,7 +2466,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "The Cube remains a Cube, with both PhysicsRigidBodyAPI and PhysicsCollisionAPI applied. GetTypeName() returns the prim's type name, whereas GetAppliedSchemas() reports its applied schemas. Applying a second distinct API does not replace the first. Remember: type name identifies the prim; applied schemas describe added capabilities."
+      "explanationEn": "The Cube retains its type and both successfully applied physics APIs are present. List display order is not the criterion. GetAppliedSchemas can also include built-in applied schemas supplied by the prim definition."
     },
     {
       "id": "Q-D1-039",
@@ -3962,11 +3962,11 @@
         },
         {
           "id": "B",
-          "text": "It remaps prims to new paths and ranks between variants and references",
-          "textKo": "프림을 새 경로로 옮기며, 강도는 배리언트와 레퍼런스 사이다",
+          "text": "It remaps eligible prims introduced through composition arcs and ranks between variants and references",
+          "textKo": "컴포지션 아크로 도입된 이동 가능한 프림의 경로를 재매핑하며 강도는 배리언트와 레퍼런스 사이다",
           "correct": true,
-          "explanationKo": "[정답] 리로케이트는 합성된 프림의 경로(네임스페이스 위치)를 바꿉니다. LIVERPS에서 E로, V와 R 사이에 있습니다.",
-          "explanationEn": "Relocates changes composed prim paths and occupies the E position between V and R in LIVERPS."
+          "explanationKo": "[정답] 컴포지션 아크로 도입된 이동 가능한 프림의 경로를 재매핑하며 V와 R 사이에 위치합니다.",
+          "explanationEn": "Relocates remap eligible composed namespace paths and occupy E between V and R."
         },
         {
           "id": "C",
@@ -3986,7 +3986,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 리로케이트는 프림 경로를 옮기며, 강도는 V와 R 사이입니다.\n\n왜 그런가요?\n최신 OpenUSD는 LIVRPS에 리로케이트(Relocates)를 더해 LIVERPS라고도 씁니다. 레퍼런스로 가져온 프림을 장면 안의 다른 경로에 보이게 할 때 쓰는 고급 기능입니다.\n\n기억 팁: LIVERPS의 E = rElocates, V와 R 사이.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 【참고: LIVERPS】 문단",
+      "explanationKo": "정답: B. 리로케이트는 컴포지션 아크를 통해 도입된 프림의 경로를 원본 수정 없이 재매핑합니다. 임의의 로컬 프림을 옮기는 일반 명령이 아니며 이동 경로에는 추가 제약이 있습니다. LIVERPS에서는 V와 R 사이의 E입니다.",
       "sourceIds": [
         "R12"
       ],
@@ -4003,7 +4003,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Relocates remaps composed prim paths within the scene namespace. In the extended LIVERPS strength mnemonic, the E represents relocates, positioned between variant sets and references. It can be used to move referenced namespace content without editing its source. Remember: E sits between V and R."
+      "explanationEn": "Relocates non-destructively remap eligible prim paths introduced through composition arcs, not arbitrary locally defined prims. Additional namespace constraints apply. E is positioned between variants and references in LIVERPS."
     },
     {
       "id": "Q-D2-009",
@@ -4868,8 +4868,8 @@
           "text": "Inherit from a class prim that holds the tilt",
           "textKo": "기울기를 가진 클래스 프림을 인헤릿한다",
           "correct": true,
-          "explanationKo": "[정답] 클래스 프림의 값을 고치면 인헤릿한 40개가 모두 바뀝니다. 특정 로봇은 로컬 값을 적으면 L이 I보다 강하므로 예외가 됩니다.",
-          "explanationEn": "An inherits arc shares the class tilt value, and stronger local opinions allow exceptions."
+          "explanationKo": "[정답] 클래스의 변경은 더 강한 예외가 없는 인헤릿 대상에 반영되며 로컬 예외를 허용합니다.",
+          "explanationEn": "Shared class updates can propagate wherever stronger direct local opinions do not override them."
         },
         {
           "id": "C",
@@ -4884,12 +4884,12 @@
           "text": "Put the tilt in a payload so every robot loads the same value",
           "textKo": "모든 로봇이 같은 값을 로드하도록 기울기를 페이로드에 둔다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 같이 불러오면 공유] 페이로드는 로드 제어 장치입니다. 값을 여러 프림에 퍼뜨리지 않습니다.",
+          "explanationKo": "[오답] 페이로드도 데이터를 재사용할 수 있지만 주된 특징은 로드 제어입니다. 이 선택지에는 클래스 기반의 공유와 개별 예외를 명시한 설계가 없습니다.",
           "explanationEn": "Payloads manage loading, not class-based propagation of one shared value."
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 클래스 프림 + 인헤릿이 맞습니다.\n\n왜 그런가요?\n요구사항은 '한 곳에서 일괄 수정'과 '개별 예외 허용' 두 가지입니다. 인헤릿은 일괄 전파를 해 주고, LIVRPS에서 로컬(L)이 인헤릿(I)보다 강하므로 예외도 자연스럽게 허용됩니다.\n\n기억 팁: 일괄 수정 + 개별 예외 = 인헤릿.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 본문 2번째 문단(인헤릿 항목)",
+      "explanationKo": "정답: B. 공통 클래스의 값을 인헤릿하고 필요한 개별 예외는 더 강한 직접 로컬 오피니언으로 작성합니다. 공통 값 변경은 더 강한 예외가 없는 대상에 반영됩니다. 레퍼런스와 페이로드도 재사용할 수 있지만 이 선택지에서는 클래스 기반 공유와 예외 처리를 명시하는 인헤릿 설계가 가장 적합합니다.",
       "sourceIds": [
         "R12",
         "SRC-TR-ARCS"
@@ -4905,7 +4905,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Put the common tilt angle on a class prim and have the 40 mounts inherit from it. Updating the class can propagate the change, while stronger direct local opinions permit individual exceptions. Remember: shared update plus local override is a good use of inherits."
+      "explanationEn": "Use a shared class opinion via inherits and author stronger direct local exceptions. Class updates affect mounts that do not have stronger overriding opinions. Other arcs can also reuse data, but inherits best matches the stated class-sharing design among the choices."
     },
     {
       "id": "Q-D2-023",
@@ -5005,20 +5005,20 @@
           "text": "The stage refuses to open and raises an exception",
           "textKo": "스테이지가 열리지 않고 예외가 발생한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 오류 = 전체 실패] 스테이지는 정상적으로 열립니다. 그 레퍼런스 하나만 해석되지 않고 경고가 남습니다.",
+          "explanationKo": "[오답] 해당 참조 오류가 곧 스테이지 전체의 열기 실패를 뜻하지는 않습니다. 다른 오류나 응용 프로그램의 오류 처리 정책과는 구분합니다.",
           "explanationEn": "An unresolved reference does not necessarily make the entire stage fail to open."
         },
         {
           "id": "D",
-          "text": "It does not resolve: an error is reported and nothing is added",
-          "textKo": "해석되지 않는다. 오류가 보고되고 아무것도 합성되지 않는다",
+          "text": "The reference cannot resolve, a composition diagnostic is reported, and that reference contributes no content",
+          "textKo": "해당 레퍼런스가 해소되지 않아 컴포지션 진단이 보고되고 해당 참조의 콘텐츠가 기여하지 않는다",
           "correct": true,
-          "explanationKo": "[정답] 가져올 프림을 정할 수 없으므로 '해석되지 않은 레퍼런스' 오류가 보고되고, 그 프림 아래에는 아무 내용도 생기지 않습니다.",
-          "explanationEn": "Without a valid defaultPrim or explicit path, the reference is unresolved and contributes no content."
+          "explanationKo": "[정답] 해당 참조의 콘텐츠가 기여하지 않습니다. 대상 프림의 다른 오피니언과 콘텐츠는 남을 수 있습니다.",
+          "explanationEn": "The unresolved reference contributes no content, but other destination opinions may remain."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 레퍼런스가 해석되지 않고 아무것도 합성되지 않습니다.\n\n왜 그런가요?\n프림 경로를 생략한 레퍼런스는 대상 파일의 defaultPrim을 씁니다. defaultPrim이 없으면 대상이 없으므로 조용히 빈 프림이 됩니다. 그래서 에셋 파일에는 defaultPrim을 꼭 지정합니다.\n\n기억 팁: 경로 없는 레퍼런스는 defaultPrim이 있어야 동작한다.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 1번째 문단",
+      "explanationKo": "정답: D. 프림 경로를 생략한 외부 레퍼런스에는 유효한 defaultPrim이 필요합니다. 없으면 해당 참조가 해소되지 않고 컴포지션 진단이 보고됩니다. 스테이지 전체가 반드시 열리지 않는 것은 아니며 대상 프림에 이미 로컬 또는 다른 합성 아크로 작성된 내용은 남을 수 있습니다.",
       "sourceIds": [
         "R09",
         "R07"
@@ -5036,7 +5036,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "An asset-only reference requires a valid defaultPrim in the referenced layer. Without it, the reference cannot resolve and a composition diagnostic is reported. The stage can still open, and the destination prim may retain other locally authored or composed content, but this reference contributes nothing. Remember: omitted prim path requires defaultPrim."
+      "explanationEn": "An external reference with no target prim path requires a valid defaultPrim. Without it, that reference fails to resolve and a composition diagnostic is reported. Other local or composed content at the destination can remain; stage opening does not necessarily fail."
     },
     {
       "id": "Q-D2-025",
@@ -8683,11 +8683,11 @@
       "options": [
         {
           "id": "A",
-          "text": "Each consumer must install the schema and implement support for it",
-          "textKo": "각 소비자가 스키마를 설치하고 지원 기능을 구현해야 한다",
+          "text": "Consumers need access to the schema definition and compatible support for its intended semantics",
+          "textKo": "소비 도구는 스키마 정의를 사용할 수 있어야 하며 의도된 의미를 호환되게 지원해야 한다",
           "correct": true,
-          "explanationKo": "[정답] 스키마는 '읽는 법'을 정의할 뿐입니다. 협력사 도구마다 스키마 플러그인을 설치하고 그 값을 해석하는 기능을 만들어야 합니다.",
-          "explanationEn": "Each consumer needs the relevant schema registration or plugin and support for its intended semantics."
+          "explanationKo": "[정답] 스키마 기반 기능에는 정의의 가용성이 필요하고, 가반하중 의미를 활용하려면 소비 도구의 지원이 필요합니다. 일반 프로퍼티 접근과 스키마 기반 지원은 구분합니다.",
+          "explanationEn": "Schema availability and semantic support are distinct from generic access to authored properties."
         },
         {
           "id": "B",
@@ -8702,7 +8702,7 @@
           "text": "Correct; once published, a schema is understood by every USD tool",
           "textKo": "맞다. 공개된 스키마는 USD 기반 도구라면 모두 이해한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 공개 = 보급] 공개만으로는 아무 도구도 그 스키마를 알지 못합니다. 설치와 구현이 필요합니다.",
+          "explanationKo": "[오답] 공개만으로 모든 도구가 스키마의 의미를 이해한다는 보장은 없습니다. 일반 프로퍼티 읽기와 도메인 의미 지원은 별개입니다.",
           "explanationEn": "Publication alone does not make the schema available or understood by every application."
         },
         {
@@ -8715,7 +8715,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 각 소비자가 스키마를 설치하고 지원해야 합니다.\n\n왜 그런가요?\n스키마는 사전과 같습니다. 사전을 만들어 공개해도 상대가 그 사전을 갖고 읽는 법을 익혀야 뜻이 통합니다. 그리고 사전을 만든 쪽에는 배포, 버전 관리, 문서화 책임이 생깁니다.\n\n기억 팁: 스키마 공개 ≠ 모두가 이해.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 본문 5번째 문단",
+      "explanationKo": "정답: A. 커스텀 스키마 공개만으로 모든 도구가 의미를 이해하지는 않습니다. 스키마 기반 폴백·정의 등을 활용하려면 소비 환경에서 스키마를 등록하거나 제공받아야 하며, 가반하중의 의미를 활용하는 지원도 필요합니다. 일반 USD 도구는 스키마 플러그인 없이도 이미 작성된 프로퍼티를 읽거나 보존할 수 있으므로 설치가 모든 데이터 접근의 필수 조건은 아닙니다.",
       "sourceIds": [
         "R05",
         "R20"
@@ -8731,7 +8731,7 @@
         ],
         "reviewedOn": "2026-12-10"
       },
-      "explanationEn": "Publishing SssPayloadAPI establishes a shared data definition, not universal tool behavior. Partner tools must have the schema available and implement the interpretation needed for payload ratings. The publisher must also manage documentation, distribution and versions. Remember: a published schema is not automatic interoperability."
+      "explanationEn": "Publishing a custom schema does not guarantee that consumers understand its semantics. Schema-aware features require the definition to be available to the consumer, and domain-specific behavior requires suitable support. Generic tools may still read or preserve explicitly authored properties without the schema plugin."
     },
     {
       "id": "Q-D3-031",
@@ -10597,8 +10597,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "Which sequence best describes how data flows when a USD stage is viewed through Hydra?",
-      "stemKo": "USD 스테이지(Stage)를 Hydra로 볼 때 데이터가 흐르는 순서를 가장 잘 설명한 것은 무엇입니까?",
+      "stem": "In the traditional Hydra 1.x scene-delegate architecture, which sequence best describes the conceptual flow from a composed USD stage to rendering?",
+      "stemKo": "전통적인 Hydra 1.x 씬 델리게이트 아키텍처에서 합성된 USD 스테이지부터 렌더링까지의 개념적 흐름을 가장 잘 설명하는 순서는 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -10621,20 +10621,20 @@
           "text": "USD stage → scene delegate (UsdImaging) → render index → render delegate",
           "textKo": "스테이지 → 씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트",
           "correct": true,
-          "explanationKo": "[정답] 씬 델리게이트가 장면 정보를 넘기고, 렌더 인덱스가 변경을 관리하고, 렌더 델리게이트가 이미지를 만듭니다.",
-          "explanationEn": "The scene delegate exposes stage data, the render index coordinates scene information, and the render delegate renders it."
+          "explanationKo": "[정답] 전통적인 Hydra 1.x에서 씬 데이터 공급·관리·렌더링의 역할을 순서대로 나타냅니다.",
+          "explanationEn": "This is the conventional conceptual flow for Hydra 1.x."
         },
         {
           "id": "D",
           "text": "USD stage → render delegate directly, without a scene delegate or render index",
           "textKo": "USD 스테이지에서 렌더 델리게이트로 바로 전달 (씬 델리게이트와 렌더 인덱스 없이)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 중간 단계 생략] Hydra 구조에서는 씬 델리게이트와 렌더 인덱스를 거칩니다. 이 중간 단계 덕분에 렌더러를 바꿔 끼울 수 있습니다.",
+          "explanationKo": "[오답] 문제에서 지정한 전통적인 Hydra 1.x에서는 중간의 씬 델리게이트와 렌더 인덱스 역할을 생략할 수 없습니다.",
           "explanationEn": "The intermediate interfaces in traditional Hydra enable separation of scene integration from renderer implementation."
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 스테이지 → 씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트입니다.\n\n왜 그런가요?\n비유로 정리하면 '문서 → 인쇄용 데이터로 변환 → 인쇄 대기열 → 프린터 드라이버' 순서입니다. 방향은 항상 데이터에서 그림 쪽 한 방향입니다.\n\n기억 팁: '넘기고(씬) → 관리하고(인덱스) → 그린다(렌더)'.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2–3단계",
+      "explanationKo": "정답: C. 전통적인 Hydra 1.x의 개념적 데이터 흐름은 USD 스테이지 → 씬 델리게이트 → 렌더 인덱스 → 렌더 델리게이트입니다. 실제 내부 호출의 방향을 모두 설명한 것은 아닙니다. Hydra 2.x는 씬 인덱스와 필터 중심 구조도 사용하므로 동일한 흐름을 모든 버전에 일반화하지 않습니다.",
       "sourceIds": [
         "R18"
       ],
@@ -10652,7 +10652,7 @@
         "reviewedOn": "2026-12-11",
         "noteKo": "최신 OpenUSD의 씬 인덱스 구조는 다루지 않고, NVIDIA Hydra 문서의 세 구성 요소 설명을 기준으로 했습니다."
       },
-      "explanationEn": "In the traditional Hydra 1.x architecture, a composed USD stage supplies scene data through UsdImaging's scene delegate to the render index, which coordinates data and changes for the render delegate. Newer Hydra architectures also use scene indices, but the question describes the traditional flow. Remember: expose scene data, manage it, then render it."
+      "explanationEn": "In traditional Hydra 1.x, the conceptual flow is from composed USD data via a scene delegate and render index to a render delegate. This is not a complete description of internal call directions. Hydra 2.x also uses scene indices and filters."
     },
     {
       "id": "Q-D4-013",
@@ -11948,8 +11948,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "100 racks reference the same asset and are marked instanceable. How many prototypes does the stage create?",
-      "stemKo": "랙 100개가 같은 에셋을 레퍼런스(Reference)하고 instanceable로 표시되어 있습니다. 스테이지(Stage)는 프로토타입(Prototype)을 몇 개 만듭니까?",
+      "stem": "100 racks reference the same asset, are valid native instances, and have identical instancing keys (including the same composition, variant selections and relevant load rules). Considering only these racks, how many prototypes do they share?",
+      "stemKo": "랙 100개가 같은 에셋을 참조하며 유효한 네이티브 인스턴스입니다. 합성 구조, 배리언트 선택 및 관련 로드 규칙을 포함한 인스턴싱 키가 모두 같습니다. 이 랙들만 고려할 때 공유하는 프로토타입은 몇 개입니까?",
       "options": [
         {
           "id": "A",
@@ -11980,12 +11980,12 @@
           "text": "1",
           "textKo": "1",
           "correct": true,
-          "explanationKo": "[정답] 100개 모두 컴포지션이 같으므로 하나의 프로토타입을 공유합니다. stage.GetPrototypes()로 확인할 수 있습니다.",
-          "explanationEn": "With equivalent composition, all 100 rack instances can share one prototype, which can be inspected with stage.GetPrototypes()."
+          "explanationKo": "[정답] 지정된 100개의 인스턴싱 키가 모두 같으므로 하나를 공유합니다.",
+          "explanationEn": "The stated identical instancing keys imply one shared prototype."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 프로토타입은 1개입니다.\n\n왜 그런가요?\n프로토타입 수는 인스턴스 수가 아니라 '서로 다른 컴포지션의 종류 수'입니다. 100개가 모두 같은 에셋, 같은 배리언트 선택이면 하나를 공유합니다. 배리언트 선택이 다른 랙이 있으면 그만큼 프로토타입이 늘어납니다.\n\n기억 팁: 프로토타입 수 = 서로 다른 구성의 수.\n\n다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 본문 3번째 문단",
+      "explanationKo": "정답: D. 인스턴싱 키가 동일한 100개는 하나의 프로토타입을 공유합니다. 같은 파일을 참조하거나 instanceable=true라고 해서 항상 동일한 키가 되는 것은 아닙니다. 다른 구성이 별도 프로토타입을 만들 수 있으며 이 문항은 지정된 랙만 고려합니다.",
       "sourceIds": [
         "R26"
       ],
@@ -12003,7 +12003,7 @@
         ],
         "reviewedOn": "2026-12-10"
       },
-      "explanationEn": "Assuming the 100 racks have equivalent composition, including compatible variant selections and load rules, they share one prototype through native instancing. Distinct composition configurations may require separate prototypes even when the source asset is the same. Remember: prototype count follows equivalent composition groups, not simply instance count."
+      "explanationEn": "Valid native instances with identical instancing keys share one prototype. Merely referencing the same asset or marking it instanceable does not guarantee identical keys. Only the specified racks are counted."
     },
     {
       "id": "Q-D4-034",
