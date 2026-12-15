@@ -160,10 +160,10 @@ const activePacks=['questions.json','questions.extra.json','questions.mock.json'
 const live=new Map([...activePacks[0],...activePacks[1],...activePacks[3],...activePacks[2]].map(q=>[q.id,q]));
 const archived=JSON.parse(readFileSync('content/associate-v2/questions.previous-20261212.json','utf8')).questions;
 assert.equal(live.size,850);
-// Focused hint coverage: all current D1/D2 practice questions, both languages, no answer before submission.
+// Focused hint coverage: all current practice questions, both languages, no answer before submission.
 const focusedHints=JSON.parse(html.match(/const focusedHintsByQuestion=(\{[^\n]+\});/)[1]);
-const d1Practice=[...activePacks[0],...activePacks[1]].filter(q=>['D1','D2'].includes(q.domainId));
-assert.equal(d1Practice.length,159);
+const d1Practice=[...activePacks[0],...activePacks[1]].filter(q=>['D1','D2','D3','D4'].includes(q.domainId));
+assert.equal(d1Practice.length,300);
 assert.equal(Object.keys(focusedHints).length,d1Practice.length);
 assert.equal(new Set(Object.values(focusedHints).map(v=>v[1])).size,d1Practice.length);
 assert.equal(new Set(Object.values(focusedHints).map(v=>v[2])).size,d1Practice.length);
@@ -174,11 +174,16 @@ for(const q of d1Practice){
   assert(help(q,false,false,'ko').includes(ko),q.id);
   assert(help(q,false,false,'en').includes(en),q.id);
   assert.equal(help(q,true,false,'both'),'');
+  const staged=help(q,false,false,'en');
+  assert(staged.includes('Step 1')&&staged.includes('Step 2')&&staged.includes('Step 3'),q.id);
+  const third=q.options.find(o=>o.correct===false&&o.id!==q.answer&&o.text);
+  assert(third&&staged.includes(third.text),q.id+' distractor');
+  assert(!staged.includes(q.explanationKo),q.id+' premature explanation');
   assert(help({...q,stem:q.stem+' revised'},false,false,'ko').includes('레슨 공통 힌트'));
 }
 assert(html.includes('focusedAnswerReview(q,m,i,lang)'));
 assert(html.includes('선택지별 상세 해설'));
-console.log('PASS: 159 bilingual focused D1/D2 hints, revision guard and exam restriction');
+console.log('PASS: 300 bilingual focused hints and progressive help, revision guard and exam restriction');
 
 for(const q of live.values())assert(!/^\s*(?:정답\s*[:：]\s*|정답은\s*)[A-D](?=\s|[.．):：]|$)/u.test(explain(q)),q.id+' stale answer letter');
 assert(help({lessonIds:['L-D1-01'],answer:'B',explanationKo:'정답: B. 예시'},false,true).includes('정답: 예시'));assert.equal(archived.length,125);assert.equal([...live.values()].filter(q=>q.code?.language==='python').length,0);
