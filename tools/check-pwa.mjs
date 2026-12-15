@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
 const code=fs.readFileSync('pwa.js','utf8'),sw=fs.readFileSync('sw.js','utf8'),html=fs.readFileSync('index.html','utf8');
 function context(ua,platform,touch,standalone=false){const nodes={},handlers={},storage={};const win={location:{href:'https://academy.sssrobotics.com/'},addEventListener:(n,f)=>handlers[n]=f,matchMedia:()=>({matches:standalone,addEventListener(){}})};const ctx={window:win,navigator:{userAgent:ua,platform,maxTouchPoints:touch},document:{getElementById:id=>nodes[id]??null},localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},location:{protocol:'file:'}};vm.runInNewContext(code,ctx);return {api:win.AcademyPWA,nodes,handlers,storage,win}}
-for(const [ua,p,t,pattern] of [['iPhone','iPhone',5,/Safari에서 공유/],['Macintosh','MacIntel',5,/Safari에서 공유/],['Android','Linux',5,/Chrome의/],['Windows','Win32',0,/Chrome·Edge/]]){const {api}=context(ua,p,t);assert.match(api.homeCard(),pattern);assert.match(api.installPage(),/academy-qr.svg/)}
+for(const [ua,p,t,pattern] of [['iPhone','iPhone',5,/Safari에서 공유/],['Macintosh','MacIntel',5,/Safari에서 공유/],['Android','Linux',5,/웹에서 계속 학습/],['Android Chrome','Linux',5,/Chrome 메뉴/],['Android SamsungBrowser Chrome','Linux',5,/삼성 인터넷/],['Android EdgA Chrome','Linux',5,/Edge 메뉴/],['Android Firefox','Linux',5,/Firefox 메뉴/],['Windows','Win32',0,/Chrome·Edge/]]){const {api}=context(ua,p,t);assert.match(api.homeCard(),pattern);assert.match(api.installPage(),/academy-qr.svg/)}
 assert.equal(context('iPhone','iPhone',5,true).api.homeCard(),'');
 const {api,handlers,storage}=context('Android','Linux',5);await api.init();let prevented=false,prompted=false;handlers.beforeinstallprompt({preventDefault(){prevented=true},prompt:async()=>{prompted=true},userChoice:Promise.resolve({outcome:'accepted'})});assert(prevented);assert.match(api.homeCard(),/앱 설치하기/);await api.install();assert(prompted);handlers.appinstalled();assert.equal(api.homeCard(),'');api.dismiss();assert.equal(storage['sss-academy-install-dismiss-v1'],'1');
 for(const p of ['pwa.js','academy-qr.svg']){assert(fs.existsSync(p));assert(sw.includes("'./"+p+"'"))}
@@ -23,7 +23,7 @@ console.log('PASS: installation prompt hidden in installed settings');
 version='rc-2026.12.12.3';await reopened.check();assert.equal(updateNodes.pwaReload.hidden,false);version='release-2026.12.14.1';await reopened.check();assert.equal(updateNodes.pwaReload.hidden,false);assert.match(updateNodes.pwaUpdateText.textContent,/release-2026/);console.log('PASS: RC and release build prefixes');
 
 
-for(const [ua,p,t,button] of [['Android KAKAOTALK','Linux',5,/Chrome으로 열고 설치/],['Android; wv)','Linux',5,/Chrome으로 열고 설치/],['iPhone KAKAOTALK','iPhone',5,/Safari 설치 안내/]]){
+for(const [ua,p,t,button] of [['Android KAKAOTALK','Linux',5,/외부 브라우저 설치 안내/],['Android; wv)','Linux',5,/외부 브라우저 설치 안내/],['iPhone KAKAOTALK','iPhone',5,/Safari 설치 안내/]]){
   const c=context(ua,p,t);Object.assign(c.nodes,{pwaQuickGuide:{hidden:true},pwaQuickGuideText:{textContent:''},pwaHomeHint:{hidden:false,textContent:''}});
   assert.match(c.api.homeCard(),button);assert.match(c.api.installPage(),/외부 브라우저에서 설치/);assert.match(c.api.installPage(),/설치 주소 복사/);assert.doesNotMatch(c.api.installPage(),/id="pwaNativeCard"/);
   await c.api.startInstall();assert.equal(c.nodes.pwaQuickGuide.hidden,false);assert.equal(c.nodes.pwaHomeHint.hidden,true);c.api.refresh();assert.equal(c.nodes.pwaHomeHint.hidden,true);c.api.closeGuide();assert.equal(c.nodes.pwaHomeHint.hidden,false);
@@ -42,12 +42,12 @@ for(const [ua,platform,touch,external,android] of [
  const c=context(ua,platform,touch);const home=c.api.homeCard(),page=c.api.installPage();
  assert.equal((home.match(/id="pwaHomeInstall"/g)||[]).length,1);
  assert.equal((home.match(/onclick="AcademyPWA.openExternal\(\)"/g)||[]).length,0);
- assert.equal((page.match(/onclick="AcademyPWA.openExternal\(\)"/g)||[]).length,external&&android?1:0);
+ assert.equal((page.match(/onclick="AcademyPWA.openExternal\(\)"/g)||[]).length,0);
  Object.assign(c.nodes,{pwaQuickGuide:{hidden:true},pwaQuickGuideText:{textContent:''},pwaHomeHint:{hidden:false,textContent:''}});
  await c.api.startInstall();
  assert.equal(c.nodes.pwaHomeHint.hidden,true);assert.equal(c.nodes.pwaQuickGuide.hidden,false);
  c.api.refresh();assert.equal(c.nodes.pwaHomeHint.hidden,true);
- if(external&&android)assert.match(c.win.location.href,/^intent:\/\/academy\.sssrobotics\.com\//);
+ assert.equal(c.win.location.href,'https://academy.sssrobotics.com/');
  c.api.closeGuide();assert.equal(c.nodes.pwaHomeHint.hidden,false);assert.equal(c.nodes.pwaQuickGuide.hidden,true);
 }
 console.log('PASS: single home installation CTA, one visible instruction, KakaoTalk Android/iOS, Android WebView, Chrome, Safari and iPad-style UA');
@@ -94,3 +94,19 @@ console.log('PASS: stage 12 coalesced PWA checks, visibility cooldown, manual/re
   c.api.dismissUpdate();assert.equal(c.nodes.pwaUpdate.hidden,true);assert(writes>0);
 }
 console.log('PASS: mobile update notice unchanged refresh has zero redundant DOM writes');
+
+assert(!code.includes('package=com.android.chrome'));assert.match(context('Android NAVER(inapp','Linux',5).api.homeCard(),/외부 브라우저 설치 안내/);assert.match(context('Android SamsungBrowser','Linux',5).api.installPage(),/English installation instructions/);
+
+// Installation guide prioritization and installed-page suppression.
+{
+ const c=context('Android SamsungBrowser Chrome','Linux',5);
+ const page=c.api.installPage();
+ assert(page.indexOf('id="installDeviceGuide"')<page.indexOf('다른 브라우저 설치 방법'));
+ assert.match(page,/<details><summary>다른 브라우저 설치 방법/);
+ assert.match(page,/Android · 삼성 인터넷/);
+ c.nodes.pwaInstallInstructions={hidden:false};c.nodes.pwaInstalledMessage={hidden:true};
+ await c.api.init();c.handlers.appinstalled();
+ assert.equal(c.nodes.pwaInstallInstructions.hidden,true);assert.equal(c.nodes.pwaInstalledMessage.hidden,false);
+ assert.match(c.api.installPage(),/id="pwaInstallInstructions" hidden/);
+ assert.match(c.api.installPage(),/버전 및 업데이트/);
+}
