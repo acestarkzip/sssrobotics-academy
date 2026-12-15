@@ -122,3 +122,30 @@ for(const [id,parts] of Object.entries({
 const focused=JSON.parse(html.match(/const focusedHintsByQuestion=(\{[^\n]+\});/)[1]);
 for(const q of merged.practice)assert.equal(focused[q.id]?.[0],q.stem,q.id+' stale focused hint stem');
 console.log('PASS: v4.0 stage 2 technical qualification regression and all 300 focused hint stems');
+
+/* Stage 5: explanation coverage and readability triage (not a semantic certification). */
+const explanationWordCount=s=>s.trim().split(/\s+/u).length;
+const shortByDomain={D1:0,D2:0,D3:0,D4:0};
+for(const q of liveQuestions){
+  assert(q.lessonIds.length>0,q.id+' missing lesson');
+  for(const key of ['explanationKo','explanationEn']){
+    assert.equal(new Set(q.options.map(o=>o[key].normalize('NFKC').trim())).size,4,q.id+' duplicated option rationale '+key);
+  }
+  for(const o of q.options)if(explanationWordCount(o.explanationEn)<=7)shortByDomain[q.domainId]++;
+}
+const shortBaseline={D1:73,D2:53,D3:39,D4:36};
+for(const [domain,count] of Object.entries(shortByDomain))assert(count<=shortBaseline[domain],domain+' terse English rationale count regressed');
+for(const [id,terms] of Object.entries({
+ 'Q-D1-012':['서브트리','외부 타깃'],
+ 'Q-D1-041':['폴백','None'],
+ 'Q-D1-075':['실수 벡터','Held'],
+ 'Q-D2-058':['LIVERPS','같은 프림'],
+ 'Q-D2-065':['선택적 로드','LIVERPS'],
+ 'Q-D3-020':['배포 정책','불변 버전'],
+ 'Q-D3-023':['매니페스트','해시']
+})){
+  const q=liveById.get(id);
+  for(const term of terms)assert(q.explanationKo.includes(term),id+' missing reasoning qualification '+term);
+}
+assert(liveById.get('Q-D4-051').options.find(o=>o.correct).explanationEn.includes('scene-index'));
+console.log('PASS: stage 5 rationale coverage and targeted qualifications; short English rationale triage',shortByDomain);
