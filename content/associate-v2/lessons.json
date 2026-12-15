@@ -2980,7 +2980,7 @@
       "prerequisiteLessonIds": [
         "L-D3-05"
       ],
-      "summaryEn": "For each downstream task, list what it depends on: layers, textures, asset versions and application assumptions (units, up axis, schema support). When an input changes, rerun the checks that depend on it. Parallel work does not keep an earlier approval valid after upstream topology changes.\n\nApplied reasoning: An upstream topology change can invalidate collision or skinning approvals. Track input versions, notify consumers, and rerun affected checks when adopting the new release. Keep approvals tied to the inputs actually tested.\n\nDecision checkpoint: Tie approval to the inputs tested and rerun affected checks after a change.",
+      "summaryEn": "For each downstream task, list what it depends on: layers, textures, asset versions and application assumptions (units, up axis, schema support). When an input changes, rerun the checks that depend on it. Parallel work does not keep an earlier approval valid after upstream topology changes.\n\nApplied reasoning: An upstream topology change can invalidate collision or skinning approvals. Track input versions, notify consumers, and rerun affected checks when adopting the new release. Keep approvals tied to the inputs actually tested.\n\nDecision checkpoint: Tie approval to the inputs tested and rerun affected checks after a change.\n\nA handoff is the transfer of a deliverable from one team or workflow stage to the next consumer. It is a workflow boundary, not a composition arc or a save API. Include the delivered artifact, version, owner, requirements and validation evidence.",
       "keyPointsEn": [
         "Dependencies include layers, textures/materials, specific versions and tool/plugin assumptions.",
         "A handoff should state what is delivered, what is guaranteed and what checks passed.",
@@ -3084,7 +3084,7 @@
           "ko": "협력사가 부품을 변경하면 이전 부품을 기준으로 한 하위 검사 결과가 무효가 될 수 있습니다."
         },
         "core": {
-          "en": "Dependencies include layers, external assets, versions, resolver settings and application assumptions. A handoff should identify deliverables, guarantees, owners and acceptance evidence. Track upstream changes and revalidate affected downstream results. Approval belongs to the tested revision and conditions.",
+          "en": "Dependencies include layers, external assets, versions, resolver settings and application assumptions. A handoff should identify deliverables, guarantees, owners and acceptance evidence. Track upstream changes and revalidate affected downstream results. Approval belongs to the tested revision and conditions. A handoff means transferring a deliverable from one team or process to the next consumer.",
           "ko": "의존성에는 레이어·외부 에셋·버전·리졸버 설정·앱 가정이 포함됩니다. 핸드오프에는 전달물·보장·담당자·수용 근거를 표시합니다. 상위 변경을 추적하고 영향을 받는 하위 결과를 재검증합니다. 승인은 검사 리비전과 조건에 연결합니다."
         },
         "application": {
