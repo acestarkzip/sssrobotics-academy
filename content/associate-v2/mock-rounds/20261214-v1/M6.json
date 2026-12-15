@@ -1378,15 +1378,15 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A script opens plant.usd without passing any load option. The plant has 40 machines behind payloads. What is loaded?",
-      "stemKo": "스크립트가 로드 옵션 없이 plant.usd를 엽니다. 공장에는 페이로드로 연결된 기계 40대가 있습니다. 무엇이 로드됩니까?",
+      "stem": "A script calls Usd.Stage.Open(\"plant.usd\") without a load option. The plant has 40 reachable payloads on active prims and their assets resolve successfully. No population mask or other restriction applies. What is loaded?",
+      "stemKo": "스크립트가 로드 옵션 없이 Usd.Stage.Open(\"plant.usd\")를 호출합니다. 활성 프림에 접근 가능한 페이로드 40개가 있으며 에셋 경로가 모두 해석됩니다. 포퓰레이션 마스크 등 별도의 제한은 없습니다. 무엇이 로드됩니까?",
       "options": [
         {
           "id": "A",
           "text": "All 40 payloads, because loading everything is the default",
           "textKo": "모두 로드하는 것이 기본이므로 페이로드 40개 전부",
           "correct": true,
-          "explanationKo": "[정답] Usd.Stage.Open(path)는 기본적으로 모든 페이로드를 로드합니다. 로드하지 않으려면 Usd.Stage.LoadNone을 넘겨야 합니다.",
+          "explanationKo": "[정답] Usd.Stage.Open의 기본값은 LoadAll입니다. 접근 가능하고 정상 해석되는 페이로드 40개가 로드됩니다. LoadNone으로 열고 필요한 경로를 선택적으로 로드할 수도 있습니다.",
           "explanationEn": "Usd.Stage.Open defaults to LoadAll, so these reachable payloads load unless other restrictions intervene."
         },
         {
@@ -1415,7 +1415,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 기본 열기는 모든 페이로드를 로드합니다.\n\n왜 그런가요?\nUsd.Stage.Open(path)는 기본적으로 모든 페이로드를 로드합니다. Usd.Stage.Open(path, Usd.Stage.LoadNone)은 페이로드를 로드하지 않고 열고, 이후 stage.Load(경로)로 필요한 것만 불러옵니다.\n\n기억 팁: 기본은 전부, LoadNone은 하나도.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 · 복습 키워드: 코드로 로드 제어하기",
+      "explanationKo": "Usd.Stage.Open의 기본값은 LoadAll입니다. 접근 가능하고 정상 해석되는 페이로드 40개가 로드됩니다. LoadNone으로 열고 필요한 경로를 선택적으로 로드할 수도 있습니다.\n\n복습: 연결된 레슨.",
       "sourceIds": [
         "R10",
         "R09"
@@ -1538,7 +1538,7 @@
         {
           "id": "D",
           "text": "An over for Robot_04 in layout.usda, position only",
-          "textKo": "layout.usda에 위치만 적은 over",
+          "textKo": "layout.usda에서 Robot_04에 대한 over를 작성하고 위치만 변경한다",
           "correct": true,
           "explanationKo": "[정답] 바꿀 부분만 over로 적는 희소 오버라이드입니다. 원본이 업데이트되어도 이 위치 오피니언만 유지됩니다.",
           "explanationEn": "An over at the composed prim path can author only the needed transform in the layout layer."
@@ -1832,8 +1832,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "A lighting artist's intensity opinion in light_fix.usda is not visible. The attribute's list of contributing opinions (its property stack) has no entry from light_fix.usda at all. What is the most likely cause?",
-      "stemKo": "light_fix.usda에 적은 조명 강도 오피니언이 보이지 않습니다. 이 어트리뷰트에 기여하는 오피니언 목록(property stack)에 light_fix.usda 항목이 아예 없습니다. 가장 가능성 높은 원인은 무엇입니까?",
+      "stem": "A lighting artist's intensity opinion in light_fix.usda is not visible. Its property stack has no entry from light_fix.usda. Which diagnosis should be investigated first?",
+      "stemKo": "light_fix.usda에 작성한 조명 강도 오피니언이 보이지 않습니다. 해당 프로퍼티의 스택에 light_fix.usda 항목이 없습니다. 어떤 진단을 먼저 확인해야 합니까?",
       "options": [
         {
           "id": "A",
@@ -1853,8 +1853,8 @@
         },
         {
           "id": "C",
-          "text": "light_fix.usda is not composed into the stage at all",
-          "textKo": "light_fix.usda가 스테이지에 합성되지 않았다",
+          "text": "Check whether light_fix.usda contributes to this property and composed path",
+          "textKo": "light_fix.usda가 해당 프로퍼티와 합성된 경로에 기여하는지 확인한다",
           "correct": true,
           "explanationKo": "[정답 · 진단 후보] 선택지 중 레이어 참여 여부가 확인할 대상입니다. 해당 프로퍼티의 스택에 없다는 사실은 그 레이어가 스테이지 어디에도 참여하지 않는다는 증거는 아닙니다.",
           "explanationEn": "Check whether the layer actually contributes to that property and path. A missing layer is plausible; wrong paths, inactive branches or edit targets can also explain absence."
@@ -2935,13 +2935,13 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A reviewer switches the viewport from Storm to a path-tracing render delegate. What happens to the USD layers of the scene?",
-      "stemKo": "리뷰어가 뷰포트를 Storm에서 패스 트레이싱 렌더 델리게이트로 바꿉니다. 장면의 USD 레이어에는 무슨 일이 일어납니까?",
+      "stem": "A reviewer switches the viewport from Storm to a supported path-tracing render delegate. Consider only the delegate switch, with no separate application save or edit. What happens to the authored USD layers?",
+      "stemKo": "리뷰어가 뷰포트를 Storm에서 지원되는 패스 트레이싱 렌더 델리게이트로 바꿉니다. 별도 앱 저장이나 편집 없이 델리게이트 교체 자체만 고려할 때 작성된 USD 레이어에는 어떤 변화가 생깁니까?",
       "options": [
         {
           "id": "A",
-          "text": "Nothing; render delegates only read the data",
-          "textKo": "없다. 렌더 델리게이트는 읽기만 한다",
+          "text": "No authored layer change is required by the delegate switch itself",
+          "textKo": "델리게이트 교체 자체에 작성된 레이어 변경은 필요하지 않다",
           "correct": true,
           "explanationKo": "[정답 · 범위] 렌더러 교체 자체는 레이어 변경이 아닙니다. 호스트 앱에서 별도로 설정을 저장할 수 있습니다.",
           "explanationEn": "Switching the render delegate itself need not modify authored USD layers; a host application may separately persist settings."
