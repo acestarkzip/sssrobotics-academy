@@ -272,7 +272,13 @@ console.log('PASS: targeted mass, class rendering and physics-validation explana
  assert.equal(q.answer,old.answer);assert.deepEqual(q.options,old.options);
  const src=html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'));
  const r=new Function(src+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
- const qs=merged.forms.M1.map(id=>id===old.id?old:liveById.get(id));const pos=qs.findIndex(x=>x.id===old.id),started=Date.now()-120000;
+ // M1/M2 are legacy dedicated forms; expanded forms contain only M3–M10.
+ const ids=legacyForms.M1;
+ assert.equal(ids.length,55,'M1 dedicated form length');
+ const qs=ids.map(id=>id===old.id?old:liveById.get(id));
+ assert(qs.every(Boolean),'M1 missing recovery question');
+ const pos=qs.findIndex(x=>x.id===old.id),started=Date.now()-120000;
+ assert(pos>=0,'M1 previous revision must be in the recovery fixture');
  const saved=r.serializeBank({id:'p0-m1-archive',qs,orders:qs.map(x=>[...x.options].reverse()),answers:{[pos]:'A'},flags:[pos,0],pos,timed:true,started,end:started+3600000,source:'bank',form:'M1'});
  assert.equal(r.restoreBankDraft(saved,liveQuestions),null);
  const restored=r.restoreBankDraft(saved,r.priorRevisionPool(saved,liveQuestions,bilingualArchive));assert(restored);assert.deepEqual(r.serializeBank(restored),saved);
