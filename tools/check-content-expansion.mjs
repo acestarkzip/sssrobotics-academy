@@ -68,3 +68,35 @@ assert.equal(ctx.cleanBankDraft({...draft,ids:[...draft.ids,'QM-11-001'] }),null
 console.log('PASS: 850 questions, 10 forms, legacy M1/M2 revisions, saved M10 draft, invalid pack rejection');
 
 {const menu=html.split('async function bankMenu()')[1].split('function weightedMock')[0];const steps=['STEP 01 · 영역별 개념 연습','STEP 02 · 반복 학습 모의고사','STEP 03 · 실전 평가 모의고사','STEP 04 · 결과 분석 및 오답 복습'];let previous=-1;for(const step of steps){const pos=menu.indexOf(step);assert.ok(pos>previous);previous=pos;}assert.ok(menu.includes('onclick="report()"'));assert.ok(menu.includes('onclick="wrong()"'));}
+
+/* v4: validate live (canonical) bilingual fields without claiming semantic equivalence. */
+const liveQuestions=[...merged.practice,...merged.exam];
+const lessonById=new Map(lessons.map(l=>[l.id,l]));
+const textPresent=v=>typeof v==='string'&&v.trim().length>0;
+for(const q of liveQuestions){
+ for(const k of ['stem','stemKo','explanationEn','explanationKo'])assert(textPresent(q[k]),q.id+' missing '+k);
+ for(const o of q.options)for(const k of ['text','textKo','explanationEn','explanationKo'])assert(textPresent(o[k]),q.id+'/'+o.id+' missing '+k);
+ for(const k of ['text','textKo'])assert.equal(new Set(q.options.map(o=>o[k].trim())).size,4,q.id+' duplicate '+k);
+ for(const id of q.lessonIds)assert(lessonById.get(id)?.objectiveIds.includes(q.objectiveId),q.id+' objective/lesson mismatch');
+ const letter=q.explanationKo.match(/^정답\s*[:：]\s*([A-D])\b/);
+ if(letter)assert.equal(letter[1],q.answer,q.id+' canonical answer mismatch');
+}
+const liveById=new Map(liveQuestions.map(q=>[q.id,q]));
+for(const id of ['Q-D1-067','Q-D4-051','QM-09-046']){
+ const q=liveById.get(id);
+ for(const o of q.options)assert.equal(o.textKo,o.text,id+' schema/renderer identifiers must match both languages');
+}
+assert(!liveById.get('Q-D1-002').explanationKo.includes('오답 A는'));
+assert(!liveById.get('Q-D4-010').explanationKo.includes('선택지 A의 함정'));
+const bilingualArchive=read('content/associate-v2/questions.previous-bilingual-v4-20261215.json').questions;
+assert.equal(bilingualArchive.length,3);
+const revisionStart=html.indexOf('function questionRevision('),revisionEnd=html.indexOf('function cleanBankDraft(',revisionStart);
+vm.runInContext(html.slice(revisionStart,revisionEnd),ctx);
+for(const old of bilingualArchive){
+ const current=liveById.get(old.id);
+ assert(current);assert.equal(current.answer,old.answer);
+ assert.deepEqual(current.options.map(o=>[o.id,o.correct]),old.options.map(o=>[o.id,o.correct]));
+ assert.notEqual(ctx.questionRevision(current),ctx.questionRevision(old));
+}
+assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',3)"));
+console.log('PASS: 850 canonical bilingual question and explanation fields, 3400 options, objective links, answer IDs, targeted language parity and archived prior revisions');
