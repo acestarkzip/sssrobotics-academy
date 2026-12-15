@@ -1072,3 +1072,24 @@ test('Beginner v3 stage 4: paired language blocks, direct language switching and
   }
   await expect(page.locator('.reader-reading-settings [data-reading-size="large"]')).toHaveAttribute('aria-pressed','true');
 });
+
+test('Samsung Internet installation: manual fallback and native prompt when available (simulated UA/event)',async({page})=>{
+ await page.addInitScript(()=>{window.addEventListener('beforeinstallprompt',e=>{if(e.isTrusted){e.preventDefault();e.stopImmediatePropagation()}},true);Object.defineProperty(navigator,'userAgent',{configurable:true,get:()=> 'Mozilla/5.0 (Linux; Android 14; SAMSUNG SM-S921N) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/28.0 Chrome/130.0.0.0 Mobile Safari/537.36'});});
+ await page.goto('/');
+ await expect(page.locator('#pwaHomeInstall')).toBeVisible();
+ await page.locator('#pwaHomeInstall').click();
+ await expect(page.locator('#pwaQuickGuide')).toBeVisible();
+ await expect(page.locator('#pwaQuickGuideText')).toContainText('주소창');
+ await page.evaluate(()=>{
+   window.__testSamsungPromptCalls=0;
+   const event=new Event('beforeinstallprompt',{cancelable:true});
+   event.prompt=()=>{window.__testSamsungPromptCalls++;return Promise.resolve({outcome:'accepted'})};
+   window.dispatchEvent(event);
+ });
+ await expect(page.locator('#pwaQuickGuide')).toBeHidden();
+ await page.locator('#pwaHomeInstall').click();
+ await expect(page.locator('#pwaHomeStatus')).toContainText('승인');
+ expect(await page.evaluate(()=>window.__testSamsungPromptCalls)).toBe(1);
+ await page.evaluate(()=>window.dispatchEvent(new Event('appinstalled')));
+ await expect(page.locator('#pwaTopInstall')).toBeHidden();
+});
