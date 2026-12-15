@@ -1,0 +1,27 @@
+name: Academy live translation smoke (isolated)
+on:
+  push:
+    branches: [qa/live-translation-smoke-20261215]
+    paths: [.github/workflows/academy-live-translation-smoke.yml]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check production release and actual translation
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 20 https://academy.sssrobotics.com/release.json | jq -e '{build,version}'
+          endpoint=https://sss-academy-translate.acestark-zip.workers.dev/translate
+          origin=https://academy.sssrobotics.com
+          curl --fail --silent --show-error --max-time 20 -D /tmp/preflight -o /dev/null -X OPTIONS "$endpoint" -H "Origin: $origin" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: content-type"
+          grep -Eiq '^access-control-allow-origin: (https://academy\.sssrobotics\.com|\*)[[:space:]]*$' /tmp/preflight
+          for sample in 'Composition arcs' 'A layer stores authored opinions. A stage provides access to the composed scene.'; do
+            jq -cn --arg text "$sample" '{text:$text,source:"en",target:"ko",mode:"technical"}' | curl --fail --silent --show-error --max-time 30 -D /tmp/headers -X POST "$endpoint" -H "Origin: $origin" -H 'Content-Type: application/json' --data-binary @- > /tmp/translation.json
+            grep -Eiq '^access-control-allow-origin: (https://academy\.sssrobotics\.com|\*)[[:space:]]*$' /tmp/headers
+            jq -e '.ok == true and (.translation | type == "string" and test("[가-힣]"))' /tmp/translation.json
+            jq -r '.translation' /tmp/translation.json
+          done
