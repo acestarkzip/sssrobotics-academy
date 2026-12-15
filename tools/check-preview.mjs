@@ -145,7 +145,7 @@ assert(html.includes('wordTools(m.timed)'));assert(html.includes('if(!x||x.timed
 
 const studyMarkup=new Function('esc',extract('function studyBilingual(en,ko,mode,id,timed=false)','function bindWordSelection')+'return {studyBilingual,wordTools}')(esc);
 assert(!studyMarkup.studyBilingual('Stage','SECRET_KO','en','Q-D1-001',true).includes('SECRET_KO'));
-assert(!studyMarkup.wordTools(true).includes('showSelectedWord'));assert(studyMarkup.wordTools(false).includes('showSelectedWord'));assert(html.includes('class="answer-pick"'));assert(html.includes('class="answer-copy"'));console.log('PASS: timed mode does not render translation, separate selectable option text and answer buttons');
+assert(!studyMarkup.wordTools(true).includes('showSelectedWord'));assert(studyMarkup.wordTools(false).includes('showSelectedWord'));assert(html.includes('class="answer-pick"'));assert(html.includes('class="answer-copy"'));assert(studyMarkup.studyBilingual('Stage','스테이지','ko','Q-D1-001').includes('스테이지'));assert(studyMarkup.studyBilingual('Stage','스테이지','both','Q-D1-001').includes('class="translation"'));assert(html.includes("m.timed&&lang==='en'"));console.log('PASS: English timed mode excludes Korean text, translated display modes, and timed tool restrictions');
 
 assert(html.includes('onclick="toggleSettings()"'));assert(html.includes('aria-expanded="false"'));assert(html.includes('설정 닫기 및 이전 화면 복귀'));assert(html.includes('class="focus-tools"'));assert(html.includes('.focus-home{display:grid;gap:14px}'));assert(html.includes('academy-apple-touch.png'));console.log('PASS: settings toggle and previous-view history, branded icon reference and home section spacing');
 
@@ -174,8 +174,8 @@ assert.equal(group.outerHTML,'<picker>');assert.equal(menuCount,0);assert.equal(
 setLang(local,{timed:false},fakeApp,fakeWindow,()=>true,()=>{},()=>'<picker>',()=>{renderCount++;nav={open:false}},()=>{menuCount++})('ko','quiz');
 assert.equal(renderCount,1);assert.equal(nav.open,true);assert.deepEqual(scrollCalls,[640]);
 setLang(local,{timed:true},fakeApp,fakeWindow,()=>true,()=>{},()=>'<picker>',()=>{renderCount++},()=>{menuCount++})('en','quiz');
-assert.equal(local.questionLanguage,'ko');assert.equal(renderCount,1);
-console.log('PASS: practice language toggle keeps scroll and navigator, bilingual review, lesson expression storage, timed mode remains English');
+assert.equal(local.questionLanguage,'en');assert.equal(renderCount,2);assert.equal(nav.open,true);assert.deepEqual(scrollCalls,[640,640]);
+console.log('PASS: practice language toggle keeps scroll and navigator, bilingual review, lesson expression storage, timed language toggle preserves navigator and scroll');
 
 const translatorHelpers=new Function('expressionKey','expressionLookup','esc',extract('let localTranslator=null','async function translateSelectedWord()')+'return {translatorAvailable,prepareLocalTranslator,translationError,wordRelatedTerms,wordContext,wordContextMarkup}')(s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/^[\s.,;:!?]+|[\s.,;:!?]+$/g,''),langHelpers.expressionLookup,esc);
 const nativeOld=globalThis.Translator;
