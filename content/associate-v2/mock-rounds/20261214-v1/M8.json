@@ -667,11 +667,11 @@
       "options": [
         {
           "id": "A",
-          "text": "No; encoding adds no meaning, the tool must share the schema",
-          "textKo": "아니다. 인코딩은 의미를 더하지 않으며, 툴이 스키마를 공유해야 한다",
+          "text": "No; changing encoding does not teach the consumer what the custom data means",
+          "textKo": "아니다. 인코딩을 바꿔도 소비자가 커스텀 데이터의 의미를 자동으로 이해하지는 않는다",
           "correct": true,
-          "explanationKo": "[정답] 스키마는 데이터에 의미를 주는 설계도입니다. 인코딩을 바꾼다고 없던 의미가 생기지 않으므로 툴이 같은 스키마를 이해해야 합니다.",
-          "explanationEn": "Text and binary USD preserve equivalent typed data; the consumer must interpret the custom property's intended meaning."
+          "explanationKo": "[정답] USDA와 USDC는 저장 인코딩의 차이입니다. 커스텀 어트리뷰트의 의미는 문서화된 규약이나 지원되는 스키마 등을 통해 도구가 해석해야 합니다. 모든 커스텀 데이터에 반드시 새로운 등록 스키마가 필요한 것은 아닙니다.",
+          "explanationEn": "USDA and USDC are encodings, not semantic adapters. A consumer must understand custom data through a documented convention or a supported schema. Not every custom property requires a new registered schema."
         },
         {
           "id": "B",
@@ -699,7 +699,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 인코딩을 바꿔도 의미는 생기지 않으며, 모든 소비자가 같은 스키마를 이해해야 합니다.\n\n왜 그런가요?\n스키마는 USD 데이터에 의미를 부여하는 설계도입니다. 모든 소비자(툴)가 같은 스키마를 이해해야 데이터가 같은 뜻으로 해석됩니다. 파일을 usda에서 usdc로 바꾸는 것처럼 인코딩을 바꾼다고 해서 없던 의미가 생기지는 않습니다.\n\n기억 팁: 포맷 변경 ≠ 의미 추가.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 · 복습 키워드: 스키마는 합의된 의미를 주는 설계도",
+      "explanationKo": "USDA와 USDC는 저장 인코딩의 차이입니다. 커스텀 어트리뷰트의 의미는 문서화된 규약이나 지원되는 스키마 등을 통해 도구가 해석해야 합니다. 모든 커스텀 데이터에 반드시 새로운 등록 스키마가 필요한 것은 아닙니다.\n\n복습: 연결된 레슨.",
       "sourceIds": [
         "R05",
         "R32"
@@ -716,7 +716,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Text and binary USD preserve equivalent typed data; the consumer must interpret the custom property's intended meaning."
+      "explanationEn": "USDA and USDC are encodings, not semantic adapters. A consumer must understand custom data through a documented convention or a supported schema. Not every custom property requires a new registered schema."
     },
     {
       "id": "QM-08-012",
