@@ -435,7 +435,7 @@
           "text": "The target may not exist in the new scene",
           "textKo": "새 장면에서 그 타깃이 없을 수 있다",
           "correct": true,
-          "explanationKo": "[정답] 레퍼런스된 서브트리 밖을 가리키던 타깃은 새 위치에서 존재하지 않을 수 있습니다. 그래서 공개 에셋의 릴레이션십은 에셋 안쪽을 가리키게 설계합니다.",
+          "explanationKo": "[정답] 서브트리 밖 타깃은 참조 아크에서 매핑되지 않거나 해석되지 않을 수 있습니다. 새 장면에 동일한 경로가 있다고 해서 매핑 성공을 보장하지 않습니다.",
           "explanationEn": "The target is outside the referenced hierarchy and may not be available in the new scene."
         },
         {
@@ -933,8 +933,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "A product manager says: 'Our USD file contains joint limits, so the robot will simulate identically in any USD app.' Which two conditions are actually needed for the same result?",
-      "stemKo": "제품 관리자가 '우리 USD 파일에 조인트 한계가 들어 있으니 어떤 USD 앱에서도 로봇이 똑같이 시뮬레이션된다'고 말합니다. 같은 결과를 얻으려면 실제로 어떤 두 조건이 필요합니까?",
+      "stem": "A product manager says: 'Our USD file contains joint limits, so the robot will simulate identically in any USD app.' Which pair describes necessary capabilities of the receiving app, but does not by itself guarantee identical results?",
+      "stemKo": "제품 관리자가 'USD 파일에 조인트 한계가 있으니 어떤 USD 앱에서도 로봇이 똑같이 시뮬레이션된다'고 말합니다. 수신 앱에 필요한 기능 두 가지이지만 그 자체로 동일한 결과를 보장하지는 않는 것은 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -998,8 +998,8 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "Applying an API schema such as PhysicsCollisionAPI to a Mesh prim does NOT change which of the following?",
-      "stemKo": "Mesh 프림에 PhysicsCollisionAPI 같은 API 스키마를 적용해도 바뀌지 않는 것은 무엇입니까?",
+      "stem": "PhysicsCollisionAPI is successfully applied for the first time to a Mesh prim that does not already have its collision properties or applied schema entry. Which of the following does NOT change?",
+      "stemKo": "충돌 프로퍼티나 해당 적용 스키마 항목이 아직 없는 Mesh 프림에 PhysicsCollisionAPI를 처음으로 성공적으로 적용했습니다. 다음 중 바뀌지 않는 것은 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -1035,7 +1035,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. API 스키마를 적용해도 타입 이름은 그대로입니다.\n\n왜 그런가요?\nAPI 스키마는 프림의 타입을 바꾸지 않고 프로퍼티 묶음을 추가하며, apiSchemas 메타데이터로 적용됩니다. 그래서 메시이면서 충돌체가 될 수 있습니다.\n\n기억 팁: 직업(타입)은 그대로, 자격증(API)만 추가.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 · 복습 키워드: 코드로 확인하기",
+      "explanationKo": "정답: C. API 스키마를 적용해도 타입 이름은 그대로입니다.\n\n왜 그런가요?\nAPI 스키마는 프림의 타입을 바꾸지 않고 프로퍼티 묶음을 추가하며, apiSchemas 메타데이터로 적용됩니다. 그래서 메시이면서 충돌체가 될 수 있습니다.\n\n기억 팁: 직업(타입)은 그대로, 자격증(API)만 추가.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 · 복습 키워드: 코드로 확인하기\n\n이미 적용된 API를 다시 적용하면 목록이 달라지지 않을 수 있으므로, 이 문제는 처음으로 성공적으로 적용하는 조건을 전제로 합니다.",
       "sourceIds": [
         "R05",
         "R32",
@@ -1052,7 +1052,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Applying PhysicsCollisionAPI adds collision-related schema properties and records the applied schema in apiSchemas metadata without changing the prim's Mesh type name. GetTypeName() still reports Mesh. Remember: typed schema identifies the prim; API schemas extend its capabilities."
+      "explanationEn": "Under the stated first-application conditions, the API contributes collision property definitions and an applied-schema entry without replacing the resolved Mesh type name. GetTypeName() remains Mesh. Reapplying an already present API need not change the list."
     },
     {
       "id": "Q-D1-071",
@@ -1589,8 +1589,8 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "A supplier's robot appears 100 times too large in a meters-based scene, and its layer has no metersPerUnit. What does UsdGeom assume when metersPerUnit is unauthored?",
-      "stemKo": "협력사 로봇이 미터 기준 장면에서 100배 크게 보이고, 그 레이어에는 metersPerUnit이 없습니다. metersPerUnit이 작성되지 않으면 UsdGeom은 무엇으로 가정합니까?",
+      "stem": "A supplier opens its robot asset as a standalone stage. There is no applicable authored metersPerUnit value on that stage. What does UsdGeom.GetStageMetersPerUnit(stage) return by fallback?",
+      "stemKo": "협력사가 로봇 에셋을 독립 스테이지로 엽니다. 그 스테이지에 적용되는 metersPerUnit 작성값이 없습니다. UsdGeom.GetStageMetersPerUnit(stage)의 폴백 값은 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -1621,7 +1621,7 @@
           "text": "0.01, so one unit is a centimeter",
           "textKo": "0.01, 즉 1단위 = 1센티미터",
           "correct": true,
-          "explanationKo": "[정답] metersPerUnit을 작성하지 않으면 UsdGeom 폴백은 0.01, 즉 센티미터입니다. 미터 단위로 만든 데이터가 이렇게 해석되면 크기가 어긋납니다.",
+          "explanationKo": "[정답] 해당 스테이지에 적용되는 작성값이 없으면 0.01(1단위=1센티미터)을 반환합니다. 다른 스테이지로 레퍼런스할 때 자동 스케일 변환을 보장하지는 않습니다.",
           "explanationEn": "The fallback is 0.01 meters per unit, equivalent to centimeters."
         }
       ],
@@ -1643,7 +1643,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "UsdGeom's fallback for unauthored metersPerUnit is 0.01, meaning one unit represents one centimeter. A unit mismatch can produce a scale discrepancy, but referencing does not automatically rescale source geometry. Check the source convention and target-stage convention separately. Remember: missing metersPerUnit falls back to centimeters."
+      "explanationEn": "A standalone stage with no applicable authored metersPerUnit value has the UsdGeom fallback of 0.01 meters per unit. This is a stage-wide metric, not an independent conversion rule for referenced layers. Verify asset and destination conventions separately."
     },
     {
       "id": "Q-D1-080",

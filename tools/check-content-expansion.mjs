@@ -89,7 +89,7 @@ for(const id of ['Q-D1-067','Q-D4-051','QM-09-046']){
 assert(!liveById.get('Q-D1-002').explanationKo.includes('오답 A는'));
 assert(!liveById.get('Q-D4-010').explanationKo.includes('선택지 A의 함정'));
 const bilingualArchive=read('content/associate-v2/questions.previous-bilingual-v4-20261215.json').questions;
-assert.equal(bilingualArchive.length,49);
+assert.equal(bilingualArchive.length,55);
 const revisionStart=html.indexOf('function questionRevision('),revisionEnd=html.indexOf('function cleanBankDraft(',revisionStart);
 vm.runInContext(html.slice(revisionStart,revisionEnd),ctx);
 for(const old of bilingualArchive){
@@ -98,7 +98,7 @@ for(const old of bilingualArchive){
  assert.deepEqual(current.options.map(o=>[o.id,o.correct]),old.options.map(o=>[o.id,o.correct]));
  assert.notEqual(ctx.questionRevision(current),ctx.questionRevision(old));
 }
-assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',49)"));
+assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',55)"));
 console.log('PASS: 850 canonical bilingual question and explanation fields, 3400 options, objective links, answer IDs, targeted language parity and archived prior revisions');
 
 /* v4.0 stage 2: guard targeted Korean technical qualifications. */
@@ -285,3 +285,20 @@ console.log('PASS: targeted mass, class rendering and physics-validation explana
  assert.equal(r.restoreBankDraft(saved,r.priorRevisionPool(saved,liveQuestions,[])),null);
 }
 console.log('PASS: explicit M1 copy condition, old revision recovery and missing archive rejection');
+
+/* Intensive stage 11: exact archived revisions and restore of a saved practice session. */
+{
+ const src=html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'));
+ const recovery=new Function(src+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
+ const ids=["Q-D1-037","Q-D1-069","Q-D1-070","Q-D1-079","Q-D2-029","Q-D3-009"];
+ const qs=ids.map(id=>bilingualArchive.find(q=>q.id===id));
+ assert(qs.every(Boolean));
+ const current=ids.map(id=>liveById.get(id));
+ for(let i=0;i<ids.length;i++)assert.notEqual(recovery.questionRevision(qs[i]),recovery.questionRevision(current[i]));
+ const session={id:'stage11-practice',qs,orders:qs.map(q=>[q.options[2],q.options[0],q.options[3],q.options[1]]),answers:{0:qs[0].answer,3:qs[3].options[1].id},flags:[1,4],pos:3,timed:false,started:Date.now()-60000,end:0,source:'bank'};
+ const saved=recovery.serializeBank(session);assert(saved);
+ assert.equal(recovery.restoreBankDraft(saved,current),null);
+ const restored=recovery.restoreBankDraft(saved,recovery.priorRevisionPool(saved,current,bilingualArchive));assert(restored);
+ assert.deepEqual(recovery.serializeBank(restored),saved);
+ console.log('PASS: stage 11 exact archived practice revisions and draft round-trip');
+}

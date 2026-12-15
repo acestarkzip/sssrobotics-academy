@@ -3175,6 +3175,392 @@
         "reviewedOn": "2026-12-11"
       },
       "explanationEn": "For independently duplicated body definitions, update each copy or factor the common body outside the alternatives. Shared references are a different design; they need not require three independent edits."
+    },
+    {
+      "id": "Q-D1-037",
+      "domainId": "D1",
+      "objectiveId": "1.5",
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which statement correctly distinguishes typed schemas from API schemas?",
+      "stemKo": "타입 스키마(Typed Schema)와 API 스키마(API Schema)를 올바르게 구분한 설명은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "API schemas apply only to prims that have no typed schema",
+          "textKo": "API 스키마는 타입 스키마가 없는 프림에만 적용할 수 있다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 둘 중 하나만 가진다] API 스키마는 Cube 같은 타입 프림에도 적용됩니다. 둘은 함께 쓰는 것이 보통입니다.",
+          "explanationEn": "Typed prims such as Cubes can also have API schemas applied to them."
+        },
+        {
+          "id": "B",
+          "text": "A prim can have several typed schemas but only one API schema",
+          "textKo": "프림은 타입 스키마를 여러 개, API 스키마는 하나만 가질 수 있다",
+          "correct": false,
+          "explanationKo": "[오답] 해소된 타입 이름과 적용 API 목록은 별개입니다. 타입 이름은 하나이거나 비어 있을 수 있고, 적합한 API를 여러 개 적용할 수 있습니다.",
+          "explanationEn": "The relationship is reversed: one prim type name and potentially several applied API schemas."
+        },
+        {
+          "id": "C",
+          "text": "A prim has one type but can have several applied API schemas",
+          "textKo": "프림의 타입은 하나지만, 적용된 API 스키마는 여러 개일 수 있다",
+          "correct": true,
+          "explanationKo": "[정답] 예를 들어 Mesh 타입 프림에 PhysicsRigidBodyAPI, PhysicsCollisionAPI, MaterialBindingAPI를 함께 적용할 수 있습니다.",
+          "explanationEn": "A Mesh prim can have PhysicsRigidBodyAPI, PhysicsCollisionAPI, and MaterialBindingAPI applied together."
+        },
+        {
+          "id": "D",
+          "text": "Typed schemas are stored in customData; API schemas in the type name",
+          "textKo": "타입 스키마는 customData에, API 스키마는 타입 이름에 저장된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 저장 위치 혼동] 타입은 프림의 타입 이름에, API 스키마는 apiSchemas 메타데이터에 기록됩니다.",
+          "explanationEn": "The typed schema is represented by the type name; applied API schemas are recorded in apiSchemas metadata."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 하나의 해소된 타입 이름과 여러 적용 API 스키마를 구분합니다.\n\n프림의 타입 이름은 하나이거나 비어 있을 수 있습니다. 타입 이름은 스키마 상속 계층 전체와 다릅니다. 적용 가능한 API 스키마는 여러 개 존재할 수 있으며 실제 동작에는 소비 애플리케이션의 지원이 필요합니다.\n\n복습: 타입 스키마와 적용 API 스키마.",
+      "sourceIds": [
+        "R05",
+        "R31"
+      ],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "A prim has one resolved type name but may have multiple applied API schemas. For instance, a Mesh can also carry rigid-body, collision, and material-binding APIs. Typed schemas define identity; API schemas extend available properties and capabilities. Remember: one type, many applied capabilities."
+    },
+    {
+      "id": "Q-D1-069",
+      "domainId": "D1",
+      "objectiveId": "1.4",
+      "lessonIds": [
+        "L-D1-04"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A product manager says: 'Our USD file contains joint limits, so the robot will simulate identically in any USD app.' Which two conditions are actually needed for the same result?",
+      "stemKo": "제품 관리자가 '우리 USD 파일에 조인트 한계가 들어 있으니 어떤 USD 앱에서도 로봇이 똑같이 시뮬레이션된다'고 말합니다. 같은 결과를 얻으려면 실제로 어떤 두 조건이 필요합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Schema support and a runtime to run it",
+          "textKo": "스키마 이해와 그것을 실행할 런타임",
+          "correct": true,
+          "explanationKo": "[정답] 다른 앱에서 같은 결과를 얻으려면 그 스키마를 이해하고, 그 동작을 실행할 런타임이 있어야 합니다. 데이터만으로는 동작이 생기지 않습니다.",
+          "explanationEn": "Schema understanding and a suitable runtime are necessary to reproduce the intended physical behavior."
+        },
+        {
+          "id": "B",
+          "text": "The .usdc format and a fast GPU on site",
+          "textKo": ".usdc 포맷과 현장의 빠른 GPU",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 포맷·성능 = 동작] 포맷과 하드웨어는 동작을 정하지 않습니다. 스키마를 읽고 실행하는 런타임이 없으면 물리는 돌지 않습니다.",
+          "explanationEn": "Binary encoding and GPU speed do not supply the missing schema semantics or physics implementation."
+        },
+        {
+          "id": "C",
+          "text": "A matching file name and the same upAxis",
+          "textKo": "같은 파일 이름과 같은 upAxis",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름 = 호환] 파일 이름은 해석과 무관합니다. upAxis를 맞춰도 물리 스키마를 실행하는 기능이 생기지는 않습니다.",
+          "explanationEn": "Matching file names and up-axis conventions is not enough to implement joint behavior."
+        },
+        {
+          "id": "D",
+          "text": "Packing into .usdz and adding customData",
+          "textKo": ".usdz로 묶고 customData를 추가하기",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 포장 = 실행] 패키징과 자유 기록은 전달과 메모를 위한 것입니다. 조인트를 실제로 움직이는 런타임을 대신하지 못합니다.",
+          "explanationEn": "Packaging and custom metadata do not replace an appropriate simulation runtime."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 스키마 이해와 실행 런타임은 필요한 조건입니다.\n\nUSD 파일은 조인트 한계 등 물리 데이터를 기술합니다. 소비 앱은 그 스키마를 이해하고 적절한 런타임에서 실행해야 합니다. 이 두 조건만으로 수치적으로 동일한 결과가 보장되지는 않습니다. 솔버·설정·입력·시간 간격 등 실제 실행 조건도 맞추고 결과를 검증해야 합니다.\n\n복습: 기술과 실행의 구분.",
+      "sourceIds": [
+        "R21",
+        "R31",
+        "R27"
+      ],
+      "tags": [
+        "practice-extra",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "A receiving application needs support for the relevant physics schemas and a runtime capable of interpreting them. Identical simulation outcomes additionally depend on compatible solver behavior, settings, inputs and numerical conditions. The USD scene description alone cannot guarantee identical motion. Remember: schema support plus execution, with comparable runtime conditions."
+    },
+    {
+      "id": "Q-D1-070",
+      "domainId": "D1",
+      "objectiveId": "1.5",
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Applying an API schema such as PhysicsCollisionAPI to a Mesh prim does NOT change which of the following?",
+      "stemKo": "Mesh 프림에 PhysicsCollisionAPI 같은 API 스키마를 적용해도 바뀌지 않는 것은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The set of properties the prim offers",
+          "textKo": "프림이 제공하는 프로퍼티 묶음",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 기능 추가 없음] API 스키마는 프로퍼티 묶음을 추가하는 것이 목적입니다. 충돌 관련 프로퍼티가 새로 생깁니다.",
+          "explanationEn": "A successful API application can add collision-related properties to the prim's schema-defined interface."
+        },
+        {
+          "id": "B",
+          "text": "The prim's list of applied schemas",
+          "textKo": "프림에 적용된 스키마 목록",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 목록도 그대로] API 스키마를 적용하면 apiSchemas 목록에 그 이름이 추가됩니다. 이 목록은 바뀌는 쪽입니다.",
+          "explanationEn": "The applied-schema list changes to include the newly applied API."
+        },
+        {
+          "id": "C",
+          "text": "The prim's type name, Mesh",
+          "textKo": "프림의 타입 이름 Mesh",
+          "correct": true,
+          "explanationKo": "[정답] API 스키마는 타입을 바꾸지 않고 기능을 덧붙입니다. 적용 뒤에도 GetTypeName()은 여전히 Mesh를 돌려줍니다.",
+          "explanationEn": "The prim remains a Mesh because applying an API does not replace its typed schema."
+        },
+        {
+          "id": "D",
+          "text": "The prim's apiSchemas metadata field",
+          "textKo": "프림의 apiSchemas 메타데이터",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 메타데이터 불변] API 스키마는 prepend apiSchemas처럼 메타데이터로 적용됩니다. 그래서 이 필드가 바뀝니다.",
+          "explanationEn": "The apiSchemas metadata records the newly applied schema identifier."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. API 스키마를 적용해도 타입 이름은 그대로입니다.\n\n왜 그런가요?\nAPI 스키마는 프림의 타입을 바꾸지 않고 프로퍼티 묶음을 추가하며, apiSchemas 메타데이터로 적용됩니다. 그래서 메시이면서 충돌체가 될 수 있습니다.\n\n기억 팁: 직업(타입)은 그대로, 자격증(API)만 추가.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 · 복습 키워드: 코드로 확인하기",
+      "sourceIds": [
+        "R05",
+        "R32",
+        "R31"
+      ],
+      "tags": [
+        "practice-extra",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Applying PhysicsCollisionAPI adds collision-related schema properties and records the applied schema in apiSchemas metadata without changing the prim's Mesh type name. GetTypeName() still reports Mesh. Remember: typed schema identifies the prim; API schemas extend its capabilities."
+    },
+    {
+      "id": "Q-D1-079",
+      "domainId": "D1",
+      "objectiveId": "1.7",
+      "lessonIds": [
+        "L-D1-07"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "A supplier's robot appears 100 times too large in a meters-based scene, and its layer has no metersPerUnit. What does UsdGeom assume when metersPerUnit is unauthored?",
+      "stemKo": "협력사 로봇이 미터 기준 장면에서 100배 크게 보이고, 그 레이어에는 metersPerUnit이 없습니다. metersPerUnit이 작성되지 않으면 UsdGeom은 무엇으로 가정합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "No unit, so loading stops with an error",
+          "textKo": "단위가 없어 로딩이 오류로 멈춘다",
+          "correct": false,
+          "explanationKo": "[오답] 스테이지 단위 메타데이터가 없다는 사실만으로 열기가 실패하지는 않습니다. 다만 납품 검증에서는 명시적 단위를 요구할 수 있습니다.",
+          "explanationEn": "The metadata has a fallback, so its absence does not inherently stop loading."
+        },
+        {
+          "id": "B",
+          "text": "1.0, so one unit is a meter",
+          "textKo": "1.0, 즉 1단위 = 1미터",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 기본 = 미터] 폴백은 1.0이 아닙니다. 미터를 쓰려면 metersPerUnit = 1을 직접 작성해야 합니다.",
+          "explanationEn": "Meters require an explicit convention of 1.0; this is not the UsdGeom fallback."
+        },
+        {
+          "id": "C",
+          "text": "0.001, so one unit is a millimeter",
+          "textKo": "0.001, 즉 1단위 = 1밀리미터",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: CAD 단위 가정] 밀리미터는 CAD에서 흔하지만 UsdGeom 폴백 값은 아닙니다. 폴백은 센티미터입니다.",
+          "explanationEn": "A millimeter convention is 0.001, not the default fallback."
+        },
+        {
+          "id": "D",
+          "text": "0.01, so one unit is a centimeter",
+          "textKo": "0.01, 즉 1단위 = 1센티미터",
+          "correct": true,
+          "explanationKo": "[정답] metersPerUnit을 작성하지 않으면 UsdGeom 폴백은 0.01, 즉 센티미터입니다. 미터 단위로 만든 데이터가 이렇게 해석되면 크기가 어긋납니다.",
+          "explanationEn": "The fallback is 0.01 meters per unit, equivalent to centimeters."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 단, 스테이지 전체에 유효한 metersPerUnit 작성값이 없을 때 0.01(센티미터)이 폴백입니다.\n\n이미 미터 기준으로 설정된 대상 스테이지에는 1.0이라는 단위가 적용됩니다. 원본 에셋 레이어의 단위 미작성만으로 대상 스테이지의 단위가 바뀌거나 좌표가 자동 변환되지는 않습니다. 공급사 원본의 실제 단위, 대상 스테이지의 단위 및 필요한 스케일 변환을 각각 확인하세요.\n\n복습: 스테이지 단위 메타데이터.",
+      "sourceIds": [
+        "R07",
+        "R06",
+        "R24"
+      ],
+      "tags": [
+        "practice-extra",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "UsdGeom's fallback for unauthored metersPerUnit is 0.01, meaning one unit represents one centimeter. A unit mismatch can produce a scale discrepancy, but referencing does not automatically rescale source geometry. Check the source convention and target-stage convention separately. Remember: missing metersPerUnit falls back to centimeters."
+    },
+    {
+      "id": "Q-D2-029",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which USDA authors an internal reference to a prim in the same layer?",
+      "stemKo": "같은 레이어(Layer) 안의 프림(Prim)을 가리키는 내부 레퍼런스(Internal Reference)를 작성하는 USDA는 어느 것입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "prepend references = </Library/Bolt>",
+          "textKo": "prepend references = </Library/Bolt>",
+          "correct": true,
+          "explanationKo": "[정답] 파일 경로(@...@) 없이 꺾쇠 프림 경로만 적으면 같은 레이어 안의 프림을 레퍼런스합니다.",
+          "explanationEn": "A prim path in angle brackets without an asset path identifies an internal reference target."
+        },
+        {
+          "id": "B",
+          "text": "prepend references = @</Library/Bolt>@",
+          "textKo": "prepend references = @</Library/Bolt>@",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 기호를 모두 붙여야 한다] @...@ 안에는 파일 경로가 들어갑니다. 그 안에 프림 경로를 넣는 문법은 없습니다.",
+          "explanationEn": "The @...@ delimiters identify an asset path, not a prim path enclosed in that asset path."
+        },
+        {
+          "id": "C",
+          "text": "rel references = </Library/Bolt>",
+          "textKo": "rel references = </Library/Bolt>",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 꺾쇠 경로 = rel] rel은 릴레이션십 선언입니다. 이름을 references로 지어도 컴포지션 아크가 되지 않습니다.",
+          "explanationEn": "rel declares a relationship property, not a composition reference, even if the property is named references."
+        },
+        {
+          "id": "D",
+          "text": "inherits = @./Library/Bolt@",
+          "textKo": "inherits = @./Library/Bolt@",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 같은 파일 재사용 = 인헤릿] 인헤릿은 파일 경로를 받지 않고, 레퍼런스와도 다른 아크입니다.",
+          "explanationEn": "Inherits is a different composition mechanism and does not take an external asset path in this form."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. prepend references = </Library/Bolt> 입니다.\n\n왜 그런가요?\n레퍼런스는 '@파일@</프림>' 형태입니다. 같은 파일 안의 프림을 가져올 때는 파일 부분을 빼고 </프림>만 씁니다. 한 파일 안에 부품 라이브러리를 두고 여러 곳에서 재사용할 때 유용합니다.\n\n기억 팁: 파일을 빼면 같은 파일 안.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 【보충: USDA에서 레퍼런스를 적는 법】 문단",
+      "sourceIds": [
+        "R09"
+      ],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "The syntax prepend references = </Library/Bolt> authors an internal reference: it specifies a prim path but no external asset path. This is useful for reusing a prim hierarchy within the same layer stack. Remember: omit the asset path for an internal reference."
+    },
+    {
+      "id": "Q-D3-009",
+      "domainId": "D3",
+      "objectiveId": "3.2",
+      "lessonIds": [
+        "L-D3-02"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A diagram shows only 'CAD → [USD] → Simulator'. What key information is missing?",
+      "stemKo": "다이어그램이 'CAD → [USD] → Simulator'로만 되어 있습니다. 빠진 핵심 정보는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Who exports and reviews, which data survives, and which checks run",
+          "textKo": "내보낸 사람과 검토자, 유지되는 데이터, 검사 단계",
+          "correct": true,
+          "explanationKo": "[정답] 'USD' 상자 하나로는 내보내는 사람, 검토자, 재질·조인트가 살아남는지, 어떤 검사를 거치는지 알 수 없습니다.",
+          "explanationEn": "Identifying exporters, reviewers, preserved data and checks makes the workflow actionable."
+        },
+        {
+          "id": "B",
+          "text": "The simulator's logo and the CAD vendor's company name",
+          "textKo": "시뮬레이터 로고와 CAD 벤더의 회사 이름, 담당 영업 연락처",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 도구 이름이 부족하다] 브랜드 정보를 더해도 데이터 흐름과 책임은 여전히 보이지 않습니다.",
+          "explanationEn": "Adding vendor logos does not supply the missing data and responsibility information."
+        },
+        {
+          "id": "C",
+          "text": "Only the USD version number, which decides everything else",
+          "textKo": "USD 버전 번호만. 나머지는 버전 번호로 정해진다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 버전이 모든 것을 정한다] 버전 번호만으로는 무엇이 전달되고 누가 책임지는지 알 수 없습니다.",
+          "explanationEn": "The USD version alone does not identify which semantics are preserved or who reviews them."
+        },
+        {
+          "id": "D",
+          "text": "Nothing; the arrows already show everything that anyone would need",
+          "textKo": "없다. 필요한 것은 화살표가 이미 다 보여 준다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 흐름 방향이면 충분] 방향만으로는 책임자, 전달 데이터, 검사를 알 수 없습니다.",
+          "explanationEn": "Arrow direction shows a flow but not its ownership, contents or quality checks."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 책임자, 유지되는 데이터, 검사 단계가 빠졌습니다.\n\n왜 그런가요?\n포맷 이름이 적힌 상자 하나는 '무언가가 USD로 넘어간다'는 것만 알려 줍니다. 실제 문제는 대부분 '누가 내보냈고, 무엇이 빠졌고, 왜 아무도 몰랐는가'에서 생깁니다.\n\n기억 팁: 포맷 상자 하나 = 정보 없음.\n\n다시 볼 곳: 레슨 「워크플로 다이어그램」 본문 3번째 문단",
+      "sourceIds": [
+        "R16"
+      ],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      },
+      "explanationEn": "The diagram lacks responsible producers and reviewers, details of which data survives conversion, and validation checkpoints. A USD box alone does not establish whether materials, joints, units or other required semantics are preserved. Remember: a file-format label is not a complete handoff contract."
     }
   ]
 }
