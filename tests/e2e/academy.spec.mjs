@@ -1093,3 +1093,41 @@ test('Samsung Internet installation: manual fallback and native prompt when avai
  await page.evaluate(()=>window.dispatchEvent(new Event('appinstalled')));
  await expect(page.locator('#pwaTopInstall')).toBeHidden();
 });
+
+test('Beginner v3.1: detailed explanation navigation preserves all source text and highlight offsets',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.locator('nav button[data-tab="road"]').click();
+  await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
+  await page.locator('#lessonList .lesson-action').first().click();
+  const counts=await page.evaluate(()=>{
+    let ko=0,en=0;
+    for(const l of library)for(const field of ['ko','summaryEn']){
+      const source=highlightSource(l,field),rows=readerDetailTopics(source,field);
+      if(rows.length<2||rows.some((r,i)=>r.offset<0||r.offset>=source.length||(i>0&&r.offset<=rows[i-1].offset)))return {error:l.id+'/'+field};
+      if(field==='ko')ko+=rows.length;else en+=rows.length;
+    }
+    return {error:null,ko,en};
+  });
+  expect(counts.error).toBeNull();
+  expect(counts.ko).toBeGreaterThanOrEqual(60);
+  expect(counts.en).toBeGreaterThanOrEqual(60);
+  await page.locator('#readerJump').selectOption('explanation');
+  const original=await page.locator('#highlightText').textContent();
+  const offset=await page.evaluate(()=>readerDetailTopics(library[0].explanationKo,'ko').at(-1).offset);
+  await page.locator('#readerDetail-ko').selectOption(String(offset));
+  expect(await page.locator('#highlightText').textContent()).toBe(original);
+  expect(await page.evaluate(()=>state.readerPosition[library[0].id].section)).toBe('explanation');
+  const reached=await page.evaluate(off=>{const p=document.querySelector('#highlightText'),walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode()){if(off<n.length){const r=document.createRange();r.setStart(n,off);r.setEnd(n,off+1);const rect=r.getBoundingClientRect();return rect.top>=0&&rect.top<innerHeight}off-=n.length}return false},offset);
+  expect(reached).toBe(true);
+  await page.locator('#readerJump').selectOption('english');
+  const english=await page.locator('[data-highlight-field="summaryEn"]').textContent();
+  const enOffset=await page.evaluate(()=>readerDetailTopics(library[0].summaryEn,'summaryEn').at(-1).offset);
+  await page.locator('#readerDetail-summaryEn').selectOption(String(enOffset));
+  expect(await page.locator('[data-highlight-field="summaryEn"]').textContent()).toBe(english);
+  expect(await page.evaluate(()=>state.readerPosition[library[0].id].section)).toBe('english');
+  for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:800});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
+  }
+});
