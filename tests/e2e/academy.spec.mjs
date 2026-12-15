@@ -972,3 +972,42 @@ test('Beginner v3 stage 2: all figures and example reading cues in three languag
   const original=await page.evaluate(()=>library[0].codeExamples[0].code);
   expect(await sample.locator('pre code').textContent()).toBe(original);
 });
+
+
+test('Beginner v3 stage 3: selected-answer reasoning, all question explanations and timed exam guard',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  const result=await page.evaluate(async()=>{
+    await loadBank();let checked=0,choices=0;const d=document.createElement('div');
+    const normalize=html=>{const tmp=document.createElement('div');tmp.innerHTML=html;return tmp.innerHTML};
+    for(const q of reviewPool())for(const mode of ['ko','en','both']){
+      if(beginnerSelectedReason(q,undefined,mode)||beginnerSelectedReason(q,q.answer,mode))return {error:q.id+'/false attribution'};
+      const wrong=q.options.filter(o=>o.id!==q.answer&&o.correct===false);
+      for(const o of wrong){
+        d.innerHTML=beginnerSelectedReason(q,o.id,mode);const row=d.querySelector('.beginner-selected-reason');
+        if(!row||row.dataset.selectedOption!==o.id||row.querySelector('.beginner-review-explanation').innerHTML!==normalize(optionExplanationMarkup(o,mode,q.id)))return {error:q.id+'/wrong rationale'};
+        choices++;
+      }
+      d.innerHTML=beginnerResultExplanation(q,mode,undefined);
+      if(d.querySelector('.beginner-selected-reason')||d.querySelector('.beginner-review-options').open||d.querySelectorAll('[data-review-option]').length!==q.options.length||d.querySelector('.beginner-result-explanation > .beginner-review-explanation').innerHTML!==normalize(questionExplanationMarkup(q,mode)))return {error:q.id+'/review'};
+      if(q.lessonIds.some(id=>Object.hasOwn(beginnerPrimerData,id))&&!d.querySelector('.beginner-review-concept'))return {error:q.id+'/concept'};
+      if(questionHelpMarkup(q,true,false,mode)!=='')return {error:q.id+'/timed'};
+      checked++;
+    }
+    return {error:null,checked,choices,total:reviewPool().length};
+  });
+  expect(result.error).toBeNull();expect(result.total).toBe(850);expect(result.checked).toBe(2550);expect(result.choices).toBe(7650);
+  await page.locator('nav button[data-tab="bankMenu"]').click();
+  await page.locator('#practiceMenu button',{hasText:'OpenUSD 기초'}).click();
+  await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 10');
+  await expect(page.locator('.beginner-selected-reason,.beginner-review-concept')).toHaveCount(0);
+  const choice=await page.evaluate(()=>bankRun.orders[0].findIndex(o=>o.correct===false));
+  await page.locator('.answer-pick').nth(choice).click();
+  await expect(page.locator('.beginner-selected-reason')).toBeVisible();
+  await expect(page.locator('.beginner-review-options')).not.toHaveAttribute('open','');
+  await expect(page.locator('.beginner-review-concept')).toBeVisible();
+  for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:800});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
+  }
+});
