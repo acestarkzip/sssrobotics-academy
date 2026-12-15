@@ -1972,8 +1972,8 @@
           "text": "Which team must win when two teams conflict",
           "textKo": "두 팀이 충돌할 때 어느 팀이 이겨야 하는지",
           "correct": true,
-          "explanationKo": "[정답] 서브레이어 순서는 강도입니다. 충돌 시 이겨야 할 작업을 앞(더 강한 위치)에 둡니다.",
-          "explanationEn": "Sublayer ordering expresses which competing local opinions should be stronger."
+          "explanationKo": "[정답] 같은 부모 아래 경쟁하는 서브레이어의 순서는 오피니언 강도 정책을 나타냅니다. 앞쪽 서브레이어가 더 강하지만 더 강한 상위 오피니언과 다른 합성 조건도 고려합니다.",
+          "explanationEn": "Sublayer order represents the intended precedence of competing opinions among relevant sibling layers, not team chronology. Account for stronger contributions and agreed ownership."
         },
         {
           "id": "B",
@@ -2001,7 +2001,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 순서는 충돌 시 어느 워크스트림이 이겨야 하는지를 나타냅니다.\n\n왜 그런가요?\n워크스트림 모델링은 책임 정의 → 레이어 배치 → 강도 순서로 진행합니다. 서브레이어 순서를 작업 순서로 오해하는 것은 흔한 실수입니다.\n\n기억 팁: 앞 = 이겨야 할 팀.\n\n다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 · 복습 키워드: 레이어 배치와 강도 순서",
+      "explanationKo": "정답: A. 관련 형제 서브레이어 간 경쟁 오피니언의 우선순위를 나타냅니다.\n\n왜 그런가요?\n먼저 팀별 소유권을 합의하고, 같은 부모 아래 서브레이어 목록에서 필요한 우선순위를 정합니다. 앞쪽 레이어가 뒤쪽보다 강하지만 루트·세션 등의 더 강한 기여 및 합성 규칙도 결과에 영향을 줄 수 있습니다. 팀 이름이나 작업 완료 시각 자체가 강도를 결정하는 것은 아닙니다.\n\n기억 팁: 형제 서브레이어 순서 = 강도 정책, 작업 시각 아님.\n\n다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 · 레이어 배치와 강도 순서",
       "sourceIds": [
         "R14",
         "R12"
@@ -2018,7 +2018,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "The sublayer order should express the intended opinion-strength policy when workstreams author competing values. Place the team contribution that must prevail earlier among the relevant sibling sublayers, while respecting ownership and other stronger contributions. Remember: order represents precedence, not chronology."
+      "explanationEn": "Sublayer order represents the intended precedence of competing opinions among relevant sibling layers, not team chronology. Account for stronger contributions and agreed ownership."
     },
     {
       "id": "QM-04-032",
