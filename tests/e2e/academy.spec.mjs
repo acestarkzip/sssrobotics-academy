@@ -204,10 +204,13 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     await page.locator('nav button[data-tab="bankMenu"]').click();
     await page.locator('#app button.primary', { hasText: '무작위 실전 모의고사' }).click();
 
-    // Strict English-only mode + active timer
+    // Switchable mock display, with English-only simulation still available.
     await expect(page.locator('#bankClock')).toHaveText(/\d+:\d+/);
-    await expect(page.locator('.language-segment')).toHaveCount(0);
+    await expect(page.locator('.language-segment button')).toHaveCount(3);
+    await page.locator('.language-segment button',{hasText:'English'}).click();
     await expect(page.locator('.translation')).toHaveCount(0);
+    await expect(page.locator('.question-help,.focused-answer-review')).toHaveCount(0);
+    await expect(page.locator('#wordToolbar button[onclick*="showSelectedWord"]')).toHaveCount(0);
 
     // Focused quiz footer: single bar flush at viewport bottom, global nav & scrollToTop hidden
     const footerAudit = await page.evaluate(() => {
@@ -1141,4 +1144,49 @@ test('Beginner v3.1: pre-intro terminology, dense passage cues and related lesso
   await expect(page.locator('.beginner-review-bridge').first()).toBeVisible();
   await page.locator('.backline button').first().click();
   await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 10');
+});
+
+test('Timed mock language switches preserve answers, deadline, shuffle, flags and resume in repeat A and full M1',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.locator('nav button[data-tab="bankMenu"]').click();
+  for(const form of ['A','M1']){
+    const menu=page.locator(form==='A'?'#repeatMenu':'#fullMockMenu');
+    await menu.locator('button.mock-form').first().click();
+    await expect(page.locator('#bankClock')).toHaveText(/\d+:\d+/);
+    await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 55');
+    await page.locator('.answer-pick').nth(1).click();
+    await page.locator('button.bookmarkcompact',{hasText:/검토/}).click();
+    await page.locator('.question-navigator > summary').click();
+    const snapshot=await page.evaluate(()=>JSON.stringify(serializeBank(bankRun)));
+    for(const [mode,label] of [['ko','한국어'],['both','한영 병행'],['en','English'],['both','한영 병행']]){
+      await page.locator('.language-segment button',{hasText:label}).click();
+      await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 55');
+      await expect(page.locator('.answer-pick').nth(1)).toHaveAttribute('aria-pressed','true');
+      await expect(page.locator('.question-navigator')).toHaveAttribute('open','');
+      await expect(page.locator('.question-help,.focused-answer-review,.question-topic-objective')).toHaveCount(0);
+      await expect(page.locator('#wordToolbar button[onclick*="showSelectedWord"]')).toHaveCount(0);
+      expect(await page.evaluate(()=>JSON.stringify(serializeBank(bankRun)))).toBe(snapshot);
+      const audit=await page.evaluate(()=>{const q=bankRun.qs[bankRun.pos],stem=document.querySelector('.quiz-stem');return {mode:languageMode(),text:stem.textContent,en:q.stem,ko:q.stemKo,options:[...document.querySelectorAll('.answer-copy')].map(n=>n.textContent),order:bankRun.orders[bankRun.pos].map(o=>({en:o.text,ko:o.textKo})),leaked:[...document.querySelectorAll('.selectable-english')].some(n=>n.dataset.ko)}});
+      expect(audit.mode).toBe(mode);expect(audit.leaked).toBe(false);
+      const display=(en,ko)=>mode==='en'?en:mode==='ko'?ko:(en.trim()===ko.trim()?en:en+ko);
+      expect(audit.text).toBe(display(audit.en,audit.ko));expect(audit.options).toEqual(audit.order.map(o=>display(o.en,o.ko)));
+    }
+    await page.reload();
+    if(await page.locator('.saved-session button',{hasText:'이어서 풀기'}).isVisible())await page.locator('.saved-session button',{hasText:'이어서 풀기'}).click();
+    await expect(page.locator('#bankClock')).toHaveText(/\d+:\d+/);
+    expect(await page.evaluate(()=>JSON.stringify(serializeBank(bankRun)))).toBe(snapshot);
+    await expect(page.locator('.language-segment button',{hasText:'한영 병행'})).toHaveAttribute('aria-pressed','true');
+    await expect(page.locator('.answer-pick').nth(1)).toHaveAttribute('aria-pressed','true');
+    for(const width of [320,390,768,1280]){
+      await page.setViewportSize({width,height:800});
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
+    }
+    await page.locator('.question-navigator > summary').click();
+    page.once('dialog',d=>d.accept());
+    await page.locator('.question-navigator button',{hasText:/제출 \(/}).click();
+    await expect(page.locator('#app h1')).toHaveText('학습 결과');
+    await page.locator('.phase3-result-hero button',{hasText:'학습 목록으로'}).click();
+    await expect(page.locator('#repeatMenu')).toBeVisible();
+  }
 });
