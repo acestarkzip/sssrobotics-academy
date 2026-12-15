@@ -1589,8 +1589,8 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "A supplier's robot appears 100 times too large in a meters-based scene, and its layer has no metersPerUnit. What does UsdGeom assume when metersPerUnit is unauthored?",
-      "stemKo": "협력사 로봇이 미터 기준 장면에서 100배 크게 보이고, 그 레이어에는 metersPerUnit이 없습니다. metersPerUnit이 작성되지 않으면 UsdGeom은 무엇으로 가정합니까?",
+      "stem": "A supplier delivers a robot whose intended unit is unclear. When its USD file is opened as its own stage, no metersPerUnit opinion is authored anywhere on that stage. What fallback does UsdGeom use?",
+      "stemKo": "협력사가 의도한 길이 단위가 불명확한 로봇을 전달합니다. 해당 USD 파일을 독립 스테이지로 열었을 때 스테이지에 metersPerUnit 오피니언이 작성되어 있지 않습니다. UsdGeom은 어떤 폴백을 사용합니까?",
       "options": [
         {
           "id": "A",
@@ -1621,12 +1621,12 @@
           "text": "0.01, so one unit is a centimeter",
           "textKo": "0.01, 즉 1단위 = 1센티미터",
           "correct": true,
-          "explanationKo": "[정답] metersPerUnit을 작성하지 않으면 UsdGeom 폴백은 0.01, 즉 센티미터입니다. 미터 단위로 만든 데이터가 이렇게 해석되면 크기가 어긋납니다.",
-          "explanationEn": "The fallback is 0.01 meters per unit, equivalent to centimeters."
+          "explanationKo": "[정답] 독립 스테이지의 미작성 metersPerUnit 폴백은 0.01입니다. 참조 시 자동 크기 변환을 뜻하지 않습니다.",
+          "explanationEn": "The unauthored stage metric falls back to 0.01; referencing does not automatically rescale geometry."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 작성하지 않으면 0.01(센티미터)입니다.\n\n왜 그런가요?\nmetersPerUnit은 1단위가 몇 미터인지 정하는 레이어 메타데이터입니다. 작성하지 않으면 UsdGeom 폴백은 0.01, 즉 센티미터이며, 값이 틀리면 로봇이 100배 크게 보일 수 있습니다.\n\n기억 팁: 단위 미작성 = 센티미터.\n\n다시 볼 곳: 레슨 「메타데이터」 · 복습 키워드: 메타데이터는 단순한 주석이 아니다",
+      "explanationKo": "정답: D. 독립 스테이지에 metersPerUnit이 작성되지 않았다면 폴백은 0.01(센티미터)입니다. 다른 스테이지에 에셋을 참조한다고 해서 원본의 단위가 자동으로 적용되거나 기하가 자동 변환되는 것은 아닙니다. 원본 단위와 대상 스테이지의 단위를 각각 검증하고 필요한 변환을 작성합니다.",
       "sourceIds": [
         "R07",
         "R06",
@@ -1643,7 +1643,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "UsdGeom's fallback for unauthored metersPerUnit is 0.01, meaning one unit represents one centimeter. A unit mismatch can produce a scale discrepancy, but referencing does not automatically rescale source geometry. Check the source convention and target-stage convention separately. Remember: missing metersPerUnit falls back to centimeters."
+      "explanationEn": "The standalone stage's unauthored metersPerUnit falls back to 0.01. Referencing the asset into another stage does not automatically apply its original stage metric or rescale geometry. Validate source and target conventions and author any required conversion."
     },
     {
       "id": "Q-D1-080",
@@ -2208,7 +2208,7 @@
           "text": "Relocates, between V and R",
           "textKo": "리로케이트, V와 R 사이",
           "correct": true,
-          "explanationKo": "[정답] 최신 OpenUSD는 V와 R 사이에 리로케이트(Relocates, E)를 넣어 LIVERPS라고도 씁니다. 시험에서는 두 표기가 모두 보일 수 있습니다.",
+          "explanationKo": "[정답] 현재 NVIDIA Learn OpenUSD 자료는 V와 R 사이에 relocates(E)를 포함한 LIVERPS를 사용합니다. 이전 학습 자료에는 LIVRPS도 등장하므로 문항이 지정한 표기에 따라 판단합니다. 실제 시험 문항은 공개되어 있지 않습니다.",
           "explanationEn": "Relocates is represented by E between variants and references."
         }
       ],
@@ -5273,8 +5273,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "When usdview displays a USD stage through Hydra, which component acts as the scene delegate for that stage?",
-      "stemKo": "usdview가 Hydra를 통해 USD 스테이지를 표시할 때, 그 스테이지의 씬 델리게이트 역할을 하는 구성 요소는 무엇입니까?",
+      "stem": "In the traditional Hydra 1.x scene-delegate architecture, which USD imaging integration exposes a composed USD stage as scene data for Hydra?",
+      "stemKo": "전통적인 Hydra 1.x 씬 델리게이트 구조에서 합성된 USD 스테이지를 Hydra의 씬 데이터로 노출하는 USD 이미징 통합 계층은 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -5297,8 +5297,8 @@
           "text": "UsdImaging",
           "textKo": "UsdImaging(이미징 계층)",
           "correct": true,
-          "explanationKo": "[정답] USD 스테이지의 장면 정보를 Hydra가 이해하는 형태로 넘기는 씬 델리게이트 역할은 UsdImaging이 합니다.",
-          "explanationEn": "UsdImaging supplies USD-to-Hydra scene integration in the architecture described."
+          "explanationKo": "[정답] 전통적인 구조에서 UsdImaging이 USD 장면 데이터를 Hydra에 연결합니다.",
+          "explanationEn": "UsdImaging provides the traditional USD-to-Hydra scene-data integration."
         },
         {
           "id": "D",
@@ -5310,7 +5310,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. USD 스테이지의 씬 델리게이트는 UsdImaging입니다.\n\n왜 그런가요?\n데이터는 USD 스테이지 → 씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트(Storm 등) → 이미지 방향으로 흐릅니다. 화살표는 한 방향이며 렌더 델리게이트는 스테이지에 다시 쓰지 않습니다.\n\n기억 팁: USD → UsdImaging → 인덱스 → 렌더러.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'",
+      "explanationKo": "정답: C. 전통적인 Hydra 1.x에서 UsdImaging 계층의 씬 델리게이트가 합성 USD 장면을 Hydra에 제공합니다. Hydra 2.x에서는 UsdImagingStageSceneIndex 등의 씬 인덱스 기반 통합도 사용됩니다. Storm은 렌더러 쪽이며 UsdShade는 셰이딩 스키마입니다.",
       "sourceIds": [
         "R18"
       ],
@@ -5325,7 +5325,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "In the traditional Hydra scene-delegate architecture, UsdImaging provides the integration that exposes composed USD stage data to Hydra. Storm and HdEmbree are renderer-side implementations, while UsdShade defines shading data. Newer Hydra architectures also use scene indices. Remember: UsdImaging connects USD scene data to Hydra."
+      "explanationEn": "In traditional Hydra 1.x, the UsdImaging integration provides the scene-delegate role for USD stage data. Hydra 2.x also supports scene-index-based integration such as UsdImagingStageSceneIndex."
     },
     {
       "id": "Q-D4-052",
@@ -5336,16 +5336,16 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A renderer company ships a Hydra render delegate for its product. In an application that supports Hydra, what does this make possible?",
-      "stemKo": "한 렌더러 회사가 자사 제품용 Hydra 렌더 델리게이트를 배포합니다. Hydra를 지원하는 애플리케이션에서 이것으로 무엇이 가능해집니까?",
+      "stem": "A renderer company ships a Hydra render delegate compatible with an application's Hydra version and supported platform. The plugin is installed and available. What does this make possible?",
+      "stemKo": "렌더러 회사가 애플리케이션의 Hydra 버전과 플랫폼에 호환되는 렌더 델리게이트를 제공합니다. 플러그인이 설치되어 사용 가능합니다. 무엇이 가능해집니까?",
       "options": [
         {
           "id": "A",
           "text": "Viewing the same scene with that renderer",
           "textKo": "같은 장면을 그 렌더러로 보기",
           "correct": true,
-          "explanationKo": "[정답] Hydra를 지원하는 앱에서는 델리게이트만 바꿔 같은 장면을 다른 렌더러로 볼 수 있습니다. 앱마다 연결 코드를 새로 만들 필요가 줄어듭니다.",
-          "explanationEn": "The delegate connects the renderer to Hydra so a compatible application can render the scene with it."
+          "explanationKo": "[정답] 호환되는 델리게이트를 선택해 같은 장면을 렌더링할 수 있습니다.",
+          "explanationEn": "The compatible available delegate enables rendering the same scene with that renderer."
         },
         {
           "id": "B",
@@ -5373,7 +5373,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 델리게이트만 바꿔 같은 장면을 그 렌더러로 볼 수 있습니다.\n\n왜 그런가요?\n여러 상용·오픈소스 렌더러가 자체 Hydra 렌더 델리게이트를 제공하므로, Hydra를 지원하는 앱에서는 델리게이트만 바꿔 같은 장면을 다른 렌더러로 볼 수 있습니다. OpenUSD에는 Storm(HdStorm)과 예제인 HdEmbree, HdTiny가 들어 있습니다.\n\n기억 팁: 렌더러 교체 = 델리게이트 교체, 데이터는 그대로.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계 'OpenUSD에 들어 있는 렌더 델리게이트'",
+      "explanationKo": "정답: A. 호환되는 렌더 델리게이트가 설치되고 앱에서 선택 가능하다면 같은 장면을 해당 렌더러로 볼 수 있습니다. Hydra 지원이라는 표시만으로 모든 플러그인·버전·재질 기능의 호환성이나 동일한 이미지가 보장되지는 않습니다.",
       "sourceIds": [
         "R18"
       ],
@@ -5388,7 +5388,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "A compatible Hydra application can use the new render delegate to render the same scene through that renderer, provided the plugin is available and supported. The common interface reduces renderer-specific integration work, although output may differ across renderers. Remember: switch rendering implementation without rewriting the source scene."
+      "explanationEn": "An installed, compatible and available render delegate lets the application render the same scene using that renderer. Hydra support alone does not guarantee plugin, version, material-feature or output equivalence."
     },
     {
       "id": "Q-D4-053",
@@ -6048,8 +6048,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "Three instanceable shelves reference one asset. A and B select short, C selects tall with a different child structure. How many prototypes are needed?",
-      "stemKo": "인스턴싱 가능한 선반 3개가 같은 에셋을 참조합니다. A와 B는 short, C는 다른 자식 구조의 tall을 선택합니다. 필요한 프로토타입 수는?",
+      "stem": "Three valid native instanceable shelves reference one asset. A and B select short and have identical instancing keys. C selects tall with a different child structure and a distinct key. Considering only these shelves, how many prototypes are needed?",
+      "stemKo": "유효한 네이티브 인스턴스 선반 3개가 같은 에셋을 참조합니다. A와 B는 short를 선택하고 인스턴싱 키가 같으며 C는 다른 자식 구조의 tall을 선택해 키가 다릅니다. 이 선반들만 고려할 때 프로토타입은 몇 개 필요합니까?",
       "options": [
         {
           "id": "A",
@@ -6080,12 +6080,12 @@
           "text": "2",
           "textKo": "2",
           "correct": true,
-          "explanationKo": "[정답] 배리언트 선택이 다르면 컴포지션이 달라지므로 별도 프로토타입이 생깁니다. A와 B가 하나를 공유하고 C가 따로 하나를 써서 2개입니다.",
-          "explanationEn": "One prototype serves A and B, and a second serves C."
+          "explanationKo": "[정답] A/B의 동일 키와 C의 별도 키로 두 프로토타입을 사용합니다.",
+          "explanationEn": "There are two specified instancing-key groups."
         }
       ],
       "answer": "D",
-      "explanationKo": "왜 그런가요?\ninstanceable 프림 중 컴포지션이 같은 것들은 하나의 프로토타입을 공유합니다. 인스턴스 루트에는 배리언트 선택 같은 오피니언을 적을 수 있지만, 선택이 다르면 컴포지션이 달라지므로 별도 프로토타입이 생깁니다.\n\n기억 팁: 선택이 같으면 공유, 다르면 따로.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "explanationKo": "정답: D. 같은 인스턴싱 키의 A와 B가 하나를 공유하고 별도 키를 가진 C가 다른 하나를 사용하므로 2개입니다. 배리언트 선택은 키에 영향을 줄 수 있으며 단순히 인스턴스 개수나 파일명만으로 프로토타입 수를 결정할 수 없습니다.",
       "sourceIds": [
         "R26",
         "R19",
@@ -6104,7 +6104,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Two prototypes are needed in the stated scenario. A and B have the same short variant and equivalent composition, so they share a prototype. C selects tall with a different child hierarchy and requires a separate prototype. Remember: count equivalent composition groups, not individual instance roots."
+      "explanationEn": "A and B share a prototype because their instancing keys match; C has a distinct key and uses another. Count the two specified key groups, not file names or instance roots."
     },
     {
       "id": "Q-D4-064",
