@@ -4003,8 +4003,8 @@
         },
         {
           "id": "D",
-          "text": "They give the data an agreed meaning that every tool can read",
-          "textKo": "모든 도구가 읽을 수 있는 합의된 의미를 데이터에 준다",
+          "text": "They provide an agreed meaning to tools that support the same schema",
+          "textKo": "같은 스키마를 지원하는 도구에 합의된 데이터 의미를 제공한다",
           "correct": true,
           "explanationKo": "[정답 · 조건] 같은 스키마를 지원하는 도구 사이에서 데이터의 이름·타입·의미를 일관되게 해석할 수 있습니다. 모든 도구의 자동 지원을 보장하지는 않습니다."
         }
@@ -4218,20 +4218,20 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A layer authors metersPerUnit = 1.0. What does this mean?",
-      "stemKo": "레이어에 metersPerUnit = 1.0이 작성되어 있습니다. 이것은 무슨 뜻입니까?",
+      "stem": "A stage's resolved metersPerUnit metadata is 1.0. What does this mean?",
+      "stemKo": "스테이지에서 해소된 metersPerUnit 메타데이터 값이 1.0입니다. 무슨 뜻입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Every prim in the layer is exactly one meter tall",
-          "textKo": "레이어의 모든 프림 높이가 정확히 1미터다",
+          "text": "Every prim on the stage is exactly one meter tall",
+          "textKo": "스테이지의 모든 프림 높이가 정확히 1미터다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 단위 = 크기] metersPerUnit은 단위를 선언할 뿐, 물체의 크기를 정하지 않습니다."
         },
         {
           "id": "B",
-          "text": "The layer's values are converted into meters on load",
-          "textKo": "레이어의 값이 로드될 때 미터로 변환된다",
+          "text": "Authored geometry values are automatically converted into meters on load",
+          "textKo": "작성된 형상 값이 로드될 때 자동으로 미터로 변환된다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 선언 = 자동 변환] USD는 단위를 자동 변환하지 않습니다. 값의 해석 방법만 알려 줍니다."
         },
@@ -4244,8 +4244,8 @@
         },
         {
           "id": "D",
-          "text": "One unit in the layer's values represents one meter",
-          "textKo": "레이어 값의 1단위가 1미터를 뜻한다",
+          "text": "One unit of world-space length represents one meter",
+          "textKo": "월드 공간 길이 1단위가 1미터를 뜻한다",
           "correct": true,
           "explanationKo": "[정답 · 조건] 유효한 스테이지 metersPerUnit이 1.0이면 세계 공간에서 길이 1단위는 1미터입니다. 임의의 서브레이어에 쓴 값이 스테이지의 단위를 자동으로 결정하는 것은 아닙니다."
         }
@@ -5659,15 +5659,16 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "A shot was handed to a render farm with its layers but without a dependency list. The farm's images show missing-texture colors on the robots. What is the root cause and the fix?",
-      "stemKo": "샷을 레이어만 넣어 렌더 팜에 넘겼고 의존성 목록은 없었습니다. 렌더 팜 이미지의 로봇에 텍스처 누락 색이 보입니다. 근본 원인과 해결책은 무엇입니까?",
+      "stem": "A shot was handed to a render farm with its layers but without a dependency list. The farm's images show missing-texture colors on the robots. What is the best first diagnosis and fix?",
+      "stemKo": "레이어는 렌더 팜에 전달했지만 의존성 목록은 전달하지 않았습니다. 렌더 팜 이미지의 로봇에 누락 텍스처 색상이 보입니다. 가장 적절한 초기 진단과 해결책은 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Textures were never delivered; list and send every dependency",
-          "textKo": "텍스처가 전달되지 않았다. 의존성을 모두 나열해 함께 보낸다",
+          "text": "Check for missing or unresolved textures; deliver required dependencies and verify resolution on the farm",
+          "textKo": "누락되거나 해석되지 않은 텍스처를 확인하고 필요한 의존성을 전달한 뒤 렌더 팜에서 경로 해석을 검증한다",
           "correct": true,
-          "explanationKo": "[정답] 레이어만 넘기면 텍스처 같은 에셋 의존성이 빠질 수 있습니다. ComputeAllDependencies 등으로 빠짐없이 모아 목록과 함께 넘깁니다."
+          "explanationKo": "[정답] 텍스처 누락 또는 경로 해석 실패가 가능한 원인입니다. 누락된 의존성을 전달하고 렌더 팜 환경에서 에셋 경로가 해석되는지 확인합니다. 화면만 보고 원인이 확정되지는 않습니다.",
+          "explanationEn": "Missing or unresolved texture dependencies are plausible, not proven by appearance alone. Verify asset resolution on the farm and deliver any missing dependencies."
         },
         {
           "id": "B",
@@ -5692,7 +5693,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 텍스처 의존성이 빠졌으므로 모두 모아 함께 넘깁니다.\n\n왜 그런가요?\n핸드오프의 흔한 실패는 '레이어는 갔는데 텍스처는 안 간' 경우입니다. 의존성 목록을 만들고, 받는 환경에서 경로가 해석되는지 확인합니다.\n\n기억 팁: 레이어 + 텍스처 + 버전을 한 묶음으로.\n\n다시 볼 곳: 레슨 「의존성과 핸드오프」 2단계 '의존성의 네 종류'",
+      "explanationKo": "텍스처 누락 또는 경로 해석 실패가 가능한 원인입니다. 누락된 의존성을 전달하고 렌더 팜 환경에서 에셋 경로가 해석되는지 확인합니다. 화면만 보고 원인이 확정되지는 않습니다.\n\n복습: 연결된 레슨.",
       "sourceIds": [
         "R16",
         "R15"
@@ -5708,7 +5709,8 @@
           "official-docs"
         ],
         "reviewedOn": "2026-12-11"
-      }
+      },
+      "explanationEn": "Missing or unresolved texture dependencies are plausible, not proven by appearance alone. Verify asset resolution on the farm and deliver any missing dependencies."
     },
     {
       "id": "QM-02-039",
@@ -7670,8 +7672,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A stage authors upAxis = \"Z\" and metersPerUnit = 0.001. A cube prim has size = 100. How large is the cube in meters?",
-      "stemKo": "스테이지에 upAxis = \"Z\"와 metersPerUnit = 0.001이 작성되어 있습니다. 큐브 프림의 size = 100입니다. 큐브의 크기는 몇 미터입니까?",
+      "stem": "A stage authors upAxis = \"Z\" and metersPerUnit = 0.001. A cube prim has size = 100 and no scale transform on itself or its ancestors. What is its edge length in meters?",
+      "stemKo": "스테이지에 upAxis = \"Z\"와 metersPerUnit = 0.001이 작성되어 있습니다. 큐브 프림의 size = 100이고 자신과 상위 프림에 스케일 변환이 없습니다. 한 변의 길이는 몇 미터입니까?",
       "options": [
         {
           "id": "A",
@@ -8285,15 +8287,15 @@
         },
         {
           "id": "D",
-          "text": "Every shot using the asset changes, against the owner's plans",
-          "textKo": "에셋을 쓰는 모든 샷이 바뀌고 소유 팀 작업과 충돌한다",
+          "text": "The change can affect dependent shots that do not override the transform, violating the asset owner's boundary",
+          "textKo": "해당 변환을 오버라이드하지 않은 종속 샷에 영향을 줄 수 있고 에셋 소유권 경계를 침범한다",
           "correct": true,
-          "explanationKo": "[정답] 원본을 직접 고치면 비파괴 원칙이 깨집니다. 모든 사용처에 퍼지고, 소유 팀이 다음 버전을 내면 내 수정이 덮어써질 수도 있습니다.",
+          "explanationKo": "[정답] 공유 에셋의 변경은 해당 변환을 더 강하게 오버라이드하지 않은 종속 샷에 영향을 줄 수 있습니다. 특정 샷의 배치는 그 샷의 레이아웃 레이어에 작성합니다.",
           "explanationEn": "The shared edit can affect other shots and conflict with the asset owner's intended release."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 원본을 고치면 모든 사용처에 영향이 퍼지고 소유권이 깨집니다.\n\n왜 그런가요?\n비파괴 협업은 남의 원본 파일을 고치지 않고 내 레이어에 내 오피니언만 적는 방식입니다. 한 샷의 위치 변경은 그 샷의 layout 레이어에 over로 적어야 다른 샷과 에셋 팀에 영향을 주지 않습니다.\n\n기억 팁: 남의 파일은 읽기만, 내 변경은 내 레이어에.\n\n다시 볼 곳: 레슨 「비파괴 협업」 · 복습 키워드: 비파괴 협업이란",
+      "explanationKo": "공유 에셋의 변경은 해당 변환을 더 강하게 오버라이드하지 않은 종속 샷에 영향을 줄 수 있습니다. 특정 샷의 배치는 그 샷의 레이아웃 레이어에 작성합니다.\n\n복습: 연결된 레슨.",
       "sourceIds": [
         "R14"
       ],
@@ -14822,13 +14824,13 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "To 'temporarily hide' a robot, a team authors active = false on it in the shipped layout layer. Downstream scripts then cannot find the robot when they traverse the stage. What is the better approach?",
-      "stemKo": "로봇을 '잠시 숨기려고' 팀이 배포된 레이아웃 레이어에 active = false를 적었습니다. 그 뒤 하위 스크립트가 스테이지를 순회할 때 로봇을 찾지 못합니다. 더 나은 방법은 무엇입니까?",
+      "stem": "To temporarily hide a robot's renderable geometry without removing it from default traversal, a team authors active = false in the shipped layout layer. Downstream scripts then cannot find the robot during traversal. What is the better approach?",
+      "stemKo": "로봇의 렌더링 가능한 형상을 기본 순회에서 제외하지 않고 잠시 숨기려는 팀이 배포 레이아웃 레이어에 active = false를 작성했습니다. 이후 스크립트가 순회 중 로봇을 찾지 못합니다. 더 나은 방법은 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Hide it with visibility, or only in a session layer, not via active",
-          "textKo": "active가 아니라 가시성(visibility)이나 세션 레이어에서만 숨긴다",
+          "text": "Use visibility to hide the geometry, optionally authoring that visibility opinion in a session layer",
+          "textKo": "visibility로 형상을 숨기고, 필요하면 해당 가시성 오피니언을 세션 레이어에 작성한다",
           "correct": true,
           "explanationKo": "[정답] 표시만 숨기려면 visibility를 사용합니다. 임시 검토용이면 그 visibility 오피니언을 세션 레이어에 작성할 수 있습니다. active=false는 프림 자체를 기본 순회에서 제외하고 하위 프림의 합성을 막습니다. 세션 레이어에 active=false를 작성해도 이 순회 문제는 발생합니다.",
           "explanationEn": "Visibility changes display without the normal traversal consequences of deactivation."
@@ -16856,8 +16858,8 @@
         },
         {
           "id": "C",
-          "text": "Delegates only read the stage; look for what else saved the files",
-          "textKo": "델리게이트는 읽기만 하므로 파일을 저장한 다른 원인을 찾는다",
+          "text": "Switching delegates is not itself a layer-writing operation; investigate application saves and other processes",
+          "textKo": "델리게이트 교체 자체는 레이어를 작성하는 작업이 아니므로 앱의 저장 동작이나 다른 프로세스를 조사한다",
           "correct": true,
           "explanationKo": "[정답] 렌더 델리게이트 교체 자체는 USD 레이어를 저장하는 작업이 아닙니다. 수정 시각이 달라졌다면 호스트 앱이나 다른 프로세스의 저장 동작을 확인합니다.",
           "explanationEn": "The renderer switch alone is not evidence of an authored file change; investigate other saving activity."
@@ -18852,15 +18854,15 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A script opens plant.usd without passing any load option. The plant has 40 machines behind payloads. What is loaded?",
-      "stemKo": "스크립트가 로드 옵션 없이 plant.usd를 엽니다. 공장에는 페이로드로 연결된 기계 40대가 있습니다. 무엇이 로드됩니까?",
+      "stem": "A script calls Usd.Stage.Open(\"plant.usd\") without a load option. The plant has 40 reachable payloads on active prims and their assets resolve successfully. No population mask or other restriction applies. What is loaded?",
+      "stemKo": "스크립트가 로드 옵션 없이 Usd.Stage.Open(\"plant.usd\")를 호출합니다. 활성 프림에 접근 가능한 페이로드 40개가 있으며 에셋 경로가 모두 해석됩니다. 포퓰레이션 마스크 등 별도의 제한은 없습니다. 무엇이 로드됩니까?",
       "options": [
         {
           "id": "A",
           "text": "All 40 payloads, because loading everything is the default",
           "textKo": "모두 로드하는 것이 기본이므로 페이로드 40개 전부",
           "correct": true,
-          "explanationKo": "[정답] Usd.Stage.Open(path)는 기본적으로 모든 페이로드를 로드합니다. 로드하지 않으려면 Usd.Stage.LoadNone을 넘겨야 합니다.",
+          "explanationKo": "[정답] Usd.Stage.Open의 기본값은 LoadAll입니다. 접근 가능하고 정상 해석되는 페이로드 40개가 로드됩니다. LoadNone으로 열고 필요한 경로를 선택적으로 로드할 수도 있습니다.",
           "explanationEn": "Usd.Stage.Open defaults to LoadAll, so these reachable payloads load unless other restrictions intervene."
         },
         {
@@ -18889,7 +18891,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 기본 열기는 모든 페이로드를 로드합니다.\n\n왜 그런가요?\nUsd.Stage.Open(path)는 기본적으로 모든 페이로드를 로드합니다. Usd.Stage.Open(path, Usd.Stage.LoadNone)은 페이로드를 로드하지 않고 열고, 이후 stage.Load(경로)로 필요한 것만 불러옵니다.\n\n기억 팁: 기본은 전부, LoadNone은 하나도.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 · 복습 키워드: 코드로 로드 제어하기",
+      "explanationKo": "Usd.Stage.Open의 기본값은 LoadAll입니다. 접근 가능하고 정상 해석되는 페이로드 40개가 로드됩니다. LoadNone으로 열고 필요한 경로를 선택적으로 로드할 수도 있습니다.\n\n복습: 연결된 레슨.",
       "sourceIds": [
         "R10",
         "R09"
@@ -19012,7 +19014,7 @@
         {
           "id": "D",
           "text": "An over for Robot_04 in layout.usda, position only",
-          "textKo": "layout.usda에 위치만 적은 over",
+          "textKo": "layout.usda에서 Robot_04에 대한 over를 작성하고 위치만 변경한다",
           "correct": true,
           "explanationKo": "[정답] 바꿀 부분만 over로 적는 희소 오버라이드입니다. 원본이 업데이트되어도 이 위치 오피니언만 유지됩니다.",
           "explanationEn": "An over at the composed prim path can author only the needed transform in the layout layer."
@@ -19306,8 +19308,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "A lighting artist's intensity opinion in light_fix.usda is not visible. The attribute's list of contributing opinions (its property stack) has no entry from light_fix.usda at all. What is the most likely cause?",
-      "stemKo": "light_fix.usda에 적은 조명 강도 오피니언이 보이지 않습니다. 이 어트리뷰트에 기여하는 오피니언 목록(property stack)에 light_fix.usda 항목이 아예 없습니다. 가장 가능성 높은 원인은 무엇입니까?",
+      "stem": "A lighting artist's intensity opinion in light_fix.usda is not visible. Its property stack has no entry from light_fix.usda. Which diagnosis should be investigated first?",
+      "stemKo": "light_fix.usda에 작성한 조명 강도 오피니언이 보이지 않습니다. 해당 프로퍼티의 스택에 light_fix.usda 항목이 없습니다. 어떤 진단을 먼저 확인해야 합니까?",
       "options": [
         {
           "id": "A",
@@ -19327,8 +19329,8 @@
         },
         {
           "id": "C",
-          "text": "light_fix.usda is not composed into the stage at all",
-          "textKo": "light_fix.usda가 스테이지에 합성되지 않았다",
+          "text": "Check whether light_fix.usda contributes to this property and composed path",
+          "textKo": "light_fix.usda가 해당 프로퍼티와 합성된 경로에 기여하는지 확인한다",
           "correct": true,
           "explanationKo": "[정답 · 진단 후보] 선택지 중 레이어 참여 여부가 확인할 대상입니다. 해당 프로퍼티의 스택에 없다는 사실은 그 레이어가 스테이지 어디에도 참여하지 않는다는 증거는 아닙니다.",
           "explanationEn": "Check whether the layer actually contributes to that property and path. A missing layer is plausible; wrong paths, inactive branches or edit targets can also explain absence."
@@ -20409,13 +20411,13 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A reviewer switches the viewport from Storm to a path-tracing render delegate. What happens to the USD layers of the scene?",
-      "stemKo": "리뷰어가 뷰포트를 Storm에서 패스 트레이싱 렌더 델리게이트로 바꿉니다. 장면의 USD 레이어에는 무슨 일이 일어납니까?",
+      "stem": "A reviewer switches the viewport from Storm to a supported path-tracing render delegate. Consider only the delegate switch, with no separate application save or edit. What happens to the authored USD layers?",
+      "stemKo": "리뷰어가 뷰포트를 Storm에서 지원되는 패스 트레이싱 렌더 델리게이트로 바꿉니다. 별도 앱 저장이나 편집 없이 델리게이트 교체 자체만 고려할 때 작성된 USD 레이어에는 어떤 변화가 생깁니까?",
       "options": [
         {
           "id": "A",
-          "text": "Nothing; render delegates only read the data",
-          "textKo": "없다. 렌더 델리게이트는 읽기만 한다",
+          "text": "No authored layer change is required by the delegate switch itself",
+          "textKo": "델리게이트 교체 자체에 작성된 레이어 변경은 필요하지 않다",
           "correct": true,
           "explanationKo": "[정답 · 범위] 렌더러 교체 자체는 레이어 변경이 아닙니다. 호스트 앱에서 별도로 설정을 저장할 수 있습니다.",
           "explanationEn": "Switching the render delegate itself need not modify authored USD layers; a host application may separately persist settings."
@@ -22622,15 +22624,15 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A layout artist's script accidentally had the robot asset layer as its edit target while moving Robot_02. What is the main problem?",
-      "stemKo": "레이아웃 아티스트의 스크립트가 Robot_02를 옮기는 동안 실수로 로봇 에셋 레이어를 편집 대상으로 잡고 있었습니다. 가장 큰 문제는 무엇입니까?",
+      "stem": "A layout artist's script accidentally writes a transform to a writable shared robot asset edit target and saves it while moving Robot_02. What is the main problem?",
+      "stemKo": "레이아웃 작업자의 스크립트가 Robot_02를 옮기면서 실수로 쓰기 가능한 공유 로봇 에셋을 편집 대상으로 지정해 변환을 작성하고 저장했습니다. 주요 문제는 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "The asset team's file changed, affecting every scene using it",
-          "textKo": "에셋 팀 파일이 바뀌어 그 에셋을 쓰는 모든 씬에 영향이 간다",
+          "text": "The shared asset changed and may affect other scenes that use it without overriding that transform",
+          "textKo": "공유 에셋이 바뀌어 해당 변환을 오버라이드하지 않은 다른 사용 씬에 영향을 줄 수 있다",
           "correct": true,
-          "explanationKo": "[정답] 편집 대상을 잘못 지정하면 남의 레이어를 수정하게 됩니다. 비파괴 협업이 깨지고 다른 씬까지 바뀝니다.",
+          "explanationKo": "[정답] 쓰기 가능한 공유 에셋에 작성하고 저장하면 원본이 바뀌며, 해당 변환을 오버라이드하지 않은 다른 씬에도 영향을 줄 수 있습니다. 편집 대상을 레이아웃 레이어로 지정해야 합니다.",
           "explanationEn": "Writing to a writable asset edit target can modify shared source data and affect its other consumers."
         },
         {
@@ -22659,7 +22661,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 편집 대상이 잘못되면 남의 레이어(에셋 파일)를 고치게 됩니다.\n\n왜 그런가요?\nPython API에서는 stage.SetEditTarget(layer)로 오피니언이 기록될 레이어를 정합니다. 편집 대상을 잘못 지정하면 남의 레이어를 수정하거나, 약한 레이어에 써서 결과가 보이지 않는 문제가 생깁니다. 레이아웃 변경은 layout.usda에 희소 오버라이드로 적어야 합니다.\n\n기억 팁: 쓰기 전에 편집 대상부터 확인.\n\n다시 볼 곳: 레슨 「비파괴 협업」 · 복습 키워드: 편집 대상(Edit Target) 정하기",
+      "explanationKo": "쓰기 가능한 공유 에셋에 작성하고 저장하면 원본이 바뀌며, 해당 변환을 오버라이드하지 않은 다른 씬에도 영향을 줄 수 있습니다. 편집 대상을 레이아웃 레이어로 지정해야 합니다.\n\n복습: 연결된 레슨.",
       "sourceIds": [
         "R14"
       ],
@@ -27512,10 +27514,10 @@
         },
         {
           "id": "C",
-          "text": "Only the render delegate; the USD data stays the same",
-          "textKo": "렌더 델리게이트만 바꾼다. USD 데이터는 그대로다",
+          "text": "Select another supported render delegate; adjust application settings as needed without rewriting scene layers merely for the switch",
+          "textKo": "지원되는 다른 렌더 델리게이트를 선택하고 필요하면 앱 설정을 조정한다. 교체만을 위해 장면 레이어를 다시 작성할 필요는 없다",
           "correct": true,
-          "explanationKo": "[정답] Hydra를 지원하는 앱에서는 델리게이트만 바꿔 같은 장면을 다른 렌더러로 볼 수 있습니다. 렌더러 교체는 USD 데이터 변경이 아닙니다.",
+          "explanationKo": "[정답] 지원되는 다른 렌더 델리게이트를 선택합니다. 앱별 렌더링 설정은 별도로 조정해야 할 수 있지만 델리게이트를 바꾸는 행위 자체가 장면 레이어 재작성을 요구하지는 않습니다.",
           "explanationEn": "Select another supported renderer/render delegate; application-specific settings may also need adjustment."
         },
         {
@@ -27528,7 +27530,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. Hydra 앱에서는 렌더 델리게이트만 바꿔 같은 장면을 다른 렌더러로 봅니다.\n\n왜 그런가요?\nOpenUSD에는 Storm이 포함되어 있고, 여러 상용·오픈소스 렌더러도 자체 Hydra 렌더 델리게이트를 제공합니다. 그래서 Hydra를 지원하는 앱에서는 델리게이트만 바꿔 같은 장면을 다른 렌더러로 볼 수 있습니다. 렌더러 교체는 USD 데이터 변경이 아닙니다.\n\n기억 팁: 렌더러 교체 = 델리게이트 교체.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계 'OpenUSD에 들어 있는 렌더 델리게이트', 5단계 '시험 포인트 세 가지'",
+      "explanationKo": "지원되는 다른 렌더 델리게이트를 선택합니다. 앱별 렌더링 설정은 별도로 조정해야 할 수 있지만 델리게이트를 바꾸는 행위 자체가 장면 레이어 재작성을 요구하지는 않습니다.\n\n복습: 연결된 레슨.",
       "sourceIds": [
         "R18"
       ],
