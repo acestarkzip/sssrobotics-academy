@@ -573,8 +573,8 @@
           "text": "An attribute with a numeric type such as float",
           "textKo": "float 같은 숫자 타입의 어트리뷰트(Attribute)",
           "correct": true,
-          "explanationKo": "[정답] 질량처럼 타입이 있는 값은 어트리뷰트에 저장합니다. 예: float physics:mass = 1.2",
-          "explanationEn": "A numeric attribute stores the required typed value."
+          "explanationKo": "[정답] 질량처럼 타입이 있는 값은 어트리뷰트에 저장합니다. 예: PhysicsMassAPI가 적용된 프림에서 스테이지의 kilogramsPerUnit이 1이면 float physics:mass = 1.2는 1.2kg을 뜻합니다. 다른 질량 단위에서는 숫자를 변환해야 합니다.",
+          "explanationEn": "A numeric attribute stores the typed value. On a prim with PhysicsMassAPI, physics:mass = 1.2 represents 1.2 kg when the stage's kilogramsPerUnit is 1; otherwise convert the numeric value."
         },
         {
           "id": "D",
@@ -586,7 +586,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 타입이 있는 값은 어트리뷰트에 저장합니다.\n\n왜 그런가요?\n프로퍼티는 두 종류뿐입니다. 값을 담는 어트리뷰트와 대상을 가리키는 릴레이션십입니다. 질량, 크기, 위치, 각도처럼 숫자나 문자로 표현되는 값은 모두 어트리뷰트입니다.\n\n기억 팁: 값이면 어트리뷰트, 화살표면 릴레이션십.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 본문 2번째 문단",
+      "explanationKo": "정답: C. 타입이 있는 값은 어트리뷰트에 저장합니다.\n\n왜 그런가요?\n프로퍼티는 두 종류뿐입니다. 값을 담는 어트리뷰트와 대상을 가리키는 릴레이션십입니다. 질량, 크기, 위치, 각도처럼 숫자나 문자로 표현되는 값은 모두 어트리뷰트입니다.\n\n물리 스키마의 질량 값은 스테이지의 kilogramsPerUnit(질량 단위당 킬로그램 수)을 따릅니다. 단위가 1이면 숫자와 kg 값이 같습니다.\n\n기억 팁: 값이면 어트리뷰트, 화살표면 릴레이션십.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 본문 2번째 문단",
       "sourceIds": [
         "R02",
         "R03",
@@ -603,7 +603,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Mass is a numeric quantity. Use a typed attribute, such as physics:mass with a float value, rather than a target path or a variant."
+      "explanationEn": "Mass is a numeric quantity. Use a typed attribute rather than a target path or a variant. For UsdPhysics mass, the numeric value uses the stage's kilogramsPerUnit metadata; with PhysicsMassAPI applied and kilogramsPerUnit = 1, physics:mass = 1.2 represents 1.2 kg."
     },
     {
       "id": "Q-D1-010",

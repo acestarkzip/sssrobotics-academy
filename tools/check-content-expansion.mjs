@@ -255,3 +255,10 @@ for(const id of ['QM-04-031','QM-06-051'])assert(bilingualArchive.some(q=>q.id==
 for(const id of ["Q-D1-054","Q-D2-030","Q-D2-044","Q-D2-074","Q-D2-075","QM-06-026","QM-09-028"])assert(bilingualArchive.some(q=>q.id===id),id+' previous version missing');
 assert(liveById.get('QM-06-026').options.find(o=>o.correct).text.includes('At most one'));
 assert(liveById.get('QM-09-028').stem.includes('Stage.Flatten()'));
+
+/* Final integration 2: technical explanation qualifiers, unchanged question identity. */
+assert(liveById.get('Q-D1-009').options.find(o=>o.correct).explanationKo.includes('kilogramsPerUnit'));
+assert(liveById.get('Q-D1-009').explanationEn.includes('kilogramsPerUnit = 1'));
+assert(liveById.get('QM-05-017').options.find(o=>o.correct).explanationKo.includes('소비 애플리케이션'));
+assert(liveById.get('QM-06-009').options.find(o=>o.id==='B').explanationKo.includes('물리 속성의 유효성'));
+console.log('PASS: targeted mass, class rendering and physics-validation explanation qualifiers');

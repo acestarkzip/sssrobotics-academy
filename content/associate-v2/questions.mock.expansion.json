@@ -14986,12 +14986,12 @@
           "text": "No; a class prim only holds shared opinions",
           "textKo": "아니요. 클래스 프림은 공유 오피니언만 담는다",
           "correct": true,
-          "explanationKo": "[정답] class 지정자로 정의된 프림은 직접 렌더되지 않는 공유 오피니언용 프림입니다. 이를 인헤릿하는 로봇들만 그려집니다.",
-          "explanationEn": "Concrete inheriting robot prims use the class opinions; the class itself is abstract."
+          "explanationKo": "[정답] class 지정자로 정의된 이 프림은 추상 프림으로 공유 오피니언을 제공합니다. 인헤릿한 구체 프림은 해당 오피니언을 활용할 수 있지만, 실제 렌더링 여부는 형상·가시성·로드 상태 및 소비 애플리케이션에도 달려 있습니다.",
+          "explanationEn": "Concrete inheriting prims may use the class opinions; the class itself is abstract. Rendering the concrete prims still depends on geometry, visibility, loading and the consumer."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 클래스 프림은 공유 오피니언용이며 직접 렌더링되지 않습니다.\n\n왜 그런가요?\n인헤릿과 스페셜라이즈는 클래스 역할의 프림에 작성한 오피니언을 여러 프림에 한꺼번에 전파합니다. 클래스 프림은 class 지정자로 정의되며 직접 렌더되지 않습니다.\n\n기억 팁: class = 그려지지 않는 설정 모음.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 · 복습 키워드: 인헤릿·스페셜라이즈·리로케이트",
+      "explanationKo": "정답: D. 클래스 프림은 공유 오피니언용이며 직접 렌더링되지 않습니다.\n\n왜 그런가요?\n인헤릿과 스페셜라이즈는 클래스 역할의 프림에 작성한 오피니언을 여러 프림에 한꺼번에 전파합니다. 클래스 프림은 class 지정자로 정의되는 추상 프림입니다. 이 예시에서 클래스 자체는 구체적인 렌더링 대상 로봇이 아닙니다. 인헤릿한 구체 프림도 형상과 가시성 등의 조건을 충족해야 실제로 렌더링됩니다.\n\n기억 팁: class = 그려지지 않는 설정 모음.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 · 복습 키워드: 인헤릿·스페셜라이즈·리로케이트",
       "sourceIds": [
         "R09",
         "R10"
@@ -18022,8 +18022,8 @@
           "text": "The joint limit is invalid, so the file was partly ignored",
           "textKo": "조인트 한계 값이 잘못되어 파일 일부가 무시되었다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 안 움직이면 데이터 오류] ±45°는 정상적인 한계 값입니다. 부품이 보이는 것은 파일이 제대로 읽혔다는 뜻입니다.",
-          "explanationEn": "The absence of motion does not establish that the joint limit is invalid."
+          "explanationKo": "[오답 · 함정: 안 움직이면 데이터 오류] 움직이지 않는다는 사실만으로 조인트 한계가 잘못되었다고 판단할 수 없습니다. 형상이 보인다는 것은 시각적 데이터의 일부가 표시되었다는 뜻일 뿐, 물리 속성의 유효성이나 조인트 실행을 보장하지 않습니다.",
+          "explanationEn": "Lack of motion does not establish an invalid joint limit. Visible geometry does not validate the physics schema, joint configuration or simulation execution."
         },
         {
           "id": "C",

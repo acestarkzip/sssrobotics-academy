@@ -546,8 +546,8 @@
           "text": "The joint limit is invalid, so the file was partly ignored",
           "textKo": "조인트 한계 값이 잘못되어 파일 일부가 무시되었다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 안 움직이면 데이터 오류] ±45°는 정상적인 한계 값입니다. 부품이 보이는 것은 파일이 제대로 읽혔다는 뜻입니다.",
-          "explanationEn": "The absence of motion does not establish that the joint limit is invalid."
+          "explanationKo": "[오답 · 함정: 안 움직이면 데이터 오류] 움직이지 않는다는 사실만으로 조인트 한계가 잘못되었다고 판단할 수 없습니다. 형상이 보인다는 것은 시각적 데이터의 일부가 표시되었다는 뜻일 뿐, 물리 속성의 유효성이나 조인트 실행을 보장하지 않습니다.",
+          "explanationEn": "Lack of motion does not establish an invalid joint limit. Visible geometry does not validate the physics schema, joint configuration or simulation execution."
         },
         {
           "id": "C",
