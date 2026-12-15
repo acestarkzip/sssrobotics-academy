@@ -2419,10 +2419,10 @@
       "options": [
         {
           "id": "A",
-          "text": "A codeless schema, driven by generated definition files only",
-          "textKo": "생성된 정의 파일만으로 동작하는 코드리스 스키마",
+          "text": "A codeless schema with generated schema resources and plugin registration metadata",
+          "textKo": "생성된 스키마 리소스와 플러그인 등록 메타데이터를 사용하는 코드리스 스키마",
           "correct": true,
-          "explanationKo": "[정답] C++ 코드 없이 생성된 정의 파일만으로 동작하는 코드리스(codeless) 스키마 방식이 있습니다.",
+          "explanationKo": "[정답] 코드리스 스키마는 컴파일된 C++ 스키마 클래스 없이 generatedSchema.usda와 plugInfo.json 같은 리소스로 등록된 정의를 제공할 수 있습니다. 소비 환경에서 이를 찾고 등록해야 합니다.",
           "explanationEn": "A codeless schema can define schema properties using generated resources and plugin registration metadata without compiled C++ schema classes; consumers still need to load those definitions and understand the semantics."
         },
         {
@@ -2451,7 +2451,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. C++ 없이도 코드리스 스키마로 프로퍼티 이름·타입·폴백을 정의할 수 있습니다.\n\n왜 그런가요?\n여러 소비자가 같은 의미로 데이터를 읽어야 한다면 커스텀 스키마를 고려합니다. 프로퍼티 이름·타입·폴백 값이 정의되고, API 스키마 형태로 기존 프림에 적용할 수도 있습니다. C++ 코드 없이 생성된 정의 파일만으로 동작하는 코드리스(codeless) 스키마 방식도 있습니다.\n\n기억 팁: 코드 없이 스키마 = codeless.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 3단계 '커스텀 스키마: 여러 소비자가 같은 의미로'",
+      "explanationKo": "정답: A. 코드리스 스키마를 사용할 수 있습니다.\n\n왜 그런가요?\n프로퍼티 이름·타입·폴백을 공유하는 스키마에는 컴파일된 C++ 클래스가 꼭 필요한 것은 아닙니다. 코드리스 방식은 generatedSchema.usda 및 plugInfo.json 같은 생성 리소스로 등록된 정의를 제공할 수 있습니다. 소비 환경에서 정의를 사용할 수 있어야 하며 업무 동작은 자동으로 구현되지 않습니다.\n\n기억 팁: 코드리스 = 컴파일된 스키마 클래스 없이 정의, 등록은 필요.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」",
       "sourceIds": [
         "R20",
         "R05"

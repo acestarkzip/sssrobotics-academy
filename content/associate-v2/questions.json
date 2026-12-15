@@ -5052,11 +5052,11 @@
       "options": [
         {
           "id": "A",
-          "text": "Loads all payloads",
-          "textKo": "모든 페이로드를 로드한다",
+          "text": "Uses LoadAll as its initial load policy",
+          "textKo": "초기 로드 정책으로 LoadAll을 사용한다",
           "correct": true,
-          "explanationKo": "[정답] 기본 로드 정책은 LoadAll입니다. 따로 지정하지 않으면 스테이지를 열 때 모든 페이로드를 불러옵니다.",
-          "explanationEn": "LoadAll is the default initial load policy and loads payload contents."
+          "explanationKo": "[정답] 기본 초기 로드 정책은 LoadAll입니다. 활성 프림에서 도달할 수 있고 에셋 경로를 해석할 수 있는 페이로드를 로드합니다. 파일 누락이나 비활성 프림까지 해결해 주는 것은 아닙니다.",
+          "explanationEn": "LoadAll is the default initial load policy; reachable active payloads with resolvable assets can be loaded."
         },
         {
           "id": "B",
@@ -5084,7 +5084,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 기본은 모든 페이로드를 로드합니다.\n\n왜 그런가요?\n페이로드는 '끌 수 있는' 레퍼런스이지 '꺼져 있는' 레퍼런스가 아닙니다. 끄려면 Usd.Stage.LoadNone으로 열거나 필요 없는 경로를 Unload해야 합니다.\n\n기억 팁: 기본 = LoadAll, 끄려면 LoadNone.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 2번째 문단",
+      "explanationKo": "정답: A. 기본 초기 로드 정책은 LoadAll입니다.\n\n왜 그런가요?\n페이로드는 로드를 제어할 수 있는 컴포지션 아크입니다. 정상적으로 해석되는 활성 경로의 페이로드는 기본적으로 로드하지만, 파일이 없거나 경로를 해석할 수 없으면 LoadAll이어도 내용을 가져오지 못합니다. 로드를 미루려면 Usd.Stage.LoadNone을 지정하거나 필요한 경로를 선택적으로 Load/Unload합니다.\n\n기억 팁: 기본 정책 = LoadAll, 모든 에셋의 로드 성공을 보장하지는 않음.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」",
       "sourceIds": [
         "R10"
       ],
@@ -5100,7 +5100,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Usd.Stage.Open(path) uses LoadAll by default, so payload contents are initially loaded. To defer them, specify Usd.Stage.LoadNone or use suitable selective load and unload operations. Remember: payloads are load-controllable, not unloaded by default."
+      "explanationEn": "Usd.Stage.Open(path) defaults to LoadAll. This selects the initial load policy, not a guarantee that unresolved assets or inactive branches will compose. Use LoadNone or selective load/unload operations to control the working set."
     },
     {
       "id": "Q-D2-026",
@@ -8683,10 +8683,10 @@
       "options": [
         {
           "id": "A",
-          "text": "Each consumer must install the schema and implement support for it",
-          "textKo": "각 소비자가 스키마를 설치하고 지원 기능을 구현해야 한다",
+          "text": "Consumers need access to the shared schema definition and support for its intended meaning",
+          "textKo": "소비 도구에 공유 스키마 정의와 그 의미에 대한 지원이 필요하다",
           "correct": true,
-          "explanationKo": "[정답] 스키마는 '읽는 법'을 정의할 뿐입니다. 협력사 도구마다 스키마 플러그인을 설치하고 그 값을 해석하는 기능을 만들어야 합니다.",
+          "explanationKo": "[정답] 등록된 스키마 정의는 이름·타입·폴백을 공유하는 수단입니다. 일반 USD API로 이미 작성된 속성을 읽는 것과 가반하중의 업무 의미를 이해하는 것은 별개입니다. 스키마 기반 기능이 필요하면 해당 정의를 사용할 수 있어야 하며, 업무 규칙은 소비 도구가 지원해야 합니다.",
           "explanationEn": "Each consumer needs the relevant schema registration or plugin and support for its intended semantics."
         },
         {
@@ -8715,7 +8715,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 각 소비자가 스키마를 설치하고 지원해야 합니다.\n\n왜 그런가요?\n스키마는 사전과 같습니다. 사전을 만들어 공개해도 상대가 그 사전을 갖고 읽는 법을 익혀야 뜻이 통합니다. 그리고 사전을 만든 쪽에는 배포, 버전 관리, 문서화 책임이 생깁니다.\n\n기억 팁: 스키마 공개 ≠ 모두가 이해.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 본문 5번째 문단",
+      "explanationKo": "정답: A. 소비 도구에 공유 정의와 의미 해석 지원이 필요합니다.\n\n왜 그런가요?\n스키마를 공개하는 것만으로 다른 도구의 동작이 바뀌지 않습니다. 이미 작성된 속성은 일반 USD API로 읽을 수 있는 경우도 있지만, 스키마의 등록된 폴백이나 의미를 이용하려면 해당 정의와 소비 도구의 지원이 필요합니다. 배포·문서화·버전 관리와 소비 도구 검증이 중요합니다.\n\n기억 팁: 공개 ≠ 등록 ≠ 의미 해석.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」",
       "sourceIds": [
         "R05",
         "R20"
@@ -8731,7 +8731,7 @@
         ],
         "reviewedOn": "2026-12-10"
       },
-      "explanationEn": "Publishing SssPayloadAPI establishes a shared data definition, not universal tool behavior. Partner tools must have the schema available and implement the interpretation needed for payload ratings. The publisher must also manage documentation, distribution and versions. Remember: a published schema is not automatic interoperability."
+      "explanationEn": "Publishing a schema does not create application behavior. Authored attributes may be readable through generic USD APIs without schema registration; consumers relying on the registered definition need access to it and must support the intended business semantics."
     },
     {
       "id": "Q-D3-031",

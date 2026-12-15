@@ -1228,6 +1228,263 @@
         "reviewedOn": "2026-12-11"
       },
       "explanationEn": "Select another supported renderer/render delegate; application-specific settings may also need adjustment."
+    },
+    {
+      "id": "Q-D2-025",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "By default, what does Usd.Stage.Open(path) do with payloads?",
+      "stemKo": "기본 설정에서 Usd.Stage.Open(path)는 페이로드(Payload)를 어떻게 처리합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Loads all payloads",
+          "textKo": "모든 페이로드를 로드한다",
+          "correct": true,
+          "explanationKo": "[정답] 기본 로드 정책은 LoadAll입니다. 따로 지정하지 않으면 스테이지를 열 때 모든 페이로드를 불러옵니다.",
+          "explanationEn": "LoadAll is the default initial load policy and loads payload contents."
+        },
+        {
+          "id": "B",
+          "text": "Loads no payloads",
+          "textKo": "페이로드를 하나도 로드하지 않는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 페이로드는 기본이 꺼짐] 로드하지 않으려면 LoadNone을 직접 지정해야 합니다. 기본은 모두 로드입니다.",
+          "explanationEn": "LoadNone must be explicitly requested to start without payload contents."
+        },
+        {
+          "id": "C",
+          "text": "Deletes the payload arcs",
+          "textKo": "페이로드 아크를 삭제한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 열기가 파일을 바꾼다] 스테이지를 여는 것만으로 레이어 내용이 바뀌거나 아크가 지워지지 않습니다.",
+          "explanationEn": "Opening a stage does not delete authored payload arcs."
+        },
+        {
+          "id": "D",
+          "text": "Loads only payloads in .usdc files",
+          "textKo": ".usdc 파일 안의 페이로드만 로드한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 포맷에 따라 로드] 로드 여부는 파일 포맷과 관계없이 로드 정책으로 정해집니다.",
+          "explanationEn": "Initial loading is controlled by the load policy, not USDA versus USDC encoding."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 기본은 모든 페이로드를 로드합니다.\n\n왜 그런가요?\n페이로드는 '끌 수 있는' 레퍼런스이지 '꺼져 있는' 레퍼런스가 아닙니다. 끄려면 Usd.Stage.LoadNone으로 열거나 필요 없는 경로를 Unload해야 합니다.\n\n기억 팁: 기본 = LoadAll, 끄려면 LoadNone.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 2번째 문단",
+      "sourceIds": [
+        "R10"
+      ],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Usd.Stage.Open(path) uses LoadAll by default, so payload contents are initially loaded. To defer them, specify Usd.Stage.LoadNone or use suitable selective load and unload operations. Remember: payloads are load-controllable, not unloaded by default."
+    },
+    {
+      "id": "Q-D3-030",
+      "domainId": "D3",
+      "objectiveId": "3.5",
+      "lessonIds": [
+        "L-D3-05"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A manager believes that publishing a custom 'SssPayloadAPI' schema will make every partner tool understand payload ratings. What is the accurate response?",
+      "stemKo": "관리자는 커스텀 'SssPayloadAPI' 스키마(Schema)를 공개하면 모든 협력사 도구가 가반하중 정보를 이해할 것이라고 믿습니다. 정확한 답변은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Each consumer must install the schema and implement support for it",
+          "textKo": "각 소비자가 스키마를 설치하고 지원 기능을 구현해야 한다",
+          "correct": true,
+          "explanationKo": "[정답] 스키마는 '읽는 법'을 정의할 뿐입니다. 협력사 도구마다 스키마 플러그인을 설치하고 그 값을 해석하는 기능을 만들어야 합니다.",
+          "explanationEn": "Each consumer needs the relevant schema registration or plugin and support for its intended semantics."
+        },
+        {
+          "id": "B",
+          "text": "Schemas cannot be custom-made; only Pixar is able to create them",
+          "textKo": "스키마는 직접 만들 수 없다. Pixar만 만들 수 있다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 스키마는 공식 전용] 누구나 커스텀 스키마를 만들 수 있습니다. 코드 없이 정의 파일만으로 만드는 방식도 있습니다.",
+          "explanationEn": "OpenUSD supports custom schemas developed by third parties, including supported codeless schema approaches."
+        },
+        {
+          "id": "C",
+          "text": "Correct; once published, a schema is understood by every USD tool",
+          "textKo": "맞다. 공개된 스키마는 USD 기반 도구라면 모두 이해한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 공개 = 보급] 공개만으로는 아무 도구도 그 스키마를 알지 못합니다. 설치와 구현이 필요합니다.",
+          "explanationEn": "Publication alone does not make the schema available or understood by every application."
+        },
+        {
+          "id": "D",
+          "text": "Correct, as long as the schema ships inside a .usdz package",
+          "textKo": "맞다. 스키마를 .usdz 패키지 안에 넣어 보내기만 하면 된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 함께 보내면 해결] USDZ에 넣어 보내도 받는 도구가 그 스키마를 지원하지 않으면 이해하지 못합니다.",
+          "explanationEn": "Packaging assets in USDZ does not automatically install or implement custom schema behavior in the receiving tool."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 각 소비자가 스키마를 설치하고 지원해야 합니다.\n\n왜 그런가요?\n스키마는 사전과 같습니다. 사전을 만들어 공개해도 상대가 그 사전을 갖고 읽는 법을 익혀야 뜻이 통합니다. 그리고 사전을 만든 쪽에는 배포, 버전 관리, 문서화 책임이 생깁니다.\n\n기억 팁: 스키마 공개 ≠ 모두가 이해.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 본문 5번째 문단",
+      "sourceIds": [
+        "R05",
+        "R20"
+      ],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      },
+      "explanationEn": "Publishing SssPayloadAPI establishes a shared data definition, not universal tool behavior. Partner tools must have the schema available and implement the interpretation needed for payload ratings. The publisher must also manage documentation, distribution and versions. Remember: a published schema is not automatic interoperability."
+    },
+    {
+      "id": "Q-D3-063",
+      "domainId": "D3",
+      "objectiveId": "3.5",
+      "lessonIds": [
+        "L-D3-05"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A team publishes a codeless custom schema and expects a partner's viewer to understand its properties automatically. What is missing from that expectation?",
+      "stemKo": "한 팀이 코드리스 커스텀 스키마를 배포하고, 협력사의 뷰어가 그 프로퍼티를 자동으로 이해할 것이라 기대합니다. 이 기대에서 빠진 것은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Codeless schemas only work in .usdc",
+          "textKo": "코드리스 스키마는 .usdc에서만 동작",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 포맷 조건] 코드리스 여부는 C++ 코드 필요 여부일 뿐입니다. 파일 포맷과는 관계가 없습니다.",
+          "explanationEn": "Codeless schema support is not restricted to binary USDC encoding."
+        },
+        {
+          "id": "B",
+          "text": "Consumers must install and support it",
+          "textKo": "소비자마다 설치하고 해석을 구현해야 한다",
+          "correct": true,
+          "explanationKo": "[정답] 스키마를 만들었다고 다른 앱이 자동으로 의미를 이해하지는 않습니다. 각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현해야 합니다.",
+          "explanationEn": "The consumer needs the schema definition available and relevant semantic or behavior support."
+        },
+        {
+          "id": "C",
+          "text": "The schema must be renamed to UsdGeom",
+          "textKo": "스키마 이름을 UsdGeom으로 바꿔야 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름 = 지원] 표준 이름을 흉내 낸다고 지원이 생기지 않습니다. 오히려 표준과 충돌할 수 있습니다.",
+          "explanationEn": "Renaming a custom schema to a standard domain does not create compatibility and risks collisions."
+        },
+        {
+          "id": "D",
+          "text": "Nothing; schemas spread automatically",
+          "textKo": "없다. 스키마는 자동으로 퍼진다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 자동 전파] 스키마는 설치된 곳에서만 인식됩니다. 배포와 버전 관리라는 유지보수 책임도 따릅니다.",
+          "explanationEn": "Custom schemas do not propagate or acquire application support merely because they are published."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 각 소비자가 플러그인을 설치하고 해석을 구현해야 합니다.\n\n왜 그런가요?\n스키마를 만들면 배포·버전 관리·문서화 등 유지보수 책임이 생깁니다. 또 스키마를 만들었다고 다른 애플리케이션이 자동으로 그 의미를 이해하지는 않으며, 각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현해야 합니다.\n\n기억 팁: 스키마 배포 ≠ 자동 지원.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 · 복습 키워드: 스키마에는 책임이 따른다",
+      "sourceIds": [
+        "R20",
+        "R05"
+      ],
+      "tags": [
+        "practice-extra",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "A codeless custom schema still needs to be distributed and registered in the receiving application's environment. Consumers must also support the intended meaning of its data; declaring property definitions does not automatically implement behavior. Remember: codeless does not mean automatic adoption."
+    },
+    {
+      "id": "QM-09-038",
+      "domainId": "D3",
+      "objectiveId": "3.5",
+      "lessonIds": [
+        "L-D3-05"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Several tools must share a new schema, but the team cannot build or ship C++ plugins. Which option still gives them a defined schema?",
+      "stemKo": "여러 툴이 새 스키마를 함께 써야 하지만, 팀은 C++ 플러그인을 빌드하거나 배포할 수 없습니다. 그래도 정의된 스키마를 얻을 수 있는 방법은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A codeless schema, driven by generated definition files only",
+          "textKo": "생성된 정의 파일만으로 동작하는 코드리스 스키마",
+          "correct": true,
+          "explanationKo": "[정답] C++ 코드 없이 생성된 정의 파일만으로 동작하는 코드리스(codeless) 스키마 방식이 있습니다.",
+          "explanationEn": "A codeless schema can define schema properties using generated resources and plugin registration metadata without compiled C++ schema classes; consumers still need to load those definitions and understand the semantics."
+        },
+        {
+          "id": "B",
+          "text": "A customData dictionary, which every tool validates automatically",
+          "textKo": "모든 툴이 자동으로 검증하는 customData 딕셔너리",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: customData = 스키마] customData에는 타입·폴백·검증이 정의되지 않습니다.",
+          "explanationEn": "customData does not automatically define a shared schema contract."
+        },
+        {
+          "id": "C",
+          "text": "A naming prefix alone, since prefixes define types and fallbacks",
+          "textKo": "이름 접두사만. 접두사가 타입과 폴백을 정의하기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 네임스페이스 = 스키마] 네임스페이스는 충돌을 피할 뿐 타입과 폴백을 정의하지 않습니다.",
+          "explanationEn": "A prefix alone does not define standard property types or fallbacks."
+        },
+        {
+          "id": "D",
+          "text": "A variant set, since variants can carry property definitions",
+          "textKo": "배리언트 세트. 배리언트가 프로퍼티 정의를 담을 수 있기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 배리언트 = 정의] 배리언트는 대안 값을 담을 뿐, 스키마 정의가 아닙니다.",
+          "explanationEn": "Variant sets are not a substitute for a registered schema definition."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. C++ 없이도 코드리스 스키마로 프로퍼티 이름·타입·폴백을 정의할 수 있습니다.\n\n왜 그런가요?\n여러 소비자가 같은 의미로 데이터를 읽어야 한다면 커스텀 스키마를 고려합니다. 프로퍼티 이름·타입·폴백 값이 정의되고, API 스키마 형태로 기존 프림에 적용할 수도 있습니다. C++ 코드 없이 생성된 정의 파일만으로 동작하는 코드리스(codeless) 스키마 방식도 있습니다.\n\n기억 팁: 코드 없이 스키마 = codeless.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 3단계 '커스텀 스키마: 여러 소비자가 같은 의미로'",
+      "sourceIds": [
+        "R20",
+        "R05"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M9",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "A codeless schema can define schema properties using generated resources and plugin registration metadata without compiled C++ schema classes; consumers still need to load those definitions and understand the semantics."
     }
   ]
 }
