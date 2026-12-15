@@ -23,7 +23,8 @@ console.log('PASS: unchanged, shifted, ambiguous and missing highlight quotes');
 
 const source=html.slice(html.indexOf('const conceptFigures='),html.indexOf('function guidedLessonMarkup('));
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const make=new Function('esc','lessonDiagrams','academyCourse','languageMode',source+';return {conceptFigures,conceptFigureMarkup,lessonDiagram,conceptVisualControls}') ;
+const selectionSource=html.split('\n').filter(line=>/^function (?:cleanHighlights|highlightIsEnglish|additionalHighlightSource|lessonSelectableText|highlightSource|resolveHighlightRange|lessonHighlightRenderer)\(/.test(line)).join('\n');
+const make=new Function('esc','lessonDiagrams','academyCourse','languageMode','const state={highlights:[]};\n'+selectionSource+'\n'+source+';return {conceptFigures,conceptFigureMarkup,lessonDiagram,conceptVisualControls}') ;
 assert.equal(Object.keys(make(esc,registry,()=>({diagrams:'diagrams/'}),()=> 'both').conceptFigures).length,30);
 for(const mode of ['ko','en','both']){
  const api=make(esc,registry,()=>({diagrams:'diagrams/'}),()=>mode);
