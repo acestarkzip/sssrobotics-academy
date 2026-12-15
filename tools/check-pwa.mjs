@@ -96,3 +96,17 @@ console.log('PASS: stage 12 coalesced PWA checks, visibility cooldown, manual/re
 console.log('PASS: mobile update notice unchanged refresh has zero redundant DOM writes');
 
 assert(!code.includes('package=com.android.chrome'));assert.match(context('Android NAVER(inapp','Linux',5).api.homeCard(),/외부 브라우저 설치 안내/);assert.match(context('Android SamsungBrowser','Linux',5).api.installPage(),/English installation instructions/);
+
+// Installation guide prioritization and installed-page suppression.
+{
+ const c=context('Android SamsungBrowser Chrome','Linux',5);
+ const page=c.api.installPage();
+ assert(page.indexOf('id="installDeviceGuide"')<page.indexOf('다른 브라우저 설치 방법'));
+ assert.match(page,/<details><summary>다른 브라우저 설치 방법/);
+ assert.match(page,/Android · 삼성 인터넷/);
+ c.nodes.pwaInstallInstructions={hidden:false};c.nodes.pwaInstalledMessage={hidden:true};
+ await c.api.init();c.handlers.appinstalled();
+ assert.equal(c.nodes.pwaInstallInstructions.hidden,true);assert.equal(c.nodes.pwaInstalledMessage.hidden,false);
+ assert.match(c.api.installPage(),/id="pwaInstallInstructions" hidden/);
+ assert.match(c.api.installPage(),/버전 및 업데이트/);
+}
