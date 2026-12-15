@@ -30987,44 +30987,44 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "Which render delegate does usdview use to draw scenes in real time?",
-      "stemKo": "usdview가 장면을 실시간으로 그릴 때 사용하는 렌더 델리게이트는 무엇입니까?",
+      "stem": "Which renderer is commonly available in usdview for real-time rasterization?",
+      "stemKo": "usdview에서 일반적으로 실시간 래스터화에 사용할 수 있는 렌더러는 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Sdf (layer data)",
-          "textKo": "Sdf(레이어 데이터 라이브러리)",
+          "text": "Sdf",
+          "textKo": "Sdf",
           "correct": false,
           "explanationKo": "[오답 · 함정: 라이브러리 = 렌더러] Sdf는 레이어 데이터를 다루는 라이브러리입니다.",
           "explanationEn": "Sdf provides foundational layer and scene-description interfaces."
         },
         {
           "id": "B",
-          "text": "UsdImaging (scene)",
-          "textKo": "UsdImaging(씬 델리게이트)",
+          "text": "UsdImaging",
+          "textKo": "UsdImaging",
           "correct": false,
           "explanationKo": "[오답 · 함정: UsdImaging = 렌더러] UsdImaging은 USD 스테이지의 씬 델리게이트입니다.",
           "explanationEn": "UsdImaging adapts USD scene data to imaging systems."
         },
         {
           "id": "C",
-          "text": "UsdLux (lighting)",
-          "textKo": "UsdLux(조명 스키마)",
+          "text": "UsdLux",
+          "textKo": "UsdLux",
           "correct": false,
           "explanationKo": "[오답 · 함정: 조명 스키마 = 렌더러] UsdLux는 조명을 기술하는 스키마 도메인입니다.",
           "explanationEn": "UsdLux describes lights."
         },
         {
           "id": "D",
-          "text": "Storm (HdStorm)",
-          "textKo": "Storm(HdStorm) 렌더러",
+          "text": "Storm",
+          "textKo": "Storm",
           "correct": true,
           "explanationKo": "[정답] OpenUSD에는 실시간 렌더 델리게이트인 Storm(HdStorm)이 포함되어 있고 usdview가 이를 사용합니다.",
           "explanationEn": "Storm is the usual real-time rasterization renderer available in usdview; the actual renderer can depend on build and selection."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. usdview는 OpenUSD에 포함된 실시간 렌더 델리게이트 Storm을 사용합니다.\n\n왜 그런가요?\nOpenUSD에는 실시간 렌더 델리게이트인 Storm(HdStorm)이 포함되어 있고, usdview가 이를 사용합니다. 구현 예제인 HdEmbree, HdTiny도 들어 있습니다.\n\n기억 팁: usdview = Storm.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계 'OpenUSD에 들어 있는 렌더 델리게이트'",
+      "explanationKo": "정답: D. 일반적인 실시간 래스터화 렌더러는 Storm입니다.\n\n왜 그런가요?\nStorm은 usdview에서 사용할 수 있는 실시간 래스터화 렌더러입니다. 실제로 사용되는 렌더러는 빌드와 사용자 선택에 따라 달라질 수 있습니다. Sdf는 레이어 데이터, UsdImaging은 USD 장면 데이터 연결, UsdLux는 조명 스키마를 담당합니다.\n\n기억 팁: Storm은 렌더러이며 usdview와 동일한 구성 요소가 아닙니다.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」",
       "sourceIds": [
         "R18"
       ],
