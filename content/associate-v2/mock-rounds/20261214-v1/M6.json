@@ -3258,15 +3258,15 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "The shot has one sublayer, and /Cell/Gripper references an asset with a variant set. You compare flattening the whole stage with flattening only the layer stack. Does /Cell/Gripper still have a reference in each result?",
-      "stemKo": "샷에 서브레이어가 하나 있고, /Cell/Gripper는 배리언트 세트를 가진 에셋을 레퍼런스합니다. 스테이지 전체 평탄화와 레이어 스택만 평탄화한 결과를 비교합니다. 각 결과에서 /Cell/Gripper에 레퍼런스가 남아 있습니까?",
+      "stem": "The shot has one sublayer, and /Cell/Gripper has an external asset reference authored in that local layer stack. You compare flattening the whole stage with flattening only the local layer stack. Is that original authored external reference retained in each result?",
+      "stemKo": "샷에 서브레이어가 하나 있고 /Cell/Gripper의 외부 에셋 레퍼런스는 해당 로컬 레이어 스택에 작성되어 있습니다. 스테이지 전체 평탄화와 로컬 레이어 스택만 평탄화한 결과를 비교할 때 원래 작성된 외부 레퍼런스가 각각 유지됩니까?",
       "options": [
         {
           "id": "A",
           "text": "Whole stage: yes; layer stack only: no",
           "textKo": "스테이지 전체: 예 / 레이어 스택만: 아니오",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 거꾸로] 스테이지 전체 평탄화는 레퍼런스까지 풀어 굽습니다. 레이어 스택만 평탄화하면 아크가 남습니다.",
+          "explanationKo": "[오답] 원래 작성된 외부 레퍼런스는 전체 평탄화에서 해소되며 로컬 레이어 스택 평탄화에서는 유지됩니다. 새 내부 레퍼런스와 혼동하지 않습니다.",
           "explanationEn": "Whole-stage flattening normally resolves composition, while layer-stack flattening keeps non-sublayer composition arcs."
         },
         {

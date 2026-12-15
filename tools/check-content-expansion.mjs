@@ -89,7 +89,7 @@ for(const id of ['Q-D1-067','Q-D4-051','QM-09-046']){
 assert(!liveById.get('Q-D1-002').explanationKo.includes('오답 A는'));
 assert(!liveById.get('Q-D4-010').explanationKo.includes('선택지 A의 함정'));
 const bilingualArchive=read('content/associate-v2/questions.previous-bilingual-v4-20261215.json').questions;
-assert.equal(bilingualArchive.length,39);
+assert.equal(bilingualArchive.length,41);
 const revisionStart=html.indexOf('function questionRevision('),revisionEnd=html.indexOf('function cleanBankDraft(',revisionStart);
 vm.runInContext(html.slice(revisionStart,revisionEnd),ctx);
 for(const old of bilingualArchive){
@@ -98,7 +98,7 @@ for(const old of bilingualArchive){
  assert.deepEqual(current.options.map(o=>[o.id,o.correct]),old.options.map(o=>[o.id,o.correct]));
  assert.notEqual(ctx.questionRevision(current),ctx.questionRevision(old));
 }
-assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',39)"));
+assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',41)"));
 console.log('PASS: 850 canonical bilingual question and explanation fields, 3400 options, objective links, answer IDs, targeted language parity and archived prior revisions');
 
 /* v4.0 stage 2: guard targeted Korean technical qualifications. */
@@ -245,3 +245,8 @@ console.log('PASS: stage 14 targeted bilingual explanation conditions');
 /* Stage 16: preserve prior question identities and precise conditions. */
 for(const id of ["Q-D1-008","Q-D1-038","Q-D2-008","Q-D2-024","Q-D2-052","Q-D4-012","Q-D4-020","Q-D4-033"]){const q=liveById.get(id);assert(q,id+' missing stage 16 question');assert(bilingualArchive.some(v=>v.id===id),id+' missing exact previous revision');}
 for(const [id,key,fragment] of [["Q-D1-038","D","successfully"],["Q-D4-012","C","Hydra 1.x"],["Q-D4-033","D","identical instancing keys"]]){const q=liveById.get(id);assert.equal(q.answer,key);assert(q.stem.includes(fragment),id+' missing condition');}
+
+/* Stage 18: clarified conditions and prior revision protection. */
+assert(liveById.get('QM-04-031').stem.includes('participating sibling'));
+assert(liveById.get('QM-06-051').stem.includes('original authored external reference'));
+for(const id of ['QM-04-031','QM-06-051'])assert(bilingualArchive.some(q=>q.id===id));

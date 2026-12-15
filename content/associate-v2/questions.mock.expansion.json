@@ -12290,13 +12290,13 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "When ordering workstream sublayers in a shot, what should the order express?",
-      "stemKo": "샷에서 워크스트림 서브레이어의 순서를 정할 때 그 순서는 무엇을 나타내야 합니까?",
+      "stem": "When ordering participating sibling workstream sublayers under the same parent layer in a shot, what should the order express?",
+      "stemKo": "샷에서 같은 부모 레이어 아래 참여하는 형제 워크스트림 서브레이어의 순서를 정할 때 무엇을 나타내야 합니까?",
       "options": [
         {
           "id": "A",
-          "text": "Which team must win when two teams conflict",
-          "textKo": "두 팀이 충돌할 때 어느 팀이 이겨야 하는지",
+          "text": "The intended precedence of competing opinions within those sibling layers",
+          "textKo": "해당 형제 레이어 사이에서 충돌하는 오피니언의 의도된 우선순위",
           "correct": true,
           "explanationKo": "[정답] 같은 부모 아래 경쟁하는 서브레이어의 순서는 오피니언 강도 정책을 나타냅니다. 앞쪽 서브레이어가 더 강하지만 더 강한 상위 오피니언과 다른 합성 조건도 고려합니다.",
           "explanationEn": "Sublayer order represents the intended precedence of competing opinions among relevant sibling layers, not team chronology. Account for stronger contributions and agreed ownership."
@@ -20734,15 +20734,15 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "The shot has one sublayer, and /Cell/Gripper references an asset with a variant set. You compare flattening the whole stage with flattening only the layer stack. Does /Cell/Gripper still have a reference in each result?",
-      "stemKo": "샷에 서브레이어가 하나 있고, /Cell/Gripper는 배리언트 세트를 가진 에셋을 레퍼런스합니다. 스테이지 전체 평탄화와 레이어 스택만 평탄화한 결과를 비교합니다. 각 결과에서 /Cell/Gripper에 레퍼런스가 남아 있습니까?",
+      "stem": "The shot has one sublayer, and /Cell/Gripper has an external asset reference authored in that local layer stack. You compare flattening the whole stage with flattening only the local layer stack. Is that original authored external reference retained in each result?",
+      "stemKo": "샷에 서브레이어가 하나 있고 /Cell/Gripper의 외부 에셋 레퍼런스는 해당 로컬 레이어 스택에 작성되어 있습니다. 스테이지 전체 평탄화와 로컬 레이어 스택만 평탄화한 결과를 비교할 때 원래 작성된 외부 레퍼런스가 각각 유지됩니까?",
       "options": [
         {
           "id": "A",
           "text": "Whole stage: yes; layer stack only: no",
           "textKo": "스테이지 전체: 예 / 레이어 스택만: 아니오",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 거꾸로] 스테이지 전체 평탄화는 레퍼런스까지 풀어 굽습니다. 레이어 스택만 평탄화하면 아크가 남습니다.",
+          "explanationKo": "[오답] 원래 작성된 외부 레퍼런스는 전체 평탄화에서 해소되며 로컬 레이어 스택 평탄화에서는 유지됩니다. 새 내부 레퍼런스와 혼동하지 않습니다.",
           "explanationEn": "Whole-stage flattening normally resolves composition, while layer-stack flattening keeps non-sublayer composition arcs."
         },
         {
@@ -34929,7 +34929,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 레이어 스택만 평탄화하면 아크가 남아 배리언트를 계속 바꿀 수 있습니다.\n\n왜 그런가요?\n평탄화에는 두 종류가 있습니다. 스테이지 전체 평탄화는 모든 아크를 굽고, 레이어 스택 평탄화는 서브레이어만 합칩니다. 대안을 남겨야 하면 후자를 씁니다.\n\n기억 팁: 대안을 남기려면 레이어 스택만.\n\n다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 · 복습 키워드: USD 지원",
+      "explanationKo": "정답: C. 적절한 로컬 레이어 스택만 평탄화하여 서브레이어를 합치고 원래 작성된 다른 아크 및 배리언트 대안 구조를 유지합니다. 전체 스테이지 평탄화는 현재 선택 결과를 기록하여 원래 대안을 제거하며, 인스턴싱을 보존하는 새 내부 레퍼런스가 생성될 수 있습니다. 납품 전 실제로 후속 팀이 배리언트를 변경할 수 있는지 확인합니다.",
       "sourceIds": [
         "R16",
         "R17"

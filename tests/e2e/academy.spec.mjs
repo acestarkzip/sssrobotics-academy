@@ -1131,3 +1131,22 @@ test('Beginner v3.1: detailed explanation navigation preserves all source text a
     expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
   }
 });
+
+// Stage 18: synthetic archived M6 timed draft through actual app recovery.
+test('Archived M6 timed draft restores exact previous revision after reload', async ({page})=>{
+ await page.goto('/');
+ const saved=await page.evaluate(async()=>{
+  const data=await (await fetch('content/associate-v2/mock-rounds/20261214-v1/M6.json')).json();const current=Array.isArray(data)?data:data.questions;
+  const archive=(await (await fetch('content/associate-v2/questions.previous-bilingual-v4-20261215.json')).json()).questions;
+  const prior=archive.find(q=>q.id==='QM-06-051');const qs=current.map(q=>q.id===prior.id?prior:q);const pos=qs.findIndex(q=>q.id===prior.id);
+  const now=Date.now();const draft=serializeBank({id:'stage18-archive-m6',qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:'A'},flags:[0,pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form:'M6'});
+  const stored=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sss-academy-v1',JSON.stringify(stored));return draft;
+ });
+ expect(saved.ids).toHaveLength(55);
+ await page.reload();
+ await page.evaluate(()=>resumeBank());
+ await expect(page.locator('.quiz-position')).toBeVisible();
+ const actual=await page.evaluate(()=>({draft:serializeBank(bankRun),prior:bankRun.priorRevision}));
+ expect(actual.prior).toBe(true);
+ expect(actual.draft).toEqual(saved);
+});
