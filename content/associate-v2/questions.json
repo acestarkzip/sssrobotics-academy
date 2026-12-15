@@ -5047,16 +5047,16 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "By default, what does Usd.Stage.Open(path) do with payloads?",
-      "stemKo": "기본 설정에서 Usd.Stage.Open(path)는 페이로드(Payload)를 어떻게 처리합니까?",
+      "stem": "A team opens a USD stage using the default initial loading policy, without explicitly deferring payloads. What does that policy request?",
+      "stemKo": "팀이 페이로드 지연 로드를 명시하지 않고 기본 초기 로딩 정책으로 USD 스테이지를 엽니다. 이 정책은 무엇을 요청합니까?",
       "options": [
         {
           "id": "A",
-          "text": "Loads all payloads",
-          "textKo": "모든 페이로드를 로드한다",
+          "text": "Requests loading all payloads",
+          "textKo": "모든 페이로드의 로드를 요청한다",
           "correct": true,
-          "explanationKo": "[정답] 기본 로드 정책은 LoadAll입니다. 따로 지정하지 않으면 스테이지를 열 때 모든 페이로드를 불러옵니다.",
-          "explanationEn": "LoadAll is the default initial load policy and loads payload contents."
+          "explanationKo": "[정답] 기본 정책은 LoadAll입니다. 실제 콘텐츠가 나타나려면 에셋 경로가 해소되고 합성이 가능해야 합니다.",
+          "explanationEn": "LoadAll is the default initial policy; actual asset availability still depends on resolution and composition."
         },
         {
           "id": "B",
@@ -5084,7 +5084,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 기본은 모든 페이로드를 로드합니다.\n\n왜 그런가요?\n페이로드는 '끌 수 있는' 레퍼런스이지 '꺼져 있는' 레퍼런스가 아닙니다. 끄려면 Usd.Stage.LoadNone으로 열거나 필요 없는 경로를 Unload해야 합니다.\n\n기억 팁: 기본 = LoadAll, 끄려면 LoadNone.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 2번째 문단",
+      "explanationKo": "정답: A. 기본 초기 정책은 LoadAll입니다.\n\nLoadAll은 페이로드 콘텐츠의 로드를 요청합니다. 에셋 경로가 유효하고 합성이 가능해야 실제 콘텐츠가 나타납니다. LoadNone으로 열면 초기 로드를 지연할 수 있습니다.\n\n다시 볼 곳: 레슨 L-D2-04.",
       "sourceIds": [
         "R10"
       ],
@@ -5100,7 +5100,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Usd.Stage.Open(path) uses LoadAll by default, so payload contents are initially loaded. To defer them, specify Usd.Stage.LoadNone or use suitable selective load and unload operations. Remember: payloads are load-controllable, not unloaded by default."
+      "explanationEn": "The default initial load policy is LoadAll, which requests loading payload contents. This does not guarantee that missing or unresolvable assets appear. LoadNone explicitly defers payload contents. Payloads are load-controllable, not unloaded by default."
     },
     {
       "id": "Q-D2-026",
@@ -6256,8 +6256,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "A prim's 'module' variant set has 'lift' selected, with 'conveyor' as the alternative. After stage.Flatten(), what does the flattened layer contain?",
-      "stemKo": "어떤 프림(Prim)의 'module' 배리언트 세트(Variant Set)에서 'lift'가 선택되어 있고 대안은 'conveyor'입니다. stage.Flatten() 뒤 평탄화(Flatten)된 레이어(Layer)에는 무엇이 들어 있습니까?",
+      "stem": "A prim's 'module' variant set has 'lift' selected, with 'conveyor' as the alternative. The team flattens the composed stage into a snapshot. What does that layer retain from the variant set?",
+      "stemKo": "프림의 'module' 배리언트 세트에서 'lift'를 선택했고 대안은 'conveyor'입니다. 팀이 합성된 스테이지를 스냅샷으로 평탄화합니다. 그 레이어에는 배리언트 세트에서 무엇이 남습니까?",
       "options": [
         {
           "id": "A",
@@ -6771,8 +6771,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "A prim's override is authored correctly in a participating layer, but the prim does not appear in stage.Traverse() at all. Which cause should you check?",
-      "stemKo": "어떤 프림(Prim)의 오버라이드가 참여 중인 레이어(Layer)에 올바르게 작성되어 있는데, 그 프림이 stage.Traverse()에 전혀 나타나지 않습니다. 어떤 원인을 확인해야 합니까?",
+      "stem": "A prim's override is authored correctly in a participating layer, but the prim is missing from the stage's default traversal of active, loaded, defined, non-abstract prims. Which cause should you check?",
+      "stemKo": "프림의 오버라이드가 참여 레이어에 올바르게 작성되어 있지만, 활성·로드·정의 상태이며 추상 프림이 아닌 대상을 방문하는 기본 순회에서 프림이 나타나지 않습니다. 어떤 원인을 확인해야 합니까?",
       "options": [
         {
           "id": "A",
@@ -11108,8 +11108,8 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "What does Stage.Flatten() produce?",
-      "stemKo": "Stage.Flatten()은 무엇을 만듭니까?",
+      "stem": "A team wants a single USD layer representing the currently composed stage, rather than its original editable layer structure. What does flattening the stage produce?",
+      "stemKo": "팀이 기존의 편집 가능한 레이어 구조 대신 현재 합성된 스테이지를 나타내는 USD 레이어 하나를 원합니다. 스테이지를 평탄화하면 무엇이 만들어집니까?",
       "options": [
         {
           "id": "A",
@@ -11137,15 +11137,15 @@
         },
         {
           "id": "D",
-          "text": "One layer with the arcs resolved into plain opinions",
-          "textKo": "아크가 일반 오피니언으로 풀린 레이어 하나",
+          "text": "One layer capturing the composed result, with most original arcs resolved",
+          "textKo": "대부분의 원래 아크가 해소된 합성 결과 레이어 하나",
           "correct": true,
-          "explanationKo": "[정답] 합성 결과를 레이어 하나로 굽습니다. 레퍼런스·서브레이어 같은 아크는 사라지고 그 결과 값만 남습니다.",
+          "explanationKo": "[정답] 현재 합성 결과를 단일 레이어로 기록합니다. 원래 외부 레퍼런스와 서브레이어 구조는 보존되지 않지만, 네이티브 인스턴싱을 보존하기 위한 내부 레퍼런스는 생성될 수 있습니다.",
           "explanationEn": "A flattened layer captures the composed result rather than retaining the original external composition arcs."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 아크가 풀린 레이어 하나를 만듭니다.\n\n왜 그런가요?\nFlatten은 '지금 보이는 합성 결과를 사진처럼 굽기'입니다. 아크와 출처 정보가 사라지고, 배리언트는 선택된 것만 남습니다. 단순히 레이어 파일을 이어 붙이는 것과는 다릅니다.\n\n기억 팁: Flatten = 합성 결과를 한 장으로 굽기.\n\n다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 본문 3번째 문단",
+      "explanationKo": "정답: D. 현재 합성 결과를 단일 레이어에 기록합니다.\n\n왜 그런가요?\n스테이지 평탄화는 현재 합성된 장면의 스냅샷을 만드는 작업입니다. 대부분의 원래 컴포지션 아크는 해소되고 선택된 배리언트의 결과만 남습니다. 다만 네이티브 인스턴싱을 보존하는 내부 레퍼런스가 생성될 수 있으므로 모든 아크가 사라진다고 단정하면 안 됩니다.\n\n기억 팁: 현재 합성 결과의 스냅샷.\n\n다시 볼 곳: 레슨 L-D4-04.",
       "sourceIds": [
         "R29"
       ],
@@ -11173,8 +11173,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "How does UsdUtils.FlattenLayerStack differ from Usd.Stage.Flatten?",
-      "stemKo": "UsdUtils.FlattenLayerStack은 Usd.Stage.Flatten과 어떻게 다릅니까?",
+      "stem": "One team merges a layer stack into one layer, while another flattens the composed stage into a snapshot. What happens to editable variant sets in these two operations?",
+      "stemKo": "한 팀은 레이어 스택을 하나로 합치고 다른 팀은 합성된 스테이지를 스냅샷으로 평탄화합니다. 두 작업에서 편집 가능한 배리언트 세트는 어떻게 달라집니까?",
       "options": [
         {
           "id": "A",
@@ -11197,7 +11197,7 @@
           "text": "FlattenLayerStack keeps variant sets; Stage.Flatten bakes them",
           "textKo": "FlattenLayerStack은 배리언트 세트를 유지하고, Stage.Flatten은 구워 버린다",
           "correct": true,
-          "explanationKo": "[정답] FlattenLayerStack은 레이어 스택(서브레이어)만 하나로 합치고 배리언트 같은 다른 아크는 남깁니다. Stage.Flatten은 모든 아크를 풀어 선택된 결과만 남깁니다.",
+          "explanationKo": "[정답] 레이어 스택 평탄화는 서브레이어를 합치면서 배리언트 세트와 다른 합성 구조를 보존할 수 있습니다. 스테이지 평탄화는 선택된 배리언트 결과를 기록하며 인스턴싱을 위한 내부 레퍼런스가 남을 수 있습니다.",
           "explanationEn": "The layer-stack operation retains other composition structures, whereas stage flattening captures the composed result."
         },
         {
@@ -11210,7 +11210,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. FlattenLayerStack은 배리언트를 남기고, Stage.Flatten은 굽습니다.\n\n왜 그런가요?\nStage.Flatten은 '합성 결과 전체를 사진 한 장으로', FlattenLayerStack은 '레이어 여러 장을 한 장으로 겹치기만'입니다. 도구가 어느 방식으로 내보내는지에 따라 하위 단계에서 남는 구조가 달라지므로 수용 테스트에서 확인합니다.\n\n기억 팁: Stage.Flatten = 전부 굽기, FlattenLayerStack = 레이어만 합치기.\n\n다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 【보충: 두 가지 평탄화】 문단",
+      "explanationKo": "정답: C. 레이어 스택 평탄화는 배리언트 세트를 보존하고 스테이지 평탄화는 선택된 결과를 기록합니다.\n\n왜 그런가요?\n두 작업은 합치는 범위가 다릅니다. UsdUtils.FlattenLayerStack은 레이어 스택을 합치며 배리언트 등 다른 합성 구조를 보존할 수 있습니다. Usd.Stage.Flatten은 현재 합성 결과를 기록하고 선택되지 않은 배리언트 대안을 보존하지 않습니다. 인스턴싱 보존용 내부 레퍼런스는 남을 수 있습니다.\n\n기억 팁: 레이어 스택 병합과 합성 결과 스냅샷을 구분하세요.\n\n다시 볼 곳: 레슨 L-D4-04.",
       "sourceIds": [
         "R29",
         "R16"
