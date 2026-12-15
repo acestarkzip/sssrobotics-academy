@@ -934,3 +934,41 @@ test('Beginner v3: 30 distinct bilingual primers, prerequisites and compact resp
   await expect(page.locator('.beginner-primer')).toHaveAttribute('data-primer-id','L-D1-01');
   await expect(page.locator('#readerJump')).toBeVisible();
 });
+
+
+test('Beginner v3 stage 2: all figures and example reading cues in three languages',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  const result=await page.evaluate(async()=>{
+    await loadLibrary();let figures=0,examples=0;const ids=new Set();
+    for(const l of library)for(const mode of ['ko','en','both']){
+      const d=document.createElement('div');d.innerHTML=conceptFigureMarkup(l,mode);
+      const guide=d.querySelector('.beginner-diagram-guide');
+      if(!guide||!guide.querySelector('span[lang]'))return {error:l.id+'/diagram'};
+      if((mode==='ko'&&guide.querySelector('[lang="en"]'))||(mode==='en'&&guide.querySelector('[lang="ko"]'))||(mode==='both'&&(!guide.querySelector('[lang="en"]')||!guide.querySelector('[lang="ko"]'))))return {error:l.id+'/language'};
+      figures++;
+      for(const t of l.codeExamples){
+        d.innerHTML=beginnerCodeMarkup(t,mode);const c=d.querySelector('[data-code-guide]');
+        if(!c||c.dataset.codeGuide!==t.id||!t.code.includes(c.querySelector('code').textContent))return {error:t.id+'/token'};
+        if((mode==='ko'&&c.querySelector('[lang="en"]'))||(mode==='en'&&c.querySelector('[lang="ko"]'))||(mode==='both'&&(!c.querySelector('[lang="en"]')||!c.querySelector('[lang="ko"]'))))return {error:t.id+'/language'};
+        if(beginnerCodeMarkup({...t,code:'unrelated'},mode)!=='')return {error:t.id+'/stale'};
+        examples++;ids.add(t.id);
+      }
+    }
+    return {error:null,figures,examples,unique:ids.size,expected:library.reduce((n,l)=>n+l.codeExamples.length,0)};
+  });
+  expect(result).toEqual({error:null,figures:90,examples:159,unique:53,expected:53});
+  await page.locator('nav button[data-tab="road"]').click();
+  await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
+  await page.locator('#lessonList .lesson-action').first().click();
+  await expect(page.locator('.beginner-diagram-guide')).toBeVisible();
+  await page.locator('[data-concept-lesson] .presets button').filter({hasText:'English'}).click();
+  await expect(page.locator('.beginner-diagram-guide [lang="en"]')).toBeVisible();
+  await expect(page.locator('.beginner-diagram-guide [lang="ko"]')).toHaveCount(0);
+  await page.locator('#readerJump').selectOption('examples');
+  const sample=page.locator('[data-reader-section="examples"] details').first();
+  await sample.locator('summary').click();
+  await expect(sample.locator('.beginner-code-guide')).toBeVisible();
+  const original=await page.evaluate(()=>library[0].codeExamples[0].code);
+  expect(await sample.locator('pre code').textContent()).toBe(original);
+});
