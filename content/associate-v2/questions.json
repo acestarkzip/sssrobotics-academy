@@ -34,7 +34,7 @@
           "text": "The composed result of a root layer and the layers it brings in",
           "textKo": "루트 레이어와 그 레이어가 연결한 레이어들을 합친 결과",
           "correct": true,
-          "explanationKo": "[정답] 스테이지는 처음 연 파일(루트 레이어)과 그 파일이 연결한 레이어들의 오피니언을 합친 최종 장면입니다. 뷰어나 시뮬레이터에 보이는 것이 바로 스테이지입니다.",
+          "explanationKo": "[정답] 루트 레이어와 기여하는 레이어의 오피니언을 합성한 장면에 접근하는 객체입니다. 세션 레이어와 로드 상태도 결과에 영향을 줄 수 있습니다.",
           "explanationEn": "The stage exposes the composed result of the root and other contributing layers."
         },
         {
@@ -50,12 +50,12 @@
           "text": "The top-level prim, such as /World, that groups all other prims",
           "textKo": "/World처럼 다른 모든 프림을 묶는 최상위 프림",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 최상위 프림을 스테이지로 착각] /World 같은 최상위 프림도 스테이지 안에 있는 물체 하나일 뿐입니다. 스테이지는 프림이 아니라 모든 프림을 담고 있는 합성 결과입니다.",
+          "explanationKo": "[오답] /World는 스테이지 안의 주소를 가진 프림입니다. 프림은 물체뿐 아니라 그룹, 재질 등의 노드도 표현할 수 있으며 스테이지 자체와는 다릅니다.",
           "explanationEn": "/World is an example of a prim path within a stage, not the entire stage."
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 스테이지는 레이어들을 합쳐 만든 최종 장면입니다.\n\n왜 그런가요?\n레이어는 내용을 적어 둔 '재료'이고, 컴포지션(합성) 규칙으로 레이어들을 합친 '완성된 장면'이 스테이지입니다. 투명 필름(레이어)을 겹쳐 위에서 본 그림이 스테이지라고 생각하면 됩니다.\n\n기억 팁: 파일(레이어)은 재료, 스테이지는 결과.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 1–2단계",
+      "explanationKo": "정답: B. 스테이지는 루트 레이어에서 시작하여 합성 규칙과 로드 상태에 따라 여러 오피니언을 해소한 장면에 접근하게 하는 객체입니다.\n\n왜 그런가요?\n레이어는 작성 정보의 저장 단위이고, 스테이지는 합성된 장면을 읽는 인터페이스입니다. 세션 레이어가 있는 경우에도 합성에 기여하며, 아직 로드되지 않은 페이로드의 상세 내용은 포함되지 않을 수 있습니다.\n\n기억 팁: 레이어는 작성 재료, 스테이지는 합성 결과에 접근하는 객체입니다.",
       "sourceIds": [
         "R01",
         "R21",
@@ -108,7 +108,7 @@
           "text": "A typed value, such as a size or mass, stored on a prim",
           "textKo": "크기나 질량처럼 프림에 저장된, 타입이 있는 값",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 어트리뷰트와 혼동] 타입이 있는 값은 어트리뷰트(Attribute)입니다. 레이어 안에 어트리뷰트 값이 적혀 있을 수는 있지만, 레이어 자체가 값은 아닙니다.",
+          "explanationKo": "[오답] 질량 같은 타입 있는 값은 어트리뷰트에 저장되는 값입니다. 어트리뷰트 자체는 값을 담는 프로퍼티이며 레이어는 그 작성 정보를 저장하는 단위입니다.",
           "explanationEn": "A typed value is an attribute value; it may be authored in a layer."
         },
         {
@@ -121,7 +121,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 레이어는 오피니언을 적어 둔 문서입니다.\n\n왜 그런가요?\n레이어 = 재료(문서), 스테이지 = 레이어를 합친 결과. 이 구분이 OpenUSD 전체의 출발점입니다. 최종 합성 장면은 스테이지, 이름이 있는 선택 항목은 배리언트, 타입이 있는 값은 어트리뷰트의 값입니다.\n\n기억 팁: 네 단어를 짝지어 기억하세요. 레이어-문서, 스테이지-결과, 프림-물체, 프로퍼티-데이터.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 1단계",
+      "explanationKo": "정답: D. 레이어는 오피니언을 저장하는 문서입니다.\n\n왜 그런가요?\n레이어는 보통 USD 파일로 저장되지만 메모리의 익명 레이어일 수도 있습니다. 스테이지는 합성 결과에 접근하고, 프림은 장면 노드이며, 프로퍼티는 값을 담거나 다른 대상을 가리킵니다.\n\n기억 팁: 레이어=작성 문서, 스테이지=합성 장면, 프림=주소 있는 노드, 프로퍼티=값 또는 연결.",
       "sourceIds": [
         "R01",
         "R21",
@@ -174,7 +174,7 @@
           "text": "References and payloads",
           "textKo": "레퍼런스(Reference)와 페이로드(Payload)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 아크와 혼동] 레퍼런스와 페이로드는 다른 파일의 내용을 가져오는 컴포지션 아크, 즉 '연결 방법'입니다. 데이터를 담는 프로퍼티가 아닙니다.",
+          "explanationKo": "[오답] 레퍼런스와 페이로드는 원본 프림의 내용을 다른 위치에 합성하는 아크입니다. 외부 에셋뿐 아니라 내부 프림을 대상으로 할 수도 있으며 프로퍼티의 종류는 아닙니다.",
           "explanationEn": "References and payloads are composition mechanisms, not property types."
         },
         {
@@ -182,7 +182,7 @@
           "text": "Metadata fields and time samples",
           "textKo": "메타데이터(Metadata) 필드와 타임 샘플(Time Sample)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 부가 정보와 혼동] 메타데이터는 프로퍼티와 따로 붙는 부가 정보이고, 타임 샘플은 어트리뷰트가 시간에 따라 가지는 값입니다. 둘 다 프로퍼티의 종류가 아닙니다.",
+          "explanationKo": "[오답] 메타데이터는 프림·프로퍼티·레이어 등에 붙는 부가 정보입니다. 타임 샘플은 어트리뷰트에 작성되는 숫자 시간별 값입니다. 두 항목 모두 프로퍼티 종류는 아닙니다.",
           "explanationEn": "Metadata fields and time samples are not separate property kinds; time samples can hold attribute values."
         }
       ],
@@ -454,7 +454,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 파일과 프림은 일대일로 대응하지 않습니다.\n\n왜 그런가요?\n로봇 하나의 모양, 위치, 색이 서로 다른 파일에서 올 수 있고, 반대로 배치 파일 하나에 물체 수백 개가 들어 있을 수 있습니다. 물체를 세려면 파일이 아니라 스테이지의 프림을 봐야 합니다.\n\n기억 팁: 물체를 세려면 파일 목록이 아니라 스테이지의 프림 목록을 본다.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 6단계",
+      "explanationKo": "정답: A. 파일과 프림은 일대일로 대응하지 않습니다.\n\n왜 그런가요?\n여러 레이어가 같은 합성 경로에 오피니언을 제공할 수도 있고 한 레이어가 여러 프림을 정의할 수도 있습니다. 프림에는 그룹, 재질, 조명 등도 있으므로 실제 물리적 물체 수를 구하려면 목적에 맞는 프림 유형과 포함 범위를 정해 조사해야 합니다.\n\n기억 팁: 파일 수 ≠ 프림 수 ≠ 물리적 물체 수.",
       "sourceIds": [
         "R01",
         "R21",
@@ -499,7 +499,7 @@
           "text": "Flatten the stage and look at the flattened layer for the source",
           "textKo": "스테이지를 평탄화(Flatten)한 뒤, 평탄화된 레이어에서 출처를 찾는다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 평탄화하면 출처가 보인다] 평탄화하면 모든 오피니언이 최종 값 하나로 합쳐져 레이어 하나에 남습니다. 값이 어디서 왔는지에 대한 정보는 오히려 사라집니다.",
+          "explanationKo": "[오답] Stage.Flatten은 합성된 장면 설명을 새 레이어에 기록하지만 원래 프로퍼티별 레이어 기여 관계를 그대로 보존하지 않습니다. 숫자 시간별 값이나 다른 종류의 데이터도 있을 수 있으므로 모든 정보를 단일 스칼라 값으로 합친다고 이해하면 안 됩니다.",
           "explanationEn": "Flattening preserves composed results but discards much of the original authoring provenance."
         },
         {
