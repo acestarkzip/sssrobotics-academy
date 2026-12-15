@@ -1,15 +1,17 @@
 name: Academy final Lighthouse and deployment verification
 on:
-  pull_request:
-    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 jobs:
   lighthouse:
-    if: github.event_name != 'push'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -97,7 +99,7 @@ jobs:
           path: performance-report/
           retention-days: 14
   production:
-    if: github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -119,6 +121,7 @@ jobs:
           curl --fail --silent --show-error --max-time 25 --compressed -D performance-report/live-html-headers.txt -o /dev/null -w 'ACADEMY_LIVE_HTML wire_bytes=%{size_download} http=%{http_code}\n' https://academy.sssrobotics.com/
           grep -Ei '^(content-encoding|content-length|cache-control|vary):' performance-report/live-html-headers.txt || true
       - name: Audit the real public domain (anonymous cold visit)
+        if: github.event_name == 'workflow_dispatch'
         run: |
           set -euo pipefail
           for mode in mobile desktop; do

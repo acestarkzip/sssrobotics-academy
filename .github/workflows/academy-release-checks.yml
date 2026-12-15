@@ -5,6 +5,10 @@ on:
   pull_request:
     branches: [release/beta-integration, release/beta-preview, fix/associate-usability, feature/associate-learning-engine, feature/associate-account-sync-preview, main]
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 jobs:
