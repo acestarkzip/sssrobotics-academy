@@ -10,8 +10,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "You open cell.usda, which sublayers layout.usda and lighting.usda. What does stage.GetRootLayer() return?",
-      "stemKo": "cell.usda를 열었고, 이 파일은 layout.usda와 lighting.usda를 서브레이어로 가집니다. stage.GetRootLayer()는 무엇을 돌려줍니까?",
+      "stem": "You open cell.usda, which sublayers layout.usda and lighting.usda. Which layer is the stage's root layer?",
+      "stemKo": "cell.usda를 열었고 이 파일은 layout.usda와 lighting.usda를 서브레이어로 가집니다. 이 스테이지의 루트 레이어는 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -465,8 +465,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "What does UsdGeom.Sphere.Define(stage, \"/Ball\") do?",
-      "stemKo": "UsdGeom.Sphere.Define(stage, \"/Ball\")은 무엇을 합니까?",
+      "stem": "An artist defines a prim at /Ball using the typed Sphere schema. What does that operation establish?",
+      "stemKo": "작업자가 Sphere 타입 스키마를 사용해 /Ball에 프림을 정의합니다. 이 작업은 무엇을 설정합니까?",
       "options": [
         {
           "id": "A",
@@ -1317,8 +1317,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A stage was opened with everything loaded. You call stage.Unload(\"/Cell/Line2\"), where /Cell/Line2 has a payload. What is true afterwards?",
-      "stemKo": "모든 것을 로드한 상태로 스테이지를 열었습니다. 페이로드를 가진 /Cell/Line2에 stage.Unload(\"/Cell/Line2\")를 호출했습니다. 그 뒤에 맞는 설명은 무엇입니까?",
+      "stem": "A stage is fully loaded. A locally authored prim /Cell/Line2 contains a payload; its child prims come only from that payload. The team unloads that payload. What is true afterwards?",
+      "stemKo": "스테이지가 모두 로드되어 있습니다. 로컬에 작성된 프림 /Cell/Line2는 페이로드를 가지며 하위 프림은 해당 페이로드에서만 제공됩니다. 팀이 이 페이로드를 언로드합니다. 이후 어떤 설명이 맞습니까?",
       "options": [
         {
           "id": "A",
@@ -4372,8 +4372,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "A strong sublayer authors time samples {0: 1.0, 10: 3.0} for /G.w. A weaker sublayer authors only a default value of 9.0. What do w.Get(5) and w.Get(Usd.TimeCode.Default()) return?",
-      "stemKo": "강한 서브레이어는 /G.w에 타임 샘플 {0: 1.0, 10: 3.0}을, 약한 서브레이어는 기본값 9.0만 작성합니다. w.Get(5)와 w.Get(Usd.TimeCode.Default())는 각각 무엇을 돌려줍니까?",
+      "stem": "A stronger sublayer authors floating-point time samples {0: 1.0, 10: 3.0} for /G.w. A weaker sublayer authors only a default value of 9.0. The stage uses linear interpolation, with no other value sources or time offsets. What values resolve at numeric time 5 and at default time, respectively?",
+      "stemKo": "강한 서브레이어는 /G.w에 부동소수점 타임 샘플 {0: 1.0, 10: 3.0}을 작성하고 약한 서브레이어는 기본값 9.0만 작성합니다. 스테이지는 선형 보간을 사용하며 다른 값 소스나 시간 오프셋은 없습니다. 숫자 시간 5와 기본 시간에서 각각 어떤 값이 해소됩니까?",
       "options": [
         {
           "id": "A",
@@ -4409,7 +4409,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 시간 5는 강한 샘플 보간값 2.0, Default는 약한 레이어의 기본값 9.0입니다.\n\n왜 그런가요?\n기본값과 타임 샘플은 별개의 값입니다. Default 시간 질의는 기본값 오피니언만 보고, 숫자 시간 질의는 가장 강한 타임 샘플을 씁니다. 그래서 두 질의의 답이 다른 레이어에서 나올 수 있습니다.\n\n기억 팁: Default 질의 = 기본값만 본다.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 3번째와 6번째 문단",
+      "explanationKo": "정답: B. 숫자 시간 5는 2.0, 기본 시간은 9.0입니다.\n\n문제에서 부동소수점과 선형 보간을 명시했으므로 강한 레이어의 1.0과 3.0 사이 중간값은 2.0입니다. 기본 시간 질의는 숫자 타임 샘플을 무시하여 약한 레이어의 작성 기본값 9.0을 찾습니다. 더 강한 기본값이 존재하는 다른 상황에서는 약한 타임 샘플이 가려질 수 있습니다.\n\n다시 볼 곳: 레슨 L-D1-06.",
       "sourceIds": [
         "R06",
         "R13"
@@ -4427,7 +4427,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "At numeric time 5, the stronger samples interpolate from 1.0 to 3.0, producing 2.0. A Default time query ignores numeric samples and finds the weaker authored default of 9.0. The two queries can resolve from different contributing layers. Remember: default time is distinct from numeric time."
+      "explanationEn": "Under the stated linear interpolation and floating-point assumptions, time 5 resolves to 2.0. Default time ignores numeric samples and resolves the weaker authored default of 9.0. A stronger authored default can mask weaker time samples in a different scenario."
     },
     {
       "id": "QM-02-014",
@@ -5283,8 +5283,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A 'lod' variant set selects 'high', and the 'high' variant contains a payload with the heavy mesh. The stage is opened with Usd.Stage.LoadNone. Is the heavy mesh loaded?",
-      "stemKo": "'lod' 배리언트 세트가 'high'를 선택하고 있고, 'high' 배리언트 안에는 무거운 메시를 담은 페이로드가 있습니다. 스테이지를 Usd.Stage.LoadNone으로 열었습니다. 무거운 메시가 로드됩니까?",
+      "stem": "A 'lod' variant set selects 'high', and that variant contains a payload supplying the heavy mesh. The stage is opened with the initial policy that defers all payload contents (LoadNone). No later load operation occurs. Is the heavy mesh loaded?",
+      "stemKo": "'lod' 배리언트 세트에서 'high'를 선택했고 해당 배리언트의 페이로드만 무거운 메시를 제공합니다. 모든 페이로드 콘텐츠를 지연하는 초기 정책(LoadNone)으로 스테이지를 열고 이후 로드하지 않았습니다. 무거운 메시가 로드됩니까?",
       "options": [
         {
           "id": "A",
@@ -5349,8 +5349,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "attr.GetPropertyStack() for your attribute shows two specs: the first comes from the session layer, the second from your shot layer. The stage shows the session value. Why?",
-      "stemKo": "어트리뷰트의 attr.GetPropertyStack() 결과에 스펙 두 개가 나옵니다. 첫 번째는 세션 레이어, 두 번째는 내 샷 레이어에서 왔습니다. 스테이지에는 세션 값이 보입니다. 이유는 무엇입니까?",
+      "stem": "A diagnostic property stack lists a session-layer spec before a shot-layer spec. Both author competing default values for the same attribute, and the stage resolves the session value. Why?",
+      "stemKo": "진단용 프로퍼티 스택에서 세션 레이어 스펙이 샷 레이어 스펙보다 앞에 나옵니다. 두 스펙은 같은 어트리뷰트에 서로 다른 기본값을 작성하며 스테이지에서 세션 값이 해소됩니다. 이유는 무엇입니까?",
       "options": [
         {
           "id": "A",
