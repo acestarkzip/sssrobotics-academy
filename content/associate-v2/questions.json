@@ -8013,7 +8013,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 정확한 에셋 버전과 의존성 기록이 필요합니다.\n\n왜 그런가요?\n재현은 '그때 그 재료'를 다시 모으는 일입니다. 레이어 구조만 저장해도, 그 안의 파일이 어떤 버전이었는지 모르면 다른 장면이 열립니다.\n\n기억 팁: 재현 = 구조 + 정확한 버전 목록.\n\n다시 볼 곳: 레슨 「버전 관리와 재현성」 본문 2~4번째 문단",
+      "explanationKo": "정답: A. 당시 사용한 정확한 에셋 리비전과 의존성 기록이 필요합니다.\n\n기록만으로 재현이 보장되지는 않습니다. 실제 불변 입력을 보존하고 리졸버 설정, 도구 버전, 필요한 장면 선택 상태를 함께 기록하여 다시 열어 검증하세요.",
       "sourceIds": [
         "R14",
         "R15"
@@ -8064,7 +8064,7 @@
           "text": "It locks the asset so that nobody else can publish an update",
           "textKo": "에셋을 잠가 아무도 업데이트를 퍼블리시할 수 없게 한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: latest = 고정] 반대입니다. latest는 업데이트를 계속 따라가므로 내용이 바뀝니다.",
+          "explanationKo": "[오답] latest라는 경로는 퍼블리시를 잠그지 않습니다. 실제 배포 정책에 따라 다른 버전을 가리킬 수 있습니다.",
           "explanationEn": "A floating path does not lock publishers out of updating the asset."
         },
         {
@@ -8072,7 +8072,7 @@
           "text": "It cannot be referenced, since USD rejects folder names like latest",
           "textKo": "USD가 latest 같은 폴더 이름을 거부하므로 레퍼런스할 수 없다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 특수 이름 제한] 경로의 폴더 이름에는 그런 제한이 없습니다. 정상적으로 레퍼런스됩니다.",
+          "explanationKo": "[오답] latest라는 폴더 이름 자체는 금지되지 않습니다. 실제 에셋이 정상 해석될 때 참조할 수 있습니다.",
           "explanationEn": "The folder name latest is not inherently invalid for a reference."
         }
       ],
@@ -8119,7 +8119,7 @@
           "text": "Rename the file to robot_approved.usd so everyone knows it passed",
           "textKo": "모두가 알 수 있게 파일 이름을 robot_approved.usd로 바꾼다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이름표 = 승인 기록] 파일 이름은 승인자, 시점, 버전을 담지 못합니다. 이름을 바꾸면 경로도 깨집니다.",
+          "explanationKo": "[오답] 파일 이름만으로 승인자·시점·정확한 버전을 기록할 수 없습니다. 이름 변경은 리졸버 매핑이나 경로 이전이 없다면 기존 참조에도 영향을 줄 수 있습니다.",
           "explanationEn": "Renaming a file does not record reviewer, time and immutable revision."
         },
         {
