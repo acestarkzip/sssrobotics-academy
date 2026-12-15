@@ -8683,11 +8683,11 @@
       "options": [
         {
           "id": "A",
-          "text": "Each consumer must install the schema and implement support for it",
-          "textKo": "각 소비자가 스키마를 설치하고 지원 기능을 구현해야 한다",
+          "text": "Consumers need the schema definition available and support for its intended meaning",
+          "textKo": "소비자가 스키마 정의에 접근할 수 있어야 하고 의도된 의미를 지원해야 한다",
           "correct": true,
-          "explanationKo": "[정답] 스키마는 '읽는 법'을 정의할 뿐입니다. 협력사 도구마다 스키마 플러그인을 설치하고 그 값을 해석하는 기능을 만들어야 합니다.",
-          "explanationEn": "Each consumer needs the relevant schema registration or plugin and support for its intended semantics."
+          "explanationKo": "[정답] 스키마를 공개하는 것만으로 모든 도구가 의미를 이해하지는 않습니다. 수신 환경에 정의가 내장되거나 배포·등록되어 있어야 하며, 필요한 해석과 동작을 도구가 지원해야 합니다. 별도의 수동 설치나 새로운 코드 작성이 모든 경우에 필요한 것은 아닙니다.",
+          "explanationEn": "Publishing a schema does not guarantee consumer support. The definition must be available and registered where required, and the intended semantics must be supported. A consumer may already bundle the schema and behavior; separate manual installation or new implementation is not universally required."
         },
         {
           "id": "B",
@@ -8715,7 +8715,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 각 소비자가 스키마를 설치하고 지원해야 합니다.\n\n왜 그런가요?\n스키마는 사전과 같습니다. 사전을 만들어 공개해도 상대가 그 사전을 갖고 읽는 법을 익혀야 뜻이 통합니다. 그리고 사전을 만든 쪽에는 배포, 버전 관리, 문서화 책임이 생깁니다.\n\n기억 팁: 스키마 공개 ≠ 모두가 이해.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 본문 5번째 문단",
+      "explanationKo": "스키마를 공개하는 것만으로 모든 도구가 의미를 이해하지는 않습니다. 수신 환경에 정의가 내장되거나 배포·등록되어 있어야 하며, 필요한 해석과 동작을 도구가 지원해야 합니다. 별도의 수동 설치나 새로운 코드 작성이 모든 경우에 필요한 것은 아닙니다.\n\n복습: 연결된 레슨.",
       "sourceIds": [
         "R05",
         "R20"
@@ -8731,7 +8731,7 @@
         ],
         "reviewedOn": "2026-12-10"
       },
-      "explanationEn": "Publishing SssPayloadAPI establishes a shared data definition, not universal tool behavior. Partner tools must have the schema available and implement the interpretation needed for payload ratings. The publisher must also manage documentation, distribution and versions. Remember: a published schema is not automatic interoperability."
+      "explanationEn": "Publishing a schema does not guarantee consumer support. The definition must be available and registered where required, and the intended semantics must be supported. A consumer may already bundle the schema and behavior; separate manual installation or new implementation is not universally required."
     },
     {
       "id": "Q-D3-031",
