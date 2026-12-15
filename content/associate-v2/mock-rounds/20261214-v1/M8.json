@@ -667,10 +667,10 @@
       "options": [
         {
           "id": "A",
-          "text": "No; encoding adds no meaning, the tool must share the schema",
-          "textKo": "아니다. 인코딩은 의미를 더하지 않으며, 툴이 스키마를 공유해야 한다",
+          "text": "No; encoding adds no application-specific interpretation of the data",
+          "textKo": "아니다. 인코딩 변경은 데이터에 대한 앱의 의미 해석 기능을 추가하지 않는다",
           "correct": true,
-          "explanationKo": "[정답] 스키마는 데이터에 의미를 주는 설계도입니다. 인코딩을 바꾼다고 없던 의미가 생기지 않으므로 툴이 같은 스키마를 이해해야 합니다.",
+          "explanationKo": "[정답] 커스텀 속성을 일반 USD API로 읽는 것과 앱이 도달 거리라는 업무 의미를 해석하는 것은 다릅니다. 인코딩 변경만으로 해석 지원이 생기지 않습니다.",
           "explanationEn": "Text and binary USD preserve equivalent typed data; the consumer must interpret the custom property's intended meaning."
         },
         {
@@ -686,7 +686,7 @@
           "text": "Yes; every tool understands .usdc data, but not always .usda",
           "textKo": "그렇다. 모든 툴이 .usdc는 이해하지만 .usda는 그렇지 않을 수 있다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 포맷이 이해를 정한다] 툴이 데이터를 이해하는지는 포맷이 아니라 스키마 지원에 달려 있습니다.",
+          "explanationKo": "[오답] 파일 형식 지원과 업무 의미 해석 지원은 별개의 문제입니다.",
           "explanationEn": "Binary encoding does not guarantee application-specific semantic support."
         },
         {
@@ -694,12 +694,12 @@
           "text": "No; the file should be packaged as .usdz so the tool can read it",
           "textKo": "아니다. 툴이 읽을 수 있도록 .usdz로 묶어야 한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 패키지면 이해한다] USDZ도 안의 데이터 의미를 바꾸지 않습니다. 스키마 이해가 필요합니다.",
+          "explanationKo": "[오답] USDZ 패키징도 자동으로 업무 의미나 앱의 해석 기능을 추가하지 않습니다.",
           "explanationEn": "Packaging does not add missing schema or interpretation logic."
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 인코딩을 바꿔도 의미는 생기지 않으며, 모든 소비자가 같은 스키마를 이해해야 합니다.\n\n왜 그런가요?\n스키마는 USD 데이터에 의미를 부여하는 설계도입니다. 모든 소비자(툴)가 같은 스키마를 이해해야 데이터가 같은 뜻으로 해석됩니다. 파일을 usda에서 usdc로 바꾸는 것처럼 인코딩을 바꾼다고 해서 없던 의미가 생기지는 않습니다.\n\n기억 팁: 포맷 변경 ≠ 의미 추가.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 · 복습 키워드: 스키마는 합의된 의미를 주는 설계도",
+      "explanationKo": "정답: A. 인코딩 변경은 앱의 의미 해석 기능을 추가하지 않습니다.\n\n왜 그런가요?\n커스텀 속성은 별도 등록 스키마 없이도 일반 USD API로 읽을 수 있습니다. 그러나 로봇의 도달 거리라는 의미와 단위를 이해하려면 문서화된 계약이나 공유 스키마 등 해당 앱의 지원이 필요합니다. USDA를 USDC로 바꾸는 것만으로 이를 해결할 수 없습니다.\n\n기억 팁: 읽을 수 있음 ≠ 업무 의미를 이해함.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」",
       "sourceIds": [
         "R05",
         "R32"
