@@ -1865,7 +1865,7 @@
           "text": "prepend references = @/Library/Bolt@",
           "textKo": "prepend references = @/Library/Bolt@",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 프림 경로를 파일처럼] @...@ 사이는 파일 경로 자리입니다. 프림 경로를 넣으면 그런 파일을 찾으려다 실패합니다.",
+          "explanationKo": "[오답] @...@는 에셋 식별자 자리입니다. 프림 경로를 그 자리에 쓰면 내부 프림 참조가 아니라 외부 에셋 해석을 요청합니다.",
           "explanationEn": "The @...@ syntax identifies an asset path, not the internal scene prim path."
         },
         {
@@ -1886,7 +1886,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 같은 파일 프림은 references = </경로>로 가져옵니다.\n\n왜 그런가요?\nUSDA에서는 프림의 메타데이터 괄호 안에 prepend references = @./robot.usda@처럼 적습니다. 같은 파일 안의 프림을 가져올 때는 파일 경로 없이 </Library/Bolt>만 씁니다. 레퍼런스는 rel이나 subLayers로 적지 않습니다.\n\n기억 팁: @파일@ 은 다른 파일, </경로> 만 있으면 같은 파일.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 · 복습 키워드: USDA에서 레퍼런스를 적는 법",
+      "explanationKo": "정답: A. 내부 레퍼런스는 외부 에셋 식별자를 생략하고 프림 경로를 지정합니다.\n\n같은 파일의 /Library/Bolt를 참조하는 예에서는 대상 프림의 메타데이터에 prepend references = </Library/Bolt>를 작성합니다. 일반적으로 내부 참조는 작성 레이어가 속한 레이어 스택의 루트를 대상으로 하므로 같은 물리 파일에만 한정되지 않습니다. 유효한 대상이 필요하며 순환 참조는 허용되지 않습니다.\n\n복습: 컴포지션 메커니즘 개요.",
       "sourceIds": [
         "R09",
         "R10",
@@ -1930,7 +1930,7 @@
           "text": "Relocates",
           "textKo": "리로케이트(Relocates)",
           "correct": true,
-          "explanationKo": "[정답] 리로케이트는 컴포지션된 프림의 경로를 다른 위치로 옮겨 보이게 합니다. 최신 USD에서 강도 순서에 E로 추가되었습니다.",
+          "explanationKo": "[정답] 합성 아크로 도입된 적격 프림 경로를 로컬 네임스페이스에서 재매핑합니다. 임의의 로컬 프림 이동과는 다릅니다.",
           "explanationEn": "Relocates changes where composed prim content appears in the namespace."
         },
         {
@@ -1951,7 +1951,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 경로를 옮겨 보이게 하는 아크는 리로케이트입니다.\n\n왜 그런가요?\n인헤릿과 스페셜라이즈는 클래스 역할의 프림에 작성한 오피니언을 전파하고, 리로케이트(Relocates)는 컴포지션된 프림의 경로를 다른 위치로 옮겨 보이게 합니다.\n\n기억 팁: Relocate = 이사.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 · 복습 키워드: 인헤릿·스페셜라이즈·리로케이트",
+      "explanationKo": "정답: B. 리로케이트는 합성 아크를 통해 원격 레이어 스택에서 도입된 적격 프림의 경로를 로컬 네임스페이스의 다른 위치로 매핑합니다.\n\n원본 파일을 직접 수정하지 않고 참조된 하위 프림의 이름이나 부모를 바꾸는 데 활용할 수 있습니다. 임의의 로컬 프림 이동이나 파일 이동과는 다르며 충돌하는 경로 등은 허용되지 않습니다. LIVERPS에서 E는 V와 R 사이입니다.\n\n복습: 컴포지션 메커니즘 개요.",
       "sourceIds": [
         "R09",
         "R10",
@@ -1968,7 +1968,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Relocates remaps a composed prim from one namespace path to another. It is useful when a composed asset hierarchy needs a namespace change without editing its original source. In the LIVERPS mnemonic, relocates is represented by E. Remember: relocate changes a scene address."
+      "explanationEn": "Relocates maps eligible prim paths introduced from a remote layer stack into new local namespace locations, subject to namespace restrictions. It is not an arbitrary local prim rename or file move. E lies between V and R in LIVERPS."
     },
     {
       "id": "Q-D2-056",
