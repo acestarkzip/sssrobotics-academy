@@ -51,7 +51,7 @@
           "text": "A child prim of the lamp",
           "textKo": "램프의 자식 프림",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 값 = 프림] 프림은 장면 속 물체입니다. 색 같은 값은 프림이 아니라 프로퍼티에 담긴 오피니언입니다.",
+          "explanationKo": "[오답] 자식 프림은 장면 계층의 노드입니다. 색은 이 사례에서 프로퍼티에 작성된 값이며 자식 프림 자체가 아닙니다.",
           "explanationEn": "A child prim is a scene object in a hierarchy, whereas color is a property value."
         }
       ],
@@ -92,7 +92,7 @@
           "text": "The payload file of the fence asset",
           "textKo": "펜스 에셋의 페이로드 파일",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 에셋 파일 수정] 페이로드 파일을 고치면 그 에셋을 쓰는 모든 샷이 영향을 받습니다. 이번 세션만의 변경이 아닙니다.",
+          "explanationKo": "[오답] 페이로드 원본을 편집하면 이를 사용하는 다른 장면에 영향을 줄 수 있습니다. 현재 세션만을 위한 변경과 다릅니다.",
           "explanationEn": "Editing the payload source can affect other consumers of the asset and is not a session-only change."
         },
         {
@@ -116,12 +116,12 @@
           "text": "The stage's session layer",
           "textKo": "스테이지의 세션 레이어",
           "correct": true,
-          "explanationKo": "[정답] 세션 레이어는 스테이지를 열 때 함께 생기는 임시 레이어이고 기본적으로 파일과 함께 저장되지 않습니다. 이번에만 적용할 변경에 알맞습니다.",
+          "explanationKo": "[정답] 익명 세션 레이어에 편집 대상을 설정하고 임시 가시성 오피니언을 작성할 수 있습니다. 세션 레이어는 선택적이며 일반 Stage.Save()의 저장 대상에서 제외됩니다.",
           "explanationEn": "An anonymous session layer can contain temporary visibility changes without editing the source files."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 이번 세션에만 적용할 변경은 세션 레이어에 둡니다.\n\n왜 그런가요?\n세션 레이어(Session Layer)는 스테이지를 열면 함께 생기는 임시 레이어입니다. 루트 레이어보다 강해서 여기에 적은 값이 우선하고, 기본적으로 파일과 함께 저장되지 않습니다.\n\n기억 팁: 잠깐 숨기기·잠깐 바꾸기 = 세션 레이어.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 5단계 '알아 둘 레이어 두 가지: 루트 레이어와 세션 레이어'",
+      "explanationKo": "정답: D. 현재 스테이지의 익명 세션 레이어를 사용합니다.\n\n세션 레이어는 선택적으로 존재하며 루트 레이어 스택보다 강한 오피니언을 제공할 수 있습니다. 세션 레이어를 편집 대상으로 선택해 가시성 값을 작성하면 원본 디스크 파일을 수정하지 않고 이번 리뷰에만 적용할 수 있습니다. 일반 Stage.Save()에는 세션 레이어가 포함되지 않습니다. 명시적인 별도 내보내기와는 구분하세요.\n\n복습: 스테이지·레이어·프림·프로퍼티.",
       "sourceIds": [
         "R01",
         "R21",
@@ -157,7 +157,7 @@
           "text": "Flattening the stage first, then reading it",
           "textKo": "먼저 스테이지를 평탄화한 뒤 읽기",
           "correct": true,
-          "explanationKo": "[정답] 평탄화(Flatten)하면 모든 레이어가 하나로 합쳐져 출처 정보가 사라집니다. 그래서 값이 어느 레이어에서 왔는지 알 수 없게 됩니다.",
+          "explanationKo": "[정답] Stage.Flatten()은 합성된 장면 설명을 새 레이어로 기록하지만 원래의 프로퍼티별 레이어 기여 관계를 그대로 보존하지 않습니다.",
           "explanationEn": "A flattened result no longer preserves the original contributing layer stack needed for the diagnosis."
         },
         {
@@ -186,7 +186,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 평탄화하면 출처(레이어) 정보가 사라집니다.\n\n왜 그런가요?\n값의 출처는 attr.GetPropertyStack()이나 usdview의 프로퍼티 정보로 확인합니다. 반대로 스테이지를 평탄화하면 모든 레이어가 하나로 합쳐져 어느 레이어가 값을 줬는지 알 수 없습니다.\n\n기억 팁: 출처 찾기 = 프로퍼티 스택, 평탄화는 출처를 지운다.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 7단계 '값의 출처를 확인하는 도구'",
+      "explanationKo": "정답: A. 먼저 스테이지를 평탄화하는 방식입니다.\n\n출처를 확인하려면 원래 스테이지에서 GetPropertyStack()으로 기여 스펙을 조사하고 실제 질의 시간에 해당하는 값 해소 정보를 함께 확인하세요. 프로퍼티 스택의 첫 항목이 항상 최종 값의 출처인 것은 아닙니다. Stage.Flatten() 결과만으로는 원래 레이어의 기여 관계를 복원할 수 없습니다.\n\n복습: 값의 출처를 확인하는 도구.",
       "sourceIds": [
         "R01",
         "R21",
@@ -246,12 +246,12 @@
           "text": "5 5",
           "textKo": "5 5",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 파일 수 = 프림 수] 파일 수와 물체 수를 같은 것으로 본 실수입니다. 레이어 수와 프림 수는 서로 관계없이 정해집니다.",
+          "explanationKo": "[오답] 레이어 수와 고유 합성 프림 경로 수는 별개입니다. 프림은 물체뿐 아니라 그룹·재질 같은 장면 노드도 나타냅니다.",
           "explanationEn": "Layer count and distinct prim count are independent; neither is five here."
         }
       ],
       "answer": "C",
-      "explanationKo": "왜 그런가요?\n스테이지는 여러 레이어의 오피니언을 합친 결과입니다. 같은 경로를 여러 레이어가 정의해도 프림은 하나로 합쳐지고, 한 레이어에 프림이 여러 개 들어 있을 수도 있습니다. 그래서 파일 수와 프림 수는 따로 셉니다.\n\n기억 팁: 파일 수 ≠ 물체 수. 같은 경로는 하나의 프림.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "explanationKo": "정답: C. 레이어 3개, 프림 4개입니다.\n\n세션을 제외한 루트·A·B는 세 레이어입니다. 정상적으로 합성되며 다른 아크가 없다는 문제의 조건에서 고유 프림 경로는 /Cell, /Cell/Arm, /Cell/Belt, /Cell/Cam입니다. /Cell/Arm은 두 레이어에서 정의해도 같은 합성 경로 하나로 셉니다. 의사 루트는 제외합니다.\n\n복습: 레이어 수와 프림 수는 별개입니다.",
       "sourceIds": [
         "R01",
         "R21",
@@ -383,7 +383,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 릴레이션십 하나에 타깃 여러 개를 둘 수 있습니다.\n\n왜 그런가요?\n릴레이션십은 다른 대상을 가리키는 경로를 담는 프로퍼티이며, 하나의 릴레이션십이 여러 타깃을 가질 수 있습니다. 단, 타임 샘플은 가질 수 없습니다.\n\n기억 팁: rel = 경로 목록. 여러 개 OK, 시간 변화는 X.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 · 복습 키워드: 릴레이션십: 다른 대상을 가리키는 경로",
+      "explanationKo": "정답: D. 하나의 릴레이션십에 여러 타깃을 작성할 수 있습니다.\n\n예: rel lights = [</Rig/Key>, </Rig/Fill>]. 일반 릴레이션십은 0개, 1개 또는 여러 타깃을 가질 수 있습니다. 편집·재합성으로 목록이 달라질 수 있지만 숫자 시간에 따른 타임 샘플을 가질 수는 없습니다. 구체적인 스키마의 소비 규칙은 별도로 확인하세요.\n\n복습: 어트리뷰트와 릴레이션십.",
       "sourceIds": [
         "R03",
         "R28",
@@ -419,7 +419,7 @@
           "text": "The reference fails to load the whole asset at all",
           "textKo": "레퍼런스가 에셋 전체를 아예 불러오지 못한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 로드 실패] 바깥을 가리키는 타깃이 있어도 레퍼런스 자체는 로드됩니다. 문제는 그 타깃 하나가 비어 있을 수 있다는 점입니다.",
+          "explanationKo": "[오답] 서브트리 밖의 타깃 때문에 에셋 전체의 레퍼런스가 반드시 실패하는 것은 아닙니다. 타깃이 매핑되지 않아 누락되거나 해석되지 않을 수 있습니다.",
           "explanationEn": "An out-of-subtree target does not necessarily prevent the entire reference from composing."
         },
         {
@@ -448,7 +448,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 서브트리 밖을 가리키는 타깃은 새 위치에서 없을 수 있습니다.\n\n왜 그런가요?\n릴레이션십 타깃은 레퍼런스 때 새 위치에 맞게 자동 변환(remap)됩니다. 그러나 레퍼런스된 서브트리 '밖'을 가리키던 타깃은 새 장면에 같은 프림이 없으면 비어 있게 됩니다.\n\n기억 팁: 에셋의 rel은 에셋 안쪽을 가리키게.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 · 복습 키워드: 왜 문자열 대신 릴레이션십을 쓸까",
+      "explanationKo": "정답: C. 서브트리 바깥 타깃은 참조 네임스페이스로 매핑되지 않거나 해석되지 않을 수 있습니다.\n\n/Asset을 /World/Robot_01에 참조한다고 /Shared/Looks/Steel이 함께 도입되는 것은 아닙니다. 새 장면에 동일 경로가 존재해도 해당 참조 아크의 타깃 매핑이 가능한지 별도로 확인해야 합니다. 재사용 에셋은 가능하면 매핑 가능한 내부 타깃을 사용하고 외부 의존성은 검증합니다.\n\n복습: 참조 경계와 대상 경로.",
       "sourceIds": [
         "R03",
         "R28",
@@ -492,7 +492,7 @@
           "text": "/Asset/Looks/Steel",
           "textKo": "/Asset/Looks/Steel",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 경로는 그대로] 문자열이라면 그대로 남겠지만 릴레이션십 타깃은 컴포지션 과정에서 새 위치로 바뀝니다. 원래 경로는 이 장면에 없습니다.",
+          "explanationKo": "[오답] 일반 문자열은 그대로지만 이 예제의 내부 릴레이션십 타깃은 새 루트로 매핑됩니다. 원본 경로가 다른 기여로 존재하는지는 별개의 문제입니다.",
           "explanationEn": "Unlike an ordinary string, the relationship target participates in namespace mapping."
         },
         {
@@ -508,12 +508,12 @@
           "text": "/World/Robot_01/Asset/Looks/Steel",
           "textKo": "/World/Robot_01/Asset/Looks/Steel",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 루트 이름 유지] defaultPrim인 /Asset 자체가 /World/Robot_01에 대응합니다. Asset이라는 이름이 경로 중간에 남지 않습니다.",
+          "explanationKo": "[오답] 명시적으로 지정했거나 defaultPrim을 통해 선택된 /Asset은 /World/Robot_01에 대응합니다. 원래 루트 이름을 하위 경로에 추가하지 않습니다.",
           "explanationEn": "The source root name is replaced by the destination prim path, not appended to it."
         }
       ],
       "answer": "A",
-      "explanationKo": "왜 그런가요?\n릴레이션십의 타깃 경로는 컴포지션 과정에서 의미가 유지됩니다. /Asset 안을 가리키던 타깃은 에셋이 /World/Robot_01로 레퍼런스되면 /World/Robot_01/... 아래로 자동 변환(remap)됩니다.\n\n기억 팁: 레퍼런스하면 rel 타깃도 따라 이사한다.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "explanationKo": "정답: A. /World/Robot_01/Looks/Steel입니다.\n\n/Asset 서브트리가 정상적으로 참조되고 다른 타깃 오피니언이 없다면, 매핑 가능한 내부 타깃의 접두부 /Asset이 /World/Robot_01로 바뀝니다. 상대 경로 Looks/Steel은 유지합니다. 실제 대상이 존재하고 유효한지는 별도로 확인합니다.\n\n복습: 참조 경계와 경로 매핑.",
       "sourceIds": [
         "R03",
         "R28",
