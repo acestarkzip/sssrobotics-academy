@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, 'qa/**']
   pull_request:
-    branches: [main]
+    branches: [main, 'fix/education-v4-stage*', 'fix/bilingual-content-quality-v4-*']
   workflow_dispatch:
 
 concurrency:
