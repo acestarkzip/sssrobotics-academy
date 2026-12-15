@@ -956,23 +956,23 @@
         },
         {
           "id": "C",
-          "text": "All of its opinions, at the same paths, in the layer stack",
-          "textKo": "그 레이어의 모든 오피니언을 같은 경로 그대로",
+          "text": "Its applicable opinions in the same layer-stack namespace",
+          "textKo": "같은 레이어 스택 네임스페이스에 적용 가능한 오피니언",
           "correct": true,
-          "explanationKo": "[정답] 서브레이어는 레이어 전체를 레이어 스택에 겹쳐 쌓습니다. 각 오피니언은 원래 경로 그대로 합쳐집니다.",
-          "explanationEn": "Sublayers contribute their opinions at their existing paths, subject to strength."
+          "explanationKo": "[정답] 서브레이어는 레이어 스택에 작성된 의견을 공급합니다. 레이어가 해석되고 뮤트되지 않아야 하며, 최종 기여는 합성 강도와 활성 상태 등의 조건에 따릅니다.",
+          "explanationEn": "A resolved, unmuted sublayer supplies applicable opinions in the layer-stack namespace, subject to composition rules."
         },
         {
           "id": "D",
           "text": "Only its metadata, while its prims stay out until loaded",
           "textKo": "메타데이터만 더하고, 프림은 로드할 때까지 빠져 있다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 서브레이어 = 페이로드] 로드 여부를 고르는 것은 페이로드입니다. 서브레이어는 바로 모두 합쳐집니다.",
+          "explanationKo": "[오답] 선택적 로딩 경계는 페이로드의 특징입니다. 서브레이어의 참여는 경로 해석과 뮤트 상태 등에 영향을 받지만 페이로드처럼 선택적으로 로드하는 아크는 아닙니다.",
           "explanationEn": "Sublayers contribute through the layer stack rather than the selective loading policy used for payloads."
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 서브레이어는 레이어 전체를 같은 경로 그대로 겹칩니다.\n\n왜 그런가요?\n서브레이어는 투명 필름을 겹치듯 레이어를 쌓습니다. 경로를 옮기지 않으므로, 여러 팀이 같은 장면 경로에서 각자 작업할 때 씁니다.\n\n기억 팁: 서브레이어 = 같은 경로에 겹치기.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 본문 2번째 문단",
+      "explanationKo": "정답: C. 같은 레이어 스택 네임스페이스에 적용 가능한 오피니언을 공급합니다.\n\n왜 그런가요?\n서브레이어는 레퍼런스처럼 대상 프림을 다른 위치로 가져오는 대신 같은 경로를 공유하는 레이어 스택을 만듭니다. 해석되지 않거나 뮤트된 레이어는 참여하지 않으며 모든 작성값이 최종 값으로 선택되는 것도 아닙니다.\n\n기억 팁: 서브레이어 = 같은 네임스페이스, 합성 조건 적용.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」",
       "sourceIds": [
         "R09",
         "R10"
@@ -989,7 +989,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Sublayers contribute opinions into the shared layer-stack namespace without remapping the prim paths like a reference."
+      "explanationEn": "A resolved, unmuted sublayer supplies applicable opinions in the same layer-stack namespace. Composition strength and other rules determine the actual composed result."
     },
     {
       "id": "QM-01-017",
@@ -25292,10 +25292,10 @@
       "options": [
         {
           "id": "A",
-          "text": "No; encoding adds no meaning, the tool must share the schema",
-          "textKo": "아니다. 인코딩은 의미를 더하지 않으며, 툴이 스키마를 공유해야 한다",
+          "text": "No; encoding adds no application-specific interpretation of the data",
+          "textKo": "아니다. 인코딩 변경은 데이터에 대한 앱의 의미 해석 기능을 추가하지 않는다",
           "correct": true,
-          "explanationKo": "[정답] 스키마는 데이터에 의미를 주는 설계도입니다. 인코딩을 바꾼다고 없던 의미가 생기지 않으므로 툴이 같은 스키마를 이해해야 합니다.",
+          "explanationKo": "[정답] 커스텀 속성을 일반 USD API로 읽는 것과 앱이 도달 거리라는 업무 의미를 해석하는 것은 다릅니다. 인코딩 변경만으로 해석 지원이 생기지 않습니다.",
           "explanationEn": "Text and binary USD preserve equivalent typed data; the consumer must interpret the custom property's intended meaning."
         },
         {
@@ -25311,7 +25311,7 @@
           "text": "Yes; every tool understands .usdc data, but not always .usda",
           "textKo": "그렇다. 모든 툴이 .usdc는 이해하지만 .usda는 그렇지 않을 수 있다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 포맷이 이해를 정한다] 툴이 데이터를 이해하는지는 포맷이 아니라 스키마 지원에 달려 있습니다.",
+          "explanationKo": "[오답] 파일 형식 지원과 업무 의미 해석 지원은 별개의 문제입니다.",
           "explanationEn": "Binary encoding does not guarantee application-specific semantic support."
         },
         {
@@ -25319,12 +25319,12 @@
           "text": "No; the file should be packaged as .usdz so the tool can read it",
           "textKo": "아니다. 툴이 읽을 수 있도록 .usdz로 묶어야 한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 패키지면 이해한다] USDZ도 안의 데이터 의미를 바꾸지 않습니다. 스키마 이해가 필요합니다.",
+          "explanationKo": "[오답] USDZ 패키징도 자동으로 업무 의미나 앱의 해석 기능을 추가하지 않습니다.",
           "explanationEn": "Packaging does not add missing schema or interpretation logic."
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 인코딩을 바꿔도 의미는 생기지 않으며, 모든 소비자가 같은 스키마를 이해해야 합니다.\n\n왜 그런가요?\n스키마는 USD 데이터에 의미를 부여하는 설계도입니다. 모든 소비자(툴)가 같은 스키마를 이해해야 데이터가 같은 뜻으로 해석됩니다. 파일을 usda에서 usdc로 바꾸는 것처럼 인코딩을 바꾼다고 해서 없던 의미가 생기지는 않습니다.\n\n기억 팁: 포맷 변경 ≠ 의미 추가.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 · 복습 키워드: 스키마는 합의된 의미를 주는 설계도",
+      "explanationKo": "정답: A. 인코딩 변경은 앱의 의미 해석 기능을 추가하지 않습니다.\n\n왜 그런가요?\n커스텀 속성은 별도 등록 스키마 없이도 일반 USD API로 읽을 수 있습니다. 그러나 로봇의 도달 거리라는 의미와 단위를 이해하려면 문서화된 계약이나 공유 스키마 등 해당 앱의 지원이 필요합니다. USDA를 USDC로 바꾸는 것만으로 이를 해결할 수 없습니다.\n\n기억 팁: 읽을 수 있음 ≠ 업무 의미를 이해함.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」",
       "sourceIds": [
         "R05",
         "R32"
@@ -30352,8 +30352,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "The same GripperTwoFinger asset is used at /Cell/Robot_03/Gripper and at /Cell/Robot_04/Gripper. Which of its names differ between the two uses?",
-      "stemKo": "같은 GripperTwoFinger 에셋이 /Cell/Robot_03/Gripper와 /Cell/Robot_04/Gripper에서 쓰입니다. 두 사용처 사이에 달라지는 이름은 무엇입니까?",
+      "stem": "The same GripperTwoFinger asset release is used at /Cell/Robot_03/Gripper and at /Cell/Robot_04/Gripper. Which identifier differs between the two uses?",
+      "stemKo": "동일한 GripperTwoFinger 에셋 릴리스를 /Cell/Robot_03/Gripper와 /Cell/Robot_04/Gripper에서 사용합니다. 두 사용 사례에서 다른 식별자는 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -30389,7 +30389,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 같은 에셋을 여러 곳에 쓰면 씬 배치만 달라지고 정체성은 같습니다.\n\n왜 그런가요?\n세 가지 이름을 구분합니다. 에셋 정체성(identity)은 이것이 무엇인가입니다(GripperTwoFinger). 씬 배치(placement)는 씬 어디에 놓였는가입니다(/Cell/Robot_03/Gripper). 릴리스 식별자(release)는 어떤 버전인가입니다(v1.4.0).\n\n기억 팁: 무엇은 같고, 어디만 다르다.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 · 복습 키워드: 세 가지 이름을 구분하기",
+      "explanationKo": "정답: C. 같은 에셋의 같은 릴리스를 여러 곳에 쓰면 씬 배치만 달라지고 정체성은 같습니다.\n\n왜 그런가요?\n세 가지 이름을 구분합니다. 에셋 정체성(identity)은 이것이 무엇인가입니다(GripperTwoFinger). 씬 배치(placement)는 씬 어디에 놓였는가입니다(/Cell/Robot_03/Gripper). 릴리스 식별자(release)는 어떤 버전인가입니다(v1.4.0).\n\n기억 팁: 무엇은 같고, 어디만 다르다.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 · 복습 키워드: 세 가지 이름을 구분하기",
       "sourceIds": [
         "R15"
       ],
@@ -30405,7 +30405,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "The two composed placement paths differ while the asset identity and referenced release may remain the same."
+      "explanationEn": "With the same asset release used twice, the composed placement paths differ while the logical asset identity and release identifier remain unchanged."
     },
     {
       "id": "QM-09-035",
