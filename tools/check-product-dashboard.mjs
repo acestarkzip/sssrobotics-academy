@@ -163,6 +163,12 @@ assert.equal(live.size,850);
 // Focused hint coverage: all current practice questions, both languages, no answer before submission.
 const focusedHints=JSON.parse(html.match(/const focusedHintsByQuestion=(\{[^\n]+\});/)[1]);
 const d1Practice=[...activePacks[0],...activePacks[1]].filter(q=>['D1','D2','D3','D4'].includes(q.domainId));
+const focusedConcepts=JSON.parse(html.match(/const questionConceptByItem=(\{[^\n]+\});/)[1]);
+const specificPractice=d1Practice.filter(q=>q.domainId==='D1');
+assert.equal(specificPractice.length,81);assert.equal(Object.keys(focusedConcepts).length,81);
+for(const idx of [1,2,3,4])assert.equal(new Set(Object.values(focusedConcepts).map(v=>v[idx])).size,81);
+for(const q of specificPractice){const [stem,k,e,hk,he]=focusedConcepts[q.id];assert.equal(stem,q.stem,q.id);for(const [mode,concept,clue] of [['ko',k,hk],['en',e,he]]){const before=help(q,false,false,mode);assert(before.includes(concept)&&before.includes(clue),q.id);assert(!before.includes('Common misconception · review')&&!before.includes('대표 오개념 · 복습'),q.id);const old=help({...q,stem:q.stem+' revised'},false,false,mode);assert(!old.includes(clue),q.id+' stale concept');}}
+
 assert.equal(d1Practice.length,300);
 assert.equal(Object.keys(focusedHints).length,d1Practice.length);
 assert.equal(new Set(Object.values(focusedHints).map(v=>v[1])).size,d1Practice.length);
@@ -191,6 +197,10 @@ for(const q of d1Practice){
   assert.notEqual(optionIdentity(third.textKo),optionIdentity(right.textKo),q.id+' invalid Korean distractor');
 
   assert(!staged.includes(q.explanationKo),q.id+' premature explanation');
+  const after=help(q,false,true,'en');assert(after.includes(right.explanationEn),q.id+' specific English supplement');assert(after.includes(third.explanationEn),q.id+' specific English misconception');
+  assert(!staged.includes(right.explanationEn),q.id+' premature supplement');
+  const afterKo=help(q,false,true,'ko');assert(afterKo.includes('이 문항의 판단 근거')&&afterKo.includes('대표 오개념 · 복습'),q.id+' Korean review');
+
   assert(help({...q,stem:q.stem+' revised'},false,false,'ko').includes('레슨 공통 힌트'));
 }
 assert(html.includes('focusedAnswerReview(q,m,i,lang)'));
