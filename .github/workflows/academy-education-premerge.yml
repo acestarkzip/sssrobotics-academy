@@ -1,0 +1,22 @@
+name: Academy education pre-merge checks
+on:
+  pull_request:
+    branches: ['fix/education-v4-stage*', 'fix/bilingual-content-quality-v4-*']
+permissions:
+  contents: read
+jobs:
+  education-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run existing release, education and performance checks
+        run: |
+          set -e
+          for file in check-content-expansion check-resource-checklist check-product-activity check-product-dashboard check-lesson-diagrams check-scroll-to-top check-product-layout check-question-code check-release check-preview check-feedback-translation check-pwa check-account-sync check-home-index check-mock-rounds check-performance-v1; do
+            node "tools/$file.mjs"
+          done
+          node tools/check-education-scope.mjs
