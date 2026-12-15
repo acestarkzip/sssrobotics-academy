@@ -12178,12 +12178,12 @@
           "text": "Give that rack its own variant selection, or de-instance only it",
           "textKo": "그 랙만 다른 배리언트를 고르거나 인스턴싱을 해제한다",
           "correct": true,
-          "explanationKo": "[정답] 파손 배리언트를 고르면 그 랙만 별도 프로토타입을 쓰고, 나머지는 계속 공유합니다. 한 개만 해제하는 방법도 있습니다.",
-          "explanationEn": "A separate variant configuration or de-instancing the single exceptional rack supports the unique damage state."
+          "explanationKo": "[정답] 적절한 파손 배리언트가 있다면 선택합니다. 기존 호환 프로토타입을 재사용하거나 새 프로토타입이 생성될 수 있습니다. 대안이 없다면 해당 랙만 인스턴싱을 해제하고 수정합니다.",
+          "explanationEn": "Select an authored damage variant on the instance root if available; the changed key may reuse an existing prototype or create a new one. Otherwise de-instance that rack and author its descendant change."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 그 랙만 다른 배리언트를 고르거나 인스턴싱을 해제합니다.\n\n왜 그런가요?\n인스턴싱의 이점(공유)과 개별 편집 필요 사이의 균형 문제입니다. 다른 배리언트를 고른 랙은 별도 프로토타입이 생기므로, 예외가 적을 때는 이 방법이 메모리 이점을 대부분 지킵니다.\n\n기억 팁: 예외는 배리언트로, 공유는 유지.\n\n다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 본문 4번째 문단",
+      "explanationKo": "정답: D. 인스턴스 루트에 작성된 파손 배리언트가 있다면 선택합니다. 없다면 해당 랙만 인스턴싱을 해제하고 적절한 편집 대상 레이어에 하위 선반 변경을 작성합니다.\n\n왜 그런가요?\n인스턴스 프록시는 직접 편집할 수 없습니다. 배리언트 선택으로 인스턴스 키가 달라지면 호환되는 기존 프로토타입을 재사용하거나 새 프로토타입을 생성할 수 있습니다.\n\n기억 팁: 예외는 개별 구성으로, 다른 랙의 공유는 유지.\n\n다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 · 개별 편집의 조건",
       "sourceIds": [
         "R26",
         "R11"
@@ -12201,7 +12201,7 @@
         ],
         "reviewedOn": "2026-12-10"
       },
-      "explanationEn": "Select an authored damage variant for the exceptional rack, if available, or disable instanceability only for that rack and author its unique changes. A different variant may create a distinct prototype, while the unaffected racks continue sharing their original structure. Remember: isolate exceptions without sacrificing sharing elsewhere."
+      "explanationEn": "Select an authored damage variant on the instance root if available; the changed key may reuse an existing prototype or create a new one. Otherwise de-instance that rack and author its descendant change."
     },
     {
       "id": "Q-D4-037",
