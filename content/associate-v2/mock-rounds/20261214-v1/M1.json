@@ -1420,7 +1420,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 지정한 프림의 하위 트리만, 참조하는 프림 자리로 가져옵니다.\n\n왜 그런가요?\nreferences = @./robot.usda@</Robot/Arm>는 'robot.usda의 /Robot/Arm 내용을 여기로'라는 뜻입니다. 경로를 생략하면 defaultPrim을 가져옵니다.\n\n기억 팁: 레퍼런스 = 그 프림이 '여기'가 된다.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 1번째 문단",
+      "explanationKo": "정답: A. 주어진 레퍼런스 아크를 통해 /Robot/Arm은 /Cell/Arm_01에 대응하고, 자식 Wrist는 /Cell/Arm_01/Wrist에 대응합니다.\n\n왜 그런가요?\n지정된 원본 프림의 하위 트리가 합성됩니다. /Robot/Base는 그 범위 밖에 있고 원본 Arm이라는 추가 중간 경로도 생기지 않습니다. 별도의 로컬 정의나 다른 합성 아크가 추가 자식을 제공할 수 있으므로, 여기서는 문제에 주어진 참조의 기여만 판단합니다.\n\n복습: 레퍼런스와 페이로드.",
       "sourceIds": [
         "R10",
         "R09"
@@ -1438,7 +1438,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "The reference maps the selected source prim onto the destination prim. Only that source subtree contributes through the reference."
+      "explanationEn": "The stated reference maps /Robot/Arm onto /Cell/Arm_01 and its Wrist child onto /Cell/Arm_01/Wrist. Base lies outside that referenced subtree, and no extra Arm level is inserted. This describes the contribution of the stated reference; other local or composition opinions could add descendants."
     },
     {
       "id": "QM-01-023",
@@ -3339,8 +3339,8 @@
           "text": "The shared subtree that all matching instances reuse",
           "textKo": "인스턴스들이 함께 재사용하는 공유 하위 트리",
           "correct": true,
-          "explanationKo": "[정답] 같은 에셋을 instanceable로 참조한 프림들은 내부 구조를 하나의 프로토타입으로 공유합니다. 메모리를 아끼는 핵심입니다.",
-          "explanationEn": "The prototype is shared structure reused by compatible instances."
+          "explanationKo": "[정답] 호환되는 인스턴스 키를 갖는 실제 씬그래프 인스턴스가 공유하는 내부 프림 구조입니다. 같은 파일을 참조하고 instanceable을 설정했다는 사실만으로 반드시 동일한 프로토타입을 공유하는 것은 아닙니다.",
+          "explanationEn": "A prototype provides the shared scenegraph subtree for actual instances with compatible instancing keys. Referencing the same asset alone does not guarantee sharing."
         },
         {
           "id": "B",
@@ -3368,7 +3368,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 프로토타입은 인스턴스들이 공유하는 하위 트리입니다.\n\n왜 그런가요?\n인스턴스 루트는 각자 위치를 가지지만, 그 아래 구조는 프로토타입 하나를 함께 씁니다. 그래서 프로토타입 내부는 인스턴스마다 따로 편집할 수 없습니다.\n\n기억 팁: 프로토타입 = 함께 쓰는 원판.\n\n다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 본문 3~4번째 문단",
+      "explanationKo": "정답: A. 프로토타입은 호환되는 실제 인스턴스가 공유하는 하위 구조입니다.\n\n왜 그런가요?\n스테이지는 합성 결과와 인스턴스 키에 따라 프로토타입을 생성하고 공유합니다. 인스턴스 루트의 배치는 서로 다를 수 있지만 인스턴스 프록시 하위 프림은 개별 인스턴스에서 직접 편집할 수 없습니다. 같은 파일 참조만으로 공유를 보장하지 않으며 실제 메모리 효과는 측정해야 합니다.\n\n복습: 대규모 씬 확장성: 페이로드와 인스턴싱.",
       "sourceIds": [
         "R26",
         "R19"
@@ -3385,7 +3385,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Compatible scenegraph instances share a prototype subtree. Instance roots may have different transforms, while per-instance edits below the root are restricted."
+      "explanationEn": "A prototype is the shared descendant structure of actual scenegraph instances with compatible instancing keys. Root placement can vary, but per-instance edits to instance proxy descendants are restricted. The same reference alone does not guarantee sharing; verify actual instancing and measure performance."
     },
     {
       "id": "QM-01-053",
