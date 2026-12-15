@@ -715,7 +715,7 @@
           "text": "rel material:binding = </Looks/Steel>",
           "textKo": "rel material:binding = </Looks/Steel>",
           "correct": true,
-          "explanationKo": "[정답] 줄 앞의 rel 키워드와 꺾쇠 경로(</...>)가 릴레이션십의 표시입니다.",
+          "explanationKo": "[정답] rel은 릴레이션십 선언 키워드입니다. 이 예제의 </Looks/Steel>은 타깃 경로이며, 따옴표로 묶은 문자열과 의미가 다릅니다. 선언에 반드시 타깃이 있어야 하는 것은 아닙니다.",
           "explanationEn": "The rel keyword declares a relationship; </Looks/Steel> is a scene object path, not a quoted string. The relationship can participate in composition path mapping."
         }
       ],
@@ -737,7 +737,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "USDA uses rel to declare a relationship and angle brackets for a target path. String, token and double declarations are attributes."
+      "explanationEn": "The rel keyword declares a relationship; in this example the angle brackets denote a target path. A relationship may also have zero or multiple targets. String, token and double declarations are attributes."
     },
     {
       "id": "Q-D1-012",
@@ -1399,7 +1399,7 @@
           "text": "USDA, because text compresses well and diffs cleanly",
           "textKo": "USDA. 텍스트는 압축이 잘 되고 변경 비교가 쉽기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 텍스트 장점을 모든 경우에 적용] 텍스트는 리뷰와 변경 비교에 좋지만, 2GB급 메시에서는 파일이 커지고 로딩이 느립니다.",
+          "explanationKo": "[오답] 텍스트는 리뷰와 변경 비교에 좋지만 대형 메시에서는 일반적으로 저장 및 읽기 비용이 커질 수 있습니다. 실제 성능은 데이터와 도구에 따라 측정해야 합니다.",
           "explanationEn": "USDA is convenient for human review and diffs, but large meshes can produce bulky, slower-to-read text files."
         },
         {
@@ -1428,7 +1428,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. USDC입니다.\n\n왜 그런가요?\n작업 용도에 따라 고릅니다. 사람이 읽고 비교해야 하는 작은 레이어는 usda, 크고 자주 읽는 데이터는 usdc, 남에게 보낼 묶음은 usdz입니다.\n\n기억 팁: 크고 무거우면 usdc.\n\n다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 핵심 요약",
+      "explanationKo": "정답: D. USDC입니다.\n\n왜 그런가요?\n작업 용도에 따라 고릅니다. 사람이 읽고 비교해야 하는 작은 레이어는 usda, 크고 자주 읽는 데이터는 usdc, 남에게 보낼 묶음은 usdz입니다.\n\n기억 팁: 크고 무거우면 usdc.\n\n다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 핵심 요약\n\n주의: USDC가 모든 데이터와 환경에서 반드시 더 작거나 빠른 것은 아닙니다. 대상 도구와 실제 장면에서 측정하세요.",
       "sourceIds": [
         "R04"
       ],
@@ -5199,7 +5199,7 @@
           "text": "So the information stays visible when the payload is unloaded",
           "textKo": "페이로드를 언로드해도 그 정보가 보이도록 하기 위해서",
           "correct": true,
-          "explanationKo": "[정답] 언로드하면 페이로드 안의 내용은 사라집니다. 이름, kind, assetInfo 같은 정체성 정보를 밖에 두면 언로드 상태에서도 무엇인지 알 수 있습니다.",
+          "explanationKo": "[정답] 페이로드를 언로드하면 해당 아크의 내용은 합성에 기여하지 않습니다. 식별 정보를 페이로드 외부의 참여하는 레이어에 작성하면 접근할 수 있습니다. 언로드는 원본 데이터 삭제가 아닙니다.",
           "explanationEn": "Keeping identity metadata outside the payload preserves it when the payload's contents are unloaded."
         },
         {
@@ -5228,7 +5228,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Author identifying metadata such as kind and assetInfo outside the payload so it remains accessible when the heavy content is unloaded. Think of a shipping label on the outside of a box: you can identify the asset without opening the box. Remember: lightweight identity outside, heavy content inside."
+      "explanationEn": "Author identifying metadata such as kind and assetInfo outside the payload so it remains accessible when the heavy content is unloaded. Think of a shipping label on the outside of a box: you can identify the asset without opening the box. Remember: lightweight identity outside, heavy content inside. Unloading removes the payload's contribution from composition; it does not delete the source file."
     },
     {
       "id": "Q-D2-028",
@@ -9989,7 +9989,7 @@
           "text": "Average handoff time between design and simulation",
           "textKo": "설계와 시뮬레이션 사이의 평균 핸드오프 시간",
           "correct": true,
-          "explanationKo": "[정답] 핸드오프 시간은 도입 전후로 비교할 수 있는 결과입니다. 줄었다면 실제로 일이 나아진 것입니다.",
+          "explanationKo": "[정답] 평균 핸드오프 시간은 작업 흐름의 결과 지표입니다. 같은 범위와 조건에서 도입 전후를 비교하고, 시간이 줄었다는 사실만으로 OpenUSD가 유일한 원인이라고 단정하지 않습니다.",
           "explanationEn": "Average handoff time directly measures a workflow result and can be compared against a baseline."
         }
       ],
@@ -10009,7 +10009,7 @@
         ],
         "reviewedOn": "2026-12-10"
       },
-      "explanationEn": "Average handoff time measures a workflow outcome that can be compared before and after adoption. File counts, meeting counts and training attendance measure activities rather than the resulting improvement. Remember: distinguish what the team did from what changed."
+      "explanationEn": "Average handoff time measures a workflow outcome that can be compared before and after adoption. File counts, meeting counts and training attendance measure activities rather than the resulting improvement. Remember: distinguish what the team did from what changed. Compare equivalent workloads and avoid attributing a change solely to OpenUSD without checking other factors."
     },
     {
       "id": "Q-D4-003",
