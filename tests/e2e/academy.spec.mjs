@@ -773,7 +773,7 @@ test('Compact footer: home-only centered links and no floating-button overlap on
     await expect(footer).toHaveCSS('display','grid');
     await expect(page.locator('.focus-tools .ds-tool-copy strong').first()).toHaveCSS('word-break','keep-all');
     if(width<=600){
-      const fits=await page.locator('.focus-tools').evaluate(el=>[...el.querySelectorAll('.ds-tool-copy strong,.ds-tool-copy small')].every(n=>n.scrollWidth<=n.clientWidth+1&&n.getBoundingClientRect().height<=parseFloat(getComputedStyle(n).lineHeight)+1));
+      const fits=await page.locator('.focus-tools').evaluateAll(groups=>groups.length===2&&groups.every(el=>[...el.querySelectorAll('.ds-tool-copy strong,.ds-tool-copy small')].every(n=>n.scrollWidth<=n.clientWidth+1&&n.getBoundingClientRect().height<=parseFloat(getComputedStyle(n).lineHeight)+1)));
       expect(fits, 'study tool text fits on one line at '+width).toBe(true);
       await expect(page.locator('.focus-tools button').first().locator(':scope > svg')).toBeHidden();
     }
