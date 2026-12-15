@@ -809,7 +809,7 @@
         {
           "id": "A",
           "text": "UsdShade",
-          "textKo": "UsdShade(재질)",
+          "textKo": "UsdShade",
           "correct": false,
           "explanationKo": "[오답 · 함정: 재질 = 조명] UsdShade는 재질, 셰이더, 재질 바인딩을 다룹니다. 조명 프림은 UsdLux에 속합니다.",
           "explanationEn": "UsdShade provides material, shader and binding schemas rather than these light types."
@@ -817,7 +817,7 @@
         {
           "id": "B",
           "text": "UsdLux",
-          "textKo": "UsdLux(조명)",
+          "textKo": "UsdLux",
           "correct": true,
           "explanationKo": "[정답] UsdLux는 DistantLight, DomeLight, RectLight 같은 조명을 다루는 스키마 도메인입니다. 이름의 Lux가 빛을 뜻한다고 기억하면 쉽습니다.",
           "explanationEn": "The named lighting schemas belong to UsdLux."
@@ -825,7 +825,7 @@
         {
           "id": "C",
           "text": "UsdGeom",
-          "textKo": "UsdGeom(형상)",
+          "textKo": "UsdGeom",
           "correct": false,
           "explanationKo": "[오답 · 함정: 형상 = 조명] UsdGeom은 메시, Xform, 기본 도형, 카메라를 다룹니다. 조명 종류는 이 도메인에 없습니다.",
           "explanationEn": "UsdGeom defines geometry, transforms, cameras and related scene data, not these lighting schemas."
@@ -833,7 +833,7 @@
         {
           "id": "D",
           "text": "UsdSkel",
-          "textKo": "UsdSkel(스켈레톤)",
+          "textKo": "UsdSkel",
           "correct": false,
           "explanationKo": "[오답 · 함정: 이름만 비슷] UsdSkel은 스켈레톤과 스키닝, 스켈레탈 애니메이션을 다룹니다. 조명과는 관계가 없습니다.",
           "explanationEn": "UsdSkel describes skeletons, skinning and skeletal animation."
@@ -5273,13 +5273,13 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "When usdview displays a USD stage through Hydra, which component acts as the scene delegate for that stage?",
-      "stemKo": "usdview가 Hydra를 통해 USD 스테이지를 표시할 때, 그 스테이지의 씬 델리게이트 역할을 하는 구성 요소는 무엇입니까?",
+      "stem": "In the traditional Hydra scene-delegate architecture, which OpenUSD component supplies the USD stage data to Hydra?",
+      "stemKo": "전통적인 Hydra 씬 델리게이트 아키텍처에서 USD 스테이지 데이터를 Hydra에 제공하는 OpenUSD 구성 요소는 무엇입니까?",
       "options": [
         {
           "id": "A",
           "text": "HdEmbree",
-          "textKo": "HdEmbree(예제 렌더러)",
+          "textKo": "HdEmbree",
           "correct": false,
           "explanationKo": "[오답 · 함정: 예제 렌더러] HdEmbree는 OpenUSD에 들어 있는 렌더 델리게이트 구현 예제입니다. 씬 델리게이트 역할이 아닙니다.",
           "explanationEn": "HdEmbree is a rendering implementation rather than the USD scene delegate."
@@ -5287,7 +5287,7 @@
         {
           "id": "B",
           "text": "Storm (HdStorm)",
-          "textKo": "Storm(HdStorm 렌더러)",
+          "textKo": "Storm (HdStorm)",
           "correct": false,
           "explanationKo": "[오답 · 함정: 델리게이트 혼동] Storm은 이미지를 그리는 렌더 델리게이트입니다. 장면 정보를 넘기는 씬 델리게이트가 아닙니다.",
           "explanationEn": "Storm is a renderer, not the component exposing stage data to Hydra."
@@ -5295,7 +5295,7 @@
         {
           "id": "C",
           "text": "UsdImaging",
-          "textKo": "UsdImaging(이미징 계층)",
+          "textKo": "UsdImaging",
           "correct": true,
           "explanationKo": "[정답] USD 스테이지의 장면 정보를 Hydra가 이해하는 형태로 넘기는 씬 델리게이트 역할은 UsdImaging이 합니다.",
           "explanationEn": "UsdImaging supplies USD-to-Hydra scene integration in the architecture described."
@@ -5303,14 +5303,14 @@
         {
           "id": "D",
           "text": "UsdShade",
-          "textKo": "UsdShade(재질 스키마)",
+          "textKo": "UsdShade",
           "correct": false,
           "explanationKo": "[오답 · 함정: 스키마 = 델리게이트] UsdShade는 재질과 셰이더를 다루는 스키마 도메인입니다. Hydra 연결 구성 요소가 아닙니다.",
           "explanationEn": "UsdShade is a schema domain for materials and shaders, not the USD scene delegate."
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. USD 스테이지의 씬 델리게이트는 UsdImaging입니다.\n\n왜 그런가요?\n데이터는 USD 스테이지 → 씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트(Storm 등) → 이미지 방향으로 흐릅니다. 화살표는 한 방향이며 렌더 델리게이트는 스테이지에 다시 쓰지 않습니다.\n\n기억 팁: USD → UsdImaging → 인덱스 → 렌더러.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'",
+      "explanationKo": "정답: C. 전통적인 Hydra 아키텍처에서 UsdImaging은 USD 스테이지 데이터를 Hydra에 연결합니다.\n\n왜 그런가요?\n데이터는 USD 스테이지 → 씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트(Storm 등) → 이미지 방향으로 흐릅니다. 화살표는 한 방향이며 렌더 델리게이트는 스테이지에 다시 쓰지 않습니다.\n\n기억 팁: USD → UsdImaging → 인덱스 → 렌더러.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'\n\n참고: 최신 Hydra 아키텍처에서는 씬 인덱스(Scene Index) 기반 데이터 전달도 사용합니다.",
       "sourceIds": [
         "R18"
       ],
