@@ -204,10 +204,23 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     await page.locator('nav button[data-tab="bankMenu"]').click();
     await page.locator('#app button.primary', { hasText: '무작위 실전 모의고사' }).click();
 
-    // Strict English-only mode + active timer
+    // All three exam menu controls share the existing display preference.
+    await expect(page.locator('.quiz-session .language-segment button')).toHaveCount(3);
+    await page.locator('.quiz-session .language-segment button').last().click();
     await expect(page.locator('#bankClock')).toHaveText(/\d+:\d+/);
-    await expect(page.locator('.language-segment')).toHaveCount(0);
     await expect(page.locator('.translation')).toHaveCount(0);
+    await page.locator('.answer-pick').first().click();
+    const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
+    await page.locator('.quiz-session .language-segment button').first().click();
+    await expect(page.locator('.quiz-session .language-segment button').first()).toHaveAttribute('aria-pressed','true');
+    await expect(page.locator('.quiz-stem .selectable-english')).toHaveCount(0);
+    await page.locator('.quiz-session .language-segment button').nth(1).click();
+    await expect(page.locator('.quiz-stem .translation')).toBeVisible();
+    const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
+    expect(after).toEqual(before);
+    await expect(page.locator('.focused-answer-review')).toHaveCount(0);
+    await expect(page.locator('#bankClock')).toHaveText(/\d+:\d+/);
+    await page.locator('.quiz-session .language-segment button').last().click();
 
     // Focused quiz footer: single bar flush at viewport bottom, global nav & scrollToTop hidden
     const footerAudit = await page.evaluate(() => {
