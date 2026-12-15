@@ -4381,11 +4381,11 @@
         },
         {
           "id": "B",
-          "text": "Consumers must install and support it",
-          "textKo": "소비자마다 설치하고 해석을 구현해야 한다",
+          "text": "Consumers need access to the registered definition and support for the intended semantics",
+          "textKo": "소비자 환경에 등록된 정의가 제공되고 의도된 의미를 지원해야 한다",
           "correct": true,
-          "explanationKo": "[정답] 스키마를 만들었다고 다른 앱이 자동으로 의미를 이해하지는 않습니다. 각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현해야 합니다.",
-          "explanationEn": "The consumer needs the schema definition available and relevant semantic or behavior support."
+          "explanationKo": "[정답] 코드리스 스키마도 생성된 정의 리소스와 플러그인 등록 정보가 수신 환경에 제공되어야 합니다. 수신 도구가 이미 이를 포함할 수도 있습니다. 데이터 정의를 읽는 것과 별도 실행 동작을 구현하는 것은 다른 요구입니다.",
+          "explanationEn": "Codeless schemas still require available generated definition resources and registration metadata. A receiving tool may already bundle them. Reading a declared property definition and implementing application-specific behavior are distinct requirements."
         },
         {
           "id": "C",
@@ -4405,7 +4405,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 각 소비자가 플러그인을 설치하고 해석을 구현해야 합니다.\n\n왜 그런가요?\n스키마를 만들면 배포·버전 관리·문서화 등 유지보수 책임이 생깁니다. 또 스키마를 만들었다고 다른 애플리케이션이 자동으로 그 의미를 이해하지는 않으며, 각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현해야 합니다.\n\n기억 팁: 스키마 배포 ≠ 자동 지원.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 · 복습 키워드: 스키마에는 책임이 따른다",
+      "explanationKo": "코드리스 스키마도 생성된 정의 리소스와 플러그인 등록 정보가 수신 환경에 제공되어야 합니다. 수신 도구가 이미 이를 포함할 수도 있습니다. 데이터 정의를 읽는 것과 별도 실행 동작을 구현하는 것은 다른 요구입니다.\n\n복습: 연결된 레슨.",
       "sourceIds": [
         "R20",
         "R05"
@@ -4421,7 +4421,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "A codeless custom schema still needs to be distributed and registered in the receiving application's environment. Consumers must also support the intended meaning of its data; declaring property definitions does not automatically implement behavior. Remember: codeless does not mean automatic adoption."
+      "explanationEn": "Codeless schemas still require available generated definition resources and registration metadata. A receiving tool may already bundle them. Reading a declared property definition and implementing application-specific behavior are distinct requirements."
     },
     {
       "id": "Q-D3-064",
