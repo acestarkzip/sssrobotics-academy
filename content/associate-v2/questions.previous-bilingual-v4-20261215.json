@@ -1228,6 +1228,199 @@
         "reviewedOn": "2026-12-11"
       },
       "explanationEn": "Select another supported renderer/render delegate; application-specific settings may also need adjustment."
+    },
+    {
+      "id": "Q-D3-030",
+      "domainId": "D3",
+      "objectiveId": "3.5",
+      "lessonIds": [
+        "L-D3-05"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A manager believes that publishing a custom 'SssPayloadAPI' schema will make every partner tool understand payload ratings. What is the accurate response?",
+      "stemKo": "관리자는 커스텀 'SssPayloadAPI' 스키마(Schema)를 공개하면 모든 협력사 도구가 가반하중 정보를 이해할 것이라고 믿습니다. 정확한 답변은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Each consumer must install the schema and implement support for it",
+          "textKo": "각 소비자가 스키마를 설치하고 지원 기능을 구현해야 한다",
+          "correct": true,
+          "explanationKo": "[정답] 스키마는 '읽는 법'을 정의할 뿐입니다. 협력사 도구마다 스키마 플러그인을 설치하고 그 값을 해석하는 기능을 만들어야 합니다.",
+          "explanationEn": "Each consumer needs the relevant schema registration or plugin and support for its intended semantics."
+        },
+        {
+          "id": "B",
+          "text": "Schemas cannot be custom-made; only Pixar is able to create them",
+          "textKo": "스키마는 직접 만들 수 없다. Pixar만 만들 수 있다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 스키마는 공식 전용] 누구나 커스텀 스키마를 만들 수 있습니다. 코드 없이 정의 파일만으로 만드는 방식도 있습니다.",
+          "explanationEn": "OpenUSD supports custom schemas developed by third parties, including supported codeless schema approaches."
+        },
+        {
+          "id": "C",
+          "text": "Correct; once published, a schema is understood by every USD tool",
+          "textKo": "맞다. 공개된 스키마는 USD 기반 도구라면 모두 이해한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 공개 = 보급] 공개만으로는 아무 도구도 그 스키마를 알지 못합니다. 설치와 구현이 필요합니다.",
+          "explanationEn": "Publication alone does not make the schema available or understood by every application."
+        },
+        {
+          "id": "D",
+          "text": "Correct, as long as the schema ships inside a .usdz package",
+          "textKo": "맞다. 스키마를 .usdz 패키지 안에 넣어 보내기만 하면 된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 함께 보내면 해결] USDZ에 넣어 보내도 받는 도구가 그 스키마를 지원하지 않으면 이해하지 못합니다.",
+          "explanationEn": "Packaging assets in USDZ does not automatically install or implement custom schema behavior in the receiving tool."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 각 소비자가 스키마를 설치하고 지원해야 합니다.\n\n왜 그런가요?\n스키마는 사전과 같습니다. 사전을 만들어 공개해도 상대가 그 사전을 갖고 읽는 법을 익혀야 뜻이 통합니다. 그리고 사전을 만든 쪽에는 배포, 버전 관리, 문서화 책임이 생깁니다.\n\n기억 팁: 스키마 공개 ≠ 모두가 이해.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 본문 5번째 문단",
+      "sourceIds": [
+        "R05",
+        "R20"
+      ],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      },
+      "explanationEn": "Publishing SssPayloadAPI establishes a shared data definition, not universal tool behavior. Partner tools must have the schema available and implement the interpretation needed for payload ratings. The publisher must also manage documentation, distribution and versions. Remember: a published schema is not automatic interoperability."
+    },
+    {
+      "id": "Q-D3-063",
+      "domainId": "D3",
+      "objectiveId": "3.5",
+      "lessonIds": [
+        "L-D3-05"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A team publishes a codeless custom schema and expects a partner's viewer to understand its properties automatically. What is missing from that expectation?",
+      "stemKo": "한 팀이 코드리스 커스텀 스키마를 배포하고, 협력사의 뷰어가 그 프로퍼티를 자동으로 이해할 것이라 기대합니다. 이 기대에서 빠진 것은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Codeless schemas only work in .usdc",
+          "textKo": "코드리스 스키마는 .usdc에서만 동작",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 포맷 조건] 코드리스 여부는 C++ 코드 필요 여부일 뿐입니다. 파일 포맷과는 관계가 없습니다.",
+          "explanationEn": "Codeless schema support is not restricted to binary USDC encoding."
+        },
+        {
+          "id": "B",
+          "text": "Consumers must install and support it",
+          "textKo": "소비자마다 설치하고 해석을 구현해야 한다",
+          "correct": true,
+          "explanationKo": "[정답] 스키마를 만들었다고 다른 앱이 자동으로 의미를 이해하지는 않습니다. 각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현해야 합니다.",
+          "explanationEn": "The consumer needs the schema definition available and relevant semantic or behavior support."
+        },
+        {
+          "id": "C",
+          "text": "The schema must be renamed to UsdGeom",
+          "textKo": "스키마 이름을 UsdGeom으로 바꿔야 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름 = 지원] 표준 이름을 흉내 낸다고 지원이 생기지 않습니다. 오히려 표준과 충돌할 수 있습니다.",
+          "explanationEn": "Renaming a custom schema to a standard domain does not create compatibility and risks collisions."
+        },
+        {
+          "id": "D",
+          "text": "Nothing; schemas spread automatically",
+          "textKo": "없다. 스키마는 자동으로 퍼진다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 자동 전파] 스키마는 설치된 곳에서만 인식됩니다. 배포와 버전 관리라는 유지보수 책임도 따릅니다.",
+          "explanationEn": "Custom schemas do not propagate or acquire application support merely because they are published."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 각 소비자가 플러그인을 설치하고 해석을 구현해야 합니다.\n\n왜 그런가요?\n스키마를 만들면 배포·버전 관리·문서화 등 유지보수 책임이 생깁니다. 또 스키마를 만들었다고 다른 애플리케이션이 자동으로 그 의미를 이해하지는 않으며, 각 소비자가 스키마 플러그인을 설치하고 해석 로직을 구현해야 합니다.\n\n기억 팁: 스키마 배포 ≠ 자동 지원.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 · 복습 키워드: 스키마에는 책임이 따른다",
+      "sourceIds": [
+        "R20",
+        "R05"
+      ],
+      "tags": [
+        "practice-extra",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "A codeless custom schema still needs to be distributed and registered in the receiving application's environment. Consumers must also support the intended meaning of its data; declaring property definitions does not automatically implement behavior. Remember: codeless does not mean automatic adoption."
+    },
+    {
+      "id": "QM-08-011",
+      "domainId": "D1",
+      "objectiveId": "1.5",
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "A partner tool ignores your robot's custom reach data. A teammate suggests converting the file from .usda to .usdc so that the tool will understand it. Is this right?",
+      "stemKo": "협력사 툴이 우리 로봇의 커스텀 도달 거리 데이터를 무시합니다. 동료는 파일을 .usda에서 .usdc로 바꾸면 그 툴이 이해할 것이라고 제안합니다. 맞습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "No; encoding adds no meaning, the tool must share the schema",
+          "textKo": "아니다. 인코딩은 의미를 더하지 않으며, 툴이 스키마를 공유해야 한다",
+          "correct": true,
+          "explanationKo": "[정답] 스키마는 데이터에 의미를 주는 설계도입니다. 인코딩을 바꾼다고 없던 의미가 생기지 않으므로 툴이 같은 스키마를 이해해야 합니다.",
+          "explanationEn": "Text and binary USD preserve equivalent typed data; the consumer must interpret the custom property's intended meaning."
+        },
+        {
+          "id": "B",
+          "text": "Yes; binary files carry type information that text files lack",
+          "textKo": "그렇다. 바이너리 파일에는 텍스트 파일에 없는 타입 정보가 있다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 바이너리 = 정보가 더 많다] .usda와 .usdc는 같은 내용을 다르게 인코딩할 뿐입니다.",
+          "explanationEn": "USDA text also expresses typed declarations; USDC changes encoding rather than introducing property types."
+        },
+        {
+          "id": "C",
+          "text": "Yes; every tool understands .usdc data, but not always .usda",
+          "textKo": "그렇다. 모든 툴이 .usdc는 이해하지만 .usda는 그렇지 않을 수 있다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 포맷이 이해를 정한다] 툴이 데이터를 이해하는지는 포맷이 아니라 스키마 지원에 달려 있습니다.",
+          "explanationEn": "Binary encoding does not guarantee application-specific semantic support."
+        },
+        {
+          "id": "D",
+          "text": "No; the file should be packaged as .usdz so the tool can read it",
+          "textKo": "아니다. 툴이 읽을 수 있도록 .usdz로 묶어야 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 패키지면 이해한다] USDZ도 안의 데이터 의미를 바꾸지 않습니다. 스키마 이해가 필요합니다.",
+          "explanationEn": "Packaging does not add missing schema or interpretation logic."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 인코딩을 바꿔도 의미는 생기지 않으며, 모든 소비자가 같은 스키마를 이해해야 합니다.\n\n왜 그런가요?\n스키마는 USD 데이터에 의미를 부여하는 설계도입니다. 모든 소비자(툴)가 같은 스키마를 이해해야 데이터가 같은 뜻으로 해석됩니다. 파일을 usda에서 usdc로 바꾸는 것처럼 인코딩을 바꾼다고 해서 없던 의미가 생기지는 않습니다.\n\n기억 팁: 포맷 변경 ≠ 의미 추가.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 · 복습 키워드: 스키마는 합의된 의미를 주는 설계도",
+      "sourceIds": [
+        "R05",
+        "R32"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M8",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Text and binary USD preserve equivalent typed data; the consumer must interpret the custom property's intended meaning."
     }
   ]
 }
