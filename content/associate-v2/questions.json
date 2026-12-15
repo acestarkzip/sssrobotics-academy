@@ -4788,15 +4788,15 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "You want a weak default for a property that any other arc or local opinion can override. Which arc is designed for this?",
-      "stemKo": "다른 어떤 아크나 로컬 오피니언(Opinion)이든 덮어쓸 수 있는 약한 기본값을 프로퍼티에 주고 싶습니다. 이를 위해 설계된 아크는 무엇입니까?",
+      "stem": "In a simple strength comparison at the same composed scalar property, which arc is designed to supply a weak baseline that stronger applicable opinions can override?",
+      "stemKo": "같은 합성 스칼라 프로퍼티의 단순 강도 비교에서, 더 강한 유효 오피니언이 덮어쓸 수 있는 약한 기본값을 제공하도록 설계된 아크는 무엇입니까?",
       "options": [
         {
           "id": "A",
           "text": "Specializes",
           "textKo": "스페셜라이즈(Specializes)",
           "correct": true,
-          "explanationKo": "[정답] 스페셜라이즈는 LIVRPS의 맨 끝(S), 가장 약한 아크입니다. 기본값을 주되 다른 어떤 오피니언이든 이길 수 있게 합니다.",
+          "explanationKo": "[정답] 단순 LIVERPS 강도 비교에서 Specializes는 약한 기본 오피니언을 제공합니다. 더 강한 유효 오피니언으로 재정의할 수 있습니다.",
           "explanationEn": "Specializes provides weak baseline opinions that stronger contributions can override."
         },
         {
@@ -4804,7 +4804,7 @@
           "text": "Inherits",
           "textKo": "인헤릿(Inherits)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 공통값 = 가장 약함] 인헤릿(I)은 로컬 다음으로 강합니다. 레퍼런스나 배리언트의 값보다 이기므로 '약한 기본값'이 아닙니다.",
+          "explanationKo": "[오답] 단순 강도 비교에서 Inherits는 Specializes보다 강합니다. 이 문제의 약한 기본값 요구에는 Specializes가 적합합니다.",
           "explanationEn": "Inherits is relatively strong, immediately after local opinions, and is not the weakest baseline mechanism."
         },
         {
@@ -4825,7 +4825,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 가장 약한 기본값은 스페셜라이즈가 제공합니다.\n\n왜 그런가요?\nLIVRPS에서 S는 맨 끝입니다. 그래서 스페셜라이즈로 준 값은 '아무도 다른 값을 적지 않았을 때만' 쓰입니다. 기본값은 주되 어디서든 바꿀 수 있어야 할 때 고릅니다.\n\n기억 팁: S = 맨 끝 = 가장 약한 기본값.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 본문 2번째 문단(마지막 항목)",
+      "explanationKo": "정답: A. Specializes는 단순 LIVERPS 비교에서 가장 약한 아크로, 더 강한 유효 오피니언이 재정의할 기본값을 제공하는 데 적합합니다. 복잡한 중첩 합성에서는 실제 경로와 값 출처를 확인해야 하며 모든 상황에서 임의의 오피니언이 이긴다고 일반화하지 않습니다.",
       "sourceIds": [
         "R12"
       ],
@@ -5430,8 +5430,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "A conveyor prim locally authors kind=component and has a payload containing a Belt child. With payloads unloaded, is Belt present and is the local kind still component, respectively?",
-      "stemKo": "컨베이어 프림에 kind=component를 직접 작성하고 Belt 자식을 담은 페이로드를 연결했습니다. 미로드 상태에서 Belt가 존재하는지, kind가 component인지 순서대로 판단하세요.",
+      "stem": "An active, defined Conveyor prim has local kind=component with no competing kind opinion. Its payload is the only source of a Belt child. With that payload unloaded, is Belt present and is kind still component, respectively?",
+      "stemKo": "활성·정의된 Conveyor 프림에 경쟁하는 kind 오피니언 없이 kind=component를 로컬 작성했습니다. 페이로드가 Belt 자식의 유일한 출처입니다. 해당 페이로드를 언로드하면 Belt가 존재하는지, kind가 여전히 component인지 순서대로 판단하세요.",
       "options": [
         {
           "id": "A",
@@ -5467,7 +5467,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "왜 그런가요?\n페이로드를 언로드한 상태에서는 페이로드가 가져오는 내용(Belt)만 없고, 페이로드를 건 프림(/Conveyor)과 그 프림에 직접 적은 kind는 그대로 있습니다. '송장은 상자 밖' 설계를 코드로 확인하는 문제입니다.\n\n기억 팁: 언로드해도 상자 겉면 정보는 보인다.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "explanationKo": "왜 그런가요?\n페이로드를 언로드한 상태에서는 페이로드가 가져오는 내용(Belt)만 없고, 페이로드를 건 프림(/Conveyor)과 그 프림에 직접 적은 kind는 그대로 있습니다. '송장은 상자 밖' 설계를 코드로 확인하는 문제입니다.\n\n기억 팁: 언로드해도 상자 겉면 정보는 보인다.\n\n관련 레슨에서 해당 개념을 복습하세요.\n\n전제: Belt의 다른 합성 출처가 없고 Conveyor의 로컬 kind를 가리는 오피니언이 없습니다. 다른 출처가 있다면 결과를 별도로 확인해야 합니다.",
       "sourceIds": [
         "R10"
       ],
@@ -5503,7 +5503,7 @@
           "text": "Flatten the stage after each edit to keep one clean layer",
           "textKo": "편집할 때마다 스테이지를 평탄화해 깔끔한 레이어 하나를 유지한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 정리 = 비파괴] 평탄화는 레이어 구조와 출처를 없앱니다. 오히려 비파괴 작업 방식을 깨뜨립니다.",
+          "explanationKo": "[오답] 스테이지 평탄화는 합성 결과를 새 레이어로 내보내며 원래 합성 구조와 출처를 그대로 보존하지 않습니다. 원본 레이어를 직접 삭제하는 작업은 아니지만 일반적인 비파괴 작성 방식은 아닙니다.",
           "explanationEn": "Flattening removes much of the original layered composition structure and is not the ordinary non-destructive authoring workflow."
         },
         {
@@ -5532,7 +5532,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 원본 대신 내 레이어에 더 강한 오피니언을 적는 것입니다.\n\n왜 그런가요?\n남의 책에 직접 쓰지 않고 그 위에 포스트잇을 붙이는 것과 같습니다. 포스트잇을 떼면 원래 상태로 돌아가고, 누가 무엇을 바꿨는지도 레이어별로 남습니다.\n\n기억 팁: 비파괴 = 원본 위에 포스트잇.\n\n다시 볼 곳: 레슨 「비파괴 협업」 본문 1~2번째 문단",
+      "explanationKo": "정답: D. 원본 대신 내 레이어에 더 강한 오피니언을 적는 것입니다.\n\n왜 그런가요?\n남의 책에 직접 쓰지 않고 그 위에 포스트잇을 붙이는 것과 같습니다. 포스트잇을 떼면 원래 상태로 돌아가고, 누가 무엇을 바꿨는지도 레이어별로 남습니다.\n\n기억 팁: 비파괴 = 원본 위에 포스트잇.\n\n다시 볼 곳: 레슨 「비파괴 협업」 본문 1~2번째 문단\n\n오버라이드를 제거하면 다른 유효 오피니언에 따라 원래 값이 다시 보일 수 있습니다. 모든 경우에 정확히 이전 상태로 복원된다고 보장하지는 않습니다.",
       "sourceIds": [
         "R14"
       ],
@@ -5566,7 +5566,7 @@
           "text": "over",
           "textKo": "over",
           "correct": true,
-          "explanationKo": "[정답] over는 '여기서 정의하지는 않지만, 다른 곳에서 정의된 이 프림에 값을 덧씌운다'는 뜻입니다. 희소 오버라이드 레이어의 기본 재료입니다.",
+          "explanationKo": "[정답] over는 그 스펙 자체로 프림을 정의하지 않고 오피니언을 작성합니다. 다른 곳의 def와 합성할 수 있으며 def가 없어도 over 스펙 자체는 존재할 수 있습니다.",
           "explanationEn": "over adds opinions to a prim without providing a defining specifier."
         },
         {
@@ -5610,7 +5610,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "The over specifier authors opinions without itself defining the prim. It is useful for sparse overrides of prims defined elsewhere, such as changing only a robot's placement in a layout layer. Remember: def defines; over overlays; class defines an abstract class."
+      "explanationEn": "The over specifier authors opinions without itself defining the prim. It is useful for sparse overrides of prims defined elsewhere, such as changing only a robot's placement in a layout layer. Remember: def defines; over overlays; class defines an abstract class. An over spec may exist without a defining spec; it does not make the composed prim defined by itself."
     },
     {
       "id": "Q-D2-034",
@@ -5637,7 +5637,7 @@
           "text": "Set the stage's edit target to layout.usda first",
           "textKo": "먼저 스테이지의 편집 대상을 layout.usda로 설정한다",
           "correct": true,
-          "explanationKo": "[정답] stage.SetEditTarget(layer)로 편집 대상을 정하면 이후 작성하는 오피니언이 그 레이어에 기록됩니다. 기본 편집 대상은 루트 레이어입니다.",
+          "explanationKo": "[정답] layout.usda가 유효하고 편집 가능한 로컬 편집 대상이면 stage.SetEditTarget(layer) 등으로 지정한 후 작성합니다. 편집 대상은 저장 위치를 정하며 강도와는 별개입니다.",
           "explanationEn": "Setting the edit target directs subsequent authoring operations to the chosen layout layer."
         },
         {
@@ -5658,7 +5658,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 편집 대상(Edit Target)을 layout.usda로 설정합니다.\n\n왜 그런가요?\n편집 대상은 '지금 펜을 들고 있는 레이어'입니다. 이것을 잘못 두면 남의 레이어를 고치거나, 약한 레이어에 적어서 결과가 보이지 않는 문제가 생깁니다.\n\n기억 팁: Edit Target = 펜을 든 레이어.\n\n다시 볼 곳: 레슨 「비파괴 협업」 본문 3번째 문단",
+      "explanationKo": "정답: B. 편집 대상(Edit Target)을 layout.usda로 설정합니다.\n\n왜 그런가요?\n편집 대상은 '지금 펜을 들고 있는 레이어'입니다. 이것을 잘못 두면 남의 레이어를 고치거나, 약한 레이어에 적어서 결과가 보이지 않는 문제가 생깁니다.\n\n기억 팁: Edit Target = 펜을 든 레이어.\n\n다시 볼 곳: 레슨 「비파괴 협업」 본문 3번째 문단\n\n편집 가능한 유효 로컬 레이어인지 확인하고, 이후 작성 성공 여부와 실제 레이어에 기록된 값을 확인합니다.",
       "sourceIds": [
         "R14"
       ],
@@ -5701,7 +5701,7 @@
           "text": "Open the asset file and change the transform there",
           "textKo": "에셋 파일을 직접 열어 그 안의 트랜스폼을 바꾼다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 원본을 고치는 게 가장 빠르다] 다른 팀 소유 원본을 직접 고치는 파괴적 방식입니다. 그 에셋을 쓰는 모든 장면이 함께 바뀝니다.",
+          "explanationKo": "[오답] 다른 팀 소유 원본을 직접 수정하면 그 변경을 사용하는 다른 장면에 영향을 줄 수 있습니다. 버전 고정과 더 강한 오피니언에 따라 실제 반영 여부는 다릅니다.",
           "explanationEn": "Editing the source transform directly affects other scenes that use the asset and violates the stated ownership separation."
         },
         {
@@ -5709,7 +5709,7 @@
           "text": "Author an over on Robot_01's transform in the layout layer",
           "textKo": "layout 레이어에서 Robot_01 트랜스폼에 over를 작성한다",
           "correct": true,
-          "explanationKo": "[정답] 레이아웃 팀 자신의 레이어에 바꿀 값(위치)만 over로 적습니다. 에셋 원본은 그대로이고, 기구 팀의 이후 수정도 계속 반영됩니다.",
+          "explanationKo": "[정답] 배치팀 레이어에 필요한 위치만 작성합니다. 원본은 보존되며 호환되는 경로와 합성 구조에서 가리지 않은 원본 변경이 반영될 수 있습니다.",
           "explanationEn": "A sparse over in the layout layer changes the robot's placement without altering the reusable source."
         },
         {
@@ -5722,7 +5722,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 내 레이어에 over로 필요한 값만 적습니다.\n\n왜 그런가요?\n비파괴 협업의 기본은 '남의 파일은 읽기만, 내 파일에만 쓰기'입니다. over는 원본 프림에 값을 덧씌우는 지정자이고, 바꾼 값만 적는 희소 오버라이드라서 원본의 다른 변경은 그대로 흘러들어옵니다.\n\n기억 팁: 남의 파일은 읽기만, 내 파일에 over.\n\n다시 볼 곳: 레슨 「비파괴 협업」 본문 2번째 문단",
+      "explanationKo": "정답: C. 내 레이어에 over로 필요한 값만 적습니다.\n\n왜 그런가요?\n비파괴 협업의 기본은 '남의 파일은 읽기만, 내 파일에만 쓰기'입니다. over는 원본 프림에 값을 덧씌우는 지정자이고, 바꾼 값만 적는 희소 오버라이드라서 원본의 다른 변경은 그대로 흘러들어옵니다.\n\n기억 팁: 남의 파일은 읽기만, 내 파일에 over.\n\n다시 볼 곳: 레슨 「비파괴 협업」 본문 2번째 문단\n\n배치 레이어가 유효하고 충분히 강해야 하며 원본 업데이트는 버전·공개 경로·합성 상태가 호환될 때 반영됩니다.",
       "sourceIds": [
         "R14"
       ],
@@ -5748,15 +5748,15 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "After the layout team overrides Robot_01's position, the mechanical team updates the robot's geometry in the asset. What happens on the shot stage?",
-      "stemKo": "레이아웃 팀이 Robot_01의 위치를 오버라이드한 뒤, 기구 설계 팀이 에셋에서 로봇의 지오메트리를 업데이트했습니다. 샷 스테이지(Stage)에서는 어떻게 됩니까?",
+      "stem": "The layout team authors a stronger position override for Robot_01. The mechanical team updates only its geometry. The shot uses the updated asset, paths and composition structure remain compatible, and both contributions are loaded and unmasked. What happens?",
+      "stemKo": "배치팀이 Robot_01의 위치에 더 강한 오버라이드를 작성하고 기구팀은 형상만 업데이트합니다. 샷은 갱신된 에셋을 사용하고 경로와 합성 구조가 호환되며 두 기여 모두 로드되어 다른 오피니언에 가려지지 않습니다. 어떤 결과가 나타납니까?",
       "options": [
         {
           "id": "A",
           "text": "The shot must be rebuilt from scratch to pick up the change",
           "textKo": "변경을 반영하려면 샷을 처음부터 다시 만들어야 한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 원본이 바뀌면 재작업] 컴포지션은 열 때마다 레이어를 새로 합칩니다. 다시 만들 필요가 없습니다.",
+          "explanationKo": "[오답] 갱신된 참여 레이어를 사용하고 합성 구조가 유지된다면 샷 전체를 새로 만들 필요는 없습니다. 이미 열린 스테이지에서는 갱신을 반영할 절차가 필요할 수 있습니다.",
           "explanationEn": "Composition can reflect updated contributing layers without rebuilding the entire shot from scratch."
         },
         {
@@ -5882,7 +5882,7 @@
           "text": "No layout override; vendor unchanged",
           "textKo": "배치 오버라이드 없음, 원본 유지",
           "correct": false,
-          "explanationKo": "[오답 · 함정: Set은 아무 데도 안 쓴다] 편집 대상이 layout이므로 layout 레이어에 over \"Robot_01\"이 새로 생깁니다. 첫 값은 True입니다.",
+          "explanationKo": "[오답] 유효한 layout 편집 대상에 speed=0.5를 성공적으로 작성했으므로 필요한 속성 스펙이 그 레이어에 기록됩니다. 원본은 유지됩니다.",
           "explanationEn": "Authoring into the layout edit target creates the needed override rather than leaving it absent."
         },
         {
@@ -5911,7 +5911,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "왜 그런가요?\nSetEditTarget은 '지금부터 이 레이어에 쓴다'는 선언입니다. layout 레이어에는 원래 Robot_01이 없었으므로 over \"Robot_01\" 스펙이 생기고 거기에 0.5가 기록됩니다. 에셋 원본은 손대지 않습니다.\n\n기억 팁: 값이 어디서 왔든, 기록은 편집 대상에.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "explanationKo": "정답: B. layout 레이어에 speed=0.5가 작성되고 vendor 레이어의 speed=1은 유지됩니다.\n\n편집 대상은 새 오피니언의 작성 위치를 정합니다. 필요한 프림·속성 스펙은 생성될 수 있지만 기존 스펙이 이미 있으면 갱신할 수도 있습니다. 합성된 값의 강도와 실제 작성 위치를 구분하세요.",
       "sourceIds": [
         "R14"
       ],
@@ -5955,13 +5955,13 @@
           "text": "Up to two",
           "textKo": "최대 두 개",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 조합을 허용한다] 그런 개수 제한은 없습니다. 한 세트에서는 언제나 하나입니다.",
+          "explanationKo": "[오답] 한 세트에서 유효한 대안은 최대 하나 선택되며 선택이 없는 상태도 가능합니다.",
           "explanationEn": "There is no special two-variant allowance within one set."
         },
         {
           "id": "C",
-          "text": "One",
-          "textKo": "하나",
+          "text": "At most one",
+          "textKo": "최대 하나",
           "correct": true,
           "explanationKo": "[정답] 배리언트 세트마다 한 번에 하나만 선택됩니다. 그리퍼와 색상을 따로 고르려면 세트를 두 개 둡니다.",
           "explanationEn": "One variant can be selected in a given set; independent selections require separate sets."
@@ -5976,7 +5976,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 한 세트에서는 하나만 선택됩니다.\n\n왜 그런가요?\n배리언트 세트는 라디오 버튼과 같습니다. 같은 그룹에서는 하나만 켤 수 있습니다. 여러 축(gripper, color, lod)을 고르려면 축마다 세트를 하나씩 만듭니다.\n\n기억 팁: 배리언트 세트 = 라디오 버튼.\n\n다시 볼 곳: 레슨 「배리언트 세트」 본문 1번째 문단",
+      "explanationKo": "정답: C. 한 배리언트 세트에서는 유효한 대안이 최대 하나 선택됩니다. 유효한 선택이 없을 수도 있습니다. 그리퍼와 색상처럼 독립적인 선택은 별도 세트로 관리합니다.",
       "sourceIds": [
         "R11"
       ],
@@ -6010,7 +6010,7 @@
           "text": "A selection is fixed when the asset is created",
           "textKo": "선택은 에셋을 만들 때 고정된다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 에셋이 정하면 끝] 에셋은 기본 선택을 줄 뿐입니다. 장면 레이어에서 언제든 다른 선택을 적을 수 있습니다.",
+          "explanationKo": "[오답] 에셋의 초기 선택은 고정된 것이 아닙니다. 유효한 더 강한 작성 오피니언으로 변경할 수 있습니다.",
           "explanationEn": "The asset's initial selection is not permanently fixed; stronger opinions can change it."
         },
         {
@@ -6026,7 +6026,7 @@
           "text": "Selections are stored as time samples",
           "textKo": "선택은 프레임별 타임 샘플로 저장된다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 바뀌는 값 = 타임 샘플] 선택은 메타데이터라서 타임 샘플을 가질 수 없습니다. 시간에 따라 바꿀 수 없습니다.",
+          "explanationKo": "[오답] 선택은 메타데이터이므로 시간별 샘플을 지원하지 않습니다. 편집 또는 재합성으로 선택을 바꾸는 것은 가능합니다.",
           "explanationEn": "Variant selections are metadata, not time-sampled attribute values."
         },
         {
@@ -6136,15 +6136,15 @@
           "text": "Only metadata such as kind and assetInfo",
           "textKo": "kind, assetInfo 같은 메타데이터만",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 배리언트 = 설정 묶음] 메타데이터뿐 아니라 어떤 오피니언이든 넣을 수 있습니다.",
+          "explanationKo": "[오답] 메타데이터뿐 아니라 프로퍼티 값과 자식 프림 정의도 작성할 수 있습니다.",
           "explanationEn": "Variants can contain far more than metadata, including scene properties and prim definitions."
         },
         {
           "id": "B",
-          "text": "Any opinions: values, child prims, references, payloads",
-          "textKo": "모든 오피니언: 값, 자식 프림, 레퍼런스, 페이로드",
+          "text": "Scene opinions including values, child prims, references and payloads",
+          "textKo": "값, 자식 프림, 레퍼런스, 페이로드 등을 포함한 장면 오피니언",
           "correct": true,
-          "explanationKo": "[정답] 배리언트 안에는 어트리뷰트 값, 자식 프림, 레퍼런스, 페이로드 등 무엇이든 둘 수 있습니다. 예를 들어 suction 배리언트 안에서만 흡착컵을 레퍼런스할 수 있습니다.",
+          "explanationKo": "[정답] 배리언트 안에는 허용되는 값·자식 프림 정의·레퍼런스·페이로드 등을 작성할 수 있습니다. 일반 합성 및 네임스페이스 제약은 여전히 적용됩니다.",
           "explanationEn": "Variants may author values, child prims and composition arcs, such as a reference to a suction cup."
         },
         {
@@ -6165,7 +6165,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 배리언트 안에는 어떤 오피니언이든 넣을 수 있습니다.\n\n왜 그런가요?\n배리언트는 '이 선택일 때만 적용되는 작은 레이어'라고 생각하면 쉽습니다. 레이어에 적을 수 있는 것은 거의 다 배리언트 안에도 적을 수 있습니다.\n\n기억 팁: 배리언트 = 선택될 때만 켜지는 작은 레이어.\n\n다시 볼 곳: 레슨 「배리언트 세트」 본문 3번째 문단",
+      "explanationKo": "정답: B. 배리언트에는 허용되는 값, 자식 프림, 레퍼런스, 페이로드 등 장면 오피니언을 작성할 수 있습니다. 선택되면 해당 내용이 합성에 참여하지만 다른 오피니언과 합성 제약에 따라 최종 결과는 달라집니다. 배리언트는 단순 수치 프리셋이 아닙니다.",
       "sourceIds": [
         "R11"
       ],
@@ -6191,8 +6191,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A prim declares variantSets = \"color\" with a single variant \"red\" that sets x = 1, but no variant selection is authored anywhere. What is x?",
-      "stemKo": "어떤 프림(Prim)이 variantSets = \"color\"를 선언하고 x = 1을 설정하는 배리언트(Variant) \"red\" 하나만 가지고 있지만, 어디에도 배리언트 선택이 작성되어 있지 않습니다. x는 무엇입니까?",
+      "stem": "A prim declares a color variant set with one alternative red authoring x=1. There is no authored selection, applicable variant fallback, or other value source (including schema fallback) for x. What is the resolved value of x?",
+      "stemKo": "프림의 color 배리언트 세트에는 x=1을 작성한 red 대안 하나가 있습니다. 작성된 선택도, 적용되는 배리언트 폴백도 없으며 x에 대한 다른 값 출처(스키마 폴백 포함)도 없습니다. x의 해소된 값은 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -6215,7 +6215,7 @@
           "text": "No value; with no selection or fallback, nothing applies",
           "textKo": "값이 없다. 선택이나 폴백이 없으면 적용되지 않는다",
           "correct": true,
-          "explanationKo": "[정답] 선택이 없으면 어떤 배리언트도 적용되지 않습니다. red 안의 x = 1도 합성되지 않아 x는 값이 없습니다.",
+          "explanationKo": "[정답] 선택과 배리언트 폴백이 없으면 red가 기여하지 않습니다. 다른 값 출처도 없다는 조건이므로 x는 해소된 값이 없습니다.",
           "explanationEn": "Without a selection or fallback, the variant contributes no x value."
         },
         {
@@ -6228,7 +6228,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 선택이 없으므로 x에는 값이 없습니다.\n\n왜 그런가요?\n배리언트 내용은 '선택되었을 때만' 합성됩니다. 그래서 에셋을 만들 때 기본 선택을 꼭 적어 두는 것이 좋습니다. 그래야 장면에서 따로 고르지 않아도 기본 모습이 보입니다.\n\n기억 팁: 선택이 없으면 배리언트는 꺼져 있다.\n\n다시 볼 곳: 레슨 「배리언트 세트」 본문 2번째 문단",
+      "explanationKo": "정답: C. 값이 없습니다. 선택과 적용 가능한 배리언트 폴백이 없으므로 red는 합성되지 않고, x=1도 기여하지 않습니다. 다른 값 출처와 스키마 폴백도 없다는 전제이므로 해소된 값이 없습니다. 선택이 없는 상태 자체는 오류가 아닙니다.",
       "sourceIds": [
         "R11"
       ],
@@ -6322,8 +6322,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "A robot's gripper set has suction (child Cup) and twoFinger (child FingerL). Suction is selected first, then twoFinger. Which prim paths are composed in each selection?",
-      "stemKo": "로봇의 그리퍼 세트는 suction(Cup 자식), twoFinger(FingerL 자식)를 갖습니다. suction 선택 후 twoFinger로 바꿉니다. 각 선택에서 합성되는 경로는?",
+      "stem": "A defined active Robot has a gripper variant set whose only child definitions are Cup in suction and FingerL in twoFinger. Both selections succeed in sequence, first suction then twoFinger, with no other child opinions or load restrictions. Which prim paths are composed in each selection?",
+      "stemKo": "활성·정의된 Robot의 gripper 배리언트 세트에서 suction은 Cup, twoFinger는 FingerL만 자식으로 정의합니다. 다른 자식 오피니언이나 로드 제한 없이 suction, twoFinger 순서로 선택에 성공합니다. 각 선택에서 합성되는 경로는 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -6359,7 +6359,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "왜 그런가요?\nGetVariantEditContext() 안에서 만든 프림은 그 배리언트에만 속합니다. 선택을 바꾸면 스테이지에 보이는 프림 목록 자체가 바뀝니다.\n\n기억 팁: 선택이 바뀌면 자식 프림 목록도 바뀐다.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "explanationKo": "왜 그런가요?\nGetVariantEditContext() 안에서 만든 프림은 그 배리언트에만 속합니다. 선택을 바꾸면 스테이지에 보이는 프림 목록 자체가 바뀝니다.\n\n기억 팁: 선택이 바뀌면 자식 프림 목록도 바뀐다.\n\n관련 레슨에서 해당 개념을 복습하세요.\n\n이 예시는 두 선택 모두 성공했고 다른 합성 출처와 로드 제한이 없는 조건입니다.",
       "sourceIds": [
         "R11"
       ],
@@ -7504,7 +7504,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. CAD 결과를 퍼블리시하는 경계에 둡니다.\n\n왜 그런가요?\n검사는 산출물이 경계를 넘는 시점에 두는 것이 원칙입니다. 단위와 축 오류는 처음 넘어갈 때 잡으면 한 번만 고치면 되지만, 늦게 발견하면 모든 하위 작업을 다시 해야 합니다.\n\n기억 팁: 검사는 경계에서, 일찍.\n\n다시 볼 곳: 레슨 「워크플로 다이어그램」 본문 2번째 문단(검사 항목)",
+      "explanationKo": "정답: C. CAD 결과를 퍼블리시하는 경계에 둡니다.\n\n왜 그런가요?\n검사는 산출물이 경계를 넘는 시점에 두는 것이 원칙입니다. 단위와 축 오류는 처음 넘어갈 때 잡으면 한 번만 고치면 되지만, 늦게 발견하면 모든 하위 작업을 다시 해야 합니다.\n\n기억 팁: 검사는 경계에서, 일찍.\n\n다시 볼 곳: 레슨 「워크플로 다이어그램」 본문 2번째 문단(검사 항목)\n\n초기 인계 검증은 하위 소비자에게 잘못된 단위가 전달될 위험을 줄입니다. 후속 변환에서 단위나 축이 달라질 수 있으므로 필요한 수용 검사도 별도로 실시합니다.",
       "sourceIds": [
         "R16",
         "R17"
