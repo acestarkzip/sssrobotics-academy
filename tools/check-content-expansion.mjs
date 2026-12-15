@@ -89,7 +89,7 @@ for(const id of ['Q-D1-067','Q-D4-051','QM-09-046']){
 assert(!liveById.get('Q-D1-002').explanationKo.includes('오답 A는'));
 assert(!liveById.get('Q-D4-010').explanationKo.includes('선택지 A의 함정'));
 const bilingualArchive=read('content/associate-v2/questions.previous-bilingual-v4-20261215.json').questions;
-assert.equal(bilingualArchive.length,48);
+assert.equal(bilingualArchive.length,49);
 const revisionStart=html.indexOf('function questionRevision('),revisionEnd=html.indexOf('function cleanBankDraft(',revisionStart);
 vm.runInContext(html.slice(revisionStart,revisionEnd),ctx);
 for(const old of bilingualArchive){
@@ -98,7 +98,7 @@ for(const old of bilingualArchive){
  assert.deepEqual(current.options.map(o=>[o.id,o.correct]),old.options.map(o=>[o.id,o.correct]));
  assert.notEqual(ctx.questionRevision(current),ctx.questionRevision(old));
 }
-assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',48)"));
+assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',49)"));
 console.log('PASS: 850 canonical bilingual question and explanation fields, 3400 options, objective links, answer IDs, targeted language parity and archived prior revisions');
 
 /* v4.0 stage 2: guard targeted Korean technical qualifications. */
@@ -262,3 +262,20 @@ assert(liveById.get('Q-D1-009').explanationEn.includes('kilogramsPerUnit = 1'));
 assert(liveById.get('QM-05-017').options.find(o=>o.correct).explanationKo.includes('소비 애플리케이션'));
 assert(liveById.get('QM-06-009').options.find(o=>o.id==='B').explanationKo.includes('물리 속성의 유효성'));
 console.log('PASS: targeted mass, class rendering and physics-validation explanation qualifiers');
+
+/* P0: explicit independent copy condition and exact M1 previous revision recovery. */
+{
+ const q=liveById.get('QM-01-026'), old=bilingualArchive.find(x=>x.id===q.id);
+ assert(q.stem.includes('without a shared body definition or reference'));
+ assert(q.stemKo.includes('공유 레퍼런스 없이'));
+ assert(old && ctx.questionRevision(q)!==ctx.questionRevision(old));
+ assert.equal(q.answer,old.answer);assert.deepEqual(q.options,old.options);
+ const src=html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'));
+ const r=new Function(src+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
+ const qs=merged.forms.M1.map(id=>id===old.id?old:liveById.get(id));const pos=qs.findIndex(x=>x.id===old.id),started=Date.now()-120000;
+ const saved=r.serializeBank({id:'p0-m1-archive',qs,orders:qs.map(x=>[...x.options].reverse()),answers:{[pos]:'A'},flags:[pos,0],pos,timed:true,started,end:started+3600000,source:'bank',form:'M1'});
+ assert.equal(r.restoreBankDraft(saved,liveQuestions),null);
+ const restored=r.restoreBankDraft(saved,r.priorRevisionPool(saved,liveQuestions,bilingualArchive));assert(restored);assert.deepEqual(r.serializeBank(restored),saved);
+ assert.equal(r.restoreBankDraft(saved,r.priorRevisionPool(saved,liveQuestions,[])),null);
+}
+console.log('PASS: explicit M1 copy condition, old revision recovery and missing archive rejection');

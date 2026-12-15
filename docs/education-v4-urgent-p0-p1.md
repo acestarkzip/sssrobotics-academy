@@ -1,0 +1,6 @@
+# P0/P1 urgent release sequence — HOLD
+2026-12-15 KST. Base dd991bb2fe627f7a05f385b4a43d78f688278eb5, four CI workflows successful at observation.
+
+P0: content correctness, previous PR integration, learner state integrity. P1: beginner comprehension, adaptive review, readiness. No feature expansion or design/admin work before P0 gates. In this change: QM-01-026 explicitly states independently copied robot definitions, no common reference. Correct option A and option order unchanged; updated active M1, expansion duplicate and fast shard. Exact previous record appended to archive (49 distinct IDs); reader and guard counts aligned. Added actual M1 browser restoration test plus revision-aware mixed draft assertions. Existing storage schema unchanged. Sources: https://docs.nvidia.com/learn-openusd/latest/creating-composition-arcs/variant-sets/what-are-variant-sets.html ; https://openusd.org/release/intro.html .
+
+Remaining: ledger-based semantic audit, separate #135/#140 archives and unique changes, #143 dense-passage previews, full latest-head CI and real devices. Preserve prior records; no production merge or deploy until gates pass. P1 readiness should distinguish first-attempt and repeated performance; adaptive review should prioritize concept-linked errors, not present uncalibrated pass probabilities. No P1 implementation in this commit.

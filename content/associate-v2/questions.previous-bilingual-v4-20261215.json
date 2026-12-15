@@ -3110,6 +3110,71 @@
         "reviewedOn": "2026-12-11"
       },
       "explanationEn": "Flattening the whole stage normally bakes the effective selected variant; preserve the original layered asset for downstream selection."
+    },
+    {
+      "id": "QM-01-026",
+      "domainId": "D2",
+      "objectiveId": "2.6",
+      "lessonIds": [
+        "L-D2-06"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A designer put the complete robot (body, flange and gripper) inside each of three gripper variants. The body design now changes. What is the consequence, and the better design?",
+      "stemKo": "디자이너가 그리퍼 배리언트 세 개 각각에 로봇 전체(본체, 플랜지, 그리퍼)를 넣었습니다. 이제 본체 디자인이 바뀝니다. 그 결과와 더 나은 설계는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The body must be fixed three times; keep shared parts outside variants",
+          "textKo": "본체를 세 번 고쳐야 한다. 공통 부분은 배리언트 밖에 둔다",
+          "correct": true,
+          "explanationKo": "[정답] 본체 정의가 세 배리언트에 독립적으로 복제되어 있다면 세 정의를 갱신해야 합니다. 공통 본체와 플랜지를 밖에 두면 중복을 줄일 수 있습니다.",
+          "explanationEn": "For independently duplicated body definitions, update each copy or factor the common body outside the alternatives. Shared references are a different design; they need not require three independent edits."
+        },
+        {
+          "id": "B",
+          "text": "USD updates all three copies automatically, so nothing is needed",
+          "textKo": "USD가 세 사본을 자동으로 맞춰 주므로 할 일이 없다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 복사본이 연결되어 있다] 배리언트 안의 내용은 서로 독립된 오피니언입니다. 자동으로 동기화되지 않습니다.",
+          "explanationEn": "Independently authored copies do not update automatically; put common content outside variants."
+        },
+        {
+          "id": "C",
+          "text": "Only the selected variant must be fixed; the others never load",
+          "textKo": "선택된 배리언트만 고치면 된다. 나머지는 로드되지 않는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 안 쓰는 배리언트는 무시해도 된다] 나중에 선택을 바꾸면 고치지 않은 옛 본체가 나타납니다.",
+          "explanationEn": "A stale unselected alternative may become visible when selected later."
+        },
+        {
+          "id": "D",
+          "text": "Move the whole robot into three separate sublayers instead",
+          "textKo": "로봇 전체를 서브레이어 세 개로 나눠 옮긴다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어로 나누면 해결] 서브레이어는 대안 선택 기능이 없고, 본체 중복 문제도 그대로 남습니다.",
+          "explanationEn": "Sublayers alone do not solve named alternative selection or duplicated content."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 독립적으로 복제한 본체 정의는 각각 갱신해야 합니다.\n\n왜 그런가요?\nOpenUSD는 독립 복사본을 자동 동기화하지 않습니다. 본체·플랜지처럼 공통인 정의를 배리언트 밖에 두고 그리퍼 차이만 작성하면 공통 변경을 한 곳에서 관리할 수 있습니다. 공유 레퍼런스로 연결된 경우는 독립 복제와 다릅니다.\n\n기억 팁: 공통은 밖, 차이만 안.\n\n다시 볼 곳: 레슨 「배리언트 세트」 · 설계 원칙",
+      "sourceIds": [
+        "R11",
+        "R29"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M1",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "For independently duplicated body definitions, update each copy or factor the common body outside the alternatives. Shared references are a different design; they need not require three independent edits."
     }
   ]
 }

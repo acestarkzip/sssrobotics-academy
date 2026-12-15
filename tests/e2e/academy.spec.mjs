@@ -1238,3 +1238,22 @@ test('Selection recovery: practice hints are selectable; timed tools still suppr
   await expect(page.locator('#wordToolbar button').filter({hasText:'번역'})).toBeVisible();
   expect(await page.evaluate(()=>{const q=bankRun.qs[bankRun.pos];return questionHelpMarkup(q,true)===''&&!wordTools(true).includes('showSelectedWord')})).toBe(true);
 });
+
+test('Archived M1 timed draft restores exact previous revision after reload', async ({page})=>{
+ await page.goto('/');
+ const saved=await page.evaluate(async()=>{
+  const data=await (await fetch('content/associate-v2/mock-rounds/20261214-v1/M1.json')).json();const current=Array.isArray(data)?data:data.questions;
+  const archive=(await (await fetch('content/associate-v2/questions.previous-bilingual-v4-20261215.json')).json()).questions;
+  const prior=archive.find(q=>q.id==='QM-01-026');const qs=current.map(q=>q.id===prior.id?prior:q);const pos=qs.findIndex(q=>q.id===prior.id);
+  const now=Date.now();const draft=serializeBank({id:'p0-archive-m1',qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:'A'},flags:[0,pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form:'M1'});
+  const stored=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sss-academy-v1',JSON.stringify(stored));return draft;
+ });
+ expect(saved.ids).toHaveLength(55);
+ await page.reload();
+ await page.evaluate(()=>resumeBank());
+ await expect(page.locator('.quiz-position')).toBeVisible();
+ const actual=await page.evaluate(()=>({draft:serializeBank(bankRun),prior:bankRun.priorRevision}));
+ expect(actual.prior).toBe(true);
+ expect(actual.draft).toEqual(saved);
+});
+
