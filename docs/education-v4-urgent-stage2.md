@@ -6,3 +6,6 @@ Recounted current CSVs: 57/850 semantic records, 26/300 help records, 43/63 scre
 Sources: https://openusd.org/release/api/class_usd_stage.html ; https://openusd.org/release/api/class_usd_attribute.html ; https://docs.nvidia.com/learn-openusd/latest/composition-basics/references.html ; https://openusd.org/release/glossary.html .
 
 Remaining 790 semantic records, 274 help records, 17 screening candidates, unique PR reconciliation, real learner/device checks, first-attempt vs repeated performance and concept-based adaptive review. Production HOLD.
+
+## P1 implementation
+Added recent seven-day observed first/repeated response breakdown on readiness panel (legacy aggregate records excluded from split, original aggregate metrics preserved; observed first is not lifetime first). Reuses existing outcome records, no state schema or write-path changes. Smart queue now fills after up to six direct wrongs with distinct same-objective practice items, weighted by recorded errors, then domain fallback. Added pure-function regression cases in dashboard checks. Local extracted function fixtures and inline JS parse pass; full CI/browser tests required. Previous browser job WebKit was cancelled, Chromium/Firefox passed; do not interpret cancellation as a pass.

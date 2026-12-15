@@ -283,3 +283,25 @@ assert.equal(monthly.length,2);assert.equal(monthly[0].key,'2026-11');
 const repeatedQueue=ctx.examFocusQueue(practice,practice,['Q0','Q1','Q2','Q3','Q4','Q5','Q6'],empty.ranked,10,new Map([['Q6',5]]));
 assert.equal(repeatedQueue[0].id,'Q6');assert.equal(new Set(repeatedQueue.map(q=>q.id)).size,10);
 console.log('PASS: filtered date/mode analytics, weighted trend, outcome integrity, repeat prioritization and legacy records');
+
+/* Urgent stage 2: no storage migration; observed first vs repeated answered items. */
+vm.runInContext(html.slice(html.indexOf('function observedAttemptStats('),html.indexOf('function examFocusReadiness(')),phase4);
+const attemptHistory=[
+ {date:'2026-12-01',total:2,correct:1,outcomes:[[id,1]]},
+ {date:'2026-12-08',total:1,correct:1},
+ {date:'2026-12-12',total:3,correct:1,outcomes:[[id,1],[id2,0]]},
+ {date:'2026-12-13',total:3,correct:2,outcomes:[[id2,3],['Q-D3-001',1],['Q-D4-001',2]]},
+ {date:'2026-12-14',total:1,correct:1,outcomes:[['Q-D1-002',1]]}
+];
+const snapshot=JSON.stringify(attemptHistory);
+const attempts=phase4.observedAttemptStats(attemptHistory,'2026-12-13');
+assert.equal(JSON.stringify(attempts),JSON.stringify({first:{total:2,correct:1},repeat:{total:3,correct:2},legacy:1}));
+assert.equal(JSON.stringify(attemptHistory),snapshot);
+assert.match(phase4.observedAttemptMarkup(attemptHistory,'2026-12-13'),/기록상 첫 응답/);
+assert.match(phase4.observedAttemptMarkup(attemptHistory,'2026-12-13'),/상세 응답이 없는 과거 기록 1회/);
+assert.match(phase4.observedAttemptMarkup([],'2026-12-13'),/—/);
+const objectivePool=[{id:'wrong',domainId:'D2',objectiveId:'2.4'},{id:'other-domain',domainId:'D1',objectiveId:'1.1'},{id:'same-concept',domainId:'D2',objectiveId:'2.4'},{id:'different-concept',domainId:'D2',objectiveId:'2.1'}];
+const conceptQueue=ctx.examFocusQueue(objectivePool,objectivePool,['wrong'],empty.ranked,3,new Map([['wrong',4]]));
+assert.equal(conceptQueue[0].id,'wrong');assert.equal(conceptQueue[1].id,'same-concept');assert.equal(new Set(conceptQueue.map(q=>q.id)).size,3);
+assert.equal(ctx.examFocusQueue(objectivePool,objectivePool,[],empty.ranked,2)[0].id,'other-domain');
+console.log('PASS: observed first/repeated response separation, legacy exclusion, immutable history, concept-linked review priority');
