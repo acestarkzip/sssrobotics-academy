@@ -7730,7 +7730,7 @@
           "text": "The stage refuses to open until the override is removed",
           "textKo": "오버라이드를 지울 때까지 스테이지가 열리지 않는다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 경로 불일치 = 오류] 스테이지는 정상적으로 열립니다. 문제는 아무 경고 없이 값이 빠진다는 점입니다.",
+          "explanationKo": "[오답] 경로 불일치만으로 스테이지 열기가 실패하지는 않습니다. 진단 여부는 도구와 상황에 따라 다릅니다.",
           "explanationEn": "A path mismatch does not inherently prevent the stage from opening."
         },
         {
@@ -7754,12 +7754,12 @@
           "text": "USD automatically remaps the override onto the renamed EndEffector",
           "textKo": "USD가 오버라이드를 EndEffector로 자동 재연결한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: USD가 이름 변경을 추적] 프림 이름 변경은 추적되지 않습니다. 경로가 다르면 다른 프림입니다.",
+          "explanationKo": "[오답] 독립적인 샷의 기존 오피니언이 이름 변경을 자동으로 따라간다고 가정할 수 없습니다.",
           "explanationEn": "USD does not automatically infer this rename and migrate independent downstream opinions."
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 오버라이드가 바뀐 프림에 적용되지 않고 남습니다.\n\n왜 그런가요?\nover는 경로로 대상을 찾습니다. 이름이 바뀌면 같은 경로에 정의된 프림이 없으므로, 오버라이드는 '아무 것도 아닌 over'로 남고 오류도 나지 않습니다. 조용히 깨지기 때문에 더 위험합니다.\n\n기억 팁: 이름 변경 = 주소 변경, 오류 없이 조용히 깨진다.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 본문 1번째 문단",
+      "explanationKo": "정답: C. 기존 경로에 작성된 over는 새 EndEffector에 적용되지 않습니다. 다른 정의가 없다면 기존 프림은 조회 가능하지만 IsDefined()는 false입니다. 스테이지 열기가 반드시 실패하는 것은 아니며 진단 여부는 도구에 따라 다릅니다. 별도 마이그레이션이나 적절한 NamespaceEditor 작업으로 의존 경로를 수정할 수 있습니다.",
       "sourceIds": [
         "R15"
       ],
@@ -7874,7 +7874,7 @@
           "text": "Name the root Robot_v1_4_0 and rename it for every release",
           "textKo": "루트 프림을 Robot_v1_4_0으로 하고 릴리스마다 이름을 바꾼다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이름에 버전이 보이면 편하다] 릴리스마다 프림 경로가 바뀌어 하위 오버라이드가 모두 깨집니다.",
+          "explanationKo": "[오답] 공개 경로가 바뀌면 그 경로에 의존하는 오버라이드가 깨질 수 있습니다.",
           "explanationEn": "Renaming the public prim each release risks breaking downstream paths."
         },
         {
@@ -7882,12 +7882,12 @@
           "text": "Keep the prim name stable and record versions in assetInfo",
           "textKo": "프림 이름은 고정하고 버전은 assetInfo에 기록한다",
           "correct": true,
-          "explanationKo": "[정답] 프림 이름(정체성)은 그대로 두고, 버전(릴리스)은 assetInfo나 버전 관리 시스템에 적습니다. 경로가 바뀌지 않아 하위 작업이 안전합니다.",
+          "explanationKo": "[정답] 안정적 경로와 별도 버전 기록을 사용합니다. 이것만으로 모든 하위 호환성이 보장되지는 않습니다.",
           "explanationEn": "Stable prim identity and separate version metadata serve different purposes."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 프림 이름은 고정하고 버전은 assetInfo에 적습니다.\n\n왜 그런가요?\n세 가지 이름을 구분하면 됩니다. 정체성(무엇인가, GripperTwoFinger), 배치(어디에 있나, /Cell/Robot_03/Gripper), 릴리스(어느 버전인가, v1.4.0)입니다. 버전은 경로 밖에 기록해야 합니다.\n\n기억 팁: 이름은 고정, 버전은 따로.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 본문 2번째 문단",
+      "explanationKo": "정답: D. 안정적인 프림 경로와 별도 릴리스 식별자를 유지합니다. assetInfo의 version은 출처를 기록하는 메타데이터이며 실제 참조 버전을 선택하거나 검증하지 않습니다. 버전 관리 시스템과 에셋 리졸버의 실제 해석 결과를 별도로 확인합니다.",
       "sourceIds": [
         "R15"
       ],
@@ -7929,7 +7929,7 @@
           "text": "Flatten all downstream shots first so they no longer depend on paths",
           "textKo": "먼저 모든 하위 샷을 평탄화해 경로 의존을 없앤다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 평탄화로 의존성 제거] 평탄화하면 레이어 구조를 잃고 에셋 업데이트도 더는 받을 수 없습니다.",
+          "explanationKo": "[오답] 평탄화는 작성 구조와 기존 업데이트 연결을 잃을 수 있으며 모든 경로 의존을 제거하지는 않습니다.",
           "explanationEn": "Flattening sacrifices authoring structure and live dependency updates."
         },
         {
@@ -7937,7 +7937,7 @@
           "text": "Rename freely, because composition adapts overrides to new paths",
           "textKo": "컴포지션이 오버라이드를 새 경로에 맞춰 주므로 자유롭게 바꾼다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: USD가 알아서 맞춘다] 컴포지션은 경로 변경을 추적하지 않습니다. 오버라이드가 조용히 빠집니다.",
+          "explanationKo": "[오답] 별도 경로 마이그레이션 없이 임의의 이름 변경이 자동 복구된다고 가정할 수 없습니다.",
           "explanationEn": "Composition does not automatically repair arbitrary downstream overrides after renames."
         },
         {
@@ -7950,7 +7950,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 경로를 계약으로 다뤄 공지·매핑·검증을 함께 합니다.\n\n왜 그런가요?\n계층을 바꾸는 것 자체는 막을 수 없지만, 하위 작업을 잃지 않게 바꿀 수는 있습니다. 공지, 이전·이후 경로 표, 영향받는 샷 검증을 한 묶음으로 진행합니다.\n\n기억 팁: 경로 변경 = 계약 변경, 공지와 매핑이 필수.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 본문 1번째, 3번째 문단",
+      "explanationKo": "정답: A. 공개 경로 변경을 공지하고 이전·이후 경로를 매핑하며 의존 샷을 검증합니다. NamespaceEditor는 등록된 의존 스테이지의 로드된 경로를 수정할 수 있지만 미로드 페이로드나 미선택 배리언트의 의존성까지 자동으로 발견하지는 못합니다. 평탄화만으로 모든 경로 의존이 사라지는 것도 아닙니다.",
       "sourceIds": [
         "R15"
       ],
