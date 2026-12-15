@@ -925,8 +925,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A stage authors upAxis = \"Z\" and metersPerUnit = 0.001. A cube prim has size = 100. How large is the cube in meters?",
-      "stemKo": "스테이지에 upAxis = \"Z\"와 metersPerUnit = 0.001이 작성되어 있습니다. 큐브 프림의 size = 100입니다. 큐브의 크기는 몇 미터입니까?",
+      "stem": "A stage authors upAxis = \"Z\" and metersPerUnit = 0.001. A cube prim has size = 100 and no scale transform on itself or its ancestors. What is its edge length in meters?",
+      "stemKo": "스테이지에 upAxis = \"Z\"와 metersPerUnit = 0.001이 작성되어 있습니다. 큐브 프림의 size = 100이고 자신과 상위 프림에 스케일 변환이 없습니다. 한 변의 길이는 몇 미터입니까?",
       "options": [
         {
           "id": "A",
@@ -1540,15 +1540,15 @@
         },
         {
           "id": "D",
-          "text": "Every shot using the asset changes, against the owner's plans",
-          "textKo": "에셋을 쓰는 모든 샷이 바뀌고 소유 팀 작업과 충돌한다",
+          "text": "The change can affect dependent shots that do not override the transform, violating the asset owner's boundary",
+          "textKo": "해당 변환을 오버라이드하지 않은 종속 샷에 영향을 줄 수 있고 에셋 소유권 경계를 침범한다",
           "correct": true,
-          "explanationKo": "[정답] 원본을 직접 고치면 비파괴 원칙이 깨집니다. 모든 사용처에 퍼지고, 소유 팀이 다음 버전을 내면 내 수정이 덮어써질 수도 있습니다.",
+          "explanationKo": "[정답] 공유 에셋의 변경은 해당 변환을 더 강하게 오버라이드하지 않은 종속 샷에 영향을 줄 수 있습니다. 특정 샷의 배치는 그 샷의 레이아웃 레이어에 작성합니다.",
           "explanationEn": "The shared edit can affect other shots and conflict with the asset owner's intended release."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 원본을 고치면 모든 사용처에 영향이 퍼지고 소유권이 깨집니다.\n\n왜 그런가요?\n비파괴 협업은 남의 원본 파일을 고치지 않고 내 레이어에 내 오피니언만 적는 방식입니다. 한 샷의 위치 변경은 그 샷의 layout 레이어에 over로 적어야 다른 샷과 에셋 팀에 영향을 주지 않습니다.\n\n기억 팁: 남의 파일은 읽기만, 내 변경은 내 레이어에.\n\n다시 볼 곳: 레슨 「비파괴 협업」 · 복습 키워드: 비파괴 협업이란",
+      "explanationKo": "공유 에셋의 변경은 해당 변환을 더 강하게 오버라이드하지 않은 종속 샷에 영향을 줄 수 있습니다. 특정 샷의 배치는 그 샷의 레이아웃 레이어에 작성합니다.\n\n복습: 연결된 레슨.",
       "sourceIds": [
         "R14"
       ],
