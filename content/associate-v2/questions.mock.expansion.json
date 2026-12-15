@@ -1576,8 +1576,8 @@
           "text": "The body must be fixed three times; keep shared parts outside variants",
           "textKo": "본체를 세 번 고쳐야 한다. 공통 부분은 배리언트 밖에 둔다",
           "correct": true,
-          "explanationKo": "[정답] 공통 내용을 배리언트마다 복사하면 수정할 때 모든 배리언트를 고쳐야 합니다. 본체와 플랜지는 밖에, 그리퍼만 안에 둡니다.",
-          "explanationEn": "All duplicated body definitions would need updating; share them outside the variants."
+          "explanationKo": "[정답] 본체 정의가 세 배리언트에 독립적으로 복제되어 있다면 세 정의를 갱신해야 합니다. 공통 본체와 플랜지를 밖에 두면 중복을 줄일 수 있습니다.",
+          "explanationEn": "For independently duplicated body definitions, update each copy or factor the common body outside the alternatives. Shared references are a different design; they need not require three independent edits."
         },
         {
           "id": "B",
@@ -1605,7 +1605,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 공통 부분을 배리언트 밖으로 빼야 수정이 한 번으로 끝납니다.\n\n왜 그런가요?\n배리언트에는 '다른 부분'만 넣는 것이 설계 원칙입니다. 그래야 본체 수정이 모든 선택에 한 번에 반영되고, 중복도 사라집니다.\n\n기억 팁: 공통은 밖, 차이만 안.\n\n다시 볼 곳: 레슨 「배리언트 세트」 본문 4번째 문단",
+      "explanationKo": "정답: A. 독립적으로 복제한 본체 정의는 각각 갱신해야 합니다.\n\n왜 그런가요?\nOpenUSD는 독립 복사본을 자동 동기화하지 않습니다. 본체·플랜지처럼 공통인 정의를 배리언트 밖에 두고 그리퍼 차이만 작성하면 공통 변경을 한 곳에서 관리할 수 있습니다. 공유 레퍼런스로 연결된 경우는 독립 복제와 다릅니다.\n\n기억 팁: 공통은 밖, 차이만 안.\n\n다시 볼 곳: 레슨 「배리언트 세트」 · 설계 원칙",
       "sourceIds": [
         "R11",
         "R29"
@@ -1622,7 +1622,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Keep common robot structure outside the variant set and author only differences inside the alternatives. This reduces duplicated maintenance."
+      "explanationEn": "For independently duplicated body definitions, update each copy or factor the common body outside the alternatives. Shared references are a different design; they need not require three independent edits."
     },
     {
       "id": "QM-01-027",
@@ -12298,8 +12298,8 @@
           "text": "Which team must win when two teams conflict",
           "textKo": "두 팀이 충돌할 때 어느 팀이 이겨야 하는지",
           "correct": true,
-          "explanationKo": "[정답] 서브레이어 순서는 강도입니다. 충돌 시 이겨야 할 작업을 앞(더 강한 위치)에 둡니다.",
-          "explanationEn": "Sublayer ordering expresses which competing local opinions should be stronger."
+          "explanationKo": "[정답] 같은 부모 아래 경쟁하는 서브레이어의 순서는 오피니언 강도 정책을 나타냅니다. 앞쪽 서브레이어가 더 강하지만 더 강한 상위 오피니언과 다른 합성 조건도 고려합니다.",
+          "explanationEn": "Sublayer order represents the intended precedence of competing opinions among relevant sibling layers, not team chronology. Account for stronger contributions and agreed ownership."
         },
         {
           "id": "B",
@@ -12327,7 +12327,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 순서는 충돌 시 어느 워크스트림이 이겨야 하는지를 나타냅니다.\n\n왜 그런가요?\n워크스트림 모델링은 책임 정의 → 레이어 배치 → 강도 순서로 진행합니다. 서브레이어 순서를 작업 순서로 오해하는 것은 흔한 실수입니다.\n\n기억 팁: 앞 = 이겨야 할 팀.\n\n다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 · 복습 키워드: 레이어 배치와 강도 순서",
+      "explanationKo": "정답: A. 관련 형제 서브레이어 간 경쟁 오피니언의 우선순위를 나타냅니다.\n\n왜 그런가요?\n먼저 팀별 소유권을 합의하고, 같은 부모 아래 서브레이어 목록에서 필요한 우선순위를 정합니다. 앞쪽 레이어가 뒤쪽보다 강하지만 루트·세션 등의 더 강한 기여 및 합성 규칙도 결과에 영향을 줄 수 있습니다. 팀 이름이나 작업 완료 시각 자체가 강도를 결정하는 것은 아닙니다.\n\n기억 팁: 형제 서브레이어 순서 = 강도 정책, 작업 시각 아님.\n\n다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 · 레이어 배치와 강도 순서",
       "sourceIds": [
         "R14",
         "R12"
@@ -12344,7 +12344,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "The sublayer order should express the intended opinion-strength policy when workstreams author competing values. Place the team contribution that must prevail earlier among the relevant sibling sublayers, while respecting ownership and other stronger contributions. Remember: order represents precedence, not chronology."
+      "explanationEn": "Sublayer order represents the intended precedence of competing opinions among relevant sibling layers, not team chronology. Account for stronger contributions and agreed ownership."
     },
     {
       "id": "QM-04-032",
@@ -20750,15 +20750,15 @@
           "text": "Whole stage: no; layer stack only: yes",
           "textKo": "스테이지 전체: 아니오 / 레이어 스택만: 예",
           "correct": true,
-          "explanationKo": "[정답] 스테이지 전체 평탄화는 레퍼런스를 풀어 결과만 남기고, 레이어 스택 평탄화는 서브레이어만 합치고 레퍼런스·배리언트는 그대로 둡니다.",
-          "explanationEn": "Flattening the composed stage resolves references into the output; flattening only the local layer stack preserves the reference arc in this scenario."
+          "explanationKo": "[정답] 원래 에셋 레퍼런스는 전체 평탄화에서 해소되고 레이어 스택 평탄화에서 유지됩니다. 인스턴싱 보존용 새 내부 레퍼런스와 구분합니다.",
+          "explanationEn": "B describes the original authored asset reference: stage flattening resolves it, while local layer-stack flattening retains it. Stage flattening may generate new internal references to preserve scenegraph instancing; these are not the original asset arc."
         },
         {
           "id": "C",
           "text": "Yes in both results",
           "textKo": "두 결과 모두 예",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 평탄화는 아크를 유지] 스테이지 전체 평탄화는 모든 아크를 풀어 하나의 결과로 굽습니다.",
+          "explanationKo": "[오답] 원래 레퍼런스는 해소됩니다. 인스턴싱 보존용 새 내부 레퍼런스는 별개의 예외입니다.",
           "explanationEn": "Whole-stage flattening does not normally preserve that authored reference arc."
         },
         {
@@ -20771,7 +20771,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 전체 평탄화는 레퍼런스를 굽고, 레이어 스택 평탄화는 레퍼런스를 남깁니다.\n\n왜 그런가요?\n다른 팀이 배리언트를 계속 고를 수 있어야 하면, 서브레이어만 합치는 레이어 스택 평탄화가 맞습니다. 스테이지 전체 평탄화는 현재 선택된 결과만 남깁니다.\n\n기억 팁: 전체 평탄화 = 굽기, 레이어 스택 평탄화 = 합치기.\n\n다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 · 복습 키워드: USD 지원",
+      "explanationKo": "정답: B. 원래 작성된 에셋 레퍼런스를 기준으로 전체 평탄화는 해소하고 레이어 스택 평탄화는 유지합니다.\n\n왜 그런가요?\nStage.Flatten은 원래 합성 아크를 해소하고 현재 합성 결과를 기록합니다. FlattenLayerStack은 로컬 서브레이어를 합치면서 다른 아크를 유지합니다. 단, 전체 평탄화에서 인스턴싱 보존을 위한 새 내부 레퍼런스가 생성될 수 있습니다.\n\n기억 팁: 원래 아크와 새 내부 참조를 구분.\n\n다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 · 레퍼런스 예외 구분",
       "sourceIds": [
         "R16",
         "R17"
@@ -20789,7 +20789,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Flattening the composed stage resolves references into the output; flattening only the local layer stack preserves the reference arc in this scenario."
+      "explanationEn": "B describes the original authored asset reference: stage flattening resolves it, while local layer-stack flattening retains it. Stage flattening may generate new internal references to preserve scenegraph instancing; these are not the original asset arc."
     },
     {
       "id": "QM-06-052",
