@@ -1014,8 +1014,8 @@
           "text": "All of its opinions, at the same paths, in the layer stack",
           "textKo": "그 레이어의 모든 오피니언을 같은 경로 그대로",
           "correct": true,
-          "explanationKo": "[정답] 서브레이어는 레이어 전체를 레이어 스택에 겹쳐 쌓습니다. 각 오피니언은 원래 경로 그대로 합쳐집니다.",
-          "explanationEn": "Sublayers contribute their opinions at their existing paths, subject to strength."
+          "explanationKo": "[정답] 서브레이어는 같은 레이어 스택의 네임스페이스에 오피니언을 제공하며 레퍼런스처럼 프림 경로를 재매핑하지 않습니다. 모든 작성 값이 최종 스테이지에서 그대로 보인다는 뜻은 아닙니다. 강도, 활성화 상태, 로드 및 합성 조건을 고려합니다.",
+          "explanationEn": "A sublayer contributes authored opinions at their existing namespace paths in a layer stack rather than remapping prim paths as a reference does. Contributions need not all appear as resolved values: strength and composition conditions still apply."
         },
         {
           "id": "D",
@@ -1027,7 +1027,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 서브레이어는 레이어 전체를 같은 경로 그대로 겹칩니다.\n\n왜 그런가요?\n서브레이어는 투명 필름을 겹치듯 레이어를 쌓습니다. 경로를 옮기지 않으므로, 여러 팀이 같은 장면 경로에서 각자 작업할 때 씁니다.\n\n기억 팁: 서브레이어 = 같은 경로에 겹치기.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 본문 2번째 문단",
+      "explanationKo": "서브레이어는 같은 레이어 스택의 네임스페이스에 오피니언을 제공하며 레퍼런스처럼 프림 경로를 재매핑하지 않습니다. 모든 작성 값이 최종 스테이지에서 그대로 보인다는 뜻은 아닙니다. 강도, 활성화 상태, 로드 및 합성 조건을 고려합니다.\n\n복습: 연결된 레슨.",
       "sourceIds": [
         "R09",
         "R10"
@@ -1044,7 +1044,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Sublayers contribute opinions into the shared layer-stack namespace without remapping the prim paths like a reference."
+      "explanationEn": "A sublayer contributes authored opinions at their existing namespace paths in a layer stack rather than remapping prim paths as a reference does. Contributions need not all appear as resolved values: strength and composition conditions still apply."
     },
     {
       "id": "QM-01-017",
