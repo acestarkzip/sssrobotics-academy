@@ -2002,6 +2002,531 @@
         "reviewedOn": "2026-12-11"
       },
       "explanationEn": "The two composed placement paths differ while the asset identity and referenced release may remain the same."
+    },
+    {
+      "id": "Q-D1-008",
+      "domainId": "D1",
+      "objectiveId": "1.1",
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "On the stage, /Cell/Robot.sss:speed shows an unexpected value. You need to find which layer supplies the winning opinion. Which approach is the most direct?",
+      "stemKo": "스테이지(Stage)에서 /Cell/Robot.sss:speed 값이 예상과 다르게 보입니다. 어느 레이어(Layer)가 이기는 오피니언(Opinion)을 주는지 찾아야 합니다. 가장 직접적인 방법은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Find the layer file saved most recently, since the latest edit wins",
+          "textKo": "가장 최근에 저장된 레이어 파일을 찾는다. 마지막 편집이 이기기 때문이다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 최근 저장이 이긴다] 저장 시각은 강도와 관계없습니다. 강도는 레이어 스택 순서와 컴포지션 아크로 정해집니다.",
+          "explanationEn": "Saving a layer more recently does not make its opinions stronger. Strength depends on the composition structure; inspect the actual contributing specs and value source."
+        },
+        {
+          "id": "B",
+          "text": "Flatten the stage and look at the flattened layer for the source",
+          "textKo": "스테이지를 평탄화(Flatten)한 뒤, 평탄화된 레이어에서 출처를 찾는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 평탄화하면 출처가 보인다] 평탄화하면 모든 오피니언이 최종 값 하나로 합쳐져 레이어 하나에 남습니다. 값이 어디서 왔는지에 대한 정보는 오히려 사라집니다.",
+          "explanationEn": "Flattening preserves composed results but discards much of the original authoring provenance."
+        },
+        {
+          "id": "C",
+          "text": "Open every layer in a text editor and keep the last value you find",
+          "textKo": "모든 레이어를 텍스트 편집기로 열고 마지막에 찾은 값을 택한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 마지막 값이 이긴다] '마지막에 찾은 값'이 이긴다는 규칙은 없습니다. 손으로 찾으면 레퍼런스나 배리언트 같은 아크의 효과도 놓치기 쉽습니다.",
+          "explanationEn": "Text search alone cannot reliably trace mapped paths and strength."
+        },
+        {
+          "id": "D",
+          "text": "Inspect the attribute's property stack, strongest opinion first",
+          "textKo": "어트리뷰트의 프로퍼티 스택을 강한 순서대로 확인한다",
+          "correct": true,
+          "explanationKo": "[정답] 제시된 방법 중 프로퍼티 스택을 조사하는 것이 가장 적절한 첫 단계입니다. 기여 스펙의 강도와 위치를 살피되 최종 값의 출처는 질의 시간 및 값 해소 정보와 함께 확인합니다. 맨 위 스펙이 항상 최종 값의 출처는 아닙니다.",
+          "explanationEn": "The property stack helps identify contributing specs in strength order; verify the actual value source."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 프로퍼티 스택을 확인하는 것이 적절한 첫 진단입니다.\n\n왜 그런가요?\n프로퍼티 스택은 해당 프로퍼티에 기여하는 스펙을 조사하는 자료입니다. 강도, 실제 질의 시간, 값 해소 정보와 폴백을 함께 확인해야 하며 목록의 첫 스펙을 무조건 최종 값의 출처로 보아서는 안 됩니다.\n\n기억 팁: 기여 스펙 조사와 실제 값 해소는 구분합니다.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 7단계",
+      "sourceIds": [
+        "R01",
+        "R13"
+      ],
+      "tags": [
+        "pilot-v2",
+        "skill:분석",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Inspect the property's contributing specs as a first diagnostic step. Also check the queried time and resolved value source; the strongest spec need not supply the final value."
+    },
+    {
+      "id": "Q-D1-038",
+      "domainId": "D1",
+      "objectiveId": "1.5",
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A Cube prim is given both rigid body and collision API schemas. What are its type and applied schemas afterward?",
+      "stemKo": "Cube 프림에 리지드 바디와 충돌 API 스키마를 적용합니다. 이후 타입 및 적용된 스키마는?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Cube ['PhysicsCollisionAPI']",
+          "textKo": "Cube ['PhysicsCollisionAPI']",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 두 번째 Apply가 첫 번째를 덮어쓴다] API 스키마는 덮어쓰지 않고 목록에 쌓입니다. 두 API가 모두 남습니다.",
+          "explanationEn": "Applying the collision API does not erase the previously applied rigid-body API."
+        },
+        {
+          "id": "B",
+          "text": "PhysicsCollisionAPI ['Cube', 'PhysicsRigidBodyAPI']",
+          "textKo": "PhysicsCollisionAPI ['Cube', 'PhysicsRigidBodyAPI']",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 마지막에 적용한 것이 타입] Apply()는 타입을 바꾸지 않습니다. 원래 타입인 Cube가 API 목록으로 밀려나지도 않습니다.",
+          "explanationEn": "Applying an API does not replace the type name or turn the original Cube type into an applied API schema."
+        },
+        {
+          "id": "C",
+          "text": "Cube []",
+          "textKo": "Cube []",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: Apply는 기록을 남기지 않는다] Apply()는 apiSchemas 메타데이터에 이름을 기록합니다. 그래서 목록이 비어 있지 않습니다.",
+          "explanationEn": "Applying these APIs records their identifiers in apiSchemas metadata, so the applied-schema list is not empty."
+        },
+        {
+          "id": "D",
+          "text": "Cube ['PhysicsRigidBodyAPI', 'PhysicsCollisionAPI']",
+          "textKo": "Cube ['PhysicsRigidBodyAPI', 'PhysicsCollisionAPI']",
+          "correct": true,
+          "explanationKo": "[정답] 타입은 Cube 그대로이고, 적용한 두 API 스키마가 적용한 순서대로 나열됩니다.",
+          "explanationEn": "The prim's type stays Cube and both applied API schemas are present in the scenario."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "왜 그런가요?\nGetTypeName()은 IsA 타입 이름을, GetAppliedSchemas()는 apiSchemas에 기록된 API 스키마 목록을 돌려줍니다. API를 두 번 적용해도 타입은 바뀌지 않습니다.\n\n기억 팁: GetTypeName = 정체성, GetAppliedSchemas = 붙인 기능.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "sourceIds": [
+        "R05",
+        "R32"
+      ],
+      "tags": [
+        "skill:적용",
+        "v2",
+        "associate:concept"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "The Cube remains a Cube, with both PhysicsRigidBodyAPI and PhysicsCollisionAPI applied. GetTypeName() returns the prim's type name, whereas GetAppliedSchemas() reports its applied schemas. Applying a second distinct API does not replace the first. Remember: type name identifies the prim; applied schemas describe added capabilities."
+    },
+    {
+      "id": "Q-D2-008",
+      "domainId": "D2",
+      "objectiveId": "2.1",
+      "lessonIds": [
+        "L-D2-01"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "Which description of relocates is accurate?",
+      "stemKo": "리로케이트(Relocates)에 대한 정확한 설명은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Another name for sublayers that were renamed on disk",
+          "textKo": "디스크에서 이름이 바뀐 서브레이어를 부르는 다른 이름",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름 변경 = 서브레이어] 리로케이트는 서브레이어와 별개인 컴포지션 기능입니다. 파일 이름과는 관계가 없습니다.",
+          "explanationEn": "Relocates is a namespace composition mechanism, not a name for renamed sublayer files."
+        },
+        {
+          "id": "B",
+          "text": "It remaps prims to new paths and ranks between variants and references",
+          "textKo": "프림을 새 경로로 옮기며, 강도는 배리언트와 레퍼런스 사이다",
+          "correct": true,
+          "explanationKo": "[정답] 리로케이트는 합성된 프림의 경로(네임스페이스 위치)를 바꿉니다. LIVERPS에서 E로, V와 R 사이에 있습니다.",
+          "explanationEn": "Relocates changes composed prim paths and occupies the E position between V and R in LIVERPS."
+        },
+        {
+          "id": "C",
+          "text": "It copies referenced files into a new folder and updates asset paths",
+          "textKo": "레퍼런스된 파일을 새 폴더로 복사하고 에셋 경로를 고친다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 위치 이동 = 파일 이동] 리로케이트는 디스크의 파일이 아니라 스테이지 안의 프림 경로를 옮깁니다.",
+          "explanationEn": "It remaps scene paths, not physical asset files on disk."
+        },
+        {
+          "id": "D",
+          "text": "It is the strongest arc, overriding even local opinions in LIVERPS",
+          "textKo": "가장 강한 아크라서 LIVERPS에서 로컬 오피니언도 이긴다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 새 기능 = 가장 강함] LIVERPS에서 가장 강한 것은 로컬(L)입니다. 리로케이트(E)는 배리언트 다음입니다.",
+          "explanationEn": "Local opinions are the strongest in LIVERPS; relocates comes after variants."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 리로케이트는 프림 경로를 옮기며, 강도는 V와 R 사이입니다.\n\n왜 그런가요?\n최신 OpenUSD는 LIVRPS에 리로케이트(Relocates)를 더해 LIVERPS라고도 씁니다. 레퍼런스로 가져온 프림을 장면 안의 다른 경로에 보이게 할 때 쓰는 고급 기능입니다.\n\n기억 팁: LIVERPS의 E = rElocates, V와 R 사이.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 【참고: LIVERPS】 문단",
+      "sourceIds": [
+        "R12"
+      ],
+      "tags": [
+        "scope:advanced",
+        "skill:기억",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Relocates remaps composed prim paths within the scene namespace. In the extended LIVERPS strength mnemonic, the E represents relocates, positioned between variant sets and references. It can be used to move referenced namespace content without editing its source. Remember: E sits between V and R."
+    },
+    {
+      "id": "Q-D2-024",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A prim references robot.usda without a prim path, but robot.usda has no defaultPrim. What happens?",
+      "stemKo": "어떤 프림(Prim)이 프림 경로 없이 robot.usda를 레퍼런스(Reference)하는데, robot.usda에는 defaultPrim이 없습니다. 어떻게 됩니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The first root prim in robot.usda is chosen automatically",
+          "textKo": "robot.usda의 첫 번째 루트 프림이 자동으로 선택된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: USD가 알아서 고른다] defaultPrim이 없으면 USD는 임의로 프림을 고르지 않습니다. 대상이 없는 것으로 봅니다.",
+          "explanationEn": "USD does not automatically choose the first root prim when defaultPrim is absent."
+        },
+        {
+          "id": "B",
+          "text": "All root prims of robot.usda are composed under the prim",
+          "textKo": "robot.usda의 모든 루트 프림이 그 프림 아래에 합성된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 파일 전체를 가져온다] 레퍼런스는 프림 하나를 대상으로 합니다. 파일의 모든 프림을 한꺼번에 가져오지 않습니다.",
+          "explanationEn": "A reference targets a particular prim hierarchy, not every root prim of the source file."
+        },
+        {
+          "id": "C",
+          "text": "The stage refuses to open and raises an exception",
+          "textKo": "스테이지가 열리지 않고 예외가 발생한다",
+          "correct": false,
+          "explanationKo": "[오답] 유효하지 않은 레퍼런스가 있다고 해서 스테이지 전체가 반드시 열리지 않는 것은 아닙니다. 합성 오류를 확인하고 다른 기여 데이터와 구분합니다.",
+          "explanationEn": "An unresolved reference does not necessarily make the entire stage fail to open."
+        },
+        {
+          "id": "D",
+          "text": "It does not resolve: an error is reported and nothing is added",
+          "textKo": "해석되지 않는다. 오류가 보고되고 아무것도 합성되지 않는다",
+          "correct": true,
+          "explanationKo": "[정답] 대상 프림을 찾을 수 없어 이 레퍼런스가 기여하는 내용은 없습니다. 합성 오류가 보고되며 기존 로컬 또는 다른 아크의 내용은 남을 수 있습니다.",
+          "explanationEn": "Without a valid defaultPrim or explicit path, the reference is unresolved and contributes no content."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 이 레퍼런스는 해석되지 않아 해당 아크로부터 내용이 합성되지 않습니다.\n\n왜 그런가요?\n외부 레퍼런스에서 대상 프림 경로를 생략하면 참조 레이어의 defaultPrim이 필요합니다. 유효한 defaultPrim이 없으면 합성 진단 메시지가 발생합니다. 스테이지 전체가 반드시 열리지 않는 것은 아니며, 대상 프림에 기존 로컬 데이터나 다른 아크의 데이터가 있다면 남을 수 있습니다.\n\n기억 팁: 경로 생략 = 유효한 defaultPrim 필요. 실패한 아크와 스테이지 전체 실패를 구분하세요.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 1번째 문단",
+      "sourceIds": [
+        "R09",
+        "R07"
+      ],
+      "tags": [
+        "scope:advanced",
+        "skill:이해",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "An asset-only reference requires a valid defaultPrim in the referenced layer. Without it, the reference cannot resolve and a composition diagnostic is reported. The stage can still open, and the destination prim may retain other locally authored or composed content, but this reference contributes nothing. Remember: omitted prim path requires defaultPrim."
+    },
+    {
+      "id": "Q-D2-052",
+      "domainId": "D2",
+      "objectiveId": "2.7",
+      "lessonIds": [
+        "L-D2-07"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A prim's override is authored correctly in a participating layer, but the prim does not appear in stage.Traverse() at all. Which cause should you check?",
+      "stemKo": "어떤 프림(Prim)의 오버라이드가 참여 중인 레이어(Layer)에 올바르게 작성되어 있는데, 그 프림이 stage.Traverse()에 전혀 나타나지 않습니다. 어떤 원인을 확인해야 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Its values are time-sampled, which hides the prim from traversal",
+          "textKo": "값이 타임 샘플이라서 프림이 순회에서 숨겨진다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 애니메이션 프림은 숨는다] 타임 샘플 여부는 순회에 영향을 주지 않습니다.",
+          "explanationEn": "Time-sampled attributes do not cause a prim to be omitted from traversal."
+        },
+        {
+          "id": "B",
+          "text": "The prim has more properties than Traverse is able to visit",
+          "textKo": "프림의 프로퍼티 수가 Traverse가 방문할 수 있는 한도를 넘는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 큰 프림은 건너뛴다] 프로퍼티 개수에 따른 순회 제한은 없습니다.",
+          "explanationEn": "Default traversal does not exclude prims because they have too many properties."
+        },
+        {
+          "id": "C",
+          "text": "It or an ancestor is inactive, or it sits in an unloaded payload",
+          "textKo": "그 프림이나 조상이 비활성이거나, 언로드된 페이로드 안에 있다",
+          "correct": true,
+          "explanationKo": "[정답] active = false인 프림(과 그 하위)과 언로드된 페이로드의 내용은 기본 순회에 나오지 않습니다. 둘 다 확인할 항목입니다.",
+          "explanationEn": "Inactive prims and unloaded payload content can be absent from default traversal, making these relevant checks."
+        },
+        {
+          "id": "D",
+          "text": "The layer uses Z-up, so its prims are filtered out of traversal",
+          "textKo": "레이어가 Z-up이라 프림이 순회에서 걸러진다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 축 설정이 순회에 영향] upAxis는 방향 해석 정보일 뿐 순회 대상에 영향을 주지 않습니다.",
+          "explanationEn": "The upAxis setting describes the scene's coordinate convention, not traversal eligibility."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 비활성 상태와 로드 상태를 확인합니다.\n\n왜 그런가요?\n오피니언이 맞게 적혀 있어도 프림 자체가 합성 결과에 없으면 보이지 않습니다. 진단 체크리스트의 '레이어 참여'와 '로드 상태' 단계, 그리고 active 메타데이터를 확인합니다.\n\n기억 팁: 프림이 통째로 안 보이면 active와 로드 상태부터.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 본문 2번째 문단(2~3번 항목)",
+      "sourceIds": [
+        "R13",
+        "R10"
+      ],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Check whether the prim or an ancestor is inactive, or whether the prim belongs to unloaded payload content. Default traversal visits active, loaded, defined, non-abstract prims, so a correctly authored override does not guarantee the target appears in that traversal. Remember: inspect activation and loading when an entire prim is missing."
+    },
+    {
+      "id": "Q-D4-012",
+      "domainId": "D4",
+      "objectiveId": "4.2",
+      "lessonIds": [
+        "L-D4-02"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "Which sequence best describes how data flows when a USD stage is viewed through Hydra?",
+      "stemKo": "USD 스테이지(Stage)를 Hydra로 볼 때 데이터가 흐르는 순서를 가장 잘 설명한 것은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "USD stage → render delegate → render index → scene delegate",
+          "textKo": "USD 스테이지 → 렌더 델리게이트 → 렌더 인덱스 → 씬 델리게이트",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 세 부분의 순서 뒤섞임] 렌더 델리게이트는 마지막 단계입니다. 장면 정보를 넘기는 씬 델리게이트가 먼저입니다.",
+          "explanationEn": "The render delegate consumes data at the renderer side rather than supplying scene data at the beginning of this flow."
+        },
+        {
+          "id": "B",
+          "text": "Render delegate → render index → USD stage, which then composes layers",
+          "textKo": "렌더 델리게이트 → 렌더 인덱스 → USD 스테이지(그 뒤 레이어를 합성)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 방향을 거꾸로 생각] 데이터는 렌더러에서 스테이지로 가지 않습니다. 합성된 스테이지에서 렌더러 쪽으로 흐릅니다.",
+          "explanationEn": "The conventional flow is from composed scene data to the renderer, not from the renderer back to stage composition."
+        },
+        {
+          "id": "C",
+          "text": "USD stage → scene delegate (UsdImaging) → render index → render delegate",
+          "textKo": "스테이지 → 씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트",
+          "correct": true,
+          "explanationKo": "[정답] 전통적인 Hydra 구조에서 씬 델리게이트가 장면 데이터를 제공하고 렌더 인덱스가 변경을 관리하며 렌더 델리게이트가 렌더링합니다.",
+          "explanationEn": "The scene delegate exposes stage data, the render index coordinates scene information, and the render delegate renders it."
+        },
+        {
+          "id": "D",
+          "text": "USD stage → render delegate directly, without a scene delegate or render index",
+          "textKo": "USD 스테이지에서 렌더 델리게이트로 바로 전달 (씬 델리게이트와 렌더 인덱스 없이)",
+          "correct": false,
+          "explanationKo": "[오답] 문제의 전통적 구조에서는 씬 델리게이트와 렌더 인덱스의 역할을 생략할 수 없습니다. 최신 씬 인덱스 구조와 구분하세요.",
+          "explanationEn": "The intermediate interfaces in traditional Hydra enable separation of scene integration from renderer implementation."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 전통적인 Hydra 1.x 구조에서는 스테이지 → 씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트 순서로 이해할 수 있습니다.\n\n왜 그런가요?\n이는 기존 구조에서 장면 데이터를 노출하고 변경을 관리하고 렌더링하는 역할을 구별하기 위한 교육용 흐름입니다. 최신 Hydra는 씬 인덱스 기반 아키텍처도 사용하므로 모든 버전이 이 구조를 그대로 따른다고 일반화하지 않습니다.\n\n기억 팁: 기존 구조에서는 데이터 제공 → 관리 → 렌더링.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2–3단계",
+      "sourceIds": [
+        "R18"
+      ],
+      "tags": [
+        "pilot-v2",
+        "skill:분석",
+        "v2"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-11",
+        "noteKo": "최신 OpenUSD의 씬 인덱스 구조는 다루지 않고, NVIDIA Hydra 문서의 세 구성 요소 설명을 기준으로 했습니다."
+      },
+      "explanationEn": "In the traditional Hydra 1.x architecture, a composed USD stage supplies scene data through UsdImaging's scene delegate to the render index, which coordinates data and changes for the render delegate. Newer Hydra architectures also use scene indices, but the question describes the traditional flow. Remember: expose scene data, manage it, then render it."
+    },
+    {
+      "id": "Q-D4-020",
+      "domainId": "D4",
+      "objectiveId": "4.4",
+      "lessonIds": [
+        "L-D4-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "What does Stage.Flatten() produce?",
+      "stemKo": "Stage.Flatten()은 무엇을 만듭니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A new sublayer stack that keeps the same composition arcs",
+          "textKo": "같은 컴포지션 아크를 유지한 새 서브레이어 스택",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 평탄화는 구조 정리] Flatten은 아크를 남기지 않습니다. 결과는 레이어 하나입니다.",
+          "explanationEn": "Stage flattening does not retain the original sublayer stack and its authoring structure."
+        },
+        {
+          "id": "B",
+          "text": "A rendered preview image of the current stage",
+          "textKo": "현재 스테이지를 렌더링한 미리보기 이미지",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: Flatten = 렌더] Flatten은 이미지가 아니라 USD 레이어를 만듭니다.",
+          "explanationEn": "Flattening produces USD scene data, not a rendered image."
+        },
+        {
+          "id": "C",
+          "text": "A USDZ package that keeps every variant and sublayer",
+          "textKo": "모든 배리언트와 서브레이어를 유지한 USDZ 패키지",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 평탄화 = 패키징] Flatten은 USDZ를 만들지 않고, 선택되지 않은 배리언트는 사라집니다.",
+          "explanationEn": "USDZ packaging is a separate operation, and unselected variant alternatives are not preserved by stage flattening."
+        },
+        {
+          "id": "D",
+          "text": "One layer with the arcs resolved into plain opinions",
+          "textKo": "아크가 일반 오피니언으로 풀린 레이어 하나",
+          "correct": true,
+          "explanationKo": "[정답] 합성 결과를 레이어 하나로 굽습니다. 레퍼런스·서브레이어 같은 아크는 사라지고 그 결과 값만 남습니다.",
+          "explanationEn": "A flattened layer captures the composed result rather than retaining the original external composition arcs."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 아크가 풀린 레이어 하나를 만듭니다.\n\n왜 그런가요?\nFlatten은 '지금 보이는 합성 결과를 사진처럼 굽기'입니다. 아크와 출처 정보가 사라지고, 배리언트는 선택된 것만 남습니다. 단순히 레이어 파일을 이어 붙이는 것과는 다릅니다.\n\n기억 팁: Flatten = 합성 결과를 한 장으로 굽기.\n\n다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 본문 3번째 문단",
+      "sourceIds": [
+        "R29"
+      ],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      },
+      "explanationEn": "Usd.Stage.Flatten() returns a layer representing the currently composed stage. It resolves most composition arcs into authored result data and retains only selected variant results, rather than preserving the original source-layer structure. Native instancing can be preserved through generated internal references. Remember: a flattened stage is a composed snapshot."
+    },
+    {
+      "id": "Q-D4-033",
+      "domainId": "D4",
+      "objectiveId": "4.6",
+      "lessonIds": [
+        "L-D4-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "100 racks reference the same asset and are marked instanceable. How many prototypes does the stage create?",
+      "stemKo": "랙 100개가 같은 에셋을 레퍼런스(Reference)하고 instanceable로 표시되어 있습니다. 스테이지(Stage)는 프로토타입(Prototype)을 몇 개 만듭니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "100",
+          "textKo": "100",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 인스턴스마다 하나] 프림마다 프로토타입을 만들면 공유하는 의미가 없습니다.",
+          "explanationEn": "One prototype per rack would defeat the sharing that occurs for equivalent native instances."
+        },
+        {
+          "id": "B",
+          "text": "50",
+          "textKo": "50",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 반씩 나눈다] 그런 규칙은 없습니다. 개수는 '서로 다른 컴포지션'의 수로 정해집니다.",
+          "explanationEn": "There is no rule that divides instances into groups of 50 or creates 50 prototypes for 100 racks."
+        },
+        {
+          "id": "C",
+          "text": "0",
+          "textKo": "0",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 표시만 하고 생성 안 함] instanceable이 켜져 있고 공유할 대상이 있으면 프로토타입이 생깁니다.",
+          "explanationEn": "Eligible instanceable prims with composed content can generate a shared prototype; zero is not the result in this scenario."
+        },
+        {
+          "id": "D",
+          "text": "1",
+          "textKo": "1",
+          "correct": true,
+          "explanationKo": "[정답] 100개 모두 컴포지션이 같으므로 하나의 프로토타입을 공유합니다. stage.GetPrototypes()로 확인할 수 있습니다.",
+          "explanationEn": "With equivalent composition, all 100 rack instances can share one prototype, which can be inspected with stage.GetPrototypes()."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 프로토타입은 1개입니다.\n\n왜 그런가요?\n프로토타입 수는 인스턴스 수가 아니라 '서로 다른 컴포지션의 종류 수'입니다. 100개가 모두 같은 에셋, 같은 배리언트 선택이면 하나를 공유합니다. 배리언트 선택이 다른 랙이 있으면 그만큼 프로토타입이 늘어납니다.\n\n기억 팁: 프로토타입 수 = 서로 다른 구성의 수.\n\n다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 본문 3번째 문단",
+      "sourceIds": [
+        "R26"
+      ],
+      "tags": [
+        "scope:advanced",
+        "skill:적용",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      },
+      "explanationEn": "Assuming the 100 racks have equivalent composition, including compatible variant selections and load rules, they share one prototype through native instancing. Distinct composition configurations may require separate prototypes even when the source asset is the same. Remember: prototype count follows equivalent composition groups, not simply instance count."
     }
   ]
 }

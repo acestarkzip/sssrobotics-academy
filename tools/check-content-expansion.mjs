@@ -241,3 +241,7 @@ for(const [id,answer,ko,en] of [
  for(const term of en)assert(q.explanationEn.includes(term),id+' missing EN qualification '+term);
 }
 console.log('PASS: stage 14 targeted bilingual explanation conditions');
+
+/* Stage 16: preserve prior question identities and precise conditions. */
+for(const id of ["Q-D1-008","Q-D1-038","Q-D2-008","Q-D2-024","Q-D2-052","Q-D4-012","Q-D4-020","Q-D4-033"]){const q=liveById.get(id);assert(q,id+' missing stage 16 question');assert(bilingualArchive.some(v=>v.id===id),id+' missing exact previous revision');}
+for(const [id,key,fragment] of [["Q-D1-038","D","successfully"],["Q-D4-012","C","Hydra 1.x"],["Q-D4-033","D","identical instancing keys"]]){const q=liveById.get(id);assert.equal(q.answer,key);assert(q.stem.includes(fragment),id+' missing condition');}
