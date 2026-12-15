@@ -240,7 +240,7 @@
           "text": "All four: shot, layout, lighting and robot",
           "textKo": "네 개 모두: shot, layout, lighting, robot",
           "correct": true,
-          "explanationKo": "[정답] shot·layout·lighting은 같은 레이어 스택으로, robot.usda는 레퍼런스로 /Cell/Robot에 오피니언을 줄 수 있습니다. 한 프림이 여러 레이어의 내용을 모으는 것이 OpenUSD의 기본 동작입니다.",
+          "explanationKo": "[정답] 연결된 네 레이어가 해당 경로에 의견을 작성하고 레퍼런스 대상이 정상 해석된다면 모두 기여할 수 있습니다. 연결되었다는 사실만으로 실제 값이 작성되었거나 선택되었음을 보장하지는 않습니다.",
           "explanationEn": "All four layers can contribute to the same composed prim."
         },
         {
@@ -253,7 +253,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 네 레이어 모두 /Cell/Robot에 오피니언을 줄 수 있습니다.\n\n왜 그런가요?\nshot.usda, layout.usda, lighting.usda는 하나의 레이어 스택을 이루고, robot.usda는 레퍼런스로 연결됩니다. 이 네 곳의 오피니언이 모두 모여 /Cell/Robot의 최종 모습이 정해집니다. (스테이지를 열면 생기는 세션 레이어도 참여할 수 있습니다.)\n\n기억 팁: 한 물체의 값은 여러 파일이 나눠서 정한다.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 6단계",
+      "explanationKo": "정답: C. 네 레이어 모두 /Cell/Robot에 오피니언을 줄 수 있습니다.\n\n왜 그런가요?\nshot.usda와 두 서브레이어는 같은 레이어 스택의 경로를 사용하고, robot.usda는 유효한 레퍼런스 대상의 경로를 /Cell/Robot에 대응시킵니다. 각 레이어가 해당 경로에 유효한 오피니언을 작성했다면 기여할 수 있습니다. 실제 기여 여부와 최종 값은 합성 및 값 해소 규칙에 따릅니다.\n\n기억 팁: 연결 가능성, 실제 기여, 최종 값은 서로 다릅니다.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 6단계",
       "sourceIds": [
         "R01",
         "R21",
