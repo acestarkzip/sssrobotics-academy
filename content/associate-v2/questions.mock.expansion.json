@@ -14006,15 +14006,15 @@
         },
         {
           "id": "D",
-          "text": "Flattening merged all layers, so the source of each value is lost",
-          "textKo": "모든 레이어를 하나로 합쳐 각 값의 출처 정보가 사라졌다",
+          "text": "The flattened scene does not preserve the original per-property layer provenance",
+          "textKo": "평탄화된 장면에는 프로퍼티별 원래 레이어 출처가 그대로 보존되지 않는다",
           "correct": true,
-          "explanationKo": "[정답] 평탄화하면 모든 레이어가 하나로 합쳐져 출처가 사라집니다. 출처를 찾으려면 원래 레이어 스택에서 GetPropertyStack()을 써야 합니다.",
-          "explanationEn": "The original authorship must be investigated on the unflattened stage, for example with GetPropertyStack()."
+          "explanationKo": "[정답] 스테이지 평탄화는 합성된 장면 설명을 새로운 레이어에 기록하므로 원래의 프로퍼티별 기여 관계를 그대로 보존하지 않습니다. 별도의 출처 기록이 없다면 원본 스테이지를 확인해야 합니다.",
+          "explanationEn": "Stage flattening does not preserve the original per-property composition provenance; inspect the original stage or independent provenance records."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 평탄화하면 출처 정보가 사라지므로 원래 스테이지에서 추적해야 합니다.\n\n왜 그런가요?\n'이 값은 어느 레이어에서 왔는가'는 attr.GetPropertyStack()이나 usdview로 확인합니다. 평탄화한 결과에는 레이어가 하나뿐이라 어느 부서가 값을 정했는지 알 수 없습니다.\n\n기억 팁: 출처 추적은 평탄화 전에.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 7단계 '값의 출처를 확인하는 도구'",
+      "explanationKo": "정답: D. 평탄화된 장면만으로 원래 값의 출처를 확정할 수 없습니다.\n\n왜 그런가요?\n스테이지 평탄화는 합성된 장면 설명을 새 레이어에 기록합니다. 원래 레이어별 오피니언 관계는 그대로 유지되지 않습니다. 원본 스테이지에서 GetPropertyStack()으로 기여 스펙을 조사하고 질의 시간의 GetResolveInfo(time)와 실제 값 해소를 함께 확인합니다. 별도로 보존한 출처 기록이 있다면 활용할 수 있습니다.\n\n기억 팁: 출처 추적에는 원본 합성 구조가 중요합니다.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 선택 심화 실습: 값의 출처를 확인하는 도구",
       "sourceIds": [
         "R01",
         "R21"
@@ -14031,7 +14031,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Flattening preserves the resolved scene description but removes the original layer-by-layer composition history. Inspect the original stage and the attribute property stack to identify the department that authored the speed."
+      "explanationEn": "A flattened stage does not retain the original per-property composition provenance. Inspect the unflattened stage, using GetPropertyStack() for candidate specs and GetResolveInfo(time) with value resolution to diagnose the source. Independently recorded provenance can also help."
     },
     {
       "id": "QM-05-003",
@@ -24787,11 +24787,11 @@
         },
         {
           "id": "C",
-          "text": "Flattening merges every layer into one, so the source is lost",
-          "textKo": "평탄화는 모든 레이어를 하나로 합쳐 출처 정보가 사라진다",
+          "text": "The flattened scene does not preserve the original per-property layer provenance",
+          "textKo": "평탄화된 장면에는 프로퍼티별 원래 레이어 출처가 그대로 보존되지 않는다",
           "correct": true,
-          "explanationKo": "[정답] 평탄화하면 모든 레이어가 하나로 합쳐져 어느 레이어에서 왔는지 알 수 없습니다. 출처 확인에는 GetPropertyStack()이나 usdview를 씁니다.",
-          "explanationEn": "Flattening the stage resolves much of the composition into a new layer, losing the original opinion provenance. Inspect property stacks and resolve information instead."
+          "explanationKo": "[정답] 스테이지 평탄화는 합성된 장면 설명을 새로운 레이어에 기록하므로 원래의 프로퍼티별 기여 관계를 그대로 보존하지 않습니다. 별도의 출처 기록이 없다면 원본 스테이지를 확인해야 합니다.",
+          "explanationEn": "Stage flattening does not preserve the original per-property composition provenance; inspect the original stage or independent provenance records."
         },
         {
           "id": "D",
@@ -24803,7 +24803,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 평탄화하면 출처 정보가 사라지므로, 값의 출처는 GetPropertyStack()이나 usdview로 확인합니다.\n\n왜 그런가요?\nattr.GetPropertyStack()은 오피니언을 준 레이어를 강한 순서대로 보여 주고, usdview에서도 프로퍼티를 선택하면 같은 정보를 볼 수 있습니다. 반대로 스테이지를 평탄화(Flatten)하면 모든 레이어가 하나로 합쳐져 출처 정보가 사라지므로 출처 확인에는 쓸 수 없습니다.\n\n기억 팁: 출처를 찾을 때는 합치지 말고 쌓인 그대로 본다.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 7단계 '값의 출처를 확인하는 도구'",
+      "explanationKo": "정답: C. 평탄화된 장면만으로 원래 값의 출처를 확정할 수 없습니다.\n\n왜 그런가요?\n스테이지 평탄화는 합성된 장면 설명을 새 레이어에 기록합니다. 원래 레이어별 오피니언 관계는 그대로 유지되지 않습니다. 원본 스테이지에서 GetPropertyStack()으로 기여 스펙을 조사하고 질의 시간의 GetResolveInfo(time)와 실제 값 해소를 함께 확인합니다. 별도로 보존한 출처 기록이 있다면 활용할 수 있습니다.\n\n기억 팁: 출처 추적에는 원본 합성 구조가 중요합니다.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 선택 심화 실습: 값의 출처를 확인하는 도구",
       "sourceIds": [
         "R01",
         "R21"
@@ -24820,7 +24820,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Flattening the stage resolves much of the composition into a new layer, losing the original opinion provenance. Inspect property stacks and resolve information instead."
+      "explanationEn": "A flattened stage does not retain the original per-property composition provenance. Inspect the unflattened stage, using GetPropertyStack() for candidate specs and GetResolveInfo(time) with value resolution to diagnose the source. Independently recorded provenance can also help."
     },
     {
       "id": "QM-08-004",
