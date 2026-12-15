@@ -1,0 +1,9 @@
+# v4.0 stage 22 — targeted semantic review (stage 19 request continued from stage 21)
+Base f7d590959f6307fe6207209000f1ff0166e67e6a. HOLD.
+
+- Individually compared bilingual stems, options, rationales and linked bilingual lesson evidence for Q-D1-010, QM-07-015, QM-08-008 and QM-09-014 against OpenUSD documentation. Recorded four author-level semantic reviews, including three absolute-choice candidates. No question, lesson, help, identity, scoring, storage or release data changed. No independent certification.
+- Readback at 4a0f117a092aff233e2334aa3de21fdfcf2d8a21: 850 ledger rows; 54 targeted semantic records (796 pending); 26/300 targeted help records (274 pending); 40/63 absolute-choice flags reviewed (23 pending). Flags are screening candidates, not confirmed defects. Help not assessed in this pass.
+- Additional pending findings: QM-06-009 Korean distractor B incorrectly infers successful file reading from visible geometry; revise to say visual import does not demonstrate physics validity. QM-05-017 Korean correct-choice rationale implies all inheriting robots render; rendering also depends on concrete prim state and consumer, and class-only wording should be scoped to the example. Q-D1-009 numeric mass attribute is correct, but the illustrative physics:mass literal needs explicit mass-unit context (kilogramsPerUnit). Leave all three pending until corrections are synchronized and reviewed. Existing QM-01-026 stem-condition gate remains.
+- Prior stage 21 head showed four successful workflows; current head CI, independent review, remaining PR integration, full lesson/diagram audit, real learner recovery and production cache verification remain gates. No main merge or deployment.
+
+References: https://openusd.org/25.11/api/_usd__page__object_model.html ; https://openusd.org/release/api/class_usd_attribute.html ; https://openusd.org/25.11/api/class_usd_relationship.html ; https://openusd.org/release/api/usd_physics_page_front.html .
