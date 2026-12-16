@@ -89,7 +89,7 @@ for(const id of ['Q-D1-067','Q-D4-051','QM-09-046']){
 assert(!liveById.get('Q-D1-002').explanationKo.includes('오답 A는'));
 assert(!liveById.get('Q-D4-010').explanationKo.includes('선택지 A의 함정'));
 const bilingualArchive=read('content/associate-v2/questions.previous-bilingual-v4-20261215.json').questions;
-assert.equal(bilingualArchive.length,74);
+assert.equal(bilingualArchive.length,78);
 const revisionStart=html.indexOf('function questionRevision('),revisionEnd=html.indexOf('function cleanBankDraft(',revisionStart);
 vm.runInContext(html.slice(revisionStart,revisionEnd),ctx);
 for(const old of bilingualArchive){
@@ -98,7 +98,7 @@ for(const old of bilingualArchive){
  assert.deepEqual(current.options.map(o=>[o.id,o.correct]),old.options.map(o=>[o.id,o.correct]));
  assert.notEqual(ctx.questionRevision(current),ctx.questionRevision(old));
 }
-assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',74)"));
+assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',78)"));
 console.log('PASS: 850 canonical bilingual question and explanation fields, 3400 options, objective links, answer IDs, targeted language parity and archived prior revisions');
 
 /* v4.0 stage 2: guard targeted Korean technical qualifications. */
@@ -354,3 +354,7 @@ console.log('PASS: explicit M1 copy condition, old revision recovery and missing
  const saved=r.serializeBank({id:'stage16-d4-prior',qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:qs[0].answer},flags:[1],pos:1,timed:false,started:Date.now()-1000,end:0,source:'bank'});
  assert.equal(r.restoreBankDraft(saved,current),null);const restored=r.restoreBankDraft(saved,r.priorRevisionPool(saved,current,bilingualArchive));assert(restored);assert.deepEqual(r.serializeBank(restored),saved);
 }
+
+/* Intensive stage 19: exact archived M1 revisions and corrected bilingual negation. */
+for(const id of ["QM-01-041","QM-01-042","QM-01-045","QM-01-046"])assert(bilingualArchive.some(q=>q.id===id),id+' stage19 previous revision missing');
+assert(liveById.get('QM-01-042').options.find(o=>o.id==='C').textKo.includes('기능은 아니다'));

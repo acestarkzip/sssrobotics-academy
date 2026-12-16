@@ -1244,7 +1244,7 @@ test('Archived M1 timed draft restores exact previous revision after reload', as
  const saved=await page.evaluate(async()=>{
   const data=await (await fetch('content/associate-v2/mock-rounds/20261214-v1/M1.json')).json();const current=Array.isArray(data)?data:data.questions;
   const archive=(await (await fetch('content/associate-v2/questions.previous-bilingual-v4-20261215.json')).json()).questions;
-  const prior=archive.find(q=>q.id==='QM-01-026');const qs=current.map(q=>q.id===prior.id?prior:q);const pos=qs.findIndex(q=>q.id===prior.id);
+  const prior=archive.find(q=>q.id==='QM-01-026');const older=archive.find(q=>q.id==='QM-01-042');const qs=current.map(q=>q.id===prior.id?prior:q.id===older.id?older:q);const pos=qs.findIndex(q=>q.id===prior.id);
   const now=Date.now();const draft=serializeBank({id:'p0-archive-m1',qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:'A'},flags:[0,pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form:'M1'});
   const stored=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sss-academy-v1',JSON.stringify(stored));return draft;
  });

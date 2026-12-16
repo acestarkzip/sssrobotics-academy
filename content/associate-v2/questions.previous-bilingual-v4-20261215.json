@@ -4787,6 +4787,264 @@
         "reviewedOn": "2026-12-11"
       },
       "explanationEn": "Two prototypes are needed in the stated scenario. A and B have the same short variant and equivalent composition, so they share a prototype. C selects tall with a different child hierarchy and requires a separate prototype. Remember: count equivalent composition groups, not individual instance roots."
+    },
+    {
+      "id": "QM-01-041",
+      "domainId": "D3",
+      "objectiveId": "3.8",
+      "lessonIds": [
+        "L-D3-08"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Profiling shows that most of a scene's open time is spent parsing a 3 GB .usda text layer. Which change targets this measured bottleneck?",
+      "stemKo": "프로파일링 결과, 장면을 여는 시간의 대부분이 3 GB짜리 .usda 텍스트 레이어를 해석하는 데 쓰입니다. 측정된 이 병목을 겨냥한 변경은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Store that layer as binary .usdc, which reads faster",
+          "textKo": "그 레이어를 더 빨리 읽히는 바이너리 .usdc로 저장한다",
+          "correct": true,
+          "explanationKo": "[정답] 측정된 병목은 큰 텍스트의 해석 시간입니다. 같은 내용을 바이너리(.usdc)로 저장하면 읽기 속도가 크게 좋아집니다.",
+          "explanationEn": "USDC can reduce text parsing overhead and should be measured on representative data."
+        },
+        {
+          "id": "B",
+          "text": "Split the shot into more sublayers so each team owns a part",
+          "textKo": "팀마다 일부를 맡도록 샷을 더 많은 서브레이어로 나눈다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 구조 개선이 성능 개선] 협업 구조는 덮어쓰기 문제를 풀 뿐, 큰 텍스트 해석 시간을 줄이지 않습니다.",
+          "explanationEn": "More layer ownership boundaries do not directly remove text parsing cost."
+        },
+        {
+          "id": "C",
+          "text": "Add customData notes that tell tools to skip parsing",
+          "textKo": "도구에게 해석을 건너뛰라고 알리는 customData 메모를 단다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 주석이 동작을 바꾼다] customData는 주석입니다. 파일을 읽는 방식에 영향을 주지 않습니다.",
+          "explanationEn": "Custom metadata does not make a parser skip necessary data."
+        },
+        {
+          "id": "D",
+          "text": "Turn on instancing for every prim in the scene",
+          "textKo": "장면의 모든 프림에 인스턴싱을 켠다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 인스턴싱이 만능] 인스턴싱은 반복되는 구조의 메모리를 줄입니다. 텍스트 해석 시간과는 맞지 않습니다.",
+          "explanationEn": "Instancing targets repeated scene structure, not this measured parsing cost."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 큰 텍스트 해석이 병목이면 바이너리 .usdc로 바꿉니다.\n\n왜 그런가요?\n먼저 측정하고, 측정된 병목에 맞는 기능을 고릅니다. 바꾼 뒤에는 대표성 있는 장면에서 다시 측정해 효과를 확인합니다.\n\n기억 팁: 병목 → 맞춤 처방 → 재측정.\n\n다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 본문 2번째 문단",
+      "sourceIds": [
+        "R10",
+        "R19"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M1",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "The measured bottleneck is parsing a large text layer. Binary Crate encoding is a targeted candidate; benchmark it afterward."
+    },
+    {
+      "id": "QM-01-042",
+      "domainId": "D3",
+      "objectiveId": "3.8",
+      "lessonIds": [
+        "L-D3-08"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "One frame takes 40 minutes to render. Measurements show that shader compilation takes 35 of those minutes. A teammate proposes converting all references into payloads. What is the best response?",
+      "stemKo": "프레임 하나를 렌더링하는 데 40분이 걸립니다. 측정해 보니 그중 35분이 셰이더 컴파일입니다. 동료가 모든 레퍼런스를 페이로드로 바꾸자고 제안합니다. 가장 좋은 대응은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Agree, because payloads always make rendering faster",
+          "textKo": "동의한다. 페이로드는 항상 렌더링을 빠르게 하기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 페이로드 = 무조건 빨라짐] 페이로드는 무엇을 로드할지 정할 뿐입니다. 셰이더 컴파일 시간과는 관계가 없습니다.",
+          "explanationEn": "Payloads do not guarantee faster rendering or shader compilation."
+        },
+        {
+          "id": "B",
+          "text": "Agree, but also convert every layer to .usdz first",
+          "textKo": "동의하되, 먼저 모든 레이어를 .usdz로 바꾼다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 기능을 더 얹으면 해결] 측정된 병목과 상관없는 변경을 더하는 것입니다. 컴파일 시간은 그대로입니다.",
+          "explanationEn": "Packaging all layers does not address the measured shader compilation cost."
+        },
+        {
+          "id": "C",
+          "text": "Decline; payloads control loading, not shader compile time",
+          "textKo": "거절한다. 페이로드는 로딩 제어이므로 셰이더 컴파일 시간을 겨냥한다",
+          "correct": true,
+          "explanationKo": "[정답] 측정된 병목(셰이더 컴파일)과 제안한 기능(로드 제어)이 맞지 않습니다. 셰이더 캐시나 렌더러 설정처럼 병목에 맞는 해결책을 찾습니다.",
+          "explanationEn": "Payloads control loading, not shader compilation itself; investigate the measured shader bottleneck and remeasure."
+        },
+        {
+          "id": "D",
+          "text": "Decline, and instead merge all layers with Stage.Flatten",
+          "textKo": "거절하고, 대신 Stage.Flatten으로 모든 레이어를 합친다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 평탄화 = 성능 개선] 평탄화도 셰이더 컴파일과 관계가 없고, 레이어 구조와 배리언트만 잃습니다.",
+          "explanationEn": "Flattening changes composition representation, not the stated compilation bottleneck."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 병목(셰이더 컴파일)에 맞지 않는 기능은 효과가 없습니다.\n\n왜 그런가요?\n'USD 기능을 쓰면 빨라진다'는 막연한 기대 대신, 측정된 원인에 맞는 해결책을 고릅니다. 로딩 문제에는 페이로드, 메모리 문제에는 인스턴싱, 렌더 비용 문제에는 렌더 쪽 해결책이 맞습니다.\n\n기억 팁: 측정된 원인과 기능이 짝이 맞아야 한다.\n\n다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 본문 2~3번째 문단",
+      "sourceIds": [
+        "R10",
+        "R19"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M1",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Match the change to the measured cause. Payloads control loaded content; they do not directly optimize shader compilation."
+    },
+    {
+      "id": "QM-01-045",
+      "domainId": "D4",
+      "objectiveId": "4.2",
+      "lessonIds": [
+        "L-D4-02"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "In Hydra, what is the role of the scene delegate (for USD, UsdImaging)?",
+      "stemKo": "Hydra에서 씬 델리게이트(USD의 경우 UsdImaging)의 역할은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It feeds scene data from the stage into Hydra in Hydra's terms",
+          "textKo": "스테이지 데이터를 Hydra용 형태로 넘긴다",
+          "correct": true,
+          "explanationKo": "[정답] 씬 델리게이트는 장면 쪽 연결부입니다. USD 스테이지의 데이터를 Hydra가 이해하는 형태로 전달합니다.",
+          "explanationEn": "UsdImaging provides the USD scene-side integration in the classic model."
+        },
+        {
+          "id": "B",
+          "text": "It draws the final pixels on screen for a chosen renderer",
+          "textKo": "선택한 렌더러로 화면에 최종 픽셀을 그린다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 씬 델리게이트 = 렌더 델리게이트] 픽셀을 만드는 것은 렌더 델리게이트입니다.",
+          "explanationEn": "In traditional Hydra, the scene delegate supplies scene data; rendering is a renderer-side responsibility."
+        },
+        {
+          "id": "C",
+          "text": "It writes the renderer's results back into the root layer",
+          "textKo": "렌더러의 결과를 루트 레이어에 다시 써 넣는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: Hydra가 장면을 수정한다] Hydra는 장면을 읽어 그릴 뿐, 레이어에 오피니언을 쓰지 않습니다.",
+          "explanationEn": "The scene delegate is not a mechanism for writing rendered results into the root layer."
+        },
+        {
+          "id": "D",
+          "text": "It decides which composition arc wins for each property",
+          "textKo": "프로퍼티마다 어떤 컴포지션 아크가 이길지 정한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 강도 계산 = Hydra] 강도 계산은 USD 컴포지션 엔진이 합니다. Hydra는 합성된 결과를 받습니다.",
+          "explanationEn": "USD composition resolves authored opinions independently of Hydra."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 씬 델리게이트는 장면 데이터를 Hydra로 넘기는 장면 쪽 연결부입니다.\n\n왜 그런가요?\n데이터 흐름은 USD 스테이지 → 씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트 → 이미지입니다.\n\n기억 팁: 씬 델리게이트 = 장면 쪽 통역사.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계(Hydra의 세 부분)",
+      "sourceIds": [
+        "R18"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M1",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "In classic Hydra, the scene delegate translates scene data into Hydra's representation; renderer integration is a separate role."
+    },
+    {
+      "id": "QM-01-046",
+      "domainId": "D4",
+      "objectiveId": "4.2",
+      "lessonIds": [
+        "L-D4-02"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A team wants its applications to render with a new in-house path tracer through Hydra. What must be built?",
+      "stemKo": "팀이 자사 애플리케이션에서 Hydra를 통해 새 사내 패스 트레이서로 렌더링하려 합니다. 무엇을 만들어야 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A new composition arc that sends prims to the path tracer",
+          "textKo": "프림을 패스 트레이서로 보내는 새 컴포지션 아크",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 렌더 연결 = 컴포지션] 컴포지션 아크는 장면 데이터를 합치는 방법입니다. 렌더러 연결과 관계가 없습니다.",
+          "explanationEn": "A composition arc is not a renderer plugin interface."
+        },
+        {
+          "id": "B",
+          "text": "A copy of every asset converted into the tracer's format",
+          "textKo": "모든 에셋을 트레이서 형식으로 변환한 사본",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 렌더러마다 데이터를 바꾼다] Hydra를 쓰는 이유가 데이터 변환 없이 렌더러를 바꾸는 것입니다.",
+          "explanationEn": "Asset conversion is not the intended Hydra integration mechanism."
+        },
+        {
+          "id": "C",
+          "text": "A render delegate (Hydra plugin) for the path tracer",
+          "textKo": "패스 트레이서용 렌더 델리게이트(Hydra 플러그인)",
+          "correct": true,
+          "explanationKo": "[정답] 렌더러를 Hydra에 연결하는 것은 렌더 델리게이트입니다. 한 번 만들면 Hydra를 쓰는 애플리케이션에서 이 렌더러를 고를 수 있습니다.",
+          "explanationEn": "A render delegate connects the path tracer to classic Hydra."
+        },
+        {
+          "id": "D",
+          "text": "A new scene delegate that replaces UsdImaging for USD",
+          "textKo": "USD용 UsdImaging을 대신하는 새 씬 델리게이트",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 장면 쪽을 바꾼다] USD 장면 쪽 연결부는 이미 있습니다. 새로 필요한 것은 렌더러 쪽 연결부입니다.",
+          "explanationEn": "A new scene delegate is not needed merely to replace the renderer."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 새 렌더러는 렌더 델리게이트로 Hydra에 연결합니다.\n\n왜 그런가요?\nHydra는 장면 데이터와 렌더러 사이를 잇는 프레임워크입니다. 애플리케이션은 Hydra에 한 번 연결해 두고, 렌더 델리게이트만 바꿔 렌더러를 교체합니다.\n\n기억 팁: 렌더러 추가 = 렌더 델리게이트 추가.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 1~2단계",
+      "sourceIds": [
+        "R18"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M1",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "In the classic Hydra plugin model, a render delegate integrates a renderer with Hydra. Newer scene-index architecture should be considered for the actual implementation version."
     }
   ]
 }
