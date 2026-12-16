@@ -114,6 +114,9 @@ async function measure(kind,scenario){
     await page.locator('#lessonList button.lesson-action').first().click();
     await page.locator('.reader-section').first().waitFor({state:'visible'});
     const lessonMs=performance.now()-lessonStart;
+    // Keep transfer/TTFB and reader DOM timing distinct; these are diagnostics, not relaxed gates.
+    const lessonResource=await page.evaluate(()=>{const e=performance.getEntriesByType('resource').filter(x=>new URL(x.name).pathname.endsWith('/associate-v2/lessons.json')).at(-1);return e?{durationMs:Math.round(e.duration*100)/100,ttfbMs:Math.round((e.responseStart-e.requestStart)*100)/100,downloadMs:Math.round((e.responseEnd-e.responseStart)*100)/100,transferBytes:e.transferSize,encodedBytes:e.encodedBodySize,decodedBytes:e.decodedBodySize}:null});
+    console.log('ACADEMY_LESSON_DIAGNOSTIC '+JSON.stringify({kind,scenario:scenario.name,lessonResource,listVisibleMs:round(lessonListMs),readerAfterListMs:round(lessonMs-lessonListMs)}));
     const scroll=await page.evaluate(async()=>{
       const times=[];let prev=null;const extent=Math.max(0,document.documentElement.scrollHeight-innerHeight);
       for(let i=0;i<90;i++)await new Promise(resolve=>requestAnimationFrame(now=>{
@@ -161,7 +164,7 @@ async function measure(kind,scenario){
     const wrongContent=await auditReviewContent(page,kind,'wrong');
     const wrongHash=createHash('sha256').update(wrong.bodies).digest('hex');
     const hash=createHash('sha256').update(result.bodies).digest('hex');
-    const row={kind,scenario:scenario.name,homeMs:round(homeMs),lcpMs:round(initial.lcp),layoutShiftSum:round(initial.layoutShiftSum),cls:round(initial.cls),homeLessonRequests,lessonListMs:round(lessonListMs),lessonMs:round(lessonMs),homePlusLessonMs:round(homeMs+lessonMs),menuMs:round(menuMs),examMs:round(examMs),menuPlusExamMs:round(menuMs+examMs),menuRequests,totalPackRequests:examPackRequests,scrollFps:round(scroll.fps),scrollOver33ms:scroll.over33ms,resultMs:round(result.initialMs),resultInitialNodes:result.initialNodes,resultAllNodes:result.nodes,bodyHash:hash,resultContentHash:createHash('sha256').update(JSON.stringify(resultContent)).digest('hex'),wrongContentHash:createHash('sha256').update(JSON.stringify(wrongContent)).digest('hex'),wrongMs:round(wrong.initialMs),wrongInitialNodes:wrong.initialNodes,wrongAllNodes:wrong.nodes,wrongHash};
+    const row={kind,scenario:scenario.name,homeMs:round(homeMs),lcpMs:round(initial.lcp),layoutShiftSum:round(initial.layoutShiftSum),cls:round(initial.cls),homeLessonRequests,lessonListMs:round(lessonListMs),lessonResource,readerAfterListMs:round(lessonMs-lessonListMs),lessonMs:round(lessonMs),homePlusLessonMs:round(homeMs+lessonMs),menuMs:round(menuMs),examMs:round(examMs),menuPlusExamMs:round(menuMs+examMs),menuRequests,totalPackRequests:examPackRequests,scrollFps:round(scroll.fps),scrollOver33ms:scroll.over33ms,resultMs:round(result.initialMs),resultInitialNodes:result.initialNodes,resultAllNodes:result.nodes,bodyHash:hash,resultContentHash:createHash('sha256').update(JSON.stringify(resultContent)).digest('hex'),wrongContentHash:createHash('sha256').update(JSON.stringify(wrongContent)).digest('hex'),wrongMs:round(wrong.initialMs),wrongInitialNodes:wrong.initialNodes,wrongAllNodes:wrong.nodes,wrongHash};
     console.log('ACADEMY_PERF '+JSON.stringify(row));return row;
   } finally {await ctx.close()}
 }
