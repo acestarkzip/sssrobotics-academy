@@ -14726,12 +14726,12 @@
           "text": "Prim metadata that turns on instancing",
           "textKo": "인스턴싱을 켜는 프림 메타데이터",
           "correct": true,
-          "explanationKo": "[정답] instanceable은 프림 메타데이터로, 단순한 주석이 아니라 씬그래프 인스턴싱을 켜서 합성 결과에 직접 영향을 줍니다.",
-          "explanationEn": "Instanceable is a composition-relevant metadata field on a prim."
+          "explanationKo": "[정답] 인스턴싱 후보임을 표시하는 프림 메타데이터입니다. 실제 인스턴스 성립 여부는 합성 조건에 따릅니다.",
+          "explanationEn": "Prim metadata marks eligibility; actual instancing depends on composition."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. instanceable은 합성에 영향을 주는 프림 메타데이터입니다.\n\n왜 그런가요?\n메타데이터는 단순한 주석이 아닙니다. 레퍼런스, 배리언트 선택, instanceable, active처럼 컴포지션이나 해석에 직접 영향을 주는 필드가 있습니다.\n\n기억 팁: instanceable = 공유를 켜는 스위치.\n\n다시 볼 곳: 레슨 「메타데이터」 · 복습 키워드: 메타데이터는 단순한 주석이 아니다",
+      "explanationKo": "정답: D. instanceable은 프림 메타데이터이며 실제 인스턴스가 성립할 수 있도록 표시합니다. 표시만으로 실제 인스턴스나 프로토타입 공유가 보장되지는 않습니다. IsInstanceable()과 IsInstance()을 구분합니다.\n\n복습: 메타데이터.",
       "sourceIds": [
         "R07",
         "R06"
@@ -15019,8 +15019,8 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "Which arc is stronger: inherits or variant sets?",
-      "stemKo": "인헤릿(inherits)과 배리언트 세트(variant sets) 중 어느 아크가 더 강합니까?",
+      "stem": "In a direct comparison of applicable scalar opinions at the same prim, which arc is stronger: inherits or variants?",
+      "stemKo": "같은 프림에서 적용 가능한 스칼라 오피니언을 직접 비교할 때 인헤릿과 배리언트 중 어느 아크가 더 강합니까?",
       "options": [
         {
           "id": "A",
@@ -15150,8 +15150,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "/P inherits a class (x = 4), has a selected variant (x = 6), references an asset (x = 8) and specializes a class (x = 9). A script removes the inherits arc, then clears the variant selection. What is x before any change, after removing inherits, and at the end?",
-      "stemKo": "/P는 클래스를 인헤릿하고(x = 4), 배리언트를 선택했고(x = 6), 에셋을 레퍼런스하며(x = 8), 클래스를 스페셜라이즈합니다(x = 9). 스크립트가 인헤릿 아크를 지운 뒤 배리언트 선택을 지웁니다. 처음, 인헤릿 제거 후, 마지막의 x는 각각 무엇입니까?",
+      "stem": "/P has directly competing scalar opinions: inherits (x = 4), a selected variant (x = 6), reference (x = 8) and specializes (x = 9), with no other opinions on x. A script removes the effective inherits contribution, then explicitly blocks the variant selection so no alternative contributes. What is x initially, after removing inherits, and at the end?",
+      "stemKo": "/P에 직접 충돌하는 스칼라 오피니언 인헤릿(x=4), 선택된 배리언트(x=6), 레퍼런스(x=8), 스페셜라이즈(x=9)가 있으며 x에 다른 오피니언은 없습니다. 스크립트가 유효한 인헤릿 기여를 제거한 뒤 배리언트 선택을 명시적으로 차단해 어떤 대안도 기여하지 않게 합니다. 처음, 인헤릿 제거 후, 마지막 x는 각각 얼마입니까?",
       "options": [
         {
           "id": "A",
@@ -15182,12 +15182,12 @@
           "text": "4.0, then 6.0, then 8.0",
           "textKo": "처음 4.0, 다음 6.0, 마지막 8.0",
           "correct": true,
-          "explanationKo": "[정답] LIVRPS 순서대로 인헤릿(4) → 배리언트(6) → 레퍼런스(8)가 차례로 이깁니다. 스페셜라이즈(9)는 끝까지 가장 약합니다.",
-          "explanationEn": "The strongest remaining opinion changes from inherits to variant to reference."
+          "explanationKo": "[정답] 유효한 인헤릿 기여 제거와 배리언트 선택 차단이라는 조건에서 4 → 6 → 8입니다.",
+          "explanationEn": "With effective inherits removed and variant selection blocked, the sequence is 4, 6, 8."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. LIVRPS 순서대로 4.0 → 6.0 → 8.0입니다.\n\n왜 그런가요?\n가장 강한 아크를 하나씩 지우면 다음으로 강한 아크가 드러납니다. 인헤릿(I) > 배리언트(V) > 레퍼런스(R) > 페이로드(P) > 스페셜라이즈(S) 순서입니다.\n\n기억 팁: 하나 지우면 다음 강자가 나온다.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS'",
+      "explanationKo": "정답: D. 직접 충돌에서 I(4), V(6), R(8), S(9)의 순서입니다. 인헤릿 기여 제거 후 6, 선택을 명시적으로 차단하면 8입니다. ClearVariantSelection()은 현재 편집 대상의 선택 오피니언을 지우므로 약한 선택이나 폴백이 나타날 수 있습니다. BlockVariantSelection()은 빈 선택을 작성해 이를 차단합니다.\n\n복습: 강도 순서: LIVRPS와 LIVERPS.",
       "sourceIds": [
         "R12",
         "R08"
@@ -15205,7 +15205,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Under LIVRPS, the inherits value 4 wins initially. Removing that arc exposes the variant value 6; clearing the variant selection then exposes the reference value 8, which is stronger than specializes."
+      "explanationEn": "D. Under the stated direct comparison I(4) > V(6) > R(8) > S(9). Removing the effective inherits contribution exposes 6; explicitly blocking selection so no variant contributes exposes 8. ClearVariantSelection removes the authored selection at the edit target and may expose a weaker selection or fallback; BlockVariantSelection authors an empty selection."
     },
     {
       "id": "QM-05-021",
@@ -15305,8 +15305,8 @@
           "text": "A cell asset that references the robot, referenced 12 times",
           "textKo": "로봇을 레퍼런스하는 셀 에셋을 12번 레퍼런스",
           "correct": true,
-          "explanationKo": "[정답] 같은 에셋을 여러 위치에 배치하는 것은 레퍼런스입니다. 셀 에셋 안에서 로봇을 레퍼런스하고, 그 셀을 다시 12번 레퍼런스하면 셀 수정이 모두에 반영됩니다.",
-          "explanationEn": "Nested reusable references preserve a shared source for the cell and its robots."
+          "explanationKo": "[정답] 공통 셀 에셋을 12곳에 참조합니다. 같은 변경 버전을 해석하고 더 강한 오피니언이 가리지 않는 배치에는 변경이 반영될 수 있습니다.",
+          "explanationEn": "Reference the common cell at twelve placements; updates propagate to consumers of the changed revision when unmasked."
         },
         {
           "id": "D",
@@ -15499,8 +15499,8 @@
           "text": "SetEditTarget only works with the session layer",
           "textKo": "SetEditTarget은 세션 레이어에서만 동작한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 편집 대상 제한] 레이어 스택의 어느 레이어든 편집 대상으로 지정할 수 있습니다.",
-          "explanationEn": "Valid edit targets are not restricted to the session layer."
+          "explanationKo": "[오답] 세션 외에도 유효한 로컬 레이어나 적절히 매핑된 편집 대상에 작성할 수 있습니다. 실제 편집 가능 여부와 경로 매핑을 확인합니다.",
+          "explanationEn": "Edit targets are not restricted to the session layer; valid mapping and edit permission still matter."
         },
         {
           "id": "D",
@@ -15612,8 +15612,8 @@
           "text": "Inside the 'suction' variant",
           "textKo": "'suction' 배리언트 안",
           "correct": true,
-          "explanationKo": "[정답] 배리언트 안에는 값뿐 아니라 자식 프림, 레퍼런스, 페이로드 같은 어떤 오피니언이든 넣을 수 있습니다. 그 배리언트에서만 컵이 나타납니다.",
-          "explanationEn": "A reference authored inside the suction variant is conditional on that selection."
+          "explanationKo": "[정답] suction 배리언트 안에 참조를 작성하면 이 아크는 해당 선택에서만 기여합니다. 다른 아크가 컵을 공급하거나 강한 오피니언이 가리는 경우는 별도입니다.",
+          "explanationEn": "Author the reference in suction; this arc contributes only with that selection, subject to other opinions."
         },
         {
           "id": "B",
@@ -15832,8 +15832,8 @@
           "text": "In the session layer, which keeps every edit",
           "textKo": "모든 편집을 보관하는 세션 레이어에",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 세션 레이어 = 이력] 세션 레이어는 기본적으로 저장되지 않는 임시 레이어입니다.",
-          "explanationEn": "The session layer is intended for session-scoped opinions, not durable version history."
+          "explanationKo": "[오답] 세션 레이어는 일반적으로 루트 저장에 포함되지 않는 임시 오피니언용이며 명시적으로 내보낼 수 있습니다. 자동 편집 이력은 아닙니다.",
+          "explanationEn": "A session layer is normally omitted from root saving and may be exported explicitly; it is not automatic edit history."
         }
       ],
       "answer": "C",
@@ -16083,8 +16083,8 @@
           "text": "Arm_Link_2",
           "textKo": "Arm_Link_2",
           "correct": true,
-          "explanationKo": "[정답] 하이픈과 공백을 밑줄로 바꾸고 문자로 시작하게 했습니다. 영문자, 숫자, 밑줄만 쓰고 숫자로 시작하지 않는 규칙을 지킵니다.",
-          "explanationEn": "The name begins with a letter and uses valid underscore-separated components."
+          "explanationKo": "[정답] Arm_Link_2는 문자로 시작하고 밑줄과 숫자를 쓰는 유효한 ASCII 식별자입니다. 현대 USD는 유효한 유니코드 식별자도 지원합니다.",
+          "explanationEn": "Arm_Link_2 is a valid ASCII identifier; modern USD also supports valid Unicode identifiers."
         },
         {
           "id": "D",
@@ -16155,12 +16155,12 @@
           "text": "@robot/latest/robot.usd@",
           "textKo": "@robot/latest/robot.usd@",
           "correct": true,
-          "explanationKo": "[정답] latest는 시간이 지나면 다른 내용을 가리키는 유동 참조입니다. 편의에는 좋지만 재현에는 맞지 않습니다.",
-          "explanationEn": "The latest alias may resolve to a different revision over time."
+          "explanationKo": "[정답] latest는 변경 가능한 별칭으로 사용되는 경우 유동 참조입니다. 실제 해석 정책과 보존된 버전을 확인합니다.",
+          "explanationEn": "A mutable latest alias is floating; check resolver policy and retained revisions."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. latest 경로가 유동 참조입니다.\n\n왜 그런가요?\n편의를 위해서는 latest 같은 유동 경로를, 재현을 위해서는 v1.4.0 같은 고정 경로나 식별자를 씁니다. 유동 경로만 쓰면 과거 장면을 재현할 수 없습니다.\n\n기억 팁: latest = 움직이는 표적.\n\n다시 볼 곳: 레슨 「버전 관리와 재현성」 · 복습 키워드: 편의: 유동(floating) 경로",
+      "explanationKo": "정답: D. latest가 변경 가능한 별칭이라는 일반적인 출판 규칙을 전제하면 유동 참조입니다. 버전이나 날짜가 포함된 경로도 그 내용이 불변으로 보존될 때만 재현을 위한 고정 참조로 기능합니다.\n\n복습: 버전 관리와 재현성.",
       "sourceIds": [
         "R15",
         "R14"
@@ -16225,7 +16225,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 빠진 의존성을 해결한 뒤 매니페스트를 기록합니다.\n\n왜 그런가요?\nUsdUtils.ComputeAllDependencies()는 서브레이어·레퍼런스·페이로드로 연결된 레이어, 텍스처 같은 에셋, 그리고 찾지 못한 경로를 한 번에 돌려줍니다. 찾지 못한 경로는 납품 전에 해결해야 재현 가능한 매니페스트가 됩니다.\n\n기억 팁: 빠진 것부터 채우고 기록.\n\n다시 볼 곳: 레슨 「버전 관리와 재현성」 · 복습 키워드: 의존성 목록을 자동으로 모으기",
+      "explanationKo": "정답: A. 필요한 의존성의 해석 실패를 수정하고 검사를 다시 실행한 뒤 검증된 매니페스트를 기록합니다. 의도적으로 선택적인 의존성이라면 계약상 허용 여부와 영향 범위를 기록하고 판단합니다.\n\n복습: 버전 관리와 재현성.",
       "sourceIds": [
         "R15",
         "R14"
@@ -16269,8 +16269,8 @@
           "text": "The property is not defined by the prim's schema",
           "textKo": "그 프로퍼티는 프림의 스키마에 정의되지 않은 것이다",
           "correct": true,
-          "explanationKo": "[정답] custom은 스키마에 정의되지 않은 사용자 프로퍼티임을 표시합니다. 그래서 네임스페이스와 문서화가 중요합니다.",
-          "explanationEn": "The keyword marks a property that is not schema-defined."
+          "explanationKo": "[정답] 사용자 정의 프로퍼티임을 표시하는 custom 플래그입니다. 현재 스키마에 정의가 있는지 자동 검증하는 기능은 아닙니다.",
+          "explanationEn": "The custom flag identifies the intended custom declaration; it does not itself validate absence from all registered schemas."
         },
         {
           "id": "C",
@@ -16290,7 +16290,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. custom은 스키마에 정의되지 않은 사용자 프로퍼티를 표시합니다.\n\n왜 그런가요?\n커스텀 프로퍼티는 빠르고 가볍지만 타입·기본값·검증 규칙이 강제되지 않습니다. sss:maxPayloadKg처럼 네임스페이스를 붙이고 문서화해 씁니다.\n\n기억 팁: custom = 스키마 밖.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 2단계 '커스텀 프로퍼티: 빠르고 가볍다'",
+      "explanationKo": "정답: B. USDA의 custom은 프로퍼티 스펙의 custom 플래그를 표시합니다. 일반적으로 스키마 외 사용자 정의 프로퍼티에 쓰지만 이 플래그 자체가 현재 등록된 스키마 정의의 부재를 검증하는 것은 아닙니다. 이름·타입·스키마 정의를 별도로 확인할 수 있습니다.\n\n복습: 확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마.",
       "sourceIds": [
         "R20",
         "R05"
@@ -16307,7 +16307,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "A custom property is not declared by the prim's schema. The custom keyword distinguishes user-defined properties from schema-defined ones; it does not imply time sampling, invisibility or file conversion."
+      "explanationEn": "B is the conventional use: custom marks a user-defined property. Technically it authors the spec's custom flag, not a runtime proof that no registered schema defines that property. Check schema definitions separately when needed."
     },
     {
       "id": "QM-05-038",
@@ -16485,7 +16485,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 작성자 고유의 경로·플러그인·환경변수가 없는 환경입니다.\n\n왜 그런가요?\n작성자 PC에서 잘 열린다는 것은 이식성의 증거가 아닙니다. 그 PC에만 있는 절대 경로 텍스처나 플러그인 때문에 열렸을 수 있으므로 깨끗한 환경에서 열어 봐야 합니다.\n\n기억 팁: 남의 PC에서도 열리나?\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 · 복습 키워드: 계약은 검증되어야 의미가 있다",
+      "explanationKo": "정답: C. 깨끗한 환경은 문서화된 대상 앱·필수 플러그인·설정을 갖추되 작성자 개인 PC의 미기록 경로나 환경 변수에 의존하지 않는 환경입니다. 단순 열기 외에 필요한 기능과 의존성도 검사합니다.\n\n복습: 계약으로서의 에셋 가이드라인.",
       "sourceIds": [
         "R15",
         "R17"
@@ -16615,7 +16615,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 위치와 배리언트 선택이 각자 필요하면 씬그래프 인스턴싱이 맞습니다.\n\n왜 그런가요?\n같은 물체가 많이 반복되면 인스턴싱(instanceable 레퍼런스)을, 매우 많은 단순 복제는 PointInstancer를 씁니다. 인스턴스 루트는 각자의 위치와 배리언트 선택 같은 오피니언을 가질 수 있습니다.\n\n기억 팁: 개성 있는 반복 = instanceable, 단순 대량 = PointInstancer.\n\n다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 · 복습 키워드: 같은 물체 수천 개 → 인스턴싱",
+      "explanationKo": "정답: C. 실제 씬그래프 인스턴스 루트는 개별 위치와 적절한 배리언트 선택을 작성할 수 있습니다. 서로 호환되는 인스턴싱 키의 그룹이 구조를 공유할 수 있으며 내부 프록시 직접 편집은 제한됩니다. 성능과 물리 런타임 제약은 측정·검증합니다.\n\n복습: 측정된 병목에 맞는 기능 선택.",
       "sourceIds": [
         "R10",
         "R19"
@@ -16659,8 +16659,8 @@
           "text": "Instancing cuts memory for repeated equipment",
           "textKo": "인스턴싱으로 반복 설비의 메모리가 준다",
           "correct": true,
-          "explanationKo": "[정답] 동일 설비 반복 배치 시 메모리 절감과 일괄 업데이트는 시뮬레이션 담당에게 직접 연결되는 효과입니다.",
-          "explanationEn": "Memory savings from instancing address a concrete simulation scalability concern."
+          "explanationKo": "[정답] 호환되는 반복 설비의 구조 공유로 메모리 절감이 기대됩니다. 실제 절감량과 시뮬레이터의 지원 조건은 파일럿에서 측정합니다.",
+          "explanationEn": "Compatible repeated equipment can reduce memory through shared structure; measure savings and simulator support."
         },
         {
           "id": "C",
@@ -16781,8 +16781,8 @@
           "text": "Each app connects to Hydra once; renderers supply delegates",
           "textKo": "앱은 Hydra에 한 번 연결하고 렌더러는 델리게이트를 낸다",
           "correct": true,
-          "explanationKo": "[정답] 앱마다 렌더러마다 연결 코드를 따로 만들 필요 없이, 공통 구조에 앱과 렌더러가 각각 한 번씩 연결됩니다.",
-          "explanationEn": "A common interface and renderer delegates reduce pairwise integration effort."
+          "explanationKo": "[정답] 공통 인터페이스로 쌍별 연결 부담을 줄입니다. 지원 버전과 기능에 맞춘 추가 통합은 필요할 수 있습니다.",
+          "explanationEn": "Shared interfaces reduce pairwise adapters; version- and feature-specific integration may still be needed."
         },
         {
           "id": "B",
@@ -16810,7 +16810,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 앱과 렌더러가 공통 구조에 한 번씩만 연결하면 되기 때문입니다.\n\n왜 그런가요?\n앱마다 렌더러마다 연결 코드를 따로 만들면 일이 끝없이 늘어납니다. Hydra는 그 사이에 공통 연결 구조를 두어 이 문제를 줄입니다. 문서 프로그램은 인쇄 기능을 한 번만, 프린터 회사는 드라이버만 만드는 것과 같습니다.\n\n기억 팁: N×M 대신 N+M.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 1단계 '렌더러란 무엇이고, 왜 Hydra가 필요한가'",
+      "explanationKo": "정답: A. Hydra의 공통 인터페이스는 앱과 렌더러마다 별도 쌍별 연결을 만드는 부담을 줄입니다. 앱·렌더러 버전, 플러그인, 요구 기능별 추가 통합은 필요할 수 있으며 한 번의 연결만으로 모든 호환성이 보장되지는 않습니다.\n\n복습: Hydra 아키텍처.",
       "sourceIds": [
         "R18"
       ],
@@ -17250,8 +17250,8 @@
           "text": "On each prim that references the rack asset",
           "textKo": "선반 에셋을 레퍼런스하는 각 프림에",
           "correct": true,
-          "explanationKo": "[정답] 같은 에셋을 레퍼런스하는 프림에 instanceable = true를 지정하면 그 프림이 인스턴스 루트가 되고, 같은 결과끼리 프로토타입을 공유합니다.",
-          "explanationEn": "Mark the individual rack reference prims as instanceable."
+          "explanationKo": "[정답] 참조하는 프림을 후보 루트로 표시합니다. 실제 인스턴스 성립 및 공유는 합성 조건과 인스턴싱 키에 따릅니다.",
+          "explanationEn": "Mark reference roots as candidates; actual instancing and sharing depend on composition and compatible keys."
         },
         {
           "id": "D",
@@ -17263,7 +17263,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 에셋을 레퍼런스하는 각 프림(인스턴스 루트)에 지정합니다.\n\n왜 그런가요?\n같은 에셋을 레퍼런스하는 프림에 instanceable = true를 지정하면, 컴포지션이 동일한 프림들이 하나의 프로토타입을 공유합니다. 레퍼런스만 쓰고 instanceable을 지정하지 않으면 구조가 공유되지 않습니다.\n\n기억 팁: 가져오는 쪽 프림에 스위치.\n\n다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 · 복습 키워드: 인스턴싱: 로드된 것을 공유",
+      "explanationKo": "정답: C. 반복 랙을 참조하는 각 배치의 후보 루트에 instanceable=true를 작성할 수 있습니다. 유효한 인스턴스가 성립하고 계산된 키가 호환되어야 프로토타입을 공유합니다.\n\n복습: 대규모 씬 확장성: 페이로드와 인스턴싱.",
       "sourceIds": [
         "R26",
         "R19"
@@ -17291,8 +17291,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A robot asset has two children, Base and Gripper. Three robots under /Cell reference it and are marked instanceable. How many prims does a default traversal of the stage visit?",
-      "stemKo": "로봇 에셋에 자식 Base와 Gripper가 있습니다. /Cell 아래 로봇 세 개가 이 에셋을 레퍼런스하고 instanceable로 표시되어 있습니다. 스테이지의 기본 순회는 프림을 몇 개 방문합니까?",
+      "stem": "The stage contains only /Cell and three robots beneath it that are active, loaded, defined, non-abstract actual scenegraph instances. Their shared prototype has Base and Gripper children. How many prims does default stage.Traverse() visit?",
+      "stemKo": "스테이지에는 /Cell과 그 아래 활성·로드·정의·비추상 상태의 실제 씬그래프 인스턴스 로봇 세 개만 있습니다. 공유 프로토타입에는 Base와 Gripper 자식이 있습니다. 기본 stage.Traverse()는 프림을 몇 개 방문합니까?",
       "options": [
         {
           "id": "A",
@@ -17328,7 +17328,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 기본 순회는 인스턴스 루트까지만 방문하므로 4개입니다.\n\n왜 그런가요?\ninstanceable 프림 아래 자식은 인스턴스 프록시라서 기본 순회에 나오지 않습니다. 큰 장면에서 순회 비용을 줄이는 인스턴싱의 효과이기도 합니다.\n\n기억 팁: 기본 순회는 인스턴스 루트에서 멈춘다.\n\n다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 · 복습 키워드: 인스턴스 프록시는 편집할 수 없다",
+      "explanationKo": "정답: A. /Cell도 기본 순회 조건을 충족한다고 가정하면 /Cell과 실제 인스턴스 루트 3개로 4개입니다. 기본 순회는 인스턴스 프록시와 프로토타입 자체를 방문하지 않습니다. instanceable 표시만으로 실제 인스턴스를 가정하지 않습니다.\n\n복습: 대규모 씬 확장성: 페이로드와 인스턴싱.",
       "sourceIds": [
         "R26",
         "R19"
@@ -17762,8 +17762,8 @@
           "text": "Both targets are remapped under /Cell/Arm_01, so nothing can break",
           "textKo": "두 타깃 모두 /Cell/Arm_01 아래로 바뀌므로 깨질 일이 없다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 모든 경로가 따라온다] 리맵은 가져온 서브트리 안을 가리키는 타깃에만 적용됩니다. 바깥 경로는 그대로입니다.",
-          "explanationEn": "Targets outside the referenced subtree are not automatically brought along."
+          "explanationKo": "[오답] 참조 서브트리 외부 타깃은 자동으로 함께 가져오지 않으며 매핑 불가로 제외될 수 있습니다.",
+          "explanationEn": "Out-of-subtree targets are not automatically brought along and can be unmappable."
         },
         {
           "id": "C",
@@ -17783,7 +17783,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 서브트리 안의 타깃은 리맵되고, 바깥 타깃은 그대로라 새 장면에서 끊길 수 있습니다.\n\n왜 그런가요?\n릴레이션십 타깃은 레퍼런스되면 새 위치에 맞게 자동 변환(remap)됩니다. 하지만 레퍼런스된 서브트리 '밖'을 가리키던 타깃은 새 장면에 존재하지 않을 수 있습니다. 에셋 안의 재질·부품처럼 함께 옮겨질 대상만 가리키는 것이 안전합니다.\n\n기억 팁: 안쪽은 따라오고, 바깥은 끊길 수 있다.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 · 복습 키워드: 왜 문자열 대신 릴레이션십을 쓸까",
+      "explanationKo": "정답: A. 참조되는 /Arm 내부의 tool 타깃은 /Cell/Arm_01/Tool로 매핑됩니다. 외부 /Fixtures/Table 타깃은 매핑할 수 없어 합성 타깃 목록에서 제외되거나 진단이 발생할 수 있습니다. 외부 경로가 항상 원래 문자열 그대로 남는다고 가정하지 않습니다.\n\n복습: 어트리뷰트와 릴레이션십.",
       "sourceIds": [
         "R03",
         "R28"
@@ -17892,8 +17892,8 @@
           "text": "Store it as binary .usdc, which is smaller and faster to load",
           "textKo": "더 작고 빨리 열리는 바이너리 .usdc로 저장한다",
           "correct": true,
-          "explanationKo": "[정답] .usdc(Crate)는 용량이 작고 로딩이 빨라 대용량 지오메트리나 캐시에 적합합니다. 사람이 읽을 필요가 없으니 단점도 없습니다.",
-          "explanationEn": "Binary crate encoding is usually more efficient for large numeric arrays and access; measure the actual cache."
+          "explanationKo": "[정답] Crate는 대용량 수치 배열의 저장과 접근에 보통 유리합니다. 변환 비용과 호환성, 실제 파일 크기·열기 시간을 측정합니다.",
+          "explanationEn": "Crate is generally efficient for large arrays; measure actual size and opening time, and check conversion cost and compatibility."
         },
         {
           "id": "C",
@@ -18108,7 +18108,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 타입은 그대로 두고 기능만 더할 때는 API 스키마를 적용합니다.\n\n왜 그런가요?\n타입 스키마는 프림이 무엇인지 정하며 하나뿐입니다. API 스키마는 prepend apiSchemas = [\"PhysicsCollisionAPI\"]처럼 적용해 타입을 바꾸지 않고 기능을 추가합니다. 그래서 메시이면서 충돌체가 될 수 있습니다.\n\n기억 팁: 직업(타입)은 하나, 자격증(API)은 여러 개.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 · 복습 키워드: 타입 스키마(Typed / IsA): 프림이 무엇인지",
+      "explanationKo": "정답: C. Mesh에 PhysicsCollisionAPI를 적용하면 타입 이름은 유지되고 충돌 관련 데이터 정의가 추가됩니다. 실제 충돌 계산은 적합한 설정과 호환 물리 런타임이 수행합니다.\n\n복습: 스키마: 타입 스키마(IsA)와 API 스키마.",
       "sourceIds": [
         "R05",
         "R32"
@@ -18333,8 +18333,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A reviewer sets active = false on /Line/Station_2 in a review layer. Later the line manager wants the station back. Which statement is correct?",
-      "stemKo": "리뷰어가 리뷰 레이어에서 /Line/Station_2에 active = false를 지정했습니다. 나중에 라인 관리자가 이 스테이션을 되돌리려 합니다. 맞는 설명은 무엇입니까?",
+      "stem": "A reviewer sets active = false on /Line/Station_2 in a review layer. The manager later wants it back. Which statement correctly describes default traversal, composed descendants, and reactivation?",
+      "stemKo": "리뷰 레이어에서 /Line/Station_2에 active=false를 작성했습니다. 관리자가 다시 활성화하려 할 때 기본 순회, 합성된 하위 프림 및 재활성화에 관한 올바른 설명은 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -18357,20 +18357,20 @@
           "text": "Renderers hide it, but scene queries still find the station",
           "textKo": "렌더러에서만 숨고, 장면 조회에는 계속 나온다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 보이기 설정과 혼동] 그것은 visibility 설명입니다. active = false는 순회와 조회에서도 빠집니다.",
-          "explanationEn": "It is not merely rendering visibility; the inactive prim itself may still be queried explicitly."
+          "explanationKo": "[오답] 단순 렌더 가시성과 다릅니다. 비활성 프림 자체는 직접 조회할 수 있어도 기본 순회에서 제외되고 자식은 합성되지 않습니다.",
+          "explanationEn": "Unlike visibility, deactivation excludes the prim from default traversal and suppresses descendants, even if direct lookup finds the inactive root."
         },
         {
           "id": "D",
-          "text": "It and its children leave the stage; active = true restores them",
-          "textKo": "자식과 함께 빠지고, active = true로 되돌릴 수 있다",
+          "text": "The root is excluded from default traversal and descendants are not composed; an effective active = true can restore them",
+          "textKo": "루트는 기본 순회에서 제외되고 하위 프림은 합성되지 않으며, 유효한 active=true로 복원할 수 있다",
           "correct": true,
-          "explanationKo": "[정답] 비활성화는 자식까지 스테이지에서 빼지만 적어 둔 오피니언은 남아 있어 다시 true로 바꾸면 돌아옵니다.",
-          "explanationEn": "Deactivation excludes the subtree from normal active traversal and removes composed descendants; a stronger active=true opinion can restore them. The inactive prim itself can still exist on the stage."
+          "explanationKo": "[정답] 기본 순회 제외와 하위 합성 억제를 구분합니다. 원본 스펙은 남으며 유효한 활성 오피니언으로 복원할 수 있습니다.",
+          "explanationEn": "Default traversal excludes the inactive root; descendants are not composed. Effective activation can restore them subject to other conditions."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. active = false는 자식까지 빼지만 되돌릴 수 있습니다.\n\n왜 그런가요?\nactive는 프림 메타데이터입니다. false로 지정한 프림은 그 아래 자식까지 스테이지에서 빠지지만, 적어 둔 오피니언은 지워지지 않아 다시 true로 바꾸면 돌아옵니다. 메타데이터가 단순 주석이 아니라 해석에 영향을 준다는 예입니다.\n\n기억 팁: 비활성 = 잠시 빼 두기, 삭제 아님.\n\n다시 볼 곳: 레슨 「메타데이터」 · 복습 키워드: 프림과 프로퍼티 메타데이터",
+      "explanationKo": "정답: D. 비활성 프림 자체는 경로로 조회될 수 있으나 기본 순회에서 제외되고 하위 프림은 합성되지 않습니다. 원래 작성된 스펙은 삭제되지 않습니다. 더 강한 active=true 또는 비활성 오피니언 제거로 재활성화할 수 있으며 나머지 합성 조건도 충족해야 합니다.\n\n복습: 메타데이터.",
       "sourceIds": [
         "R07",
         "R06"
