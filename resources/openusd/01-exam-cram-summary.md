@@ -258,3 +258,13 @@ USD 파일은 무엇이 있는지 **기술**합니다. 물리 시뮬레이션, �
 - NVIDIA 공식 시험 페이지 (`SRC-EXAM`), NCA OpenUSD 스터디 가이드 (`SRC-GUIDE`, `SRC-GUIDE-PDF`)
 - Learn OpenUSD 학습 모듈: [Setting the Stage](https://docs.nvidia.com/learn-openusd/latest/stage-setting/index.html) (`SRC-TR-STAGE-SETTING`), [Creating Composition Arcs](https://docs.nvidia.com/learn-openusd/latest/creating-composition-arcs/index.html) (`SRC-TR-ARCS`), [Asset Structure](https://docs.nvidia.com/learn-openusd/latest/asset-structure/index.html) (`SRC-TR-ASSET-STRUCTURE`), [Data Exchange](https://docs.nvidia.com/learn-openusd/latest/data-exchange/index.html) (`SRC-TR-DATA-EXCHANGE`), [Asset Modularity and Instancing](https://docs.nvidia.com/learn-openusd/latest/asset-modularity-instancing/index.html) (`SRC-TR-MODULARITY`)
 - [What Is LIVERPS?](https://docs.nvidia.com/learn-openusd/latest/creating-composition-arcs/strength-ordering/what-is-liverps.html) (`R12`), [Value Resolution](https://docs.nvidia.com/learn-openusd/latest/beyond-basics/value-resolution.html) (`R13`), [Hydra](https://docs.nvidia.com/learn-openusd/latest/beyond-basics/hydra.html) (`R18`), [UsdGeom Stage Linear Units](https://openusd.org/release/api/group___usd_geom_linear_units__group.html) (`R24`), [AOUSD](https://aousd.org/) (`R22`), [AOUSD 결성 보도자료](https://www.linuxfoundation.org/press/announcing-alliance-for-open-usd-aousd) (`SRC-AOUSD-PR`)
+
+
+## 기술 조건을 함께 확인하기
+
+- 비활성 프림은 직접 조회할 수 있어도 기본 순회에서는 제외됩니다. 비활성 조상 아래 자식은 합성되지 않을 수 있습니다.
+- Property Stack은 기여 스펙의 진단 목록입니다. 실제 값 출처는 질의 시간과 값 해소 정보를 함께 확인합니다.
+- 이름 있는 배리언트 선택은 세트당 최대 하나이며, 작성된 선택과 적용 가능한 폴백이 없으면 대안은 합성되지 않습니다.
+- upAxis의 표준 폴백 Y는 사이트 설정으로 변경될 수 있습니다. metersPerUnit 폴백은 0.01입니다. timeCodesPerSecond는 framesPerSecond 등의 폴백 조건도 확인합니다.
+- 클래식 Hydra의 역할 구분과 Hydra 2의 씬 인덱스 구조를 혼동하지 않습니다. 전체 스테이지 평탄화와 로컬 레이어 스택 평탄화도 구분합니다.
+- 참고: [OpenUSD Glossary](https://openusd.org/release/glossary.html), [Attribute API](https://openusd.org/release/api/class_usd_attribute.html), [VariantSet API](https://openusd.org/release/api/class_usd_variant_set.html).
