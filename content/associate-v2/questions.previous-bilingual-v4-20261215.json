@@ -4400,6 +4400,69 @@
         "reviewedOn": "2026-12-11"
       },
       "explanationEn": "Each variant set may have one selected variant at a time, so the robot can simultaneously select one gripper and one LOD configuration. Separate sets represent independent configuration dimensions. Remember: one selection per set, not per prim."
+    },
+    {
+      "id": "Q-D3-016",
+      "domainId": "D3",
+      "objectiveId": "3.3",
+      "lessonIds": [
+        "L-D3-03"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which statement correctly contrasts a file rename and a prim rename?",
+      "stemKo": "파일 이름 변경과 프림(Prim) 이름 변경을 올바르게 비교한 것은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A file rename is always safe, and so is a prim rename",
+          "textKo": "파일 이름 변경도, 프림 이름 변경도 항상 안전하다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름은 겉모습일 뿐] 둘 다 하위 작업을 깨뜨릴 수 있습니다. 깨지는 대상이 다를 뿐입니다.",
+          "explanationEn": "Both types of rename can break downstream dependencies."
+        },
+        {
+          "id": "B",
+          "text": "File renames break asset paths; prim renames break overrides",
+          "textKo": "파일 이름 변경은 에셋 경로를, 프림 이름 변경은 오버라이드를 깨뜨린다",
+          "correct": true,
+          "explanationKo": "[정답] 파일 이름이 바뀌면 그 파일을 가리키는 레퍼런스·서브레이어 경로가, 프림 이름이 바뀌면 경로 기반 오버라이드와 릴레이션십 타깃이 깨집니다.",
+          "explanationEn": "File renames affect asset paths, while prim renames affect path-based scene opinions and targets."
+        },
+        {
+          "id": "C",
+          "text": "Both have identical downstream effects, so either is equally safe",
+          "textKo": "둘 다 하위 영향이 같아서 똑같이 안전하다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 같은 종류의 변경] 영향을 받는 대상이 서로 다릅니다. 그래서 확인할 항목도 다릅니다.",
+          "explanationEn": "The two changes affect different types of addresses and require different dependency checks."
+        },
+        {
+          "id": "D",
+          "text": "Only prim renames affect references; USD tracks file renames",
+          "textKo": "레퍼런스에 영향을 주는 건 프림 이름뿐이다. 파일 이름 변경은 USD가 추적한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: USD가 파일 이동을 안다] USD는 파일 이름 변경을 추적하지 않습니다. 레퍼런스의 에셋 경로가 바로 깨집니다.",
+          "explanationEn": "An asset resolver does not inherently track arbitrary file renames and repair every authored reference."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 파일 이름은 에셋 경로를, 프림 이름은 오버라이드를 깨뜨립니다.\n\n왜 그런가요?\n두 이름은 서로 다른 주소입니다. 파일 이름은 '어느 파일인가'(@...@), 프림 이름은 '파일 안 어느 물체인가'(</...>)를 가리킵니다. 바꾸기 전에 어느 쪽 주소를 쓰는 작업이 있는지 확인합니다.\n\n기억 팁: 파일 이름 → @경로@, 프림 이름 → </경로>.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 본문 3번째 문단",
+      "sourceIds": [
+        "R15"
+      ],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      },
+      "explanationEn": "A file rename can invalidate asset identifiers used by references, sublayers and payloads; a prim rename can invalidate scene paths used by overrides, relationships and explicit reference targets. Both require dependency checks or deliberate migration. Remember: asset paths identify files, prim paths identify scene objects."
     }
   ]
 }
