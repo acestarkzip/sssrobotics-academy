@@ -568,7 +568,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 같은 동작을 재현하려면 스키마 이해와 실행 런타임이 모두 필요합니다.\n\n왜 그런가요?\n다른 애플리케이션에서 같은 결과를 얻으려면 (1) 해당 스키마를 이해하고 (2) 그 동작을 실행할 런타임이 있어야 합니다. '파일이 열린다 = 동작이 동일하다'가 아닙니다. 형상은 보이지만 물리 속성은 무시될 수도 있습니다.\n\n기억 팁: 스키마 이해 + 런타임 = 같은 동작.\n\n다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 · 복습 키워드: 다른 앱에서 같은 결과를 얻으려면",
+      "explanationKo": "정답: B. 같은 동작을 재현하려면 스키마 이해와 실행 런타임이 모두 필요합니다.\n\n왜 그런가요?\n다른 애플리케이션에서 같은 결과를 얻으려면 (1) 해당 스키마를 이해하고 (2) 그 동작을 실행할 런타임이 있어야 합니다. '파일이 열린다 = 동작이 동일하다'가 아닙니다. 형상은 보이지만 물리 속성은 무시될 수도 있습니다.\n\n기억 팁: 스키마 이해 + 런타임 = 동작 재현의 필요 조건.\n\n다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 · 복습 키워드: 다른 앱에서 같은 결과를 얻으려면\n\n정확히 알아두기: 같은 결과를 보장하지 않으므로 솔버 설정·버전·지원 기능을 맞추고 결과를 검증합니다.",
       "sourceIds": [
         "R21",
         "R31"
@@ -585,7 +585,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "The application needs compatible schema semantics and a simulation runtime, with relevant solver settings for reproducibility."
+      "explanationEn": "The application needs compatible schema semantics and a simulation runtime, with relevant solver settings for reproducibility. Align solver settings, versions and supported behavior; validate numerical results."
     },
     {
       "id": "QM-08-010",
@@ -596,8 +596,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A script defines /Part as an Xform, then defines /Part again as a Cube in the same layer. What type does /Part have, and how many prims does the stage contain?",
-      "stemKo": "스크립트가 /Part를 Xform으로 정의한 뒤, 같은 레이어에서 /Part를 다시 Cube로 정의합니다. /Part의 타입과 스테이지의 프림 수는 무엇입니까?",
+      "stem": "A script defines /Part as an Xform, then defines /Part again as a Cube in the same layer. What type does /Part have, and how many prims does the stage contain? Assume both definitions succeed, /Part is the only ordinary prim, and no stronger type opinion exists.",
+      "stemKo": "스크립트가 /Part를 Xform으로 정의한 뒤, 같은 레이어에서 /Part를 다시 Cube로 정의합니다. /Part의 타입과 스테이지의 프림 수는 무엇입니까? 두 정의가 성공하고 /Part가 유일한 일반 프림이며 더 강한 타입 오피니언은 없다고 가정합니다.",
       "options": [
         {
           "id": "A",

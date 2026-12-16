@@ -1299,3 +1299,12 @@ for (const form of ['M6','M7']) test('Stage24 archived '+form+' timed draft rest
   const stored=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sss-academy-v1',JSON.stringify(stored));return draft;
  },form);expect(saved.ids).toHaveLength(55);await page.reload();await page.evaluate(()=>resumeBank());await expect(page.locator('.quiz-position')).toBeVisible();const actual=await page.evaluate(()=>({draft:serializeBank(bankRun),prior:bankRun.priorRevision}));expect(actual.prior).toBe(true);expect(actual.draft).toEqual(saved);
 });
+
+for (const form of ['M7','M8']) test('Stage25 archived '+form+' timed draft restores exact prior revision',async ({page})=>{
+ await page.goto('/');const saved=await page.evaluate(async(form)=>{
+  const current=(await (await fetch('content/associate-v2/mock-rounds/20261214-v1/'+form+'.json')).json()).questions;const archive=(await (await fetch('content/associate-v2/questions.previous-bilingual-v4-20261215.json')).json()).questions;
+  const ids=["QM-07-010","QM-07-012","QM-07-013","QM-07-016","QM-07-018","QM-07-019","QM-07-020","QM-07-023","QM-07-024","QM-07-027","QM-07-031","QM-07-035","QM-07-038","QM-07-041","QM-07-043","QM-07-045","QM-07-046","QM-07-052","QM-07-053","QM-08-010"].filter(id=>id.startsWith('QM-0'+form.slice(1)+'-'));const qs=current.map(q=>ids.includes(q.id)?archive.filter(x=>x.id===q.id).slice(-1)[0]:q);const pos=qs.findIndex(q=>ids.includes(q.id));const now=Date.now();
+  const draft=serializeBank({id:'stage25-archive-'+form,qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:qs[0].answer,[pos]:qs[pos].answer},flags:[0,pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form});
+  const stored=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sss-academy-v1',JSON.stringify(stored));return draft;
+ },form);expect(saved.ids).toHaveLength(55);await page.reload();await page.evaluate(()=>resumeBank());await expect(page.locator('.quiz-position')).toBeVisible();const actual=await page.evaluate(()=>({draft:serializeBank(bankRun),prior:bankRun.priorRevision}));expect(actual.prior).toBe(true);expect(actual.draft).toEqual(saved);
+});
