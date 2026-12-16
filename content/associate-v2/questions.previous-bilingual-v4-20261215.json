@@ -9470,6 +9470,138 @@
         "reviewedOn": "2026-12-11"
       },
       "explanationEn": "Start with the official OpenUSD documentation and source repository for API behavior, and the official AOUSD specification resources for normative standards where applicable."
+    },
+    {
+      "id": "QM-01-021",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A stage was opened with everything loaded. You call stage.Unload(\"/Cell/Line2\"), where /Cell/Line2 has a payload. What is true afterwards?",
+      "stemKo": "모든 것을 로드한 상태로 스테이지를 열었습니다. 페이로드를 가진 /Cell/Line2에 stage.Unload(\"/Cell/Line2\")를 호출했습니다. 그 뒤에 맞는 설명은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "/Cell/Line2 is deleted from its layer and must be re-authored",
+          "textKo": "/Cell/Line2가 레이어에서 삭제되어 다시 작성해야 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 언로드 = 삭제] 언로드는 로드 상태만 바꿉니다. 어떤 레이어의 오피니언도 지우지 않습니다.",
+          "explanationEn": "Unload changes load state; it does not delete layer specs."
+        },
+        {
+          "id": "B",
+          "text": "The whole stage is closed and reopened with LoadNone",
+          "textKo": "스테이지 전체가 닫히고 LoadNone으로 다시 열린다",
+          "correct": false,
+          "explanationKo": "[오답] 스테이지를 다시 열 필요가 없습니다. 지정 경로의 로드 규칙을 변경합니다.",
+          "explanationEn": "Unload updates load rules at the specified path without reopening the stage."
+        },
+        {
+          "id": "C",
+          "text": "/Cell/Line2 stays loaded, since payloads cannot be unloaded later",
+          "textKo": "페이로드는 나중에 언로드할 수 없으므로 /Cell/Line2는 로드된 채로 남는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 열 때만 정할 수 있다] 열 때뿐 아니라 연 뒤에도 Load/Unload로 작업 집합을 바꿀 수 있습니다.",
+          "explanationEn": "Payloads support explicit unloading after a stage opens."
+        },
+        {
+          "id": "D",
+          "text": "/Cell/Line2 remains, but the prims its payload brought in are gone",
+          "textKo": "/Cell/Line2는 남지만, 페이로드가 가져온 하위 프림은 사라진다",
+          "correct": true,
+          "explanationKo": "[정답] 로컬에서 정의된 페이로드 보유 프림은 남으며 페이로드만 공급하던 내용은 합성에서 제외됩니다. 다른 아크가 공급하는 내용은 남을 수 있습니다.",
+          "explanationEn": "The locally defined payload-bearing prim remains; content supplied only by the payload is excluded from composition. Other arcs may still contribute."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 페이로드 보유 프림은 남고 페이로드만 공급하던 내용은 합성에서 제외됩니다.\n\n언로드는 작성된 레이어 스펙을 삭제하지 않습니다. 다른 아크에서 같은 자식을 공급한다면 그 자식은 남을 수 있으며, 식별 정보는 페이로드 밖에 두는 것이 좋습니다.\n\n복습: 레퍼런스와 페이로드.",
+      "sourceIds": [
+        "R10",
+        "R09"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M1",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Unload changes the stage load rules. The locally defined payload-bearing prim remains, while content supplied solely by its payload is excluded; other arcs can still contribute. No authored specs are deleted."
+    },
+    {
+      "id": "QM-02-013",
+      "domainId": "D1",
+      "objectiveId": "1.6",
+      "lessonIds": [
+        "L-D1-06"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A strong sublayer authors time samples {0: 1.0, 10: 3.0} for /G.w. A weaker sublayer authors only a default value of 9.0. What do w.Get(5) and w.Get(Usd.TimeCode.Default()) return?",
+      "stemKo": "강한 서브레이어는 /G.w에 타임 샘플 {0: 1.0, 10: 3.0}을, 약한 서브레이어는 기본값 9.0만 작성합니다. w.Get(5)와 w.Get(Usd.TimeCode.Default())는 각각 무엇을 돌려줍니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "9.0 and 9.0, because a default value always wins over samples",
+          "textKo": "9.0과 9.0. 기본값은 항상 샘플보다 우선하기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 기본값이 언제나 이긴다] 숫자 시간 질의에서는 강한 레이어의 타임 샘플이 쓰입니다. 강도가 먼저입니다.",
+          "explanationEn": "A weaker default does not override the stronger numeric time-sample source."
+        },
+        {
+          "id": "B",
+          "text": "2.0 and 9.0; Default ignores samples and finds the default",
+          "textKo": "2.0과 9.0. Default 질의는 기본값만 본다",
+          "correct": true,
+          "explanationKo": "[정답] 시간 5에서는 강한 레이어의 샘플이 보간되어 2.0입니다. Default 시간 질의는 타임 샘플을 무시하므로 약한 레이어의 기본값 9.0이 나옵니다.",
+          "explanationEn": "The numeric query returns the midpoint 2.0, while the default query returns 9.0."
+        },
+        {
+          "id": "C",
+          "text": "2.0 and 2.0, because the stronger layer decides both queries",
+          "textKo": "2.0과 2.0. 강한 레이어가 두 질의를 모두 정하기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 강한 레이어가 전부 정한다] 강한 레이어에는 기본값이 없습니다. Default 질의는 샘플을 쓰지 않습니다.",
+          "explanationEn": "The stronger layer supplies numeric samples but no authored default, so it does not supply 2.0 for the Default query."
+        },
+        {
+          "id": "D",
+          "text": "2.0 and None, because the strong layer has no default value",
+          "textKo": "2.0과 None. 강한 레이어에는 기본값이 없기 때문",
+          "correct": false,
+          "explanationKo": "[오답] 이 사례에서는 더 약한 레이어에 유효한 기본값 9.0이 있습니다. 강한 레이어에 기본값이 없다는 사실만으로 Default 결과가 None이 되지는 않습니다.",
+          "explanationEn": "The stated weaker default is available; absence of a stronger default alone does not imply None."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 일반적인 실수형 어트리뷰트와 기본 선형 보간 설정을 전제로 시간 5에서는 2.0, Default에서는 9.0입니다. 숫자 시간 질의는 강한 샘플 소스를 사용하지만 더 강한 기본값이 있으면 약한 타임 샘플을 가릴 수도 있습니다. Default 질의는 숫자 샘플이 아니라 기본값을 찾으며, 적용 가능한 기본값이 없으면 스키마 폴백이나 값 없음도 가능합니다.\n\n복습: 기본값과 타임 샘플.",
+      "sourceIds": [
+        "R06",
+        "R13"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M2",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "At numeric time 5, the stronger samples interpolate from 1.0 to 3.0, producing 2.0. A Default time query ignores numeric samples and finds the weaker authored default of 9.0. The two queries can resolve from different contributing layers. Remember: default time is distinct from numeric time."
     }
   ]
 }

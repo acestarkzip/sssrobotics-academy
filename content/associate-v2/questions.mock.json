@@ -1317,8 +1317,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A stage was opened with everything loaded. You call stage.Unload(\"/Cell/Line2\"), where /Cell/Line2 has a payload. What is true afterwards?",
-      "stemKo": "모든 것을 로드한 상태로 스테이지를 열었습니다. 페이로드를 가진 /Cell/Line2에 stage.Unload(\"/Cell/Line2\")를 호출했습니다. 그 뒤에 맞는 설명은 무엇입니까?",
+      "stem": "A stage is fully loaded. A locally defined prim /Cell/Line2 contains a payload that is the sole source of its child prims. The team calls stage.Unload(\"/Cell/Line2\"). What is true afterwards?",
+      "stemKo": "스테이지가 모두 로드되어 있습니다. 로컬에서 정의된 /Cell/Line2 프림의 하위 프림은 해당 페이로드에서만 공급됩니다. stage.Unload(\"/Cell/Line2\")를 호출하면 어떻게 됩니까?",
       "options": [
         {
           "id": "A",
@@ -4372,8 +4372,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "A strong sublayer authors time samples {0: 1.0, 10: 3.0} for /G.w. A weaker sublayer authors only a default value of 9.0. What do w.Get(5) and w.Get(Usd.TimeCode.Default()) return?",
-      "stemKo": "강한 서브레이어는 /G.w에 타임 샘플 {0: 1.0, 10: 3.0}을, 약한 서브레이어는 기본값 9.0만 작성합니다. w.Get(5)와 w.Get(Usd.TimeCode.Default())는 각각 무엇을 돌려줍니까?",
+      "stem": "A stronger sublayer authors floating-point time samples {0: 1.0, 10: 3.0} for /G.w. A weaker sublayer authors only a default value of 9.0. With linear interpolation and no other value sources or time offsets, what do w.Get(5) and w.Get(Usd.TimeCode.Default()) return?",
+      "stemKo": "강한 서브레이어는 /G.w에 실수형 타임 샘플 {0: 1.0, 10: 3.0}을, 약한 서브레이어는 기본값 9.0만 작성합니다. 선형 보간을 사용하며 다른 값 출처나 시간 오프셋이 없을 때 w.Get(5)와 w.Get(Usd.TimeCode.Default())는 각각 무엇을 반환합니까?",
       "options": [
         {
           "id": "A",
