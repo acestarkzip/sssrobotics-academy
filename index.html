@@ -809,7 +809,17 @@ function lessonMatches(l,query){let terms=String(query||'').trim().toLowerCase()
   const cache=lessonMatches.index||(lessonMatches.index=new WeakMap());
   let body=cache.get(l);if(body===undefined){body=[l.title,l.titleKo,l.explanationKo,l.summaryEn,...(l.summaryKo||[]),...(l.keyPointsEn||[]),...(l.keyTerms||[]).flatMap(t=>[t.term,t.ko,t.definitionKo]),...(l.examPhrasesKo||[]).flatMap(t=>[t.en,t.ko])].filter(Boolean).join(' ').toLowerCase();cache.set(l,body)}
   return terms.every(t=>body.includes(t))}
-function searchLessonList(){let filter=document.getElementById('lessonFilter')?.value||'all',query=document.getElementById('lessonSearch')?.value||'';renderLessonList(filter,query);if(history.state?.view==='library')history.replaceState({...history.state,lessonFilter:filter,lessonQuery:query.slice(0,200)},'',location.href);if(!library&&query.trim()){const input=document.getElementById('lessonSearch'),token=libraryView;loadLibrary().then(()=>{if(token===libraryView&&history.state?.view==='library'&&input?.isConnected)searchLessonList()}).catch(()=>{if(token===libraryView&&input?.isConnected)notifyAcademy('본문 검색 데이터를 불러오지 못했습니다. 다시 입력해 주세요.')})}}
+function searchLessonList(){
+ let filter=document.getElementById('lessonFilter')?.value||'all',query=document.getElementById('lessonSearch')?.value||'';
+ renderLessonList(filter,query);
+ if(history.state?.view==='library')history.replaceState({...history.state,lessonFilter:filter,lessonQuery:query.slice(0,200)},'',location.href);
+ if(!library&&query.trim()){
+  const input=document.getElementById('lessonSearch'),token=libraryView,status=document.getElementById('lessonSearchCount');
+  if(status)status.textContent='본문 검색 데이터를 불러오는 중입니다.';
+  const current=()=>token===libraryView&&history.state?.view==='library'&&input?.isConnected&&input.value.trim();
+  loadLibrary().then(()=>{if(current())searchLessonList()}).catch(()=>{if(!current())return;const message=document.getElementById('lessonSearchCount');if(message){message.textContent='본문 검색 데이터를 불러오지 못했습니다. ';const retry=document.createElement('button');retry.type='button';retry.textContent='본문 검색 다시 시도';retry.addEventListener('click',searchLessonList);message.append(retry)}});
+ }
+}
 function relatedLessonButton(q){return q?.lessonIds?.length?'<button class="wide related-lesson" onclick="openQuestionLessons(\''+esc(q.id)+'\')">관련 레슨 복습 →</button>':''}
 function studyQuestionById(id){return bankRun?.qs.find(x=>x.id===id)||lastBankSession?.qs.find(x=>x.id===id)||reviewPool().find(x=>x.id===id)||loadPracticePacks.value?.pool.find(x=>x.id===id)}
 async function openQuestionLessons(id){let q=studyQuestionById(id);if(!q)return;if(bankRun&&!discardActive())return;routeSub('questionLessons',[id]);scrollTopView();let token=++libraryView;try{await loadLibrary();if(token!==libraryView)return;let rows=library.map((l,i)=>({l,i})).filter(x=>q.lessonIds.includes(x.l.id));app.innerHTML='<div class="backline"><button type="button" class="page-back" onclick="routeBack()" aria-label="이전 화면" title="이전 화면"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><h1>관련 레슨 복습</h1></div><section class="card"><small>복습할 문제</small><p>'+esc(q.stemKo||q.stem)+'</p></section>'+rows.map(x=>'<section class="card lesson-list-card">'+lessonRow(x.l,x.i)+beginnerReviewBridge(x.l,languageMode())+'</section>').join('')+(!rows.length?'<p>연결된 레슨을 찾지 못했습니다.</p>':'')}catch(e){if(token===libraryView)app.innerHTML='<p>'+esc(e.message)+'</p><button onclick="routeBack()">뒤로가기</button>'}}

@@ -89,39 +89,17 @@ test('correct answer details are deferred only until show-all and are not duplic
   await expect(correct.locator('> :not(summary)')).toHaveCount(count);
 });
 
-test('cold home displays canonical progress and opens a lesson on demand',async({page})=>{
-  const lessonRequests=[];
-  page.on('request',r=>{if(new URL(r.url()).pathname.endsWith('/associate-v2/lessons.json'))lessonRequests.push(r.url())});
-  await page.goto('/');
-  await expect(page.locator('.focus-hero')).toBeVisible();
-  await expect(page.locator('.focus-metrics')).toContainText('0/30');
-  await expect(page.locator('.focus-bars')).toContainText('레슨 0/');
-  expect(lessonRequests).toHaveLength(0);
-  await page.locator('.focus-hero button.primary').click();
-  await expect(page.locator('#app h1')).toContainText('Stages, Layers, Prims and Properties');
-  expect(lessonRequests).toHaveLength(1);
-  await page.locator('nav button[data-tab="home"]').click();
-  await expect(page.locator('.focus-hero')).toBeVisible();
-  expect(lessonRequests).toHaveLength(1);
+test('cold home displays canonical progress and opens one split on demand',async({page})=>{
+ await page.addInitScript(()=>{const original=window.fetch.bind(window);window.__lessonCalls=[];window.fetch=(input,init)=>{if(typeof input==='string'&&(/\/lessons\.json$/.test(input)||input.includes('/lesson-splits/v1/')))window.__lessonCalls.push(input);return original(input,init)}});
+ await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();await expect(page.locator('.focus-metrics')).toContainText('0/30');await expect(page.locator('.focus-bars')).toContainText('레슨 0/');expect(await page.evaluate(()=>window.__lessonCalls)).toEqual([]);
+ await page.locator('.focus-hero button.primary').click();await expect(page.locator('#app h1')).toContainText('Stages, Layers, Prims and Properties');expect(await page.evaluate(()=>window.__lessonCalls)).toEqual(['content/associate-v2/lesson-splits/v1/L-D1-01.json']);
+ await page.locator('nav button[data-tab="home"]').click();await expect(page.locator('.focus-hero')).toBeVisible();expect(await page.evaluate(()=>window.__lessonCalls)).toHaveLength(1);
 });
-test('cold home preserves a saved reading checkpoint and avoids stale navigation',async({page})=>{
-  await page.addInitScript(()=>{
-    if(!localStorage.getItem('sss-academy-v1'))localStorage.setItem('sss-academy-v1',JSON.stringify({done:[],wrong:[],total:0,right:0,readerPosition:{'L-D1-01':{section:'english',updated:Date.now()}}}));
-  });
-  let release;
-  const gate=new Promise(r=>release=r);
-  await page.route('**/content/associate-v2/lessons.json',async r=>{await gate;await r.continue()});
-  await page.goto('/');
-  await expect(page.locator('.focus-hero button.primary')).toContainText('읽던 레슨 이어보기');
-  await page.locator('.focus-hero button.primary').click();
-  await page.locator('.settings-trigger').click();
-  release();
-  await expect(page.locator('#app h1')).toHaveText('설정');
-  await page.locator('.backline button').first().click();
-  await expect(page.locator('.focus-hero')).toBeVisible();
-  await page.locator('.focus-hero button.primary').click();
-  await expect(page.locator('#app h1')).toContainText('Stages, Layers, Prims and Properties');
-  await expect.poll(()=>page.evaluate(()=>document.querySelector('[data-reader-section="english"]').getBoundingClientRect().top)).toBeLessThan(200);
+test('cold home preserves a saved reading checkpoint and avoids stale split navigation',async({page})=>{
+ await page.addInitScript(()=>{if(!localStorage.getItem('sss-academy-v1'))localStorage.setItem('sss-academy-v1',JSON.stringify({done:[],wrong:[],total:0,right:0,readerPosition:{'L-D1-01':{section:'english',updated:Date.now()}}}));const original=window.fetch.bind(window);let release;const gate=new Promise(r=>release=r);window.__releaseSplit=release;window.__splitStarted=false;window.fetch=async(input,init)=>{if(typeof input==='string'&&input.includes('/lesson-splits/v1/')){window.__splitStarted=true;await gate}return original(input,init)}});
+ await page.goto('/');await expect(page.locator('.focus-hero button.primary')).toContainText('읽던 레슨 이어보기');await page.locator('.focus-hero button.primary').click();await expect.poll(()=>page.evaluate(()=>window.__splitStarted)).toBe(true);
+ await page.locator('.settings-trigger').click();await expect(page.locator('#app h1')).toHaveText('설정');await page.evaluate(()=>window.__releaseSplit());await expect.poll(()=>page.evaluate(()=>!!readerLessonAt(0))).toBe(true);await expect(page.locator('#app h1')).toHaveText('설정');
+ await page.locator('.backline button').first().click();await expect(page.locator('.focus-hero')).toBeVisible();await page.locator('.focus-hero button.primary').click();await expect(page.locator('#app h1')).toContainText('Stages, Layers, Prims and Properties');await expect.poll(()=>page.evaluate(()=>document.querySelector('[data-reader-section="english"]').getBoundingClientRect().top)).toBeLessThan(200);
 });
 
 test('repeated bilingual lesson and integrated search matches canonical content',async({page})=>{
@@ -511,33 +489,15 @@ test('v1.1 stage 17 PWA script retains a single request without speculative prel
   expect(await page.evaluate(()=>typeof AcademyPWA.check)).toBe('function');
 });
 
-test('stage 18 cold lesson list renders canonical metadata while full body request is pending',async({page})=>{
- let release;const gate=new Promise(r=>release=r);let requests=0;
- await page.route('**/content/associate-v2/lessons.json',async route=>{requests++;await gate;await route.continue()});
- try{
-  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();expect(requests).toBe(0);
-  await page.locator('nav button[data-tab="road"]').click();
-  await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
-  await expect(page.locator('#lessonSearch')).toBeDisabled();
-  expect(await page.evaluate(()=>library===null)).toBe(true);
-  await page.locator('#lessonList .lesson-action').first().click();
-  release();
-  await expect(page.locator('.reader-section').first()).toBeVisible();
-  expect(requests).toBe(1);
-  expect(await page.evaluate(()=>library.length)).toBe(30);
- }finally{release()}
+test('stage 18 cold metadata stays usable while requested full search is pending',async({page})=>{
+ await page.addInitScript(()=>{const original=window.fetch.bind(window);let release;const gate=new Promise(r=>release=r);window.__releaseFull=release;window.__fullCalls=0;window.fetch=async(input,init)=>{if(typeof input==='string'&&input.endsWith('/lessons.json')){window.__fullCalls++;await gate}return original(input,init)}});
+ await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();await page.locator('nav button[data-tab="road"]').click();await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);await expect(page.locator('#lessonSearch')).toBeEnabled();expect(await page.evaluate(()=>window.__fullCalls)).toBe(0);
+ await page.locator('#lessonSearch').fill('Stage');await expect(page.locator('#lessonSearchCount')).toContainText('불러오는 중');await expect.poll(()=>page.evaluate(()=>window.__fullCalls)).toBe(1);await page.locator('#lessonList .lesson-action').first().click();await expect(page.locator('.reader-section').first()).toBeVisible();expect(await page.evaluate(()=>library===null)).toBe(true);await page.evaluate(()=>window.__releaseFull());await expect.poll(()=>page.evaluate(()=>!!library)).toBe(true);await expect(page.locator('.reader-section').first()).toBeVisible();
 });
-test('stage 18 cold metadata does not replace a newer route and full search is enabled on retry',async({page})=>{
- let fail=true;
- await page.route('**/content/associate-v2/lessons.json',route=>fail?route.abort():route.continue());
- await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
- await page.locator('nav button[data-tab="road"]').click();
- await expect(page.locator('button[onclick="road()"]',{hasText:'다시 시도'})).toBeVisible();
- fail=false;await page.locator('button[onclick="road()"]',{hasText:'다시 시도'}).click();
- await expect(page.locator('#lessonSearch')).toBeEnabled();
- await page.locator('#lessonSearch').fill('Stage');
- const expected=await page.evaluate(()=>library.filter(l=>lessonMatches(l,'Stage')).length);
- await expect(page.locator('#lessonList .learning-row')).toHaveCount(expected);
+test('stage 18 full search failure keeps metadata and retries safely',async({page})=>{
+ await page.addInitScript(()=>{const original=window.fetch.bind(window);window.__failFull=true;window.fetch=(input,init)=>typeof input==='string'&&input.endsWith('/lessons.json')&&window.__failFull?Promise.reject(Error('synthetic offline')):original(input,init)});
+ await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();await page.locator('nav button[data-tab="road"]').click();await page.locator('#lessonSearch').fill('Stage');await expect(page.getByRole('button',{name:'본문 검색 다시 시도'})).toBeVisible();await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
+ await page.evaluate(()=>{window.__failFull=false});await page.getByRole('button',{name:'본문 검색 다시 시도'}).click();await expect.poll(()=>page.evaluate(()=>!!library)).toBe(true);const expected=await page.evaluate(()=>library.filter(l=>lessonMatches(l,'Stage')).length);await expect(page.locator('#lessonList .learning-row')).toHaveCount(expected);
 });
 
 test('focused lesson reader preserves all 30 lessons, disclosures and selection tools',async({page})=>{

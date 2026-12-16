@@ -88,7 +88,8 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     await expect(page.locator('#lessonList button.lesson-action')).toHaveCount(30);
 
     // Verify all 30 lessons render title & concept diagram cleanly
-    const all30Ok = await page.evaluate(() => {
+    const all30Ok = await page.evaluate(async() => {
+    await loadLibrary();
       for (let i = 0; i < 30; i++) {
         window.libraryLesson(i);
         if (!document.querySelector('#app h1')?.innerText?.trim()) return `missing-h1-${i}`;
@@ -1034,7 +1035,9 @@ test('Beginner v3 stage 4: paired language blocks, direct language switching and
   await page.locator('nav button[data-tab="road"]').click();
   await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
   await page.locator('#lessonList .lesson-action').first().click();
-  const coverage=await page.evaluate(()=>{
+  await expect(page.locator('.reader-section').first()).toBeVisible();
+  const coverage=await page.evaluate(async()=>{
+    await loadLibrary();
     let count=0;const d=document.createElement('div');
     for(const l of library){
       d.innerHTML=guidedLessonMarkup(l,'both');
@@ -1102,7 +1105,9 @@ test('Beginner v3.1: detailed explanation navigation preserves all source text a
   await page.locator('nav button[data-tab="road"]').click();
   await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
   await page.locator('#lessonList .lesson-action').first().click();
-  const counts=await page.evaluate(()=>{
+  await expect(page.locator('.reader-section').first()).toBeVisible();
+  const counts=await page.evaluate(async()=>{
+    await loadLibrary();
     let ko=0,en=0;
     for(const l of library)for(const field of ['ko','summaryEn']){
       const source=highlightSource(l,field),rows=readerDetailTopics(source,field);
@@ -1159,7 +1164,8 @@ test('Selection recovery: all 30 guided lessons retain exact bilingual source fi
   await page.goto('/');
   await page.locator('nav button[data-tab="road"]').click();
   await expect(page.locator('#lessonList button.lesson-action')).toHaveCount(30);
-  const result=await page.evaluate(()=>{
+  const result=await page.evaluate(async()=>{
+    await loadLibrary();
     state.questionLanguage='both';
     let count=0;
     for(let i=0;i<library.length;i++){
@@ -1371,7 +1377,9 @@ test('Stage30 current dense passage previews and related lesson bridge preserve 
   await page.locator('nav button[data-tab="road"]').click();
   await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
   await page.locator('#lessonList .lesson-action').first().click();
-  const audit=await page.evaluate(()=>{
+  await expect(page.locator('.reader-section').first()).toBeVisible();
+  const audit=await page.evaluate(async()=>{
+    await loadLibrary();
     let count=0,covered=0;const d=document.createElement('div');
     for(const l of library){
       const dense=l.explanationKo.split(/\n\s*\n/).filter(p=>p.length>300),items=beginnerLongBlockCues[l.id]||[];
@@ -1463,7 +1471,7 @@ test('v5.5 cold reader loads one split and defers full pack until search',async(
 });
 test('v5.5 missing split falls back to full canonical pack',async({page})=>{
  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
- await page.route('**/lesson-splits/v1/*.json',route=>route.fulfill({status:404,body:'missing'}));
+ await page.evaluate(()=>{const original=window.fetch.bind(window);window.fetch=(input,init)=>typeof input==='string'&&input.includes('/lesson-splits/v1/')?Promise.resolve(new Response('missing',{status:404})):original(input,init)});
  await page.locator('nav button[data-tab="road"]').click();await page.locator('#lessonList .lesson-action').first().click();
  await expect(page.locator('#app h1')).toContainText('Stages, Layers, Prims and Properties');expect(await page.evaluate(()=>library.length)).toBe(30);
 });
