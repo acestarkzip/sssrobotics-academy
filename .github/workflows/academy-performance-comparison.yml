@@ -1,6 +1,10 @@
 name: Academy controlled performance comparison
 on:
   workflow_dispatch:
+  # Stage 39: run the controlled benchmark on this release candidate without manual dispatch.
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -9,12 +13,14 @@ permissions:
   contents: read
 jobs:
   comparison:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.number == 153 && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
