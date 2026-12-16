@@ -1403,3 +1403,46 @@ test('Stage30 current dense passage previews and related lesson bridge preserve 
   await page.locator('.backline button').first().click();
   await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 10');
 });
+
+
+// Stage 33: exercise the real reload/resume path for every archived revision,
+// grouped by practice or original timed form; no live learner data is used.
+for (const [form, expectedCount] of Object.entries({practice:49,M1:8,M2:10,M3:2,M4:5,M5:7,M6:11,M7:22,M8:13,M9:14,M10:8})) {
+  test('Stage33 all archived revisions restore in '+form, async ({page})=>{
+    await page.goto('/');
+    const fixture=await page.evaluate(async ({form,expectedCount})=>{
+      const archive=await readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',149);
+      const timed=form!=='practice';
+      const olds=archive.filter(q=>timed?q.id.startsWith('QM-'+form.slice(1).padStart(2,'0')+'-'):q.id.startsWith('Q-'));
+      if(olds.length!==expectedCount)throw Error('archive group count: '+form);
+      const oldById=new Map(olds.map(q=>[q.id,q]));
+      const qs=timed?(await loadDedicatedRound(form)).map(q=>oldById.get(q.id)||q):olds;
+      const positions=qs.map((q,i)=>oldById.has(q.id)?i:-1).filter(i=>i>=0);
+      if(positions.length!==expectedCount)throw Error('archive group coverage: '+form);
+      const now=Date.now(),pos=positions[0];
+      const saved=serializeBank({id:'stage33-all-'+form,qs,orders:qs.map(q=>[...q.options].reverse()),
+        answers:Object.fromEntries(positions.map(i=>[i,qs[i].answer])),flags:positions,pos,timed,started:now,
+        end:timed?now+3600000:0,source:'bank',form:timed?form:null});
+      if(!saved)throw Error('invalid synthetic draft: '+form);
+      const stored=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');
+      stored.bankDraft=saved;stored.onboarded=true;stored.questionLanguage='en';
+      localStorage.setItem('sss-academy-v1',JSON.stringify(stored));
+      return {saved,positions,prior:positions.map(i=>({id:qs[i].id,revision:questionRevision(qs[i]),stem:qs[i].stem,stemKo:qs[i].stemKo,answer:qs[i].answer}))};
+    },{form,expectedCount});
+    expect(fixture.positions).toHaveLength(expectedCount);
+    expect(fixture.saved.ids).toHaveLength(form==='practice'?expectedCount:55);
+    await page.reload();
+    await page.evaluate(()=>resumeBank());
+    await expect(page.locator('.quiz-position')).toBeVisible();
+    const actual=await page.evaluate(positions=>({
+      draft:serializeBank(bankRun),priorRevision:bankRun.priorRevision,
+      prior:positions.map(i=>{const q=bankRun.qs[i];return {id:q.id,revision:questionRevision(q),stem:q.stem,stemKo:q.stemKo,answer:q.answer}}),
+      persisted:JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft
+    }),fixture.positions);
+    expect(actual.priorRevision).toBe(true);
+    expect(actual.draft).toEqual(fixture.saved);
+    expect(actual.persisted).toEqual(fixture.saved);
+    expect(actual.prior).toEqual(fixture.prior);
+    await expect(page.locator('.quiz-stem')).toHaveText(fixture.prior[0].stem);
+  });
+}
