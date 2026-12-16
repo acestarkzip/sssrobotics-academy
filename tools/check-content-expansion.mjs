@@ -492,3 +492,17 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  for(const d of curriculum.domains)for(const o of d.objectives)assert(objectiveIds.has(o.id),o.id);
  console.log('PASS: all 300 help fingerprints, every archived revision recovery, 30 objective coverage and official domain weights');
 }
+
+/* Stage 30: dense reading cues must cover exact current source blocks, never stale text. */
+{
+ const cues=JSON.parse(html.match(/const beginnerLongBlockCues=(\{[^\n]+\});/)[1]);
+ const all=Array.from(lessonById.values());let total=0;
+ for(const l of all){const dense=l.explanationKo.split(/\n\s*\n/).filter(p=>p.length>300),items=cues[l.id]||[];assert.deepEqual(items.map(x=>x.source),dense,l.id);assert(items.every(x=>x.ko.trim()&&x.en.trim()),l.id);total+=items.length;}
+ assert.equal(total,20);
+ assert(html.includes("beginnerLongBlockMarkup(l,languageMode())+readerDetailOutline"));
+ assert(html.includes("lessonRow(x.l,x.i)+beginnerReviewBridge(x.l,languageMode())"));
+ const source=html.slice(html.indexOf('const beginnerLongBlockCues='),html.indexOf('function beginnerPrimerMarkup('));
+ const f=new Function('highlightSource','esc','beginnerGuideLabel','beginnerGuidePair','beginnerPrimerData',source+';return {beginnerLongBlockMarkup,beginnerReviewBridge}')(l=>l.explanationKo,String,(ko,en,mode)=>mode==='en'?en:mode==='ko'?ko:en+' '+ko,(ko,en,mode)=>mode==='en'?en:mode==='ko'?ko:en+' '+ko,{});
+ for(const l of all){assert.equal(f.beginnerLongBlockMarkup({...l,explanationKo:'changed source'},'both'),'');for(const mode of ['ko','en','both']){const v=f.beginnerLongBlockMarkup(l,mode);assert.equal((v.match(/class="beginner-long-block-item"/g)||[]).length,(cues[l.id]||[]).length,l.id);}}
+ console.log('PASS: stage30 exact-source bilingual dense passage coverage and stale guard');
+}
