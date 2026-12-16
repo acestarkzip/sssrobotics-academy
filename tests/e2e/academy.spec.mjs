@@ -1702,9 +1702,75 @@ test('v9.0 Chromium old service worker waits for old clients, then activates new
  // No controlled documents remain; the platform can activate the waiting worker.
  let reopened=null;try{for(let i=0;i<5;i++){reopened=await context.newPage();await reopened.goto('/');await expect(reopened.locator('.focus-home')).toBeVisible();if(await reopened.evaluate(()=>navigator.serviceWorker.controller?.scriptURL.endsWith('/sw.js')||false))break;await reopened.close();reopened=null}
  if(!reopened)throw Error('new worker did not take control');
- await expect.poll(()=>reopened.evaluate(async()=>{const keys=await caches.keys();return keys.includes('sss-academy-v147-public-assets')&&!keys.includes('sss-academy-v130-learning-selection')})).toBe(true);
+ await expect.poll(()=>reopened.evaluate(async()=>{const keys=await caches.keys();return keys.includes('sss-academy-v148-public-assets')&&!keys.includes('sss-academy-v130-learning-selection')})).toBe(true);
  expect(await reopened.evaluate(()=>state.bankDraft)).toEqual(draft);expect(await reopened.evaluate(()=>state.bankWrong)).toEqual([]);
  await expect(reopened.getByRole('button',{name:'이전 버전 변경 기록 백업'})).toBeVisible();
  await context.setOffline(true);try{await reopened.reload({waitUntil:'domcontentloaded'});await expect(reopened.locator('.focus-home')).toBeVisible();expect(await reopened.evaluate(()=>state.bankDraft)).toEqual(draft)}finally{await context.setOffline(false)}
  }finally{if(reopened)await reopened.close()}
+});
+
+ 
+// Isolated browser contexts only. Never run destructive fixtures against production.
+test('v9.4 native localStorage quota rejects reset before deleting any existing record',async({page,browserName})=>{
+ test.skip(browserName!=='chromium','bounded native localStorage quota fixture on Chromium');
+ await page.goto('/');await expect(page.locator('.focus-home')).toBeVisible();
+ const result=await page.evaluate(()=>{
+  const raw=JSON.stringify({done:[1],wrong:[],total:1,right:1});
+  localStorage.setItem(GUEST_KEY,raw);guestBaseline=raw;
+  localStorage.setItem('sss-academy-v1',raw);localStorage.setItem('sss-academy-test-setting','keep');
+  const before=localStorage.getItem(LEGACY_BASELINE_KEY),key='quota-test-padding';
+  let value='',quota=false;
+  try{
+   for(let size=1048576;size>=1;size=Math.floor(size/2)){
+    let count=0;while(count++<40){try{localStorage.setItem(key,value+'x'.repeat(size));value+='x'.repeat(size)}catch(e){if(e.name!=='QuotaExceededError')throw e;quota=true;break}}
+   }
+   let rejected=false;try{localStorage.setItem(key,value+'x')}catch(e){rejected=e.name==='QuotaExceededError'}
+   const original=window.prompt;window.prompt=()=> '초기화';
+   try{resetDeviceData()}finally{window.prompt=original}
+   return {quota,rejected,guest:localStorage.getItem(GUEST_KEY),legacy:localStorage.getItem('sss-academy-v1'),setting:localStorage.getItem('sss-academy-test-setting'),marker:localStorage.getItem(LEGACY_BASELINE_KEY),before,raw,resettingDevice}
+  }finally{localStorage.removeItem(key)}
+ });
+ expect(result.quota).toBe(true);expect(result.rejected).toBe(true);expect(result.guest).toBe(result.raw);expect(result.legacy).toBe(result.raw);expect(result.setting).toBe('keep');expect(result.marker).toBe(result.before);expect(result.resettingDevice).toBe(false);
+});
+
+test('v9.4 initial reset write failure preserves every record',async({page})=>{
+ await page.goto('/');await expect(page.locator('.focus-home')).toBeVisible();
+ const result=await page.evaluate(()=>{
+  state.libraryDone=['L-D1-01'];if(!save())throw Error('seed save failed');
+  localStorage.setItem('sss-academy-test-setting','keep');localStorage.setItem('sss-academy-v1',JSON.stringify(state));sessionStorage.setItem('sss-academy-test-session','keep');
+  const snap=s=>Object.fromEntries(Object.keys(s).map(k=>[k,s.getItem(k)])),before=snap(localStorage),session=snap(sessionStorage);
+  const orig=Storage.prototype.setItem,prompt=window.prompt;window.prompt=()=> '초기화';Storage.prototype.setItem=function(k,v){if(this===localStorage&&k===GUEST_KEY)throw new DOMException('forced','QuotaExceededError');return orig.call(this,k,v)};
+  try{resetDeviceData()}finally{Storage.prototype.setItem=orig;window.prompt=prompt}
+  return {before,after:snap(localStorage),session,afterSession:snap(sessionStorage),resettingDevice};
+ });
+ expect(result.after).toEqual(result.before);expect(result.afterSession).toEqual(result.session);expect(result.resettingDevice).toBe(false);
+});
+
+test('v9.4 pending cleanup resumes after reload, blocks writes and never reimports late legacy state',async({page,context})=>{
+ await page.goto('/');await expect(page.locator('.focus-home')).toBeVisible();
+ const outcome=await page.evaluate(()=>{
+  state.libraryDone=['L-D1-01'];if(!save())throw Error('seed save failed');
+  localStorage.setItem('sss-academy-v1',JSON.stringify(state));localStorage.setItem('sss-academy-test-setting','keep');
+  const orig=Storage.prototype.setItem,prompt=window.prompt;window.prompt=()=> '초기화';Storage.prototype.setItem=function(k,v){if(this===localStorage&&k===LEGACY_BASELINE_KEY)throw new DOMException('forced','QuotaExceededError');return orig.call(this,k,v)};
+  try{resetDeviceData();return {pending:pendingDeviceReset(localStorage.getItem(GUEST_KEY)),legacy:!!localStorage.getItem('sss-academy-v1'),setting:localStorage.getItem('sss-academy-test-setting'),save:save()}}finally{Storage.prototype.setItem=orig;window.prompt=prompt}
+ });
+ expect(outcome.pending).toBeTruthy();expect(outcome.legacy).toBe(true);expect(outcome.setting).toBe('keep');expect(outcome.save).toBe(false);await expect(page.locator('#deviceResetPending')).toBeVisible();
+ await page.reload();await expect(page.locator('.focus-home')).toBeVisible();
+ const after=await page.evaluate(()=>({pending:pendingDeviceReset(localStorage.getItem(GUEST_KEY)),legacy:localStorage.getItem('sss-academy-v1'),setting:localStorage.getItem('sss-academy-test-setting'),done:state.libraryDone}));
+ expect(after).toEqual({pending:null,legacy:null,setting:null,done:[]});
+ const old=await context.newPage();await old.route('**/v94-legacy',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><script>localStorage.setItem("sss-academy-v1",JSON.stringify({done:[],wrong:[],total:0,right:0,libraryDone:["L-D1-01"]}));</script>'}));await old.goto('/v94-legacy');
+ await expect(page.locator('#legacyRecoveryNotice')).toBeVisible();await old.close();await page.reload();await expect(page.locator('.focus-home')).toBeVisible();expect(await page.evaluate(()=>state.libraryDone)).toEqual([]);
+});
+
+test('v9.4 reset signal failure cannot undo committed reset or let another tab overwrite it',async({page,context})=>{
+ await page.goto('/');await expect(page.locator('.focus-home')).toBeVisible();
+ await page.evaluate(()=>{state.libraryDone=['L-D1-01'];if(!save())throw Error('seed failed')});
+ const other=await context.newPage();await other.goto('/');await expect(other.locator('.focus-home')).toBeVisible();
+ await page.evaluate(()=>{
+  const orig=Storage.prototype.setItem,prompt=window.prompt;window.prompt=()=> '초기화';Storage.prototype.setItem=function(k,v){if(this===localStorage&&k===DEVICE_RESET_SIGNAL)throw new DOMException('forced','QuotaExceededError');return orig.call(this,k,v)};
+  try{resetDeviceData()}finally{Storage.prototype.setItem=orig;window.prompt=prompt}
+ }).catch(e=>{if(!/Execution context was destroyed/.test(String(e)))throw e});
+ await expect.poll(()=>other.evaluate(()=>state.libraryDone)).toEqual([]);
+ await expect.poll(()=>other.evaluate(()=>JSON.parse(localStorage.getItem(GUEST_KEY)).libraryDone)).toEqual([]);
+ await other.close();
 });
