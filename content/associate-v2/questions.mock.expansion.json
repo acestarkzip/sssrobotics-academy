@@ -21278,7 +21278,7 @@
           "text": "A separate joint prim with physics:body0 and physics:body1",
           "textKo": "physics:body0과 physics:body1을 갖는 조인트 프림",
           "correct": true,
-          "explanationKo": "[정답] 조인트는 별도의 프림이며, body0/body1 릴레이션십으로 두 링크를 연결합니다.",
+          "explanationKo": "[정답] 적절한 회전 조인트 스키마의 프림에서 physics:body0과 physics:body1 릴레이션십으로 두 연결 바디를 지정합니다.",
           "explanationEn": "A joint prim can use the physics joint schema and body0/body1 relationships to identify the connected bodies."
         },
         {
@@ -21291,7 +21291,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 조인트는 별도 프림이고, body0/body1 릴레이션십으로 두 링크를 잇습니다.\n\n왜 그런가요?\n로보틱스에서 조인트는 메시의 속성이 아니라 별도의 프림이며 physics:body0, physics:body1 릴레이션십으로 두 링크를 연결합니다. 회전 한계 같은 숫자는 어트리뷰트에 담습니다.\n\n기억 팁: 조인트 = 프림 + 두 개의 rel.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 · 복습 키워드: 로보틱스 예: 조인트",
+      "explanationKo": "정답: C. 회전 조인트 스키마의 프림에 physics:body0과 physics:body1 릴레이션십으로 두 링크를 지정합니다. 회전축·한계 같은 값은 어트리뷰트입니다. 연결 표현 자체가 물리 시뮬레이션 실행이나 유효성을 보장하지는 않습니다.\n\n복습: 어트리뷰트와 릴레이션십.",
       "sourceIds": [
         "R03",
         "R28"
@@ -21308,7 +21308,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "A joint prim can use the physics joint schema and body0/body1 relationships to identify the connected bodies."
+      "explanationEn": "Use an appropriate revolute joint schema prim with physics:body0 and physics:body1 relationships targeting the two bodies. Attributes describe values such as axis and limits; the links alone do not guarantee a valid simulation."
     },
     {
       "id": "QM-07-005",
@@ -24659,7 +24659,7 @@
           "text": "It is the file you opened, so it is the start of the layer stack",
           "textKo": "처음 연 파일이므로 레이어 스택의 시작점이다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 세션 = 루트] 처음 연 파일은 루트 레이어입니다. 세션 레이어는 그와 별도로 생기는 임시 레이어입니다.",
+          "explanationKo": "[오답] 일반적으로 연 파일은 루트 레이어입니다. 선택적으로 존재하는 세션 레이어와 구분합니다.",
           "explanationEn": "The opened file is normally the root layer, not the session layer."
         },
         {
@@ -24667,12 +24667,12 @@
           "text": "It is stronger than the root layer and is not saved by default",
           "textKo": "루트 레이어보다 강하고, 기본적으로 저장되지 않는다",
           "correct": true,
-          "explanationKo": "[정답] 세션 레이어는 스테이지를 열면 함께 생기는 임시 레이어로, 루트 레이어보다 강하고 기본적으로 파일과 함께 저장되지 않습니다.",
+          "explanationKo": "[정답] 세션 레이어가 존재한다면 루트 레이어 스택보다 강하며 일반 Stage.Save()에서는 제외됩니다.",
           "explanationEn": "Session-layer opinions have stronger local strength and are not saved by ordinary Stage.Save()."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 세션 레이어는 루트 레이어보다 강한 임시 레이어이며 기본적으로 저장되지 않습니다.\n\n왜 그런가요?\n스테이지를 열면 세션 레이어가 함께 생깁니다. 루트 레이어보다 강해서 여기에 적은 값이 우선하고, 기본적으로 파일과 함께 저장되지 않습니다. 뷰어에서 잠깐 물체를 숨겨 보는 것처럼 이번에만 적용할 변경에 씁니다.\n\n기억 팁: 세션 = 가장 강한 메모지, 저장 안 됨.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 5단계 '알아 둘 레이어 두 가지: 루트 레이어와 세션 레이어'",
+      "explanationKo": "정답: D. 선택적으로 존재하는 세션 레이어는 루트 레이어 스택보다 강하고 일반 Stage.Save()에는 포함되지 않습니다. 임시 변경은 해당 세션 레이어를 편집 대상으로 명시하여 작성합니다. 명시적 세션 저장과 내보내기는 별개입니다.\n\n복습: 루트 레이어와 세션 레이어.",
       "sourceIds": [
         "R01",
         "R21"
@@ -24689,7 +24689,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Session-layer opinions have stronger local strength and are not saved by ordinary Stage.Save()."
+      "explanationEn": "When present, the session layer has stronger local strength than the root layer stack and is excluded from ordinary Stage.Save(). Explicit session persistence is a separate operation."
     },
     {
       "id": "QM-08-002",

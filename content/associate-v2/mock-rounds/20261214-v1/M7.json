@@ -229,7 +229,7 @@
           "text": "A separate joint prim with physics:body0 and physics:body1",
           "textKo": "physics:body0과 physics:body1을 갖는 조인트 프림",
           "correct": true,
-          "explanationKo": "[정답] 조인트는 별도의 프림이며, body0/body1 릴레이션십으로 두 링크를 연결합니다.",
+          "explanationKo": "[정답] 적절한 회전 조인트 스키마의 프림에서 physics:body0과 physics:body1 릴레이션십으로 두 연결 바디를 지정합니다.",
           "explanationEn": "A joint prim can use the physics joint schema and body0/body1 relationships to identify the connected bodies."
         },
         {
@@ -242,7 +242,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 조인트는 별도 프림이고, body0/body1 릴레이션십으로 두 링크를 잇습니다.\n\n왜 그런가요?\n로보틱스에서 조인트는 메시의 속성이 아니라 별도의 프림이며 physics:body0, physics:body1 릴레이션십으로 두 링크를 연결합니다. 회전 한계 같은 숫자는 어트리뷰트에 담습니다.\n\n기억 팁: 조인트 = 프림 + 두 개의 rel.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 · 복습 키워드: 로보틱스 예: 조인트",
+      "explanationKo": "정답: C. 회전 조인트 스키마의 프림에 physics:body0과 physics:body1 릴레이션십으로 두 링크를 지정합니다. 회전축·한계 같은 값은 어트리뷰트입니다. 연결 표현 자체가 물리 시뮬레이션 실행이나 유효성을 보장하지는 않습니다.\n\n복습: 어트리뷰트와 릴레이션십.",
       "sourceIds": [
         "R03",
         "R28"
@@ -259,7 +259,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "A joint prim can use the physics joint schema and body0/body1 relationships to identify the connected bodies."
+      "explanationEn": "Use an appropriate revolute joint schema prim with physics:body0 and physics:body1 relationships targeting the two bodies. Attributes describe values such as axis and limits; the links alone do not guarantee a valid simulation."
     },
     {
       "id": "QM-07-005",
