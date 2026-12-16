@@ -791,8 +791,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "A conveyor belt's speed has time samples {10: 1.0, 20: 3.0} and no default. What values do queries at time 0 and at time 15 return?",
-      "stemKo": "컨베이어 벨트 speed에 타임 샘플 {10: 1.0, 20: 3.0}이 있고 기본값은 없습니다. 시간 0과 시간 15로 질의하면 어떤 값이 나옵니까?",
+      "stem": "A custom double conveyor speed attribute has time samples {10: 1.0, 20: 3.0}, no default and no other opinions. The stage uses linear interpolation. What values do numeric queries at time 0 and 15 return?",
+      "stemKo": "컨베이어 속도를 나타내는 커스텀 double 어트리뷰트에 타임 샘플 {10: 1.0, 20: 3.0}이 있고 기본값과 다른 오피니언은 없습니다. 스테이지는 선형 보간을 사용합니다. 숫자 시간 0과 15의 값은 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -823,12 +823,12 @@
           "text": "1.0 2.0",
           "textKo": "1.0 2.0",
           "correct": true,
-          "explanationKo": "[정답] 첫 샘플(시간 10) 이전인 시간 0에서는 경계 값 1.0이 유지되고, 시간 15는 1.0과 3.0 사이를 선형 보간한 2.0입니다.",
-          "explanationEn": "With linear interpolation for supported numeric values, time 0 yields the first sample, 1, and time 15 yields 2. A held stage would differ at the midpoint."
+          "explanationKo": "[정답] 숫자 시간 0은 첫 샘플보다 앞이므로 경계값 1.0, 시간 15는 선형 보간값 2.0입니다. Held 보간이면 시간 15의 값이 달라집니다.",
+          "explanationEn": "Numeric time 0 clamps to 1.0; time 15 interpolates to 2.0. Held interpolation would differ at time 15."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 첫 샘플 이전과 마지막 샘플 이후에는 경계 값이 유지되고, 그 사이는 선형 보간됩니다.\n\n왜 그런가요?\n샘플 사이의 값은 보간됩니다. double/float 계열은 기본적으로 선형 보간되고, 보간할 수 없는 타입은 이전 값을 유지합니다. 첫 샘플 이전과 마지막 샘플 이후에는 경계 값이 유지됩니다.\n\n기억 팁: 앞뒤 바깥은 경계 값, 사이는 보간.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 · 복습 키워드: 샘플 사이의 값: 보간",
+      "explanationKo": "정답: D. 숫자 시간 0은 첫 샘플보다 앞이므로 경계값 1.0, 시간 15는 선형 보간값 2.0입니다. Held 보간이면 시간 15의 값이 달라집니다.\n\n복습: L-D1-06",
       "sourceIds": [
         "R06",
         "R13"
@@ -845,7 +845,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "With linear interpolation for supported numeric values, time 0 yields the first sample, 1, and time 15 yields 2. A held stage would differ at the midpoint."
+      "explanationEn": "Numeric time 0 clamps to 1.0; time 15 interpolates to 2.0. Held interpolation would differ at time 15."
     },
     {
       "id": "QM-10-014",

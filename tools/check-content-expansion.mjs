@@ -98,7 +98,7 @@ for(const old of bilingualArchive){
  assert.deepEqual(current.options.map(o=>[o.id,o.correct]),old.options.map(o=>[o.id,o.correct]));
  assert.notEqual(ctx.questionRevision(current),ctx.questionRevision(old));
 }
-assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',119)"));
+assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',131)"));
 console.log('PASS: 850 canonical bilingual question and explanation fields, 3400 options, objective links, answer IDs, targeted language parity and archived prior revisions');
 
 /* v4.0 stage 2: guard targeted Korean technical qualifications. */
@@ -418,4 +418,17 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  }
  assert(liveById.get('QM-07-041').stem.includes('no site-level up-axis override'));
  assert(liveById.get('QM-07-052').stem.includes('actual instances'));
+}
+
+/* Intensive stage 26: exact prior M8/M9/M10 revisions and timed draft recovery. */
+{
+ const src=html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'));
+ const r=new Function(src+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
+ for(const form of ['M8','M9','M10']){
+  const ids=["QM-08-012","QM-08-014","QM-08-018","QM-08-019","QM-08-021","QM-08-026","QM-08-034","QM-08-038","QM-08-053","QM-09-013","QM-09-017","QM-10-013"].filter(id=>id.startsWith('QM-'+form.slice(1).padStart(2,'0')+'-'));
+  const current=Array.from(liveById.values()).filter(q=>q.id.startsWith('QM-'+form.slice(1).padStart(2,'0')+'-')).sort((a,b)=>a.id.localeCompare(b.id));assert.equal(current.length,55);
+  const qs=current.map(q=>ids.includes(q.id)?bilingualArchive.filter(x=>x.id===q.id).slice(-1)[0]:q);assert(qs.every(Boolean));const pos=qs.findIndex(q=>ids.includes(q.id));assert(pos>=0);const now=Date.now();
+  const saved=r.serializeBank({id:'stage26-'+form,qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:qs[0].answer,[pos]:qs[pos].answer},flags:[0,pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form});
+  assert.equal(r.restoreBankDraft(saved,current),null);const restored=r.restoreBankDraft(saved,r.priorRevisionPool(saved,current,bilingualArchive));assert(restored);assert.deepEqual(r.serializeBank(restored),saved);
+ }
 }

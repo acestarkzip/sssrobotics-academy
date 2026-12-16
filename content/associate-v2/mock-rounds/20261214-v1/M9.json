@@ -793,16 +793,16 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A gripper's opening width has time samples {0: 2.0, 10: 4.0} and no default value. A tool reads it at Default time (no time code) and then at time 5. Which pair does it get?",
-      "stemKo": "그리퍼 열림 폭에 타임 샘플 {0: 2.0, 10: 4.0}이 있고 기본값은 없습니다. 도구가 Default 시간(타임코드 없음)과 시간 5에서 읽습니다. 결과는 무엇입니까?",
+      "stem": "A custom double attribute for gripper opening width has time samples {0: 2.0, 10: 4.0}, no authored default or schema fallback, and no other opinions. The stage uses linear interpolation. What are the values at Default time and numeric time 5?",
+      "stemKo": "그리퍼 열림 폭을 나타내는 커스텀 double 어트리뷰트에 타임 샘플 {0: 2.0, 10: 4.0}이 있고 작성된 기본값·스키마 폴백·다른 오피니언은 없습니다. 스테이지는 선형 보간을 사용합니다. Default 및 숫자 시간 5에서 값은 무엇입니까?",
       "options": [
         {
           "id": "A",
           "text": "No value, then 3.0",
           "textKo": "값 없음, 그다음 3.0",
           "correct": true,
-          "explanationKo": "[정답] 기본값이 없으니 Default 조회는 값이 없고, 시간 5는 두 샘플 사이를 선형 보간해 3.0입니다.",
-          "explanationEn": "For an attribute without a default or fallback, Default time has no value. At time 5, assuming linear interpolation of these numeric samples, the value is 3."
+          "explanationKo": "[정답] Default는 숫자 샘플을 읽지 않으며 기본값과 폴백이 없어 값이 없습니다. 숫자 시간 5는 선형 보간값 3.0입니다.",
+          "explanationEn": "Default has no value without a default or fallback. Numeric time 5 interpolates to 3.0."
         },
         {
           "id": "B",
@@ -830,7 +830,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. Default 조회는 기본값만 보므로 값 없음, 시간 5는 3.0입니다.\n\n왜 그런가요?\n기본값과 타임 샘플은 따로 저장됩니다. 애니메이션만 적고 Default로 확인하면 '값이 없다'고 나오는 흔한 실수의 원인입니다.\n\n기억 팁: Default = 기본값만 본다.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 · 복습 키워드: 기본값 ≠ 0프레임 값",
+      "explanationKo": "정답: A. Default는 숫자 샘플을 읽지 않으며 기본값과 폴백이 없어 값이 없습니다. 숫자 시간 5는 선형 보간값 3.0입니다.\n\n복습: L-D1-06",
       "sourceIds": [
         "R06",
         "R13"
@@ -847,7 +847,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "For an attribute without a default or fallback, Default time has no value. At time 5, assuming linear interpolation of these numeric samples, the value is 3."
+      "explanationEn": "Default has no value without a default or fallback. Numeric time 5 interpolates to 3.0."
     },
     {
       "id": "QM-09-014",
@@ -1053,8 +1053,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "To bring in a robot asset, a teammate authors string ref = \"./robot.usda\" on /Cell/Robot_01. Nothing appears. What is the correct way?",
-      "stemKo": "로봇 에셋을 가져오려고 동료가 /Cell/Robot_01에 string ref = \"./robot.usda\"를 작성했습니다. 아무것도 나타나지 않습니다. 올바른 방법은 무엇입니까?",
+      "stem": "A teammate authors string ref = \"./robot.usda\" on /Cell/Robot_01. The asset resolves and has a valid defaultPrim, but nothing appears from the string. What is the correct way to compose it?",
+      "stemKo": "동료가 /Cell/Robot_01에 string ref = \"./robot.usda\"를 작성했습니다. 에셋은 해소 가능하고 유효한 defaultPrim이 있지만 문자열로는 나타나지 않습니다. 올바른 합성 방법은 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -1069,8 +1069,8 @@
           "text": "Use prim metadata: prepend references = @./robot.usda@",
           "textKo": "메타데이터로: prepend references = @./robot.usda@",
           "correct": true,
-          "explanationKo": "[정답] 레퍼런스는 프림의 메타데이터 괄호 안에 prepend references = @./robot.usda@ 처럼 적습니다. 문자열 어트리뷰트는 글자일 뿐입니다.",
-          "explanationEn": "Author a reference arc in prim metadata; the omitted target path relies on a valid defaultPrim in the referenced asset."
+          "explanationKo": "[정답] 프림 메타데이터에 prepend references = @./robot.usda@ 를 작성합니다. 대상 경로를 생략하면 해소 가능한 파일의 유효한 defaultPrim이 필요합니다.",
+          "explanationEn": "Author prepend references = @./robot.usda@ in prim metadata. An omitted target path requires a resolvable asset with a valid defaultPrim."
         },
         {
           "id": "C",
@@ -1090,7 +1090,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 레퍼런스는 프림 메타데이터로 적으며, 문자열 어트리뷰트나 rel로 적지 않습니다.\n\n왜 그런가요?\n텍스트 파일(.usda)에서는 프림의 메타데이터 괄호 안에 prepend references = @./robot.usda@ 처럼 적습니다. @...@ 사이가 파일 경로입니다. 레퍼런스는 문자열 어트리뷰트나 rel(릴레이션십)로 적는 것이 아니고, 프림 전체를 subLayers로 넣는 것도 아닙니다.\n\n기억 팁: 레퍼런스 = 메타데이터 + @경로@.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 · 복습 키워드: USDA에서 레퍼런스를 적는 법",
+      "explanationKo": "정답: B. 프림 메타데이터에 prepend references = @./robot.usda@ 를 작성합니다. 대상 경로를 생략하면 해소 가능한 파일의 유효한 defaultPrim이 필요합니다.\n\n복습: L-D2-01",
       "sourceIds": [
         "R09",
         "R10"
@@ -1107,7 +1107,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Author a reference arc in prim metadata; the omitted target path relies on a valid defaultPrim in the referenced asset."
+      "explanationEn": "Author prepend references = @./robot.usda@ in prim metadata. An omitted target path requires a resolvable asset with a valid defaultPrim."
     },
     {
       "id": "QM-09-018",
