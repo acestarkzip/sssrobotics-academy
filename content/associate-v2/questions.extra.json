@@ -2273,8 +2273,8 @@
           "text": "None",
           "textKo": "None",
           "correct": false,
-          "explanationKo": "[오답] 주어진 유효한 기본값은 충돌해도 사라지지 않습니다.",
-          "explanationEn": "The stated valid defaults resolve by strength."
+          "explanationKo": "[오답] 유효한 스칼라 기본값들이 경쟁할 때 단순히 값이 다르다는 이유로 해소 결과가 사라지지 않습니다. 이 구조에서는 더 강한 레퍼런스의 값이 선택됩니다.",
+          "explanationEn": "The stated valid scalar defaults resolve by strength rather than disappearing because the authored values disagree."
         }
       ],
       "answer": "B",
@@ -2649,24 +2649,24 @@
           "text": "No / 0 / 1",
           "textKo": "아니요 / 0 / 1",
           "correct": false,
-          "explanationKo": "[오답] 이 사례의 로컬 R2 정의는 유지됩니다.",
-          "explanationEn": "The stated local R2 definition remains."
+          "explanationKo": "[오답] R2 프림은 로컬에 정의되어 있으므로 페이로드를 언로드해도 그 정의 자체가 삭제되지 않습니다.",
+          "explanationEn": "R2 is locally defined, so unloading its payload does not remove the locally authored prim definition."
         },
         {
           "id": "C",
           "text": "Yes / 1 / 1",
           "textKo": "예 / 1 / 1",
           "correct": false,
-          "explanationKo": "[오답] R2의 Mesh는 페이로드만 제공하므로 제외됩니다.",
-          "explanationEn": "R2's payload-only Mesh is absent."
+          "explanationKo": "[오답] 이 사례에서 R2의 Mesh 자식은 해당 페이로드만 제공하므로 언로드 후에는 다른 합성 출처가 그 자식을 유지하지 않습니다.",
+          "explanationEn": "R2 loses the Mesh child because its unloaded payload was the sole contributing source of that child."
         },
         {
           "id": "D",
           "text": "Yes / 0 / 0",
           "textKo": "예 / 0 / 0",
           "correct": false,
-          "explanationKo": "[오답] 독립된 형제 R1은 이 로드 해제로 영향을 받지 않습니다.",
-          "explanationEn": "Independent sibling R1 remains loaded."
+          "explanationKo": "[오답] R1과 R2는 서로 독립된 형제 프림입니다. R2의 페이로드를 언로드하더라도 R1은 로드 상태를 유지하므로 Mesh 자식이 남습니다.",
+          "explanationEn": "Unloading the independent R2 sibling does not change R1's load state, so R1 retains its Mesh child."
         }
       ],
       "answer": "A",
