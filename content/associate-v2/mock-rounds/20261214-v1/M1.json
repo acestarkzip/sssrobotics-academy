@@ -1079,20 +1079,20 @@
           "text": "Library assets brought in with references",
           "textKo": "레퍼런스로 가져온 라이브러리 에셋",
           "correct": false,
-          "explanationKo": "[오답 · 함정: L = Library] 레퍼런스는 R입니다. 레퍼런스로 가져온 오피니언은 로컬보다 약합니다.",
-          "explanationEn": "References introduce asset content; Local means directly authored opinions in the current layer stack."
+          "explanationKo": "[오답] Reference는 R입니다. 단순한 로컬 대 레퍼런스 충돌에서는 로컬이 강하지만 중첩 합성은 실제 구조를 확인해야 합니다.",
+          "explanationEn": "References are R. Local wins a simple direct conflict; trace nested composition in context."
         },
         {
           "id": "D",
           "text": "Local opinions authored in the prim's own layer stack",
           "textKo": "프림의 레이어 스택에 직접 쓴 로컬 오피니언",
           "correct": true,
-          "explanationKo": "[정답] L은 Local입니다. 프림의 레이어 스택에 직접 적은 오피니언이 아크로 가져온 어떤 오피니언보다 강합니다.",
-          "explanationEn": "L denotes Local opinions; compare them with the other arc types."
+          "explanationKo": "[정답] L은 Local입니다. 해당 레이어 스택에 직접 작성된 오피니언을 뜻합니다.",
+          "explanationEn": "L means Local opinions authored in the relevant layer stack."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. L = Local, 레이어 스택에 직접 쓴 오피니언입니다.\n\n왜 그런가요?\nLIVRPS는 Local, Inherits, VariantSets, References, Payloads, Specializes의 순서입니다. 맨 앞의 L이 가장 강합니다.\n\n기억 팁: L(내가 직접 쓴 것)이 제일 세다.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계(아크끼리 비교하는 LIVRPS)",
+      "explanationKo": "정답: D. L은 Local입니다.\n\nLIVRPS는 Local, Inherits, Variants, References, Payloads, Specializes의 약어입니다. Relocates를 포함하는 LIVERPS 표현도 있습니다. 단순한 로컬 대 아크 충돌과 복잡한 중첩 합성의 강도 판단을 구분하세요.\n\n복습: 강도 순서.",
       "sourceIds": [
         "R12",
         "R08"
@@ -1109,7 +1109,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "LIVRPS starts with Local. Local opinions are authored directly at the prim in the relevant layer stack."
+      "explanationEn": "L means Local opinions authored directly in the relevant layer stack. LIVRPS omits relocates; LIVERPS includes them. Trace nested composition in context."
     },
     {
       "id": "QM-01-018",
@@ -1144,8 +1144,8 @@
           "text": "Both, blended, because two selections are averaged",
           "textKo": "둘 다 섞인다. 선택 두 개가 평균되기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 오피니언이 섞인다] 같은 값에 오피니언이 여럿이면 가장 강한 하나만 씁니다. 섞이지 않습니다.",
-          "explanationEn": "Resolve the effective variant selection by strength, rather than blending two alternatives' colors."
+          "explanationKo": "[오답] 이 사례에서는 유효한 배리언트 선택이 강도로 해소되며 색을 평균하지 않습니다. 리스트 편집이나 딕셔너리 메타데이터에는 별도 합성 규칙이 있습니다.",
+          "explanationEn": "Competing variant selections resolve by strength, not color averaging; other field types may have different composition rules."
         },
         {
           "id": "D",
@@ -1333,8 +1333,8 @@
           "text": "The whole stage is closed and reopened with LoadNone",
           "textKo": "스테이지 전체가 닫히고 LoadNone으로 다시 열린다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 언로드 = 전체 다시 열기] Unload는 지정한 경로의 페이로드만 내립니다. 다른 부분은 그대로입니다.",
-          "explanationEn": "There is no need to close and reopen the whole stage."
+          "explanationKo": "[오답] 스테이지를 다시 열 필요가 없습니다. 지정 경로의 로드 규칙을 변경합니다.",
+          "explanationEn": "Unload updates load rules at the specified path without reopening the stage."
         },
         {
           "id": "C",
@@ -1349,12 +1349,12 @@
           "text": "/Cell/Line2 remains, but the prims its payload brought in are gone",
           "textKo": "/Cell/Line2는 남지만, 페이로드가 가져온 하위 프림은 사라진다",
           "correct": true,
-          "explanationKo": "[정답] 페이로드 밖에 적힌 /Cell/Line2 자체(이름, kind 등)는 남고, 페이로드가 가져온 내용만 메모리에서 빠집니다.",
-          "explanationEn": "The payload-bearing prim remains; content supplied only by the payload is unloaded."
+          "explanationKo": "[정답] 로컬에서 정의된 페이로드 보유 프림은 남으며 페이로드만 공급하던 내용은 합성에서 제외됩니다. 다른 아크가 공급하는 내용은 남을 수 있습니다.",
+          "explanationEn": "The locally defined payload-bearing prim remains; content supplied only by the payload is excluded from composition. Other arcs may still contribute."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 프림은 남고 페이로드 내용만 빠집니다.\n\n왜 그런가요?\n페이로드는 '로드 제어가 가능한 레퍼런스'입니다. 언로드해도 무엇인지 알 수 있도록 kind나 assetInfo 같은 식별 정보는 페이로드 밖에 두는 것이 좋습니다.\n\n기억 팁: 언로드 = 내용만 내리고 이름표는 남긴다.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 2~3번째 문단",
+      "explanationKo": "정답: D. 페이로드 보유 프림은 남고 페이로드만 공급하던 내용은 합성에서 제외됩니다.\n\n언로드는 작성된 레이어 스펙을 삭제하지 않습니다. 다른 아크에서 같은 자식을 공급한다면 그 자식은 남을 수 있으며, 식별 정보는 페이로드 밖에 두는 것이 좋습니다.\n\n복습: 레퍼런스와 페이로드.",
       "sourceIds": [
         "R10",
         "R09"
@@ -1372,7 +1372,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Unloading a payload removes its loaded contribution while retaining the locally authored payload-bearing prim and any other applicable opinions."
+      "explanationEn": "Unload changes the stage load rules. The locally defined payload-bearing prim remains, while content supplied solely by its payload is excluded; other arcs can still contribute. No authored specs are deleted."
     },
     {
       "id": "QM-01-022",
@@ -1457,24 +1457,24 @@
           "text": "Delete the part's prim from the robot asset and save it",
           "textKo": "로봇 에셋에서 그 부품 프림을 삭제하고 저장한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 원본을 고치면 빠르다] 에셋을 고치면 그 에셋을 쓰는 모든 장면이 바뀝니다. 비파괴 원칙에 어긋납니다.",
-          "explanationEn": "Deleting from the source changes the reusable asset."
+          "explanationKo": "[오답] 원본을 수정하면 그 변경을 소비하는 다른 장면에도 영향을 줄 수 있습니다. 이 사례에서는 원본을 수정하지 않아야 합니다.",
+          "explanationEn": "Source edits can affect other consumers; the task requires leaving the source untouched."
         },
         {
           "id": "B",
           "text": "Author active = false on that part in the scene's own layer",
           "textKo": "장면 레이어에서 그 부품에 active = false를 작성",
           "correct": true,
-          "explanationKo": "[정답] 내 레이어에 비활성화 오피니언만 적으면 이 장면에서만 부품이 빠지고, 에셋 원본과 다른 장면은 그대로입니다.",
-          "explanationEn": "A local active = false opinion is a reversible scene-specific edit."
+          "explanationKo": "[정답] 편집 가능한 장면 레이어에 충분히 강한 active=false를 작성하면 부품을 비활성화할 수 있습니다. 원본 파일은 변경하지 않습니다.",
+          "explanationEn": "Author a sufficiently strong active=false in an editable scene layer; the source remains unchanged."
         },
         {
           "id": "C",
           "text": "Copy the robot asset, delete the part in the copy, use the copy",
           "textKo": "로봇 에셋을 복사해 사본에서 부품을 지우고 사본을 쓴다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 사본은 안전하다] 사본을 만들면 원본 업데이트를 더 이상 받지 못하고 관리할 파일만 늘어납니다.",
-          "explanationEn": "A copied asset creates maintenance and duplication costs that are unnecessary here."
+          "explanationKo": "[오답] 별도 사본은 추가 유지보수와 중복 비용이 발생합니다. 이 사례에는 로컬 비활성화가 더 적합합니다.",
+          "explanationEn": "A separate copy adds duplication and maintenance; local deactivation is better suited here."
         },
         {
           "id": "D",
@@ -1521,8 +1521,8 @@
           "text": "No; a prim can hold exactly one variant set",
           "textKo": "아니다. 프림은 배리언트 세트를 정확히 하나만 가질 수 있다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 세트도 하나만] '하나만 선택'은 세트 안의 배리언트에 대한 규칙입니다. 세트 자체는 여러 개를 둘 수 있습니다.",
-          "explanationEn": "A prim can have multiple variant sets; the one-selection rule applies within each individual set."
+          "explanationKo": "[오답] 세트는 여러 개 가능하며 각 세트에는 최대 하나의 유효한 선택이 있습니다.",
+          "explanationEn": "Multiple sets are supported; each has at most one valid effective selection."
         },
         {
           "id": "B",
@@ -1537,20 +1537,20 @@
           "text": "Yes; each set has its own selection of one variant",
           "textKo": "그렇다. 세트마다 배리언트 하나씩 따로 선택한다",
           "correct": true,
-          "explanationKo": "[정답] 한 프림에 여러 배리언트 세트를 둘 수 있고, 세트마다 각각 하나의 배리언트가 선택됩니다.",
-          "explanationEn": "For example, gripper and color can each select an alternative."
+          "explanationKo": "[정답] 한 프림에 여러 세트를 둘 수 있습니다. 각 세트에서 유효한 선택은 최대 하나이며 선택이 없을 수도 있습니다.",
+          "explanationEn": "Each named set may have at most one valid effective selection, or none."
         },
         {
           "id": "D",
           "text": "Yes, and all variants of all sets are applied together",
           "textKo": "그렇다. 모든 세트의 모든 배리언트가 함께 적용된다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 전부 적용] 각 세트에서는 선택된 배리언트 하나만 적용됩니다. 나머지는 쓰이지 않습니다.",
-          "explanationEn": "Unselected alternatives do not all compose together as active selections."
+          "explanationKo": "[오답] 선택되지 않은 대안의 오피니언이 모두 활성 선택으로 합성되는 것은 아닙니다.",
+          "explanationEn": "Unselected alternatives do not all compose as active selections."
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 세트는 여러 개, 세트마다 선택은 하나입니다.\n\n왜 그런가요?\n예를 들어 gripper 세트에서 suction, color 세트에서 blue를 고를 수 있습니다. 두 선택은 서로 독립된 오피니언입니다.\n\n기억 팁: 세트 여러 개 × 세트당 선택 1개.\n\n다시 볼 곳: 레슨 「배리언트 세트」 본문 1~2번째 문단",
+      "explanationKo": "정답: C. 프림에는 여러 배리언트 세트를 둘 수 있습니다.\n\n각 세트에서 유효한 선택은 최대 하나이며, 선택이나 폴백이 없으면 대안이 적용되지 않을 수 있습니다. gripper와 color 선택을 각각 작성할 수 있지만 중첩된 배리언트와 강도 관계는 확인해야 합니다.\n\n복습: 배리언트 세트.",
       "sourceIds": [
         "R11",
         "R29"
@@ -1567,7 +1567,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "A prim can have multiple named variant sets. Each set can have its own selected variant."
+      "explanationEn": "A prim may have several named variant sets. Each set has at most one valid effective selection or none; nested sets and composition strength can affect the result."
     },
     {
       "id": "QM-01-025",
@@ -1586,8 +1586,8 @@
           "text": "Change the asset's default selection to blue and save the asset",
           "textKo": "에셋의 기본 선택을 blue로 바꾸고 에셋을 저장한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 원본 기본값을 바꾼다] 그러면 이 에셋을 쓰는 모든 로봇과 장면이 파란색이 됩니다. 요구는 Robot_03 하나입니다.",
-          "explanationEn": "Changing the asset default can affect other consumers."
+          "explanationKo": "[오답] 원본 기본 선택을 바꾸면 이를 따르는 다른 로봇과 장면에도 영향을 줄 수 있습니다.",
+          "explanationEn": "Changing the default can affect consumers that rely on it."
         },
         {
           "id": "B",
@@ -1602,16 +1602,16 @@
           "text": "Author a blue color attribute in the asset's variant for red",
           "textKo": "에셋의 red 배리언트 안에 파란 색 어트리뷰트를 작성한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 배리언트 내용을 고친다] red 배리언트를 고치면 red를 쓰는 모든 로봇의 색이 바뀝니다.",
-          "explanationEn": "Editing the red variant changes its meaning for other consumers."
+          "explanationKo": "[오답] red 대안 자체를 바꾸면 그 대안을 사용하는 다른 소비자에게도 영향을 줄 수 있습니다.",
+          "explanationEn": "Changing the red alternative can affect other consumers of that alternative."
         },
         {
           "id": "D",
           "text": "A variant selection color = \"blue\" on Robot_03 in the scene layer",
           "textKo": "장면 레이어에서 Robot_03에 color = \"blue\" 선택을 작성",
           "correct": true,
-          "explanationKo": "[정답] 선택도 오피니언이므로, 장면 레이어에 Robot_03의 선택만 적으면 그 로봇만 파란색이 되고 나머지는 기본(red)을 따릅니다.",
-          "explanationEn": "A local selection of blue targets only the specified prim in this scene."
+          "explanationKo": "[정답] Robot_03의 장면별 선택을 작성합니다. 더 강한 오피니언이 없다는 조건에서 이 프림의 선택만 바뀝니다.",
+          "explanationEn": "Author a scene-specific blue selection for Robot_03, subject to stronger opinions."
         }
       ],
       "answer": "D",
@@ -1805,8 +1805,8 @@
           "text": "Whether a session layer exists on the stage",
           "textKo": "스테이지에 세션 레이어가 있는지",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 세션 레이어가 막는다] 세션 레이어는 항상 있으며 페이로드 로드 여부와 관계가 없습니다.",
-          "explanationEn": "A session layer's existence is not the cause of the stated load state."
+          "explanationKo": "[오답] 세션 레이어는 선택 사항이며 존재 여부 자체가 이 사례의 LoadNone 상태를 설명하지 않습니다.",
+          "explanationEn": "A session layer is optional; its existence alone does not explain the stated LoadNone state."
         }
       ],
       "answer": "C",
@@ -1862,20 +1862,20 @@
           "text": "A new visible robot appears at /Cell/Robot01",
           "textKo": "/Cell/Robot01에 보이는 새 로봇이 생긴다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: over도 프림을 만든다] over는 정의(def)가 아닙니다. 형상도 타입도 없는 빈 오버만 생깁니다.",
-          "explanationEn": "An over by itself does not supply the defined visible robot."
+          "explanationKo": "[오답] over만으로 정의된 로봇이 생기지는 않습니다. over에도 속성이나 타입 오피니언을 작성할 수 있으나 그 자체는 def가 아닙니다.",
+          "explanationEn": "An over may carry authored opinions, but by itself it does not define a visible robot."
         },
         {
           "id": "D",
           "text": "An undefined over is created; Robot_01 does not move",
           "textKo": "정의되지 않은 오버만 생기고 Robot_01은 움직이지 않는다",
           "correct": true,
-          "explanationKo": "[정답] over는 다른 곳의 정의에 오피니언을 보탤 뿐입니다. 이름이 틀리면 정의 없는 오버가 따로 생기고, 순회에도 나타나지 않습니다.",
-          "explanationEn": "The separate undefined over does not move Robot_01."
+          "explanationKo": "[정답] Robot01은 Robot_01과 다른 경로입니다. 다른 정의가 없다면 미정의 over이며 기본 순회에서 제외됩니다.",
+          "explanationEn": "Robot01 is a different path; absent a defining opinion, it is undefined and excluded from default traversal."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 경로가 틀린 over는 정의 없는 빈 오버가 되고 원래 프림은 그대로입니다.\n\n왜 그런가요?\n값이 반영되지 않으면 먼저 프림 경로를 정확히 확인합니다. 정의 없는 over는 오류를 내지 않고 Traverse에도 나오지 않아 놓치기 쉽습니다.\n\n기억 팁: over는 이름이 정확해야 붙는다.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 본문 2번째 문단 1번과 8번 항목",
+      "explanationKo": "정답: D. 정확한 경로가 다르므로 원래 Robot_01은 움직이지 않습니다.\n\nRobot01에 별도 오피니언이 작성됩니다. 정의하는 다른 오피니언이 없다면 이 프림은 미정의 상태이고 기본 Traverse()에 포함되지 않습니다. over에도 데이터가 있을 수 있으므로 반드시 비어 있다는 뜻은 아닙니다.\n\n복습: 보이지 않는 오피니언 진단.",
       "sourceIds": [
         "R13",
         "R11"
@@ -1893,7 +1893,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "USD uses exact prim paths. An over at Robot01 does not match the defined prim Robot_01; it authors opinions at a different path."
+      "explanationEn": "USD uses exact prim paths. Robot01 is distinct from Robot_01. An over alone does not define a prim, although it can carry authored opinions; absent other defining opinions it is excluded from default traversal."
     },
     {
       "id": "QM-01-030",
