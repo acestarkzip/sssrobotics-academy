@@ -322,9 +322,18 @@ console.log('PASS: observed first/repeated response separation, legacy exclusion
  const source=html.slice(html.indexOf('function animatePage('),html.indexOf('function readingSize('));
  const calls=[],app={dataset:{},getAnimations:()=>[],animate:(frames,options)=>calls.push({frames,options})};
  const run=new Function('app','window','document',source+';return animatePage')(app,{matchMedia:()=>({matches:false})},{querySelector:()=>null});
- run('home');assert.equal(calls.length,0);run('library');run('lesson');assert.equal(calls.length,2);
- for(const c of calls){assert(c.frames.every(f=>!Object.hasOwn(f,'transform')));assert.equal(c.options.duration,100)}
- run('report');assert(calls[2].frames.some(f=>Object.hasOwn(f,'transform')));
- const reduced=new Function('app','window','document',source+';return animatePage')(app,{matchMedia:()=>({matches:true})},{querySelector:()=>null});reduced('library');assert.equal(calls.length,3);
+ run('home');assert.equal(calls.length,0);run('library');run('lesson');run('cards');assert.equal(calls.length,0);
+ run('report');assert(calls[0].frames.some(f=>Object.hasOwn(f,'transform')));
+ const reduced=new Function('app','window','document',source+';return animatePage')(app,{matchMedia:()=>({matches:true})},{querySelector:()=>null});reduced('library');assert.equal(calls.length,1);
  console.log('PASS: initial home motion suppressed, lesson navigation geometry stable, reduced-motion respected');
 }
+
+// v6.3: preserve all authored rows while allocating large maps only on first help access.
+for(const [fn,key] of [['getFocusedQuestionHints','focusedHintsByQuestion'],['getQuestionItemConcepts','questionConceptByItem']]){
+ const start=html.indexOf('function '+fn+'()'),end=html.indexOf('return '+fn+'.cache}',start)+('return '+fn+'.cache}').length;
+ assert(start>=0&&end>start);
+ const getter=new Function(html.slice(start,end)+';return '+fn)();
+ assert.equal(getter.cache,undefined);const data=getter();assert.equal(getter(),data);assert.equal(Object.keys(data).length,300);
+ const match=html.match(new RegExp('const '+key+'=(\\{[^\\n]+\\});'));assert.deepEqual(data,JSON.parse(match[1]));
+}
+console.log('PASS: item help dictionaries lazy allocation and exact 300-row parity');

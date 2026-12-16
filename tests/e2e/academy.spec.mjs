@@ -318,6 +318,8 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     await page.locator('#flashTapCard').click();
     await expect(page.locator('#flashTapCard')).toHaveAttribute('aria-pressed', 'true');
     await page.locator('.term-state button', { hasText: '암기 완료' }).click();
+    await expect(page.locator('.term-state button', { hasText: '암기 완료' })).toHaveAttribute('aria-pressed','true');
+    expect(await page.evaluate(()=>Object.values(JSON.parse(localStorage.getItem('sss-academy-v1')||'{}').termStatus||{}).filter(v=>v==='known').length)).toBe(1);
 
     await page.reload();
     const knownCount = await page.evaluate(
