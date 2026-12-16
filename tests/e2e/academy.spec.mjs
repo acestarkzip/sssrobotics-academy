@@ -1448,31 +1448,23 @@ for (const [form, expectedCount] of Object.entries({practice:49,M1:8,M2:10,M3:2,
 }
 
 
-test('v5.1 cold lesson list preserves DOM and search after single-flight pack arrives',async({page})=>{
-  await page.goto('/');
-  await expect(page.locator('.focus-hero')).toBeVisible();
-  await page.evaluate(()=>{
-    if(library)throw Error('unexpected eager lesson pack');
-    const original=window.fetch.bind(window);let count=0,release;
-    const gate=new Promise(resolve=>{release=resolve});
-    window.__v51ReleaseLesson=release;window.__v51LessonCount=()=>count;
-    window.fetch=async(input,init)=>{
-      if(typeof input==='string'&&input.endsWith('/lessons.json')){count++;await gate}
-      return original(input,init);
-    };
-  });
-  await page.locator('nav button[data-tab="road"]').click();
-  await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
-  await expect(page.locator('#lessonSearch')).toBeDisabled();
-  await page.evaluate(()=>{window.__v51FirstRow=document.querySelector('#lessonList .lesson-action');window.__v51ReleaseLesson()});
-  await expect(page.locator('#lessonSearch')).toBeEnabled();
-  expect(await page.evaluate(()=>window.__v51FirstRow===document.querySelector('#lessonList .lesson-action'))).toBe(true);
-  expect(await page.evaluate(()=>window.__v51LessonCount())).toBe(1);
-  await page.locator('#lessonSearch').fill('Stage');
-  await expect(page.locator('#lessonList .lesson-action').first()).toBeVisible();
-  await page.locator('#lessonSearch').fill('');
-  await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
-  await page.locator('#lessonList .lesson-action').first().click();
-  await expect(page.locator('#app h1')).toContainText('Stages, Layers, Prims and Properties');
-  expect(await page.evaluate(()=>window.__v51LessonCount())).toBe(1);
+test('v5.5 cold reader loads one split and defers full pack until search',async({page})=>{
+ await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+ await page.evaluate(()=>{const original=window.fetch.bind(window);let full=0,split=0;window.__v55Counts=()=>({full,split});window.fetch=async(input,init)=>{if(typeof input==='string'&&input.endsWith('/lessons.json'))full++;if(typeof input==='string'&&input.includes('/lesson-splits/v1/'))split++;return original(input,init)}});
+ await page.locator('nav button[data-tab="road"]').click();await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
+ expect(await page.evaluate(()=>window.__v55Counts())).toEqual({full:0,split:0});
+ await page.locator('#lessonList .lesson-action').first().click();await expect(page.locator('#app h1')).toContainText('Stages, Layers, Prims and Properties');
+ expect(await page.evaluate(()=>({counts:window.__v55Counts(),fullLoaded:!!library}))).toEqual({counts:{full:0,split:1},fullLoaded:false});
+ await page.locator('#lessonNote').fill('split reader note');expect(await page.evaluate(()=>state.notes['L-D1-01'])).toBe('split reader note');
+ await page.evaluate(()=>setQuestionLanguage('ko','lesson'));await expect(page.locator('#app h1')).toContainText('스테이지');
+ await page.evaluate(()=>road());await page.locator('#lessonSearch').fill('Stage');await expect.poll(async()=>page.evaluate(()=>!!library)).toBe(true);
+ await expect(page.locator('#lessonList .lesson-action').first()).toBeVisible();expect(await page.evaluate(()=>window.__v55Counts())).toEqual({full:1,split:1});
+ await page.locator('#lessonSearch').fill('');await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
 });
+test('v5.5 missing split falls back to full canonical pack',async({page})=>{
+ await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+ await page.route('**/lesson-splits/v1/*.json',route=>route.fulfill({status:404,body:'missing'}));
+ await page.locator('nav button[data-tab="road"]').click();await page.locator('#lessonList .lesson-action').first().click();
+ await expect(page.locator('#app h1')).toContainText('Stages, Layers, Prims and Properties');expect(await page.evaluate(()=>library.length)).toBe(30);
+});
+
