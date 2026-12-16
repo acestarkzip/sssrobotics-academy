@@ -214,11 +214,13 @@ for(const q of d1Practice){
     if(mode!=='en'){assert(pre.includes(conceptKo)&&pre.includes(reasonKo),q.id+' KO concept');assert(post.includes(clean(right.explanationKo))&&post.includes(clean(wrong.explanationKo)),q.id+' KO rationale');}
     if(mode!=='ko'){assert(pre.includes(conceptEn)&&pre.includes(reasonEn),q.id+' EN concept');assert(post.includes(right.explanationEn)&&post.includes(wrong.explanationEn),q.id+' EN rationale');}
     assert(!pre.includes('Reasoning for this question')&&!pre.includes('이 문항의 판단 근거'),q.id+' premature rationale');
+    assert(!pre.includes('Common misconception · review')&&!pre.includes('대표 오개념 · 복습'),q.id+' premature misconception');
     assert.equal(help(q,true,false,mode),'',q.id+' timed help');
     assert.equal(help(q,true,true,mode),'',q.id+' timed help after answer');
     const stale=help({...q,stem:q.stem+' revised'},false,false,mode);
     assert(stale.includes(mode==='en'?'Lesson-level concept check':'레슨 공통 판단 기준'),q.id+' stale concept');
     assert(!stale.includes(mode==='en'?conceptEn:conceptKo),q.id+' stale concept exposure');
+    if(mode!=='en')assert(!stale.includes(reasonKo),q.id+' stale KO clue');if(mode!=='ko')assert(!stale.includes(reasonEn),q.id+' stale EN clue');
   }
 }
 for(const id of ['Q-D2-039','Q-D2-058','Q-D4-051','Q-D1-067']){

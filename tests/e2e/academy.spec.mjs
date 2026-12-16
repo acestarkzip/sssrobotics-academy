@@ -1355,10 +1355,13 @@ for (const form of ['M9','M10']) test('Stage27 archived '+form+' timed draft res
      await expect(page.locator('.focused-answer-review,.question-help,.question-topic-objective')).toHaveCount(0);
      await expect(page.locator('#wordToolbar button[onclick*="showSelectedWord"]')).toHaveCount(0);
      expect(await page.evaluate(()=>serializeBank(bankRun))).toEqual(snapshot);
-     const audit=await page.evaluate(()=>{const q=bankRun.qs[bankRun.pos];return {mode:languageMode(),text:document.querySelector('.quiz-stem').textContent,en:q.stem,ko:q.stemKo,leak:[...document.querySelectorAll('.selectable-english')].some(n=>n.dataset.ko)}});
+     const audit=await page.evaluate(()=>{const q=bankRun.qs[bankRun.pos];return {mode:languageMode(),text:document.querySelector('.quiz-stem').textContent,en:q.stem,ko:q.stemKo,options:[...document.querySelectorAll('.answer-copy')].map(n=>n.textContent),order:bankRun.orders[bankRun.pos].map(o=>({en:o.text,ko:o.textKo})),leak:[...document.querySelectorAll('.selectable-english')].some(n=>n.dataset.ko)}});
      expect(audit.mode).toBe(mode);
      expect(audit.text).toBe(mode==='en'?audit.en:mode==='ko'?audit.ko:(audit.en.trim()===audit.ko.trim()?audit.en:audit.en+audit.ko));
-     if(mode==='en')expect(audit.leak).toBe(false);
+     expect(audit.leak).toBe(false);
+     const display=(en,ko)=>mode==='en'?en:mode==='ko'?(ko.trim()?ko:en):(en.trim()===ko.trim()?en:en+ko);
+     expect(audit.options).toEqual(audit.order.map(o=>display(o.en,o.ko)));
+     await expect(page.locator('.answer-pick').nth(1)).toHaveAttribute('aria-pressed','true');
    }
    await page.reload();
    await page.evaluate(()=>resumeBank());
