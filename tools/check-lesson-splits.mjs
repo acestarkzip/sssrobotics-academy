@@ -28,8 +28,10 @@ console.log('PASS: all 30 split payloads exactly match canonical data, order and
  assert(pattern.test(html),'first lesson bootstrap missing');
  const first=expected.get(lessons[0].id+'.json');
  const literal=JSON.stringify(JSON.stringify(first)).replace(/</g,'\\u003c');
- if(process.argv.includes('--write'))fs.writeFileSync(htmlPath,html.replace(pattern,()=> 'const FIRST_LESSON_BOOTSTRAP_JSON='+literal+';'));
- else assert.deepEqual(JSON.parse(JSON.parse(html.match(pattern)[1])),first,'first lesson bootstrap must match canonical split');
+ const sourcePattern=/const SPLIT_LESSON_SOURCE="[^"]+";/;
+ assert(sourcePattern.test(html),'runtime source marker missing');
+ if(process.argv.includes('--write'))fs.writeFileSync(htmlPath,html.replace(pattern,()=> 'const FIRST_LESSON_BOOTSTRAP_JSON='+literal+';').replace(sourcePattern,()=> 'const SPLIT_LESSON_SOURCE="'+sourceBlob+'";'));
+ else {assert.deepEqual(JSON.parse(JSON.parse(html.match(pattern)[1])),first,'first lesson bootstrap must match canonical split');assert(html.includes('const SPLIT_LESSON_SOURCE="'+sourceBlob+'";'),'runtime source marker drift');}
  assert.equal(first.lesson.id,'L-D1-01');
  console.log('PASS: bounded lazy first lesson bootstrap matches canonical split; other 29 remain network-loaded');
  }

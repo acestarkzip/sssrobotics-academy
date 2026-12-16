@@ -672,3 +672,17 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-v70-20261216.json',2)"));assert(readFileSync('sw.js','utf8').includes('./content/associate-v2/questions.previous-v70-20261216.json'));
  console.log('PASS: 154 archived revisions, two v7.0 exact old practice questions and serialized recovery');
 }
+
+// v7.2: Hydra source precision and dependent reader/help text.
+{
+ const l=lessonById.get('L-D4-02');assert(l);
+ assert(l.summaryEn.includes('version- and build-dependent')&&l.summaryEn.includes('adapters for legacy delegates'));
+ assert(l.keyPointsEn[2].includes('Embree is optional')&&l.keyPointsEn[4].includes('separately'));
+ assert(l.explanationKo.includes('버전·빌드에 따라')&&l.explanationKo.includes('선택 빌드 항목')&&l.explanationKo.includes('어댑터'));
+ assert(!l.explanationKo.includes('HdTiny도 들어 있습니다.')&&!l.explanationKo.includes('델리게이트는 읽기만 합니다.'));
+ assert(l.learningPath.core.en.includes('compatible plugins')&&l.learningPath.core.ko.includes('실제 설치와 호환 여부'));
+ const quick=JSON.parse(html.match(/const questionConceptByLesson=(\{[^\n]+\});/)[1]);assert.equal(quick[l.id].summary,l.summaryKo.slice(0,2).join('\n'));
+ const primers=JSON.parse(html.match(/const beginnerPrimerData=(\{[^\n]+\});/)[1]);assert(primers[l.id].tipEn.includes('compatible plugins')&&primers[l.id].tipKo.includes('설치·버전·빌드'));
+ for(const [id,token] of [['L-D1-03','Stage.Export'],['L-D3-02','CAD-to-simulation'],['L-D3-04','unresolved paths'],['L-D4-03','display transforms'],['L-D4-05','Sdf file-format plugin'],['L-D4-08','December 17, 2025']])assert(lessonById.get(id).learningPath.core.en.includes(token),id);
+ console.log('PASS: seven targeted lesson precision revisions, Hydra bilingual body, guided core, quick concept and primer');
+}
