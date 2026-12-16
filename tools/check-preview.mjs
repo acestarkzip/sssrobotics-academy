@@ -470,3 +470,6 @@ test.set(c,v,b,v,true,false);assert.equal(nodes.pwaUpdate.hidden,true);
 test.set(c,v,c,v,true,true);assert.equal(nodes.pwaUpdate.hidden,false);assert.equal(nodes.pwaReload.hidden,true);
 test.set(c,v,c,v,true,false);assert.equal(nodes.pwaUpdate.hidden,true);
 console.log('PASS: same version, newer build, dismissed repeat, offline/rollback and waiting-worker notices');}
+
+// Public release notes are readable in-app; provenance remains in release.json, not in rendered links.
+{const render=new Function('esc',extract('const ACADEMY_RELEASE_HISTORY=','function academyReleaseHistory(')+extract('function academyReleaseHistory(', '\n')+';return academyReleaseHistory') (esc);const notes=render();assert.ok(notes.includes('2026.12.16'));assert.ok(notes.includes('교육 콘텐츠 정밀 개선'));assert.doesNotMatch(notes,/<a\b|github\.com|배포 검증 기록/);console.log('PASS: release notes retain content without external links');}
