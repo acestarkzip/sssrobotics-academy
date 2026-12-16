@@ -4841,7 +4841,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Specializes is the weakest arc in the LIVRPS mnemonic. It is useful for supplying baseline opinions intended to be overridden by stronger composition arcs or local opinions in the described structure. Remember: S is last and weakest."
+      "explanationEn": "In the stated simple LIVERPS comparison, Specializes supplies a weak baseline that stronger applicable opinions can override. S is last in the mnemonic; for nested composition, inspect the actual composition context and value source."
     },
     {
       "id": "Q-D2-022",
@@ -6330,7 +6330,7 @@
           "text": "['/Robot', '/Robot/FingerL'] then ['/Robot', '/Robot/Cup']",
           "textKo": "['/Robot', '/Robot/FingerL'] 다음에 ['/Robot', '/Robot/Cup']",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 만든 순서대로 출력] 출력은 마지막 루프가 아니라 각 print 직전의 선택을 따릅니다. 처음 print 때 선택은 suction입니다.",
+          "explanationKo": "[오답 · 함정: 선택 순서 뒤바꿈] 첫 선택은 suction이므로 Cup이 합성됩니다. 두 번째 선택인 twoFinger에서 FingerL이 합성됩니다.",
           "explanationEn": "The order is reversed: suction is selected first, so Cup appears before FingerL."
         },
         {
@@ -6338,7 +6338,7 @@
           "text": "['/Robot', '/Robot/Cup'] then ['/Robot', '/Robot/FingerL']",
           "textKo": "['/Robot', '/Robot/Cup'] 다음에 ['/Robot', '/Robot/FingerL']",
           "correct": true,
-          "explanationKo": "[정답] 첫 print 때 선택은 suction이라 Cup이, 두 번째는 twoFinger라 FingerL이 보입니다. 선택에 따라 자식 프림 구성이 바뀝니다.",
+          "explanationKo": "[정답] 첫 선택 suction에서는 /Robot/Cup이, 두 번째 선택 twoFinger에서는 /Robot/FingerL이 합성됩니다. 선택에 따라 자식 프림 구성이 바뀝니다.",
           "explanationEn": "Cup is composed in the suction configuration and FingerL in the twoFinger configuration."
         },
         {
