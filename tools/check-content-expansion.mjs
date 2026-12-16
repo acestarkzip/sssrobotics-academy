@@ -528,3 +528,34 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  assert(html.includes('저장한 문장은 보존됩니다.'));
  console.log('PASS: stage31 corrected conditions, preserved prior revisions and safe highlight fallback');
 }
+
+/* Stage 34: short literal answer names must not be revealed by pre-answer concepts or cues. */
+{
+ const hints=JSON.parse(html.match(/const focusedHintsByQuestion=(\{[^\n]+\});/)[1]);
+ const concepts=JSON.parse(html.match(/const questionConceptByItem=(\{[^\n]+\});/)[1]);
+ for(const [id,answer] of Object.entries({'Q-D2-055':'Relocates','Q-D3-070':'PointInstancer','Q-D4-009':'Storm','Q-D4-051':'UsdImaging'})){
+  const q=liveById.get(id);assert.equal(q.options.find(o=>o.correct).text,answer,id);
+  const fields=[...hints[id].slice(1),...concepts[id].slice(1)];
+  assert(fields.every(v=>!v.toLowerCase().includes(answer.toLowerCase())),id+' pre-answer literal leak');
+ }
+ const curriculum=read('content/curriculum.json');
+ const domains=new Map(curriculum.domains.flatMap(d=>d.objectives.map(o=>[o.id,d.id])));
+ const sources=new Set(read('content/sources.json').sources.map(s=>s.id));
+ for(const q of liveById.values()){
+  assert.equal(domains.get(q.objectiveId),q.domainId,q.id);
+  assert(q.sourceIds.length&&q.sourceIds.every(id=>sources.has(id)),q.id+' sources');
+ }
+ for(const l of lessons){
+  assert(l.objectiveIds.every(id=>domains.get(id)===l.domainId),l.id);
+  assert(l.sourceIds.length&&l.sourceIds.every(id=>sources.has(id)),l.id+' sources');
+  assert(l.questionIds.every(id=>liveById.has(id)),l.id+' question links');
+ }
+ for(const set of definition.sets){
+  assert.equal(set.durationMinutes,60,set.id);
+  for(const [label,n] of Object.entries({Beginner:17,Intermediate:27,Advanced:11})){
+   assert.equal(set.questionIds.map(id=>liveById.get(id)).filter(q=>q.difficulty===label).length,n,set.id+' '+label);
+  }
+ }
+ assert.equal(new Set(lessons.flatMap(l=>l.codeExamples.map(c=>c.id))).size,53);
+ console.log('PASS: stage34 four neutral pre-answer concepts, source and objective links, exam duration and difficulty tags, unique example IDs');
+}
