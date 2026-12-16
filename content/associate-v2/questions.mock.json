@@ -4128,8 +4128,8 @@
           "text": "It adds properties without changing the prim's type",
           "textKo": "프림 타입은 그대로 두고 프로퍼티 묶음을 더한다",
           "correct": true,
-          "explanationKo": "[정답] API 스키마는 기존 프림에 기능(프로퍼티 묶음)을 덧붙입니다. 타입은 그대로이고, 여러 API를 함께 적용할 수 있습니다.",
-          "explanationEn": "Applying the API adds its property definitions while retaining the prim's type."
+          "explanationKo": "[정답] 적용 가능한 API 스키마를 적용하면 프림 정의에 관련 프로퍼티 정의와 폴백이 더해질 수 있으며 타입 이름은 바뀌지 않습니다. 이것이 모든 프로퍼티 스펙을 직접 작성하거나 런타임 기능을 실행한다는 뜻은 아닙니다.",
+          "explanationEn": "An applicable applied API extends the prim definition with its property definitions and fallbacks without replacing the type name; this does not author every property spec or execute runtime behavior."
         },
         {
           "id": "C",
@@ -4149,7 +4149,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. API 스키마는 타입을 바꾸지 않고 프로퍼티 묶음을 더합니다.\n\n왜 그런가요?\n타입 스키마는 '무엇인가'를, API 스키마는 '어떤 기능을 더 가지는가'를 정합니다. USDA에서는 apiSchemas 메타데이터에 이름이 기록됩니다.\n\n기억 팁: 타입은 하나, API는 덧붙이기.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 본문 3번째 문단",
+      "explanationKo": "정답: B. 적용 가능한 API 스키마는 프림 타입을 바꾸지 않고 스키마 정의에 관련 프로퍼티와 폴백을 추가합니다. apiSchemas 메타데이터에 적용 식별자가 기록됩니다. 프로퍼티 정의와 실제 레이어에 작성한 값은 다르며, 물리 실행 등의 동작은 소비 애플리케이션이 구현해야 합니다. 모든 API 스키마가 적용형인 것도 아닙니다.\n\n복습: 타입 스키마와 API 스키마.",
       "sourceIds": [
         "R05",
         "R32"
@@ -4266,8 +4266,8 @@
           "text": "custom double sss:angle = 90 (timeCode = 24)",
           "textKo": "custom double sss:angle = 90 (timeCode = 24)",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 괄호 안에 시간을 적는다] 괄호는 메타데이터 자리입니다. time이라는 메타데이터로 샘플을 만들 수 없습니다.",
-          "explanationEn": "Metadata syntax does not create a time sample through the proposed timeCode field."
+          "explanationKo": "[오답] 괄호의 메타데이터 표기나 제시된 timeCode 필드로 타임 샘플을 만들 수 없습니다. 어트리뷰트 이름 뒤 .timeSamples를 사용합니다.",
+          "explanationEn": "The proposed timeCode metadata does not author numeric time samples; use the .timeSamples syntax."
         },
         {
           "id": "D",
@@ -4344,7 +4344,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 실수형(double, float)은 선형 보간됩니다.\n\n왜 그런가요?\n값을 섞는 것이 의미가 있는 타입만 보간합니다. int, string, token, bool은 다음 샘플 전까지 이전 값을 유지합니다.\n\n기억 팁: 실수는 섞고, 나머지는 유지.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 4번째 문단",
+      "explanationKo": "정답: C. 기본 선형 보간 모드에서는 float와 double처럼 지원되는 실수형 값이 샘플 사이에서 선형 보간됩니다. int, string, token, bool 등 지원하지 않는 타입은 이전 샘플 값을 유지합니다. 스테이지의 보간 모드를 Held로 바꾸면 지원되는 실수형도 이전 값을 유지하므로 실제 타입과 설정을 확인하세요.\n\n복습: 기본값과 타임 샘플.",
       "sourceIds": [
         "R06",
         "R13"
@@ -4404,12 +4404,12 @@
           "text": "2.0 and None, because the strong layer has no default value",
           "textKo": "2.0과 None. 강한 레이어에는 기본값이 없기 때문",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 강한 레이어에 없으면 없다] 기본값 오피니언은 약한 레이어에 있습니다. 값을 찾을 때는 모든 레이어를 봅니다.",
-          "explanationEn": "The default query can find the weaker layer's authored default; it is not necessarily empty."
+          "explanationKo": "[오답] 이 사례에서는 더 약한 레이어에 유효한 기본값 9.0이 있습니다. 강한 레이어에 기본값이 없다는 사실만으로 Default 결과가 None이 되지는 않습니다.",
+          "explanationEn": "The stated weaker default is available; absence of a stronger default alone does not imply None."
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 시간 5는 강한 샘플 보간값 2.0, Default는 약한 레이어의 기본값 9.0입니다.\n\n왜 그런가요?\n기본값과 타임 샘플은 별개의 값입니다. Default 시간 질의는 기본값 오피니언만 보고, 숫자 시간 질의는 가장 강한 타임 샘플을 씁니다. 그래서 두 질의의 답이 다른 레이어에서 나올 수 있습니다.\n\n기억 팁: Default 질의 = 기본값만 본다.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 3번째와 6번째 문단",
+      "explanationKo": "정답: B. 일반적인 실수형 어트리뷰트와 기본 선형 보간 설정을 전제로 시간 5에서는 2.0, Default에서는 9.0입니다. 숫자 시간 질의는 강한 샘플 소스를 사용하지만 더 강한 기본값이 있으면 약한 타임 샘플을 가릴 수도 있습니다. Default 질의는 숫자 샘플이 아니라 기본값을 찾으며, 적용 가능한 기본값이 없으면 스키마 폴백이나 값 없음도 가능합니다.\n\n복습: 기본값과 타임 샘플.",
       "sourceIds": [
         "R06",
         "R13"
@@ -4605,7 +4605,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 아크는 다른 곳의 오피니언을 프림으로 가져오는 연결입니다.\n\n왜 그런가요?\n컴포지션은 레이어 스택과 아크로 흩어진 오피니언을 모아 한 장면을 만듭니다. 아크 종류에 따라 강도 순서(LIVRPS)가 정해집니다.\n\n기억 팁: 아크 = 오피니언을 끌어오는 줄.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 본문 1~2번째 문단",
+      "explanationKo": "정답: B. 컴포지션 아크는 다른 소스나 컨텍스트의 오피니언을 합성하는 연결입니다. 레퍼런스, 페이로드, 인헤릿, 스페셜라이즈, 배리언트 등이 대표적입니다. 강도와 경로 매핑은 합성 컨텍스트에 따라 판단하며, LIVRPS와 Relocates를 포함하는 LIVERPS 표현을 구분하세요. 재질을 가리키는 릴레이션십은 컴포지션 아크와 다릅니다.\n\n복습: 컴포지션 메커니즘 개요.",
       "sourceIds": [
         "R09",
         "R10"
