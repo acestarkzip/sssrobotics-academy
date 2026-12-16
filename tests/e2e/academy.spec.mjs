@@ -1326,3 +1326,41 @@ for (const form of ['M9','M10']) test('Stage27 archived '+form+' timed draft res
   const stored=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sss-academy-v1',JSON.stringify(stored));return draft;
  },form);expect(saved.ids).toHaveLength(55);await page.reload();await page.evaluate(()=>resumeBank());await expect(page.locator('.quiz-position')).toBeVisible();const actual=await page.evaluate(()=>({draft:serializeBank(bankRun),prior:bankRun.priorRevision}));expect(actual.prior).toBe(true);expect(actual.draft).toEqual(saved);
 });
+
+
+ // Stage 29: port PR #143's repeat/full timed language preservation checks.
+ for (const form of ['A','M1']) test('Stage29 '+form+' timed language switching preserves exact saved state',async({page})=>{
+   await page.goto('/');
+   await expect(page.locator('.focus-hero')).toBeVisible();
+   await page.locator('nav button[data-tab="bankMenu"]').click();
+   const menu=page.locator(form==='A'?'#repeatMenu':'#fullMockMenu');
+   await menu.locator('button.mock-form').first().click();
+   await expect(page.locator('#bankClock')).toHaveText(/\d+:\d+/);
+   await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 55');
+   await page.locator('.answer-pick').nth(1).click();
+   await page.locator('button.bookmarkcompact',{hasText:/검토/}).click();
+   await page.locator('.question-navigator > summary').click();
+   const snapshot=await page.evaluate(()=>serializeBank(bankRun));
+   expect(snapshot.form).toBe(form);
+   for(const [mode,index] of [['ko',0],['both',1],['en',2],['both',1]]){
+     await page.locator('.quiz-session .language-segment button').nth(index).click();
+     await expect(page.locator('.quiz-session .language-segment button').nth(index)).toHaveAttribute('aria-pressed','true');
+     await expect(page.locator('.question-navigator')).toHaveAttribute('open','');
+     await expect(page.locator('.focused-answer-review,.question-help,.question-topic-objective')).toHaveCount(0);
+     await expect(page.locator('#wordToolbar button[onclick*="showSelectedWord"]')).toHaveCount(0);
+     expect(await page.evaluate(()=>serializeBank(bankRun))).toEqual(snapshot);
+     const audit=await page.evaluate(()=>{const q=bankRun.qs[bankRun.pos];return {mode:languageMode(),text:document.querySelector('.quiz-stem').textContent,en:q.stem,ko:q.stemKo,leak:[...document.querySelectorAll('.selectable-english')].some(n=>n.dataset.ko)}});
+     expect(audit.mode).toBe(mode);
+     expect(audit.text).toBe(mode==='en'?audit.en:mode==='ko'?audit.ko:(audit.en.trim()===audit.ko.trim()?audit.en:audit.en+audit.ko));
+     if(mode==='en')expect(audit.leak).toBe(false);
+   }
+   await page.reload();
+   await page.evaluate(()=>resumeBank());
+   await expect(page.locator('#bankClock')).toHaveText(/\d+:\d+/);
+   expect(await page.evaluate(()=>serializeBank(bankRun))).toEqual(snapshot);
+   await expect(page.locator('.quiz-session .language-segment button').nth(1)).toHaveAttribute('aria-pressed','true');
+   for(const width of [320,390,768,1280]){
+     await page.setViewportSize({width,height:800});
+     expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
+   }
+ });
