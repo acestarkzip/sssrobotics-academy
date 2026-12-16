@@ -1702,7 +1702,8 @@ test('v9.0 Chromium old service worker waits for old clients, then activates new
  // No controlled documents remain; the platform can activate the waiting worker.
  let reopened=null;try{for(let i=0;i<5;i++){reopened=await context.newPage();await reopened.goto('/');await expect(reopened.locator('.focus-home')).toBeVisible();if(await reopened.evaluate(()=>navigator.serviceWorker.controller?.scriptURL.endsWith('/sw.js')||false))break;await reopened.close();reopened=null}
  if(!reopened)throw Error('new worker did not take control');
- await expect.poll(()=>reopened.evaluate(async()=>{const keys=await caches.keys();return keys.includes('sss-academy-v150-public-assets')&&!keys.includes('sss-academy-v130-learning-selection')})).toBe(true);
+ const expectedCache=(await readFile(new URL('../../sw.js',import.meta.url),'utf8')).match(/const CACHE='([^']+)'/)?.[1];expect(expectedCache).toBeTruthy();
+ await expect.poll(()=>reopened.evaluate(async expected=>{const keys=await caches.keys();return keys.includes(expected)&&!keys.includes('sss-academy-v130-learning-selection')},expectedCache)).toBe(true);
  expect(await reopened.evaluate(()=>state.bankDraft)).toEqual(draft);expect(await reopened.evaluate(()=>state.bankWrong)).toEqual([]);
  await expect(reopened.getByRole('button',{name:'이전 버전 변경 기록 백업'})).toBeVisible();
  await context.setOffline(true);try{await reopened.reload({waitUntil:'domcontentloaded'});await expect(reopened.locator('.focus-home')).toBeVisible();expect(await reopened.evaluate(()=>state.bankDraft)).toEqual(draft)}finally{await context.setOffline(false)}
