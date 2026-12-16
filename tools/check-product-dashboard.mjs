@@ -98,6 +98,27 @@ const date='2026-12-12',ls=['D1','D2','D3','D4'].map(d=>({id:d,domainId:d}));
 const empty=ctx.examFocusStats({},ls,date);assert.equal(empty.weighted,null);assert.equal(empty.covered,0);assert.equal(empty.done,0);
 const scores=Object.fromEntries(ls.map(l=>[l.domainId,{correct:8,total:10}]));const x=ctx.examFocusStats({libraryDone:['D1'],bankHistory:[{date,total:40,correct:32,scores},{date:'2026-12-01',total:40,correct:40,scores}]},ls,date);assert.equal(x.weighted,80);assert.equal(x.total,40);assert.equal(x.done,1);
 const practice=Array.from({length:20},(_,i)=>({id:'Q'+i,domainId:i<10?'D1':'D2'}));const queue=ctx.examFocusQueue(practice,practice,['Q0','Q1','Q2','Q3','Q4','Q5','Q6'],empty.ranked);assert.equal(queue.length,10);assert.equal(new Set(queue.map(q=>q.id)).size,10);assert.equal(queue.filter(q=>['Q0','Q1','Q2','Q3','Q4','Q5','Q6'].includes(q.id)).length,6);
+{
+ const complete={date,total:40,correct:32,scores};
+ const inflated={date,total:1,correct:1,scores};
+ const incomplete={date,total:40,correct:32,scores:{D1:{total:10,correct:8}}};
+ const wrongSum={date,total:40,correct:31,scores};
+ const noDetail={date,total:55,correct:40,timed:true};
+ const history=[complete,inflated,incomplete,wrongSum,noDetail];
+ const before=JSON.stringify(history);
+ const guarded=ctx.examFocusStats({bankHistory:history},ls,date);
+ assert.equal(guarded.weighted,80);
+ assert.equal(guarded.covered,4);
+ assert.equal(guarded.excludedDomainSessions,4);
+ assert.equal(guarded.latest.correct,40);
+ assert.equal(guarded.total,176);
+ assert.equal(JSON.stringify(history),before);
+ assert.equal(ctx.examFocusStats({bankHistory:[inflated]},ls,date).weighted,null);
+ const impossible=ctx.examFocusStats({bankHistory:[{...complete,date:'2026-02-30'}]},ls,'2026-03-03');
+ assert.equal(impossible.weighted,null);assert.equal(impossible.total,0);
+ const onlyWrong=ctx.examFocusQueue([],practice,practice.map(q=>q.id),empty.ranked,10);
+ assert.equal(onlyWrong.length,10);assert.equal(new Set(onlyWrong.map(q=>q.id)).size,10);
+}
 console.log('PASS: readiness evidence thresholds, recent weighted accuracy, unique mixed review');
 
 const homeHtml=html.slice(html.indexOf('async function academyHome()'),html.indexOf('function skipSetup()'));
