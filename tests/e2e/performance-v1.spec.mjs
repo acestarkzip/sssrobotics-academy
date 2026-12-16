@@ -467,7 +467,8 @@ test('stage 13 translation cache stores only the displayable result limit',async
 
 test('v1.1 unchanged PWA update notice retains its actual text node after refresh and version checks',async({page})=>{
   await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
-  await expect(page.locator('#pwaUpdateText')).toContainText('실행 버전');
+  await page.evaluate(()=>AcademyPWA.check());
+  await expect(page.locator('#pwaUpdate')).toBeHidden();
   const result=await page.evaluate(async()=>{
     const el=document.getElementById('pwaUpdateText'),title=document.getElementById('pwaUpdateTitle');
     const initial=el.firstChild,initialTitle=title.firstChild;
@@ -485,7 +486,8 @@ test('v1.1 unchanged PWA update notice retains its actual text node after refres
 test('v1.1 stage 17 PWA script retains a single request without speculative preload',async({page})=>{
   const requests=[];page.on('request',r=>{if(new URL(r.url()).pathname==='/pwa.js')requests.push(r.url())});
   await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
-  await expect(page.locator('#pwaUpdateText')).toContainText('실행 버전');
+  await page.evaluate(()=>AcademyPWA.check());
+  await expect(page.locator('#pwaUpdate')).toBeHidden();
   expect(await page.locator('link[rel="preload"][as="script"][href="pwa.js"]').count()).toBe(0);
   expect(requests).toHaveLength(1);
   expect(await page.evaluate(()=>typeof AcademyPWA.check)).toBe('function');
