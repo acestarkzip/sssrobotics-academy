@@ -314,8 +314,8 @@
           "ko": "질량은 로봇 사양서의 숫자이고 조인트 연결은 다른 링크의 주소를 가리킵니다."
         },
         "core": {
-          "en": "Attributes store typed values, including defaults and time samples. Uniform expresses intended time independence. Relationships store target paths rather than time-sampled values. Targets may be remapped during composition; a string containing a path does not have relationship semantics.",
-          "ko": "어트리뷰트는 기본값과 타임 샘플 등 타입 있는 값을 저장합니다. uniform은 시간 독립 의도를 나타냅니다. 릴레이션십은 시간별 값이 아니라 대상 경로를 저장합니다. 합성 시 대상이 매핑될 수 있으며 경로 문자열은 릴레이션십이 아닙니다."
+          "en": "Attributes store typed values, including defaults and time samples. Uniform expresses intended time independence. Relationships store target paths rather than time-sampled values. Targets may be remapped during composition; a string containing a path does not have relationship semantics. For example, a reference from /Asset to /Cell/R1 can map its internal target /Asset/Tool to /Cell/R1/Tool. An external target outside the referenced subtree may not map; a timed selector interpreted by the application is not an animated relationship.",
+          "ko": "어트리뷰트는 기본값과 타임 샘플 등 타입 있는 값을 저장합니다. uniform은 시간 독립 의도를 나타냅니다. 릴레이션십은 시간별 값이 아니라 대상 경로를 저장합니다. 합성 시 대상이 매핑될 수 있으며 경로 문자열은 릴레이션십이 아닙니다. 예를 들어 /Asset을 /Cell/R1에 참조하면 내부 타깃 /Asset/Tool은 /Cell/R1/Tool로 매핑될 수 있습니다. 참조 범위 밖의 타깃은 매핑되지 않을 수 있으며 앱이 해석하는 시간별 선택자는 릴레이션십 자체의 애니메이션이 아닙니다."
         },
         "application": {
           "en": "Use an attribute for a robot link's mass and relationships for the two bodies connected by a joint. When reusing the asset at a different path, verify that its targets still resolve in the composed namespace.",
@@ -784,8 +784,8 @@
           "ko": "제품에 추가 사양을 붙이듯 큐브에 물리 정보를 더해도 큐브 타입은 유지됩니다."
         },
         "core": {
-          "en": "A typed schema defines a prim's type and data interface. Applied API schemas provide extra interfaces without replacing its type; single-apply, multiple-apply and non-applied API schemas differ. Schema fallbacks are not authored defaults. Behavior depends on consumer implementation.",
-          "ko": "타입 스키마는 프림 타입과 데이터 인터페이스를 정의합니다. 적용 API는 타입을 바꾸지 않고 추가 인터페이스를 제공하며 단일·다중 적용과 비적용 API를 구분합니다. 스키마 폴백은 작성 기본값과 다르며 동작은 소비 도구 구현에 달려 있습니다."
+          "en": "A typed schema defines a prim's type and data interface. Applied API schemas provide extra interfaces without replacing its type; single-apply, multiple-apply and non-applied API schemas differ. Schema fallbacks are not authored defaults. Behavior depends on consumer implementation. For an ordinary Cube, applying RigidBodyAPI does not by itself apply CollisionAPI. A collider can instead be a child prim with its own CollisionAPI; check both interfaces and simulator support.",
+          "ko": "타입 스키마는 프림 타입과 데이터 인터페이스를 정의합니다. 적용 API는 타입을 바꾸지 않고 추가 인터페이스를 제공하며 단일·다중 적용과 비적용 API를 구분합니다. 스키마 폴백은 작성 기본값과 다르며 동작은 소비 도구 구현에 달려 있습니다. 일반 Cube에 RigidBodyAPI를 적용하는 것만으로 CollisionAPI까지 적용되지는 않습니다. 별도 자식 프림에 CollisionAPI를 적용하여 충돌체를 구성할 수도 있으므로 두 인터페이스와 시뮬레이터 지원을 확인합니다."
         },
         "application": {
           "en": "Keep a Cube prim's type when adding appropriate physics API schemas for a movable body. Verify the supported interfaces and physical parameters in the target simulator instead of inventing a geometry type just for motion.",
@@ -1582,8 +1582,8 @@
           "ko": "레퍼런스는 부품 도면 재사용, 페이로드는 상세 로드 시점을 제어하는 방식입니다."
         },
         "core": {
-          "en": "References compose source prims at destination paths. Specify an explicit source path or a valid defaultPrim. An unresolved reference contributes no content through that arc; other opinions may remain. Payloads allow load and unload decisions. Keep necessary identity outside deferred content and validate the load behavior.",
-          "ko": "레퍼런스는 원본 프림을 대상 위치에 합성합니다. 명시적 경로 또는 유효한 defaultPrim을 사용합니다. 해소되지 않은 참조는 해당 아크로 기여하지 못하지만 다른 오피니언은 남을 수 있습니다. 페이로드는 로드·언로드 결정이 가능합니다. 필수 식별 정보는 지연 내용 밖에 두고 로드 동작을 확인합니다."
+          "en": "References compose source prims at destination paths. Specify an explicit source path or a valid defaultPrim. An unresolved reference contributes no content through that arc; other opinions may remain. Payloads allow load and unload decisions. Keep necessary identity outside deferred content and validate the load behavior. LoadAll does not select unselected variants: only payload arcs introduced into the composed scene are subject to loading. Variant selection and load policy solve different problems.",
+          "ko": "레퍼런스는 원본 프림을 대상 위치에 합성합니다. 명시적 경로 또는 유효한 defaultPrim을 사용합니다. 해소되지 않은 참조는 해당 아크로 기여하지 못하지만 다른 오피니언은 남을 수 있습니다. 페이로드는 로드·언로드 결정이 가능합니다. 필수 식별 정보는 지연 내용 밖에 두고 로드 동작을 확인합니다. LoadAll은 선택되지 않은 배리언트를 선택하지 않습니다. 합성 장면에 도입된 페이로드 아크가 로드 대상입니다. 배리언트 선택과 로드 정책은 서로 다른 문제를 해결합니다."
         },
         "application": {
           "en": "Keep factory machine identifiers lightweight and heavy meshes in payloads. Load only the area being edited. Measure startup and memory instead of assuming every payload always saves memory.",
@@ -2215,8 +2215,8 @@
           "ko": "로봇은 본체 전체를 두 벌 복제하지 않고 그리퍼나 용접기를 선택할 수 있습니다."
         },
         "core": {
-          "en": "A variant set groups named alternatives. The selection is an opinion and may be overridden. A configured fallback may apply when no selection is authored. Keep common content outside alternatives and differences inside. Stage flattening captures the composed choice rather than the original editable alternatives.",
-          "ko": "배리언트 세트는 이름 있는 대안을 묶습니다. 선택은 오피니언이며 덮어쓸 수 있습니다. 작성 선택이 없으면 설정된 폴백이 적용될 수 있습니다. 공통 내용은 밖에, 차이점은 안에 둡니다. 스테이지 평탄화는 편집 가능한 원래 대안이 아니라 합성 선택을 기록합니다."
+          "en": "A variant set groups named alternatives. The selection is an opinion and may be overridden. A configured fallback may apply when no selection is authored. Keep common content outside alternatives and differences inside. Stage flattening captures the composed choice rather than the original editable alternatives. Optional API example: if a weak layer selects suction and a stronger edit target selects finger, ClearVariantSelection removes the local selection opinion and may reveal suction. BlockVariantSelection authors an empty selection to block weaker selections at that edit target; it does not delete the variant definitions.",
+          "ko": "배리언트 세트는 이름 있는 대안을 묶습니다. 선택은 오피니언이며 덮어쓸 수 있습니다. 작성 선택이 없으면 설정된 폴백이 적용될 수 있습니다. 공통 내용은 밖에, 차이점은 안에 둡니다. 스테이지 평탄화는 편집 가능한 원래 대안이 아니라 합성 선택을 기록합니다. 선택 API 예시: 약한 레이어가 suction을, 강한 편집 대상이 finger를 선택했다면 ClearVariantSelection은 로컬 선택 오피니언을 제거해 suction이 드러날 수 있게 합니다. BlockVariantSelection은 해당 편집 대상에 빈 선택을 작성하여 약한 선택을 차단하며 배리언트 정의를 삭제하지 않습니다."
         },
         "application": {
           "en": "Select gripper or welder in a consuming scene while retaining the common robot body. If the wrong tool appears, inspect the composed selection and stronger opinions before editing source data.",

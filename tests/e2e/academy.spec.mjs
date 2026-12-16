@@ -1557,3 +1557,52 @@ test('v7.1 Chromium offline restores both newly archived practice revisions',asy
  await context.setOffline(true);
  try{await page.reload({waitUntil:'domcontentloaded'});await page.evaluate(()=>resumeBank());await expect(page.locator('.quiz-position')).toContainText('2 / 2');const actual=await page.evaluate(()=>({prior:bankRun.priorRevision,draft:serializeBank(bankRun),old:bankRun.qs}));expect(actual.prior).toBe(true);expect(actual.draft).toEqual(fixture.saved);expect(actual.old).toEqual(fixture.old)}finally{await context.setOffline(false)}
 });
+
+
+test('v7.5 readiness evidence integrity and actual smart review session at 320px', async ({page})=>{
+  const errors=trackErrors(page);
+  await page.setViewportSize({width:320,height:800});
+  await page.goto('/');
+  await expect(page.locator('.focus-home')).toBeVisible();
+  await page.evaluate(()=>{
+    const st=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');
+    const date=today(),older=new Date(Date.parse(date+'T00:00:00Z')-8*86400000).toISOString().slice(0,10);
+    const scores=Object.fromEntries(['D1','D2','D3','D4'].map(d=>[d,{total:10,correct:8}]));
+    st.bankHistory=[
+      {date:older,total:1,correct:0,scores:{D2:{total:1,correct:0}},outcomes:[['Q-D2-001',0]]},
+      {date:older,total:1,correct:0,scores:{D2:{total:1,correct:0}},outcomes:[['Q-D2-001',2]]},
+      {date:older,total:1,correct:0,scores:{D1:{total:1,correct:0}},outcomes:[['Q-D1-001',0]]},
+      {date,total:40,correct:32,scores},
+      {date,total:1,correct:1,scores},
+      {date,total:55,correct:40,timed:true,form:'M1'}
+    ];
+    st.bankWrong=['Q-D1-001','Q-D2-001'];st.bankDraft=null;st.onboarded=true;
+    localStorage.setItem('sss-academy-v1',JSON.stringify(st));
+  });
+  await page.reload();
+  const readiness=page.locator('.focus-panel').filter({has:page.getByRole('heading',{name:'시험 준비도 점검',exact:true})});
+  await expect(readiness.locator('.focus-score').first().locator('strong')).toHaveText(['80%','73%']);
+  await expect(readiness).toContainText('최근 2회는 영역 분석에서 제외');
+  await expect(readiness).toContainText('분석 가능 영역 4/4');
+  const before=await page.evaluate(()=>JSON.stringify(state.bankHistory));
+  expect(JSON.parse(before)).toHaveLength(6);
+  await page.locator('nav button[data-tab="report"]').click();
+  await expect(page.locator('#app h1')).toHaveText('나의 학습 분석');
+  await expect(readiness.locator('.focus-score').first().locator('strong')).toHaveText(['80%','73%']);
+  const smart=page.locator('.focus-smart');
+  await expect(smart).toContainText('새 문제가 부족하면 남은 오답도 활용');
+  await expect(smart.locator('.focus-smart-row').last().locator('button')).toHaveText(/\d+개/);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1)).toBe(false);
+  await smart.getByRole('button',{name:'맞춤 문제 풀기'}).click();
+  await expect(page.locator('.quiz-position')).toContainText('1 / 10');
+  const result=await page.evaluate(()=>{
+    const qs=bankRun.qs,draft=JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft;
+    const concepts=new Set(qs.slice(0,2).map(q=>q.domainId+'|'+q.objectiveId));
+    return {ids:qs.map(q=>q.id),draftIds:draft.ids,related:qs.slice(2).some(q=>concepts.has(q.domainId+'|'+q.objectiveId)),history:JSON.stringify(state.bankHistory)};
+  });
+  expect(result.ids).toHaveLength(10);expect(new Set(result.ids).size).toBe(10);
+  expect(result.ids.slice(0,2)).toEqual(['Q-D2-001','Q-D1-001']);
+  expect(result.related).toBe(true);expect(result.draftIds).toEqual(result.ids);
+  expect(result.history).toBe(before);
+  expect(errors).toEqual([]);
+});
