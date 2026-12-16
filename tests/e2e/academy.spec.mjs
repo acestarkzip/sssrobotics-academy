@@ -1606,3 +1606,33 @@ test('v7.5 readiness evidence integrity and actual smart review session at 320px
   expect(result.history).toBe(before);
   expect(errors).toEqual([]);
 });
+
+test('v8.5 stale guest tab cannot overwrite saved progress, draft or intentional deletion', async ({page,context})=>{
+ await page.goto('/');await expect(page.locator('.focus-home')).toBeVisible();
+ await page.evaluate(()=>{state.onboarded=true;state.bankWrong=['Q-D1-001'];if(!save())throw Error('seed failed')});
+ const other=await context.newPage();await other.goto('/');await expect(other.locator('.focus-home')).toBeVisible();
+ const winner=await page.evaluate(async()=>{const qs=(await loadPracticePacks()).pool.slice(0,2);state.libraryDone=['L-D1-01'];state.bankWrong=[];state.bankDraft=serializeBank({id:'v85-data-01',qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:qs[0].answer},flags:[1],pos:1,timed:false,started:Date.now(),end:0,source:'bank'});if(!save())throw Error('winner failed');return JSON.parse(localStorage.getItem('sss-academy-v1'))});
+ const rejected=await other.evaluate(()=>{state.bankHistory=[{date:today(),total:1,correct:1}];return {saved:save(),stored:JSON.parse(localStorage.getItem('sss-academy-v1')),rejected:JSON.parse(guestRejectedSnapshot)}});
+ expect(rejected.saved).toBe(false);expect(rejected.stored).toEqual(winner);expect(rejected.rejected.bankHistory).toHaveLength(1);expect(rejected.stored.bankWrong).toEqual([]);expect(rejected.stored.bankDraft).toEqual(winner.bankDraft);
+ await expect(other.locator('#guestStorageConflict')).toBeVisible();
+ const downloadPromise=other.waitForEvent('download');await other.getByRole('button',{name:'이 창의 저장되지 않은 기록 백업'}).click();const download=await downloadPromise;expect(download.suggestedFilename()).toMatch(/\.json$/);
+ other.on('dialog',d=>d.accept());await other.reload();await expect(other.locator('.focus-home')).toBeVisible();
+ expect(await other.evaluate(()=>({draft:state.bankDraft,done:state.libraryDone,wrong:state.bankWrong}))).toEqual({draft:winner.bankDraft,done:winner.libraryDone,wrong:[]});
+ await other.close();
+});
+test('v8.5 incomplete backup rejected, legacy empty backup preview and cancel preserved', async ({page})=>{
+ await page.goto('/');await expect(page.locator('.focus-home')).toBeVisible();
+ await page.evaluate(()=>{state.libraryDone=['L-D1-01'];state.onboarded=true;if(!save())throw Error('seed failed');backupPage()});
+ const before=await page.evaluate(()=>localStorage.getItem('sss-academy-v1'));
+ await page.evaluate(()=>importProgress(new File([JSON.stringify({format:'sss-academy-backup',version:1,state:{}})],'bad.json')));
+ await expect(page.locator('#backupMsg')).toContainText('필수 항목');
+ expect(await page.evaluate(()=>localStorage.getItem('sss-academy-v1'))).toBe(before);
+ const messages=[];page.on('dialog',async d=>{messages.push(d.message());await d.dismiss()});
+ await page.evaluate(()=>importProgress(new File([JSON.stringify({format:'sss-academy-backup',version:1,state:{done:[],wrong:[],total:0,right:0}})],'legacy.json')));
+ await expect(page.locator('#backupMsg')).toContainText('취소');
+ expect(messages[0]).toContain('현재: 완료 레슨 1개');expect(messages[0]).toContain('복원: 완료 레슨 0개');
+ expect(await page.evaluate(()=>localStorage.getItem('sss-academy-v1'))).toBe(before);
+ await page.evaluate(()=>importProgress({size:16000001,text:()=>{throw Error('must not read')}}));
+ await expect(page.locator('#backupMsg')).toContainText('16MB');
+ expect(await page.evaluate(()=>localStorage.getItem('sss-academy-v1'))).toBe(before);
+});
