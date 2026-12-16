@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const html=readFileSync('index.html','utf8');
+const helpShards=['D1','D2','D3','D4'].map(d=>JSON.parse(readFileSync('content/associate-v2/study-help/v1/'+d+'.json','utf8')));
+const helpMap=key=>Object.assign({},...helpShards.map(s=>s[key]));
+
 const ctx=vm.createContext({});
 vm.runInContext(html.slice(html.indexOf('function productDailyAccuracy('),html.indexOf('function productAccuracyChart(')),ctx);
 const rows=ctx.productDailyAccuracy([{date:'2026-12-12',total:10,correct:8},{date:'2026-12-12',total:30,correct:12},{date:'2026-12-12',total:1,correct:2}],'2026-12-12');
@@ -161,7 +164,7 @@ const explain=new Function(explanationSource+';return stableQuestionExplanation'
 assert.equal(explain({answer:'B',explanationKo:'정답: B. 예시'}),'정답: 예시');
 assert.equal(explain({answer:'B',explanationKo:'그대로 유지'}),'그대로 유지');
 const selectableExplanationSource=html.split('\n').filter(line=>/^function (?:studyBilingual|explanationMarkup|questionExplanationMarkup)\(/.test(line)).join('\n');
-const help=new Function('esc','library',explanationSource+selectableExplanationSource+'\n'+html.slice(html.indexOf('const questionHintByLesson='),html.indexOf('function bankScreen('))+';return questionHelpMarkup')(String,[]);
+const help=new Function('esc','library',explanationSource+selectableExplanationSource+'\n'+html.slice(html.indexOf('const questionHintByLesson='),html.indexOf('function bankScreen('))+';for(const shard of arguments[2])questionHelpCache.set(shard.domain,shard);return questionHelpMarkup')(String,[],helpShards);
 assert.equal(help({lessonIds:['L-D1-01'],explanationKo:'SECRET'},true),'');
 assert(!help({lessonIds:['L-D1-01'],explanationKo:'SECRET'},false).includes('SECRET'));
 assert(help({lessonIds:['L-D1-01'],explanationKo:'SECRET'},false,true).includes('SECRET'));
@@ -172,7 +175,7 @@ const live=new Map([...activePacks[0],...activePacks[1],...activePacks[3],...act
 const archived=JSON.parse(readFileSync('content/associate-v2/questions.previous-20261212.json','utf8')).questions;
 assert.equal(live.size,850);
 // Focused hint coverage: all current practice questions, both languages, no answer before submission.
-const focusedHints=JSON.parse(html.match(/const focusedHintsByQuestion=(\{[^\n]+\});/)[1]);
+const focusedHints=helpMap('focusedHintsByQuestion');
 const d1Practice=[...activePacks[0],...activePacks[1]].filter(q=>['D1','D2','D3','D4'].includes(q.domainId));
 assert.equal(d1Practice.length,300);
 assert.equal(Object.keys(focusedHints).length,d1Practice.length);
@@ -208,7 +211,7 @@ assert(html.includes('focusedAnswerReview(q,m,i,lang)'));
 assert(html.includes('선택지별 상세 해설'));
 console.log('PASS: 300 bilingual focused hints and progressive help, revision guard and exam restriction');
 
-const itemConcepts=JSON.parse(html.match(/const questionConceptByItem=(\{[^\n]+\});/)[1]);
+const itemConcepts=helpMap('questionConceptByItem');
 assert.equal(Object.keys(itemConcepts).length,300);
 for(const field of [1,2,3,4])assert.equal(new Set(Object.values(itemConcepts).map(v=>v[field])).size,300);
 for(const q of d1Practice){
@@ -328,12 +331,10 @@ console.log('PASS: observed first/repeated response separation, legacy exclusion
  console.log('PASS: initial home motion suppressed, lesson navigation geometry stable, reduced-motion respected');
 }
 
-// v6.3: preserve all authored rows while allocating large maps only on first help access.
-for(const [fn,key] of [['getFocusedQuestionHints','focusedHintsByQuestion'],['getQuestionItemConcepts','questionConceptByItem']]){
- const start=html.indexOf('function '+fn+'()'),end=html.indexOf('return '+fn+'.cache}',start)+('return '+fn+'.cache}').length;
- assert(start>=0&&end>start);
- const getter=new Function(html.slice(start,end)+';return '+fn)();
- assert.equal(getter.cache,undefined);const data=getter();assert.equal(getter(),data);assert.equal(Object.keys(data).length,300);
- const match=html.match(new RegExp('const '+key+'=(\\{[^\\n]+\\});'));assert.deepEqual(data,JSON.parse(match[1]));
-}
-console.log('PASS: item help dictionaries lazy allocation and exact 300-row parity');
+// v6.5: actual domain shard inventory and cache isolation.
+assert(!html.includes('const focusedHintsByQuestion='));assert(!html.includes('const questionConceptByItem='));
+const helpLoader=html.slice(html.indexOf('const questionHelpCache='),html.indexOf('function hydrateQuestionHelp('));
+const helpRequests=[];const helpLoad=new Function('fetch',helpLoader+';return {loadQuestionHelp,questionHelpCache}')(async path=>{helpRequests.push(path);return {ok:true,json:async()=>helpShards.find(s=>path.endsWith(s.domain+'.json'))}});
+assert.equal(helpLoad.questionHelpCache.size,0);const [a65,b65]=await Promise.all([helpLoad.loadQuestionHelp('D2'),helpLoad.loadQuestionHelp('D2')]);assert.equal(a65,b65);assert.equal(helpRequests.length,1);assert.equal(helpLoad.questionHelpCache.size,1);assert.deepEqual(a65,helpShards[1]);await assert.rejects(()=>helpLoad.loadQuestionHelp('D5'));
+assert(!helpMap('focusedHintsByQuestion')['Q-D2-052'].slice(1).some(v=>/inactive|unloaded|비활성|언로드/i.test(v)));assert(!helpMap('questionConceptByItem')['Q-D2-049'].slice(3).some(v=>/GetEditTarget/.test(v)));
+console.log('PASS: domain shard counts, lazy deduplicated help fetch, timed help hidden and all existing help rendering checks');

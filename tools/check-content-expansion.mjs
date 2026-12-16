@@ -4,6 +4,9 @@ import vm from 'node:vm';
 
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const html=readFileSync('index.html','utf8');
+const helpShards=['D1','D2','D3','D4'].map(d=>JSON.parse(readFileSync('content/associate-v2/study-help/v1/'+d+'.json','utf8')));
+const helpMap=key=>Object.assign({},...helpShards.map(s=>s[key]));
+
 const practice=read('content/associate-v2/questions.json').questions;
 const exam=read('content/associate-v2/questions.mock.json').questions;
 const extra=read('content/associate-v2/questions.extra.json').questions;
@@ -118,7 +121,7 @@ for(const [id,parts] of Object.entries({
  const q=liveById.get(id);assert(q,id);
  for(const part of parts)assert(q.explanationKo.includes(part),id+' missing '+part);
 }
-const focused=JSON.parse(html.match(/const focusedHintsByQuestion=(\{[^\n]+\});/)[1]);
+const focused=helpMap('focusedHintsByQuestion');
 for(const q of merged.practice)assert.equal(focused[q.id]?.[0],q.stem,q.id+' stale focused hint stem');
 console.log('PASS: v4.0 stage 2 technical qualification regression and all 300 focused hint stems');
 
@@ -468,8 +471,8 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
 {
  const digest=value=>{let h=2166136261;const str=JSON.stringify(value);for(let i=0;i<str.length;i++)h=Math.imul(h^str.charCodeAt(i),16777619);return (h>>>0).toString(16).padStart(8,'0');};
  const rows=readFileSync('docs/education-v4-stage17-review-ledger.csv','utf8').trimEnd().split(/\r?\n/).slice(1).map(line=>Array.from(line.matchAll(/"((?:[^"]|"")*)"(?:,|$)/g),m=>m[1].replace(/""/g,'"')));
- const hints=JSON.parse(html.match(/const focusedHintsByQuestion=(\{[^\n]+\});/)[1]);
- const concepts=JSON.parse(html.match(/const questionConceptByItem=(\{[^\n]+\});/)[1]);
+ const hints=helpMap('focusedHintsByQuestion');
+ const concepts=helpMap('questionConceptByItem');
  for(const row of rows.filter(row=>row[11]==='targeted_review_recorded')){
   const q=liveById.get(row[0]);assert.equal(hints[q.id][0],q.stem);assert.equal(concepts[q.id][0],q.stem);
   assert.equal(row[12].padStart(8,'0'),digest([hints[q.id],concepts[q.id]]),q.id+' help fingerprint');
@@ -531,8 +534,8 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
 
 /* Stage 34: short literal answer names must not be revealed by pre-answer concepts or cues. */
 {
- const hints=JSON.parse(html.match(/const focusedHintsByQuestion=(\{[^\n]+\});/)[1]);
- const concepts=JSON.parse(html.match(/const questionConceptByItem=(\{[^\n]+\});/)[1]);
+ const hints=helpMap('focusedHintsByQuestion');
+ const concepts=helpMap('questionConceptByItem');
  for(const [id,answer] of Object.entries({'Q-D2-055':'Relocates','Q-D3-070':'PointInstancer','Q-D4-009':'Storm','Q-D4-051':'UsdImaging'})){
   const q=liveById.get(id);assert.equal(q.options.find(o=>o.correct).text,answer,id);
   const fields=[...hints[id].slice(1),...concepts[id].slice(1)];
@@ -563,8 +566,8 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
 /* Stage 35: scan all practice cues for normalized full answer text in either language.
  * This is a lexical guard, not a semantic leakage proof. */
 {
- const hints=JSON.parse(html.match(/const focusedHintsByQuestion=(\{[^\n]+\});/)[1]);
- const concepts=JSON.parse(html.match(/const questionConceptByItem=(\{[^\n]+\});/)[1]);
+ const hints=helpMap('focusedHintsByQuestion');
+ const concepts=helpMap('questionConceptByItem');
  const norm=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  let count=0;
  for(const q of merged.practice){
@@ -597,7 +600,7 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  const evidence=read('content/audit/nca-ofw/pr-135-140-revision-reconciliation-v59.json');
  assert.deepEqual(evidence.sources.map(s=>[s.pr,s.rows.length]),[[135,24],[140,22]]);
  const root='content/associate-v2/';
- const names=['questions.previous-20261212.json','questions.previous-round4-20261212.json','questions.previous-round7-20261212.json','questions.previous-bilingual-v4-20261215.json','questions.previous-v57-20261216.json'];
+ const names=['questions.previous-20261212.json','questions.previous-round4-20261212.json','questions.previous-round7-20261212.json','questions.previous-bilingual-v4-20261215.json','questions.previous-v57-20261216.json','questions.previous-v65-20261216.json'];
  const all=names.flatMap(n=>read(root+n).questions),live=Array.from(liveById.values());
  const src=html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'));
  const r=new Function(src+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
@@ -620,7 +623,7 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
 {
  const evidence=read('content/audit/nca-ofw/mock-duplicate-reconciliation-v60.json');
  const root='content/associate-v2/';
- const names=['questions.previous-20261212.json','questions.previous-round4-20261212.json','questions.previous-round7-20261212.json','questions.previous-bilingual-v4-20261215.json','questions.previous-v57-20261216.json'];
+ const names=['questions.previous-20261212.json','questions.previous-round4-20261212.json','questions.previous-round7-20261212.json','questions.previous-bilingual-v4-20261215.json','questions.previous-v57-20261216.json','questions.previous-v65-20261216.json'];
  const packs=names.map(n=>read(root+n).questions),archives=packs.flat(),live=Array.from(liveById.values());
  const src=html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'));
  const r=new Function(src+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
@@ -646,4 +649,12 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  assert.deepEqual(actual,evidence.rows,'M1/M2 duplicate dispositions changed; review inventory rather than silently replacing canonical objects');
  assert.equal(actual.length,110);assert.equal(actual.filter(q=>q.fields.length).length,95);assert.equal(actual.filter(q=>q.canonicalRevision!==q.inactiveRevision).length,11);
  console.log('PASS: 110 M1/M2 duplicate dispositions, 95 field differences, 11 inactive revision recoveries with exact serialized draft round trip');
+}
+
+// v6.5: preserve the immediately previous practice question revision separately.
+{
+ const old=read('content/associate-v2/questions.previous-v65-20261216.json').questions[0],current=liveById.get(old.id);assert.equal(old.id,'Q-D2-061');assert.equal(current.answer,old.answer);assert.deepEqual(current.options,old.options);assert(!/inherits/i.test(current.stem));assert(!/상속|인헤릿/.test(current.stemKo));
+ const r=new Function(html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'))+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();const archives=[...bilingualArchive,...read('content/associate-v2/questions.previous-v57-20261216.json').questions,old];assert.equal(new Set(archives.map(q=>q.id+':'+r.questionRevision(q))).size,152);
+ const draft=r.serializeBank({id:'v65-old-practice',qs:[old],orders:[[...old.options].reverse()],answers:{0:old.answer},flags:[0],pos:0,timed:false,started:Date.now(),end:0,source:'bank'});assert(draft);assert.equal(r.restoreBankDraft(draft,[current]),null);const restored=r.restoreBankDraft(draft,r.priorRevisionPool(draft,[current],archives));assert(restored);assert.deepEqual(r.serializeBank(restored),draft);
+ assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-v65-20261216.json',1)"));assert(readFileSync('sw.js','utf8').includes('./content/associate-v2/questions.previous-v65-20261216.json'));console.log('PASS: 151 prior versions plus exact v6.5 archived practice revision and draft round-trip');
 }
