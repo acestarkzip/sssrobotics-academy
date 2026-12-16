@@ -346,6 +346,9 @@ console.log('PASS: domain shard counts, lazy deduplicated help fetch, timed help
  for(let i=0;i<2;i++){await assert.rejects(()=>api.loadQuestionHelp('D2'));assert.equal(api.questionHelpCache.size,0);assert.equal(api.questionHelpPending.size,0)}
  assert.deepEqual(await api.loadQuestionHelp('D2'),helpShards[1]);assert.equal(calls,3);
  const q=live.get('Q-D2-025');const sentinel={...q,options:[],explanationEn:'ENGLISH_SENTINEL',explanationKo:'KOREAN_SENTINEL'};
- const en=help(sentinel,false,true,'en');assert(en.includes('ENGLISH_SENTINEL'));assert(!en.includes('KOREAN_SENTINEL'));
+ const en=help(sentinel,false,true,'en'),visible=markup=>markup.replace(/<[^>]*>/g,'');
+ assert(visible(en).includes('ENGLISH_SENTINEL'));assert(!visible(en).includes('KOREAN_SENTINEL'));assert(en.includes('data-ko="KOREAN_SENTINEL"'));
+ assert(visible(help(sentinel,false,true,'ko')).includes('KOREAN_SENTINEL'));assert(!visible(help(sentinel,false,true,'ko')).includes('ENGLISH_SENTINEL'));
+ const both=visible(help(sentinel,false,true,'both'));assert(both.includes('ENGLISH_SENTINEL')&&both.includes('KOREAN_SENTINEL'));for(const mode of ['en','ko','both'])assert.equal(help(sentinel,true,true,mode),'');
  console.log('PASS: failed/malformed domain fetch retry, exact cache recovery and PR140 English-only fallback sentinel');
 }

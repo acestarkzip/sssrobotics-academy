@@ -1374,6 +1374,12 @@ for (const form of ['M9','M10']) test('Stage27 archived '+form+' timed draft res
      await page.setViewportSize({width,height:800});
      expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
    }
+   const navigator=page.locator('.question-navigator');if(!await navigator.evaluate(n=>n.open))await navigator.locator('summary').click();
+   page.once('dialog',d=>d.accept());await navigator.locator('button',{hasText:/제출 \(/}).click();
+   await expect(page.locator('#app h1')).toHaveText('학습 결과');
+   expect(await page.evaluate(id=>({draft:state.bankDraft,records:state.bankHistory.filter(x=>x.sessionId===id).length}),snapshot.id)).toEqual({draft:null,records:1});
+   await page.locator('.phase3-result-hero button',{hasText:'학습 목록으로'}).click();
+   await expect(page.locator('#repeatMenu')).toBeVisible();await expect(page.locator('#fullMockMenu')).toBeVisible();
  });
 
 test('Stage30 current dense passage previews and related lesson bridge preserve lesson source',async({page})=>{
@@ -1385,12 +1391,15 @@ test('Stage30 current dense passage previews and related lesson bridge preserve 
   await expect(page.locator('.reader-section').first()).toBeVisible();
   const audit=await page.evaluate(async()=>{
     await loadLibrary();
-    let count=0,covered=0;const d=document.createElement('div');
+    let count=0,covered=0,added=0;const d=document.createElement('div');
     for(const l of library){
+      const extra=beginnerExtraTerms[l.id];if(!extra||extra.some(x=>!x.trim()))return {error:l.id+'/terms'};added++;
       const dense=l.explanationKo.split(/\n\s*\n/).filter(p=>p.length>300),items=beginnerLongBlockCues[l.id]||[];
       if(JSON.stringify(items.map(x=>x.source))!==JSON.stringify(dense))return {error:l.id};
       if(items.length)covered++;
       for(const mode of ['ko','en','both']){
+        d.innerHTML=beginnerPrimerMarkup(l,mode,library);
+        if(![...d.querySelectorAll('dt')].some(n=>n.textContent===extra[0]))return {error:l.id+'/primer'};
         d.innerHTML=beginnerLongBlockMarkup(l,mode);
         if(d.querySelectorAll('.beginner-long-block-item').length!==dense.length)return {error:l.id+'/count'};
         if(mode==='ko'&&d.querySelector('[lang="en"]')||mode==='en'&&d.querySelector('[lang="ko"]'))return {error:l.id+'/language'};
@@ -1400,9 +1409,10 @@ test('Stage30 current dense passage previews and related lesson bridge preserve 
       if(beginnerLongBlockMarkup({...l,explanationKo:'changed source'},'both')!=='')return {error:l.id+'/stale'};
       count+=items.length;
     }
-    return {error:null,count,covered};
+    return {error:null,count,covered,added};
   });
-  expect(audit).toEqual({error:null,count:20,covered:15});
+  expect(audit).toEqual({error:null,count:20,covered:15,added:30});
+  expect(await page.evaluate(()=>!!(document.querySelector('.beginner-primer').compareDocumentPosition(document.querySelector('.guided-lesson'))&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
   await page.locator('#readerJump').selectOption('explanation');
   const source=await page.locator('#highlightText').textContent();
   await page.locator('.beginner-long-block-guide > summary').click();
