@@ -615,3 +615,35 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  }
  console.log('PASS: all 46 PR #135/#140 revision occurrences remain recoverable with original answer/order identity and serialized draft round trip');
 }
+
+// v6.0: audit inactive M1/M2 duplicates and prove old revision recovery without importing them.
+{
+ const evidence=read('content/audit/nca-ofw/mock-duplicate-reconciliation-v60.json');
+ const root='content/associate-v2/';
+ const names=['questions.previous-20261212.json','questions.previous-round4-20261212.json','questions.previous-round7-20261212.json','questions.previous-bilingual-v4-20261215.json','questions.previous-v57-20261216.json'];
+ const packs=names.map(n=>read(root+n).questions),archives=packs.flat(),live=Array.from(liveById.values());
+ const src=html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'));
+ const r=new Function(src+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
+ const sig=q=>[q.id,q.stem,q.stemKo,q.answer,q.options.map(o=>[o.id,o.text,o.textKo])];
+ const equal=(a,b)=>{try{assert.deepEqual(a,b);return true;}catch{return false;}};
+ const diff=(a,b)=>[...new Set([...Object.keys(a),...Object.keys(b)])].sort().filter(k=>!equal(a[k],b[k]));
+ const expansionById=new Map(fullMock.map(q=>[q.id,q]));
+ const actual=exam.map(q=>{
+  const x=expansionById.get(q.id);assert(x,q.id+' inactive duplicate missing');assert.deepEqual(liveById.get(q.id),q,q.id+' canonical precedence');
+  const canonicalRevision=r.questionRevision(q),inactiveRevision=r.questionRevision(x);
+  const fields=diff(q,x),optionFields=q.options.flatMap((o,i)=>diff(o,x.options[i]).map(k=>o.id+'.'+k));
+  const orderedIdentity=equal(q.options.map(o=>[o.id,o.correct]),x.options.map(o=>[o.id,o.correct]));assert(orderedIdentity,q.id+' answer/order changed');assert.equal(q.answer,x.answer);
+  const archiveSources=!equal(sig(q),sig(x))?names.filter((n,i)=>packs[i].some(y=>equal(sig(y),sig(x)))):[];
+  if(!equal(sig(q),sig(x))){
+   assert.notEqual(canonicalRevision,inactiveRevision,q.id+' revision collision');assert(archiveSources.length,q.id+' inactive revision not archived');
+   const form='M'+Number(q.id.slice(3,5)),items=live.filter(v=>v.id.startsWith(q.id.slice(0,6))).map(v=>v.id===q.id?x:v);
+   assert.equal(items.length,55);const pos=items.findIndex(v=>v.id===q.id),now=Date.now();
+   const saved=r.serializeBank({id:'v60-inactive-revision',qs:items,orders:items.map(v=>[...v.options].reverse()),answers:{[pos]:x.answer},flags:[pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form});
+   assert(saved,q.id);const restored=r.restoreBankDraft(saved,r.priorRevisionPool(saved,live,archives));assert(restored,q.id+' restore');assert.deepEqual(sig(restored.qs[pos]),sig(x));assert.deepEqual(r.serializeBank(restored),saved,q.id+' serialized round trip');
+  }
+  return {id:q.id,fields,optionFields,canonicalRevision,inactiveRevision,answer:q.answer,orderedIdentity,archiveSources};
+ });
+ assert.deepEqual(actual,evidence.rows,'M1/M2 duplicate dispositions changed; review inventory rather than silently replacing canonical objects');
+ assert.equal(actual.length,110);assert.equal(actual.filter(q=>q.fields.length).length,95);assert.equal(actual.filter(q=>q.canonicalRevision!==q.inactiveRevision).length,11);
+ console.log('PASS: 110 M1/M2 duplicate dispositions, 95 field differences, 11 inactive revision recoveries with exact serialized draft round trip');
+}
