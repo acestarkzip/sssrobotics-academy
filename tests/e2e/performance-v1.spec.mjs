@@ -109,6 +109,7 @@ test('repeated bilingual lesson and integrated search matches canonical content'
   await expect(page.locator('#lessonSearch')).toBeVisible();
   for(const term of ['Stage','레이어','Composition','타임 샘플','missing phrase','']){
     await page.locator('#lessonSearch').fill(term);
+    await expect.poll(()=>page.evaluate(()=>Array.isArray(library)&&library.length===30)).toBe(true);
     const expected=await page.evaluate(query=>library.filter(l=>lessonMatches(l,query)).length,term);
     await expect(page.locator('#lessonList .learning-row')).toHaveCount(expected);
   }
