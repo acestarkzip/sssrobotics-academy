@@ -1446,3 +1446,33 @@ for (const [form, expectedCount] of Object.entries({practice:49,M1:8,M2:10,M3:2,
     await expect(page.locator('.quiz-stem')).toHaveText(fixture.prior[0].stem);
   });
 }
+
+
+test('v5.1 cold lesson list preserves DOM and search after single-flight pack arrives',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.evaluate(()=>{
+    if(library)throw Error('unexpected eager lesson pack');
+    const original=window.fetch.bind(window);let count=0,release;
+    const gate=new Promise(resolve=>{release=resolve});
+    window.__v51ReleaseLesson=release;window.__v51LessonCount=()=>count;
+    window.fetch=async(input,init)=>{
+      if(typeof input==='string'&&input.endsWith('/lessons.json')){count++;await gate}
+      return original(input,init);
+    };
+  });
+  await page.locator('nav button[data-tab="road"]').click();
+  await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
+  await expect(page.locator('#lessonSearch')).toBeDisabled();
+  await page.evaluate(()=>{window.__v51FirstRow=document.querySelector('#lessonList .lesson-action');window.__v51ReleaseLesson()});
+  await expect(page.locator('#lessonSearch')).toBeEnabled();
+  expect(await page.evaluate(()=>window.__v51FirstRow===document.querySelector('#lessonList .lesson-action'))).toBe(true);
+  expect(await page.evaluate(()=>window.__v51LessonCount())).toBe(1);
+  await page.locator('#lessonSearch').fill('Stage');
+  await expect(page.locator('#lessonList .lesson-action').first()).toBeVisible();
+  await page.locator('#lessonSearch').fill('');
+  await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
+  await page.locator('#lessonList .lesson-action').first().click();
+  await expect(page.locator('#app h1')).toContainText('Stages, Layers, Prims and Properties');
+  expect(await page.evaluate(()=>window.__v51LessonCount())).toBe(1);
+});
