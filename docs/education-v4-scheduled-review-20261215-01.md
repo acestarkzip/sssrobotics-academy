@@ -1,0 +1,3 @@
+# Scheduled D1 review — 2026-12-15 — HOLD
+
+Reviewed Q-D1-013 and Q-D1-016 against L-D1-02 and https://openusd.org/release/api/class_usd_relationship.html . English explanation precision corrected; Korean rationale and all choices checked. Q-D1-016 hint and concept teach prefix replacement without stating final path; post-answer rationale checked in data, browser rendering pending. Q-D1-013 help remains pending because concept wording emphasizes existence over mapping. Q-D1-011 remains pending because option A is not a line in the supplied code. Q-D1-017 remains pending for format-specific official source verification. No stem, option, ID, answer, mock or storage changes. Independent review and CI pending.

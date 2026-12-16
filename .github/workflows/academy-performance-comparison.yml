@@ -1,6 +1,10 @@
 name: Academy controlled performance comparison
 on:
   workflow_dispatch:
+  # Stage 39: run the controlled benchmark on this release candidate without manual dispatch.
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -9,12 +13,14 @@ permissions:
   contents: read
 jobs:
   comparison:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.number == 153 && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -24,6 +30,20 @@ jobs:
         env:
           BASE_SHA: '25a480f7e7970348b8f5dc9beff183a172bccb6f'
         run: git worktree add --detach "$RUNNER_TEMP/academy-baseline" "$BASE_SHA"
+      # Keep the original baseline implementation unchanged while aligning the
+      # four canonical question fixtures for exact answer-markup comparison.
+      - name: Align question fixtures for exact rendering parity
+        run: |
+          set -eu
+          for file in questions.json questions.extra.json questions.mock.json questions.mock.expansion.json; do
+            src="content/associate-v2/$file"
+            dst="$RUNNER_TEMP/academy-baseline/content/associate-v2/$file"
+            test -f "$src"
+            test -f "$dst"
+            cp "$src" "$dst"
+            cmp "$src" "$dst"
+          done
+          git -C "$RUNNER_TEMP/academy-baseline" diff --stat
       - name: Install locked browser dependencies
         working-directory: tests/e2e
         run: npm ci --no-audit --no-fund

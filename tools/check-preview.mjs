@@ -28,7 +28,9 @@ assert(/sss-academy-v[1-9]\d*/.test(sw), "Versioned service worker cache require
 console.log('PASS: syntax, legacy state, invalid input, resource HTML escaping, five documents and cache paths');
 
 const rendered=paths.map(p=>render(fs.readFileSync(p,'utf8')));
-assert.equal(rendered.reduce((s,x)=>s+(x.match(/<a href=/g)||[]).length,0),55);
+assert.equal(rendered.reduce((s,x)=>s+(x.match(/<a href=/g)||[]).length,0),58);
+// Stage 37 adds three official technical-reference links to the cram summary.
+for(const url of ['https://openusd.org/release/glossary.html','https://openusd.org/release/api/class_usd_attribute.html','https://openusd.org/release/api/class_usd_variant_set.html'])assert(rendered[0].includes('href="'+url+'"'),url);
 assert.equal(rendered.reduce((s,x)=>s+(x.match(/<hr>/g)||[]).length,0),23);
 assert(rendered.every(x=>!/<p>---<\/p>|<code><strong>|<strong><code>|<h[234][^>]*>TASK \d+/.test(x)));
 assert(render('- one\n- two\n\n1. first\n2. second\n\n*italic*').includes('<ul><li>one</li><li>two</li></ul>'));
@@ -39,7 +41,7 @@ assert(!render('[x](https://example.com/"onclick="alert(1))').includes('<a '));
 assert(render('[x](https://example.com/)').includes('rel="noopener noreferrer"'));
 for(let i=0;i<rendered.length;i++)for(const m of rendered[i].matchAll(/<a href="[^"]*" data-resource="(-?\d+)" data-anchor="([^"]*)">/g)){const idx=Number(m[1]);if(m[2])assert(rendered[idx<0?i:idx].includes('id="'+m[2]+'"'),m[2])}
 assert(html.includes('.toolsgrid .resource-feature{grid-column:1/-1'));
-console.log('PASS: 55 links, 23 separators, list and inline syntax, internal anchors, unsafe link rejection and grid layout rule');
+console.log('PASS: 58 links, including three official technical references, 23 separators, list and inline syntax, internal anchors, unsafe link rejection and grid layout rule');
 
 const md=fs.readFileSync('resources/openusd/02-study-plans.md','utf8');
 const parse=new Function(extract('function parseStudyPlan(md,days)','function studyPlanCards')+'return parseStudyPlan')();
@@ -87,7 +89,7 @@ console.log('PASS: timed session round trip, ordering, deadline, flags, content 
 
 const navCode=extract('let backReady=false','function scrollTopView');
 let entries=[{outside:true}],pos=0,handler,clock=10000,views=[];const hist={get state(){return entries[pos]},replaceState(v){entries[pos]=v},pushState(v){entries=entries.slice(0,pos+1);entries.push(v);pos++},go(n){if(pos+n>=0&&pos+n<entries.length){pos+=n;handler({state:entries[pos]})}},back(){this.go(-1)}};const toast={hidden:true,textContent:''};
-const navModel=new Function('history','location','window','document','Date','setTimeout','clearTimeout','confirm',navCode+';let bankRun=null,mock=null,bankTimer=null,bankView=0,libraryView=0,selectedPlan=14;function stopMock(){};function home(){if(routeHome())return;window.render("home")};function settings(section=""){routeSub("settings",[section]);window.render("settings")};function pwaInstallPage(){routeSub("install");window.render("install")};function activeTab(){};function resourceLibrary(){routeSub("resources");window.render("resources")};async function openResource(i,a){routeSub("resource",[i,a]);window.render("resource")};async function loadLibrary(){};function libraryLesson(i){routeSub("lesson",[i]);window.render("lesson")};return {initBackNavigation,routeSub,routeHome,routeBack,toggleSettings,home,settings,pwaInstallPage,resourceLibrary,openResource,libraryLesson}')(hist,{href:'https://academy.test/'},{addEventListener(n,fn){handler=fn},render(v){views.push(v)},scrollY:0,scrollTo(){}},{getElementById(){return toast}},{now:()=>clock},()=>1,()=>{},()=>true);
+const navModel=new Function('history','location','window','document','Date','setTimeout','clearTimeout','confirm',navCode+';let bankRun=null,mock=null,bankTimer=null,bankView=0,libraryView=0,selectedPlan=14;function stopMock(){};function home(){if(routeHome())return;window.render("home")};function settings(section=""){routeSub("settings",[section]);window.render("settings")};function pwaInstallPage(){routeSub("install");window.render("install")};function activeTab(){};function resourceLibrary(){routeSub("resources");window.render("resources")};async function openResource(i,a){routeSub("resource",[i,a]);window.render("resource")};async function loadLibrary(){};async function loadSelectedLesson(){};function libraryLesson(i){routeSub("lesson",[i]);window.render("lesson")};return {initBackNavigation,routeSub,routeHome,routeBack,toggleSettings,home,settings,pwaInstallPage,resourceLibrary,openResource,libraryLesson}')(hist,{href:'https://academy.test/'},{addEventListener(n,fn){handler=fn},render(v){views.push(v)},scrollY:0,scrollTo(){}},{getElementById(){return toast}},{now:()=>clock},()=>1,()=>{},()=>true);
 navModel.initBackNavigation();navModel.libraryLesson(3);navModel.toggleSettings();assert.equal(hist.state.view,'settings');navModel.toggleSettings();assert.equal(hist.state.view,'lesson');assert.deepEqual(hist.state.args,[3]);navModel.toggleSettings();hist.back();assert.equal(hist.state.view,'lesson');navModel.home();assert.equal(hist.state.view,'home');navModel.resourceLibrary();await navModel.openResource(1,'');navModel.libraryLesson(3);assert.equal(hist.state.depth,3);hist.back();await Promise.resolve();assert.equal(hist.state.view,'resource');hist.back();assert.equal(hist.state.view,'resources');hist.back();assert.equal(hist.state.view,'home');navModel.settings();navModel.pwaInstallPage();assert.equal(hist.state.depth,2);hist.back();assert.equal(hist.state.view,'settings');navModel.home();assert.equal(hist.state.view,'home');hist.back();assert.equal(hist.state.view,'home');assert.match(toast.textContent,/한 번 더/);clock+=1000;hist.back();assert.equal(hist.state.academyRoute,'exit');
 console.log('PASS: nested route history, home reset and two-back exit simulation');
 
@@ -120,7 +122,7 @@ const v2=JSON.parse(fs.readFileSync('content/associate-v2/questions.json','utf8'
 assert.equal(v2.length,200);assert.equal(v2l.length,30);assert.equal(exams.length,110);assert.equal(new Set([...v2,...exams].map(q=>q.id)).size,310);const oldIds=new Set(allQuestions.map(q=>q.id)),lessonIds=new Set(v2l.map(l=>l.id));assert(v2.every(q=>oldIds.has(q.id)));assert([...v2,...exams].every(q=>q.lessonIds.every(id=>lessonIds.has(id))&&q.options.filter(o=>o.correct).length===1&&q.options.find(o=>o.correct).id===q.answer));
 assert.equal(new Set(examSets.flatMap(x=>x.questionIds)).size,110);for(const set of examSets){const selected=set.questionIds.map(id=>exams.find(q=>q.id===id));assert.equal(selected.length,55);assert(selected.every(Boolean));for(const [d,n] of Object.entries({D1:15,D2:14,D3:13,D4:13}))assert.equal(selected.filter(q=>q.domainId===d).length,n);for(const [d,n] of Object.entries({Beginner:17,Intermediate:27,Advanced:11}))assert.equal(selected.filter(q=>q.difficulty===d).length,n)}
 const examSession={...m,id:'exam-test',qs:exams.slice(0,55),orders:exams.slice(0,55).map(q=>q.options),answers:{0:exams[0].answer},form:'M1'};const examDraft=helpers.serializeBank(examSession);assert(examDraft);assert.equal(helpers.restoreBankDraft(examDraft,[...v2,...exams]).form,'M1');assert.equal(helpers.restoreBankDraft(d,v2),null);assert(helpers.restoreBankDraft(d,allQuestions));assert.equal(clean({...legacy,bankDraft:examDraft}).bankDraft.form,'M1');
-assert(html.includes("loadLegacyBank()"));assert(html.includes("fetch(academyCourse().lessons)"));assert(html.includes("lessons:'content/associate-v2/lessons.json'"));assert(html.includes("const pool=bank||practicePool"));assert(html.includes("shuffle(pool.filter(q=>q.domainId===domain)).slice(0,10)"));assert(html.includes("practiceOnly?(await loadPracticePacks()).pool:(await loadBank())"));assert(html.includes("reviewPool().filter"));
+assert(html.includes("loadLegacyBank()"));assert(html.includes("fetch(academyCourse().lessons,{priority:'high'})"));assert(html.includes("lessons:'content/associate-v2/lessons.json'"));assert(html.includes("const pool=bank||practicePool"));assert(html.includes("shuffle(pool.filter(q=>q.domainId===domain)).slice(0,10)"));assert(html.includes("practiceOnly?(await loadPracticePacks()).pool:(await loadBank())"));assert(html.includes("reviewPool().filter"));
 console.log('PASS: v2 content references, 110 separate exam questions, quotas, legacy draft restored from immutable v1, exam draft round trip');
 
 const spaced=new Function(extract('function termKey(term)','function cleanState(s)')+'return {cleanTermReview,nextTermReview,termDue,reviewQueue}')();
@@ -145,7 +147,7 @@ assert(html.includes('wordTools(m.timed)'));assert(html.includes('if(!x||x.timed
 
 const studyMarkup=new Function('esc',extract('function studyBilingual(en,ko,mode,id,timed=false)','function bindWordSelection')+'return {studyBilingual,wordTools}')(esc);
 assert(!studyMarkup.studyBilingual('Stage','SECRET_KO','en','Q-D1-001',true).includes('SECRET_KO'));
-assert(!studyMarkup.wordTools(true).includes('showSelectedWord'));assert(studyMarkup.wordTools(false).includes('showSelectedWord'));assert(html.includes('class="answer-pick"'));assert(html.includes('class="answer-copy"'));assert(studyMarkup.studyBilingual('Stage','스테이지','ko','Q-D1-001').includes('스테이지'));assert(studyMarkup.studyBilingual('Stage','스테이지','both','Q-D1-001').includes('class="translation"'));assert(html.includes("m.timed&&lang==='en'"));console.log('PASS: English timed mode excludes Korean text, translated display modes, and timed tool restrictions');
+assert(!studyMarkup.wordTools(true).includes('showSelectedWord'));assert(studyMarkup.wordTools(false).includes('showSelectedWord'));assert(html.includes('class="answer-pick"'));assert(html.includes('class="answer-copy"'));assert(studyMarkup.studyBilingual('Stage','스테이지','ko','Q-D1-001').includes('스테이지'));assert(studyMarkup.studyBilingual('Stage','스테이지','both','Q-D1-001').includes('class="translation"'));assert(html.includes("studyBilingual(q.stem,q.stemKo,lang,q.id,m.timed)"));assert(html.includes("studyBilingual(o.text,o.textKo,lang,q.id,m.timed)"));const timedBoth=studyMarkup.studyBilingual('Stage','스테이지','both','Q-D1-001',true);assert(timedBoth.includes('스테이지')&&timedBoth.includes('data-ko=""'));assert(!studyMarkup.studyBilingual('Stage','스테이지','ko','Q-D1-001',true).includes('Stage'));assert(studyMarkup.studyBilingual('Stage','','ko','Q-D1-001',true).includes('Stage'));console.log('PASS: English timed mode excludes Korean text, translated display modes, and timed tool restrictions');
 
 assert(html.includes('onclick="toggleSettings()"'));assert(html.includes('aria-expanded="false"'));assert(html.includes('설정 닫기 및 이전 화면 복귀'));assert(html.includes('class="focus-tools"'));assert(html.includes('.focus-home{display:grid;gap:14px}'));assert(html.includes('academy-apple-touch.png'));console.log('PASS: settings toggle and previous-view history, branded icon reference and home section spacing');
 
@@ -278,7 +280,7 @@ assert.equal(Object.values(topic.questionTopicCatalog).reduce((n,d)=>n+Object.ke
 const read=p=>JSON.parse(fs.readFileSync('content/associate-v2/'+p,'utf8')).questions;
 const qs=[...read('questions.json'),...read('questions.extra.json'),...read('questions.mock.json'),...read('questions.mock.expansion.json').filter(q=>!/^QM-0[12]-/.test(q.id))];
 assert.equal(qs.length,850);
-for(const q of qs){const d=curriculum.find(d=>d.id===q.domainId),o=d.objectives.find(o=>o.id===q.objectiveId);assert(o,q.id);assert.equal(topic.questionTopicCatalog[d.id].objectives[o.id].ko,o.titleKo);const both=topic.questionTopicMarkup(q,'both');assert(both.includes(esc(d.titleKo))&&both.includes(esc(o.titleKo))&&both.includes(esc(o.title)));const timed=topic.questionTopicMarkup(q,'both',true);assert(timed.includes(esc(d.title))&&!timed.includes('question-topic-objective')&&!timed.includes('세부 학습 목표'));assert(!topic.questionTopicMarkup(q,'ko').includes('question-topic-en'));assert(!topic.questionTopicMarkup(q,'en').includes('시험 영역'));}
+for(const q of qs){const d=curriculum.find(d=>d.id===q.domainId),o=d.objectives.find(o=>o.id===q.objectiveId);assert(o,q.id);assert.equal(topic.questionTopicCatalog[d.id].objectives[o.id].ko,o.titleKo);const both=topic.questionTopicMarkup(q,'both');assert(both.includes(esc(d.titleKo))&&both.includes(esc(o.titleKo))&&both.includes(esc(o.title)));const timed=topic.questionTopicMarkup(q,'both',true);assert(timed.includes(esc(d.title))&&timed.includes(esc(d.titleKo))&&!timed.includes('question-topic-objective')&&!timed.includes('세부 학습 목표'));assert(!topic.questionTopicMarkup(q,'ko').includes('question-topic-en'));assert(!topic.questionTopicMarkup(q,'en').includes('시험 영역'));}
 assert.equal(topic.questionTopicMarkup({domainId:'__proto__',objectiveId:'x'}),'');assert(!topic.questionTopicMarkup({domainId:'D2',objectiveId:'unknown'}).includes('question-topic-objective'));
 assert(html.includes('questionTopicMarkup(q,lang,m.timed)'));const resultScreen=extract('function renderBankResult(m)','function filterResults(all)');
 assert(resultScreen.includes('const mode=languageMode()'));
@@ -431,3 +433,22 @@ assert(html.includes('openReaderSection(readerElement(key))'));
 assert(html.includes("!node.closest('details.reader-disclosure:not([open])')"));
 assert(html.includes('reader-focus-actions'));
 console.log('PASS: focused lesson disclosure, section navigation and visible checkpoint guards');
+
+
+ // v5.0: isolate the service worker policy with real Request/Headers objects.
+ {
+ const swPolicy=new Function('self',sw+'\nreturn {publicCacheRequest,publicCacheResponse};')({registration:{scope:'https://academy.example/'},addEventListener(){}});
+ const request=(path,init)=>new Request(new URL(path,'https://academy.example/'),init);
+ for(const p of ['/','/index.html','/content/associate-v2/lessons.json','/content/associate-v2/questions.previous-bilingual-v4-20261215.json','/content/associate-v2/mock-rounds/20261214-v1/M10.json','/academy-analytics.js?v=20261213.07'])assert.equal(swPolicy.publicCacheRequest(request(p)),true,p);
+ for(const p of ['/release.json','/api/account','/api/profile','/index.html?token=private','/content/associate-v2/mock-rounds/20261214-v1/M11.json','https://other.example/index.html'])assert.equal(swPolicy.publicCacheRequest(request(p)),false,p);
+ assert.equal(swPolicy.publicCacheRequest(request('/index.html',{headers:{Authorization:'Bearer synthetic-test'}})),false);
+ assert.equal(swPolicy.publicCacheRequest(request('/index.html',{headers:{Range:'bytes=0-50'}})),false);
+ assert.equal(swPolicy.publicCacheRequest(request('/index.html',{cache:'no-store'})),false);
+ assert.equal(swPolicy.publicCacheRequest(request('/index.html',{method:'POST'})),false);
+ const response=(control,extra={})=>({ok:true,type:'basic',redirected:false,headers:new Headers({'Cache-Control':control}),...extra});
+ assert.equal(swPolicy.publicCacheResponse(response('public, max-age=600')),true);
+ for(const value of ['private','max-age=0, no-store','PUBLIC, Private="Set-Cookie"'])assert.equal(swPolicy.publicCacheResponse(response(value)),false,value);
+ assert.equal(swPolicy.publicCacheResponse(response('public',{redirected:true})),false);
+ assert.equal(swPolicy.publicCacheResponse(response('public',{ok:false})),false);
+ console.log('PASS: public-only service worker cache and private response policy');
+ }

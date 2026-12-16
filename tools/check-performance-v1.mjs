@@ -49,13 +49,14 @@ const coldMeta=JSON.parse(html.match(/const HOME_LESSON_INDEX=(\[[^\n]+\]);/)[1]
 // Stage 19: network-first stays intact, but a slow cache write cannot delay the response.
 // The real service worker fetch handler is executed with controlled cache/fetch doubles.
 {
-  const handlers={};const request={method:'GET',url:'https://academy.test/content/associate-v2/lessons.json',mode:'cors'};
+  const handlers={};const request={method:'GET',url:'https://academy.test/content/associate-v2/lessons.json',mode:'cors',headers:new Headers(),cache:'default'};
   let finishWrite,writeStarted=false,writeDone=false,fetchFail=false,writeFail=false,lastOptions;
-  const cached={kind:'cached'},index={kind:'index'},clone={kind:'clone'},response={ok:true,type:'basic',clone:()=>clone};
+  const cached={kind:'cached'},index={kind:'index'},clone={kind:'clone'},response={ok:true,type:'basic',redirected:false,headers:new Headers(),clone:()=>clone};
   let cachedValue=cached;
   const cache={
     put:(req,body)=>{assert.equal(body,clone);writeStarted=true;return new Promise((resolve,reject)=>{finishWrite=()=>{writeDone=true;writeFail?reject(Error('quota')):resolve()}})},
-    match:async req=>req==='./index.html'?index:cachedValue
+    match:async req=>req==='./index.html'?index:cachedValue,
+    delete:async()=>true
   };
   new Function('self','caches','fetch','URL','Response',sw)(
     {registration:{scope:'https://academy.test/'},addEventListener:(name,fn)=>handlers[name]=fn},

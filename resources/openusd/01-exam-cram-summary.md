@@ -43,7 +43,7 @@
 | 2.3 | 아크 선택 (Arc Selection) | 여러 곳 배치 → 레퍼런스, 선택적 무거운 데이터 → 페이로드, 대안 → 배리언트, 같은 경로 팀 작업 → 서브레이어, 한 번 고쳐 여러 곳 → 인헤릿 | L-D2-03 | Q-D2-019, Q-D2-022 |
 | 2.4 | 레퍼런스와 페이로드 (References, Payloads) | 경로 생략 시 defaultPrim 사용. `Stage.Open`은 기본적으로 페이로드 모두 로드, `LoadNone`이면 미로드. 식별 정보(kind, assetInfo)는 페이로드 밖에 | L-D2-04 | Q-D2-024, Q-D2-027 |
 | 2.5 | 비파괴 협업 (Non-destructive Collaboration) | 원본을 고치지 않고 자기 레이어에 over로 필요한 것만. 편집 대상(Edit Target) 기본값은 루트 레이어. 강도 규칙은 의도 충돌을 해결해 주지 않음 | L-D2-05 | Q-D2-034, Q-D2-036 |
-| 2.6 | 배리언트 세트 (Variant Sets) | 세트당 하나만 선택. 선택도 오피니언이라 강한 레이어에서 바뀜. 공통은 밖, 차이만 안. Flatten하면 선택된 것만 남음 | L-D2-06 | Q-D2-041, Q-D2-043 |
+| 2.6 | 배리언트 세트 (Variant Sets) | 세트당 유효한 이름 있는 선택은 최대 하나. 작성된 선택과 적용 가능한 폴백이 없으면 대안이 합성되지 않음. 선택도 오피니언이라 강한 레이어에서 바뀜. 공통은 밖, 차이만 안. Flatten하면 선택된 것만 남음 | L-D2-06 | Q-D2-041, Q-D2-043 |
 | 2.7 | 보이지 않는 오피니언 진단 (Missing Opinions) | 레이어를 더 붙이기 전에 경로·의도 레이어·기대 값 확정 → 레이어 참여, 페이로드 로드, 배리언트 선택, 더 강한 오피니언, 편집 대상, 질의 시간, active 순서로 확인. `GetPropertyStack()` | L-D2-07 | Q-D2-046, Q-D2-049 |
 
 ### D3. 워크플로 아키텍처 (Workflow Architecture) · 24%
@@ -64,9 +64,9 @@
 | 목표 | 주제 | 핵심 요약 | 레슨 | 확인 문제 |
 |---|---|---|---|---|
 | 4.1 | 이해관계자 가치 (Stakeholder Benefits) | 기능 → 특정 이해관계자의 관찰 가능한 결과. 전제·남은 통합 작업 명시. 도입 효과는 파일럿으로 검증할 가설. 활동 수치는 결과가 아님 | L-D4-01 | Q-D4-001, Q-D4-003 |
-| 4.2 | Hydra 아키텍처 (Hydra) | 씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트(HdStorm 등). 렌더 델리게이트는 데이터를 소비할 뿐 레이어를 수정하지 않음 | L-D4-02 | Q-D4-007, Q-D4-011 |
+| 4.2 | Hydra 아키텍처 (Hydra) | 클래식 Hydra: 씬 델리게이트(UsdImaging) → 렌더 인덱스 → 렌더 델리게이트(HdStorm 등). 렌더러 전환 자체는 USD 편집이 아님. Hydra 2는 씬 인덱스 기반 인터페이스도 사용 | L-D4-02 | Q-D4-007, Q-D4-011 |
 | 4.3 | 시각화 전략 (Visualization) | 같은 파일이라도 델리게이트·설정·컬러 매니지먼트·카메라·조명·씬 상태(배리언트, 페이로드, 타임코드)가 다르면 이미지가 다름 | L-D4-03 | Q-D4-016, Q-D4-017 |
-| 4.4 | 도구 호환성 (Tool Compatibility) | 'USD 지원'을 기능별·방향별로 검증. `Stage.Flatten`은 선택된 배리언트만 굽고, `FlattenLayerStack`은 레이어 스택만 병합. 미해석 프로퍼티 보존 확인 | L-D4-04 | Q-D4-020, Q-D4-021 |
+| 4.4 | 도구 호환성 (Tool Compatibility) | 'USD 지원'을 기능별·방향별로 검증. `Stage.Flatten`은 현재 합성 결과를 기록하고 원래 아크를 해소함(인스턴싱 보존용 내부 레퍼런스가 생성될 수 있음). `FlattenLayerStack`은 로컬 레이어 스택을 병합하고 다른 아크를 보존. 미해석 프로퍼티 보존 확인 | L-D4-04 | Q-D4-020, Q-D4-021 |
 | 4.5 | 상호운용성 (Interoperability) | 경계마다 살아남을 데이터와 소비자별 수용 기준. 개념 데이터 매핑. 2단계 교환(충실한 추출 → 소비자별 변환)은 유용한 패턴이지 필수 조건은 아님 | L-D4-05 | Q-D4-025, Q-D4-029 |
 | 4.6 | 확장성 (Scalability) | 페이로드 = 무엇을 로드할지, 인스턴싱 = 로드된 반복 구조 공유. `instanceable` 없으면 공유 안 됨. 인스턴스 프록시는 읽기 전용 | L-D4-06 | Q-D4-034, Q-D4-035 |
 | 4.7 | 도입 사례 (Adoption Cases) | 문제(기준값)·변경·기대 결과·비용·수용 증거·대안 계획. 멋진 렌더 한 장은 증거가 아님 | L-D4-07 | Q-D4-037, Q-D4-040 |
@@ -84,7 +84,7 @@
 - [ ] 4가지 파일 포맷의 용도를 말하고, "USDZ = USDC를 압축한 것"이 틀린 이유를 안다.
 - [ ] 타입 스키마와 API 스키마의 차이, `apiSchemas` 메타데이터의 역할을 안다.
 - [ ] Default 값과 time code 0 값이 다를 수 있음을 코드로 설명할 수 있다.
-- [ ] metersPerUnit 폴백 0.01, upAxis 폴백 Y, timeCodesPerSecond 기본 24를 기억한다.
+- [ ] metersPerUnit 폴백 0.01, upAxis 표준 폴백 Y(사이트 설정 가능), timeCodesPerSecond 기본 24를 기억한다.
 
 ### D2 필수 개념 체크리스트
 
@@ -108,7 +108,7 @@
 ### D4 필수 개념 체크리스트
 
 - [ ] outcome(결과)과 activity(활동)를 구분한다.
-- [ ] Hydra의 세 구성 요소와 HdStorm의 위치를 안다.
+- [ ] 클래식 Hydra의 세 구성 요소와 HdStorm의 위치, Hydra 2의 씬 인덱스 개념을 구분한다.
 - [ ] 같은 USD 파일이 다른 이미지를 만드는 이유를 5가지 이상 말할 수 있다.
 - [ ] Flatten과 FlattenLayerStack의 차이를 안다.
 - [ ] 2단계 교환(extract → transform)을 설명할 수 있다.
@@ -258,3 +258,13 @@ USD 파일은 무엇이 있는지 **기술**합니다. 물리 시뮬레이션, �
 - NVIDIA 공식 시험 페이지 (`SRC-EXAM`), NCA OpenUSD 스터디 가이드 (`SRC-GUIDE`, `SRC-GUIDE-PDF`)
 - Learn OpenUSD 학습 모듈: [Setting the Stage](https://docs.nvidia.com/learn-openusd/latest/stage-setting/index.html) (`SRC-TR-STAGE-SETTING`), [Creating Composition Arcs](https://docs.nvidia.com/learn-openusd/latest/creating-composition-arcs/index.html) (`SRC-TR-ARCS`), [Asset Structure](https://docs.nvidia.com/learn-openusd/latest/asset-structure/index.html) (`SRC-TR-ASSET-STRUCTURE`), [Data Exchange](https://docs.nvidia.com/learn-openusd/latest/data-exchange/index.html) (`SRC-TR-DATA-EXCHANGE`), [Asset Modularity and Instancing](https://docs.nvidia.com/learn-openusd/latest/asset-modularity-instancing/index.html) (`SRC-TR-MODULARITY`)
 - [What Is LIVERPS?](https://docs.nvidia.com/learn-openusd/latest/creating-composition-arcs/strength-ordering/what-is-liverps.html) (`R12`), [Value Resolution](https://docs.nvidia.com/learn-openusd/latest/beyond-basics/value-resolution.html) (`R13`), [Hydra](https://docs.nvidia.com/learn-openusd/latest/beyond-basics/hydra.html) (`R18`), [UsdGeom Stage Linear Units](https://openusd.org/release/api/group___usd_geom_linear_units__group.html) (`R24`), [AOUSD](https://aousd.org/) (`R22`), [AOUSD 결성 보도자료](https://www.linuxfoundation.org/press/announcing-alliance-for-open-usd-aousd) (`SRC-AOUSD-PR`)
+
+
+## 기술 조건을 함께 확인하기
+
+- 비활성 프림은 직접 조회할 수 있어도 기본 순회에서는 제외됩니다. 비활성 조상 아래 자식은 합성되지 않을 수 있습니다.
+- Property Stack은 기여 스펙의 진단 목록입니다. 실제 값 출처는 질의 시간과 값 해소 정보를 함께 확인합니다.
+- 이름 있는 배리언트 선택은 세트당 최대 하나이며, 작성된 선택과 적용 가능한 폴백이 없으면 대안은 합성되지 않습니다.
+- upAxis의 표준 폴백 Y는 사이트 설정으로 변경될 수 있습니다. metersPerUnit 폴백은 0.01입니다. timeCodesPerSecond는 framesPerSecond 등의 폴백 조건도 확인합니다.
+- 클래식 Hydra의 역할 구분과 Hydra 2의 씬 인덱스 구조를 혼동하지 않습니다. 전체 스테이지 평탄화와 로컬 레이어 스택 평탄화도 구분합니다.
+- 참고: [OpenUSD Glossary](https://openusd.org/release/glossary.html), [Attribute API](https://openusd.org/release/api/class_usd_attribute.html), [VariantSet API](https://openusd.org/release/api/class_usd_variant_set.html).

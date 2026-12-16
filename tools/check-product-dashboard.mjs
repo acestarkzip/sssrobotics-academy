@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const html=readFileSync('index.html','utf8');
+const helpShards=['D1','D2','D3','D4'].map(d=>JSON.parse(readFileSync('content/associate-v2/study-help/v1/'+d+'.json','utf8')));
+const helpMap=key=>Object.assign({},...helpShards.map(s=>s[key]));
+
 const ctx=vm.createContext({});
 vm.runInContext(html.slice(html.indexOf('function productDailyAccuracy('),html.indexOf('function productAccuracyChart(')),ctx);
 const rows=ctx.productDailyAccuracy([{date:'2026-12-12',total:10,correct:8},{date:'2026-12-12',total:30,correct:12},{date:'2026-12-12',total:1,correct:2}],'2026-12-12');
@@ -11,7 +14,7 @@ assert.equal(rows[6].total,40);
 assert.equal(rows[0].pct,null);
 assert.equal(ctx.productDailyAccuracy([],'invalid').length,0);
 assert.ok(html.includes("reportFilteredMarkup()+'</div>'+examFocusReadiness()"));
-assert.ok(html.includes(`'<div class="focus-home">'+homeGuideEntry()+examFocusHome()+homeExamTitle()+homeSavedPractice()+examFocusReadiness(true)`));
+assert.ok(html.includes(`'<div class="focus-home">'+homeGuideEntry()+examFocusHome(model)+homeExamTitle()+homeSavedPractice()+examFocusReadiness(true,model)`));
 assert.ok(html.includes('+productWorkspaceTiles()+'));
 console.log('PASS: actual-record weighted accuracy and product integrations');
 
@@ -31,7 +34,7 @@ assert.equal(readiness.covered,2);
 assert.equal(readiness.weak.d,'a');
 assert.equal(readiness.rows[2].pct,null);
 assert.equal(ctx.productReadiness([],{a:'A'}).weak,null);
-assert.ok(html.includes('+examFocusReadiness(true)+'));
+assert.ok(html.includes('+examFocusReadiness(true,model)+'));
 
 vm.runInContext(html.slice(html.indexOf('function productSearchMatches('),html.indexOf('function productSearchRender(')),ctx);
 assert.equal(ctx.productSearchMatches('stage 레이어',['Stage','레이어 구성']),true);
@@ -95,25 +98,53 @@ const date='2026-12-12',ls=['D1','D2','D3','D4'].map(d=>({id:d,domainId:d}));
 const empty=ctx.examFocusStats({},ls,date);assert.equal(empty.weighted,null);assert.equal(empty.covered,0);assert.equal(empty.done,0);
 const scores=Object.fromEntries(ls.map(l=>[l.domainId,{correct:8,total:10}]));const x=ctx.examFocusStats({libraryDone:['D1'],bankHistory:[{date,total:40,correct:32,scores},{date:'2026-12-01',total:40,correct:40,scores}]},ls,date);assert.equal(x.weighted,80);assert.equal(x.total,40);assert.equal(x.done,1);
 const practice=Array.from({length:20},(_,i)=>({id:'Q'+i,domainId:i<10?'D1':'D2'}));const queue=ctx.examFocusQueue(practice,practice,['Q0','Q1','Q2','Q3','Q4','Q5','Q6'],empty.ranked);assert.equal(queue.length,10);assert.equal(new Set(queue.map(q=>q.id)).size,10);assert.equal(queue.filter(q=>['Q0','Q1','Q2','Q3','Q4','Q5','Q6'].includes(q.id)).length,6);
+{
+ const complete={date,total:40,correct:32,scores};
+ const inflated={date,total:1,correct:1,scores};
+ const incomplete={date,total:40,correct:32,scores:{D1:{total:10,correct:8}}};
+ const wrongSum={date,total:40,correct:31,scores};
+ const noDetail={date,total:55,correct:40,timed:true};
+ const history=[complete,inflated,incomplete,wrongSum,noDetail];
+ const before=JSON.stringify(history);
+ const guarded=ctx.examFocusStats({bankHistory:history},ls,date);
+ assert.equal(guarded.weighted,80);
+ assert.equal(guarded.covered,4);
+ assert.equal(guarded.excludedDomainSessions,4);
+ assert.equal(guarded.latest.correct,40);
+ assert.equal(guarded.total,176);
+ assert.equal(JSON.stringify(history),before);
+ assert.equal(ctx.examFocusStats({bankHistory:[inflated]},ls,date).weighted,null);
+ const impossible=ctx.examFocusStats({bankHistory:[{...complete,date:'2026-02-30'}]},ls,'2026-03-03');
+ assert.equal(impossible.weighted,null);assert.equal(impossible.total,0);
+ const onlyWrong=ctx.examFocusQueue([],practice,practice.map(q=>q.id),empty.ranked,10);
+ assert.equal(onlyWrong.length,10);assert.equal(new Set(onlyWrong.map(q=>q.id)).size,10);
+}
 console.log('PASS: readiness evidence thresholds, recent weighted accuracy, unique mixed review');
 
 const homeHtml=html.slice(html.indexOf('async function academyHome()'),html.indexOf('function skipSetup()'));
-assert(homeHtml.includes("'<div class=\"focus-home\">'+homeGuideEntry()+examFocusHome()+homeExamTitle()+homeSavedPractice()+examFocusReadiness(true)"));
-assert(homeHtml.indexOf('examFocusReadiness(true)')<homeHtml.indexOf('학습 도구'));
-assert(homeHtml.indexOf('homeSavedPractice()')<homeHtml.indexOf('examFocusReadiness(true)'));
-assert(homeHtml.indexOf('examFocusReadiness(true)')<homeHtml.indexOf('학습 도구'));
-assert(homeHtml.indexOf('homeGuideEntry()')<homeHtml.indexOf('examFocusHome()'));
-assert(homeHtml.indexOf('examFocusHome()')<homeHtml.indexOf('homeExamTitle()'));
-assert(homeHtml.indexOf('homeExamTitle()')<homeHtml.indexOf('examFocusReadiness(true)'));
+assert(homeHtml.includes("'<div class=\"focus-home\">'+homeGuideEntry()+examFocusHome(model)+homeExamTitle()+homeSavedPractice()+examFocusReadiness(true,model)"));
+assert(homeHtml.indexOf('examFocusReadiness(true,model)')<homeHtml.indexOf('학습 도구'));
+assert(homeHtml.indexOf('homeSavedPractice()')<homeHtml.indexOf('examFocusReadiness(true,model)'));
+assert(homeHtml.indexOf('examFocusReadiness(true,model)')<homeHtml.indexOf('학습 도구'));
+assert(homeHtml.indexOf('homeGuideEntry()')<homeHtml.indexOf('examFocusHome(model)'));
+assert(homeHtml.indexOf('examFocusHome(model)')<homeHtml.indexOf('homeExamTitle()'));
+assert(homeHtml.indexOf('homeExamTitle()')<homeHtml.indexOf('examFocusReadiness(true,model)'));
 assert.equal((homeHtml.match(/homeGuideEntry\(\)/g)||[]).length,1);
+assert.equal((homeHtml.match(/examFocusModel\(\)/g)||[]).length,1);
+const sharedModel={weighted:null,covered:0,latest:null};
+let modelCalls=0;const testApp={innerHTML:''};
+const runHome=new Function('app','examFocusModel','homeGuideEntry','examFocusHome','homeExamTitle','homeSavedPractice','examFocusReadiness','basicHome','let libraryView=0;'+homeHtml+';return academyHome()');
+await runHome(testApp,()=>{modelCalls++;return sharedModel},()=>'<guide>',x=>{assert.equal(x,sharedModel);return '<hero>'},()=>'<title>',()=>'<saved>',(mode,x)=>{assert.equal(mode,true);assert.equal(x,sharedModel);return '<readiness>'},()=>assert.fail('home render fell back'));
+assert.equal(modelCalls,1);assert(testApp.innerHTML.includes('<guide><hero><title><saved><readiness>'));
 assert(html.includes('NVIDIA-Certified Associate: OpenUSD Foundations and Workflows <span>(NCA-OFW)</span>'));
 assert(!homeHtml.includes('examFocusSmart()'));assert(!homeHtml.includes('examFocusTrend()'));
-const readinessSource=html.slice(html.indexOf('function examFocusReadiness('),html.indexOf('function examFocusSmart('));
-const readinessMarkup=new Function('examFocusModel','examFocusBars','esc',readinessSource+';return examFocusReadiness')(()=>({weighted:null,covered:0,latest:null}),()=>'<div>FULL DOMAIN BARS</div>',String);
+const readinessSource=html.slice(html.indexOf('function cleanSessionOutcomes('),html.indexOf('function sessionOutcomes('))+html.slice(html.indexOf('function observedAttemptStats('),html.indexOf('function examFocusSmart('));
+const readinessMarkup=new Function('examFocusModel','examFocusBars','esc','state','today',readinessSource+';return examFocusReadiness')(()=>({weighted:null,covered:0,latest:null}),()=>'<div>FULL DOMAIN BARS</div>',String,{bankHistory:[]},()=>date);
+assert(readinessMarkup(true).includes('기록상 첫 응답'));assert(readinessMarkup(true).includes('반복 응답'));
 assert(readinessMarkup(true).includes('분석 가능 영역'));assert(readinessMarkup(true).includes('FULL DOMAIN BARS'));assert(readinessMarkup(true).includes('최근 실전 모의고사'));assert(!readinessMarkup(true).includes('스마트 맞춤 복습'));assert.equal((readinessMarkup(true).match(/onclick="report\(\)"/g)||[]).length,1);
 assert(readinessMarkup(false).includes('FULL DOMAIN BARS'));assert(readinessMarkup(false).includes('스마트 맞춤 복습'));
 assert(ctx.productGuideItems().some(x=>x[0]==='스마트 맞춤 복습'&&x[2]==='report()'));
-const heroSource=html.slice(html.indexOf('function examFocusHome()'),html.indexOf('function homeSavedPractice()'));
+const heroSource=html.slice(html.indexOf('function examFocusHome('),html.indexOf('function homeSavedPractice()'));
 const sampleLessons=[{id:'L-D1-01',titleKo:'기초'},{id:'L-D2-05',titleKo:'비파괴 협업'}];
 const makeHero=(saved,done=[])=>new Function('examFocusModel','rawDaysLeft','library','state','latestReaderPosition','DEFAULT_EXAM_DATE','readerLabels','esc',heroSource+';return examFocusHome()')(()=>({done:done.length,lessonTotal:2,total:0}),()=>24,sampleLessons,{libraryDone:done},()=>saved,'2027-01-05',{english:'영어 개념'},String);
 const resumed=makeHero({index:1,position:{section:'english'}});
@@ -124,7 +155,9 @@ console.log('PASS: exam summary first, unique resume action, home spacing');
 
 assert(!homeHtml.includes('beginnerGuide()'));
 assert(homeHtml.includes('onclick="detailedRoad()">전체 학습 로드맵'));
-assert(html.includes("async function road(){routeSub('library')"));
+assert(html.includes("async function road(){libraryList(true);}"));
+const roadSource=html.slice(html.indexOf('async function road()'),html.indexOf('function wrong(){return bankWrongPage()}'));
+let listCalls=0;await new Function('libraryList',roadSource+';return road()')((reset)=>{assert.equal(reset,true);listCalls++});assert.equal(listCalls,1);
 assert(html.includes('libraryList(true)'));
 const listSource=html.slice(html.indexOf('const lessonDomainInfo='),html.indexOf('function renderLessonList('));
 const group=new Function('lessonState','lessonMatches',listSource+';return groupVisibleLessons')(l=>l.status,(l,q)=>l.title.includes(q));
@@ -152,7 +185,7 @@ const explain=new Function(explanationSource+';return stableQuestionExplanation'
 assert.equal(explain({answer:'B',explanationKo:'정답: B. 예시'}),'정답: 예시');
 assert.equal(explain({answer:'B',explanationKo:'그대로 유지'}),'그대로 유지');
 const selectableExplanationSource=html.split('\n').filter(line=>/^function (?:studyBilingual|explanationMarkup|questionExplanationMarkup)\(/.test(line)).join('\n');
-const help=new Function('esc','library',explanationSource+selectableExplanationSource+'\n'+html.slice(html.indexOf('const questionHintByLesson='),html.indexOf('function bankScreen('))+';return questionHelpMarkup')(String,[]);
+const help=new Function('esc','library',explanationSource+selectableExplanationSource+'\n'+html.slice(html.indexOf('const questionHintByLesson='),html.indexOf('function bankScreen('))+';for(const shard of arguments[2])questionHelpCache.set(shard.domain,shard);return questionHelpMarkup')(String,[],helpShards);
 assert.equal(help({lessonIds:['L-D1-01'],explanationKo:'SECRET'},true),'');
 assert(!help({lessonIds:['L-D1-01'],explanationKo:'SECRET'},false).includes('SECRET'));
 assert(help({lessonIds:['L-D1-01'],explanationKo:'SECRET'},false,true).includes('SECRET'));
@@ -163,7 +196,7 @@ const live=new Map([...activePacks[0],...activePacks[1],...activePacks[3],...act
 const archived=JSON.parse(readFileSync('content/associate-v2/questions.previous-20261212.json','utf8')).questions;
 assert.equal(live.size,850);
 // Focused hint coverage: all current practice questions, both languages, no answer before submission.
-const focusedHints=JSON.parse(html.match(/const focusedHintsByQuestion=(\{[^\n]+\});/)[1]);
+const focusedHints=helpMap('focusedHintsByQuestion');
 const d1Practice=[...activePacks[0],...activePacks[1]].filter(q=>['D1','D2','D3','D4'].includes(q.domainId));
 assert.equal(d1Practice.length,300);
 assert.equal(Object.keys(focusedHints).length,d1Practice.length);
@@ -198,6 +231,38 @@ for(const q of d1Practice){
 assert(html.includes('focusedAnswerReview(q,m,i,lang)'));
 assert(html.includes('선택지별 상세 해설'));
 console.log('PASS: 300 bilingual focused hints and progressive help, revision guard and exam restriction');
+
+const itemConcepts=helpMap('questionConceptByItem');
+assert.equal(Object.keys(itemConcepts).length,300);
+for(const field of [1,2,3,4])assert.equal(new Set(Object.values(itemConcepts).map(v=>v[field])).size,300);
+for(const q of d1Practice){
+  const [stem,conceptKo,conceptEn,reasonKo,reasonEn]=itemConcepts[q.id];
+  assert.equal(stem,q.stem,q.id);
+  const right=q.options.find(o=>o.correct===true&&o.id===q.answer);
+  const wrong=q.options.find(o=>o.correct===false&&o.id!==q.answer&&o.text);
+  const clean=v=>String(v||'').replace(/^\s*\[(?:정답|오답)(?:\s*[^\]]*)?\]\s*/u,'');
+  for(const mode of ['ko','en','both']){
+    const pre=help(q,false,false,mode),post=help(q,false,true,mode);
+    if(mode!=='en'){assert(pre.includes(conceptKo)&&pre.includes(reasonKo),q.id+' KO concept');assert(post.includes(clean(right.explanationKo))&&post.includes(clean(wrong.explanationKo)),q.id+' KO rationale');}
+    if(mode!=='ko'){assert(pre.includes(conceptEn)&&pre.includes(reasonEn),q.id+' EN concept');assert(post.includes(right.explanationEn)&&post.includes(wrong.explanationEn),q.id+' EN rationale');}
+    assert(!pre.includes('Reasoning for this question')&&!pre.includes('이 문항의 판단 근거'),q.id+' premature rationale');
+    assert(!pre.includes('Common misconception · review')&&!pre.includes('대표 오개념 · 복습'),q.id+' premature misconception');
+    assert.equal(help(q,true,false,mode),'',q.id+' timed help');
+    assert.equal(help(q,true,true,mode),'',q.id+' timed help after answer');
+    const stale=help({...q,stem:q.stem+' revised'},false,false,mode);
+    assert(stale.includes(mode==='en'?'Lesson-level concept check':'레슨 공통 판단 기준'),q.id+' stale concept');
+    assert(!stale.includes(mode==='en'?conceptEn:conceptKo),q.id+' stale concept exposure');
+    if(mode!=='en')assert(!stale.includes(reasonKo),q.id+' stale KO clue');if(mode!=='ko')assert(!stale.includes(reasonEn),q.id+' stale EN clue');
+  }
+}
+for(const id of ['Q-D2-039','Q-D2-058','Q-D4-051','Q-D1-067']){
+  const q=live.get(id);
+  assert(q&&itemConcepts[id][0]===q.stem,id);
+}
+assert(!focusedHints['Q-D2-058'].slice(1).some(t=>/0\.5|1\.5/.test(t)));
+assert(!itemConcepts['Q-D2-058'].slice(1).some(t=>/0\.5|1\.5/.test(t)));
+console.log('PASS: 300 item-specific bilingual concepts and 900 language-mode checks, feedback gates and stale-item guards');
+
 
 for(const q of live.values())assert(!/^\s*(?:정답\s*[:：]\s*|정답은\s*)[A-D](?=\s|[.．):：]|$)/u.test(explain(q)),q.id+' stale answer letter');
 assert(help({lessonIds:['L-D1-01'],answer:'B',explanationKo:'정답: B. 예시'},false,true).includes('정답: 예시'));assert.equal(archived.length,125);assert.equal([...live.values()].filter(q=>q.code?.language==='python').length,0);
@@ -253,3 +318,58 @@ assert.equal(monthly.length,2);assert.equal(monthly[0].key,'2026-11');
 const repeatedQueue=ctx.examFocusQueue(practice,practice,['Q0','Q1','Q2','Q3','Q4','Q5','Q6'],empty.ranked,10,new Map([['Q6',5]]));
 assert.equal(repeatedQueue[0].id,'Q6');assert.equal(new Set(repeatedQueue.map(q=>q.id)).size,10);
 console.log('PASS: filtered date/mode analytics, weighted trend, outcome integrity, repeat prioritization and legacy records');
+
+/* Urgent stage 2: no storage migration; observed first vs repeated answered items. */
+vm.runInContext(html.slice(html.indexOf('function observedAttemptStats('),html.indexOf('function examFocusReadiness(')),phase4);
+const attemptHistory=[
+ {date:'2026-12-01',total:2,correct:1,outcomes:[[id,1]]},
+ {date:'2026-12-08',total:1,correct:1},
+ {date:'2026-12-12',total:3,correct:1,outcomes:[[id,1],[id2,0]]},
+ {date:'2026-12-13',total:3,correct:2,outcomes:[[id2,3],['Q-D3-001',1],['Q-D4-001',2]]},
+ {date:'2026-12-14',total:1,correct:1,outcomes:[['Q-D1-002',1]]}
+];
+const snapshot=JSON.stringify(attemptHistory);
+const attempts=phase4.observedAttemptStats(attemptHistory,'2026-12-13');
+assert.equal(JSON.stringify(attempts),JSON.stringify({first:{total:2,correct:1},repeat:{total:3,correct:2},legacy:1}));
+assert.equal(JSON.stringify(attemptHistory),snapshot);
+assert.match(phase4.observedAttemptMarkup(attemptHistory,'2026-12-13'),/기록상 첫 응답/);
+assert.match(phase4.observedAttemptMarkup(attemptHistory,'2026-12-13'),/상세 응답이 없는 과거 기록 1회/);
+assert.match(phase4.observedAttemptMarkup([],'2026-12-13'),/—/);
+const objectivePool=[{id:'wrong',domainId:'D2',objectiveId:'2.4'},{id:'other-domain',domainId:'D1',objectiveId:'1.1'},{id:'same-concept',domainId:'D2',objectiveId:'2.4'},{id:'different-concept',domainId:'D2',objectiveId:'2.1'}];
+const conceptQueue=ctx.examFocusQueue(objectivePool,objectivePool,['wrong'],empty.ranked,3,new Map([['wrong',4]]));
+assert.equal(conceptQueue[0].id,'wrong');assert.equal(conceptQueue[1].id,'same-concept');assert.equal(new Set(conceptQueue.map(q=>q.id)).size,3);
+assert.equal(ctx.examFocusQueue(objectivePool,objectivePool,[],empty.ranked,2)[0].id,'other-domain');
+console.log('PASS: observed first/repeated response separation, legacy exclusion, immutable history, concept-linked review priority');
+
+// v6.2: initial dashboard and lesson action geometry remain stable.
+{
+ const source=html.slice(html.indexOf('function animatePage('),html.indexOf('function readingSize('));
+ const calls=[],app={dataset:{},getAnimations:()=>[],animate:(frames,options)=>calls.push({frames,options})};
+ const run=new Function('app','window','document',source+';return animatePage')(app,{matchMedia:()=>({matches:false})},{querySelector:()=>null});
+ run('home');assert.equal(calls.length,0);run('library');run('lesson');run('cards');assert.equal(calls.length,0);
+ run('report');assert(calls[0].frames.some(f=>Object.hasOwn(f,'transform')));
+ const reduced=new Function('app','window','document',source+';return animatePage')(app,{matchMedia:()=>({matches:true})},{querySelector:()=>null});reduced('library');assert.equal(calls.length,1);
+ console.log('PASS: initial home motion suppressed, lesson navigation geometry stable, reduced-motion respected');
+}
+
+// v6.5: actual domain shard inventory and cache isolation.
+assert(!html.includes('const focusedHintsByQuestion='));assert(!html.includes('const questionConceptByItem='));
+const helpLoader=html.slice(html.indexOf('const questionHelpCache='),html.indexOf('function hydrateQuestionHelp('));
+const helpRequests=[];const helpLoad=new Function('fetch',helpLoader+';return {loadQuestionHelp,questionHelpCache}')(async path=>{helpRequests.push(path);return {ok:true,json:async()=>helpShards.find(s=>path.endsWith(s.domain+'.json'))}});
+assert.equal(helpLoad.questionHelpCache.size,0);const [a65,b65]=await Promise.all([helpLoad.loadQuestionHelp('D2'),helpLoad.loadQuestionHelp('D2')]);assert.equal(a65,b65);assert.equal(helpRequests.length,1);assert.equal(helpLoad.questionHelpCache.size,1);assert.deepEqual(a65,helpShards[1]);await assert.rejects(()=>helpLoad.loadQuestionHelp('D5'));
+assert(!helpMap('focusedHintsByQuestion')['Q-D2-052'].slice(1).some(v=>/inactive|unloaded|비활성|언로드/i.test(v)));assert(!helpMap('questionConceptByItem')['Q-D2-049'].slice(3).some(v=>/GetEditTarget/.test(v)));
+console.log('PASS: domain shard counts, lazy deduplicated help fetch, timed help hidden and all existing help rendering checks');
+
+// v6.6: transient errors and malformed shards must never poison the cache.
+{
+ const variants=[{ok:false},{ok:true,json:async()=>({...helpShards[1],domain:'D1'})},{ok:true,json:async()=>helpShards[1]}];let calls=0;
+ const api=new Function('fetch',helpLoader+';return {loadQuestionHelp,questionHelpCache,questionHelpPending}')(async()=>variants[calls++]);
+ for(let i=0;i<2;i++){await assert.rejects(()=>api.loadQuestionHelp('D2'));assert.equal(api.questionHelpCache.size,0);assert.equal(api.questionHelpPending.size,0)}
+ assert.deepEqual(await api.loadQuestionHelp('D2'),helpShards[1]);assert.equal(calls,3);
+ const q=live.get('Q-D2-025');const sentinel={...q,options:[],explanationEn:'ENGLISH_SENTINEL',explanationKo:'KOREAN_SENTINEL'};
+ const en=help(sentinel,false,true,'en'),visible=markup=>markup.replace(/<[^>]*>/g,'');
+ assert(visible(en).includes('ENGLISH_SENTINEL'));assert(!visible(en).includes('KOREAN_SENTINEL'));assert(en.includes('data-ko="KOREAN_SENTINEL"'));
+ assert(visible(help(sentinel,false,true,'ko')).includes('KOREAN_SENTINEL'));assert(!visible(help(sentinel,false,true,'ko')).includes('ENGLISH_SENTINEL'));
+ const both=visible(help(sentinel,false,true,'both'));assert(both.includes('ENGLISH_SENTINEL')&&both.includes('KOREAN_SENTINEL'));for(const mode of ['en','ko','both'])assert.equal(help(sentinel,true,true,mode),'');
+ console.log('PASS: failed/malformed domain fetch retry, exact cache recovery and PR140 English-only fallback sentinel');
+}

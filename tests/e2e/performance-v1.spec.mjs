@@ -24,13 +24,13 @@ for (const size of [{width:390,height:844},{width:1280,height:900},{width:1080,h
     expect(requests).toHaveLength(1);
     expect(requests[0]).toContain('/mock-rounds/20261214-v1/M10.json');
     await page.locator('.answer-pick').first().click();
-    await expect.poll(()=>page.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft.answers).length)).toBe(1);
+    await expect.poll(()=>page.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('sssAcademyGuest:v2')).bankDraft.answers).length)).toBe(1);
     requests.length=0;
     await page.reload();
     await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 55');
     expect(requests).toHaveLength(1);
     expect(requests[0]).toContain('/mock-rounds/20261214-v1/M10.json');
-    await expect.poll(()=>page.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft.answers).length)).toBe(1);
+    await expect.poll(()=>page.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('sssAcademyGuest:v2')).bankDraft.answers).length)).toBe(1);
   });
 }
 test('failed cold load can be retried without starting a timer or overwriting a draft',async({page})=>{
@@ -43,7 +43,7 @@ test('failed cold load can be retried without starting a timer or overwriting a 
   await start.click();
   await expect(page.locator('#academyToast')).toContainText('문제은행');
   await expect(page.locator('#bankClock')).toHaveCount(0);
-  await expect.poll(()=>page.evaluate(()=>Boolean(JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft))).toBe(false);
+  await expect.poll(()=>page.evaluate(()=>Boolean(JSON.parse(localStorage.getItem('sssAcademyGuest:v2')).bankDraft))).toBe(false);
   await expect.poll(()=>page.evaluate(()=>loadBankForStart.pending==null)).toBe(true);
   fail=false;
   await start.click();
@@ -62,7 +62,7 @@ test('navigation while loading and duplicate clicks cannot create stale quiz',as
   await expect(page.locator('.focus-hero')).toBeVisible();
   await expect.poll(()=>page.evaluate(()=>loadBankForStart.pending==null)).toBe(true);
   await expect(page.locator('#bankClock')).toHaveCount(0);
-  expect(await page.evaluate(()=>Boolean(JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft))).toBe(false);
+  expect(await page.evaluate(()=>Boolean(JSON.parse(localStorage.getItem('sssAcademyGuest:v2')).bankDraft))).toBe(false);
 });
 
 test('correct answer details are deferred only until show-all and are not duplicated',async({page})=>{
@@ -89,39 +89,18 @@ test('correct answer details are deferred only until show-all and are not duplic
   await expect(correct.locator('> :not(summary)')).toHaveCount(count);
 });
 
-test('cold home displays canonical progress and opens a lesson on demand',async({page})=>{
-  const lessonRequests=[];
-  page.on('request',r=>{if(new URL(r.url()).pathname.endsWith('/associate-v2/lessons.json'))lessonRequests.push(r.url())});
-  await page.goto('/');
-  await expect(page.locator('.focus-hero')).toBeVisible();
-  await expect(page.locator('.focus-metrics')).toContainText('0/30');
-  await expect(page.locator('.focus-bars')).toContainText('레슨 0/');
-  expect(lessonRequests).toHaveLength(0);
-  await page.locator('.focus-hero button.primary').click();
-  await expect(page.locator('#app h1')).toContainText('Stages, Layers, Prims and Properties');
-  expect(lessonRequests).toHaveLength(1);
-  await page.locator('nav button[data-tab="home"]').click();
-  await expect(page.locator('.focus-hero')).toBeVisible();
-  expect(lessonRequests).toHaveLength(1);
+test('cold home displays canonical progress, first bootstrap and second split on demand',async({page})=>{
+ await page.addInitScript(()=>{const original=window.fetch.bind(window);window.__lessonCalls=[];window.fetch=(input,init)=>{if(typeof input==='string'&&(/\/lessons\.json$/.test(input)||input.includes('/lesson-splits/v1/')))window.__lessonCalls.push(input);return original(input,init)}});
+ await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();await expect(page.locator('.focus-metrics')).toContainText('0/30');await expect(page.locator('.focus-bars')).toContainText('레슨 0/');expect(await page.evaluate(()=>window.__lessonCalls)).toEqual([]);
+ await page.locator('.focus-hero button.primary').click();await expect(page.locator('#app h1')).toContainText('Stages, Layers, Prims and Properties');expect(await page.evaluate(()=>window.__lessonCalls)).toEqual([]);
+ await page.locator('nav button[data-tab="road"]').click();await page.locator('#lessonList button.lesson-action').nth(1).click();await expect(page.locator('#app')).toHaveAttribute('data-reader-lesson','L-D1-02');expect(await page.evaluate(()=>window.__lessonCalls)).toEqual(['content/associate-v2/lesson-splits/v1/L-D1-02.json']);
+ await page.locator('nav button[data-tab="home"]').click();await expect(page.locator('.focus-hero')).toBeVisible();expect(await page.evaluate(()=>window.__lessonCalls)).toHaveLength(1);
 });
-test('cold home preserves a saved reading checkpoint and avoids stale navigation',async({page})=>{
-  await page.addInitScript(()=>{
-    if(!localStorage.getItem('sss-academy-v1'))localStorage.setItem('sss-academy-v1',JSON.stringify({done:[],wrong:[],total:0,right:0,readerPosition:{'L-D1-01':{section:'english',updated:Date.now()}}}));
-  });
-  let release;
-  const gate=new Promise(r=>release=r);
-  await page.route('**/content/associate-v2/lessons.json',async r=>{await gate;await r.continue()});
-  await page.goto('/');
-  await expect(page.locator('.focus-hero button.primary')).toContainText('읽던 레슨 이어보기');
-  await page.locator('.focus-hero button.primary').click();
-  await page.locator('.settings-trigger').click();
-  release();
-  await expect(page.locator('#app h1')).toHaveText('설정');
-  await page.locator('.backline button').first().click();
-  await expect(page.locator('.focus-hero')).toBeVisible();
-  await page.locator('.focus-hero button.primary').click();
-  await expect(page.locator('#app h1')).toContainText('Stages, Layers, Prims and Properties');
-  await expect.poll(()=>page.evaluate(()=>document.querySelector('[data-reader-section="english"]').getBoundingClientRect().top)).toBeLessThan(200);
+test('cold home preserves a saved reading checkpoint and avoids stale split navigation',async({page})=>{
+ await page.addInitScript(()=>{if(!localStorage.getItem('sssAcademyGuest:v2'))localStorage.setItem('sssAcademyGuest:v2',JSON.stringify({done:[],wrong:[],total:0,right:0,libraryDone:['L-D1-01'],readerPosition:{'L-D1-02':{section:'english',updated:Date.now()}}}));const original=window.fetch.bind(window);let release;const gate=new Promise(r=>release=r);window.__releaseSplit=release;window.__splitStarted=false;window.fetch=async(input,init)=>{if(typeof input==='string'&&input.includes('/lesson-splits/v1/')){window.__splitStarted=true;await gate}return original(input,init)}});
+ await page.goto('/');await expect(page.locator('.focus-hero button.primary')).toContainText('읽던 레슨 이어보기');await page.locator('.focus-hero button.primary').click();await expect.poll(()=>page.evaluate(()=>window.__splitStarted)).toBe(true);
+ await page.locator('.settings-trigger').click();await expect(page.locator('#app h1')).toHaveText('설정');await page.evaluate(()=>window.__releaseSplit());await expect.poll(()=>page.evaluate(()=>!!readerLessonAt(1))).toBe(true);await expect(page.locator('#app h1')).toHaveText('설정');
+ await page.locator('.backline button').first().click();await expect(page.locator('.focus-hero')).toBeVisible();await page.locator('.focus-hero button.primary').click();await expect(page.locator('#app')).toHaveAttribute('data-reader-lesson','L-D1-02');await expect.poll(()=>page.evaluate(()=>document.querySelector('[data-reader-section="english"]').getBoundingClientRect().top)).toBeLessThan(200);
 });
 
 test('repeated bilingual lesson and integrated search matches canonical content',async({page})=>{
@@ -131,6 +110,7 @@ test('repeated bilingual lesson and integrated search matches canonical content'
   await expect(page.locator('#lessonSearch')).toBeVisible();
   for(const term of ['Stage','레이어','Composition','타임 샘플','missing phrase','']){
     await page.locator('#lessonSearch').fill(term);
+    await expect.poll(()=>page.evaluate(()=>Array.isArray(library)&&library.length===30)).toBe(true);
     const expected=await page.evaluate(query=>library.filter(l=>lessonMatches(l,query)).length,term);
     await expect(page.locator('#lessonList .learning-row')).toHaveCount(expected);
   }
@@ -206,13 +186,13 @@ test('cold practice does not fetch dedicated exam files and restores saved answe
   await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 10');
   expect(requests.sort()).toEqual(['/content/associate-v2/questions.extra.json','/content/associate-v2/questions.json']);
   await page.locator('.answer-pick').first().click();
-  const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
+  const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('sssAcademyGuest:v2')).bankDraft);
   expect(Object.keys(before.answers)).toHaveLength(1);
   requests.length=0;
   await page.reload();
   await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 10');
   expect(requests.sort()).toEqual(['/content/associate-v2/questions.extra.json','/content/associate-v2/questions.json']);
-  const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
+  const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('sssAcademyGuest:v2')).bankDraft);
   expect(after.id).toBe(before.id);expect(after.ids).toEqual(before.ids);expect(after.answers).toEqual(before.answers);
 });
 test('practice remains available if an unrelated dedicated exam download fails',async({page})=>{
@@ -232,7 +212,7 @@ test('dedicated round missing or invalid falls back to canonical complete bank',
   await page.locator('#fullMockMenu .mock-form').last().click();
   await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 55');
   expect(requests).toHaveLength(6);
-  const d=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
+  const d=await page.evaluate(()=>JSON.parse(localStorage.getItem('sssAcademyGuest:v2')).bankDraft);
   expect(d.ids.every(id=>id.startsWith('QM-10-'))).toBe(true);
 });
 
@@ -287,12 +267,12 @@ test('stage 8 dedicated resume preserves full draft and works without unrelated 
   await page.locator('.answer-pick').first().click();
   await page.locator('button[onclick="toggleBankFlag()"]').click();
   await page.evaluate(()=>jumpBank(3));
-  const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
+  const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('sssAcademyGuest:v2')).bankDraft);
   expect(before.flags).toEqual([0]);expect(before.pos).toBe(3);
   await page.route('**/content/associate-v2/questions*.json',r=>r.abort());
   await page.reload();
   await expect(page.locator('.quiz-position')).toHaveText('문항 4 / 55');
-  const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
+  const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('sssAcademyGuest:v2')).bankDraft);
   expect(after).toEqual(before);
 });
 test('stage 8 invalid partial revision falls back to complete canonical bank',async({page})=>{
@@ -301,7 +281,7 @@ test('stage 8 invalid partial revision falls back to complete canonical bank',as
   await page.locator('#fullMockMenu .mock-form').last().click();
   await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 55');
   await page.locator('.answer-pick').first().click();
-  const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
+  const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('sssAcademyGuest:v2')).bankDraft);
   await page.route('**/mock-rounds/20261214-v1/M10.json',async r=>{
     const response=await r.fetch(),data=await response.json();
     data.questions[0].stem+=' changed revision';
@@ -310,7 +290,7 @@ test('stage 8 invalid partial revision falls back to complete canonical bank',as
   const requests=[];page.on('request',r=>{if(isPack(r.url()))requests.push(new URL(r.url()).pathname)});
   await page.reload();await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 55');
   expect(requests).toHaveLength(6);
-  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft)).toEqual(before);
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('sssAcademyGuest:v2')).bankDraft)).toEqual(before);
 });
 test('stage 8 flag persists once on success and retries on storage failure',async({page})=>{
   await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
@@ -323,7 +303,7 @@ test('stage 8 flag persists once on success and retries on storage failure',asyn
       persistBankDraft=()=>{calls++;return original()};
       toggleBankFlag();const success=calls;calls=0;
       persistBankDraft=()=>{calls++;return calls===1?false:original()};
-      toggleBankFlag();return {success,retry:calls,flags:JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft.flags};
+      toggleBankFlag();return {success,retry:calls,flags:JSON.parse(localStorage.getItem('sssAcademyGuest:v2')).bankDraft.flags};
     }finally{persistBankDraft=original}
   });
   expect(counts).toEqual({success:1,retry:2,flags:[]});
@@ -511,33 +491,15 @@ test('v1.1 stage 17 PWA script retains a single request without speculative prel
   expect(await page.evaluate(()=>typeof AcademyPWA.check)).toBe('function');
 });
 
-test('stage 18 cold lesson list renders canonical metadata while full body request is pending',async({page})=>{
- let release;const gate=new Promise(r=>release=r);let requests=0;
- await page.route('**/content/associate-v2/lessons.json',async route=>{requests++;await gate;await route.continue()});
- try{
-  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();expect(requests).toBe(0);
-  await page.locator('nav button[data-tab="road"]').click();
-  await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
-  await expect(page.locator('#lessonSearch')).toBeDisabled();
-  expect(await page.evaluate(()=>library===null)).toBe(true);
-  await page.locator('#lessonList .lesson-action').first().click();
-  release();
-  await expect(page.locator('.reader-section').first()).toBeVisible();
-  expect(requests).toBe(1);
-  expect(await page.evaluate(()=>library.length)).toBe(30);
- }finally{release()}
+test('stage 18 cold metadata stays usable while requested full search is pending',async({page})=>{
+ await page.addInitScript(()=>{const original=window.fetch.bind(window);let release;const gate=new Promise(r=>release=r);window.__releaseFull=release;window.__fullCalls=0;window.fetch=async(input,init)=>{if(typeof input==='string'&&input.endsWith('/lessons.json')){window.__fullCalls++;await gate}return original(input,init)}});
+ await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();await page.locator('nav button[data-tab="road"]').click();await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);await expect(page.locator('#lessonSearch')).toBeEnabled();expect(await page.evaluate(()=>window.__fullCalls)).toBe(0);
+ await page.locator('#lessonSearch').fill('Stage');await expect(page.locator('#lessonSearchCount')).toContainText('불러오는 중');await expect.poll(()=>page.evaluate(()=>window.__fullCalls)).toBe(1);await page.locator('#lessonList .lesson-action').first().click();await expect(page.locator('.reader-section').first()).toBeVisible();expect(await page.evaluate(()=>library===null)).toBe(true);await page.evaluate(()=>window.__releaseFull());await expect.poll(()=>page.evaluate(()=>!!library)).toBe(true);await expect(page.locator('.reader-section').first()).toBeVisible();
 });
-test('stage 18 cold metadata does not replace a newer route and full search is enabled on retry',async({page})=>{
- let fail=true;
- await page.route('**/content/associate-v2/lessons.json',route=>fail?route.abort():route.continue());
- await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
- await page.locator('nav button[data-tab="road"]').click();
- await expect(page.locator('button[onclick="road()"]',{hasText:'다시 시도'})).toBeVisible();
- fail=false;await page.locator('button[onclick="road()"]',{hasText:'다시 시도'}).click();
- await expect(page.locator('#lessonSearch')).toBeEnabled();
- await page.locator('#lessonSearch').fill('Stage');
- const expected=await page.evaluate(()=>library.filter(l=>lessonMatches(l,'Stage')).length);
- await expect(page.locator('#lessonList .learning-row')).toHaveCount(expected);
+test('stage 18 full search failure keeps metadata and retries safely',async({page})=>{
+ await page.addInitScript(()=>{const original=window.fetch.bind(window);window.__failFull=true;window.fetch=(input,init)=>typeof input==='string'&&input.endsWith('/lessons.json')&&window.__failFull?Promise.reject(Error('synthetic offline')):original(input,init)});
+ await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();await page.locator('nav button[data-tab="road"]').click();await page.locator('#lessonSearch').fill('Stage');await expect(page.getByRole('button',{name:'본문 검색 다시 시도'})).toBeVisible();await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
+ await page.evaluate(()=>{window.__failFull=false});await page.getByRole('button',{name:'본문 검색 다시 시도'}).click();await expect.poll(()=>page.evaluate(()=>!!library)).toBe(true);const expected=await page.evaluate(()=>library.filter(l=>lessonMatches(l,'Stage')).length);await expect(page.locator('#lessonList .learning-row')).toHaveCount(expected);
 });
 
 test('focused lesson reader preserves all 30 lessons, disclosures and selection tools',async({page})=>{

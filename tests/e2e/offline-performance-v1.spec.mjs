@@ -24,11 +24,11 @@ test('installed offline cache retains lessons and saved timed exam',async({page,
   await page.locator('#fullMockMenu .mock-form').last().click();
   await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 55');
   await page.locator('.answer-pick').first().click();
-  const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
+  const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('sssAcademyGuest:v2')).bankDraft);
   expect(Object.keys(before.answers)).toHaveLength(1);
   await page.reload({waitUntil:'domcontentloaded'});
   await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 55');
-  const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
+  const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('sssAcademyGuest:v2')).bankDraft);
   expect(after.id).toBe(before.id);expect(after.end).toBe(before.end);expect(after.answers).toEqual(before.answers);
   await context.setOffline(false);
 });

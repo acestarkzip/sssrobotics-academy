@@ -47,7 +47,7 @@
 
 ### 1-3. 콘텐츠 팩 레슨의 시험 표현 모음
 
-콘텐츠 팩의 레슨마다 `examPhrasesKo`(영어 표현과 한국어 뜻)가 있습니다. 영역별 대표 표현만 뽑았습니다. 전체 120개는 앱 레슨 화면이나 `content/lessons.json`에서 볼 수 있습니다.
+콘텐츠 팩의 레슨마다 `examPhrasesKo`(영어 표현과 한국어 뜻)가 있습니다. 영역별 대표 표현만 뽑았습니다. 전체 120개는 앱 레슨 화면이나 `content/associate-v2/lessons.json`에서 볼 수 있습니다.
 
 | 영역 | 영어 표현 | 뜻 |
 |---|---|---|
@@ -231,7 +231,22 @@
 1. **한·영 대조 1회차**: 레슨 문제를 처음 풀 때는 영어 원문을 읽고, 막히면 `stemKo`로 확인합니다. 모르는 표현은 이 문서 표에 체크합니다.
 2. **영어 전용 2회차**: 오답 재풀이부터는 한국어를 가리고 영어로만 풉니다.
 3. **소리 내어 설명하기**: 정답 선택지를 영어 그대로 읽고, 왜 맞는지 한국어로 한 문장 설명합니다.
-4. **모의고사는 영어로만**: TASK 02 부록 B의 모의고사는 실제 시험처럼 영어로만, 60분 안에 풉니다.
+4. **모의고사 언어 선택**: 한국어·한영 모드로 개념을 이해한 뒤, 실제 시험 적응을 위해 영어 모드에서 55문항·60분 실전 평가를 권장합니다. 앱의 언어 옵션은 NVIDIA 시험의 제공 언어와 별개입니다.
 5. 영어 해석 때문에 틀린 문제는 TASK 02의 오답 노트에서 원인을 **'영어 해석'**으로 분류해 따로 모읍니다.
 
 출처: NVIDIA 공식 시험 페이지(`SRC-EXAM`), NCA OpenUSD 스터디 가이드(`SRC-GUIDE`), [Learn OpenUSD Glossary](https://docs.nvidia.com/learn-openusd/latest/glossary.html) (`SRC-GLOSSARY`), [What Is LIVERPS?](https://docs.nvidia.com/learn-openusd/latest/creating-composition-arcs/strength-ordering/what-is-liverps.html) (`R12`).
+
+
+## 6. 조건을 놓치지 않는 시험 영어
+
+| 표현 | 확인할 조건 |
+|---|---|
+| at most one | 최대 하나 (0개도 가능) |
+| no authored default or schema fallback | 작성 기본값과 스키마 폴백이 모두 없음 |
+| under linear interpolation | 선형 보간 조건 |
+| in classic Hydra | 클래식 Hydra 구조에서의 역할 |
+| subject to version and build options | 버전 및 빌드에 따른 제공 여부 |
+| contributing property specs | 기여 프로퍼티 스펙; 최종 값 출처와 같다고 단정하지 않음 |
+| unresolved target | 대상 경로가 해소되지 않음 |
+
+조건절과 부정 표현을 먼저 표시한 다음 개념으로 판단하세요. 위 표현은 교육용 예시이며 실제 시험 문구를 예측하는 것이 아닙니다.

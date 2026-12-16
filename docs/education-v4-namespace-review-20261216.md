@@ -1,0 +1,1 @@
+Reviewed D3-015,017,018 against L-D3-03 and https://openusd.org/release/user_guides/namespace_editing.html and https://docs.nvidia.com/learn-openusd/latest/beyond-basics/asset-info.html. D3-016 deferred for asset resolver qualification. Help not marked: actual post-answer display not verified. Explanation-only changes; no revision inputs or mock shards changed. HOLD.

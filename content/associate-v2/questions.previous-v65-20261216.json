@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.1.0",
+  "questions": [
+    {
+      "id": "Q-D2-061",
+      "domainId": "D2",
+      "objectiveId": "2.3",
+      "lessonIds": [
+        "L-D2-03"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Every safety sign inherits a shared class color, with no stronger competing color opinions. Which arc lets one edit to the shared class propagate a new standard color to the signs?",
+      "stemKo": "모든 안전 표지가 공유 클래스의 색을 상속하며 더 강한 경쟁 색 오피니언은 없습니다. 공유 클래스 한 번의 편집으로 새 표준 색을 표지에 전파하는 아크는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Inherits from a class prim",
+          "textKo": "클래스 프림을 인헤릿",
+          "correct": true,
+          "explanationKo": "[정답] Inherits입니다. 공유 클래스의 색 수정은 해당 클래스를 상속하는 표지에 전달됩니다. 더 강한 적용 가능한 색 오피니언이 있으면 그 표지의 해소 값은 달라질 수 있습니다.",
+          "explanationEn": "Inherits. Editing the shared class propagates the color where no stronger applicable opinion masks it."
+        },
+        {
+          "id": "B",
+          "text": "A payload on every sign",
+          "textKo": "표지마다 페이로드",
+          "correct": false,
+          "explanationKo": "[오답] 페이로드는 로드 제어이며 이 공유 클래스 전파 요구와 다릅니다.",
+          "explanationEn": "Payloads control loading, not the requested shared class propagation."
+        },
+        {
+          "id": "C",
+          "text": "A variant set on every sign",
+          "textKo": "표지마다 배리언트 세트",
+          "correct": false,
+          "explanationKo": "[오답] 배리언트는 대안 선택이며 그 자체로 공유 클래스 편집을 전파하지 않습니다.",
+          "explanationEn": "Variants select alternatives and do not by themselves implement the shared class edit."
+        },
+        {
+          "id": "D",
+          "text": "A new sublayer for every sign",
+          "textKo": "표지마다 새 서브레이어",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어 = 전파] 표지마다 레이어를 만들면 오히려 편집할 곳이 늘어납니다. 일괄 전파는 클래스 프림의 몫입니다.",
+          "explanationEn": "Creating separate layers for each sign increases authoring locations rather than providing one shared class opinion."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "A. Inherits입니다. 공유 클래스의 색 수정은 해당 클래스를 상속하는 표지에 전달됩니다. 더 강한 적용 가능한 색 오피니언이 있으면 그 표지의 해소 값은 달라질 수 있습니다.",
+      "sourceIds": [
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "tags": [
+        "practice-extra",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "A: Inherits. Editing the shared class propagates the color where no stronger applicable opinion masks it."
+    }
+  ]
+}
