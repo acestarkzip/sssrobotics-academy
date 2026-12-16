@@ -452,3 +452,21 @@ console.log('PASS: focused lesson disclosure, section navigation and visible che
  assert.equal(swPolicy.publicCacheResponse(response('public',{ok:false})),false);
  console.log('PASS: public-only service worker cache and private response policy');
  }
+
+// Release metadata drift and notification state regression guard.
+{const {execFileSync}=await import('node:child_process');execFileSync(process.execPath,['tools/sync-release-metadata.mjs','--check'],{stdio:'inherit'});
+const pwaSource=fs.readFileSync('pwa.js','utf8');
+const nodes=Object.fromEntries(['pwaUpdate','pwaUpdateText','pwaReload','pwaUpdateTitle'].map(id=>[id,{hidden:true,textContent:''}]));
+const saved=new Map(),fakeWindow={addEventListener(){},matchMedia(){return {matches:false}}},fakeDoc={getElementById:id=>nodes[id]},fakeStorage={getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)};
+const instrumented=pwaSource.replace('window.AcademyPWA={','window.__test={set:(build,version,remote,remoteVersion,known,pending)=>{config.build=build;config.version=version;latest=remote;latestVersion=remoteVersion;versionKnown=known;waiting=pending;updateNotice()},dismissUpdate};window.AcademyPWA={');
+new Function('window','document','navigator','localStorage',instrumented)(fakeWindow,fakeDoc,{},fakeStorage);
+const test=fakeWindow.__test,v='rc-v1.0.0-2026.12.16',a='beta-2026.12.16.06',b='beta-2026.12.16.07',c='beta-2026.12.16.08';
+test.set(a,v,a,v,true,false);assert.equal(nodes.pwaUpdate.hidden,true);
+test.set(a,v,b,v,true,false);assert.equal(nodes.pwaUpdate.hidden,false);assert.ok(nodes.pwaUpdateText.textContent.includes(a)&&nodes.pwaUpdateText.textContent.includes(b));
+test.dismissUpdate();test.set(a,v,b,v,true,false);assert.equal(nodes.pwaUpdate.hidden,true);
+test.set(a,v,c,v,true,false);assert.equal(nodes.pwaUpdate.hidden,false);
+test.set(c,v,c,v,false,false);assert.equal(nodes.pwaUpdate.hidden,true);
+test.set(c,v,b,v,true,false);assert.equal(nodes.pwaUpdate.hidden,true);
+test.set(c,v,c,v,true,true);assert.equal(nodes.pwaUpdate.hidden,false);assert.equal(nodes.pwaReload.hidden,true);
+test.set(c,v,c,v,true,false);assert.equal(nodes.pwaUpdate.hidden,true);
+console.log('PASS: same version, newer build, dismissed repeat, offline/rollback and waiting-worker notices');}
