@@ -89,7 +89,7 @@ for(const id of ['Q-D1-067','Q-D4-051','QM-09-046']){
 assert(!liveById.get('Q-D1-002').explanationKo.includes('오답 A는'));
 assert(!liveById.get('Q-D4-010').explanationKo.includes('선택지 A의 함정'));
 const bilingualArchive=read('content/associate-v2/questions.previous-bilingual-v4-20261215.json').questions;
-assert.equal(bilingualArchive.length,148);
+assert.equal(bilingualArchive.length,149);
 const revisionStart=html.indexOf('function questionRevision('),revisionEnd=html.indexOf('function cleanBankDraft(',revisionStart);
 vm.runInContext(html.slice(revisionStart,revisionEnd),ctx);
 for(const old of bilingualArchive){
@@ -98,7 +98,7 @@ for(const old of bilingualArchive){
  assert.deepEqual(current.options.map(o=>[o.id,o.correct]),old.options.map(o=>[o.id,o.correct]));
  assert.notEqual(ctx.questionRevision(current),ctx.questionRevision(old));
 }
-assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',148)"));
+assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',149)"));
 console.log('PASS: 850 canonical bilingual question and explanation fields, 3400 options, objective links, answer IDs, targeted language parity and archived prior revisions');
 
 /* v4.0 stage 2: guard targeted Korean technical qualifications. */
@@ -459,9 +459,9 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
   assert.equal(r[11],q.id.startsWith('QM-')?'not_applicable_timed':'targeted_review_recorded');
  }
  assert.equal(rows.filter(r=>r[11]==='targeted_review_recorded').length,300);
- assert.equal(new Set(bilingualArchive.map(q=>q.id+':'+ctx.questionRevision(q))).size,148);
+ assert.equal(new Set(bilingualArchive.map(q=>q.id+':'+ctx.questionRevision(q))).size,149);
  const q=liveById.get('QM-08-012');assert(q.stem.includes('Neither timeCodesPerSecond nor framesPerSecond'));assert(q.stemKo.includes('framesPerSecond'));assert(q.explanationKo.includes('기본 24'));
- console.log('PASS: 850 semantic evidence records, 300 help records, question/lesson fingerprints and 148 unique archived revisions');
+ console.log('PASS: 850 semantic evidence records, 300 help records, question/lesson fingerprints and 149 unique archived revisions');
 }
 
 /* Stage 28: full help ledger fingerprint and per-revision restoration. */
@@ -505,4 +505,26 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  const f=new Function('highlightSource','esc','beginnerGuideLabel','beginnerGuidePair','beginnerPrimerData',source+';return {beginnerLongBlockMarkup,beginnerReviewBridge}')(l=>l.explanationKo,String,(ko,en,mode)=>mode==='en'?en:mode==='ko'?ko:en+' '+ko,(ko,en,mode)=>mode==='en'?en:mode==='ko'?ko:en+' '+ko,{});
  for(const l of all){assert.equal(f.beginnerLongBlockMarkup({...l,explanationKo:'changed source'},'both'),'');for(const mode of ['ko','en','both']){const v=f.beginnerLongBlockMarkup(l,mode);assert.equal((v.match(/class="beginner-long-block-item"/g)||[]).length,(cues[l.id]||[]).length,l.id);}}
  console.log('PASS: stage30 exact-source bilingual dense passage coverage and stale guard');
+}
+
+/* Stage 31: exact archives and safe highlight fallback. */
+{
+ for(const id of ['QM-01-021','QM-02-013','Q-D4-052'])assert(bilingualArchive.some(q=>q.id===id),id);
+ assert(liveById.get('QM-01-021').stem.includes('locally defined')&&liveById.get('QM-01-021').stem.includes('sole source'));
+ assert(liveById.get('QM-02-013').stem.includes('floating-point')&&liveById.get('QM-02-013').stem.includes('linear interpolation'));
+ assert(liveById.get('Q-D4-052').stem.includes('installed, available and compatible'));
+ assert(lessonById.get('L-D1-01').keyPointsEn.some(x=>x.includes('GetRootLayer()')));
+ assert(lessonById.get('L-D3-03').keyPointsEn[2].includes('unless dependencies are migrated'));
+ assert(lessonById.get('L-D3-07').keyPointsEn[0].includes('stage-level'));
+ assert(lessonById.get('L-D4-02').keyPointsEn[1].includes('Hydra 2'));
+ const src=html.slice(html.indexOf('function resolveHighlightRange('),html.indexOf('function highlightedText('));
+ const resolve=new Function(src+';return resolveHighlightRange')();
+ const old='Downstream overrides are keyed by prim path; changing a public path breaks them silently.';
+ const x={lesson:'L-D3-03',field:'point-0',start:0,end:old.length,quote:old};
+ assert.equal(resolve(lessonById.get(x.lesson).keyPointsEn[0],x),null);
+ assert.equal(x.quote,old);
+ const q='Downstream overrides',oldPartial={...x,end:q.length,quote:q};
+ assert.equal(resolve(lessonById.get(x.lesson).keyPointsEn[0],oldPartial).start,0);
+ assert(html.includes('저장한 문장은 보존됩니다.'));
+ console.log('PASS: stage31 corrected conditions, preserved prior revisions and safe highlight fallback');
 }

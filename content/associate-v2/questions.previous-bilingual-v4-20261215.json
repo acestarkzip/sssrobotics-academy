@@ -9602,6 +9602,69 @@
         "reviewedOn": "2026-12-11"
       },
       "explanationEn": "At numeric time 5, the stronger samples interpolate from 1.0 to 3.0, producing 2.0. A Default time query ignores numeric samples and finds the weaker authored default of 9.0. The two queries can resolve from different contributing layers. Remember: default time is distinct from numeric time."
+    },
+    {
+      "id": "Q-D4-052",
+      "domainId": "D4",
+      "objectiveId": "4.2",
+      "lessonIds": [
+        "L-D4-02"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A renderer company ships a Hydra render delegate for its product. In an application that supports Hydra, what does this make possible?",
+      "stemKo": "한 렌더러 회사가 자사 제품용 Hydra 렌더 델리게이트를 배포합니다. Hydra를 지원하는 애플리케이션에서 이것으로 무엇이 가능해집니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Viewing the same scene with that renderer",
+          "textKo": "같은 장면을 그 렌더러로 보기",
+          "correct": true,
+          "explanationKo": "[정답] 호환되는 렌더 델리게이트가 설치되어 지원되는 경우 같은 장면을 다른 렌더러로 볼 수 있습니다. 결과가 동일하다는 보장은 없습니다.",
+          "explanationEn": "The delegate connects the renderer to Hydra so a compatible application can render the scene with it."
+        },
+        {
+          "id": "B",
+          "text": "Converting layers into its own format",
+          "textKo": "레이어를 그 회사 포맷으로 변환",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 델리게이트 = 변환기] 렌더 델리게이트는 장면 데이터를 읽어 이미지를 만들 뿐입니다. 파일 포맷을 바꾸지 않습니다.",
+          "explanationEn": "A render delegate is not a general scene-file conversion tool."
+        },
+        {
+          "id": "C",
+          "text": "Writing render opinions into the layers",
+          "textKo": "렌더 오피니언을 레이어에 기록",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 렌더러가 쓰기] 렌더 델리게이트는 레이어에 오피니언을 쓰지 않습니다. 렌더러 교체는 USD 데이터 변경이 아닙니다.",
+          "explanationEn": "Ordinary rendering consumes scene data rather than authoring new opinions into the USD layers."
+        },
+        {
+          "id": "D",
+          "text": "Images identical to every other renderer",
+          "textKo": "다른 모든 렌더러와 똑같은 이미지",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 호환 = 동일 이미지] Hydra 호환은 데이터를 주고받을 수 있다는 뜻입니다. 렌더러마다 결과 이미지는 다를 수 있습니다.",
+          "explanationEn": "A shared rendering interface does not guarantee identical images from different rendering algorithms."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 해당 렌더 델리게이트를 사용할 수 있는 호환 앱에서 같은 장면을 그 렌더러로 볼 수 있습니다.\n\n왜 그런가요?\nHydra는 공통 인터페이스를 통해 렌더러 선택을 지원합니다. 다만 플러그인이 실제 설치되어 있고 앱·버전과 호환되어야 합니다. 동일 장면을 사용하더라도 렌더러마다 지원 기능이나 결과 이미지가 다를 수 있습니다.\n\n기억 팁: 공통 인터페이스는 연결을 돕지만 무조건 호환되거나 같은 그림이 되는 것은 아닙니다.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계 'OpenUSD에 들어 있는 렌더 델리게이트'",
+      "sourceIds": [
+        "R18"
+      ],
+      "tags": [
+        "practice-extra",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "A compatible Hydra application can use the new render delegate to render the same scene through that renderer, provided the plugin is available and supported. The common interface reduces renderer-specific integration work, although output may differ across renderers. Remember: switch rendering implementation without rewriting the source scene."
     }
   ]
 }
