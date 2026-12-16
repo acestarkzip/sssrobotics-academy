@@ -39,6 +39,49 @@ const scenarios=[{name:'mobile',width:390,height:844,throttle:true,runs:3},{name
 const measurements=[];
 const isPack=url=>/\/content\/associate-v2\/(?:questions(?:\.[^/]+)?|mock-sets\.expansion|mock-rounds\/20261214-v1\/M(?:[1-9]|10))\.json$/.test(new URL(url).pathname);
 const round=x=>Math.round(x*100)/100;
+// Stage 40: the old baseline predates the richer beginner review layout.
+// Compare actual rendered canonical fields across versions, and retain exact
+// markup hashes as diagnostics plus a strict repeatability gate within each build.
+async function auditReviewContent(page,kind,view){
+  return page.evaluate(({kind,view})=>{
+    const qs=reviewPool().slice(0,view==='result'?55:100);
+    const roots=[...document.querySelectorAll(view==='result'?'.result-detail':'.wrong-page .wrong-group section.card > details')];
+    const fail=(id,field)=>{throw Error('review content parity '+view+' '+id+' '+field)};
+    if(roots.length!==qs.length)fail('count',roots.length+'/'+qs.length);
+    const norm=v=>String(v??'').trim();
+    const has=(root,v,id,field)=>{if(!norm(v)||!root.textContent.includes(norm(v)))fail(id,field)};
+    const line=(root,lang,v,id,field)=>{
+      const n=[...root.querySelectorAll('.answer-explanation-line[lang="'+lang+'"]')].find(e=>norm(e.textContent)===norm(v));
+      if(!n||!norm(v))fail(id,field);
+      return norm(n.textContent);
+    };
+    return qs.map((q,i)=>{
+      const d=roots[i],card=view==='result'?d:d.parentElement;
+      if(view==='wrong'&&norm(card.querySelector('small.muted')?.textContent)!==q.id)fail(q.id,'wrong ID/order');
+      has(card,q.stem,q.id,'English stem');has(card,q.stemKo,q.id,'Korean stem');
+      const right=q.options.find(o=>o.id===q.answer);
+      if(!right)fail(q.id,'answer ID');
+      const main=kind==='candidate'?d.querySelector('.beginner-result-explanation'):d;
+      if(!main)fail(q.id,'review body');
+      const answer=kind==='candidate'?main.querySelector('.beginner-result-answer'):d;
+      if(!answer)fail(q.id,'answer body');
+      has(answer,right.text,q.id,'correct English');has(answer,right.textKo,q.id,'correct Korean');
+      const reasoning=kind==='candidate'?main.querySelector(':scope > .beginner-review-explanation'):main;
+      if(!reasoning)fail(q.id,'reasoning body');
+      const en=line(reasoning,'en',q.explanationEn,q.id,'English reasoning');
+      const ko=line(reasoning,'ko',stableQuestionExplanation(q),q.id,'Korean reasoning');
+      if(kind==='candidate'&&main.querySelectorAll('[data-review-option]').length!==q.options.length)fail(q.id,'option count');
+      const options=q.options.map(o=>{
+        const block=kind==='candidate'?main.querySelector('[data-review-option="'+o.id+'"]'):main;
+        if(!block)fail(q.id,'option '+o.id);
+        has(block,o.text,q.id,'English option '+o.id);has(block,o.textKo,q.id,'Korean option '+o.id);
+        return [o.id,o.correct,o.text,o.textKo,line(block,'en',o.explanationEn,q.id,'English option rationale '+o.id),line(block,'ko',o.explanationKo,q.id,'Korean option rationale '+o.id)];
+      });
+      if(!card.querySelector('.related-lesson')&&q.lessonIds?.length)fail(q.id,'related lesson');
+      return [q.id,q.stem,q.stemKo,q.answer,en,ko,options];
+    });
+  },{kind,view});
+}
 async function measure(kind,scenario){
   const base=sources[kind].url;
   const ctx=await browser.newContext({viewport:{width:scenario.width,height:scenario.height},serviceWorkers:'block',reducedMotion:'reduce'});
@@ -89,7 +132,7 @@ async function measure(kind,scenario){
     assert.equal(await page.locator('.quiz-position').textContent(),'문항 1 / 55');
     const examMs=performance.now()-examStart,examPackRequests=packs.length-before;
     // Benchmark the independent full-pool result and wrong-note flows, outside exam timing.
-    await page.evaluate(()=>loadBank());
+    await page.evaluate(async()=>{await loadBank();state.questionLanguage='both'});
     const result=await page.evaluate(()=>{
       const qs=reviewPool().slice(0,55),answers=Object.fromEntries(qs.map((q,i)=>[i,q.answer]));
       const start=performance.now();
@@ -101,6 +144,7 @@ async function measure(kind,scenario){
       const bodies=[...document.querySelectorAll('.result-detail')].map(d=>d.innerHTML).join('');
       return {initialMs,initialNodes,nodes,bodies};
     });
+    const resultContent=await auditReviewContent(page,kind,'result');
     const wrong=await page.evaluate(async()=>{
       state.bankWrong=reviewPool().slice(0,100).map(q=>q.id);
       wrongSource='all';wrongDomain='all';
@@ -114,9 +158,10 @@ async function measure(kind,scenario){
       return {initialMs,initialNodes,nodes,count:cards.length,bodies:cards.map(d=>d.innerHTML).join('')};
     });
     assert.equal(wrong.count,100,'wrong notes sample size');
+    const wrongContent=await auditReviewContent(page,kind,'wrong');
     const wrongHash=createHash('sha256').update(wrong.bodies).digest('hex');
     const hash=createHash('sha256').update(result.bodies).digest('hex');
-    const row={kind,scenario:scenario.name,homeMs:round(homeMs),lcpMs:round(initial.lcp),layoutShiftSum:round(initial.layoutShiftSum),cls:round(initial.cls),homeLessonRequests,lessonListMs:round(lessonListMs),lessonMs:round(lessonMs),homePlusLessonMs:round(homeMs+lessonMs),menuMs:round(menuMs),examMs:round(examMs),menuPlusExamMs:round(menuMs+examMs),menuRequests,totalPackRequests:examPackRequests,scrollFps:round(scroll.fps),scrollOver33ms:scroll.over33ms,resultMs:round(result.initialMs),resultInitialNodes:result.initialNodes,resultAllNodes:result.nodes,bodyHash:hash,wrongMs:round(wrong.initialMs),wrongInitialNodes:wrong.initialNodes,wrongAllNodes:wrong.nodes,wrongHash};
+    const row={kind,scenario:scenario.name,homeMs:round(homeMs),lcpMs:round(initial.lcp),layoutShiftSum:round(initial.layoutShiftSum),cls:round(initial.cls),homeLessonRequests,lessonListMs:round(lessonListMs),lessonMs:round(lessonMs),homePlusLessonMs:round(homeMs+lessonMs),menuMs:round(menuMs),examMs:round(examMs),menuPlusExamMs:round(menuMs+examMs),menuRequests,totalPackRequests:examPackRequests,scrollFps:round(scroll.fps),scrollOver33ms:scroll.over33ms,resultMs:round(result.initialMs),resultInitialNodes:result.initialNodes,resultAllNodes:result.nodes,bodyHash:hash,resultContentHash:createHash('sha256').update(JSON.stringify(resultContent)).digest('hex'),wrongContentHash:createHash('sha256').update(JSON.stringify(wrongContent)).digest('hex'),wrongMs:round(wrong.initialMs),wrongInitialNodes:wrong.initialNodes,wrongAllNodes:wrong.nodes,wrongHash};
     console.log('ACADEMY_PERF '+JSON.stringify(row));return row;
   } finally {await ctx.close()}
 }
@@ -186,12 +231,15 @@ try {
     assert.equal(stats.totalPackRequests.candidate,1,name+' dedicated round uses one validated shard');
     if(name==='mobile')assert(stats.menuPlusExamMs.candidate<stats.menuPlusExamMs.baseline,name+' mobile dedicated exam improvement');
     assert(stats.resultInitialNodes.candidate<stats.resultInitialNodes.baseline,name+' deferred result DOM');
-    assert.equal(stats.resultAllNodes.candidate,stats.resultAllNodes.baseline,name+' full result DOM parity');
     const rows=measurements.filter(r=>r.scenario===name);
-    assert.equal(new Set(rows.map(r=>r.bodyHash)).size,1,name+' full answer markup parity');
+    assert.equal(new Set(rows.map(r=>r.resultContentHash)).size,1,name+' exact canonical result content parity');
     assert(stats.wrongInitialNodes.candidate<stats.wrongInitialNodes.baseline,name+' deferred wrong explanation DOM');
-    assert.equal(stats.wrongAllNodes.candidate,stats.wrongAllNodes.baseline,name+' all wrong explanations DOM parity');
-    assert.equal(new Set(rows.map(r=>r.wrongHash)).size,1,name+' wrong explanation markup parity');
+    assert.equal(new Set(rows.map(r=>r.wrongContentHash)).size,1,name+' exact canonical wrong-note content parity');
+    for(const kind of ['baseline','candidate']){
+      const group=rows.filter(r=>r.kind===kind);
+      for(const field of ['bodyHash','wrongHash','resultAllNodes','wrongAllNodes'])assert.equal(new Set(group.map(r=>r[field])).size,1,name+' '+kind+' '+field+' repeatability');
+    }
+    console.log('ACADEMY_LEGACY_DOM_PARITY '+JSON.stringify({scenario:name,resultNodes:stats.resultAllNodes,wrongNodes:stats.wrongAllNodes,resultMarkupEqual:new Set(rows.map(r=>r.bodyHash)).size===1,wrongMarkupEqual:new Set(rows.map(r=>r.wrongHash)).size===1}));
     assert(stats.homeMs.candidate<=stats.homeMs.baseline*1.35+350,name+' home regression');
     assert.equal(stats.homeLessonRequests.candidate,0,name+' home must not load full lesson pack');
     assert(stats.homePlusLessonMs.candidate<=stats.homePlusLessonMs.baseline*1.35+600,name+' combined home/lesson regression');
