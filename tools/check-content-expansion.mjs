@@ -591,3 +591,27 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  assert(liveById.get('QM-02-027').stem.includes('only source'));assert(liveById.get('QM-02-027').stem.includes('no subsequent load operation'));assert(liveById.get('QM-08-026').options.every(o=>o.text.toLowerCase().includes('placement override')&&o.textKo.includes('배치 오버라이드')));
  console.log('PASS: original 149 archived revisions retained plus two exact prior versions, current wording and both 55-question restoration scenarios');
 }
+
+// v5.9: preserve the recoverable revision identities of PR #135 and #140 without importing duplicate archives.
+{
+ const evidence=read('content/audit/nca-ofw/pr-135-140-revision-reconciliation-v59.json');
+ assert.deepEqual(evidence.sources.map(s=>[s.pr,s.rows.length]),[[135,24],[140,22]]);
+ const root='content/associate-v2/';
+ const names=['questions.previous-20261212.json','questions.previous-round4-20261212.json','questions.previous-round7-20261212.json','questions.previous-bilingual-v4-20261215.json','questions.previous-v57-20261216.json'];
+ const all=names.flatMap(n=>read(root+n).questions),live=Array.from(liveById.values());
+ const src=html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'));
+ const r=new Function(src+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
+ for(const source of evidence.sources){
+  assert.equal(new Set(source.rows.map(q=>q.id+':'+q.revision)).size,source.rows.length);
+  for(const row of source.rows){
+   const current=liveById.get(row.id);assert(current,row.id);assert.equal(current.answer,row.answer);assert.deepEqual(current.options.map(o=>[o.id,o.correct]),row.options);
+   const previous=all.find(q=>q.id===row.id&&r.questionRevision(q)===row.revision)||(r.questionRevision(current)===row.revision?current:null);assert(previous,row.id+' missing original PR revision');
+   const timed=row.id.startsWith('QM-'),form=timed?'M'+Number(row.id.slice(3,5)):null;
+   const qs=timed?live.filter(q=>q.id.startsWith(row.id.slice(0,6))).map(q=>q.id===row.id?previous:q):[previous];
+   if(timed)assert.equal(qs.length,55);const pos=qs.findIndex(q=>q.id===row.id),now=Date.now();
+   const saved=r.serializeBank({id:'pr-revision-v59',qs,orders:qs.map(q=>[...q.options].reverse()),answers:{[pos]:row.answer},flags:[pos],pos,timed,started:now,end:timed?now+3600000:0,source:'bank',form});assert(saved,row.id);
+   const restored=r.restoreBankDraft(saved,r.priorRevisionPool(saved,live,all));assert(restored,row.id+' restore');assert.deepEqual(r.serializeBank(restored),saved,row.id+' exact serialized round trip');
+  }
+ }
+ console.log('PASS: all 46 PR #135/#140 revision occurrences remain recoverable with original answer/order identity and serialized draft round trip');
+}
