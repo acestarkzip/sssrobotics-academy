@@ -148,8 +148,8 @@
           "text": "As a relationship whose target is the tracked robot prim",
           "textKo": "추적 대상 로봇 프림을 타깃으로 하는 릴레이션십",
           "correct": true,
-          "explanationKo": "[정답] 릴레이션십은 경로를 '연결'로 저장하므로, 레퍼런스로 위치가 바뀌어도 USD가 경로를 함께 옮겨 줍니다(리맵).",
-          "explanationEn": "A relationship identifies the tracked prim by a target path."
+          "explanationKo": "[정답] 레퍼런스 범위 안의 유효한 릴레이션십 타깃 경로는 합성된 네임스페이스로 매핑됩니다. 범위 밖의 타깃은 별도로 확인해야 합니다.",
+          "explanationEn": "Eligible relationship targets within the referenced subtree are mapped to the composed namespace; check external targets separately."
         },
         {
           "id": "B",
@@ -172,12 +172,12 @@
           "text": "As a token attribute, since tokens are remapped like paths",
           "textKo": "토큰은 경로처럼 리맵되므로 토큰 어트리뷰트",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 토큰은 특별하다] 토큰도 문자열 계열의 값입니다. 경로 리맵은 릴레이션십(과 경로 값 타입)에만 적용됩니다.",
-          "explanationEn": "A token is a symbolic value, not a relationship target."
+          "explanationKo": "[오답] token은 기호 값이며 일반 문자열처럼 릴레이션십 타깃 경로 매핑의 대상이 아닙니다.",
+          "explanationEn": "A token is a symbolic value, not a relationship target; it does not acquire target-path mapping semantics."
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 다른 프림을 가리키는 연결은 릴레이션십으로 저장합니다.\n\n왜 그런가요?\n릴레이션십의 타깃은 USD가 '경로'로 이해합니다. 그래서 에셋을 다른 위치에 레퍼런스하면 타깃 경로도 새 위치에 맞게 바뀝니다. 문자열에 적은 경로는 그런 처리를 받지 못합니다.\n\n기억 팁: 가리키기 = 릴레이션십, 글자 = 리맵 안 됨.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 본문 3~4번째 문단",
+      "explanationKo": "정답: A. 다른 프림을 가리키는 연결은 릴레이션십으로 저장합니다.\n\n왜 그런가요?\n레퍼런스가 가져오는 네임스페이스 안의 유효한 타깃 경로는 합성된 경로로 매핑됩니다. 예를 들어 /Rig/Robot이 /Cell/Rig/Robot으로 들어오면 해당 범위 안의 연결도 매핑될 수 있습니다. 참조 범위 밖의 타깃은 해소되지 않을 수 있으므로 확인해야 합니다. 문자열과 토큰은 이러한 타깃 매핑을 받지 않습니다.\n\n복습: 어트리뷰트와 릴레이션십.",
       "sourceIds": [
         "R03",
         "R28"
@@ -194,7 +194,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Use a relationship for a semantic target. Eligible target paths within a referenced namespace are remapped into the composed namespace."
+      "explanationEn": "Use a relationship for a semantic target. Eligible targets inside the referenced subtree map into the composed namespace; targets outside that subtree may not resolve. Ordinary strings and tokens do not carry relationship-target mapping semantics."
     },
     {
       "id": "QM-01-004",
@@ -229,20 +229,20 @@
           "text": "color3f, a typed value made of three floats",
           "textKo": "실수 세 개로 이루어진 타입 값 color3f",
           "correct": true,
-          "explanationKo": "[정답] 어트리뷰트는 타입이 정해진 값을 담습니다. RGB 색은 실수 세 개로 이루어진 color3f로 저장하는 것이 일반적입니다.",
-          "explanationEn": "RGB uses three floating-point components for red, green and blue; color3f expresses that typed color."
+          "explanationKo": "[정답] RGB 한 값을 담는 스칼라 타입은 color3f입니다. 내장 primvars:displayColor는 color3f[] 배열이며 균일한 색도 원소 하나로 표현할 수 있습니다.",
+          "explanationEn": "A single RGB value is color3f. The built-in primvars:displayColor uses color3f[], including a one-element array for a constant color."
         },
         {
           "id": "D",
           "text": "string, so that any color notation can be written",
           "textKo": "어떤 색 표기든 적을 수 있도록 string",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 자유 형식이 편하다] 문자열로 적으면 도구가 색으로 해석할 수 없습니다. 타입 있는 값이 의미를 보장합니다.",
-          "explanationEn": "A string can hold notation but lacks typed color semantics."
+          "explanationKo": "[오답] 문자열을 해석하는 별도 도구는 가능하지만 USD의 내장 타입 색 의미와 세 수치 성분을 제공하지 않습니다.",
+          "explanationEn": "An application can parse a string, but it lacks built-in typed RGB semantics."
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. RGB 색은 color3f 어트리뷰트로 저장합니다.\n\n왜 그런가요?\n어트리뷰트는 double, float3, color3f, token, string처럼 타입이 정해진 값을 담습니다. 타입이 맞아야 모든 도구가 같은 뜻으로 읽을 수 있습니다.\n\n기억 팁: 색 = color3f (RGB 실수 3개).\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 본문 2번째 문단",
+      "explanationKo": "정답: C. 선택지 중 RGB 한 값을 저장하는 타입은 color3f입니다.\n\n왜 그런가요?\ncolor3f는 R, G, B 실수 성분 세 개를 담는 색 역할의 스칼라 타입입니다. 실제 UsdGeom의 primvars:displayColor는 color3f[] 배열 타입이므로 혼동하지 마세요. 단일 색의 경우에도 배열 원소 하나를 사용할 수 있습니다. token과 string은 색 이름이나 표기를 담을 수 있지만 내장 RGB 값 타입은 아닙니다.\n\n복습: 어트리뷰트와 릴레이션십.",
       "sourceIds": [
         "R03",
         "R28"
@@ -259,7 +259,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "RGB color data needs three numeric components and a color role. color3f is the appropriate scalar color value type (an array may be used for per-element colors)."
+      "explanationEn": "For a single typed RGB color value, color3f is the intended choice among these options. The built-in UsdGeom primvars:displayColor is color3f[], even for a constant single color. Strings and tokens lack built-in typed RGB semantics."
     },
     {
       "id": "QM-01-005",
@@ -408,8 +408,8 @@
           "text": "Xform, a transformable prim from UsdGeom",
           "textKo": "UsdGeom의 변환 가능한 프림 Xform",
           "correct": true,
-          "explanationKo": "[정답] Xform은 형상 없이 위치·회전·크기만 가지는 프림입니다. 자식 프림을 묶어 함께 움직일 때 씁니다.",
-          "explanationEn": "Xform is a transformable prim suitable for grouping links."
+          "explanationKo": "[정답] Xform은 자체 형상 없이 변환을 제공하는 그룹 프림입니다. 자식은 일반적으로 부모 변환을 상속하지만 변환 스택을 리셋할 수 있습니다.",
+          "explanationEn": "Xform groups descendants without its own geometry; descendants normally inherit transforms unless their transform stack resets."
         },
         {
           "id": "B",
@@ -432,12 +432,12 @@
           "text": "Mesh with zero points, used as an empty container",
           "textKo": "점이 0개인 Mesh를 빈 그릇으로 사용",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 빈 메시 = 그룹] 빈 메시는 의미가 없는 형상일 뿐입니다. 그룹과 변환에는 Xform이 정해진 타입입니다.",
-          "explanationEn": "An empty Mesh is not the intended geometry-free grouping type."
+          "explanationKo": "[오답] 빈 Mesh도 작성할 수 있지만 Mesh는 형상 스키마입니다. 형상 없는 그룹에는 Xform이 더 적합합니다.",
+          "explanationEn": "An empty Mesh may be authored, but Mesh is a geometry schema; Xform is the intended grouping type."
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 형상 없이 묶고 움직이는 프림은 Xform입니다.\n\n왜 그런가요?\nUsdGeom에는 메시, 기본 도형, 카메라와 함께 Xform이 있습니다. Xform 아래에 링크를 넣으면 Xform의 변환이 자식 모두에 함께 적용됩니다.\n\n기억 팁: Xform = 형상 없는 이동용 그룹.\n\n다시 볼 곳: 레슨 「표현 가능한 데이터 영역: 기술(description)과 실행(behavior)」 본문 2번째 문단",
+      "explanationKo": "정답: A. 형상 없이 묶고 변환을 부여하는 프림은 Xform입니다.\n\n왜 그런가요?\nXform 자체는 렌더링할 형상을 요구하지 않습니다. 하위 프림은 일반적으로 상위 변환을 상속하지만 resetXformStack 등 변환 스택 규칙에 따라 상속을 끊을 수 있습니다. Mesh는 형상, Material은 재질, DomeLight는 환경 조명을 표현합니다.\n\n복습: 표현 가능한 데이터 영역.",
       "sourceIds": [
         "R21",
         "R31"
@@ -454,7 +454,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "An Xform supplies a transform without requiring geometry. Its descendants can inherit its transformation subject to transform-stack rules."
+      "explanationEn": "Xform supplies a transform without requiring geometry. Descendants generally inherit the parent's transform unless transform-stack rules such as resetXformStack interrupt inheritance."
     },
     {
       "id": "QM-01-008",
@@ -489,8 +489,8 @@
           "text": "It defines a prim at /Ball (creating it if needed) typed as Sphere",
           "textKo": "/Ball에 Sphere 타입 프림을 정의한다(없으면 새로 만든다)",
           "correct": true,
-          "explanationKo": "[정답] 타입 스키마 클래스의 Define은 해당 경로에 그 타입의 프림을 정의합니다. 없으면 만들고, 있으면 타입을 Sphere로 정합니다.",
-          "explanationEn": "The operation defines /Ball with type Sphere, creating it if necessary."
+          "explanationKo": "[정답] 유효한 편집 대상에 Sphere 타입 정의를 작성합니다. 없으면 만들며, 더 강한 타입 오피니언이 있으면 합성된 타입은 달라질 수 있습니다.",
+          "explanationEn": "Define authors a Sphere definition at a valid edit target; a stronger type opinion can determine a different composed type."
         },
         {
           "id": "D",
@@ -502,7 +502,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 타입 스키마의 Define은 그 경로에 그 타입의 프림을 정의합니다.\n\n왜 그런가요?\n타입 스키마는 프림이 '무엇인지'를 정합니다. Sphere.Define은 def Sphere \"Ball\"을 작성하는 것과 같고, API 스키마는 Apply로 기존 프림에 기능을 덧붙입니다.\n\n기억 팁: 타입 = Define, API = Apply.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 본문 2~3번째 문단",
+      "explanationKo": "정답: C. Sphere.Define은 해당 경로에 Sphere 타입의 정의를 작성합니다.\n\n왜 그런가요?\n유효한 편집 대상에 def Sphere를 작성하고 필요하면 프림을 생성합니다. 더 강한 타입 오피니언이 있으면 합성된 타입은 Sphere가 아닐 수도 있으며 편집 대상에 경로를 매핑할 수 없으면 실패할 수 있습니다. Get은 조회이고 Apply는 적용 가능한 API 스키마를 붙이는 동작입니다. Define 자체가 별도 파일을 생성하지는 않습니다.\n\n복습: 타입 스키마와 API 스키마.",
       "sourceIds": [
         "R05",
         "R32"
@@ -519,7 +519,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "A typed schema Define call defines a prim with the corresponding type at a path. Applying an API schema is a different operation."
+      "explanationEn": "Sphere.Define authors a typed definition at the current valid edit target, creating a prim if needed. A stronger type opinion may determine a different composed type, and an unmappable edit target can cause failure. Get retrieves; Apply adds an applicable API schema."
     },
     {
       "id": "QM-01-009",
@@ -687,8 +687,8 @@
           "text": "A unitless number mapped to seconds via timeCodesPerSecond",
           "textKo": "단위 없는 숫자, timeCodesPerSecond로 초와 연결",
           "correct": true,
-          "explanationKo": "[정답] 타임코드는 단위가 없는 숫자입니다. timeCodesPerSecond(기본 24)가 타임코드와 실제 초 사이의 비율을 정합니다.",
-          "explanationEn": "The stage's timeCodesPerSecond maps numeric time coordinates to seconds."
+          "explanationKo": "[정답] 타임코드는 단위 없는 시간 좌표입니다. timeCodesPerSecond가 초와의 관계를 정하며, 작성값이 없으면 framesPerSecond가 폴백이 될 수 있고 둘 다 없으면 기본값은 24입니다.",
+          "explanationEn": "Numeric time coordinates map to seconds via timeCodesPerSecond; authored framesPerSecond can supply its fallback, otherwise the built-in fallback is 24."
         },
         {
           "id": "D",
@@ -700,7 +700,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 타임코드는 단위 없는 숫자이고, timeCodesPerSecond가 초와 연결합니다.\n\n왜 그런가요?\n타임 샘플은 '타임코드 → 값' 쌍입니다. timeCodesPerSecond가 24이면 타임코드 48은 2초입니다.\n\n기억 팁: 타임코드 ÷ timeCodesPerSecond = 초.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 본문 5번째 문단",
+      "explanationKo": "정답: C. 타임코드는 단위 없는 숫자이고 timeCodesPerSecond가 초와 연결합니다.\n\n왜 그런가요?\n타임 샘플은 타임코드와 값의 쌍입니다. 유효한 timeCodesPerSecond가 24라면 0에서 48까지는 2초입니다. 작성된 timeCodesPerSecond가 없으면 framesPerSecond가 폴백이 될 수 있고 둘 다 없으면 기본 폴백은 24입니다. Default는 숫자 시간 0과 다른 질의입니다.\n\n복습: 기본값, 타임코드, 타임 샘플.",
       "sourceIds": [
         "R06",
         "R13"
@@ -717,7 +717,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Time codes are numeric time coordinates. timeCodesPerSecond establishes their mapping to seconds; Default is not a numeric frame."
+      "explanationEn": "Time codes are numeric time coordinates. timeCodesPerSecond establishes their mapping to seconds. Authored framesPerSecond can supply the fallback if timeCodesPerSecond is absent; otherwise the built-in fallback is 24. Default is not a numeric frame."
     },
     {
       "id": "QM-01-012",
