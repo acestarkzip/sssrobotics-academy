@@ -156,7 +156,9 @@ async function measure(kind,scenario){
       const cards=[...document.querySelectorAll('.wrong-page .wrong-group section.card > details')];
       const initialNodes=cards.reduce((n,d)=>n+d.querySelectorAll('*').length,0);
       for(const d of cards)d.open=true;
-      await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+      // Toggle events are asynchronous; snapshot only after each lazy explanation has materialized.
+      const deadline=performance.now()+5000;
+      while(cards.some(d=>d.children.length<2)){if(performance.now()>deadline)throw Error('wrong-note explanation did not materialize');await new Promise(r=>setTimeout(r,16))}
       const nodes=cards.reduce((n,d)=>n+d.querySelectorAll('*').length,0);
       return {initialMs,initialNodes,nodes,count:cards.length,bodies:cards.map(d=>d.innerHTML).join('')};
     });
