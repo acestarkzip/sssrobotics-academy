@@ -316,3 +316,15 @@ const conceptQueue=ctx.examFocusQueue(objectivePool,objectivePool,['wrong'],empt
 assert.equal(conceptQueue[0].id,'wrong');assert.equal(conceptQueue[1].id,'same-concept');assert.equal(new Set(conceptQueue.map(q=>q.id)).size,3);
 assert.equal(ctx.examFocusQueue(objectivePool,objectivePool,[],empty.ranked,2)[0].id,'other-domain');
 console.log('PASS: observed first/repeated response separation, legacy exclusion, immutable history, concept-linked review priority');
+
+// v6.2: initial dashboard and lesson action geometry remain stable.
+{
+ const source=html.slice(html.indexOf('function animatePage('),html.indexOf('function readingSize('));
+ const calls=[],app={dataset:{},getAnimations:()=>[],animate:(frames,options)=>calls.push({frames,options})};
+ const run=new Function('app','window','document',source+';return animatePage')(app,{matchMedia:()=>({matches:false})},{querySelector:()=>null});
+ run('home');assert.equal(calls.length,0);run('library');run('lesson');assert.equal(calls.length,2);
+ for(const c of calls){assert(c.frames.every(f=>!Object.hasOwn(f,'transform')));assert.equal(c.options.duration,100)}
+ run('report');assert(calls[2].frames.some(f=>Object.hasOwn(f,'transform')));
+ const reduced=new Function('app','window','document',source+';return animatePage')(app,{matchMedia:()=>({matches:true})},{querySelector:()=>null});reduced('library');assert.equal(calls.length,3);
+ console.log('PASS: initial home motion suppressed, lesson navigation geometry stable, reduced-motion respected');
+}

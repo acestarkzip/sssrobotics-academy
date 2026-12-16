@@ -107,16 +107,19 @@ async function measure(kind,scenario){
     await page.locator('.focus-hero').waitFor({state:'visible'});
     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
     const homeMs=performance.now()-t;
+    const startup=await page.evaluate(()=>{const n=performance.getEntriesByType('navigation')[0];return n?{ttfbMs:n.responseStart,htmlDownloadMs:n.responseEnd-n.responseStart,domAfterResponseMs:n.domContentLoadedEventEnd-n.responseEnd,htmlEncodedBytes:n.encodedBodySize,htmlDecodedBytes:n.decodedBodySize,scripts:performance.getEntriesByType('resource').filter(e=>e.initiatorType==='script').map(e=>({path:new URL(e.name).pathname,startMs:e.startTime,endMs:e.responseEnd,encodedBytes:e.encodedBodySize}))}:null});
+    console.log('ACADEMY_STARTUP_DIAGNOSTIC '+JSON.stringify({kind,scenario:scenario.name,startup}));
     const homeLessonRequests=lessons.length;await page.waitForTimeout(500);const initial=await page.evaluate(()=>({...window.__academyPerf}));
     const lessonStart=performance.now();await page.locator('nav button[data-tab="road"]').click();
     await page.locator('#lessonList button.lesson-action').first().waitFor({state:'visible'});
     const lessonListMs=performance.now()-lessonStart;
-    await page.locator('#lessonList button.lesson-action').first().click();
+    const actionStart=performance.now();await page.locator('#lessonList button.lesson-action').first().click();
+    const actionClickMs=performance.now()-actionStart;
     await page.locator('.reader-section').first().waitFor({state:'visible'});
     const lessonMs=performance.now()-lessonStart;
     // Keep transfer/TTFB and reader DOM timing distinct; these are diagnostics, not relaxed gates.
     const lessonResource=await page.evaluate(()=>{const e=performance.getEntriesByType('resource').filter(x=>{const p=new URL(x.name).pathname;return p.endsWith('/associate-v2/lessons.json')||/\/associate-v2\/lesson-splits\/v1\/L-D[1-4]-\d{2}\.json$/.test(p)}).at(-1);return e?{path:new URL(e.name).pathname,durationMs:Math.round(e.duration*100)/100,ttfbMs:Math.round((e.responseStart-e.requestStart)*100)/100,downloadMs:Math.round((e.responseEnd-e.responseStart)*100)/100,transferBytes:e.transferSize,encodedBytes:e.encodedBodySize,decodedBytes:e.decodedBodySize}:null});
-    console.log('ACADEMY_LESSON_DIAGNOSTIC '+JSON.stringify({kind,scenario:scenario.name,lessonResource,listVisibleMs:round(lessonListMs),readerAfterListMs:round(lessonMs-lessonListMs)}));
+    console.log('ACADEMY_LESSON_DIAGNOSTIC '+JSON.stringify({kind,scenario:scenario.name,lessonResource,listVisibleMs:round(lessonListMs),actionClickMs:round(actionClickMs),readerAfterClickMs:round(lessonMs-lessonListMs-actionClickMs),readerAfterListMs:round(lessonMs-lessonListMs)}));
     const scroll=await page.evaluate(async()=>{
       const times=[];let prev=null;const extent=Math.max(0,document.documentElement.scrollHeight-innerHeight);
       for(let i=0;i<90;i++)await new Promise(resolve=>requestAnimationFrame(now=>{

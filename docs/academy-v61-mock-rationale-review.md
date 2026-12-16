@@ -99,3 +99,6 @@ Starting head: 859a9c978c68429091c666d3a4ba8b8f84715d20. Source: canonical M1/M2
 | QM-02-053 | retain-canonical | Different task sizes invalidate causal comparison; remeasure comparably. |
 | QM-02-054 | retain-canonical | API/implementation sources distinct from AOUSD normative specification. |
 | QM-02-055 | retain-canonical | Common spec supports independent implementations, not universal product certification. |
+
+## v6.2 follow-up
+QM-01-038: replaced unsupported Korean superlative with conditional risk statement about missing scope/evidence, dependencies and compatibility. Canonical bank and M1 shard updated together; full content fingerprint 2bce7573 → d37daf16; stem/answer/choice revision identity unchanged. Original review remains above.
