@@ -559,3 +559,21 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  assert.equal(new Set(lessons.flatMap(l=>l.codeExamples.map(c=>c.id))).size,53);
  console.log('PASS: stage34 four neutral pre-answer concepts, source and objective links, exam duration and difficulty tags, unique example IDs');
 }
+
+/* Stage 35: scan all practice cues for normalized full answer text in either language.
+ * This is a lexical guard, not a semantic leakage proof. */
+{
+ const hints=JSON.parse(html.match(/const focusedHintsByQuestion=(\{[^\n]+\});/)[1]);
+ const concepts=JSON.parse(html.match(/const questionConceptByItem=(\{[^\n]+\});/)[1]);
+ const norm=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ let count=0;
+ for(const q of merged.practice){
+  const correct=q.options.find(o=>o.correct);
+  const answers=[correct.text,correct.textKo].map(norm).filter(t=>t.length>=3);
+  const fields=[...hints[q.id].slice(1),...concepts[q.id].slice(1)].map(norm);
+  for(const answer of answers)assert(fields.every(v=>!(' '+v+' ').includes(' '+answer+' ')),q.id+' normalized answer leak');
+  count++;
+ }
+ assert.equal(count,300);
+ console.log('PASS: stage35 normalized bilingual full-option leakage guard for 300 practice items');
+}
