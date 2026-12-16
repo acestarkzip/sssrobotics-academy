@@ -1471,26 +1471,33 @@ for (const [form, expectedCount] of Object.entries({practice:49,M1:8,M2:10,M3:2,
 }
 
 
-test('v6.6 cold library warms one split and defers full pack until search',async({page})=>{
+test('v7.1 cold library uses first bootstrap, second split and defers full pack until search',async({page})=>{
  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
  await page.evaluate(()=>{const original=window.fetch.bind(window);let full=0,split=0;window.__v55Counts=()=>({full,split});window.fetch=async(input,init)=>{if(typeof input==='string'&&input.endsWith('/lessons.json'))full++;if(typeof input==='string'&&input.includes('/lesson-splits/v1/'))split++;return original(input,init)}});
  await page.locator('nav button[data-tab="road"]').click();await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
- expect(await page.evaluate(()=>window.__v55Counts())).toEqual({full:0,split:1});
+ expect(await page.evaluate(()=>window.__v55Counts())).toEqual({full:0,split:0});
  await page.locator('#lessonList .lesson-action').first().click();await expect(page.locator('#app h1')).toContainText('Stages, Layers, Prims and Properties');
- expect(await page.evaluate(()=>({counts:window.__v55Counts(),fullLoaded:!!library}))).toEqual({counts:{full:0,split:1},fullLoaded:false});
+ expect(await page.evaluate(()=>({counts:window.__v55Counts(),fullLoaded:!!library}))).toEqual({counts:{full:0,split:0},fullLoaded:false});
  await page.locator('#lessonNote').fill('split reader note');expect(await page.evaluate(()=>state.notes['L-D1-01'])).toBe('split reader note');
  await page.evaluate(()=>setQuestionLanguage('ko','lesson'));await expect(page.locator('#app h1')).toContainText('스테이지');
- await page.evaluate(()=>road());await page.locator('#lessonSearch').fill('Stage');await expect.poll(async()=>page.evaluate(()=>!!library)).toBe(true);
+ await page.evaluate(()=>road());await page.locator('#lessonList .lesson-action').nth(1).click();await expect(page.locator('#app')).toHaveAttribute('data-reader-lesson','L-D1-02');
+ expect(await page.evaluate(()=>({counts:window.__v55Counts(),fullLoaded:!!library}))).toEqual({counts:{full:0,split:1},fullLoaded:false});
+ await page.evaluate(()=>road());await page.locator('#lessonSearch').fill('Stage');await expect.poll(async()=>page.evaluate(()=>Array.isArray(library)&&library.length===30)).toBe(true);
  await expect(page.locator('#lessonList .lesson-action').first()).toBeVisible();expect(await page.evaluate(()=>window.__v55Counts())).toEqual({full:1,split:1});
  await page.locator('#lessonSearch').fill('');await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
 });
-test('v5.5 missing split falls back to full canonical pack',async({page})=>{
+test('v7.1 missing second split falls back to full canonical pack',async({page})=>{
  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
- await page.evaluate(()=>{const original=window.fetch.bind(window);window.fetch=(input,init)=>typeof input==='string'&&input.includes('/lesson-splits/v1/')?Promise.resolve(new Response('missing',{status:404})):original(input,init)});
- await page.locator('nav button[data-tab="road"]').click();await page.locator('#lessonList .lesson-action').first().click();
- await expect(page.locator('#app h1')).toContainText('Stages, Layers, Prims and Properties');expect(await page.evaluate(()=>library.length)).toBe(30);
+ await page.evaluate(()=>{const original=window.fetch.bind(window);let split=0,full=0;window.__fallbackCounts=()=>({split,full});window.fetch=(input,init)=>{if(typeof input==='string'&&input.endsWith('/lesson-splits/v1/L-D1-02.json')){split++;return Promise.resolve(new Response('missing',{status:404}))}if(typeof input==='string'&&input.endsWith('/lessons.json'))full++;return original(input,init)}});
+ await page.locator('nav button[data-tab="road"]').click();await page.locator('#lessonList .lesson-action').nth(1).click();
+ await expect(page.locator('#app')).toHaveAttribute('data-reader-lesson','L-D1-02');expect(await page.evaluate(()=>library.length)).toBe(30);expect(await page.evaluate(()=>window.__fallbackCounts())).toEqual({split:1,full:1});
 });
-
+test('v7.1 invalid first bootstrap falls back to the exact canonical split',async({page})=>{
+ await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+ await page.evaluate(()=>{const parse=JSON.parse,fetchOriginal=window.fetch.bind(window);let full=0,split=0,rejected=0;window.__bootstrapFallback=()=>({full,split,rejected});JSON.parse=function(text,...args){if(text===FIRST_LESSON_BOOTSTRAP_JSON){rejected++;return {sourceBlob:'invalid',lesson:null}}return parse.call(this,text,...args)};window.fetch=(input,init)=>{if(typeof input==='string'&&input.endsWith('/lessons.json'))full++;if(typeof input==='string'&&input.endsWith('/lesson-splits/v1/L-D1-01.json'))split++;return fetchOriginal(input,init)}});
+ await page.locator('nav button[data-tab="road"]').click();await page.locator('#lessonList .lesson-action').first().click();await expect(page.locator('#app')).toHaveAttribute('data-reader-lesson','L-D1-01');
+ expect(await page.evaluate(()=>window.__bootstrapFallback())).toEqual({full:0,split:1,rejected:1});expect(await page.evaluate(()=>!!library)).toBe(false);
+});
 
 // v5.7: restore the immediately previous wording without overwriting the earlier archive.
 for(const [form,id] of [['M2','QM-02-027'],['M8','QM-08-026']]){
@@ -1539,4 +1546,14 @@ test('v7.0 revised practice questions restore exact archived stems/options and d
  await page.evaluate(()=>resumeBank());await expect(page.locator('.quiz-position')).toContainText('2 / 2');
  const actual=await page.evaluate(()=>({prior:bankRun.priorRevision,draft:serializeBank(bankRun),old:bankRun.qs.map(q=>({stem:q.stem,options:q.options}))}));
  expect(actual.prior).toBe(true);expect(actual.draft).toEqual(fixture.saved);expect(actual.old).toEqual(fixture.old);expect(fixture.current).not.toEqual(fixture.saved.revisions);
+});
+
+test('v7.1 Chromium offline restores both newly archived practice revisions',async({page,context,browserName})=>{
+ test.skip(browserName!=='chromium','service worker offline context is covered in Chromium');
+ await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+ await expect.poll(()=>page.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;return !!(reg.active&&navigator.serviceWorker.controller)})).toBe(true);
+ const fixture=await page.evaluate(async()=>{await loadBank();const old=await readQuestionPack('content/associate-v2/questions.previous-v70-20261216.json',2);const saved=serializeBank({id:'v71-offline-archive',qs:old,orders:old.map(q=>[...q.options].reverse()),answers:{0:old[0].answer,1:old[1].answer},flags:[1],pos:1,timed:false,started:Date.now(),end:0,source:'bank'});state.bankDraft=saved;state.questionLanguage='en';if(!save())throw Error('save failed');return {saved,old}});
+ await expect.poll(()=>page.evaluate(async()=>{const paths=['questions.json','questions.extra.json','questions.mock.json','questions.mock.expansion.json','mock-sets.expansion.json','questions.previous-v70-20261216.json'];return (await Promise.all(paths.map(p=>caches.match('content/associate-v2/'+p)))).every(Boolean)}),{timeout:15000}).toBe(true);
+ await context.setOffline(true);
+ try{await page.reload({waitUntil:'domcontentloaded'});await page.evaluate(()=>resumeBank());await expect(page.locator('.quiz-position')).toContainText('2 / 2');const actual=await page.evaluate(()=>({prior:bankRun.priorRevision,draft:serializeBank(bankRun),old:bankRun.qs}));expect(actual.prior).toBe(true);expect(actual.draft).toEqual(fixture.saved);expect(actual.old).toEqual(fixture.old)}finally{await context.setOffline(false)}
 });
