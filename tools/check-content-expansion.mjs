@@ -463,3 +463,32 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  const q=liveById.get('QM-08-012');assert(q.stem.includes('Neither timeCodesPerSecond nor framesPerSecond'));assert(q.stemKo.includes('framesPerSecond'));assert(q.explanationKo.includes('기본 24'));
  console.log('PASS: 850 semantic evidence records, 300 help records, question/lesson fingerprints and 146 unique archived revisions');
 }
+
+/* Stage 28: full help ledger fingerprint and per-revision restoration. */
+{
+ const digest=value=>{let h=2166136261;const str=JSON.stringify(value);for(let i=0;i<str.length;i++)h=Math.imul(h^str.charCodeAt(i),16777619);return (h>>>0).toString(16).padStart(8,'0');};
+ const rows=readFileSync('docs/education-v4-stage17-review-ledger.csv','utf8').trimEnd().split(/\r?\n/).slice(1).map(line=>Array.from(line.matchAll(/"((?:[^"]|"")*)"(?:,|$)/g),m=>m[1].replace(/""/g,'"')));
+ const hints=JSON.parse(html.match(/const focusedHintsByQuestion=(\{[^\n]+\});/)[1]);
+ const concepts=JSON.parse(html.match(/const questionConceptByItem=(\{[^\n]+\});/)[1]);
+ for(const row of rows.filter(row=>row[11]==='targeted_review_recorded')){
+  const q=liveById.get(row[0]);assert.equal(hints[q.id][0],q.stem);assert.equal(concepts[q.id][0],q.stem);
+  assert.equal(row[12].padStart(8,'0'),digest([hints[q.id],concepts[q.id]]),q.id+' help fingerprint');
+ }
+ const src=html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'));
+ const r=new Function(src+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
+ const live=Array.from(liveById.values());
+ for(const old of bilingualArchive){
+  const timed=old.id.startsWith('QM-'),form=timed?'M'+Number(old.id.slice(3,5)):null;
+  const qs=timed?live.filter(q=>q.id.startsWith(old.id.slice(0,6))).sort((a,b)=>a.id.localeCompare(b.id)).map(q=>q.id===old.id?old:q):[old];
+  assert.equal(qs.length,timed?55:1);const pos=qs.findIndex(q=>q.id===old.id),now=Date.now();
+  const saved=r.serializeBank({id:'stage28-archive',qs,orders:qs.map(q=>[...q.options].reverse()),answers:{[pos]:old.answer},flags:[pos],pos,timed,started:now,end:timed?now+3600000:0,source:'bank',form});
+  assert(saved,old.id);const restored=r.restoreBankDraft(saved,r.priorRevisionPool(saved,live,bilingualArchive));
+  assert(restored,old.id);assert.deepEqual(r.serializeBank(restored),saved,old.id);
+ }
+ const curriculum=JSON.parse(readFileSync('content/curriculum.json','utf8'));
+ assert.deepEqual(curriculum.domains.map(d=>[d.id,d.weightPercent,d.objectives.length]),[['D1',27,7],['D2',26,7],['D3',24,8],['D4',23,8]]);
+ const objectiveIds=new Set(live.map(q=>q.objectiveId));
+ assert.equal(objectiveIds.size,30);
+ for(const d of curriculum.domains)for(const o of d.objectives)assert(objectiveIds.has(o.id),o.id);
+ console.log('PASS: all 300 help fingerprints, every archived revision recovery, 30 objective coverage and official domain weights');
+}
