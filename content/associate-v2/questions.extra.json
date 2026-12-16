@@ -3983,8 +3983,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "The asset file robot.usd is renamed to robot_arm.usd on disk, but no prim inside it is renamed. What breaks?",
-      "stemKo": "디스크에서 에셋 파일 robot.usd를 robot_arm.usd로 이름을 바꿨지만 그 안의 프림 이름은 바꾸지 않았습니다. 무엇이 깨집니까?",
+      "stem": "The asset file robot.usd is renamed to robot_arm.usd on disk. No prim is renamed, and no alias, resolver mapping or reference update preserves the old filename. Which dependency is directly invalidated?",
+      "stemKo": "디스크에서 robot.usd를 robot_arm.usd로 변경합니다. 내부 프림 이름은 그대로이며 옛 파일명을 유지하는 별칭·리졸버 매핑·참조 경로 수정은 없습니다. 직접적으로 끊기는 의존성은 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -3999,8 +3999,8 @@
           "text": "Path-based overrides on its prims",
           "textKo": "그 프림에 대한 경로 기반 오버라이드",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 파일 = 프림 경로] 프림 경로를 바꿔야 경로 기반 오버라이드가 깨집니다. 여기서는 프림 이름이 그대로입니다.",
-          "explanationEn": "The authored prim paths remain unchanged; the immediate failure is the unresolved asset dependency."
+          "explanationKo": "[오답] 프림 경로 문자는 그대로입니다. 그러나 참조가 끊기면 기대한 정의 콘텐츠가 없어져 기존 over의 해소 결과에 간접 영향이 생길 수 있습니다.",
+          "explanationEn": "Prim-path strings are unchanged, although a broken reference may indirectly affect downstream composed overrides."
         },
         {
           "id": "C",
@@ -4015,12 +4015,12 @@
           "text": "Asset paths of references to the file",
           "textKo": "그 파일을 가리키는 레퍼런스의 에셋 경로",
           "correct": true,
-          "explanationKo": "[정답] 파일 이름을 바꾸면 그 파일을 가리키는 레퍼런스나 서브레이어의 에셋 경로가 깨집니다. 프림 경로는 그대로라 경로 기반 오버라이드는 영향이 없습니다.",
-          "explanationEn": "References to the old filename need updated asset identifiers or an appropriate resolver mapping."
+          "explanationKo": "[정답] 이전 식별자를 해석할 수 없다는 조건에서 해당 파일을 가리키는 레퍼런스 등의 에셋 경로를 복구해야 합니다.",
+          "explanationEn": "References using the old unresolved identifier need an updated path or appropriate resolver mapping."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 파일 이름 변경은 에셋 경로를 깨뜨립니다.\n\n왜 그런가요?\n파일 이름 변경과 프림 경로 변경은 다른 영향을 줍니다. 파일 이름을 바꾸면 그 파일을 가리키는 레퍼런스/서브레이어의 에셋 경로가 깨지고, 프림 경로를 바꾸면 경로 기반 오버라이드와 릴레이션십 타깃이 깨집니다.\n\n기억 팁: 파일 이름 → 에셋 경로, 프림 이름 → 오버라이드·타깃.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 · 복습 키워드: 파일 이름 변경 vs 프림 경로 변경",
+      "explanationKo": "정답: D. 이전 파일명을 사용하는 에셋 식별자가 해석되지 않습니다.\n\n이 문제는 이전 이름을 새 파일로 연결하는 리졸버 매핑이나 별칭이 없다고 가정합니다. 내부 프림 경로 자체는 바뀌지 않았지만 원본을 불러오지 못하면 하위 over가 기대한 콘텐츠에 적용되지 않을 수 있습니다. 에셋 주소를 복구하고 합성 결과를 확인합니다.\n\n복습: L-D3-03.",
       "sourceIds": [
         "R15"
       ],
@@ -4035,7 +4035,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "References and other layer dependencies using the old asset identifier robot.usd may become unresolved after the file rename unless the paths or resolver mappings are updated. The internal prim paths themselves have not changed, although downstream overrides cannot receive the asset content while its reference is broken. Remember: filenames and prim paths are distinct addresses."
+      "explanationEn": "Without an updated asset identifier, alias or resolver mapping, references using the old filename become unresolved. Internal prim paths remain the same, but an override may lack its referenced defining content until the dependency is repaired."
     },
     {
       "id": "Q-D3-058",
@@ -4110,16 +4110,16 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "To reproduce last quarter's delivery, the team saved the layer-stack structure of the shot but not which version of each file was used. Can they reproduce it?",
-      "stemKo": "지난 분기 납품을 재현하려 합니다. 팀은 샷의 레이어 스택 구조는 저장했지만 각 파일이 어떤 버전이었는지는 남기지 않았습니다. 재현할 수 있습니까?",
+      "stem": "To reproduce last quarter's delivery, the team saved the shot's layer-stack structure but not the versions of its files. Does that structure alone guarantee reproduction?",
+      "stemKo": "지난 분기 납품을 재현하려 합니다. 팀은 샷의 레이어 스택 구조만 저장하고 각 파일의 버전은 기록하지 않았습니다. 그 구조만으로 재현이 보장됩니까?",
       "options": [
         {
           "id": "A",
-          "text": "No; a version manifest is needed",
-          "textKo": "없다. 버전 매니페스트가 필요하다",
+          "text": "No; exact input revisions or equivalent evidence are needed",
+          "textKo": "아니요. 정확한 입력 리비전 또는 이에 준하는 증거가 필요합니다",
           "correct": true,
-          "explanationKo": "[정답] 레이어 구조만으로는 파일 내용의 버전을 보장하지 못합니다. 정확한 의존성 버전과 필요한 환경을 기록하고 재개방하여 검증합니다.",
-          "explanationEn": "An exact version manifest is needed to recover the same contributing asset contents."
+          "explanationKo": "[정답] 레이어 구조만으로는 동일한 입력을 보장할 수 없습니다. 정확한 버전 또는 이에 준하는 증거와 실제 파일을 확보해야 합니다.",
+          "explanationEn": "Layer structure alone cannot guarantee identical inputs; recover exact versions or equivalent evidence and retain the actual files."
         },
         {
           "id": "B",
@@ -4211,7 +4211,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "왜 그런가요?\nUsdUtils.ComputeAllDependencies(파일 경로)는 그 파일이 서브레이어·레퍼런스·페이로드로 연결한 레이어, 텍스처 같은 에셋, 그리고 찾지 못한 경로를 한 번에 돌려줍니다. 이 결과를 정확한 버전 정보와 함께 기록하면 재현 가능한 매니페스트가 됩니다.\n\n기억 팁: 매니페스트는 손 말고 ComputeAllDependencies로.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "explanationKo": "정답: C. 기존 레이어 2개, 기타 에셋 0개, 미해결 경로 1개입니다.\n\ncell.usda 자체와 mesh.usda는 기존 레이어이고 lights_missing.usda는 미해결 경로입니다. UsdUtils.ComputeAllDependencies로 이러한 분류를 조사할 수 있습니다. 누락 경로를 해결하고 실제 불변 버전, 필요한 환경 및 재개방 검증을 추가해야 재현성을 확보할 수 있습니다.\n\n복습: L-D3-04.",
       "sourceIds": [
         "R15",
         "R14"
@@ -4229,7 +4229,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "The manifest contains two existing layers, cell.usda and mesh.usda; zero other assets; and one unresolved path, lights_missing.usda. UsdUtils.ComputeAllDependencies can help collect these dependency categories, which should be supplemented with exact version information. Remember: unresolved paths are not resolved layers or assets."
+      "explanationEn": "There are two existing layers (root and mesh), zero other assets and one unresolved lighting path. UsdUtils.ComputeAllDependencies can inventory these categories; resolve missing resources and retain exact immutable inputs and relevant environment before reopening to validate reproducibility."
     },
     {
       "id": "Q-D3-061",
@@ -4277,7 +4277,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 툴 하나만 쓰는 값은 네임스페이스 커스텀 프로퍼티로 충분합니다.\n\n왜 그런가요?\n특정 툴 한 곳에서만 쓰는 데이터라면 네임스페이스를 붙인 커스텀 프로퍼티(예: sss:maxPayloadKg)와 문서화로 충분할 수 있습니다. 다만 타입·기본값·검증 규칙은 강제되지 않습니다.\n\n기억 팁: 툴 하나 = 커스텀 프로퍼티, 여럿 = 스키마 검토.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 2단계 '커스텀 프로퍼티: 빠르고 가볍다'",
+      "explanationKo": "정답: D. 적합한 표준 정의가 없는 내부 전용 수치라면 문서화된 네임스페이스 커스텀 어트리뷰트가 충분할 수 있습니다.\n\n커스텀 어트리뷰트도 USD 타입을 작성하므로 값의 타입 제약이 없는 것은 아닙니다. 다만 조직 전체의 공통 폴백, 단위, 의미, 검증 규칙은 별도의 계약과 도구가 필요할 수 있습니다. 소비자가 늘면 공유 스키마를 재검토합니다.\n\n복습: L-D3-05.",
       "sourceIds": [
         "R20",
         "R05"
@@ -4293,7 +4293,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "A documented namespaced custom attribute, such as sss:maxPayloadKg, is proportionate for one internal planning consumer. Define its type, unit and semantics explicitly. A custom attribute has an authored type, but common schema-level defaults and validation conventions require additional design or tooling. Remember: extend only as far as needed."
+      "explanationEn": "If no standard definition matches, a documented namespaced custom attribute may suffice for one internal consumer. Custom attributes have authored USD types; common fallback, semantic and validation conventions may require additional design. Reconsider a shared schema if adoption grows."
     },
     {
       "id": "Q-D3-062",
@@ -4312,8 +4312,8 @@
           "text": "Store mass in customData on each link",
           "textKo": "링크마다 customData에 질량 기록",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 메모로 대체] customData는 툴이 계산에 쓰지 않는 기록용입니다. 물리 엔진이 읽어야 하는 질량에는 맞지 않습니다.",
-          "explanationEn": "Arbitrary customData does not automatically provide the standard mass semantics expected by physics consumers."
+          "explanationKo": "[오답] 커스텀 도구가 customData를 읽을 수는 있지만 표준 물리 질량의 의미가 자동 적용되는 것은 아닙니다.",
+          "explanationEn": "Custom applications may use customData, but it does not automatically provide standard mass semantics to physics consumers."
         },
         {
           "id": "B",
@@ -4328,8 +4328,8 @@
           "text": "Check UsdPhysics for an existing mass",
           "textKo": "UsdPhysics의 질량부터 확인",
           "correct": true,
-          "explanationKo": "[정답] 기존 스키마에 해당 개념이 있는지 먼저 찾습니다. UsdPhysics에는 이미 질량이 있고, 표준을 쓰면 다른 툴과의 호환성이 가장 좋습니다.",
-          "explanationEn": "UsdPhysics already provides mass-related schema properties, so evaluate those before creating a custom property."
+          "explanationKo": "[정답] 표준 MassAPI에 질량 정의가 있습니다. 실제 요구 의미와 스테이지 질량 단위 및 소비 도구 지원을 확인합니다.",
+          "explanationEn": "Evaluate standard MassAPI mass semantics, the stage mass unit convention and consumer support before inventing a redundant property."
         },
         {
           "id": "D",
@@ -4341,7 +4341,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 먼저 기존 스키마(UsdPhysics)를 찾습니다.\n\n왜 그런가요?\n확장하기 전에 이미 UsdPhysics(질량, 조인트), UsdGeom(바운드, 가시성), UsdShade 등에 해당 개념이 있는지 먼저 찾습니다. 표준을 쓰면 다른 툴과의 호환성이 가장 좋습니다.\n\n기억 팁: 새로 만들기 전에 표준부터 검색.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 1단계 '기존 스키마부터 확인'",
+      "explanationKo": "정답: C. 기존 UsdPhysics MassAPI에 적합한 질량 속성이 있는지 먼저 확인합니다.\n\n물리 질량과 제조사 권장 가반하중은 의미가 다릅니다. 표준 physics:mass를 사용할 경우 스테이지의 질량 단위(kilogramsPerUnit)와 소비 도구의 해석을 확인합니다. 표준으로 의미가 맞지 않을 때만 커스텀 확장을 검토합니다.\n\n복습: L-D3-05.",
       "sourceIds": [
         "R20",
         "R05"
@@ -4357,7 +4357,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Check the existing standard schemas first, particularly the mass properties provided by UsdPhysics MassAPI. Reusing an appropriate standard property provides recognized semantics and better interoperability than inventing a redundant custom name. Verify that its meaning and unit convention match the actual requirement. Remember: standard schema before custom extension."
+      "explanationEn": "Check the existing UsdPhysics MassAPI first. Distinguish physical mass from a rated payload and verify the stage mass unit convention and consumer support. Use a custom property only when the standard meaning does not meet the requirement."
     },
     {
       "id": "Q-D3-063",
@@ -4440,8 +4440,8 @@
           "text": "A texture or MDL shader file",
           "textKo": "텍스처나 MDL 셰이더 파일",
           "correct": true,
-          "explanationKo": "[정답] 에셋 의존성은 텍스처, MDL/셰이더 파일 같은 것입니다. 레이어 의존성은 서브레이어, 레퍼런스, 페이로드로 연결된 USD 파일입니다.",
-          "explanationEn": "Textures and external shader files are asset dependencies that may be necessary to reproduce the appearance."
+          "explanationKo": "[정답] 이 레슨의 분류에서 외부 텍스처·셰이더는 비레이어 에셋 의존성입니다. 합성에 참여하는 레이어 의존성과 함께 기록합니다.",
+          "explanationEn": "Textures and external shader files are non-layer asset dependencies in this classification; record them alongside contributing layers."
         },
         {
           "id": "B",
@@ -4505,8 +4505,8 @@
           "text": "Only the scene's lighting setup",
           "textKo": "장면의 조명 설정만",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 조명만 영향] 조명은 메시 정점 구조에 직접 기대지 않습니다. UV나 스키닝처럼 정점에 묶인 데이터가 먼저 깨집니다.",
-          "explanationEn": "Lighting alone does not cover the topology-dependent data most directly at risk."
+          "explanationKo": "[오답] 조명 결과도 형상 변경의 영향을 받을 수 있으나 조명만 검사하면 UV·스키닝·충돌체 등 직접 의존 검사를 빠뜨립니다.",
+          "explanationEn": "Lighting may also be affected by geometry changes, but checking it alone misses directly topology-dependent outputs."
         },
         {
           "id": "B",
@@ -4627,8 +4627,8 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "In an asset guideline treated as a contract, which item is a tolerance?",
-      "stemKo": "계약으로 쓰는 에셋 가이드라인에서 허용 오차(tolerance)에 해당하는 항목은 무엇입니까?",
+      "stem": "In an asset guideline treated as a contract, which item is a measurable numerical acceptance limit or budget?",
+      "stemKo": "계약으로 쓰는 에셋 가이드라인에서 측정 가능한 수치 수용 한계 또는 예산에 해당하는 항목은 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -4651,8 +4651,8 @@
           "text": "A maximum polygon count",
           "textKo": "최대 폴리곤 수",
           "correct": true,
-          "explanationKo": "[정답] 허용 오차는 폴리곤 수, 크기 범위처럼 에셋이 지켜야 할 수치 한계입니다. 수치라서 자동 검사로 확인할 수 있습니다.",
-          "explanationEn": "A maximum polygon count is a quantitative asset-budget criterion that can be checked."
+          "explanationKo": "[정답] 최대 폴리곤 수는 측정할 수 있는 기하 데이터 예산입니다. 엄밀한 허용 오차와 구분해 수치 수용 기준으로 이해합니다.",
+          "explanationEn": "A maximum polygon count is a measurable geometry budget and numerical acceptance criterion for the asset contract."
         },
         {
           "id": "D",
@@ -4664,7 +4664,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 폴리곤 수 한도는 허용 오차입니다.\n\n왜 그런가요?\n가이드라인 항목에는 단위·축, 공개 구조, 스키마, 의존성, 구성 선택, 릴리스 식별, 허용 오차가 있습니다. 허용 오차(tolerance)는 폴리곤 수, 크기 범위처럼 에셋이 지켜야 할 수치 한계입니다.\n\n기억 팁: 숫자로 재는 한계 = 허용 오차.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 · 복습 키워드: 계약 항목 3: 릴리스 식별과 허용 오차",
+      "explanationKo": "정답: C. 최대 폴리곤 수는 측정 가능한 기하 데이터 예산 또는 수치 상한입니다.\n\n좁은 의미의 공학적 허용 오차는 기준값에서 허용되는 편차를 뜻할 수 있습니다. 이 문제는 에셋 계약의 넓은 수치 수용 기준을 묻습니다. 실제 검사에서 폴리곤 수의 계산 방식과 한계를 명시합니다.\n\n복습: L-D3-07.",
       "sourceIds": [
         "R15",
         "R17",
@@ -4681,7 +4681,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "A maximum polygon count is a measurable acceptance limit in the asset contract. Such numerical constraints, including geometry budgets or permitted size ranges, can be validated automatically. Release labels, default prims and allowed variant sets belong to other contract categories. Remember: define measurable limits explicitly."
+      "explanationEn": "A maximum polygon count is a measurable numerical acceptance limit or geometry budget. In strict engineering usage a tolerance may mean permitted deviation from a target; the question asks for a numerical acceptance criterion in an asset contract."
     },
     {
       "id": "Q-D3-068",
@@ -4774,8 +4774,8 @@
           "text": "Its author's renderer may differ in color",
           "textKo": "작성자 렌더러의 색감이 다른 곳과 다를 수 있다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 색감 문제로 착각] 색감은 이식성과 다른 문제입니다. 이식성은 다른 환경에서도 경로·플러그인 없이 열리는지입니다.",
-          "explanationEn": "Renderer color differences may matter for visual consistency, but do not replace dependency and portability testing."
+          "explanationKo": "[오답] 렌더러 색 차이도 시각 재현성에 중요할 수 있지만 이 사례에서 작성자 환경의 미선언 의존성을 조사하는 답을 대신하지 못합니다.",
+          "explanationEn": "Renderer differences can affect visual consistency, but do not replace testing for undeclared dependencies in a receiving environment."
         },
         {
           "id": "C",
@@ -4912,8 +4912,8 @@
           "text": "Payloads plus a LoadNone policy",
           "textKo": "페이로드와 LoadNone 로드 정책",
           "correct": true,
-          "explanationKo": "[정답] 열기가 느리고 메모리가 부족하면 페이로드와 로드 정책(LoadNone 후 필요한 부분만 로드), 스테이지 population mask를 씁니다.",
-          "explanationEn": "Payload load rules let artists avoid composing unneeded heavy content at startup."
+          "explanationKo": "[정답] 셀의 무거운 콘텐츠를 페이로드 경계로 나누고 LoadNone에서 필요한 셀을 로드합니다. Population mask는 별도의 네임스페이스 범위 제어입니다.",
+          "explanationEn": "Payload boundaries and LoadNone defer unneeded heavy content; population masks separately restrict stage population by path."
         },
         {
           "id": "D",
@@ -4985,8 +4985,8 @@
           "text": "Flatten the plant into one layer",
           "textKo": "공장을 레이어 하나로 평탄화",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 평탄화 = 최적화] 평탄화는 인스턴싱과 로드 제어 같은 구조를 없앨 수 있습니다. 검증 단계도 아닙니다.",
-          "explanationEn": "Flattening does not establish production performance and can discard useful composition structure."
+          "explanationKo": "[오답] 전체 스테이지 평탄화는 기존 작성 구조와 페이로드 로드 경계를 잃을 수 있지만 USD는 내부 레퍼런스로 현재 합성된 씬그래프 인스턴싱을 보존합니다. 평탄화는 성능 실증을 대신하지 못합니다.",
+          "explanationEn": "Stage flattening can discard authoring arcs and payload boundaries while preserving composed scenegraph instancing through internal references; it is not a benchmark."
         }
       ],
       "answer": "B",

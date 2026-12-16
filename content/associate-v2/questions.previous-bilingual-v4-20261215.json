@@ -4463,6 +4463,198 @@
         "reviewedOn": "2026-12-10"
       },
       "explanationEn": "A file rename can invalidate asset identifiers used by references, sublayers and payloads; a prim rename can invalidate scene paths used by overrides, relationships and explicit reference targets. Both require dependency checks or deliberate migration. Remember: asset paths identify files, prim paths identify scene objects."
+    },
+    {
+      "id": "Q-D3-057",
+      "domainId": "D3",
+      "objectiveId": "3.3",
+      "lessonIds": [
+        "L-D3-03"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "The asset file robot.usd is renamed to robot_arm.usd on disk, but no prim inside it is renamed. What breaks?",
+      "stemKo": "디스크에서 에셋 파일 robot.usd를 robot_arm.usd로 이름을 바꿨지만 그 안의 프림 이름은 바꾸지 않았습니다. 무엇이 깨집니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Relationship targets inside the asset",
+          "textKo": "에셋 내부의 릴레이션십 타깃",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 타깃 = 파일 경로] 릴레이션십 타깃은 프림 경로입니다. 파일 이름이 바뀌어도 에셋 안의 경로는 그대로입니다.",
+          "explanationEn": "Internal relationship target paths are not inherently renamed when the containing file is renamed."
+        },
+        {
+          "id": "B",
+          "text": "Path-based overrides on its prims",
+          "textKo": "그 프림에 대한 경로 기반 오버라이드",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 파일 = 프림 경로] 프림 경로를 바꿔야 경로 기반 오버라이드가 깨집니다. 여기서는 프림 이름이 그대로입니다.",
+          "explanationEn": "The authored prim paths remain unchanged; the immediate failure is the unresolved asset dependency."
+        },
+        {
+          "id": "C",
+          "text": "Nothing, as USD tracks renamed files",
+          "textKo": "아무것도 안 깨진다. USD가 추적한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 자동 추적] USD는 바뀐 파일 이름을 추적하지 않습니다. 옛 경로를 가리키는 레퍼런스는 파일을 찾지 못합니다.",
+          "explanationEn": "USD does not automatically track arbitrary filesystem renames and repair all authored asset paths."
+        },
+        {
+          "id": "D",
+          "text": "Asset paths of references to the file",
+          "textKo": "그 파일을 가리키는 레퍼런스의 에셋 경로",
+          "correct": true,
+          "explanationKo": "[정답] 파일 이름을 바꾸면 그 파일을 가리키는 레퍼런스나 서브레이어의 에셋 경로가 깨집니다. 프림 경로는 그대로라 경로 기반 오버라이드는 영향이 없습니다.",
+          "explanationEn": "References to the old filename need updated asset identifiers or an appropriate resolver mapping."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 파일 이름 변경은 에셋 경로를 깨뜨립니다.\n\n왜 그런가요?\n파일 이름 변경과 프림 경로 변경은 다른 영향을 줍니다. 파일 이름을 바꾸면 그 파일을 가리키는 레퍼런스/서브레이어의 에셋 경로가 깨지고, 프림 경로를 바꾸면 경로 기반 오버라이드와 릴레이션십 타깃이 깨집니다.\n\n기억 팁: 파일 이름 → 에셋 경로, 프림 이름 → 오버라이드·타깃.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 · 복습 키워드: 파일 이름 변경 vs 프림 경로 변경",
+      "sourceIds": [
+        "R15"
+      ],
+      "tags": [
+        "practice-extra",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "References and other layer dependencies using the old asset identifier robot.usd may become unresolved after the file rename unless the paths or resolver mappings are updated. The internal prim paths themselves have not changed, although downstream overrides cannot receive the asset content while its reference is broken. Remember: filenames and prim paths are distinct addresses."
+    },
+    {
+      "id": "Q-D3-059",
+      "domainId": "D3",
+      "objectiveId": "3.4",
+      "lessonIds": [
+        "L-D3-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "To reproduce last quarter's delivery, the team saved the layer-stack structure of the shot but not which version of each file was used. Can they reproduce it?",
+      "stemKo": "지난 분기 납품을 재현하려 합니다. 팀은 샷의 레이어 스택 구조는 저장했지만 각 파일이 어떤 버전이었는지는 남기지 않았습니다. 재현할 수 있습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "No; a version manifest is needed",
+          "textKo": "없다. 버전 매니페스트가 필요하다",
+          "correct": true,
+          "explanationKo": "[정답] 레이어 구조만으로는 파일 내용의 버전을 보장하지 못합니다. 정확한 의존성 버전과 필요한 환경을 기록하고 재개방하여 검증합니다.",
+          "explanationEn": "An exact version manifest is needed to recover the same contributing asset contents."
+        },
+        {
+          "id": "B",
+          "text": "Yes; the structure alone is enough",
+          "textKo": "있다. 구조만으로 충분하다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 구조 = 재현] 같은 구조라도 그 안의 파일 내용은 바뀌었을 수 있습니다. 버전 정보가 없으면 다른 장면이 열립니다.",
+          "explanationEn": "Identical layer structure can compose different scene data when the input files have changed."
+        },
+        {
+          "id": "C",
+          "text": "Yes, if they open it with latest paths",
+          "textKo": "latest 경로로 열면 가능하다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 최신 = 과거] latest 같은 유동 경로는 시간이 지나면 다른 내용을 가리킵니다. 과거 상태를 재현하는 방법과 반대입니다.",
+          "explanationEn": "Floating latest identifiers may resolve to newer contents rather than the delivered versions."
+        },
+        {
+          "id": "D",
+          "text": "Only textures need version records",
+          "textKo": "텍스처만 버전을 기록하면 된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 일부만 기록] 레이어와 에셋, 텍스처 모두의 버전이 필요합니다. 일부만 기록하면 재현이 불완전합니다.",
+          "explanationEn": "Reproducibility depends on the versions of layers and other relevant assets, not textures alone."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 구조만으로는 동일한 입력을 보장할 수 없으며 버전 매니페스트가 필요합니다.\n\n왜 그런가요?\n같은 파일 경로라도 내용은 달라질 수 있습니다. 정확한 레이어와 텍스처 등의 버전 또는 해시를 고정하고, 필요하면 리졸버 설정과 도구·플러그인 환경도 기록하세요. 실제 수신 환경에서 다시 열어 재현성을 확인해야 합니다.\n\n기억 팁: 재현성 = 구조 + 고정된 입력 + 필요한 환경 + 검증.\n\n다시 볼 곳: 레슨 「버전 관리와 재현성」 · 복습 키워드: 구조만으로는 재현할 수 없다",
+      "sourceIds": [
+        "R15",
+        "R14"
+      ],
+      "tags": [
+        "practice-extra",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "The layer-stack structure alone is insufficient because the files at those paths may have changed since delivery. Record a version manifest of the exact contributing layers and external dependencies, including textures, plus relevant resolver or environment assumptions where needed. Remember: reproducibility requires structure and pinned inputs."
+    },
+    {
+      "id": "Q-D3-067",
+      "domainId": "D3",
+      "objectiveId": "3.7",
+      "lessonIds": [
+        "L-D3-07"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "In an asset guideline treated as a contract, which item is a tolerance?",
+      "stemKo": "계약으로 쓰는 에셋 가이드라인에서 허용 오차(tolerance)에 해당하는 항목은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The release version label",
+          "textKo": "릴리스 버전 표기",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 릴리스 = 오차] 버전 표기는 릴리스 식별 항목입니다. 에셋이 지켜야 할 수치 한계가 아닙니다.",
+          "explanationEn": "A release version identifies the delivered revision rather than a numerical geometry limit."
+        },
+        {
+          "id": "B",
+          "text": "The defaultPrim name",
+          "textKo": "defaultPrim 이름",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 공개 구조 = 오차] defaultPrim은 공개 구조 항목입니다. 수치 한계가 아니라 레퍼런스 대상을 정하는 값입니다.",
+          "explanationEn": "defaultPrim specifies a default reference target, not a measurable acceptance limit."
+        },
+        {
+          "id": "C",
+          "text": "A maximum polygon count",
+          "textKo": "최대 폴리곤 수",
+          "correct": true,
+          "explanationKo": "[정답] 허용 오차는 폴리곤 수, 크기 범위처럼 에셋이 지켜야 할 수치 한계입니다. 수치라서 자동 검사로 확인할 수 있습니다.",
+          "explanationEn": "A maximum polygon count is a quantitative asset-budget criterion that can be checked."
+        },
+        {
+          "id": "D",
+          "text": "The allowed variant sets",
+          "textKo": "허용되는 배리언트 세트",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 구성 = 오차] 배리언트 세트 목록은 구성 선택 항목입니다. 수치로 재는 한계와는 다릅니다.",
+          "explanationEn": "Allowed variant sets define configuration options, not the requested numerical constraint."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 폴리곤 수 한도는 허용 오차입니다.\n\n왜 그런가요?\n가이드라인 항목에는 단위·축, 공개 구조, 스키마, 의존성, 구성 선택, 릴리스 식별, 허용 오차가 있습니다. 허용 오차(tolerance)는 폴리곤 수, 크기 범위처럼 에셋이 지켜야 할 수치 한계입니다.\n\n기억 팁: 숫자로 재는 한계 = 허용 오차.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 · 복습 키워드: 계약 항목 3: 릴리스 식별과 허용 오차",
+      "sourceIds": [
+        "R15",
+        "R17",
+        "R07"
+      ],
+      "tags": [
+        "practice-extra",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "A maximum polygon count is a measurable acceptance limit in the asset contract. Such numerical constraints, including geometry budgets or permitted size ranges, can be validated automatically. Release labels, default prims and allowed variant sets belong to other contract categories. Remember: define measurable limits explicitly."
     }
   ]
 }
