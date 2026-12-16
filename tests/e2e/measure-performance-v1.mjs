@@ -115,7 +115,7 @@ async function measure(kind,scenario){
     await page.locator('.reader-section').first().waitFor({state:'visible'});
     const lessonMs=performance.now()-lessonStart;
     // Keep transfer/TTFB and reader DOM timing distinct; these are diagnostics, not relaxed gates.
-    const lessonResource=await page.evaluate(()=>{const e=performance.getEntriesByType('resource').filter(x=>new URL(x.name).pathname.endsWith('/associate-v2/lessons.json')).at(-1);return e?{durationMs:Math.round(e.duration*100)/100,ttfbMs:Math.round((e.responseStart-e.requestStart)*100)/100,downloadMs:Math.round((e.responseEnd-e.responseStart)*100)/100,transferBytes:e.transferSize,encodedBytes:e.encodedBodySize,decodedBytes:e.decodedBodySize}:null});
+    const lessonResource=await page.evaluate(()=>{const e=performance.getEntriesByType('resource').filter(x=>{const p=new URL(x.name).pathname;return p.endsWith('/associate-v2/lessons.json')||/\/associate-v2\/lesson-splits\/v1\/L-D[1-4]-\d{2}\.json$/.test(p)}).at(-1);return e?{path:new URL(e.name).pathname,durationMs:Math.round(e.duration*100)/100,ttfbMs:Math.round((e.responseStart-e.requestStart)*100)/100,downloadMs:Math.round((e.responseEnd-e.responseStart)*100)/100,transferBytes:e.transferSize,encodedBytes:e.encodedBodySize,decodedBytes:e.decodedBodySize}:null});
     console.log('ACADEMY_LESSON_DIAGNOSTIC '+JSON.stringify({kind,scenario:scenario.name,lessonResource,listVisibleMs:round(lessonListMs),readerAfterListMs:round(lessonMs-lessonListMs)}));
     const scroll=await page.evaluate(async()=>{
       const times=[];let prev=null;const extent=Math.max(0,document.documentElement.scrollHeight-innerHeight);

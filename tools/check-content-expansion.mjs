@@ -577,3 +577,17 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  assert.equal(count,300);
  console.log('PASS: stage35 normalized bilingual full-option leakage guard for 300 practice items');
 }
+
+// v5.7: retain immutable 149-entry archive and independently restore both immediately previous revisions.
+{
+ const prior=read('content/associate-v2/questions.previous-v57-20261216.json').questions;assert.equal(prior.length,2);assert.deepEqual(prior.map(q=>q.id),['QM-02-027','QM-08-026']);
+ assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-v57-20261216.json',2)"));assert(readFileSync('sw.js','utf8').includes('./content/associate-v2/questions.previous-v57-20261216.json'));
+ const src=html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'));
+ const r=new Function(src+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
+ const live=Array.from(liveById.values()),archives=[...bilingualArchive,...prior];assert.equal(new Set(archives.map(q=>q.id+':'+r.questionRevision(q))).size,151);
+ for(const old of prior){const q=liveById.get(old.id);assert.equal(q.answer,old.answer);assert.deepEqual(q.options.map(o=>[o.id,o.correct]),old.options.map(o=>[o.id,o.correct]));assert.notEqual(r.questionRevision(q),r.questionRevision(old));
+ const qs=live.filter(v=>v.id.startsWith(old.id.slice(0,6))).sort((a,b)=>a.id.localeCompare(b.id)).map(v=>v.id===old.id?old:v),pos=qs.findIndex(v=>v.id===old.id),now=Date.now();assert.equal(qs.length,55);
+ const saved=r.serializeBank({id:'v57-wording-archive',qs,orders:qs.map(v=>[...v.options].reverse()),answers:{[pos]:old.answer},flags:[pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form:'M'+Number(old.id.slice(3,5))});assert(saved);const restored=r.restoreBankDraft(saved,r.priorRevisionPool(saved,live,archives));assert(restored);assert.deepEqual(r.serializeBank(restored),saved);}
+ assert(liveById.get('QM-02-027').stem.includes('only source'));assert(liveById.get('QM-02-027').stem.includes('no subsequent load operation'));assert(liveById.get('QM-08-026').options.every(o=>o.text.toLowerCase().includes('placement override')&&o.textKo.includes('배치 오버라이드')));
+ console.log('PASS: original 149 archived revisions retained plus two exact prior versions, current wording and both 55-question restoration scenarios');
+}

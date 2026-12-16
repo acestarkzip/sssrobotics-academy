@@ -1476,3 +1476,15 @@ test('v5.5 missing split falls back to full canonical pack',async({page})=>{
  await expect(page.locator('#app h1')).toContainText('Stages, Layers, Prims and Properties');expect(await page.evaluate(()=>library.length)).toBe(30);
 });
 
+
+// v5.7: restore the immediately previous wording without overwriting the earlier archive.
+for(const [form,id] of [['M2','QM-02-027'],['M8','QM-08-026']]){
+ test('v5.7 restores separate prior revision '+id,async({page})=>{
+ await page.goto('/');const fixture=await page.evaluate(async ({form,id})=>{const old=(await readQuestionPack('content/associate-v2/questions.previous-v57-20261216.json',2)).find(q=>q.id===id);const qs=(await loadDedicatedRound(form)).map(q=>q.id===id?old:q),pos=qs.findIndex(q=>q.id===id),now=Date.now();const saved=serializeBank({id:'v57-archive-'+form,qs,orders:qs.map(q=>[...q.options].reverse()),answers:{[pos]:old.answer},flags:[pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form});const stored=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');stored.bankDraft=saved;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sss-academy-v1',JSON.stringify(stored));return {saved,old,pos}},{form,id});
+ await page.reload();await page.evaluate(()=>resumeBank());await expect(page.locator('.quiz-position')).toBeVisible();const actual=await page.evaluate(pos=>({draft:serializeBank(bankRun),old:bankRun.qs[pos],prior:bankRun.priorRevision}),fixture.pos);expect(actual.prior).toBe(true);expect(actual.draft).toEqual(fixture.saved);expect(actual.old).toEqual(fixture.old);
+ });
+}
+test('v5.7 reload restores reader through selected payload without full pack',async({page})=>{
+ await page.addInitScript(()=>{const original=window.fetch.bind(window);window.__v57LessonCalls=[];window.fetch=(input,init)=>{if(typeof input==='string'&&(input.endsWith('/lessons.json')||input.includes('/lesson-splits/v1/')))window.__v57LessonCalls.push(input);return original(input,init)}});
+ await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();await page.locator('nav button[data-tab="road"]').click();await page.locator('#lessonList .lesson-action').first().click();await expect(page.locator('.reader-section').first()).toBeVisible();await page.locator('#lessonNote').fill('v57 restore note');await page.reload();await expect(page.locator('.reader-section').first()).toBeVisible();await expect(page.locator('#lessonNote')).toHaveValue('v57 restore note');expect(await page.evaluate(()=>({calls:window.__v57LessonCalls,full:!!library}))).toEqual({calls:['content/associate-v2/lesson-splits/v1/L-D1-01.json'],full:false});
+});

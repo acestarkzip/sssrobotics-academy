@@ -1637,37 +1637,37 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "The asset team updates robot_asset.usda with improved meshes while preserving public prim paths and a compatible transform interface. layout.usda separately authors a sparse placement override for Robot_01. What happens when the updated asset is composed?",
-      "stemKo": "에셋팀이 공개 프림 경로와 호환되는 변환 인터페이스를 유지한 채 robot_asset.usda의 메시를 개선합니다. layout.usda는 Robot_01의 희소 배치 오버라이드를 별도로 작성합니다. 업데이트 에셋을 합성하면 어떻게 됩니까?",
+      "stem": "The asset team updates robot_asset.usda with improved meshes while preserving public prim paths and a compatible transform interface. layout.usda separately authors a sparse placement override for Robot_01. What happens to the placement override when the updated asset is composed?",
+      "stemKo": "에셋팀이 공개 프림 경로와 호환되는 변환 인터페이스를 유지한 채 robot_asset.usda의 메시를 개선합니다. layout.usda는 Robot_01의 희소 배치 오버라이드를 별도로 작성합니다. 업데이트된 에셋을 합성하면 배치 오버라이드는 어떻게 됩니까?",
       "options": [
         {
           "id": "A",
-          "text": "It is lost, because the asset file was replaced with a new one",
-          "textKo": "에셋 파일이 새것으로 바뀌었으므로 사라진다",
+          "text": "The placement override is lost, because the asset file was replaced with a new one",
+          "textKo": "에셋 파일이 새것으로 바뀌었으므로 배치 오버라이드는 사라진다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 원본 교체 = 변경 손실] 레이아웃 변경은 layout.usda에 따로 있으므로 사라지지 않습니다.",
           "explanationEn": "A stable composed path permits the independent layout opinion to remain."
         },
         {
           "id": "B",
-          "text": "It is kept, and the improved meshes appear as well",
-          "textKo": "유지되고, 개선된 메시도 함께 보인다",
+          "text": "The placement override is retained, and the improved meshes appear as well",
+          "textKo": "배치 오버라이드는 유지되고 개선된 메시도 함께 보인다",
           "correct": true,
           "explanationKo": "[정답] 안정적인 경로와 호환되는 변환 인터페이스로 기존 배치 오피니언과 새 메시가 함께 합성됩니다. 인터페이스 변경 시 재검증이 필요합니다.",
           "explanationEn": "Preserved paths and compatible transform interface allow the separate placement opinion and updated meshes to compose together."
         },
         {
           "id": "C",
-          "text": "It must be re-applied by hand after every asset update",
-          "textKo": "에셋이 업데이트될 때마다 손으로 다시 적용해야 한다",
+          "text": "The placement override must be re-applied by hand after every asset update",
+          "textKo": "에셋이 업데이트될 때마다 배치 오버라이드를 수동으로 다시 적용해야 한다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 업데이트마다 재작업] 희소 오버라이드는 자동으로 다시 합성됩니다.",
           "explanationEn": "Reapplying the transform is unnecessary when its target path and contract remain valid."
         },
         {
           "id": "D",
-          "text": "It blocks the asset update until the layout team approves it",
-          "textKo": "레이아웃 팀이 승인할 때까지 에셋 업데이트를 막는다",
+          "text": "The placement override blocks the asset update until the layout team approves it",
+          "textKo": "배치 오버라이드는 레이아웃 팀이 승인할 때까지 에셋 업데이트를 막는다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 오버라이드 = 잠금] 오버라이드는 다른 레이어의 변경을 막지 않습니다.",
           "explanationEn": "Composition does not automatically block an asset update pending approval."
