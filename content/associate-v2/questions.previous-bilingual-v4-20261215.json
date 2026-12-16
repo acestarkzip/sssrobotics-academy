@@ -8498,6 +8498,978 @@
         "reviewedOn": "2026-12-11"
       },
       "explanationEn": "With linear interpolation for supported numeric values, time 0 yields the first sample, 1, and time 15 yields 2. A held stage would differ at the midpoint."
+    },
+    {
+      "id": "QM-09-018",
+      "domainId": "D2",
+      "objectiveId": "2.2",
+      "lessonIds": [
+        "L-D2-02"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "shot.usda has subLayers = [lighting.usda, layout.usda]. Both set intensity on the same lamp: lighting.usda says 800, layout.usda says 500. What is the result?",
+      "stemKo": "shot.usda에 subLayers = [lighting.usda, layout.usda]가 있습니다. 둘 다 같은 램프의 intensity를 지정합니다. lighting.usda는 800, layout.usda는 500입니다. 결과는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "800, because the entry listed higher wins",
+          "textKo": "800. 목록에서 위에 적힌 항목이 이긴다",
+          "correct": true,
+          "explanationKo": "[정답] subLayers 목록에서는 위에 적힌 것이 이깁니다. lighting.usda가 먼저 적혀 있어 더 강합니다.",
+          "explanationEn": "Earlier sibling sublayers are stronger for competing opinions, so 800 wins absent stronger opinions."
+        },
+        {
+          "id": "B",
+          "text": "500, because the later entry is applied last",
+          "textKo": "500. 나중 항목이 마지막에 적용된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 나중 적용 = 승리] 나중에 적용된다고 이기는 것이 아닙니다. 위에 적힌 레이어가 강합니다.",
+          "explanationEn": "Later siblings in a sublayer list are weaker; being listed last does not give them precedence."
+        },
+        {
+          "id": "C",
+          "text": "650, the average of the two opinions",
+          "textKo": "650. 두 오피니언의 평균",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 값을 섞는다] 컴포지션은 평균을 내지 않습니다. 강도 규칙에 따라 가장 강한 오피니언 하나만 이깁니다.",
+          "explanationEn": "USD does not automatically average conflicting scalar values."
+        },
+        {
+          "id": "D",
+          "text": "An error, because two layers set the same value",
+          "textKo": "두 레이어가 같은 값을 지정하므로 오류가 난다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 충돌 = 오류] 충돌은 오류가 아니라 강도 규칙으로 해결됩니다.",
+          "explanationEn": "Competing authored values are a normal part of composition."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. subLayers 목록에서는 위에 적힌 레이어가 이깁니다.\n\n왜 그런가요?\n레이어 스택의 강한 순서는 세션 레이어, 루트 레이어, subLayers 첫 번째, 두 번째 순입니다. subLayers 목록에서 위에 적힌 것이 이깁니다. 나중에 적용된다고 이기는 것이 아닙니다.\n\n기억 팁: 목록 위쪽이 강하다.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 2단계 '첫 번째 순서: 레이어 스택 안에서'",
+      "sourceIds": [
+        "R12",
+        "R08"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M9",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Earlier sibling sublayers are stronger for competing opinions, so 800 wins absent stronger opinions."
+    },
+    {
+      "id": "QM-09-020",
+      "domainId": "D2",
+      "objectiveId": "2.2",
+      "lessonIds": [
+        "L-D2-02"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "On one prim, opinions for torque come from: the selected variant (3), a reference (5), a payload (7) and a specializes arc (9). No layer in the local stack authors torque. What is the result?",
+      "stemKo": "한 프림의 torque 오피니언이 선택된 배리언트(3), 레퍼런스(5), 페이로드(7), 스페셜라이즈 아크(9)에서 옵니다. 로컬 레이어 스택에는 torque가 없습니다. 결과는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "3, the variant opinion, the strongest present",
+          "textKo": "3. 있는 것 중 가장 강한 배리언트 오피니언",
+          "correct": true,
+          "explanationKo": "[정답] 있는 오피니언을 모두 찾고, 들어온 경로를 적은 뒤, 가장 강한 하나를 고릅니다. V가 R, P, S보다 강하므로 3입니다.",
+          "explanationEn": "In the simple direct arc comparison described, the variant outranks references, payloads and specializes, so 3 resolves."
+        },
+        {
+          "id": "B",
+          "text": "9, because specializes is applied last and so it wins",
+          "textKo": "9. 스페셜라이즈가 마지막에 적용되어 이긴다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 나중 = 강함] 스페셜라이즈는 가장 약한 아크입니다. 다른 오피니언이 하나라도 있으면 스페셜라이즈 값은 집니다.",
+          "explanationEn": "Specializes is weaker in this ordering, not stronger because of evaluation chronology."
+        },
+        {
+          "id": "C",
+          "text": "6, the average of all four opinions on the prim",
+          "textKo": "6. 프림에 있는 네 오피니언의 평균",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 값을 섞는다] 값을 합치거나 평균내지 않습니다. 가장 강한 오피니언 하나만 결과가 됩니다.",
+          "explanationEn": "There is no automatic averaging of these four values."
+        },
+        {
+          "id": "D",
+          "text": "5, because references are always the strongest arc",
+          "textKo": "5. 레퍼런스가 항상 가장 강한 아크이기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레퍼런스 최강] 레퍼런스는 로컬, 인헤릿, 배리언트보다 약합니다.",
+          "explanationEn": "References are weaker than the competing variant opinion here."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 모든 오피니언을 찾아 들어온 경로를 적고, 가장 강한 하나를 고릅니다.\n\n왜 그런가요?\n문제를 푸는 3단계 절차는 이렇습니다. ① 같은 프림, 같은 프로퍼티에 대한 오피니언을 모두 찾습니다. ② 각 오피니언이 어떻게 들어왔는지(L·I·V·R·P·S) 적습니다. ③ 가장 강한 하나를 고릅니다. 값을 합치거나 평균내지 않습니다.\n\n기억 팁: 찾고, 표시하고, 하나만 고른다.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 4단계 '문제를 푸는 3단계 절차'",
+      "sourceIds": [
+        "R12",
+        "R08"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M9",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "In the simple direct arc comparison described, the variant outranks references, payloads and specializes, so 3 resolves."
+    },
+    {
+      "id": "QM-09-024",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "A planner opens a 300-robot factory with nothing loaded to save memory. What brings in only Robot_07's payload?",
+      "stemKo": "계획 담당자가 메모리를 아끼려고 로봇 300대 공장을 아무것도 로드하지 않은 채 엽니다. Robot_07의 페이로드만 불러오는 방법은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Loading just /Cell/Robot_07 on the stage",
+          "textKo": "스테이지에서 /Cell/Robot_07만 로드하기",
+          "correct": true,
+          "explanationKo": "[정답] 열린 스테이지에서 특정 경로만 로드하면 그 프림의 페이로드만 합성됩니다.",
+          "explanationEn": "Use the stage's load operation on the desired prim path, for example stage.Load('/Cell/Robot_07'), subject to its load rules and dependencies."
+        },
+        {
+          "id": "B",
+          "text": "Reloading the layer that defines Robot_07",
+          "textKo": "Robot_07을 정의한 레이어 다시 읽기",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 다시 읽기와 혼동] 레이어를 다시 읽는 것은 디스크 변경을 반영할 뿐, 페이로드 로드 상태를 바꾸지 않습니다.",
+          "explanationEn": "Reloading a layer is not equivalent to changing the stage's payload load rules."
+        },
+        {
+          "id": "C",
+          "text": "Traversing downward from /Cell/Robot_07",
+          "textKo": "/Cell/Robot_07부터 아래로 순회하기",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 순회로 로드] 순회는 이미 합성된 프림을 방문할 뿐, 페이로드를 불러오지 않습니다.",
+          "explanationEn": "Traversal enumerates composed prims and does not load an arbitrary payload."
+        },
+        {
+          "id": "D",
+          "text": "Flattening the stage at /Cell/Robot_07",
+          "textKo": "/Cell/Robot_07에서 스테이지 평탄화하기",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 평탄화로 로드] 평탄화는 현재 결과를 굽는 작업입니다. 언로드된 페이로드를 골라 불러오지 않습니다.",
+          "explanationEn": "Flattening captures composed data; selectively including payload contents requires the stage's load controls."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 열린 스테이지에서 그 경로만 로드하면 됩니다.\n\n왜 그런가요?\n페이로드 로드는 스테이지를 연 뒤에도 경로 단위로 조절할 수 있습니다. 큰 공장은 아무것도 로드하지 않고 열고, 필요한 로봇만 로드해 메모리를 아낍니다.\n\n기억 팁: 필요한 경로만 로드.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 · 복습 키워드: 코드로 로드 제어하기",
+      "sourceIds": [
+        "R10",
+        "R09"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M9",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Use the stage's load operation on the desired prim path, for example stage.Load('/Cell/Robot_07'), subject to its load rules and dependencies."
+    },
+    {
+      "id": "QM-09-032",
+      "domainId": "D3",
+      "objectiveId": "3.2",
+      "lessonIds": [
+        "L-D3-02"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "When drawing a workflow diagram for a robot pipeline, which group contains only consumers?",
+      "stemKo": "로봇 파이프라인의 워크플로 다이어그램을 그릴 때, 소비자만으로 이루어진 묶음은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Conversion tool, CAD team, sim team",
+          "textKo": "변환 툴, CAD 팀, 시뮬레이션 팀",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 만드는 쪽 = 쓰는 쪽] 이들은 모두 산출물을 만드는 생산자로 그려지는 예입니다.",
+          "explanationEn": "A CAD team and conversion tool may be producers or intermediate processors, so this is not a group of only downstream consumers in the stated model."
+        },
+        {
+          "id": "B",
+          "text": "CAD team, simulator, delivery.usdz",
+          "textKo": "CAD 팀, 시뮬레이터, delivery.usdz",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 섞인 목록] CAD 팀은 생산자, delivery.usdz는 산출물입니다. 소비자는 시뮬레이터뿐입니다.",
+          "explanationEn": "A USDZ file is an artifact, not a consuming party or application."
+        },
+        {
+          "id": "C",
+          "text": "Simulator, review tool, customer",
+          "textKo": "시뮬레이터, 리뷰 툴, 고객사",
+          "correct": true,
+          "explanationKo": "[정답] 소비자(Consumer)는 산출물을 받아 쓰는 쪽으로, 시뮬레이터, 리뷰 툴, 고객사가 예입니다.",
+          "explanationEn": "The simulator, review tool and customer can all consume delivered pipeline outputs in the stated workflow."
+        },
+        {
+          "id": "D",
+          "text": "robot_asset.usd, cell_layout.usda",
+          "textKo": "robot_asset.usd, cell_layout.usda",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 파일 = 소비자] 이 파일들은 단계 사이를 오가는 산출물입니다.",
+          "explanationEn": "Filenames identify artifacts; consumers are the people, teams or applications receiving and using them."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 소비자는 산출물을 받아 쓰는 시뮬레이터, 리뷰 툴, 고객사 같은 쪽입니다.\n\n왜 그런가요?\n생산자(Producer)는 CAD 팀, 시뮬레이션 팀, 변환 툴 등입니다. 산출물(Artifact)은 robot_asset.usd, cell_layout.usda, delivery.usdz 등입니다. 소비자(Consumer)는 시뮬레이터, 리뷰 툴, 고객사입니다.\n\n기억 팁: 만드는 쪽 → 파일 → 쓰는 쪽.\n\n다시 볼 곳: 레슨 「워크플로 다이어그램」 · 복습 키워드: 생산자, 산출물, 소비자",
+      "sourceIds": [
+        "R16",
+        "R17"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M9",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "The simulator, review tool and customer can all consume delivered pipeline outputs in the stated workflow."
+    },
+    {
+      "id": "QM-09-035",
+      "domainId": "D3",
+      "objectiveId": "3.3",
+      "lessonIds": [
+        "L-D3-03"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "Meshes in a robot asset bind materials through relationships targeting /Robot/Looks/Steel. The asset team moves the Looks scope to /Robot/Materials. What breaks?",
+      "stemKo": "로봇 에셋의 메시들이 /Robot/Looks/Steel을 가리키는 릴레이션십으로 재질을 바인딩합니다. 에셋팀이 Looks 스코프를 /Robot/Materials로 옮깁니다. 무엇이 깨집니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only the time samples, since moving prims clears their values",
+          "textKo": "타임 샘플만. 프림을 옮기면 값이 지워지기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이동 = 값 삭제] 문제는 값이 아니라 다른 곳에서 그 경로를 가리키는 참조들입니다.",
+          "explanationEn": "Moving a prim does not inherently clear all its time samples."
+        },
+        {
+          "id": "B",
+          "text": "References to the asset file, since its file name changed",
+          "textKo": "파일 이름이 바뀌었으므로 에셋 파일에 대한 레퍼런스",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 프림 이동 = 파일 이름 변경] 파일 이름은 그대로입니다. 바뀐 것은 파일 안의 프림 경로입니다.",
+          "explanationEn": "The prompt changes an internal prim path rather than the asset filename."
+        },
+        {
+          "id": "C",
+          "text": "Nothing, because USD updates relationship targets on a move",
+          "textKo": "없다. USD가 프림을 옮길 때 릴레이션십 타깃도 고쳐 준다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 자동 갱신] 작성된 타깃 경로는 그대로 남습니다. 이동을 추적하지 않습니다.",
+          "explanationEn": "Namespace-edit tools can update affected targets in supported cases, but arbitrary renames do not guarantee every dependent authored target is repaired."
+        },
+        {
+          "id": "D",
+          "text": "Relationship targets that still point to /Robot/Looks/Steel",
+          "textKo": "/Robot/Looks/Steel을 가리키는 릴레이션십 타깃",
+          "correct": true,
+          "explanationKo": "[정답] 프림 경로를 바꾸면 경로 기반 오버라이드와 릴레이션십 타깃이 깨집니다. 재질 바인딩이 갈 곳을 잃습니다.",
+          "explanationEn": "Any relationship still targeting the former path can become unresolved; migrate the binding targets and validate downstream consumers."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 프림 경로를 바꾸면 경로 기반 오버라이드와 릴레이션십 타깃이 깨집니다.\n\n왜 그런가요?\n에셋의 프림 경로는 다른 팀이 의존하는 인터페이스입니다. 파일 이름을 바꾸면 레퍼런스/서브레이어의 에셋 경로가 깨지고, 프림 경로를 바꾸면 경로 기반 오버라이드와 릴레이션십 타깃이 깨집니다.\n\n기억 팁: 프림 경로 = 약속된 주소.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 · 복습 키워드: 파일 이름 변경 vs 프림 경로 변경",
+      "sourceIds": [
+        "R15"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M9",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Any relationship still targeting the former path can become unresolved; migrate the binding targets and validate downstream consumers."
+    },
+    {
+      "id": "QM-09-041",
+      "domainId": "D3",
+      "objectiveId": "3.7",
+      "lessonIds": [
+        "L-D3-07"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "An incoming asset uses the texture path C:/Users/kim/tex/steel.png. Which part of the asset guideline does this break?",
+      "stemKo": "들어온 에셋이 텍스처 경로 C:/Users/kim/tex/steel.png를 씁니다. 에셋 가이드라인의 어느 부분을 어긴 것입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The tolerance rules, because the texture is too high-resolution",
+          "textKo": "허용 오차 규칙. 텍스처 해상도가 너무 높기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 해상도 문제] 해상도는 알 수 없습니다. 경로 방식이 규칙 위반입니다.",
+          "explanationEn": "The prompt identifies a workstation-specific path rather than an excessive texture resolution."
+        },
+        {
+          "id": "B",
+          "text": "The naming rules, because file names must not contain 'steel'",
+          "textKo": "명명 규칙. 파일 이름에 'steel'을 쓰면 안 되기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름 문제] 문제는 단어가 아니라 작성자 PC에만 있는 절대 경로입니다.",
+          "explanationEn": "The word steel is not inherently invalid in filenames; inspect the actual dependency path and consumer assumptions."
+        },
+        {
+          "id": "C",
+          "text": "The dependency rules: relative paths, no external absolute paths",
+          "textKo": "의존성 규칙: 상대 경로 사용, 외부 절대 경로 금지",
+          "correct": true,
+          "explanationKo": "[정답] 가이드라인의 의존성 항목은 상대 경로 사용, 텍스처 동봉 방식, 외부 절대 경로 금지를 정합니다. 개인 PC 경로는 다른 환경에서 깨집니다.",
+          "explanationEn": "An absolute local texture path violates the stated portable dependency policy and may fail elsewhere."
+        },
+        {
+          "id": "D",
+          "text": "The unit rules, because textures must declare metersPerUnit",
+          "textKo": "단위 규칙. 텍스처에도 metersPerUnit을 선언해야 하기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 텍스처에 단위] metersPerUnit은 레이어 메타데이터입니다. 텍스처 파일과 관계없습니다.",
+          "explanationEn": "Texture asset identifiers are not required to declare stage metersPerUnit."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 외부 절대 경로는 가이드라인의 의존성 규칙 위반입니다.\n\n왜 그런가요?\n가이드라인의 계약 항목에는 스키마, 의존성, 구성 선택이 있습니다. 의존성은 상대 경로 사용, 텍스처 동봉 방식, 외부 절대 경로 금지입니다. 작성자 PC에만 있는 절대 경로 텍스처는 깨끗한 환경에서 깨집니다.\n\n기억 팁: 남의 PC에서도 열리는 경로만.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 · 복습 키워드: 계약 항목 2: 스키마, 의존성, 구성 선택",
+      "sourceIds": [
+        "R15",
+        "R17"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M9",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "An absolute local texture path violates the stated portable dependency policy and may fail elsewhere."
+    },
+    {
+      "id": "QM-09-045",
+      "domainId": "D4",
+      "objectiveId": "4.2",
+      "lessonIds": [
+        "L-D4-02"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which Hydra component receives information from the render index and the scene delegate and actually produces the image?",
+      "stemKo": "렌더 인덱스와 씬 델리게이트의 정보를 받아 실제로 이미지를 만드는 Hydra 구성 요소는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The scene delegate itself",
+          "textKo": "씬 델리게이트 자신",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 넘기는 쪽 = 그리는 쪽] 씬 델리게이트는 장면 정보를 Hydra에 넘겨줄 뿐입니다.",
+          "explanationEn": "The scene delegate supplies scene data in classic Hydra rather than implementing the renderer itself."
+        },
+        {
+          "id": "B",
+          "text": "The render delegate",
+          "textKo": "렌더 델리게이트",
+          "correct": true,
+          "explanationKo": "[정답] 렌더 델리게이트는 렌더 인덱스와 씬 델리게이트의 정보를 받아 실제 이미지를 만드는 렌더러 연결부입니다.",
+          "explanationEn": "In the classic architecture, the render delegate provides renderer-specific implementation; Hydra tasks and render passes participate in producing the image."
+        },
+        {
+          "id": "C",
+          "text": "The render index alone",
+          "textKo": "렌더 인덱스 단독",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 대기열 = 프린터] 렌더 인덱스는 변경 사항과 그릴 대상을 관리하는 목록입니다.",
+          "explanationEn": "The render index manages scene representations and change tracking rather than being a renderer alone."
+        },
+        {
+          "id": "D",
+          "text": "The root layer of the stage",
+          "textKo": "스테이지의 루트 레이어",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어가 그린다] 레이어는 데이터를 담습니다. 이미지를 만들지 않습니다.",
+          "explanationEn": "The root layer contains authored scene description, not rendering execution."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 실제 이미지를 만드는 것은 렌더 델리게이트입니다.\n\n왜 그런가요?\n씬 델리게이트는 장면 정보를 넘겨주고(USD는 UsdImaging), 렌더 인덱스는 변경 사항과 그릴 대상을 관리합니다. 렌더 델리게이트(Render Delegate)는 렌더 인덱스와 씬 델리게이트의 정보를 받아 실제 이미지를 만드는 렌더러 연결부입니다. 비유로는 '프린터 드라이버'입니다.\n\n기억 팁: 렌더 델리게이트 = 프린터 드라이버.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'",
+      "sourceIds": [
+        "R18"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M9",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "In the classic architecture, the render delegate provides renderer-specific implementation; Hydra tasks and render passes participate in producing the image."
+    },
+    {
+      "id": "QM-09-052",
+      "domainId": "D4",
+      "objectiveId": "4.5",
+      "lessonIds": [
+        "L-D4-05"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A CAD gripper finger is 500 units long because it was modeled in millimeters (0.5 m). It is brought into a meters-based stage with no unit conversion. What happens, and where should it be handled?",
+      "stemKo": "CAD 그리퍼 손가락이 밀리미터로 모델링되어 길이가 500단위(0.5m)입니다. 단위 변환 없이 미터 기준 스테이지로 가져옵니다. 어떻게 되며, 어디서 처리해야 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "USD notices the millimeters and converts the finger on its own",
+          "textKo": "USD가 밀리미터임을 알아채고 손가락을 스스로 변환한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 자동 변환] 레퍼런스를 통해 가져와도 단위는 자동으로 바뀌지 않습니다.",
+          "explanationEn": "USD does not infer and automatically normalize every source unit convention."
+        },
+        {
+          "id": "B",
+          "text": "It reads as 500 m, 1000× too big; record 0.001 at extraction",
+          "textKo": "500m로 읽혀 1000배. 추출 때 0.001 기록",
+          "correct": true,
+          "explanationKo": "[정답] 500을 500m로 읽어 1000배 크게 보입니다. 1단계 추출에서 원본 단위(metersPerUnit = 0.001)를 기록하고 2단계에서 맞춥니다.",
+          "explanationEn": "Without conversion, 500 units in a meters-based stage means 500 m. Record 0.001 meters per source unit and apply the necessary scale conversion at the exchange boundary."
+        },
+        {
+          "id": "C",
+          "text": "It reads as 0.5 m, because USD assumes CAD data is millimeters",
+          "textKo": "USD는 CAD 데이터를 밀리미터로 가정하므로 0.5m로 읽힌다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: CAD = mm 가정] USD는 출처를 추측하지 않습니다. 단위는 metersPerUnit으로 기록해야 합니다.",
+          "explanationEn": "CAD origin does not cause USD to assume millimeters."
+        },
+        {
+          "id": "D",
+          "text": "It reads as 5 m; fix it by scaling the camera in the viewer",
+          "textKo": "5m로 읽힌다. 뷰어의 카메라를 조정해 고친다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 화면에서 해결] 카메라 조정은 데이터를 고치지 않습니다. 단위를 기록하고 변환해야 합니다.",
+          "explanationEn": "Camera scaling would hide rather than fix the physical size error."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 단위 변환 없이 가져오면 mm 숫자가 m로 읽혀 1000배 커지므로, 추출 단계에서 원본 단위를 기록합니다.\n\n왜 그런가요?\n밀리미터로 만든 CAD 모델은 500(= 0.5 m)처럼 숫자가 큽니다. 이것을 단위 변환 없이 미터 단위 스테이지에 가져오면 500을 500 m로 읽어 로봇이 1000배 크게 보입니다. 그래서 1단계 추출에서 원본 단위(metersPerUnit = 0.001)를 정확히 기록하고, 2단계에서 맞춥니다.\n\n기억 팁: mm 숫자를 m로 읽으면 1000배.\n\n다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 · 복습 키워드: 단위를 빠뜨리면 생기는 일",
+      "sourceIds": [
+        "R16",
+        "R25"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M9",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Without conversion, 500 units in a meters-based stage means 500 m. Record 0.001 meters per source unit and apply the necessary scale conversion at the exchange boundary."
+    },
+    {
+      "id": "QM-10-023",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Why is it a good habit to set defaultPrim in every asset file?",
+      "stemKo": "모든 에셋 파일에 defaultPrim을 지정하는 것이 좋은 습관인 이유는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It locks the asset so no one can override it later",
+          "textKo": "에셋을 잠가 나중에 아무도 덮어쓰지 못한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: defaultPrim = 잠금] defaultPrim은 덮어쓰기를 막지 않습니다.",
+          "explanationEn": "defaultPrim names a default external composition target; it does not lock the asset or prevent overrides."
+        },
+        {
+          "id": "B",
+          "text": "It makes the asset file load faster on every machine",
+          "textKo": "모든 PC에서 에셋 파일이 더 빨리 열린다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: defaultPrim = 속도] defaultPrim은 레퍼런스 대상을 정할 뿐, 로딩 속도와 관계없습니다.",
+          "explanationEn": "defaultPrim identifies a default target, not a performance guarantee; actual loading depends on scene and tool."
+        },
+        {
+          "id": "C",
+          "text": "References can then omit the prim path safely",
+          "textKo": "레퍼런스가 프림 경로를 생략해도 안전하다",
+          "correct": true,
+          "explanationKo": "[정답] 프림 경로를 생략한 레퍼런스는 대상 레이어의 defaultPrim을 씁니다. 지정해 두면 그런 레퍼런스가 실패하지 않습니다.",
+          "explanationEn": "A valid defaultPrim lets external references omit a target path when the designated root is the intended asset interface."
+        },
+        {
+          "id": "D",
+          "text": "It is required before the file can be saved at all",
+          "textKo": "파일을 저장하려면 반드시 있어야 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 저장 조건] defaultPrim 없이도 저장할 수 있습니다. 문제는 경로 없는 레퍼런스입니다.",
+          "explanationEn": "Layers can be saved without defaultPrim, although reusable assets benefit from defining it."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. defaultPrim을 지정하면 프림 경로 없는 레퍼런스도 대상 프림을 찾습니다.\n\n왜 그런가요?\nreferences = @./robot.usda@</Robot> 처럼 파일과 프림 경로를 지정하며, 프림 경로를 생략하면 대상 레이어의 defaultPrim이 사용됩니다. 그래서 에셋 파일에는 defaultPrim을 지정하는 것이 좋은 습관입니다.\n\n기억 팁: 에셋엔 defaultPrim.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 · 복습 키워드: 레퍼런스: 프림을 지정한 위치로 가져오기",
+      "sourceIds": [
+        "R10",
+        "R09"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M10",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "A valid defaultPrim lets external references omit a target path when the designated root is the intended asset interface."
+    },
+    {
+      "id": "QM-10-027",
+      "domainId": "D2",
+      "objectiveId": "2.6",
+      "lessonIds": [
+        "L-D2-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "In the gripper set, the 'suction' variant defines /Robot/Cup and the 'finger' variant defines /Robot/FingerL. After 'finger' is selected, which prims does a default traversal return?",
+      "stemKo": "gripper 세트에서 'suction' 배리언트는 /Robot/Cup을, 'finger' 배리언트는 /Robot/FingerL을 정의합니다. 'finger'를 선택한 뒤 기본 순회는 어떤 프림을 돌려줍니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "/Robot and /Robot/FingerL",
+          "textKo": "/Robot과 /Robot/FingerL",
+          "correct": true,
+          "explanationKo": "[정답] 선택을 바꾸면 자식 프림 구성도 바뀝니다. 선택되지 않은 배리언트의 프림은 보이지 않습니다.",
+          "explanationEn": "Assuming these are the only eligible composed prims, the finger selection contributes Robot and FingerL, not Cup."
+        },
+        {
+          "id": "B",
+          "text": "/Robot, /Robot/Cup and /Robot/FingerL",
+          "textKo": "/Robot, /Robot/Cup, /Robot/FingerL 모두",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 모든 배리언트가 보인다] 선택되지 않은 suction 배리언트의 Cup은 합성되지 않습니다.",
+          "explanationEn": "Unselected variant content is not composed alongside the selected alternative."
+        },
+        {
+          "id": "C",
+          "text": "/Robot and /Robot/Cup",
+          "textKo": "/Robot과 /Robot/Cup",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 처음 선택이 남는다] 선택을 finger로 바꿨으므로 Cup 대신 FingerL이 나타납니다.",
+          "explanationEn": "Cup is supplied by the unselected suction variant."
+        },
+        {
+          "id": "D",
+          "text": "Only /Robot, since variant prims are hidden",
+          "textKo": "/Robot만. 배리언트 프림은 숨겨지기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 배리언트 프림은 순회 안 됨] 선택된 배리언트의 프림은 일반 프림처럼 Traverse()에 나옵니다.",
+          "explanationEn": "Selected variant content can contribute normal traversable prims."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 배리언트 선택을 바꾸면 선택된 배리언트의 자식 프림만 나타납니다.\n\n왜 그런가요?\ngripper 세트의 'suction' 배리언트에 /Robot/Cup이, 'finger' 배리언트에 /Robot/FingerL이 있다면, 'finger'로 바꾼 뒤에는 /Robot과 /Robot/FingerL이 Traverse()에 나타납니다. 선택되지 않은 배리언트의 프림은 보이지 않습니다.\n\n기억 팁: 선택한 것만 존재.\n\n다시 볼 곳: 레슨 「배리언트 세트」 · 복습 키워드: 선택을 바꾸면 자식 프림 구성도 바뀐다",
+      "sourceIds": [
+        "R11",
+        "R29"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M10",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Assuming these are the only eligible composed prims, the finger selection contributes Robot and FingerL, not Cup."
+    },
+    {
+      "id": "QM-10-037",
+      "domainId": "D3",
+      "objectiveId": "3.6",
+      "lessonIds": [
+        "L-D3-06"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "In a multi-team USD pipeline, where do most problems tend to appear?",
+      "stemKo": "여러 팀이 일하는 USD 파이프라인에서 문제는 주로 어디서 생깁니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "At handoffs, when work passes between teams",
+          "textKo": "작업이 팀 사이로 넘어가는 핸드오프",
+          "correct": true,
+          "explanationKo": "[정답] 핸드오프는 한 팀의 결과물이 다음 팀으로 넘어가는 순간이며, 여기서 문제가 가장 많이 생깁니다.",
+          "explanationEn": "Handoffs are a common risk because data contracts, ownership, dependencies and assumptions change between producers and consumers. This is a workflow principle, not a universal measured statistic."
+        },
+        {
+          "id": "B",
+          "text": "Inside a single artist's private scratch files",
+          "textKo": "한 아티스트가 혼자 쓰는 개인 연습 파일 안",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 개인 파일이 원인] 개인 파일은 다른 팀에 영향을 주지 않습니다. 문제는 넘겨줄 때 생깁니다.",
+          "explanationEn": "Private files can also have errors, but the stated multi-team concern is boundary integration."
+        },
+        {
+          "id": "C",
+          "text": "Only when the final USDZ is opened by a customer",
+          "textKo": "최종 USDZ 파일을 고객이 처음 열 때만",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 마지막에만 문제] 문제는 마지막이 아니라 각 핸드오프에서 이미 생깁니다.",
+          "explanationEn": "Compatibility and dependency failures can arise at earlier handoffs; validate required features before delivery."
+        },
+        {
+          "id": "D",
+          "text": "In the renderer, while frames are being drawn",
+          "textKo": "렌더러가 프레임을 그리는 도중",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 렌더 단계 탓] 렌더 오류도 있지만, 대부분의 문제는 팀 사이에서 데이터가 넘어갈 때(경로·단위·누락) 생깁니다.",
+          "explanationEn": "Rendering is only one of several possible failure points."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 문제는 결과물이 팀 사이로 넘어가는 핸드오프에서 가장 많이 생깁니다.\n\n왜 그런가요?\n핸드오프(handoff)는 한 팀의 결과물이 다음 팀으로 넘어가는 순간입니다. 여기서 문제가 가장 많이 생깁니다. 좋은 핸드오프에는 무엇을 넘기는지, 무엇을 보장하는지, 어떤 검사를 통과했는지가 명시되어야 합니다.\n\n기억 팁: 넘겨줄 때가 위험하다.\n\n다시 볼 곳: 레슨 「의존성과 핸드오프」 · 복습 키워드: 핸드오프란",
+      "sourceIds": [
+        "R16",
+        "R15"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M10",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Handoffs are a common risk because data contracts, ownership, dependencies and assumptions change between producers and consumers. This is a workflow principle, not a universal measured statistic."
+    },
+    {
+      "id": "QM-10-046",
+      "domainId": "D4",
+      "objectiveId": "4.2",
+      "lessonIds": [
+        "L-D4-02"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "After switching a viewport from Storm to a path-tracing render delegate, a teammate searches the layers to find which opinions changed. What should you tell them?",
+      "stemKo": "뷰포트를 Storm에서 패스 트레이싱 렌더 델리게이트로 바꾼 뒤, 동료가 어떤 오피니언이 바뀌었는지 레이어를 뒤집니다. 무엇이라고 알려 줘야 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Check the root layer, which the new renderer rewrote",
+          "textKo": "새 렌더러가 다시 쓴 루트 레이어를 확인하라",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 렌더러가 루트를 고친다] 데이터 흐름은 한 방향입니다. 렌더 델리게이트는 스테이지 쪽으로 쓰지 않습니다.",
+          "explanationEn": "Changing the viewport renderer does not inherently rewrite the root layer."
+        },
+        {
+          "id": "B",
+          "text": "Check the session layer, where delegates store settings",
+          "textKo": "델리게이트가 설정을 저장하는 세션 레이어를 확인하라",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 델리게이트가 세션에 쓴다] 렌더러 교체는 레이어에 기록되지 않습니다.",
+          "explanationEn": "A host may separately persist settings, but there is no required session-layer edit simply from changing render delegates."
+        },
+        {
+          "id": "C",
+          "text": "Nothing changed; delegates write no opinions",
+          "textKo": "바뀐 것은 없다. 델리게이트는 오피니언을 쓰지 않는다",
+          "correct": true,
+          "explanationKo": "[정답] 렌더 델리게이트는 레이어에 오피니언을 쓰지 않습니다. 렌더러 교체는 USD 데이터 변경이 아닙니다.",
+          "explanationEn": "The render-delegate switch itself need not change authored USD opinions; any host-specific setting persistence is a separate operation."
+        },
+        {
+          "id": "D",
+          "text": "Check every material, since delegates convert them",
+          "textKo": "델리게이트가 변환한 모든 재질을 확인하라",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 델리게이트가 재질 수정] 렌더러마다 해석은 다를 수 있지만, 재질 데이터 자체를 고치지는 않습니다.",
+          "explanationEn": "Changing a renderer does not automatically convert or rewrite authored materials."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 렌더 델리게이트는 레이어에 오피니언을 쓰지 않으므로 렌더러 교체는 데이터 변경이 아닙니다.\n\n왜 그런가요?\nHydra의 데이터 흐름은 한 방향입니다. 렌더 델리게이트에서 스테이지 쪽으로 무언가를 다시 써 넣지 않습니다. 시험 포인트: 렌더 델리게이트는 레이어에 오피니언을 쓰지 않습니다. 렌더러 교체는 USD 데이터 변경이 아닙니다.\n\n기억 팁: 렌더러는 읽기만 한다.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 5단계 '시험 포인트 세 가지'",
+      "sourceIds": [
+        "R18"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M10",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "The render-delegate switch itself need not change authored USD opinions; any host-specific setting persistence is a separate operation."
+    },
+    {
+      "id": "QM-10-048",
+      "domainId": "D4",
+      "objectiveId": "4.3",
+      "lessonIds": [
+        "L-D4-03"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Two reviewers see the robot framed differently: one wide, one close-up. Renderer and lights match. Which item should they align?",
+      "stemKo": "두 리뷰어가 로봇을 다르게 봅니다. 한 명은 넓게, 한 명은 가까이 봅니다. 렌더러와 조명은 같습니다. 무엇을 맞춰야 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The display transform used by each viewer app",
+          "textKo": "뷰어 앱마다 쓰는 디스플레이 변환",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 색 설정과 혼동] 디스플레이 변환은 색감에 영향을 줄 뿐, 화면 구도(넓게/가깝게)는 카메라와 초점 거리가 정합니다.",
+          "explanationEn": "Display transforms affect color appearance, not normally camera framing."
+        },
+        {
+          "id": "B",
+          "text": "Which camera prim and focal length they use",
+          "textKo": "쓰는 카메라 프림과 초점 거리",
+          "correct": true,
+          "explanationKo": "[정답] 카메라(어떤 카메라 프림, 초점 거리)를 맞춰야 같은 구도로 비교할 수 있습니다.",
+          "explanationEn": "Align the selected camera, camera transform and lens settings such as focal length and aperture to reproduce framing."
+        },
+        {
+          "id": "C",
+          "text": "The time code per second setting of the stage",
+          "textKo": "스테이지에 정한 초당 타임코드 설정",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 시간 = 구도] timeCodesPerSecond는 시간 해석입니다. 구도와 관계없습니다.",
+          "explanationEn": "The time-code rate does not by itself establish matching camera framing."
+        },
+        {
+          "id": "D",
+          "text": "The file extension of the robot asset layer",
+          "textKo": "로봇 에셋 레이어의 파일 확장자",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 확장자 = 구도] 확장자는 화면 구도와 아무 관계가 없습니다. 구도는 카메라 프림의 위치와 렌즈 어트리뷰트가 정합니다.",
+          "explanationEn": "File extensions do not specify a camera viewpoint."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 구도 차이는 카메라 프림과 초점 거리를 맞춰 해결합니다.\n\n왜 그런가요?\n컬러 매니지먼트(색 공간, 디스플레이 변환)를 맞춥니다. 카메라(어떤 카메라 프림, 초점 거리)와 조명(어떤 조명 레이어 사용)도 맞춥니다.\n\n기억 팁: 구도 = 카메라.\n\n다시 볼 곳: 레슨 「시각화 전략」 · 복습 키워드: 색 관리, 카메라, 조명",
+      "sourceIds": [
+        "R18",
+        "R11"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M10",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Align the selected camera, camera transform and lens settings such as focal length and aperture to reproduce framing."
+    },
+    {
+      "id": "QM-10-053",
+      "domainId": "D4",
+      "objectiveId": "4.6",
+      "lessonIds": [
+        "L-D4-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "500 instanceable conveyor modules share one prototype. Can each module still be placed at its own position in the factory?",
+      "stemKo": "instanceable 컨베이어 모듈 500개가 프로토타입 하나를 공유합니다. 각 모듈을 공장 안 자기 위치에 따로 놓을 수 있습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "By editing positions through the instance proxies",
+          "textKo": "인스턴스 프록시를 통해 위치를 고쳐서",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 프록시 편집] 인스턴스 프록시는 편집할 수 없습니다. 위치는 인스턴스 루트에 적습니다.",
+          "explanationEn": "An instance proxy descendant is not the ordinary place to author an independent instance-root transform."
+        },
+        {
+          "id": "B",
+          "text": "No; all instances must sit at the prototype's position",
+          "textKo": "없다. 모든 인스턴스가 프로토타입 위치에 있어야 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 공유 = 같은 위치] 공유되는 것은 내부 구조입니다. 루트의 위치는 각자 다릅니다.",
+          "explanationEn": "Shared prototypes do not require every instance to have the same world placement."
+        },
+        {
+          "id": "C",
+          "text": "Yes, but instancing must be turned off first",
+          "textKo": "그렇다. 단, 먼저 인스턴싱을 꺼야 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 인스턴싱 해제 필요] 인스턴스 루트의 변환은 인스턴싱을 끄지 않아도 각자 가질 수 있습니다.",
+          "explanationEn": "Native instance roots can have independent transforms while sharing a prototype; separate placement does not require de-instancing."
+        },
+        {
+          "id": "D",
+          "text": "Yes; each instance root has its own transform",
+          "textKo": "있다. 인스턴스 루트마다 자기 위치를 가진다",
+          "correct": true,
+          "explanationKo": "[정답] 인스턴스 루트는 각자의 위치(transform)를 가지며, 배리언트 선택 같은 오피니언도 작성할 수 있습니다.",
+          "explanationEn": "Each instance root can have its own placement transform while sharing compatible prototype content."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 인스턴스 루트는 각자 위치를 가지므로 공유해도 서로 다른 곳에 놓을 수 있습니다.\n\n왜 그런가요?\n인스턴스 루트(instanceable 프림 자체)는 각자의 위치(transform)를 가지며, 배리언트 선택 같은 오피니언도 작성할 수 있습니다. 배리언트 선택이 다르면 별도 프로토타입이 생깁니다.\n\n기억 팁: 속은 공유, 위치는 각자.\n\n다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 · 복습 키워드: 인스턴스 루트는 각자 다를 수 있다",
+      "sourceIds": [
+        "R26",
+        "R19"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M10",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Each instance root can have its own placement transform while sharing compatible prototype content."
+    },
+    {
+      "id": "QM-10-055",
+      "domainId": "D4",
+      "objectiveId": "4.8",
+      "lessonIds": [
+        "L-D4-08"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A new team member needs the OpenUSD API reference and the specification. Where should they look first?",
+      "stemKo": "새 팀원이 OpenUSD API 레퍼런스와 사양을 찾아야 합니다. 어디부터 봐야 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The AOUSD member list, which documents each API call",
+          "textKo": "API 호출을 하나씩 설명하는 AOUSD 회원 목록",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 회원 목록 = 문서] 회원 목록은 API 문서가 아닙니다. API 동작은 공식 API 레퍼런스와 사양 문서에서 확인해야 합니다.",
+          "explanationEn": "The alliance member list is not the OpenUSD API reference."
+        },
+        {
+          "id": "B",
+          "text": "A vendor's product page about its USD support",
+          "textKo": "어느 벤더의 USD 지원 제품 소개 페이지",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 벤더 자료 우선] 벤더 페이지는 그 제품 이야기입니다. API 참조와 사양은 openusd.org 공식 문서와 저장소에서 먼저 찾습니다.",
+          "explanationEn": "A vendor page may describe product support but is not the primary API or specification reference."
+        },
+        {
+          "id": "C",
+          "text": "openusd.org docs and the open-source repository",
+          "textKo": "openusd.org 공식 문서와 오픈소스 저장소",
+          "correct": true,
+          "explanationKo": "[정답] 커뮤니티 자원으로 오픈소스 저장소와 openusd.org 공식 문서(API, 스펙, 툴셋), NVIDIA Learn OpenUSD 커리큘럼, 포럼이 있습니다.",
+          "explanationEn": "Start with the official OpenUSD documentation and source repository for API behavior, and the official AOUSD specification resources for normative standards where applicable."
+        },
+        {
+          "id": "D",
+          "text": "Code comments in sample USDA files found online",
+          "textKo": "인터넷에서 찾은 예제 USDA 파일의 주석",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 비공식 자료] 예제 파일 주석은 정확성과 최신성을 보장하지 않습니다. 공식 문서와 저장소가 기준입니다.",
+          "explanationEn": "Examples can aid learning but cannot replace authoritative documentation and specifications."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. API와 사양은 openusd.org 공식 문서와 오픈소스 저장소에서 찾습니다.\n\n왜 그런가요?\n커뮤니티 자원에는 오픈소스 저장소와 openusd.org 공식 문서(API, 스펙, 툴셋), NVIDIA Learn OpenUSD 커리큘럼, 포럼과 커뮤니티 토론이 있습니다.\n\n기억 팁: 공식 문서부터.\n\n다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 · 복습 키워드: 커뮤니티 자원",
+      "sourceIds": [
+        "R22",
+        "SRC-AOUSD-PR"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M10",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Start with the official OpenUSD documentation and source repository for API behavior, and the official AOUSD specification resources for normative standards where applicable."
     }
   ]
 }
