@@ -91,8 +91,8 @@
           "text": "The flattened file cannot be opened without the original layers",
           "textKo": "평탄화한 파일은 원래 레이어 없이 열 수 없다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 평탄화 결과는 의존적] 평탄화 결과는 레이어 하나로 독립적으로 열립니다.",
-          "explanationEn": "The flattened layer no longer requires the original composition layers to resolve the same authored opinions, although external assets may remain."
+          "explanationKo": "[오답] 전체 스테이지 평탄화는 원래 합성 레이어 아크를 해소하지만 텍스처 등 외부 리소스는 여전히 필요할 수 있습니다.",
+          "explanationEn": "Stage flattening resolves original composition layer arcs but may still depend on external assets."
         },
         {
           "id": "C",
@@ -140,8 +140,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "shot.usda has subLayers = [layout.usda, lighting.usda] and is opened as a stage. How many layers are in the stage's root layer stack?",
-      "stemKo": "shot.usda의 subLayers = [layout.usda, lighting.usda]이고, 이 파일을 스테이지로 엽니다. 스테이지의 루트 레이어 스택에는 레이어가 몇 개 있습니까?",
+      "stem": "shot.usda has exactly two direct sublayers, layout.usda and lighting.usda, with no nested sublayers. It is opened with the usual empty session layer. How many layers does stage.GetLayerStack() return by default?",
+      "stemKo": "shot.usda에는 직접 서브레이어 layout.usda와 lighting.usda 두 개만 있고 중첩 서브레이어는 없습니다. 일반적인 빈 세션 레이어와 함께 열었습니다. stage.GetLayerStack()은 기본적으로 몇 개 레이어를 반환합니까?",
       "options": [
         {
           "id": "A",
@@ -156,8 +156,8 @@
           "text": "3, the root plus two sublayers",
           "textKo": "3개, 루트와 서브레이어 두 개",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 세션 레이어 누락] 스테이지는 루트보다 강한 세션 레이어를 하나 더 둡니다. 그래서 하나가 더 있습니다.",
-          "explanationEn": "This counts the root and sublayers but omits the session layer."
+          "explanationKo": "[오답] 세션을 제외하면 3개이지만 이 예의 기본 호출은 존재하는 세션을 포함합니다.",
+          "explanationEn": "Three excludes the session, which the default call includes in this scenario."
         },
         {
           "id": "C",
@@ -177,7 +177,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 세션 레이어 + 루트 + 서브레이어 2개 = 4개입니다.\n\n왜 그런가요?\n스테이지를 열면 루트 레이어 위에 가장 강한 세션 레이어가 만들어지고, 루트가 연결한 서브레이어가 그 아래로 이어집니다. 세션 레이어는 저장되지 않는 임시 편집용 레이어입니다.\n\n기억 팁: 세션 > 루트 > 서브레이어.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 5단계 '알아 둘 레이어 두 가지: 루트 레이어와 세션 레이어'",
+      "explanationKo": "정답: C. 기본 GetLayerStack()은 존재하는 세션 레이어를 포함합니다. 이 예에서는 세션, 루트, 서브레이어 두 개로 4개입니다. GetLayerStack(False) 또는 세션이 없으면 3개가 될 수 있습니다.\n\n복습: 스테이지·레이어·프림·프로퍼티.",
       "sourceIds": [
         "R01",
         "R21"
@@ -438,7 +438,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 패키지를 레퍼런스하고 변경은 내 레이어에 적습니다.\n\n왜 그런가요?\nUSDZ는 전달용이지만 패키지 안의 레이어를 그대로 열어 읽을 수 있습니다. 그래서 샷 레이어에서 레퍼런스하고, 위치와 색은 비파괴 방식으로 내 레이어에 덮어쓰면 됩니다. 포맷은 강도에 영향을 주지 않습니다.\n\n기억 팁: 받은 상자는 열지 말고 위에 덧쓴다.\n\n다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 · 복습 키워드: .usdz: 배달 상자, 작업 파일이 아니다",
+      "explanationKo": "정답: A. 패키지의 대상이 유효하고 해석되며 필요한 경로가 편집 가능하다면 샷 레이어에서 참조하고 더 강한 오피니언을 작성합니다. 패키지 자체는 변경하지 않습니다.\n\n복습: USD 파일 포맷: usda, usdc, usd, usdz.",
       "sourceIds": [
         "R04",
         "R33"
@@ -612,8 +612,8 @@
           "text": "The value taken from the weakest layer in the layer stack",
           "textKo": "레이어 스택에서 가장 약한 레이어가 가진 값",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 폴백 = 가장 약한 오피니언] 작성된 값은 아무리 약해도 오피니언입니다. 폴백은 작성된 값이 하나도 없을 때 씁니다.",
-          "explanationEn": "A valid authored value can override a schema fallback even if its layer is weak."
+          "explanationKo": "[오답] 약한 작성 값도 유효한 오피니언입니다. 폴백은 해당 질의에서 적용 가능한 작성 값이 해소되지 않을 때 쓰이는 스키마 정의 값입니다.",
+          "explanationEn": "A weak authored value is still an opinion; schema fallback applies when no applicable authored value resolves."
         },
         {
           "id": "C",
@@ -633,7 +633,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 폴백 값은 값이 작성되지 않았을 때 스키마가 주는 기본값입니다.\n\n왜 그런가요?\n타입 스키마는 어떤 프로퍼티가 있고, 값이 없을 때 쓸 폴백 값이 무엇인지 정의합니다. 그래서 작성하지 않은 어트리뷰트도 Get()으로 폴백 값을 얻습니다.\n\n기억 팁: fallback = 스키마가 준비한 비상 값.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 · 복습 키워드: 폴백(fallback) 값",
+      "explanationKo": "정답: A. 스키마 폴백은 해당 질의에 적용 가능한 작성 값이 해소되지 않을 때 스키마 정의가 제공하는 값입니다. 약한 레이어 값이나 시간 0 샘플과 다릅니다. 값 차단과 질의 시간 등도 고려합니다.\n\n복습: 스키마: 타입 스키마(IsA)와 API 스키마.",
       "sourceIds": [
         "R05",
         "R32"

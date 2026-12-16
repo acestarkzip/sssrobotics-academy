@@ -89,7 +89,7 @@ for(const id of ['Q-D1-067','Q-D4-051','QM-09-046']){
 assert(!liveById.get('Q-D1-002').explanationKo.includes('오답 A는'));
 assert(!liveById.get('Q-D4-010').explanationKo.includes('선택지 A의 함정'));
 const bilingualArchive=read('content/associate-v2/questions.previous-bilingual-v4-20261215.json').questions;
-assert.equal(bilingualArchive.length,84);
+assert.equal(bilingualArchive.length,89);
 const revisionStart=html.indexOf('function questionRevision('),revisionEnd=html.indexOf('function cleanBankDraft(',revisionStart);
 vm.runInContext(html.slice(revisionStart,revisionEnd),ctx);
 for(const old of bilingualArchive){
@@ -98,7 +98,7 @@ for(const old of bilingualArchive){
  assert.deepEqual(current.options.map(o=>[o.id,o.correct]),old.options.map(o=>[o.id,o.correct]));
  assert.notEqual(ctx.questionRevision(current),ctx.questionRevision(old));
 }
-assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',84)"));
+assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',89)"));
 console.log('PASS: 850 canonical bilingual question and explanation fields, 3400 options, objective links, answer IDs, targeted language parity and archived prior revisions');
 
 /* v4.0 stage 2: guard targeted Korean technical qualifications. */
@@ -364,3 +364,16 @@ for(const id of ["QM-02-017","QM-02-023","QM-02-029","QM-02-039","QM-02-045","QM
 assert(liveById.get('QM-02-023').options.find(o=>o.id==='A').text.includes('through that arc'));
 assert(liveById.get('QM-02-029').stem.includes('actual scenegraph instance'));
 assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core Specification'));
+
+/* Intensive stage 22: exact prior revision recovery for M4/M5. */
+{
+ const src=html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'));
+ const r=new Function(src+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
+ for(const form of ['M4','M5']){
+  const ids=["QM-04-021","QM-04-045","QM-04-051","QM-04-053","QM-05-003"].filter(id=>id.startsWith('QM-0'+form.slice(1)+'-'));
+  const current=Array.from(liveById.values()).filter(q=>q.id.startsWith('QM-0'+form.slice(1)+'-')).sort((a,b)=>a.id.localeCompare(b.id));assert.equal(current.length,55);
+  const qs=current.map(q=>ids.includes(q.id)?bilingualArchive.filter(x=>x.id===q.id).slice(-1)[0]:q);assert(qs.every(Boolean));const pos=qs.findIndex(q=>ids.includes(q.id));assert(pos>=0);const now=Date.now();
+  const saved=r.serializeBank({id:'stage22-'+form,qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:qs[0].answer,[pos]:qs[pos].answer},flags:[0,pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form});
+  assert.equal(r.restoreBankDraft(saved,current),null);const restored=r.restoreBankDraft(saved,r.priorRevisionPool(saved,current,bilingualArchive));assert(restored);assert.deepEqual(r.serializeBank(restored),saved);
+ }
+}

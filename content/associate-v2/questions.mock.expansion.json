@@ -11415,7 +11415,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 예. 함께 쓸 수 있고, 충돌하면 레퍼런스가 이깁니다.\n\n왜 그런가요?\n컴포지션 메커니즘은 함께 쓸 수 있습니다. 예를 들어 가벼운 구조는 레퍼런스로, 무거운 메시는 페이로드로 같은 프림에 연결할 수 있습니다. 강도 순서에서 페이로드(P)는 레퍼런스(R)보다 약합니다.\n\n기억 팁: 아크는 섞어 쓰고, 강도는 LIVRPS로.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 · 복습 키워드: 아크는 조합해서 쓴다",
+      "explanationKo": "정답: D. 두 아크는 함께 쓸 수 있습니다. 둘 다 유효하게 합성되고 동일 스칼라 값에 직접 충돌하는 경우 레퍼런스가 페이로드보다 강합니다. 언로드된 페이로드는 기여하지 않으며 중첩 아크의 실제 합성 구조는 별도 확인합니다.\n\n복습: 컴포지션 메커니즘 개요.",
       "sourceIds": [
         "R09",
         "R10"
@@ -11540,12 +11540,12 @@
           "text": "Undefined; USD reports a composition error",
           "textKo": "정해지지 않는다. USD가 컴포지션 오류를 보고한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 충돌 = 오류] 오피니언 충돌은 오류가 아닙니다. 강도 순서로 언제나 하나가 정해집니다.",
-          "explanationEn": "Competing valid opinions do not inherently produce a composition error or an undefined result."
+          "explanationKo": "[오답] 이 예의 유효한 스칼라 값 충돌 자체는 합성 오류가 아닙니다.",
+          "explanationEn": "The valid scalar conflict here is not itself a composition error."
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 레퍼런스(R)가 스페셜라이즈(S)보다 강하므로 3입니다.\n\n왜 그런가요?\n스페셜라이즈는 인헤릿처럼 클래스 프림의 오피니언을 전파하지만, 강도는 가장 약한 S입니다. 그래서 레퍼런스나 로컬 값이 있으면 그쪽이 이깁니다.\n\n기억 팁: S는 맨 끝, 누구에게나 진다.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS'",
+      "explanationKo": "정답: C. 직접적인 스칼라 충돌에서 레퍼런스의 x=3이 스페셜라이즈의 x=1보다 강합니다. 값을 더하지 않습니다. 리스트 편집과 중첩 합성에는 별도 규칙이 있습니다.\n\n복습: 강도 순서: LIVRPS와 LIVERPS.",
       "sourceIds": [
         "R12",
         "R08"
@@ -11639,16 +11639,16 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A team used inherits to give all conveyors a default speed, then found that the class value overrides the speeds chosen in each conveyor's variant. They want a default that anything can override. Which arc should they use instead?",
-      "stemKo": "한 팀이 모든 컨베이어에 기본 속도를 주려고 인헤릿을 썼는데, 클래스 값이 각 컨베이어 배리언트에서 고른 속도를 덮어써 버렸습니다. 무엇이든 덮어쓸 수 있는 기본값이 필요합니다. 대신 어느 아크를 써야 합니까?",
+      "stem": "A team used inherits to give conveyors a baseline speed, but the class value masks each conveyor's selected variant speed. Which arc better supplies a weak baseline that applicable variant opinions can override in this direct comparison?",
+      "stemKo": "컨베이어 기본 속도를 인헤릿으로 지정했더니 클래스 값이 선택된 배리언트 속도를 가렸습니다. 이 직접 비교에서 배리언트 오피니언이 덮어쓸 수 있는 약한 기본값에는 어떤 아크가 적합합니까?",
       "options": [
         {
           "id": "A",
           "text": "Specializes",
           "textKo": "스페셜라이즈(Specializes)",
           "correct": true,
-          "explanationKo": "[정답] 스페셜라이즈는 가장 약한 강도로 기본 오피니언을 줍니다. 배리언트, 레퍼런스, 로컬 값이 모두 이를 덮어쓸 수 있습니다.",
-          "explanationEn": "Specializes provides the weak class contribution needed for this design."
+          "explanationKo": "[정답] 이 직접 비교에서 스페셜라이즈는 배리언트보다 약합니다.",
+          "explanationEn": "Specializes supplies a weak baseline relative to applicable variant opinions in this direct comparison."
         },
         {
           "id": "B",
@@ -11676,7 +11676,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 덮어쓸 수 있는 약한 기본값은 스페셜라이즈로 줍니다.\n\n왜 그런가요?\n'모든 같은 종류 프림에 한 번에 수정 사항 전파'는 인헤릿, '기본값은 제공하되 어디서든 덮어쓸 수 있게'는 스페셜라이즈입니다. 가장 약한 기본값이 필요한데 인헤릿을 쓰면 의도보다 강한 오피니언이 됩니다.\n\n기억 팁: 강제 전파 = 인헤릿, 약한 기본값 = 스페셜라이즈.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 · 복습 키워드: 일괄 전파는 인헤릿, 덮어쓸 수 있는 기본값은 스페셜라이즈",
+      "explanationKo": "정답: A. 직접 강도 비교에서 스페셜라이즈는 배리언트보다 약한 기본 오피니언을 제공합니다. 중첩 아크에서는 실제 합성 구조를 추적합니다.\n\n복습: 요구사항에 맞는 아크 선택.",
       "sourceIds": [
         "R08",
         "R09"
@@ -11741,7 +11741,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 강한 서브레이어 + 배리언트 세트 + instanceable 레퍼런스의 조합입니다.\n\n왜 그런가요?\n요구사항을 하나씩 구조로 번역합니다. '여러 팀이 같은 경로에 작업하고 한쪽이 이겨야 함' → 서브레이어 순서, '여러 대안 중 선택' → 배리언트 세트, '같은 에셋을 여러 위치에, 반복이 많음' → instanceable 레퍼런스. 여러 요구가 동시에 있으면 아크를 조합합니다.\n\n기억 팁: 요구 하나에 아크 하나, 그리고 조합.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 · 복습 키워드: 같은 에셋을 여러 위치에 배치 → 레퍼런스",
+      "explanationKo": "정답: C. 같은 샷 레이어 스택의 직접 충돌에서는 안전 레이어를 레이아웃보다 앞에 둡니다. 공구는 배리언트로 선택하고 반복 에셋은 실제 인스턴스가 성립하고 키가 호환될 때 구조를 공유합니다. USD 강도는 물리 엔진이나 실제 안전 제어를 대신하지 않습니다.\n\n복습: 요구사항에 맞는 아크 선택.",
       "sourceIds": [
         "R08",
         "R09"
@@ -11793,8 +11793,8 @@
           "text": "The prim named by robot.usda's defaultPrim",
           "textKo": "robot.usda의 defaultPrim 프림",
           "correct": true,
-          "explanationKo": "[정답] 프림 경로를 생략하면 대상 레이어의 defaultPrim이 사용됩니다. 그래서 에셋 파일에 defaultPrim을 지정하는 것이 좋은 습관입니다.",
-          "explanationEn": "The valid defaultPrim identifies the referenced source root when the prim path is omitted."
+          "explanationKo": "[정답] 유효한 defaultPrim이 대상입니다. 잘못된 대상이면 해당 아크의 기여가 실패하지만 다른 로컬 오피니언은 남을 수 있습니다.",
+          "explanationEn": "A valid defaultPrim identifies the target; failure of that arc does not necessarily remove the entire stage."
         },
         {
           "id": "D",
@@ -11806,7 +11806,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 프림 경로를 생략하면 defaultPrim이 사용됩니다.\n\n왜 그런가요?\nreferences = @./robot.usda@</Robot>처럼 파일과 프림 경로를 지정하며, 프림 경로를 생략하면 대상 레이어의 defaultPrim이 사용됩니다. defaultPrim이 없으면 레퍼런스가 해석되지 않습니다.\n\n기억 팁: 경로 생략 = defaultPrim.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 · 복습 키워드: 레퍼런스: 프림을 지정한 위치로 가져오기",
+      "explanationKo": "정답: C. 유효한 defaultPrim을 가진 대상 레이어를 경로 없이 참조하면 해당 프림이 합성됩니다. defaultPrim이 없거나 잘못되면 해당 레퍼런스 아크에 진단이 발생하고 참조 내용이 기여하지 못할 수 있습니다. 스테이지 전체나 로컬 대상 프림이 반드시 사라지는 것은 아닙니다.\n\n복습: 레퍼런스와 페이로드.",
       "sourceIds": [
         "R10",
         "R09"
@@ -11850,8 +11850,8 @@
           "text": "The scene data currently loaded in memory, here Line 3",
           "textKo": "지금 메모리에 로드된 범위(여기서는 3번 라인)",
           "correct": true,
-          "explanationKo": "[정답] 워킹 세트는 현재 로드되어 메모리에 있는 범위입니다. 페이로드와 로드 정책으로 이 범위를 필요한 만큼만 유지합니다.",
-          "explanationEn": "The loaded working set includes the data needed for Line 3 rather than every heavy payload in the factory."
+          "explanationKo": "[정답] 현재 작업용 로드 범위이며 로컬 구조나 캐시는 별도로 남을 수 있습니다.",
+          "explanationEn": "The loaded working subset does not imply that all process memory contains only Line 3."
         },
         {
           "id": "C",
@@ -11871,7 +11871,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 워킹 세트는 현재 메모리에 로드된 씬 데이터 범위입니다.\n\n왜 그런가요?\n페이로드는 '로드 제어가 가능한 레퍼런스'라서 거대한 씬에서 필요한 부분만 메모리에 올릴 수 있습니다. LoadNone으로 연 뒤 필요한 부분만 Load하면 워킹 세트를 작게 유지할 수 있습니다.\n\n기억 팁: working set = 지금 메모리에 있는 것.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 핵심 용어",
+      "explanationKo": "정답: B. 워킹 세트는 현재 작업에 필요한 로드된 장면 데이터 범위입니다. 3번 라인 페이로드 외에도 로컬 경량 구조와 캐시가 남을 수 있으므로 프로세스 메모리 전체가 3번 라인만이라는 뜻은 아닙니다.\n\n복습: 레퍼런스와 페이로드.",
       "sourceIds": [
         "R10",
         "R09"
@@ -11915,8 +11915,8 @@
           "text": "Edit the binding in the robot asset file and notify the asset team",
           "textKo": "로봇 에셋 파일의 바인딩을 고치고 에셋팀에 알린다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 알리면 괜찮다] 알려도 원본 수정은 모든 샷에 퍼집니다. 이 샷만의 변경은 내 레이어에 적어야 합니다.",
-          "explanationEn": "Editing the shared source can affect other dependent shots even if the asset team is notified."
+          "explanationKo": "[오답] 공유 원본 수정은 같은 버전을 소비하며 더 강한 오피니언이 가리지 않은 샷에 영향을 줄 수 있습니다.",
+          "explanationEn": "Editing the shared source can affect consumers of that revision when unmasked."
         },
         {
           "id": "C",
@@ -11936,7 +11936,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 샷의 레이어에 over로 바인딩만 덮어씁니다.\n\n왜 그런가요?\n비파괴 협업은 남의 원본을 고치지 않고 내 레이어에 내 오피니언만 작성하는 방식입니다. over는 프림을 새로 정의하지 않고 기존 프림에 오피니언만 덧붙이므로, 레퍼런스된 에셋 안의 값도 이 방식으로 바꿀 수 있습니다.\n\n기억 팁: 남의 것 위에 내 over.\n\n다시 볼 곳: 레슨 「비파괴 협업」 · 복습 키워드: 비파괴 협업이란",
+      "explanationKo": "정답: A. 편집 가능한 합성 경로에 재질 바인딩을 희소하게 작성하고 edit target과 바인딩 강도를 확인합니다. 실제 인스턴스 프록시는 직접 편집할 수 없으므로 그 경우 루트 배리언트나 인스턴싱 해제 등 별도 방법이 필요합니다.\n\n복습: 비파괴 협업.",
       "sourceIds": [
         "R14"
       ],
@@ -12036,8 +12036,8 @@
           "text": "Edit the asset so 'finger' becomes its default",
           "textKo": "에셋을 고쳐 'finger'를 기본 선택으로 바꾸기",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 에셋 기본값 수정] 에셋을 고치면 세 로봇 모두와 다른 샷까지 바뀝니다. 한 로봇만 바꾸는 방법이 아닙니다.",
-          "explanationEn": "Changing the shared default can affect all consumers that have not overridden it."
+          "explanationKo": "[오답] 공유 기본 선택을 변경하면 그 버전을 쓰면서 더 강한 선택으로 가리지 않은 다른 배치에도 영향을 줄 수 있습니다.",
+          "explanationEn": "Changing the source default can affect other placements consuming that revision without a stronger selection."
         },
         {
           "id": "B",
@@ -12457,7 +12457,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 검사 단계를 빼면 문제 발생 지점을 추적할 수 없습니다.\n\n왜 그런가요?\n다이어그램에는 에셋 검증, 단위·축 확인, 리뷰 승인 같은 검사를 표시해야 합니다. 그래야 단위 오류 같은 문제가 어느 단계에서 생겼는지, 어디서 잡았어야 하는지 바로 보입니다.\n\n기억 팁: 검사를 그려야 추적된다.\n\n다시 볼 곳: 레슨 「워크플로 다이어그램」 흔한 실수·로봇 예시",
+      "explanationKo": "정답: B. 검증 경계와 담당자가 다이어그램에 없으면 단위 오류가 발생한 지점을 찾기 어려워집니다. 다른 로그나 검사 기록으로 원인을 찾을 수도 있습니다.\n\n복습: 워크플로 다이어그램.",
       "sourceIds": [
         "R16",
         "R17"
@@ -12493,8 +12493,8 @@
           "text": "USD automatically redirects overs to the renamed prim",
           "textKo": "USD가 over를 이름이 바뀐 프림으로 자동 연결한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이름 변경을 자동 추적] USD는 이름 변경을 추적하지 않습니다. 그래서 오버라이드가 끊깁니다.",
-          "explanationEn": "A source rename does not automatically redirect every downstream override in independently authored layers."
+          "explanationKo": "[오답] 독립적인 에셋 이름 변경이 옛 샷의 over를 자동 연결하지는 않습니다. 명시적 경로 마이그레이션은 별도입니다.",
+          "explanationEn": "Independent asset renaming does not automatically retarget the old override; explicit namespace migration is separate."
         },
         {
           "id": "B",
@@ -12522,7 +12522,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 옛 경로의 over는 오류 없이 남지만 어떤 프림에도 적용되지 않습니다.\n\n왜 그런가요?\n프림 경로는 다른 팀이 의존하는 인터페이스입니다. 에셋에서 이름만 바꿔도 경로 기반 오버라이드는 더 이상 아무 프림에도 적용되지 않고, 오류 없이 조용히 무시되는 경우가 많습니다. 그래서 공개 경로는 안정적으로 유지하고 변경은 미리 알립니다.\n\n기억 팁: 이름 변경 = 조용한 단절.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 · 복습 키워드: 프림 경로는 인터페이스다",
+      "explanationKo": "정답: D. 옛 Gripper 경로의 over는 작성 스펙으로 남을 수 있지만 독립적으로 이름을 바꾼 EndEffector에 자동 적용되지 않습니다. 명시적 경로 마이그레이션은 별도입니다. 정의된 프림 없이 남은 over가 기본 순회에 반드시 나타나는 것은 아닙니다.\n\n복습: 명명 규칙과 에셋 인터페이스.",
       "sourceIds": [
         "R15"
       ],
@@ -12586,7 +12586,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 레이어 스택만으로는 재현할 수 없고 각 파일의 버전 기록이 필요합니다.\n\n왜 그런가요?\n재현에는 고정된 경로나 식별자, 그리고 결과물을 만든 모든 에셋과 의존성의 정확한 버전 목록(매니페스트)이 필요합니다.\n\n기억 팁: 구조 + 버전 = 재현.\n\n다시 볼 곳: 레슨 「버전 관리와 재현성」 · 복습 키워드: 구조만으로는 재현할 수 없다",
+      "explanationKo": "정답: A. 레이어 스택 구조는 파일 경로와 순서를 알려 주지만 과거 내용을 보장하지 않습니다. 파일이 우연히 그대로일 수도 있으나 재현을 보장하려면 보존된 버전과 의존성, 리뷰 조건을 기록해야 합니다.\n\n복습: 버전 관리와 재현성.",
       "sourceIds": [
         "R15",
         "R14"
@@ -12695,8 +12695,8 @@
           "text": "When one team's result passes to the next team",
           "textKo": "한 팀의 결과물이 다음 팀으로 넘어가는 순간",
           "correct": true,
-          "explanationKo": "[정답] 핸드오프는 결과물이 다음 단계나 팀으로 넘어가는 지점이며, 문제가 가장 많이 생기는 곳입니다.",
-          "explanationEn": "The transfer of a result from one workstream to the next is the handoff."
+          "explanationKo": "[정답] 핸드오프는 산출물이 다음 소비자에게 넘어가는 작업 경계입니다. 버전, 담당자, 검증 증거를 함께 전달합니다.",
+          "explanationEn": "A handoff transfers a deliverable with version, ownership and relevant validation evidence."
         },
         {
           "id": "C",
@@ -12977,7 +12977,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. population mask는 구성할 프림 경로 범위를 제한합니다.\n\n왜 그런가요?\n씬을 여는 데 오래 걸리고 메모리가 부족하다면, 페이로드와 로드 정책(LoadNone 후 필요한 부분만 로드), 그리고 스테이지 population mask가 맞는 해결책입니다.\n\n기억 팁: mask = 필요한 경로만 연다.\n\n다시 볼 곳: 레슨 「측정된 병목에 맞는 기능 선택」 · 복습 키워드: 열기가 느리고 메모리 부족 → 페이로드",
+      "explanationKo": "정답: B. population mask는 스테이지에 포함할 경로와 필요한 조상 경로를 제한합니다. 선택한 경로 아래 하위 트리도 포함되며 필요한 관계·연결 의존성은 확장할 수 있습니다. 가시성과 편집 권한은 별개이고 성능 개선은 측정해야 합니다.\n\n복습: 측정된 병목에 맞는 기능 선택.",
       "sourceIds": [
         "R10",
         "R19"
@@ -13172,7 +13172,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 델리게이트 교체는 렌더 델리게이트를 바꿔 다른 렌더러로 보는 것입니다.\n\n왜 그런가요?\n여러 렌더러가 자체 Hydra 렌더 델리게이트를 제공하므로, Hydra를 지원하는 앱에서는 델리게이트만 바꿔 같은 장면을 다른 렌더러로 볼 수 있습니다. 렌더 델리게이트는 데이터를 읽기만 합니다.\n\n기억 팁: swap delegates = 프린터 드라이버 바꾸기.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계 'OpenUSD에 들어 있는 렌더 델리게이트', 시험 영어",
+      "explanationKo": "정답: C. 호환 렌더 델리게이트를 제공하고 교체를 지원하는 앱에서는 렌더러 구현을 바꿀 수 있습니다. 교체 자체가 USD 파일에 오피니언을 작성하거나 동일 이미지를 보장하는 것은 아닙니다.\n\n복습: Hydra 아키텍처.",
       "sourceIds": [
         "R18"
       ],
@@ -13199,8 +13199,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A robot's position attribute changes while the scene is being viewed through Hydra. Which part keeps track of that change so the renderer can update?",
-      "stemKo": "Hydra로 장면을 보는 중에 로봇의 위치 어트리뷰트가 바뀌었습니다. 렌더러가 갱신할 수 있도록 그 변경을 추적하는 부분은 무엇입니까?",
+      "stem": "In classic Hydra, a robot's position changes while being viewed. Which component and its change-tracking facilities coordinate rendering updates?",
+      "stemKo": "클래식 Hydra에서 로봇의 위치가 바뀌었습니다. 어떤 구성 요소와 변경 추적 기능이 렌더링 업데이트를 조정합니까?",
       "options": [
         {
           "id": "A",
@@ -13236,7 +13236,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 변경 추적은 렌더 인덱스가 합니다.\n\n왜 그런가요?\nHydra는 씬 델리게이트(UsdImaging이 장면 정보를 넘김) → 렌더 인덱스(변경 추적, 그릴 대상 관리) → 렌더 델리게이트(실제 그리기)로 나뉩니다.\n\n기억 팁: 인덱스 = 대기열과 변경 장부.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계 'Hydra의 세 부분'",
+      "explanationKo": "정답: B. 클래식 Hydra의 렌더 인덱스는 변경 추적과 동기화를 조정합니다. 씬 델리게이트가 데이터를 제공하고 렌더 델리게이트가 사용합니다. 최신 씬 인덱스 기반 구조와 구분합니다.\n\n복습: Hydra 아키텍처.",
       "sourceIds": [
         "R18"
       ],
@@ -13588,8 +13588,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "Two racks reference the same asset and are marked instanceable. Is /W/Rack_0 an instance, and is its child /W/Rack_0/Shelf an instance proxy?",
-      "stemKo": "랙 두 개가 같은 에셋을 레퍼런스하고 instanceable로 표시되어 있습니다. /W/Rack_0은 인스턴스이고, 자식 /W/Rack_0/Shelf는 인스턴스 프록시입니까?",
+      "stem": "Two racks reference the same asset and qualify as actual native scenegraph instances. Shelf is a shared prototype descendant. Is /W/Rack_0 an instance, and is /W/Rack_0/Shelf an instance proxy?",
+      "stemKo": "랙 두 개가 같은 에셋을 레퍼런스하고 실제 씬그래프 인스턴스로 성립했습니다. Shelf는 공유 프로토타입의 하위 프림입니다. /W/Rack_0은 인스턴스이고 /W/Rack_0/Shelf는 인스턴스 프록시입니까?",
       "options": [
         {
           "id": "A",
@@ -13604,8 +13604,8 @@
           "text": "Yes; the rack is an instance, Shelf a proxy",
           "textKo": "그렇다. 랙은 인스턴스, Shelf는 프록시",
           "correct": true,
-          "explanationKo": "[정답] instanceable 프림은 인스턴스가 되고, 그 아래 자식은 프로토타입을 비춰 보여 주는 읽기 전용 인스턴스 프록시가 됩니다.",
-          "explanationEn": "The stated eligible rack is an instance root, and its shared Shelf descendant is an instance proxy."
+          "explanationKo": "[정답] 실제 인스턴스 루트와 공유 하위 프록시를 구분합니다. instanceable 표시만으로는 충분하지 않습니다.",
+          "explanationEn": "The actual instance root and shared descendant proxy are distinct; instanceable alone is insufficient."
         },
         {
           "id": "C",
@@ -13620,12 +13620,12 @@
           "text": "The rack is ordinary; Shelf is a proxy",
           "textKo": "랙은 일반 프림, Shelf는 프록시",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 관계 거꾸로] instanceable로 표시한 프림 자신이 인스턴스입니다. 프록시는 그 아래 자식입니다.",
-          "explanationEn": "The rack root is the instance; the proxy is the shared descendant beneath it."
+          "explanationKo": "[오답] 이 사례의 Rack_0은 실제 인스턴스이고 Shelf는 공유 하위 프록시입니다.",
+          "explanationEn": "Rack_0 is an actual instance and Shelf is its shared descendant proxy."
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. instanceable 프림은 인스턴스, 그 아래 자식은 인스턴스 프록시입니다.\n\n왜 그런가요?\n장면 그래프 인스턴싱에서는 인스턴스 루트가 프로토타입을 가리키고, 그 아래 자식들은 프로토타입 내용을 보여 주는 인스턴스 프록시가 됩니다. 프록시는 읽을 수 있지만 개별 편집은 할 수 없습니다.\n\n기억 팁: 루트 = 인스턴스, 아래 = 프록시.\n\n다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 · 복습 키워드: 인스턴스 프록시는 편집할 수 없다",
+      "explanationKo": "정답: B. 실제 인스턴스 루트는 IsInstance(), 공유 하위 프림은 IsInstanceProxy()로 확인합니다. instanceable=true만으로 실제 인스턴스가 보장되지 않습니다. 프록시 경로의 개별 작성은 불가능하지만 루트의 적절한 오피니언은 작성할 수 있습니다.\n\n복습: 대규모 씬 확장성: 페이로드와 인스턴싱.",
       "sourceIds": [
         "R26",
         "R19"
@@ -13718,16 +13718,16 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "While drafting an OpenUSD adoption case, which description fits its acceptance evidence?",
-      "stemKo": "OpenUSD 도입 사례를 작성할 때, 수용 증거(acceptance evidence)에 맞는 설명은 무엇입니까?",
+      "stem": "While drafting an OpenUSD adoption case before a pilot, which description fits the acceptance criteria that will guide collection of acceptance evidence?",
+      "stemKo": "파일럿 전 OpenUSD 도입 사례를 작성할 때 수용 증거 수집의 기준이 될 수용 기준(acceptance criteria)에 맞는 설명은 무엇입니까?",
       "options": [
         {
           "id": "A",
           "text": "A result fixed in advance that counts as success",
           "textKo": "성공으로 볼 결과를 미리 정해 둔 것",
           "correct": true,
-          "explanationKo": "[정답] 수용 증거는 '어떤 결과가 나오면 성공으로 판단하는가'를 미리 정한 것입니다. 사후에 기준을 바꾸지 않습니다.",
-          "explanationEn": "Predefined measurable success criteria identify what evidence the pilot must produce."
+          "explanationKo": "[정답] 성공 조건은 미리 정하는 수용 기준이고 실제 측정 결과가 수용 증거입니다.",
+          "explanationEn": "Predefined success conditions are acceptance criteria; measured results are acceptance evidence."
         },
         {
           "id": "B",
@@ -13755,7 +13755,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 수용 증거는 성공으로 판단할 결과를 미리 정한 것입니다.\n\n왜 그런가요?\n사례에는 기대 결과를 어떻게 측정할지와 어떤 결과를 성공으로 볼지가 미리 적혀 있어야 합니다. 결과가 목표에 못 미치면 미리 정한 기준과 대안 계획에 따라 결정합니다.\n\n기억 팁: 성공 기준은 시작 전에.\n\n다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 · 복습 키워드: 비용, 수용 증거, 대안",
+      "explanationKo": "정답: A. 수용 기준은 시작 전에 성공으로 판단할 측정 조건을 정하는 것입니다. 수용 증거는 실제 측정값과 검증 결과입니다. 평균 인계 시간 2일 이하가 기준이고 실제 측정 1.8일이 증거입니다.\n\n복습: 신뢰할 수 있는 도입 사례 만들기.",
       "sourceIds": [
         "R21"
       ],
@@ -13993,8 +13993,8 @@
           "text": "The flattened file cannot be opened without the original layers",
           "textKo": "평탄화한 파일은 원래 레이어 없이 열 수 없다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 평탄화 결과는 의존적] 평탄화 결과는 레이어 하나로 독립적으로 열립니다.",
-          "explanationEn": "The flattened layer no longer requires the original composition layers to resolve the same authored opinions, although external assets may remain."
+          "explanationKo": "[오답] 전체 스테이지 평탄화는 원래 합성 레이어 아크를 해소하지만 텍스처 등 외부 리소스는 여전히 필요할 수 있습니다.",
+          "explanationEn": "Stage flattening resolves original composition layer arcs but may still depend on external assets."
         },
         {
           "id": "C",
@@ -14042,8 +14042,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "shot.usda has subLayers = [layout.usda, lighting.usda] and is opened as a stage. How many layers are in the stage's root layer stack?",
-      "stemKo": "shot.usda의 subLayers = [layout.usda, lighting.usda]이고, 이 파일을 스테이지로 엽니다. 스테이지의 루트 레이어 스택에는 레이어가 몇 개 있습니까?",
+      "stem": "shot.usda has exactly two direct sublayers, layout.usda and lighting.usda, with no nested sublayers. It is opened with the usual empty session layer. How many layers does stage.GetLayerStack() return by default?",
+      "stemKo": "shot.usda에는 직접 서브레이어 layout.usda와 lighting.usda 두 개만 있고 중첩 서브레이어는 없습니다. 일반적인 빈 세션 레이어와 함께 열었습니다. stage.GetLayerStack()은 기본적으로 몇 개 레이어를 반환합니까?",
       "options": [
         {
           "id": "A",
@@ -14058,8 +14058,8 @@
           "text": "3, the root plus two sublayers",
           "textKo": "3개, 루트와 서브레이어 두 개",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 세션 레이어 누락] 스테이지는 루트보다 강한 세션 레이어를 하나 더 둡니다. 그래서 하나가 더 있습니다.",
-          "explanationEn": "This counts the root and sublayers but omits the session layer."
+          "explanationKo": "[오답] 세션을 제외하면 3개이지만 이 예의 기본 호출은 존재하는 세션을 포함합니다.",
+          "explanationEn": "Three excludes the session, which the default call includes in this scenario."
         },
         {
           "id": "C",
@@ -14079,7 +14079,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 세션 레이어 + 루트 + 서브레이어 2개 = 4개입니다.\n\n왜 그런가요?\n스테이지를 열면 루트 레이어 위에 가장 강한 세션 레이어가 만들어지고, 루트가 연결한 서브레이어가 그 아래로 이어집니다. 세션 레이어는 저장되지 않는 임시 편집용 레이어입니다.\n\n기억 팁: 세션 > 루트 > 서브레이어.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 5단계 '알아 둘 레이어 두 가지: 루트 레이어와 세션 레이어'",
+      "explanationKo": "정답: C. 기본 GetLayerStack()은 존재하는 세션 레이어를 포함합니다. 이 예에서는 세션, 루트, 서브레이어 두 개로 4개입니다. GetLayerStack(False) 또는 세션이 없으면 3개가 될 수 있습니다.\n\n복습: 스테이지·레이어·프림·프로퍼티.",
       "sourceIds": [
         "R01",
         "R21"
@@ -14340,7 +14340,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 패키지를 레퍼런스하고 변경은 내 레이어에 적습니다.\n\n왜 그런가요?\nUSDZ는 전달용이지만 패키지 안의 레이어를 그대로 열어 읽을 수 있습니다. 그래서 샷 레이어에서 레퍼런스하고, 위치와 색은 비파괴 방식으로 내 레이어에 덮어쓰면 됩니다. 포맷은 강도에 영향을 주지 않습니다.\n\n기억 팁: 받은 상자는 열지 말고 위에 덧쓴다.\n\n다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 · 복습 키워드: .usdz: 배달 상자, 작업 파일이 아니다",
+      "explanationKo": "정답: A. 패키지의 대상이 유효하고 해석되며 필요한 경로가 편집 가능하다면 샷 레이어에서 참조하고 더 강한 오피니언을 작성합니다. 패키지 자체는 변경하지 않습니다.\n\n복습: USD 파일 포맷: usda, usdc, usd, usdz.",
       "sourceIds": [
         "R04",
         "R33"
@@ -14514,8 +14514,8 @@
           "text": "The value taken from the weakest layer in the layer stack",
           "textKo": "레이어 스택에서 가장 약한 레이어가 가진 값",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 폴백 = 가장 약한 오피니언] 작성된 값은 아무리 약해도 오피니언입니다. 폴백은 작성된 값이 하나도 없을 때 씁니다.",
-          "explanationEn": "A valid authored value can override a schema fallback even if its layer is weak."
+          "explanationKo": "[오답] 약한 작성 값도 유효한 오피니언입니다. 폴백은 해당 질의에서 적용 가능한 작성 값이 해소되지 않을 때 쓰이는 스키마 정의 값입니다.",
+          "explanationEn": "A weak authored value is still an opinion; schema fallback applies when no applicable authored value resolves."
         },
         {
           "id": "C",
@@ -14535,7 +14535,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 폴백 값은 값이 작성되지 않았을 때 스키마가 주는 기본값입니다.\n\n왜 그런가요?\n타입 스키마는 어떤 프로퍼티가 있고, 값이 없을 때 쓸 폴백 값이 무엇인지 정의합니다. 그래서 작성하지 않은 어트리뷰트도 Get()으로 폴백 값을 얻습니다.\n\n기억 팁: fallback = 스키마가 준비한 비상 값.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 · 복습 키워드: 폴백(fallback) 값",
+      "explanationKo": "정답: A. 스키마 폴백은 해당 질의에 적용 가능한 작성 값이 해소되지 않을 때 스키마 정의가 제공하는 값입니다. 약한 레이어 값이나 시간 0 샘플과 다릅니다. 값 차단과 질의 시간 등도 고려합니다.\n\n복습: 스키마: 타입 스키마(IsA)와 API 스키마.",
       "sourceIds": [
         "R05",
         "R32"
