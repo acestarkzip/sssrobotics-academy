@@ -5890,8 +5890,8 @@
           "text": "Layout override created; vendor unchanged",
           "textKo": "배치 오버라이드 생성, 원본 유지",
           "correct": true,
-          "explanationKo": "[정답] Set(0.5)는 편집 대상인 layout 레이어에 over로 기록됩니다. 에셋 레이어에는 0.5가 적히지 않으므로 원본은 그대로입니다.",
-          "explanationEn": "The layout override is created and the vendor layer remains unchanged."
+          "explanationKo": "[정답] 성공한 Set은 유효한 편집 대상인 layout 레이어에 필요한 프림·속성 스펙을 생성하거나 갱신합니다. vendor 원본은 변경되지 않습니다.",
+          "explanationEn": "Successful authoring creates or updates the necessary specs in the valid layout edit target without modifying the vendor layer."
         },
         {
           "id": "C",
@@ -10374,7 +10374,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 렌더 델리게이트는 Hydra에서 실제로 그림을 그리는 렌더러 쪽 부분입니다.\n\n왜 그런가요?\nHydra는 그리기 일을 렌더 델리게이트에게 '위임(delegate)'합니다. 그래서 델리게이트만 바꾸면 같은 장면을 다른 렌더러로 볼 수 있습니다.\n\n기억 팁: 렌더 델리게이트 = Hydra의 '프린터 드라이버'.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계",
+      "explanationKo": "정답: A. 전통적인 Hydra에서 렌더 델리게이트는 렌더러 측 통합 구현입니다.\n\n렌더링 백엔드를 Hydra 인터페이스에 연결합니다. 호환되는 구현과 필요한 기능을 지원하는 앱에서 렌더러를 전환할 수 있으며 모든 델리게이트가 교체 가능하다는 보장은 아닙니다. 최신 Hydra는 씬 인덱스 기반 구조도 사용합니다.\n\n복습: L-D4-02.",
       "sourceIds": [
         "R18"
       ],
@@ -10390,7 +10390,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "In the traditional Hydra render-delegate architecture, a render delegate is the renderer-side implementation that integrates a rendering backend with Hydra. Storm is an example. The rendering work is delegated to that implementation rather than embedded directly in each scene application. Remember: delegate means renderer-side implementation."
+      "explanationEn": "In traditional Hydra, a render delegate integrates a renderer-side implementation with the architecture. Compatible applications can select supported renderers; arbitrary interchangeability is not guaranteed. Newer Hydra also uses scene-index architectures."
     },
     {
       "id": "Q-D4-009",
@@ -10483,8 +10483,8 @@
           "text": "Renderers can write their edits back into the stage's layers",
           "textKo": "렌더러가 스테이지의 레이어에 편집 내용을 다시 쓸 수 있다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 렌더러가 데이터를 고친다] 렌더 델리게이트는 데이터를 읽기만 하고 레이어에 오피니언을 쓰지 않습니다.",
-          "explanationEn": "Rendering a scene does not ordinarily author changes back into its source layers."
+          "explanationKo": "[오답] 일반적인 렌더링은 합성된 데이터를 소비하며 원본 레이어의 편집을 요구하지 않습니다. 앱이 별도로 작성하는 동작은 구분합니다.",
+          "explanationEn": "Ordinary rendering consumes scene data without authoring source-layer edits; separate application authoring is a different operation."
         },
         {
           "id": "C",
@@ -10499,8 +10499,8 @@
           "text": "An app integrates once and can switch renderers by swapping delegates",
           "textKo": "한 번 연결해 두고 델리게이트만 바꿔 렌더러를 전환한다",
           "correct": true,
-          "explanationKo": "[정답] 장면 쪽 연결은 한 번만 만들고, 렌더 델리게이트만 바꿔 여러 렌더러를 쓸 수 있습니다. 렌더러 개발자도 델리게이트 하나로 여러 앱을 지원할 수 있습니다.",
-          "explanationEn": "A common integration interface allows an application to work with multiple compatible renderer implementations."
+          "explanationKo": "[정답] 공통 인터페이스는 호환되는 렌더러를 재사용할 수 있게 하지만 모든 렌더러 조합의 지원을 보장하지 않습니다.",
+          "explanationEn": "A common integration interface supports reuse with compatible renderers, without guaranteeing every renderer combination."
         }
       ],
       "answer": "D",
@@ -10569,7 +10569,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 아무것도 하지 않습니다. 렌더 델리게이트는 읽기만 합니다.\n\n왜 그런가요?\n데이터는 스테이지 → 씬 델리게이트 → 렌더 인덱스 → 렌더 델리게이트로 한 방향으로만 흐릅니다. 그래서 렌더러를 바꾸거나 렌더링을 여러 번 해도 USD 파일 내용은 그대로입니다.\n\n기억 팁: 렌더링 = 인쇄. 원본 문서(레이어)는 바뀌지 않는다.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 3단계",
+      "explanationKo": "정답: B. 일반적인 렌더링은 합성 장면 데이터를 소비하며 레이어 스택에 새 오피니언을 작성하지 않습니다.\n\n전통 Hydra에서는 씬 델리게이트와 렌더 인덱스를 거쳐 렌더러에 데이터를 제공합니다. 최신 씬 인덱스 구조와 구분합니다. 앱이 별도로 카메라나 설정을 작성하면 파일은 달라질 수 있으므로 렌더링 자체와 편집을 분리해 판단합니다.\n\n복습: L-D4-02.",
       "sourceIds": [
         "R18"
       ],
@@ -10586,7 +10586,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "A render delegate consumes scene data to produce rendered output; ordinary rendering does not modify the stage's layer stack or author USD opinions. In the traditional Hydra flow, scene data is exposed to the rendering implementation through the scene delegate and render index. Remember: rendering a document is not editing its source."
+      "explanationEn": "Ordinary rendering consumes scene data without authoring USD layer opinions. The traditional scene-delegate/render-index model is distinct from scene-index architectures. An application may separately author settings; distinguish that from rendering itself."
     },
     {
       "id": "Q-D4-012",
@@ -10679,8 +10679,8 @@
           "text": "USD files randomly change their content each time they open",
           "textKo": "USD 파일 내용은 열 때마다 무작위로 바뀐다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 파일이 불안정] USD 파일은 열 때마다 바뀌지 않습니다. 같은 입력이면 같은 합성 결과입니다.",
-          "explanationEn": "Opening a USD file does not randomly rewrite its authored content."
+          "explanationKo": "[오답] USD 파일이 열 때마다 임의로 변경되는 것은 아닙니다. 다만 같은 루트 파일도 해석된 의존성이나 세션 상태가 달라질 수 있습니다.",
+          "explanationEn": "USD files do not randomly change on opening, but resolved dependencies and session state may differ even with the same root file."
         },
         {
           "id": "C",
@@ -10797,8 +10797,8 @@
           "text": "The file permissions set on each layer",
           "textKo": "각 레이어에 설정된 파일 권한",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 권한이 내용을 바꾼다] 파일 권한은 열 수 있는지만 정합니다. 합성 결과는 바꾸지 않습니다.",
-          "explanationEn": "File permissions govern access and do not themselves author different scene opinions when the same data remains accessible."
+          "explanationKo": "[오답] 파일 권한은 리소스 접근과 합성 성공에 간접 영향을 줄 수 있지만 이 문제에서 직접 비교하는 배리언트·로드·시간 같은 장면 상태와는 구분합니다.",
+          "explanationEn": "File permissions may affect resource access indirectly, but are distinct from the explicit variant, load and time scene-state controls here."
         },
         {
           "id": "B",
@@ -11017,7 +11017,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 공유 리뷰 레이어와 같은 렌더 조건으로 렌더링 계약을 맞춥니다.\n\n왜 그런가요?\n증상을 원인으로 번역하면 됩니다. 다른 그리퍼 → 배리언트 선택, 어두운 조명 → 조명 레이어나 색 관리. 둘 다 렌더링 계약(장면 상태 + 렌더 설정)을 맞추면 해결됩니다.\n\n기억 팁: 증상 → 원인 항목 → 계약으로 고정.\n\n다시 볼 곳: 레슨 「시각화 전략」 본문 2번째, 4번째 문단",
+      "explanationKo": "정답: B. 공유 리뷰 레이어와 렌더 환경을 기준으로 차이를 체계적으로 조사합니다.\n\n다른 그리퍼는 배리언트·입력 버전·로드 상태, 어두운 조명은 조명·색 관리·렌더 설정 차이일 수 있습니다. 실제 두 환경을 비교하고 동일 조건에서 재검증합니다. 설정을 맞춘다고 모든 차이가 자동 해결된다고 보장하지 않습니다.\n\n복습: L-D4-03.",
       "sourceIds": [
         "R18",
         "R11"
@@ -11033,7 +11033,7 @@
         ],
         "reviewedOn": "2026-12-10"
       },
-      "explanationEn": "Establish a shared rendering contract that specifies the review layer, selected gripper variant, lighting, render delegate, color settings and other relevant scene state. Compare the customer's configuration with that baseline to diagnose the differences. Remember: turn symptoms into reproducible review settings."
+      "explanationEn": "Establish a shared review configuration and compare both environments. Check variant, asset revision and load state for gripper differences, and lighting, color management and rendering settings for brightness. Verify under comparable conditions rather than promising an automatic fix."
     },
     {
       "id": "Q-D4-019",
@@ -11197,8 +11197,8 @@
           "text": "FlattenLayerStack keeps variant sets; Stage.Flatten bakes them",
           "textKo": "FlattenLayerStack은 배리언트 세트를 유지하고, Stage.Flatten은 구워 버린다",
           "correct": true,
-          "explanationKo": "[정답] FlattenLayerStack은 레이어 스택(서브레이어)만 하나로 합치고 배리언트 같은 다른 아크는 남깁니다. Stage.Flatten은 모든 아크를 풀어 선택된 결과만 남깁니다.",
-          "explanationEn": "The layer-stack operation retains other composition structures, whereas stage flattening captures the composed result."
+          "explanationKo": "[정답] FlattenLayerStack은 스택을 병합하며 배리언트 등 다른 아크를 유지합니다. Stage.Flatten은 선택된 결과를 기록하고 인스턴싱 보존용 새 내부 레퍼런스를 생성할 수 있습니다.",
+          "explanationEn": "FlattenLayerStack merges the stack while retaining variant definitions; Stage.Flatten records the selected result and may create internal references to preserve instancing."
         },
         {
           "id": "D",
