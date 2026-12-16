@@ -144,3 +144,7 @@ See docs/academy-v68-pr-reconciliation.md for 45 individual dispositions. No pro
 ## v6.9 — #139 final targeted dispositions / HOLD
 
 Previous a0636cb exact-head CI 5/5; E2E 309 pass/6 skip, Stage30 across all three engines. Mobile home/combined/exam/practice improved; isolated first lesson +11.9% in current run. #139 final 39 compared, 28 retain/11 revised, cumulative 198/198 targeted dispositions, 850 rows and 152 archives preserved; 11 help fingerprints updated, no stems/options/answers or hints changed. Two separate precision follow-ups D4-053 and D4-062; not independent full source certification. See docs/academy-v69-pr-reconciliation.md. Fresh exact-head CI, field/device/provider/staging/security and final equivalence gates open. HOLD; no production changes.
+
+## v7.0 — first lesson bootstrap and two precision revisions / HOLD
+
+Previous fc00281 CI 5/5, E2E 309 pass/6 skip. Mobile first lesson +15.35% despite combined improvement. Single canonical first-lesson lazy bootstrap added with network fallback and exact parity guard; 29 other splits unchanged; measure added home bytes and isolated latency. Q-D4-053/062 improved, two exact old objects appended in separate archive, 152 originals untouched (154 total), no answer/order changes. 850/300/187/198/95 records retained; two question fingerprints and one help fingerprint updated. New static and browser recovery tests pending. See docs/academy-v70-pr-reconciliation.md. Device/provider/staging/RLS/final equivalence open; no production changes.

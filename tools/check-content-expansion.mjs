@@ -658,3 +658,17 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  const draft=r.serializeBank({id:'v65-old-practice',qs:[old],orders:[[...old.options].reverse()],answers:{0:old.answer},flags:[0],pos:0,timed:false,started:Date.now(),end:0,source:'bank'});assert(draft);assert.equal(r.restoreBankDraft(draft,[current]),null);const restored=r.restoreBankDraft(draft,r.priorRevisionPool(draft,[current],archives));assert(restored);assert.deepEqual(r.serializeBank(restored),draft);
  assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-v65-20261216.json',1)"));assert(readFileSync('sw.js','utf8').includes('./content/associate-v2/questions.previous-v65-20261216.json'));console.log('PASS: 151 prior versions plus exact v6.5 archived practice revision and draft round-trip');
 }
+
+// v7.0: exact two previous practice revisions, preserved 152 existing versions.
+{
+ const prior=read('content/associate-v2/questions.previous-v70-20261216.json').questions;assert.deepEqual(prior.map(q=>q.id),['Q-D4-053','Q-D4-062']);
+ const r=new Function(html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'))+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
+ const archives=[...bilingualArchive,...read('content/associate-v2/questions.previous-v57-20261216.json').questions,...read('content/associate-v2/questions.previous-v65-20261216.json').questions,...prior];
+ assert.equal(new Set(archives.map(q=>q.id+':'+r.questionRevision(q))).size,154);
+ const current=prior.map(q=>liveById.get(q.id));
+ for(let i=0;i<prior.length;i++){assert.equal(current[i].answer,prior[i].answer);assert.deepEqual(current[i].options.map(o=>[o.id,o.correct]),prior[i].options.map(o=>[o.id,o.correct]));assert.notEqual(r.questionRevision(current[i]),r.questionRevision(prior[i]));}
+ const draft=r.serializeBank({id:'v70-old-practice',qs:prior,orders:prior.map(q=>[...q.options].reverse()),answers:{0:prior[0].answer,1:prior[1].answer},flags:[1],pos:1,timed:false,started:Date.now(),end:0,source:'bank'});
+ assert(draft);assert.equal(r.restoreBankDraft(draft,current),null);const restored=r.restoreBankDraft(draft,r.priorRevisionPool(draft,current,archives));assert(restored);assert.deepEqual(restored.qs,prior);assert.deepEqual(r.serializeBank(restored),draft);
+ assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-v70-20261216.json',2)"));assert(readFileSync('sw.js','utf8').includes('./content/associate-v2/questions.previous-v70-20261216.json'));
+ console.log('PASS: 154 archived revisions, two v7.0 exact old practice questions and serialized recovery');
+}

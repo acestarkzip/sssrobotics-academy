@@ -1501,7 +1501,7 @@ for(const [form,id] of [['M2','QM-02-027'],['M8','QM-08-026']]){
 }
 test('v5.7 reload restores reader through selected payload without full pack',async({page})=>{
  await page.addInitScript(()=>{const original=window.fetch.bind(window);window.__v57LessonCalls=[];window.fetch=(input,init)=>{if(typeof input==='string'&&(input.endsWith('/lessons.json')||input.includes('/lesson-splits/v1/')))window.__v57LessonCalls.push(input);return original(input,init)}});
- await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();await page.locator('nav button[data-tab="road"]').click();await page.locator('#lessonList .lesson-action').first().click();await expect(page.locator('.reader-section').first()).toBeVisible();await page.locator('#lessonNote').fill('v57 restore note');await page.reload();await expect(page.locator('.reader-section').first()).toBeVisible();await expect(page.locator('#lessonNote')).toHaveValue('v57 restore note');expect(await page.evaluate(()=>({calls:window.__v57LessonCalls,full:!!library}))).toEqual({calls:['content/associate-v2/lesson-splits/v1/L-D1-01.json'],full:false});
+ await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();await page.locator('nav button[data-tab="road"]').click();await page.locator('#lessonList .lesson-action').nth(1).click();await expect(page.locator('.reader-section').first()).toBeVisible();await page.locator('#lessonNote').fill('v57 restore note');await page.reload();await expect(page.locator('.reader-section').first()).toBeVisible();await expect(page.locator('#lessonNote')).toHaveValue('v57 restore note');expect(await page.evaluate(()=>({calls:window.__v57LessonCalls,full:!!library}))).toEqual({calls:['content/associate-v2/lesson-splits/v1/L-D1-02.json'],full:false});
 });
 
 
@@ -1531,4 +1531,12 @@ test('v6.6 offline cached domain help restores current practice draft',async({pa
  const fixture=await page.evaluate(async()=>{const q=(await loadPracticePacks()).pool.find(x=>x.id==='Q-D2-049');state.questionLanguage='en';if(!newBankSession({qs:[q],orders:[q.options],answers:{},pos:0,timed:false,source:'bank'}))throw Error('start failed');bankScreen();return serializeBank(bankRun)});
  await expect.poll(()=>page.evaluate(()=>questionHelpCache.has('D2'))).toBe(true);await context.setOffline(true);
  try{await page.reload({waitUntil:'domcontentloaded'});await expect(page.locator('.quiz-position')).toBeVisible();await expect.poll(()=>page.evaluate(()=>questionHelpCache.has('D2'))).toBe(true);await page.locator('.focused-hint > summary').click();await expect(page.locator('.focused-hint .hint-stage p').first()).toContainText('Separate authoring destination');expect(await page.evaluate(()=>serializeBank(bankRun))).toEqual(fixture)}finally{await context.setOffline(false)}
+});
+
+test('v7.0 revised practice questions restore exact archived stems/options and draft',async({page})=>{
+ await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+ const fixture=await page.evaluate(async()=>{const old=await readQuestionPack('content/associate-v2/questions.previous-v70-20261216.json',2),current=(await loadPracticePacks()).pool.filter(q=>old.some(o=>o.id===q.id));const saved=serializeBank({id:'v70-archived-e2e',qs:old,orders:old.map(q=>[...q.options].reverse()),answers:{0:old[0].answer,1:old[1].answer},flags:[1],pos:1,timed:false,started:Date.now(),end:0,source:'bank'});state.bankDraft=saved;if(!save())throw Error('save failed');return {saved,old:old.map(q=>({stem:q.stem,options:q.options})),current:current.map(questionRevision)}});
+ await page.evaluate(()=>resumeBank());await expect(page.locator('.quiz-position')).toContainText('2 / 2');
+ const actual=await page.evaluate(()=>({prior:bankRun.priorRevision,draft:serializeBank(bankRun),old:bankRun.qs.map(q=>({stem:q.stem,options:q.options}))}));
+ expect(actual.prior).toBe(true);expect(actual.draft).toEqual(fixture.saved);expect(actual.old).toEqual(fixture.old);expect(fixture.current).not.toEqual(fixture.saved.revisions);
 });

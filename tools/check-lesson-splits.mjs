@@ -21,3 +21,15 @@ assert.deepEqual(fs.readdirSync(dir).sort(),[...expected.keys()].sort(),'unexpec
 for(const [name,value] of expected)assert.deepEqual(JSON.parse(fs.readFileSync(dir+name,'utf8')),value,name);
 const sizes=lessons.map(l=>gzipSync(fs.readFileSync(dir+l.id+'.json')).length).sort((a,b)=>a-b);
 console.log('PASS: all 30 split payloads exactly match canonical data, order and source blob; gzip byte estimates', {full:gzipSync(canonical).length,index:gzipSync(fs.readFileSync(dir+'index.json')).length,min:sizes[0],median:(sizes[14]+sizes[15])/2,max:sizes[29]});
+
+ // v7.0: the single lazy bootstrap is canonical and source-bound; --write keeps it synchronized.
+ {
+ const htmlPath='index.html',html=fs.readFileSync(htmlPath,'utf8'),pattern=/const FIRST_LESSON_BOOTSTRAP_JSON=([^\n]+);/;
+ assert(pattern.test(html),'first lesson bootstrap missing');
+ const first=expected.get(lessons[0].id+'.json');
+ const literal=JSON.stringify(JSON.stringify(first)).replace(/</g,'\\u003c');
+ if(process.argv.includes('--write'))fs.writeFileSync(htmlPath,html.replace(pattern,()=> 'const FIRST_LESSON_BOOTSTRAP_JSON='+literal+';'));
+ else assert.deepEqual(JSON.parse(JSON.parse(html.match(pattern)[1])),first,'first lesson bootstrap must match canonical split');
+ assert.equal(first.lesson.id,'L-D1-01');
+ console.log('PASS: bounded lazy first lesson bootstrap matches canonical split; other 29 remain network-loaded');
+ }
