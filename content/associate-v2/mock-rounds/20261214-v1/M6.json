@@ -83,8 +83,8 @@
           "text": "The attribute's property stack",
           "textKo": "어트리뷰트의 property stack",
           "correct": true,
-          "explanationKo": "[정답] property stack은 그 어트리뷰트에 오피니언을 가진 레이어를 강한 순서로 보여 주어, 어느 레이어의 파랑이 이겼는지 찾을 수 있습니다.",
-          "explanationEn": "A property stack lists contributing property specs in strength order. Inspect the resolved value and query time as well; the top spec is not necessarily its source."
+          "explanationKo": "[정답] 기여 스펙을 강도 순서로 확인하고 실제 값의 출처는 resolve info와 질의 결과를 함께 조사합니다.",
+          "explanationEn": "Inspect contributing specs in strength order and verify the resolved value source separately."
         },
         {
           "id": "B",
@@ -112,7 +112,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. property stack이 그 어트리뷰트의 오피니언을 강한 레이어부터 보여 줍니다.\n\n왜 그런가요?\n보이지 않는 오피니언을 진단할 때는 해당 어트리뷰트의 property stack을 보고, 내 레이어보다 강한 곳에 다른 값이 있는지 확인합니다.\n\n기억 팁: 누가 이겼나 = property stack.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 7단계 '값의 출처를 확인하는 도구'",
+      "explanationKo": "정답: A. property stack은 해당 속성의 기여 스펙을 강도 순서로 보여 줍니다. 첫 스펙이 항상 실제 값의 출처는 아니므로 질의 시간의 GetResolveInfo()와 Get()을 함께 확인합니다.\n\n복습: 스테이지·레이어·프림·프로퍼티.",
       "sourceIds": [
         "R01",
         "R21"

@@ -17559,8 +17559,8 @@
           "text": "The attribute's property stack",
           "textKo": "어트리뷰트의 property stack",
           "correct": true,
-          "explanationKo": "[정답] property stack은 그 어트리뷰트에 오피니언을 가진 레이어를 강한 순서로 보여 주어, 어느 레이어의 파랑이 이겼는지 찾을 수 있습니다.",
-          "explanationEn": "A property stack lists contributing property specs in strength order. Inspect the resolved value and query time as well; the top spec is not necessarily its source."
+          "explanationKo": "[정답] 기여 스펙을 강도 순서로 확인하고 실제 값의 출처는 resolve info와 질의 결과를 함께 조사합니다.",
+          "explanationEn": "Inspect contributing specs in strength order and verify the resolved value source separately."
         },
         {
           "id": "B",
@@ -17588,7 +17588,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. property stack이 그 어트리뷰트의 오피니언을 강한 레이어부터 보여 줍니다.\n\n왜 그런가요?\n보이지 않는 오피니언을 진단할 때는 해당 어트리뷰트의 property stack을 보고, 내 레이어보다 강한 곳에 다른 값이 있는지 확인합니다.\n\n기억 팁: 누가 이겼나 = property stack.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 7단계 '값의 출처를 확인하는 도구'",
+      "explanationKo": "정답: A. property stack은 해당 속성의 기여 스펙을 강도 순서로 보여 줍니다. 첫 스펙이 항상 실제 값의 출처는 아니므로 질의 시간의 GetResolveInfo()와 Get()을 함께 확인합니다.\n\n복습: 스테이지·레이어·프림·프로퍼티.",
       "sourceIds": [
         "R01",
         "R21"
@@ -21156,8 +21156,8 @@
           "text": "One prim that combines shape, position and color",
           "textKo": "모양·위치·색을 모두 가진 프림 하나",
           "correct": true,
-          "explanationKo": "[정답] 한 프림의 최종 모습은 여러 레이어가 나눠서 정할 수 있습니다. 결과는 모든 오피니언이 합쳐진 프림 하나입니다.",
-          "explanationEn": "One composed prim at the path combines the compatible opinions for shape, position and color."
+          "explanationKo": "[정답] 같은 경로의 호환되는 적용 가능한 오피니언은 하나의 합성 프림에 기여합니다. 가려진 값이 모두 보인다는 뜻은 아닙니다.",
+          "explanationEn": "Compatible applicable opinions contribute to one composed prim; masked opinions need not be visible."
         }
       ],
       "answer": "D",
@@ -21226,7 +21226,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. rel로 시작하면 릴레이션십, 값 타입 이름으로 시작하면 어트리뷰트입니다.\n\n왜 그런가요?\nUSDA에서 릴레이션십은 rel 키워드로 선언하고, 어트리뷰트는 rel이 아니라 double, float3 같은 값 타입 이름으로 선언합니다. 줄 맨 앞의 단어만 보면 둘을 바로 구분할 수 있습니다.\n\n기억 팁: 맨 앞 단어: rel이면 연결, 타입이면 값.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 · 복습 키워드: USDA에서 알아보기",
+      "explanationKo": "정답: A. double은 값 타입이고 rel은 릴레이션십 키워드입니다. custom이나 uniform 같은 한정자가 먼저 올 수도 있으므로 첫 단어만 보지 말고 타입 선언과 rel 여부를 확인합니다. sss:maxSpeed는 이름이며 값 타입은 double입니다.\n\n복습: 어트리뷰트와 릴레이션십.",
       "sourceIds": [
         "R03",
         "R28"
@@ -28279,8 +28279,8 @@
           "text": "World, B, A, Child",
           "textKo": "World, B, A, Child",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 최근 것 먼저] 정의 순서를 뒤집지 않습니다. 형제는 정의된 순서를 따릅니다.",
-          "explanationEn": "The traversal follows composed child ordering rather than reversing the siblings."
+          "explanationKo": "[오답] 기본 순회는 최근 작성 순서를 뒤집지 않고 합성된 자식 순서를 따릅니다.",
+          "explanationEn": "Default traversal follows composed child order rather than reversing by recency."
         },
         {
           "id": "B",
@@ -28308,7 +28308,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 깊이 우선: World → A → Child → B입니다.\n\n왜 그런가요?\n기본 순회는 부모를 먼저 방문하고, 한 자식의 하위를 끝까지 내려간 뒤 다음 형제로 넘어갑니다.\n\n기억 팁: 한 가지를 끝까지, 그다음 형제.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 3단계 '프림: 장면 속 물체와 그 주소'",
+      "explanationKo": "정답: D. 이 문제의 합성된 형제 순서 A, B와 기본 순회 조건을 전제로 깊이 우선 순회는 World → A → Child → B입니다. 실제 형제 순서는 합성된 child order를 따르며 작성 순서가 항상 보장되지는 않습니다.\n\n복습: 스테이지·레이어·프림·프로퍼티.",
       "sourceIds": [
         "R01",
         "R21"
@@ -31879,7 +31879,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 스테이지를 열 때 시작점이 된 파일이 루트 레이어입니다.\n\n왜 그런가요?\n파일 하나를 열면, 그 파일이 연결해 둔 다른 레이어까지 모두 합쳐져 하나의 스테이지가 됩니다. 이때 처음 연 파일을 루트 레이어(Root Layer)라고 합니다. 연결 방법에는 서브레이어와 레퍼런스 등이 있습니다.\n\n기억 팁: 처음 연 파일 = 루트.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 2단계 '스테이지: 레이어를 합친 최종 장면'",
+      "explanationKo": "정답: A. shot.usda는 스테이지의 루트 레이어입니다. 유효하고 해석된 서브레이어와 다른 아크가 적용 가능한 오피니언을 기여합니다. 연결 파일 하나의 해석이 실패한다고 스테이지 전체가 반드시 열리지 않는 것은 아닙니다.\n\n복습: 스테이지·레이어·프림·프로퍼티.",
       "sourceIds": [
         "R01",
         "R21"
