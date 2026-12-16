@@ -26,7 +26,7 @@
           "text": "One; a file is normally one layer, whatever it holds",
           "textKo": "하나. 무엇을 담든 파일 하나는 보통 레이어 하나다",
           "correct": true,
-          "explanationKo": "[정답] 보통 USD 파일 하나가 레이어 하나입니다. 그 안에 프림이 몇 개든 레이어 수는 하나입니다.",
+          "explanationKo": "[정답] 이 일반적인 USDA 파일은 하나의 레이어를 나타냅니다. 그 안의 프림 스펙 수와 레이어 수는 별개입니다.",
           "explanationEn": "One file represents one layer even when it defines hundreds of prims."
         },
         {
@@ -34,7 +34,7 @@
           "text": "Zero, until the file is opened as a stage",
           "textKo": "스테이지로 열기 전까지는 0개",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 열어야 레이어가 된다] 레이어는 파일 자체입니다. 스테이지로 열지 않아도 레이어는 존재합니다.",
+          "explanationKo": "[오답] 레이어는 작성된 오피니언을 담는 데이터 단위이며 스테이지로 열기 전에도 존재할 수 있습니다. 파일 없이 메모리에만 존재하는 익명 레이어도 있습니다.",
           "explanationEn": "A layer exists independently of whether a stage has opened it."
         },
         {
@@ -42,12 +42,12 @@
           "text": "It depends on how many sublayers the warehouse has",
           "textKo": "창고에 서브레이어가 몇 개 들어 있는지에 따라 달라진다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 파일 하나에 여러 레이어] 서브레이어는 다른 파일입니다. 이 파일 자체는 레이어 하나입니다.",
+          "explanationKo": "[오답] 서브레이어는 별개의 레이어를 가리킵니다. 이 파일 자체가 나타내는 레이어는 하나입니다.",
           "explanationEn": "Sublayers are separate layers; they do not change the count for this particular file."
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 파일 하나는 보통 레이어 하나이며, 담긴 프림 수와 관계없습니다.\n\n왜 그런가요?\n레이어는 장면 내용을 적어 둔 문서이고 보통 파일 하나가 레이어 하나입니다. 반대로 한 프림의 최종 모습은 여러 레이어가 나눠서 정할 수 있으므로, 파일 수와 물체 수는 서로 다릅니다.\n\n기억 팁: 파일 = 레이어, 물체 수와 무관.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 6단계 '시험 포인트: 파일 수와 물체 수는 다르다', 핵심 먼저: 3줄 요약",
+      "explanationKo": "정답: B. 일반적인 USDA 파일 하나는 레이어 하나를 나타냅니다. 프림 스펙 300개가 있어도 이 파일 자체의 레이어 수는 하나입니다. 레이어는 파일과 동의어가 아니며 메모리의 익명 레이어도 있습니다.\n\n복습: 스테이지·레이어·프림·프로퍼티.",
       "sourceIds": [
         "R01",
         "R21"
@@ -64,7 +64,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "A single USDA file normally represents one layer, regardless of how many prim specifications it contains. The composed scene can draw opinions from many layers; layer count and prim count are different measures."
+      "explanationEn": "This ordinary USDA file represents one layer regardless of the number of prim specs. Layers can also be anonymous in-memory objects; sublayers are separate layers."
     },
     {
       "id": "QM-05-002",

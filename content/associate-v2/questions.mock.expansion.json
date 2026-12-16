@@ -13928,7 +13928,7 @@
           "text": "One; a file is normally one layer, whatever it holds",
           "textKo": "하나. 무엇을 담든 파일 하나는 보통 레이어 하나다",
           "correct": true,
-          "explanationKo": "[정답] 보통 USD 파일 하나가 레이어 하나입니다. 그 안에 프림이 몇 개든 레이어 수는 하나입니다.",
+          "explanationKo": "[정답] 이 일반적인 USDA 파일은 하나의 레이어를 나타냅니다. 그 안의 프림 스펙 수와 레이어 수는 별개입니다.",
           "explanationEn": "One file represents one layer even when it defines hundreds of prims."
         },
         {
@@ -13936,7 +13936,7 @@
           "text": "Zero, until the file is opened as a stage",
           "textKo": "스테이지로 열기 전까지는 0개",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 열어야 레이어가 된다] 레이어는 파일 자체입니다. 스테이지로 열지 않아도 레이어는 존재합니다.",
+          "explanationKo": "[오답] 레이어는 작성된 오피니언을 담는 데이터 단위이며 스테이지로 열기 전에도 존재할 수 있습니다. 파일 없이 메모리에만 존재하는 익명 레이어도 있습니다.",
           "explanationEn": "A layer exists independently of whether a stage has opened it."
         },
         {
@@ -13944,12 +13944,12 @@
           "text": "It depends on how many sublayers the warehouse has",
           "textKo": "창고에 서브레이어가 몇 개 들어 있는지에 따라 달라진다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 파일 하나에 여러 레이어] 서브레이어는 다른 파일입니다. 이 파일 자체는 레이어 하나입니다.",
+          "explanationKo": "[오답] 서브레이어는 별개의 레이어를 가리킵니다. 이 파일 자체가 나타내는 레이어는 하나입니다.",
           "explanationEn": "Sublayers are separate layers; they do not change the count for this particular file."
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 파일 하나는 보통 레이어 하나이며, 담긴 프림 수와 관계없습니다.\n\n왜 그런가요?\n레이어는 장면 내용을 적어 둔 문서이고 보통 파일 하나가 레이어 하나입니다. 반대로 한 프림의 최종 모습은 여러 레이어가 나눠서 정할 수 있으므로, 파일 수와 물체 수는 서로 다릅니다.\n\n기억 팁: 파일 = 레이어, 물체 수와 무관.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 6단계 '시험 포인트: 파일 수와 물체 수는 다르다', 핵심 먼저: 3줄 요약",
+      "explanationKo": "정답: B. 일반적인 USDA 파일 하나는 레이어 하나를 나타냅니다. 프림 스펙 300개가 있어도 이 파일 자체의 레이어 수는 하나입니다. 레이어는 파일과 동의어가 아니며 메모리의 익명 레이어도 있습니다.\n\n복습: 스테이지·레이어·프림·프로퍼티.",
       "sourceIds": [
         "R01",
         "R21"
@@ -13966,7 +13966,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "A single USDA file normally represents one layer, regardless of how many prim specifications it contains. The composed scene can draw opinions from many layers; layer count and prim count are different measures."
+      "explanationEn": "This ordinary USDA file represents one layer regardless of the number of prim specs. Layers can also be anonymous in-memory objects; sublayers are separate layers."
     },
     {
       "id": "QM-05-002",
@@ -17494,7 +17494,7 @@
           "text": "The weakest sublayer, so the change cannot override anything",
           "textKo": "가장 약한 서브레이어. 아무것도 덮어쓰지 못하게 하려고",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 약한 곳에 쓰면 안전하다] 가장 약한 서브레이어에 쓰면 더 강한 레이어의 값에 가려 숨김이 적용되지 않을 수 있고, 그 파일은 저장되어 남습니다.",
+          "explanationKo": "[오답] 약한 서브레이어의 값은 강한 오피니언에 가려질 수 있고, 파일 기반 레이어라면 일반 저장으로 남을 수 있습니다.",
           "explanationEn": "The weakest sublayer can lose to stronger opinions and may be saved."
         },
         {
@@ -17510,7 +17510,7 @@
           "text": "The session layer: stronger than root, not saved by default",
           "textKo": "세션 레이어. 루트보다 강하고 기본적으로 저장되지 않는다",
           "correct": true,
-          "explanationKo": "[정답] 세션 레이어는 스테이지를 열면 함께 생기는 임시 레이어입니다. 루트보다 강해서 숨김이 바로 적용되고, 기본적으로 파일과 함께 저장되지 않습니다.",
+          "explanationKo": "[정답] 세션 레이어가 있는 경우 적절한 편집 대상으로 지정하여 일시적인 가시성 오피니언을 작성합니다. 루트 레이어 스택보다 강하며 일반 Stage.Save()에는 포함되지 않습니다.",
           "explanationEn": "The session layer is stronger than the root layer stack and is excluded from normal Stage.Save(); explicitly author the visibility there."
         },
         {
@@ -17523,7 +17523,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. '이번에만 적용할 변경'은 세션 레이어에 씁니다.\n\n왜 그런가요?\n세션 레이어는 루트 레이어보다 강하므로 여기에 적은 숨김이 바로 보이고, 기본적으로 저장되지 않아 씬 파일을 더럽히지 않습니다. 뷰어에서 잠깐 물체를 숨겨 보는 것이 대표적인 쓰임입니다.\n\n기억 팁: 잠깐 = 세션, 남길 것 = 내 레이어.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 5단계 '알아 둘 레이어 두 가지: 루트 레이어와 세션 레이어'",
+      "explanationKo": "정답: C. 세션 레이어는 선택적으로 존재하며 일시적인 오피니언에 적합합니다. 세션 레이어를 명시적으로 편집 대상으로 지정해야 하고 일반 Stage.Save()는 세션 레이어를 저장하지 않습니다. 명시적 세션 저장·내보내기와는 구분하세요.\n\n복습: 루트 레이어와 세션 레이어.",
       "sourceIds": [
         "R01",
         "R21"
@@ -17540,7 +17540,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "The session layer is stronger than the root layer stack and is excluded from normal Stage.Save(); explicitly author the visibility there."
+      "explanationEn": "When a session layer exists, explicitly use it as the edit target for a temporary visibility opinion. It is stronger than the root layer stack and excluded from ordinary Stage.Save(); explicit session persistence is separate."
     },
     {
       "id": "QM-06-002",
@@ -18536,7 +18536,7 @@
           "text": "Edit the shared asset to 1.8 m and notify the other scenes",
           "textKo": "공유 에셋을 1.8m로 고치고 다른 씬 담당자에게 알린다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 원본을 고치면 된다] 원본을 고치면 다른 모든 씬도 1.8m가 됩니다. 비파괴 방식이 아닙니다.",
+          "explanationKo": "[오답] 원본 변경은 그 값을 사용하는 다른 씬에도 영향을 줄 수 있습니다. 더 강한 오피니언 등으로 가려진 경우는 별개입니다.",
           "explanationEn": "Editing a shared asset may affect other scenes; use a local opinion in the intended consumer scene."
         },
         {
@@ -18544,7 +18544,7 @@
           "text": "Author 1.8 m in that scene's layer without touching the asset",
           "textKo": "에셋은 그대로 두고 그 씬의 레이어에 1.8m를 작성한다",
           "correct": true,
-          "explanationKo": "[정답] 씬 레이어의 로컬 오피니언이 레퍼런스된 값보다 강하므로, 원본을 고치지 않고 이 씬에서만 결과가 바뀝니다.",
+          "explanationKo": "[정답] 같은 합성 프로퍼티에서 적용 가능한 씬의 로컬 값은 레퍼런스 값보다 강합니다. 적절한 편집 대상에 작성하면 공유 원본을 수정하지 않습니다.",
           "explanationEn": "A stronger scene-specific override preserves the shared source while changing the composed shelf in this scene."
         },
         {
@@ -18565,7 +18565,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 원본을 고치지 않고 씬 레이어에 오피니언을 적는 것이 컴포지션의 핵심입니다.\n\n왜 그런가요?\n컴포지션은 여러 레이어에 흩어진 오피니언을 규칙에 따라 합칩니다. 원본 파일을 고치지 않고(비파괴) 결과를 바꿀 수 있는 것이 가장 큰 장점입니다. 씬 레이어에 직접 적은 값은 레퍼런스로 가져온 값보다 강합니다.\n\n기억 팁: 원본은 그대로, 바꿀 것만 내 레이어에.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 · 복습 키워드: 컴포지션이란",
+      "explanationKo": "정답: B. 이 씬의 적절한 편집 대상에 1.8m 로컬 오피니언을 작성합니다. 동일 프로퍼티의 직접적인 스칼라 충돌에서 로컬 값이 레퍼런스 값보다 강하며 공유 원본 2.0m를 변경하지 않습니다.\n\n복습: 컴포지션 메커니즘 개요.",
       "sourceIds": [
         "R09",
         "R10"
@@ -18609,7 +18609,7 @@
           "text": "375, the average of the two opinions",
           "textKo": "두 오피니언의 평균인 375",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 값을 섞는다] 컴포지션은 값을 더하거나 평균내지 않습니다. 가장 강한 하나만 남습니다.",
+          "explanationKo": "[오답] 이처럼 동일 프로퍼티의 스칼라 값을 해소할 때 평균을 내지 않습니다. 리스트 편집·딕셔너리 메타데이터의 합성 규칙과 구분합니다.",
           "explanationEn": "Averaging authored values is not scalar resolution; the stronger applicable value source supplies the result."
         },
         {
@@ -18630,7 +18630,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. I(인헤릿)가 R(레퍼런스)보다 강하므로 300입니다.\n\n왜 그런가요?\n같은 프로퍼티의 오피니언을 모두 찾고, 각각이 어떻게 들어왔는지(L·I·V·R·P·S) 적은 뒤 가장 강한 하나를 고릅니다. 로컬(L)이 없으니 다음으로 강한 인헤릿(I)의 300이 최종 값입니다.\n\n기억 팁: L > I > V > R > P > S.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS', 4단계 '문제를 푸는 3단계 절차'",
+      "explanationKo": "정답: C. 동일 프림의 적용 가능한 직접 스칼라 오피니언을 비교하면 인헤릿(I)이 레퍼런스(R)보다 강해 300입니다. LIVERPS(로컬·인헤릿·배리언트·리로케이트·레퍼런스·페이로드·스페셜라이즈)는 단순 비교의 기준이며 중첩 합성은 실제 구조를 추적합니다.\n\n복습: 강도 순서 LIVRPS와 LIVERPS.",
       "sourceIds": [
         "R12",
         "R08"
@@ -18682,7 +18682,7 @@
           "text": "9.0 loaded, 9.0 unloaded",
           "textKo": "로드 시 9.0, 언로드 시 9.0",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 스페셜라이즈가 강함] 스페셜라이즈는 LIVRPS에서 가장 약합니다. 페이로드가 로드되면 페이로드가 이깁니다.",
+          "explanationKo": "[오답] 직접 비교에서 스페셜라이즈는 페이로드보다 약합니다. 로드되어 적용 가능한 페이로드 값이 우선합니다.",
           "explanationEn": "Specializes is weaker than a payload in this direct comparison."
         },
         {
@@ -18695,7 +18695,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 로드 시 페이로드 4.0, 언로드 시 스페셜라이즈 9.0입니다.\n\n왜 그런가요?\n페이로드는 로드됐을 때만 오피니언을 더합니다. 로드되면 P > S라 페이로드가 이기고, 언로드되면 남은 가장 강한 오피니언(스페셜라이즈)이 값을 정합니다.\n\n기억 팁: 언로드 = 그 오피니언이 없는 것.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS'",
+      "explanationKo": "정답: A. 다른 오피니언이 없고 두 아크가 정상 해소되는 직접 스칼라 비교에서 로드 시 P가 S보다 강해 4.0, 언로드 시 해당 페이로드 기여가 빠져 9.0입니다. 중첩 아크나 별도 값의 존재는 별도 확인합니다.\n\n복습: 강도 순서 LIVRPS와 LIVERPS.",
       "sourceIds": [
         "R12",
         "R08"
@@ -18821,12 +18821,12 @@
           "text": "Class inherits for the limit, payloads for the mesh",
           "textKo": "한계 값은 클래스 인헤릿, 메시는 페이로드",
           "correct": true,
-          "explanationKo": "[정답] 한 곳에서 고쳐 같은 종류 프림 모두에 전파하는 것은 인헤릿, 무거운 디테일을 선택적으로 로드하는 것은 페이로드입니다.",
+          "explanationKo": "[정답] 각 드론이 공통 클래스를 인헤릿하면 공유 오피니언을 작성할 수 있고 페이로드로 메시를 선택적으로 로드합니다. 강한 오피니언이 안전 한계를 가리지 않는지 검증해야 합니다.",
           "explanationEn": "Inherits shares centrally authored class opinions; payloads allow selective loading of heavy detail."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 일괄 전파는 인헤릿, 선택적 로드는 페이로드입니다.\n\n왜 그런가요?\n요구사항마다 핵심 동사를 찾습니다. '모든 같은 종류 프림에 한 번에 수정 사항 전파'는 인헤릿(클래스 프림), '무거운 디테일을 선택적으로 로드'는 페이로드입니다. 요구사항이 여러 개면 아크를 조합합니다.\n\n기억 팁: 전파 = 인헤릿, 필요할 때 = 페이로드.\n\n다시 볼 곳: 레슨 「요구사항에 맞는 아크 선택」 · 복습 키워드: 무거운 디테일을 선택적으로 로드 → 페이로드",
+      "explanationKo": "정답: D. 클래스 인헤릿은 공유 오피니언을 여러 프림에 전달하고 페이로드는 고해상도 메시의 로드 여부를 제어합니다. 인헤릿만으로 최종 안전 한계가 강제되는 것은 아니므로 강한 오버라이드와 실제 물리 검증을 별도로 확인합니다.\n\n복습: 요구사항에 맞는 아크 선택.",
       "sourceIds": [
         "R08",
         "R09"
@@ -18843,7 +18843,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Inherits shares centrally authored class opinions; payloads allow selective loading of heavy detail."
+      "explanationEn": "Inherits shares centrally authored class opinions, and payloads control heavy mesh loading. Verify that stronger opinions do not mask the safety limit; USD composition alone is not a safety enforcement mechanism."
     },
     {
       "id": "QM-06-022",
@@ -18935,7 +18935,7 @@
           "text": "Nothing; unloaded payloads hide the prim entirely",
           "textKo": "아무것도 없다. 언로드하면 프림 자체가 사라진다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 언로드 = 프림 삭제] 언로드하면 페이로드가 가져온 자식만 사라지고, 페이로드를 가진 프림은 남습니다.",
+          "explanationKo": "[오답] 언로드하면 해당 페이로드 아크의 기여가 빠집니다. 로컬에서 정의된 호스트와 다른 아크가 제공하는 데이터는 남을 수 있습니다.",
           "explanationEn": "The payload host prim can remain identifiable when its payload is unloaded."
         },
         {
@@ -18956,7 +18956,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 식별 정보는 바깥, 무거운 메시는 안입니다.\n\n왜 그런가요?\n페이로드를 언로드해도 '이것이 무엇인지' 알 수 있도록, 이름·kind·assetInfo·간단한 바운딩 정보 같은 식별 정보는 페이로드 바깥에 둡니다. 언로드하면 페이로드가 가져온 자식 프림만 사라지고 페이로드를 가진 프림 자체는 남습니다.\n\n기억 팁: 겉에는 이름표, 안에는 짐.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 · 복습 키워드: 코드로 로드 제어하기",
+      "explanationKo": "정답: C. 이름·kind·assetInfo·가벼운 바운딩 정보는 호스트나 인터페이스에 직접 작성합니다. 언로드하면 해당 페이로드 아크를 통한 기여가 빠지지만 로컬 또는 다른 아크의 데이터는 남을 수 있습니다.\n\n복습: 레퍼런스와 페이로드.",
       "sourceIds": [
         "R10",
         "R09"
@@ -19008,7 +19008,7 @@
           "text": "A def Robot_04 that replaces the referenced prim",
           "textKo": "레퍼런스된 프림을 대신할 def Robot_04",
           "correct": false,
-          "explanationKo": "[오답 · 함정: def로 덮어쓴다] 바꿀 부분만 덧붙이는 키워드는 over입니다. 원래 프림을 대체하는 방식은 비파괴 협업의 취지와 맞지 않습니다.",
+          "explanationKo": "[오답] def 자체가 레퍼런스 프림을 대체하는 것은 아닙니다. 기존 합성 경로의 위치만 수정하려면 희소 over가 적합합니다.",
           "explanationEn": "A def does not inherently replace a referenced prim; a full definition is unnecessary here."
         },
         {
@@ -19016,12 +19016,12 @@
           "text": "An over for Robot_04 in layout.usda, position only",
           "textKo": "layout.usda에서 Robot_04에 대한 over를 작성하고 위치만 변경한다",
           "correct": true,
-          "explanationKo": "[정답] 바꿀 부분만 over로 적는 희소 오버라이드입니다. 원본이 업데이트되어도 이 위치 오피니언만 유지됩니다.",
+          "explanationKo": "[정답] 적절한 layout.usda 편집 대상의 기존 경로에 위치 오피니언만 작성합니다. 원본 업데이트는 경로·구조가 호환되고 해당 오피니언이 가려지지 않을 때 반영될 수 있습니다.",
           "explanationEn": "An over at the composed prim path can author only the needed transform in the layout layer."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 필요한 부분만 over로 적는 희소 오버라이드를 씁니다.\n\n왜 그런가요?\n비파괴 협업은 남의 원본을 고치지 않고 내 레이어에 내 오피니언만 작성하는 방식입니다. layout.usda에 over \"Robot_01\" { 위치 }처럼 필요한 부분만 적으면, 에셋이 업데이트되어도 바뀐 부분만 유지됩니다.\n\n기억 팁: 바꿀 것만 over로.\n\n다시 볼 곳: 레슨 「비파괴 협업」 · 복습 키워드: 희소(sparse) 오버라이드",
+      "explanationKo": "정답: D. layout.usda에서 Robot_04의 기존 합성 경로에 over로 필요한 위치만 작성합니다. 원본 업데이트를 사용하려면 경로와 합성 구조가 호환되어야 하며 해당 위치 오피니언의 강도도 확인합니다.\n\n복습: 비파괴 협업.",
       "sourceIds": [
         "R14"
       ],
