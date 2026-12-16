@@ -433,3 +433,22 @@ assert(html.includes('openReaderSection(readerElement(key))'));
 assert(html.includes("!node.closest('details.reader-disclosure:not([open])')"));
 assert(html.includes('reader-focus-actions'));
 console.log('PASS: focused lesson disclosure, section navigation and visible checkpoint guards');
+
+
+ // v5.0: isolate the service worker policy with real Request/Headers objects.
+ {
+ const swPolicy=new Function('self',sw+'\nreturn {publicCacheRequest,publicCacheResponse};')({registration:{scope:'https://academy.example/'},addEventListener(){}});
+ const request=(path,init)=>new Request(new URL(path,'https://academy.example/'),init);
+ for(const p of ['/','/index.html','/content/associate-v2/lessons.json','/content/associate-v2/questions.previous-bilingual-v4-20261215.json','/content/associate-v2/mock-rounds/20261214-v1/M10.json','/academy-analytics.js?v=20261213.07'])assert.equal(swPolicy.publicCacheRequest(request(p)),true,p);
+ for(const p of ['/release.json','/api/account','/api/profile','/index.html?token=private','/content/associate-v2/mock-rounds/20261214-v1/M11.json','https://other.example/index.html'])assert.equal(swPolicy.publicCacheRequest(request(p)),false,p);
+ assert.equal(swPolicy.publicCacheRequest(request('/index.html',{headers:{Authorization:'Bearer synthetic-test'}})),false);
+ assert.equal(swPolicy.publicCacheRequest(request('/index.html',{headers:{Range:'bytes=0-50'}})),false);
+ assert.equal(swPolicy.publicCacheRequest(request('/index.html',{cache:'no-store'})),false);
+ assert.equal(swPolicy.publicCacheRequest(request('/index.html',{method:'POST'})),false);
+ const response=(control,extra={})=>({ok:true,type:'basic',redirected:false,headers:new Headers({'Cache-Control':control}),...extra});
+ assert.equal(swPolicy.publicCacheResponse(response('public, max-age=600')),true);
+ for(const value of ['private','max-age=0, no-store','PUBLIC, Private="Set-Cookie"'])assert.equal(swPolicy.publicCacheResponse(response(value)),false,value);
+ assert.equal(swPolicy.publicCacheResponse(response('public',{redirected:true})),false);
+ assert.equal(swPolicy.publicCacheResponse(response('public',{ok:false})),false);
+ console.log('PASS: public-only service worker cache and private response policy');
+ }
