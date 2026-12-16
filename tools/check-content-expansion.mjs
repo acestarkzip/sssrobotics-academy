@@ -89,7 +89,7 @@ for(const id of ['Q-D1-067','Q-D4-051','QM-09-046']){
 assert(!liveById.get('Q-D1-002').explanationKo.includes('오답 A는'));
 assert(!liveById.get('Q-D4-010').explanationKo.includes('선택지 A의 함정'));
 const bilingualArchive=read('content/associate-v2/questions.previous-bilingual-v4-20261215.json').questions;
-assert.equal(bilingualArchive.length,78);
+assert.equal(bilingualArchive.length,84);
 const revisionStart=html.indexOf('function questionRevision('),revisionEnd=html.indexOf('function cleanBankDraft(',revisionStart);
 vm.runInContext(html.slice(revisionStart,revisionEnd),ctx);
 for(const old of bilingualArchive){
@@ -98,7 +98,7 @@ for(const old of bilingualArchive){
  assert.deepEqual(current.options.map(o=>[o.id,o.correct]),old.options.map(o=>[o.id,o.correct]));
  assert.notEqual(ctx.questionRevision(current),ctx.questionRevision(old));
 }
-assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',78)"));
+assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',84)"));
 console.log('PASS: 850 canonical bilingual question and explanation fields, 3400 options, objective links, answer IDs, targeted language parity and archived prior revisions');
 
 /* v4.0 stage 2: guard targeted Korean technical qualifications. */
@@ -358,3 +358,9 @@ console.log('PASS: explicit M1 copy condition, old revision recovery and missing
 /* Intensive stage 19: exact archived M1 revisions and corrected bilingual negation. */
 for(const id of ["QM-01-041","QM-01-042","QM-01-045","QM-01-046"])assert(bilingualArchive.some(q=>q.id===id),id+' stage19 previous revision missing');
 assert(liveById.get('QM-01-042').options.find(o=>o.id==='C').textKo.includes('기능은 아니다'));
+
+/* Intensive stage 20: exact archived M2 revisions and technical conditions. */
+for(const id of ["QM-02-017","QM-02-023","QM-02-029","QM-02-039","QM-02-045","QM-02-054"])assert(bilingualArchive.some(q=>q.id===id),id+' stage20 previous revision missing');
+assert(liveById.get('QM-02-023').options.find(o=>o.id==='A').text.includes('through that arc'));
+assert(liveById.get('QM-02-029').stem.includes('actual scenegraph instance'));
+assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core Specification'));

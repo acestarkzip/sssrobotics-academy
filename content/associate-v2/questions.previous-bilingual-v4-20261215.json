@@ -5045,6 +5045,397 @@
         "reviewedOn": "2026-12-11"
       },
       "explanationEn": "In the classic Hydra plugin model, a render delegate integrates a renderer with Hydra. Newer scene-index architecture should be considered for the actual implementation version."
+    },
+    {
+      "id": "QM-02-017",
+      "domainId": "D2",
+      "objectiveId": "2.1",
+      "lessonIds": [
+        "L-D2-01"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "How do inherits and specializes differ?",
+      "stemKo": "인헤릿(inherits)과 스페셜라이즈(specializes)는 어떻게 다릅니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Inherits works only across files; specializes only inside one file",
+          "textKo": "인헤릿은 파일 사이에서만, 스페셜라이즈는 한 파일 안에서만 동작한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 범위가 다르다] 두 아크 모두 클래스 역할 프림의 오피니언을 전파합니다. 차이는 범위가 아니라 강도입니다.",
+          "explanationEn": "Their distinguishing feature here is not a restriction to different files."
+        },
+        {
+          "id": "B",
+          "text": "Specializes copies the class prim; inherits only reads it once",
+          "textKo": "스페셜라이즈는 클래스 프림을 복사하고, 인헤릿은 한 번만 읽는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 복사와 참조의 차이] 둘 다 복사가 아니라 컴포지션 연결입니다. 클래스를 바꾸면 둘 다 반영됩니다.",
+          "explanationEn": "Both are composition mechanisms rather than destructive copying operations."
+        },
+        {
+          "id": "C",
+          "text": "They are the same arc; specializes is just the newer name",
+          "textKo": "같은 아크이며, 스페셜라이즈는 새 이름일 뿐이다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름만 다르다] 두 아크는 LIVRPS에서 위치가 다릅니다. I는 두 번째, S는 가장 약한 마지막입니다.",
+          "explanationEn": "Inherits and specializes are distinct mechanisms with different strength positions."
+        },
+        {
+          "id": "D",
+          "text": "Specializes is weakest, so almost any other opinion overrides it",
+          "textKo": "스페셜라이즈는 가장 약해서 거의 모든 오피니언이 덮어쓴다",
+          "correct": true,
+          "explanationKo": "[정답] 둘 다 클래스 프림의 오피니언을 전파하지만, 스페셜라이즈는 LIVRPS의 맨 끝이라 '덮어쓸 수 있는 약한 기본값'에 알맞습니다.",
+          "explanationEn": "Specializes is the weakest category in the mnemonic and is suitable for overridable baseline opinions."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 스페셜라이즈는 가장 약한 아크라 기본값 제공에 알맞습니다.\n\n왜 그런가요?\n인헤릿은 레퍼런스나 배리언트보다 강해 '한 번 고쳐 모두 반영'에 쓰고, 스페셜라이즈는 가장 약해 '어디서든 덮어쓸 수 있는 기본값'에 씁니다.\n\n기억 팁: I = 강한 전파, S = 약한 기본값.\n\n다시 볼 곳: 레슨 「컴포지션 메커니즘 개요」 본문 2번째 문단",
+      "sourceIds": [
+        "R09",
+        "R10"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M2",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Inherits and specializes both contribute opinions from another prim, but they have different positions in the traditional strength ordering. Inherits is stronger than references and variants in a direct comparison, while specializes supplies weak baseline opinions that stronger contributions can override. Remember: I for stronger propagation, S for weak baselines."
+    },
+    {
+      "id": "QM-02-023",
+      "domainId": "D2",
+      "objectiveId": "2.4",
+      "lessonIds": [
+        "L-D2-04"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "robot.usda declares defaultPrim = \"Robot\", but its root prim was renamed to Robot_v2. A shot references robot.usda without a prim path. What happens?",
+      "stemKo": "robot.usda의 defaultPrim은 \"Robot\"인데, 루트 프림 이름이 Robot_v2로 바뀌었습니다. 한 샷이 프림 경로 없이 robot.usda를 레퍼런스합니다. 어떻게 됩니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It fails to resolve: an error is logged and nothing composes",
+          "textKo": "레퍼런스가 해석되지 않아 오류가 기록되고, 아무것도 합성되지 않는다",
+          "correct": true,
+          "explanationKo": "[정답] defaultPrim이 가리키는 /Robot이 없으므로 레퍼런스를 해석할 수 없습니다. 컴포지션 오류가 기록되고 프림은 비어 있게 됩니다.",
+          "explanationEn": "The stale defaultPrim cannot identify a valid source prim, so the referenced contribution fails to compose."
+        },
+        {
+          "id": "B",
+          "text": "USD falls back to the first root prim, Robot_v2, automatically",
+          "textKo": "USD가 첫 번째 루트 프림인 Robot_v2로 자동 대체한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 알아서 대체한다] USD는 다른 프림을 추측해 고르지 않습니다. 정확한 defaultPrim이나 프림 경로가 필요합니다.",
+          "explanationEn": "USD does not automatically select another root prim to repair a stale defaultPrim."
+        },
+        {
+          "id": "C",
+          "text": "The whole robot.usda layer is added as a sublayer instead",
+          "textKo": "대신 robot.usda 레이어 전체가 서브레이어로 추가된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 실패하면 서브레이어] 레퍼런스가 실패해도 다른 아크로 바뀌지 않습니다.",
+          "explanationEn": "A failed reference does not automatically become a sublayer."
+        },
+        {
+          "id": "D",
+          "text": "The stage refuses to open until robot.usda is fixed",
+          "textKo": "robot.usda가 고쳐질 때까지 스테이지가 열리지 않는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 오류 = 열기 실패] 스테이지는 열립니다. 해당 레퍼런스만 비어 있어 놓치기 쉽습니다.",
+          "explanationEn": "The stage can still open with a composition error and missing referenced content."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. defaultPrim이 없는 프림을 가리키면 레퍼런스가 해석되지 않습니다.\n\n왜 그런가요?\n프림 경로를 생략한 레퍼런스는 대상 레이어의 defaultPrim에 의존합니다. 루트 이름을 바꿀 때는 defaultPrim도 함께 고치고, 가이드라인 검증으로 이런 불일치를 접수 단계에서 잡습니다.\n\n기억 팁: 루트 이름을 바꾸면 defaultPrim도 같이.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 본문 1번째 문단과 보충 문단",
+      "sourceIds": [
+        "R10",
+        "R09"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M2",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "A reference without an explicit prim path relies on the target layer's defaultPrim. Because Robot no longer exists, the reference cannot resolve its intended prim and reports a composition diagnostic. The destination prim may still exist with local opinions, but the referenced content is absent. Remember: update defaultPrim when changing its target root."
+    },
+    {
+      "id": "QM-02-029",
+      "domainId": "D2",
+      "objectiveId": "2.7",
+      "lessonIds": [
+        "L-D2-07"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "You try to author a damage flag on /Rack_07/Shelf_3 from Python, and USD raises an error. /Rack_07 is marked instanceable. What is the cause and the fix?",
+      "stemKo": "Python으로 /Rack_07/Shelf_3에 파손 표시를 작성하려는데 USD가 오류를 냅니다. /Rack_07은 instanceable로 지정되어 있습니다. 원인과 해결책은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The attribute name is invalid; rename it without any namespace prefix",
+          "textKo": "어트리뷰트 이름이 잘못되었다. 네임스페이스 접두사 없이 이름을 다시 짓는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름 문제] 네임스페이스 이름은 유효합니다. 오류는 편집 위치(인스턴스 프록시) 때문입니다.",
+          "explanationEn": "The stated issue concerns an instance-proxy authoring restriction rather than an invalid namespace prefix."
+        },
+        {
+          "id": "B",
+          "text": "Shelf_3 is an instance proxy; de-instance Rack_07 or use a variant",
+          "textKo": "Shelf_3은 인스턴스 프록시다. Rack_07 인스턴싱 해제나 배리언트를 쓴다",
+          "correct": true,
+          "explanationKo": "[정답] 인스턴스 루트 아래 프림은 공유 프로토타입을 보여 주는 읽기용 프록시라 직접 편집할 수 없습니다. 그 랙만 해제하거나 다른 배리언트를 고릅니다.",
+          "explanationEn": "De-instancing the exceptional rack or selecting a suitable variant allows its configuration to differ."
+        },
+        {
+          "id": "C",
+          "text": "The edit target is the session layer, which is read-only",
+          "textKo": "편집 대상이 읽기 전용인 세션 레이어이기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 세션 레이어 = 읽기 전용] 세션 레이어도 쓸 수 있습니다. 원인은 인스턴스 프록시입니다.",
+          "explanationEn": "An anonymous session layer can be editable; it does not remove instance-proxy restrictions."
+        },
+        {
+          "id": "D",
+          "text": "The rack's payload is unloaded; load it first and then retry the edit",
+          "textKo": "랙의 페이로드가 언로드 상태다. 로드한 뒤 다시 시도한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 로드하면 편집된다] 로드해도 인스턴스 프록시는 여전히 편집할 수 없습니다.",
+          "explanationEn": "Loading a payload does not make a shared instance descendant individually editable."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 인스턴스 프록시는 편집할 수 없으므로 해제하거나 배리언트를 씁니다.\n\n왜 그런가요?\n보이지 않거나 편집이 거부될 때의 진단 목록 마지막 항목이 '경로·활성 상태·인스턴스 프록시 편집 시도'입니다. 인스턴스 루트 자체에는 위치나 배리언트 선택을 쓸 수 있지만, 그 아래 자식은 프로토타입을 공유하므로 따로 고칠 수 없습니다.\n\n기억 팁: 인스턴스 아래는 읽기 전용.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 · 복습 키워드: 질의 시간과 경로/활성 상태",
+      "sourceIds": [
+        "R13",
+        "R11"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M2",
+        "skill:분석"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Shelf_3 is an instance proxy beneath the instance root Rack_07 in the described situation. Native instance descendants share prototype structure and cannot be individually authored through the proxy. Disable instanceability for that rack or select a suitable authored damage variant at its root. Remember: instance roots are individually editable; shared descendants are not."
+    },
+    {
+      "id": "QM-02-039",
+      "domainId": "D3",
+      "objectiveId": "3.7",
+      "lessonIds": [
+        "L-D3-07"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "usdchecker reports that a newly delivered asset has no defaultPrim. What is the right response?",
+      "stemKo": "usdchecker가 새로 납품된 에셋에 defaultPrim이 없다고 보고합니다. 올바른 대응은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ignore it, since the asset opens fine in the viewer",
+          "textKo": "뷰어에서 잘 열리니 무시한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 열리면 괜찮다] 경로 없는 레퍼런스가 해석되지 않는 문제는 뷰어에서 열어 봐서는 드러나지 않습니다.",
+          "explanationEn": "Direct viewing does not prove that a reference with an omitted prim path can resolve the asset correctly."
+        },
+        {
+          "id": "B",
+          "text": "Reject it and have it fixed at the source, then re-check",
+          "textKo": "반려해 원본에서 고치게 한 뒤 다시 검사한다",
+          "correct": true,
+          "explanationKo": "[정답] 계약 위반은 접수 단계에서 걸러 원본에서 고치는 것이 원칙입니다. 그래야 같은 문제가 다음 납품에서 반복되지 않습니다.",
+          "explanationEn": "Fixing the source and revalidating prevents the same defect from recurring across downstream shots."
+        },
+        {
+          "id": "C",
+          "text": "Patch it quietly in every shot that uses the asset",
+          "textKo": "그 에셋을 쓰는 모든 샷에서 조용히 땜질한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 아래에서 고치면 된다] 샷마다 고치면 작업이 반복되고, 원본은 계속 규칙을 어긴 채 남습니다.",
+          "explanationEn": "Quiet shot-specific patches leave the source defect in place and multiply maintenance work."
+        },
+        {
+          "id": "D",
+          "text": "Remove the defaultPrim rule from the guideline",
+          "textKo": "가이드라인에서 defaultPrim 규칙을 뺀다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 규칙을 없애면 해결] 규칙을 없애면 경로 없는 레퍼런스가 실패하는 근본 문제가 그대로 남습니다.",
+          "explanationEn": "Removing a needed rule merely hides the validation failure without meeting the reference requirement."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 접수에서 반려하고 원본에서 고친 뒤 다시 검사합니다.\n\n왜 그런가요?\n가이드라인은 계약이고, 검증은 계약을 지키게 하는 장치입니다. 실패한 납품을 받아들이거나 아래에서 몰래 고치면 계약이 의미를 잃습니다.\n\n기억 팁: 문제는 들어온 문에서, 원본에서 고친다.\n\n다시 볼 곳: 레슨 「계약으로서의 에셋 가이드라인」 본문 3번째 문단과 보충 문단",
+      "sourceIds": [
+        "R15",
+        "R17"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M2",
+        "skill:적용"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "If the delivery contract requires a valid defaultPrim, treat the reported omission as an intake failure. Have the asset owner correct the source and rerun the relevant validation before acceptance. Opening the asset directly is not sufficient evidence that pathless references will work. Remember: correct contract violations at the source."
+    },
+    {
+      "id": "QM-02-045",
+      "domainId": "D4",
+      "objectiveId": "4.2",
+      "lessonIds": [
+        "L-D4-02"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "In Hydra, what is the role of the render index?",
+      "stemKo": "Hydra에서 렌더 인덱스(render index)의 역할은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It converts USD files from text to binary before rendering",
+          "textKo": "렌더링 전에 USD 파일을 텍스트에서 바이너리로 바꾼다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 인덱스 = 파일 변환] 포맷 변환은 Hydra의 일이 아닙니다.",
+          "explanationEn": "Layer encoding conversion is not the render index's responsibility."
+        },
+        {
+          "id": "B",
+          "text": "It tracks what changed and manages the objects to be drawn",
+          "textKo": "무엇이 바뀌었는지 추적하고 그릴 대상을 관리한다",
+          "correct": true,
+          "explanationKo": "[정답] 렌더 인덱스는 씬 델리게이트와 렌더 델리게이트 사이에서 그릴 대상과 변경 사항을 관리하는 목록입니다.",
+          "explanationEn": "The render index manages rendering-related scene items and coordinates change tracking."
+        },
+        {
+          "id": "C",
+          "text": "It decides which layer's opinion wins for each attribute",
+          "textKo": "어트리뷰트마다 어느 레이어의 오피니언이 이길지 정한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 인덱스 = 강도 계산] 강도 계산은 USD 컴포지션의 일입니다. Hydra는 합성된 결과를 받습니다.",
+          "explanationEn": "USD composition and value resolution determine which authored opinions win before the resulting data is consumed by Hydra."
+        },
+        {
+          "id": "D",
+          "text": "It produces the final image pixels for the screen",
+          "textKo": "화면에 보일 최종 이미지 픽셀을 만든다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 인덱스 = 렌더러] 픽셀을 만드는 것은 렌더 델리게이트입니다. 렌더 인덱스는 그 앞에서 대상을 관리합니다.",
+          "explanationEn": "Final image generation belongs to the renderer-side implementation rather than the coordinating index."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 렌더 인덱스는 변경을 추적하고 그릴 대상을 관리합니다.\n\n왜 그런가요?\nHydra의 세 부분은 씬 델리게이트(장면 정보 전달), 렌더 인덱스(변경 추적·대상 관리), 렌더 델리게이트(이미지 생성)입니다.\n\n기억 팁: 렌더 인덱스 = 인쇄 대기열.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 2단계(Hydra의 세 부분)",
+      "sourceIds": [
+        "R18"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M2",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "In the traditional Hydra architecture, the render index coordinates the renderable scene representation and changes between the scene and render delegates. It tracks items that need rendering or synchronization. It does not perform USD composition or independently produce final pixels. Remember: the index coordinates rendering data."
+    },
+    {
+      "id": "QM-02-054",
+      "domainId": "D4",
+      "objectiveId": "4.8",
+      "lessonIds": [
+        "L-D4-08"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Where can you find the official OpenUSD API documentation and specifications?",
+      "stemKo": "OpenUSD의 공식 API 문서와 사양은 어디에서 찾을 수 있습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only in printed manuals sold by AOUSD member companies",
+          "textKo": "AOUSD 회원사가 판매하는 인쇄 매뉴얼에서만",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 문서는 유료] OpenUSD 문서는 공개되어 있습니다. 판매 매뉴얼에 의존할 필요가 없습니다.",
+          "explanationEn": "OpenUSD documentation is publicly accessible rather than restricted to printed paid manuals."
+        },
+        {
+          "id": "B",
+          "text": "At openusd.org, alongside the open-source repository",
+          "textKo": "오픈소스 저장소와 함께 openusd.org에서",
+          "correct": true,
+          "explanationKo": "[정답] 오픈소스 저장소와 openusd.org 공식 문서에서 API, 사양, 도구 설명을 볼 수 있습니다.",
+          "explanationEn": "The official documentation site and open-source repository are appropriate starting points for technical references."
+        },
+        {
+          "id": "C",
+          "text": "Inside each USD file's customData, which embeds the docs",
+          "textKo": "문서를 내장한 각 USD 파일의 customData 안에서",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 파일 안에 문서가 있다] customData는 주석 필드입니다. 공식 문서를 담지 않습니다.",
+          "explanationEn": "customData stores project annotations rather than embedding the official documentation."
+        },
+        {
+          "id": "D",
+          "text": "Only in each renderer vendor's private support portal",
+          "textKo": "각 렌더러 공급사의 비공개 지원 포털에서만",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 공급사가 문서 주인] 공급사 문서는 자사 제품용입니다. OpenUSD 자체의 공식 문서는 따로 공개되어 있습니다.",
+          "explanationEn": "Renderer vendors may document their integrations, but the core OpenUSD documentation is publicly available."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 공식 문서는 openusd.org와 오픈소스 저장소에 있습니다.\n\n왜 그런가요?\n커뮤니티 자원에는 오픈소스 저장소와 openusd.org 공식 문서, NVIDIA Learn OpenUSD 커리큘럼, 포럼과 커뮤니티 토론이 있습니다.\n\n기억 팁: 공식 = openusd.org.\n\n다시 볼 곳: 레슨 「AOUSD와 OpenUSD 커뮤니티」 본문 3번째 문단",
+      "sourceIds": [
+        "R22",
+        "SRC-AOUSD-PR"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M2",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "The official OpenUSD documentation at openusd.org and the public OpenUSD source repository provide API references, technical documentation and implementation resources. AOUSD also publishes written standards through its official channels, and Learn OpenUSD is a useful complementary training resource. Remember: start with authoritative public documentation."
     }
   ]
 }

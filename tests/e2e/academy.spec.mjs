@@ -1257,3 +1257,18 @@ test('Archived M1 timed draft restores exact previous revision after reload', as
  expect(actual.draft).toEqual(saved);
 });
 
+
+
+test('Archived M2 timed draft restores exact previous revisions after reload', async ({page})=>{
+ await page.goto('/');
+ const saved=await page.evaluate(async()=>{
+  const current=(await (await fetch('content/associate-v2/mock-rounds/20261214-v1/M2.json')).json()).questions;
+  const archive=(await (await fetch('content/associate-v2/questions.previous-bilingual-v4-20261215.json')).json()).questions;
+  const ids=["QM-02-017","QM-02-023","QM-02-029","QM-02-039","QM-02-045","QM-02-054"];const qs=current.map(q=>ids.includes(q.id)?archive.find(x=>x.id===q.id):q);const pos=qs.findIndex(q=>q.id==='QM-02-029');
+  const now=Date.now();const draft=serializeBank({id:'p0-archive-m2-stage20',qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:'A',[pos]:'B'},flags:[0,pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form:'M2'});
+  const stored=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sss-academy-v1',JSON.stringify(stored));return draft;
+ });
+ expect(saved.ids).toHaveLength(55);
+ await page.reload();await page.evaluate(()=>resumeBank());await expect(page.locator('.quiz-position')).toBeVisible();
+ const actual=await page.evaluate(()=>({draft:serializeBank(bankRun),prior:bankRun.priorRevision}));expect(actual.prior).toBe(true);expect(actual.draft).toEqual(saved);
+});
