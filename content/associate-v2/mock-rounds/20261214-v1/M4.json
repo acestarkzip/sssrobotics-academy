@@ -734,8 +734,8 @@
           "text": "Times 0, 5 and 10; value 99.0",
           "textKo": "시간 0, 5, 10 / 값 99.0",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 샘플이 합쳐진다] 타임 샘플은 레이어끼리 합쳐지지 않습니다. 가장 강한 레이어의 샘플 묶음 전체가 이깁니다.",
-          "explanationEn": "The weaker sample does not merge into the stronger ordinary time-sample sequence."
+          "explanationKo": "[오답] 이 일반적인 타임 샘플 충돌에서는 약한 샘플이 강한 샘플 소스에 합쳐지지 않습니다.",
+          "explanationEn": "In this ordinary case, weaker samples do not merge into the stronger source."
         },
         {
           "id": "B",
@@ -763,7 +763,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 가장 강한 레이어의 샘플 묶음 전체가 이기므로 샘플은 0과 10, 시간 5의 값은 보간한 5.0입니다.\n\n왜 그런가요?\n타임 샘플은 샘플 하나하나가 아니라 레이어 단위로 경쟁합니다. 더 강한 레이어에 샘플이 있으면 약한 레이어의 샘플은 모두 가려집니다. 그다음 이긴 샘플들 사이를 보간해 값을 계산합니다.\n\n기억 팁: 샘플은 묶음으로 이긴다.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 · 복습 키워드: 샘플 사이의 값: 보간",
+      "explanationKo": "정답: B. 일반적인 스칼라 타임 샘플과 기본 선형 보간 조건에서 strong.usda가 유효한 샘플 소스를 제공합니다. 합성 샘플은 0과 10이며 약한 시간 5의 99.0은 합쳐지지 않습니다. 선형 보간으로 5.0입니다. 값 클립 등 특수 구조에 그대로 일반화하지 않습니다.\n\n복습: 기본값, 타임코드, 타임 샘플.",
       "sourceIds": [
         "R06",
         "R13"

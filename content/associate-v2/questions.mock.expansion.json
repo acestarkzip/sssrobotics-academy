@@ -8079,8 +8079,8 @@
           "text": "Before: not loaded, child exists. After: loaded, child exists",
           "textKo": "전: 로드 안 됨, 자식 있음 / 후: 로드됨, 자식 있음",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 자식은 미리 보인다] Conveyor는 페이로드 레이어 안에 있으므로, 로드 전에는 스테이지에 나타나지 않습니다.",
-          "explanationEn": "Conveyor is contributed by the payload, so it is absent before loading."
+          "explanationKo": "[오답] 이 예에서 Conveyor는 페이로드에서만 공급되므로 로드 전에는 없습니다.",
+          "explanationEn": "The child is contributed solely by the unloaded payload in this example."
         },
         {
           "id": "C",
@@ -8095,12 +8095,12 @@
           "text": "Before: not loaded, no child. After: loaded, child exists",
           "textKo": "전: 로드 안 됨, 자식 없음 / 후: 로드됨, 자식 있음",
           "correct": true,
-          "explanationKo": "[정답] 로드 전에는 /Cell/Line 프림만 있고 페이로드 내용(Conveyor)은 없습니다. 로드하면 내용이 합성되어 Conveyor가 나타납니다.",
-          "explanationEn": "Before loading, the child is absent; after loading, the payload contributes the Conveyor child."
+          "explanationKo": "[정답] 명시한 활성·정의 및 해석 조건에서 로드 전에는 자식이 없고 로드 성공 후에는 있습니다.",
+          "explanationEn": "With the stated validity assumptions, the child appears after successful loading."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 페이로드는 로드 전에는 내용이 없고, 로드하면 그 자리에 자식 프림이 합성됩니다.\n\n왜 그런가요?\n페이로드는 '나중에 불러올 수 있는 레퍼런스'입니다. 페이로드를 가진 프림 자체는 항상 보이지만, 그 안의 무거운 내용은 로드해야 스테이지에 나타납니다. 열린 스테이지에서도 필요한 경로만 골라 로드하거나 언로드할 수 있습니다.\n\n기억 팁: 페이로드 = 포장된 상자, 로드하면 내용물이 보인다.\n\n다시 볼 곳: 레슨 「레퍼런스와 페이로드」 · 복습 키워드: 코드로 로드 제어하기",
+      "explanationKo": "정답: D. /Cell/Line이 활성·정의되어 있고 페이로드가 유효한 /Line을 가리키며 Conveyor가 이 페이로드에서만 공급되는 상황을 전제합니다. LoadNone에서는 Conveyor가 합성되지 않고 해당 페이로드를 성공적으로 로드하면 나타납니다. 페이로드를 가진 프림 자체가 항상 기본 순회에 나타나는 것은 아닙니다. 활성·정의 상태와 다른 아크도 확인합니다.\n\n복습: 레퍼런스와 페이로드.",
       "sourceIds": [
         "R10",
         "R09"
@@ -8118,7 +8118,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Before loading, /Cell/Line is present as the authored payload root, but the Conveyor child contributed only by the payload is absent. Loading that path composes the payload contents and makes Conveyor available. Remember: the container can remain while its contents are unloaded."
+      "explanationEn": "D assumes an active, locally defined /Cell/Line, a resolvable /Line payload and a Conveyor contributed only by that payload. LoadNone excludes the child contribution; successful Load brings it in. The payload-bearing prim is not guaranteed to appear in default traversal in every composition context."
     },
     {
       "id": "QM-03-022",
@@ -8274,8 +8274,8 @@
           "text": "The edit will be lost, because assets are reloaded read-only",
           "textKo": "에셋은 읽기 전용으로 다시 로드되므로 수정이 사라진다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 에셋은 수정해도 반영되지 않는다] 저장된 수정은 반영됩니다. 오히려 그래서 다른 곳까지 영향을 받습니다.",
-          "explanationEn": "A saved source edit can propagate to consumers, which is precisely the risk."
+          "explanationKo": "[오답] 저장한 소스 변경은 해당 버전을 사용하는 소비자에게 더 강한 오피니언이 가리지 않을 때 반영될 수 있습니다. 읽기 전용 소비가 저장한 소스 변경을 자동으로 지우지는 않습니다.",
+          "explanationEn": "Saved source changes can propagate to consumers of that revision when unmasked; read-only consumption does not erase the edit."
         },
         {
           "id": "C",
@@ -8338,8 +8338,8 @@
           "text": "They do not reach the stage, but stay in the layer",
           "textKo": "스테이지에 반영되지 않지만 레이어에는 남아 있다",
           "correct": true,
-          "explanationKo": "[정답] 선택되지 않은 배리언트의 오피니언은 합성에 참여하지 않습니다. 하지만 레이어에 남아 있어 선택을 바꾸면 다시 쓰입니다.",
-          "explanationEn": "The magnetic opinions remain authored but do not contribute while suction is selected."
+          "explanationKo": "[정답] magnetic은 레이어에 남고 현재 선택에서는 기여하지 않습니다. 선택을 변경하면 합성에 기여할 수 있지만 더 강한 오피니언이 가릴 수 있습니다.",
+          "explanationEn": "Magnetic remains authored; a later selection can contribute subject to ordinary strength rules."
         },
         {
           "id": "C",
@@ -8359,7 +8359,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 선택되지 않은 배리언트는 스테이지에 기여하지 않지만 레이어에는 남습니다.\n\n왜 그런가요?\n배리언트 세트는 세트마다 한 번에 하나만 선택됩니다. 나머지 배리언트의 내용은 보이지 않지만 사라지지 않으므로, 선택을 바꾸면 그 내용이 다시 적용됩니다.\n\n기억 팁: 선택 = 하나만 보임, 나머지는 보관.\n\n다시 볼 곳: 레슨 「배리언트 세트」 · 복습 키워드: 배리언트 세트와 배리언트",
+      "explanationKo": "정답: B. 유효하게 선택된 suction이 기여하고 magnetic은 레이어에 남습니다. 유효한 이름 있는 선택은 세트마다 최대 하나이며 유효한 선택이나 적용 가능한 폴백이 없으면 아무 대안도 합성되지 않을 수 있습니다. 나중에 magnetic을 선택해도 최종 값은 합성 강도 규칙을 따릅니다.\n\n복습: 배리언트 세트.",
       "sourceIds": [
         "R11",
         "R29"
@@ -8395,8 +8395,8 @@
           "text": "Two variant sets, 'gripper' (3) and 'color' (4)",
           "textKo": "gripper(3개)와 color(4개) 두 배리언트 세트를 둔다",
           "correct": true,
-          "explanationKo": "[정답] 한 프림에 여러 배리언트 세트를 둘 수 있고 세트마다 따로 선택합니다. 3 + 4개의 배리언트로 12가지 조합을 모두 표현합니다.",
-          "explanationEn": "Two independent sets support one gripper and one color selection at the same time."
+          "explanationKo": "[정답] 두 세트의 오피니언이 호환되도록 설계하면 3×4=12가지 조합을 7개의 대안 정의로 표현합니다.",
+          "explanationEn": "Compatible independent sets express twelve combinations with seven definitions."
         },
         {
           "id": "B",
@@ -8424,7 +8424,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 독립적인 선택은 배리언트 세트를 나눠 표현합니다.\n\n왜 그런가요?\n한 프림에 그리퍼, 색상, LOD처럼 여러 배리언트 세트를 둘 수 있고 세트마다 하나씩 선택합니다. 독립된 두 선택을 한 세트에 몰아넣으면 조합 수만큼 배리언트가 늘고 같은 내용이 중복됩니다.\n\n기억 팁: 독립된 선택마다 세트 하나.\n\n다시 볼 곳: 레슨 「배리언트 세트」 · 복습 키워드: 배리언트 세트와 배리언트",
+      "explanationKo": "정답: A. 독립적인 그리퍼·색상 선택을 유지보수하기 쉽게 설계하려면 두 세트를 둡니다. 서로 호환되는 오피니언을 설계하면 3+4개의 정의로 12가지 조합을 표현합니다. B도 12가지 조합을 직접 작성하면 동작할 수 있지만 독립적인 변경이 중복되므로 A가 더 적합합니다.\n\n복습: 배리언트 세트.",
       "sourceIds": [
         "R11",
         "R29"
@@ -8489,7 +8489,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 값이 기본값·샘플·폴백 중 어디서 왔는지는 resolve info가 알려 줍니다.\n\n왜 그런가요?\n'값이 이상하다'를 진단할 때는 먼저 값의 종류(기본값, 타임 샘플, 폴백)를 확인하고, 그다음 어느 레이어가 이겼는지(property stack)를 봅니다.\n\n기억 팁: 종류는 resolve info, 레이어는 property stack.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 · 복습 키워드: 진단 도구",
+      "explanationKo": "정답: C. GetResolveInfo()는 질의 시간에 따른 값 출처의 종류를 알려 줍니다. property stack은 기여하는 스펙과 강도 순서를 확인하는 도구이며 첫 스펙이 항상 값을 공급한다고 단정할 수 없습니다. 실제 값과 resolve info를 함께 확인합니다.\n\n복습: 보이지 않는(예상과 다른) 오피니언 진단.",
       "sourceIds": [
         "R13",
         "R11"
@@ -8533,8 +8533,8 @@
           "text": "Whether a stronger layer set active = false on Robot_05",
           "textKo": "더 강한 레이어가 Robot_05를 비활성화했는지",
           "correct": true,
-          "explanationKo": "[정답] active = false이면 프림과 하위 계층이 합성 결과에서 비활성화되어 Traverse()에 나오지 않습니다. 경로/활성 상태 확인 단계에 해당합니다.",
-          "explanationEn": "A stronger deactivation opinion can remove the prim from ordinary traversal and suppress its descendants."
+          "explanationKo": "[정답] 비활성 프림은 기본 순회에서 제외되고 하위 프림은 합성되지 않습니다. 직접 경로 조회와 기본 순회는 다릅니다.",
+          "explanationEn": "An inactive prim is omitted from default traversal and its descendants are not composed; direct lookup is separate."
         },
         {
           "id": "C",
@@ -8554,7 +8554,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 프림과 자식이 통째로 빠지면 active = false 같은 활성 상태를 먼저 의심합니다.\n\n왜 그런가요?\n진단 순서의 마지막 단계는 경로와 활성 상태입니다. 더 강한 레이어가 active = false를 적으면 내 오피니언은 그대로 있어도 프림과 하위 계층이 합성 결과에서 비활성화되어 Traverse()에 나타나지 않습니다.\n\n기억 팁: 프림이 통째로 없다 → 경로·active 확인.\n\n다시 볼 곳: 레슨 「보이지 않는(예상과 다른) 오피니언 진단」 · 복습 키워드: 질의 시간과 경로/활성 상태",
+      "explanationKo": "정답: B. 더 강한 active=false가 적용되면 해당 프림은 기본 Traverse()에서 제외되고 하위 프림은 합성되지 않습니다. 비활성 프림 자체는 경로로 조회될 수 있습니다. 원래 작성한 데이터는 삭제되지 않으며 경로와 로드 상태도 확인합니다.\n\n복습: 보이지 않는(예상과 다른) 오피니언 진단.",
       "sourceIds": [
         "R13",
         "R11"
@@ -8916,8 +8916,8 @@
           "text": "Prim names may not contain underscore characters",
           "textKo": "프림 이름에는 밑줄(_) 문자를 쓸 수 없다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 밑줄 금지] 프림 이름에는 영문자, 숫자, 밑줄을 쓸 수 있습니다. 문제는 문자 규칙이 아닙니다.",
-          "explanationEn": "Underscores are allowed in the given identifier; naming syntax is not the issue."
+          "explanationKo": "[오답] 밑줄은 유효하며 ASCII만 허용되는 것은 아닙니다.",
+          "explanationEn": "The underscore is valid; modern USD is not restricted to ASCII identifiers."
         },
         {
           "id": "B",
@@ -8940,12 +8940,12 @@
           "text": "Each release changes the path and breaks overrides",
           "textKo": "릴리스마다 경로가 바뀌어 오버라이드가 깨진다",
           "correct": true,
-          "explanationKo": "[정답] 프림 경로는 하위 팀이 의존하는 인터페이스입니다. 버전을 이름에 넣으면 버전업마다 경로가 바뀌어 오버라이드와 릴레이션십 타깃이 끊깁니다.",
-          "explanationEn": "Changing public prim paths with each release can break path-dependent consumers."
+          "explanationKo": "[정답] 공개 경로 변경은 마이그레이션하지 않은 경로 기반 오버라이드와 타깃을 끊을 수 있습니다.",
+          "explanationEn": "Changing the public path can orphan dependent overrides and targets unless migrated."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 버전을 프림 이름에 넣으면 릴리스마다 경로가 바뀌어 인터페이스가 깨집니다.\n\n왜 그런가요?\n에셋 정체성, 씬 배치, 릴리스 식별자는 서로 다른 이름입니다. 릴리스 식별자(v1.4.0 등)는 assetInfo나 버전 관리 시스템에 기록하고, 프림 경로는 안정적으로 유지합니다.\n\n기억 팁: 버전은 이름이 아니라 기록에.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 · 복습 키워드: 버전 번호는 이름에 넣지 않는다",
+      "explanationKo": "정답: D. Robot_v3 자체는 유효한 이름입니다. 릴리스마다 공개 경로를 바꾸면 마이그레이션하지 않은 오버라이드와 타깃이 끊길 수 있습니다. ASCII 이름은 문자 또는 밑줄로 시작하고 숫자는 뒤에 쓸 수 있으며 현대 USD는 유효한 Unicode 식별자도 지원합니다. 버전은 별도로 기록하고 공개 경로를 유지하거나 의존성을 마이그레이션합니다.\n\n복습: 명명 규칙과 에셋 인터페이스.",
       "sourceIds": [
         "R15"
       ],
@@ -9004,12 +9004,12 @@
           "text": "A reference kept in the session layer for a quick review",
           "textKo": "빠른 검토를 위해 세션 레이어에만 둔 참조",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 세션 레이어와 혼동] 세션 레이어는 저장되지 않는 임시 레이어입니다. 특정 버전을 고정하는 것과 관계없습니다.",
-          "explanationEn": "The session layer concerns temporary authoring and is unrelated to the definition of a version pin."
+          "explanationKo": "[오답] 세션 레이어는 일반적으로 루트 저장에 포함되지 않지만 명시적으로 내보낼 수 있습니다. 버전 고정과는 별개입니다.",
+          "explanationEn": "Session layers are normally omitted from root-layer saving but may be explicitly exported; pinning is separate."
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 고정 참조는 특정 릴리스를 가리키는 참조입니다.\n\n왜 그런가요?\n편의를 위해서는 latest 같은 유동 경로를, 재현을 위해서는 robot/v1.4.0/robot.usd 같은 고정 경로나 식별자를 씁니다. 리뷰·납품 시점에는 고정된 버전을 기록해야 다시 열 수 있습니다.\n\n기억 팁: pinned = 핀으로 꽂아 둔 버전.\n\n다시 볼 곳: 레슨 「버전 관리와 재현성」 · 복습 키워드: 재현: 고정(pinned) 경로",
+      "explanationKo": "정답: B. 고정 참조는 특정 릴리스를 가리킵니다. 재현에는 불변으로 보존된 버전 내용과 관련 의존성이 필요합니다. 고정은 합성 강도나 오버라이드 금지와 무관합니다.\n\n복습: 버전 관리와 재현성.",
       "sourceIds": [
         "R15",
         "R14"
@@ -9053,8 +9053,8 @@
           "text": "The renderer's texture cache still held last month's files",
           "textKo": "렌더러의 텍스처 캐시에 지난달 파일이 남아 있었다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 캐시 탓] 캐시는 같은 파일을 빠르게 읽을 뿐, 결과가 달라진 근본 원인이 아닙니다. 매니페스트에 텍스처가 없어 고정되지 않은 것이 문제입니다.",
-          "explanationEn": "The scenario provides no evidence that a cache explains the discrepancy; unrecorded texture versions are the direct reproducibility gap."
+          "explanationKo": "[오답] 캐시도 결과에 영향을 줄 수 있지만 이 상황의 직접 단서는 고정되지 않은 텍스처입니다. 실제 원인은 해석된 파일 버전과 렌더 조건으로 검증합니다.",
+          "explanationEn": "Cache can affect results, but unpinned textures are the direct clue; verify resolved versions and render conditions."
         },
         {
           "id": "C",
@@ -9183,8 +9183,8 @@
           "text": "A schema registered from definition files, with no compiled C++",
           "textKo": "C++ 컴파일 없이 정의 파일만으로 등록되는 스키마",
           "correct": true,
-          "explanationKo": "[정답] 코드리스 스키마는 C++ 클래스를 컴파일하지 않고 정의 데이터만으로 등록됩니다. 배포가 가벼워집니다.",
-          "explanationEn": "The schema can be registered from definition files without compiling a C++ schema implementation."
+          "explanationKo": "[정답] generatedSchema.usda 및 plugInfo.json을 사용해 등록하며 생성 C++ 클래스는 필요하지 않습니다. 소비자의 등록·해석 지원은 별도입니다.",
+          "explanationEn": "Runtime registration uses generatedSchema.usda and plugInfo.json without generated compiled classes; consumer semantics remain separate."
         },
         {
           "id": "C",
@@ -9204,7 +9204,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 코드리스 스키마는 C++ 코드 없이 정의 파일만으로 동작하는 스키마입니다.\n\n왜 그런가요?\n커스텀 스키마는 프로퍼티 이름·타입·폴백을 정의하고, API 스키마 형태로 기존 프림에 적용할 수 있습니다. 코드리스 방식은 생성된 정의 파일만 배포하면 되지만, 소비자 쪽 설치와 해석 로직이 필요하다는 점은 같습니다.\n\n기억 팁: codeless = 컴파일 없이 정의만.\n\n다시 볼 곳: 레슨 「확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마」 3단계 '커스텀 스키마: 여러 소비자가 같은 의미로'",
+      "explanationKo": "정답: B. 생성된 C++ 스키마 클래스 없이 generatedSchema.usda와 plugInfo.json을 이용해 런타임 등록이 가능합니다. 프로퍼티 타입과 폴백도 정의할 수 있습니다. 스키마 등록, 작성된 값의 일반 API 조회, 소비자의 의미 해석 및 동작 구현은 서로 다른 요구입니다.\n\n복습: 확장 결정: 커스텀 프로퍼티 vs 커스텀 스키마.",
       "sourceIds": [
         "R20",
         "R05"
@@ -9581,8 +9581,8 @@
           "text": "HdEmbree and HdTiny",
           "textKo": "HdEmbree와 HdTiny",
           "correct": true,
-          "explanationKo": "[정답] OpenUSD에는 실시간 델리게이트 Storm 외에 구현 예제인 HdEmbree와 HdTiny가 들어 있습니다. 새 델리게이트를 만들 때 참고하기 좋습니다.",
-          "explanationEn": "HdEmbree and HdTiny are the example implementations identified by the question."
+          "explanationKo": "[정답] HdTiny와 HdEmbree가 교육 자료의 구현 예제입니다. 실제 설치 가능 여부는 릴리스와 빌드 조건에 따릅니다.",
+          "explanationEn": "NVIDIA's Hydra lesson identifies HdTiny and HdEmbree as examples; installed availability varies."
         },
         {
           "id": "D",
@@ -9594,7 +9594,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. HdEmbree와 HdTiny가 OpenUSD에 포함된 렌더 델리게이트 구현 예제입니다.\n\n왜 그런가요?\nHydra는 씬 델리게이트 → 렌더 인덱스 → 렌더 델리게이트로 나뉩니다. OpenUSD에는 실시간 델리게이트 Storm(HdStorm)과 함께 구현 예제 HdEmbree, HdTiny가 들어 있고, 새 렌더러는 자체 렌더 델리게이트를 만들어 연결합니다.\n\n기억 팁: Hd로 시작하면 Hydra 델리게이트.\n\n다시 볼 곳: 레슨 「Hydra 아키텍처」 4단계 'OpenUSD에 들어 있는 렌더 델리게이트'",
+      "explanationKo": "정답: C. NVIDIA Learn OpenUSD Hydra 자료는 HdTiny와 HdEmbree를 구현 예제로 소개합니다. 특정 설치에 포함되는지는 버전 및 빌드 옵션에 따라 확인해야 합니다. 클래식 Hydra의 세 역할과 최신 씬 인덱스 구조는 구분하며 Hd 접두사만으로 렌더 델리게이트라고 판단하지 않습니다.\n\n복습: Hydra 아키텍처.",
       "sourceIds": [
         "R18"
       ],
@@ -9718,12 +9718,12 @@
           "text": "A review layer, documented settings, pinned versions",
           "textKo": "리뷰 레이어, 렌더러 설정 문서, 고정 버전",
           "correct": true,
-          "explanationKo": "[정답] 장면 상태(리뷰 레이어), 렌더링 조건(설정 문서), 데이터(고정 버전)를 모두 기록해야 같은 화면을 다시 만들 수 있습니다.",
-          "explanationEn": "A review layer, documented settings and pinned versions capture the principal reproducibility requirements."
+          "explanationKo": "[정답] 세 조건은 재현에 가장 적합합니다. 픽셀 동일성은 추가로 실행 환경과 결정성을 통제·검증해야 합니다.",
+          "explanationEn": "These inputs support reproducibility; pixel equality requires further controlled and verified execution conditions."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 리뷰 레이어 + 렌더러 설정 문서 + 고정된 에셋 버전이 필요합니다.\n\n왜 그런가요?\n리뷰 결과는 렌더러, 설정, 카메라, 조명, 씬 상태, 그리고 데이터 버전에 따라 달라집니다. 이 조건 전체(렌더링 계약)를 기록해 두어야 시간이 지나도 같은 화면을 재현할 수 있습니다.\n\n기억 팁: 재현 = 장면 상태 + 렌더 조건 + 고정 버전.\n\n다시 볼 곳: 레슨 「시각화 전략」 · 복습 키워드: 렌더링 계약 만들기",
+      "explanationKo": "정답: D. 합의한 장면 상태, 렌더러 버전·설정·컬러 관리·시간·로드 상태, 보존된 에셋과 외부 의존성 버전을 기록합니다. 이는 재현 가능성을 높입니다. 픽셀 단위 동일성이 필요하다면 하드웨어, 샘플링, 실행 결정성까지 통제하고 실제 비교해야 합니다.\n\n복습: 시각화 전략.",
       "sourceIds": [
         "R18",
         "R11"
@@ -9832,16 +9832,16 @@
           "text": "Variant sets survive, but the per-team sublayers merge into one layer",
           "textKo": "배리언트 세트는 남지만, 팀별 서브레이어는 한 레이어로 합쳐진다",
           "correct": true,
-          "explanationKo": "[정답] FlattenLayerStack은 레이어 스택만 합치고 레퍼런스·페이로드·배리언트 세트는 그대로 둡니다. 배리언트 전환은 되지만 팀별 레이어 분리는 사라집니다.",
-          "explanationEn": "Variant sets can survive, but the original team-layer separation is lost in the merged output."
+          "explanationKo": "[정답] 루트 스택은 하나로 합치고 배리언트 아크를 유지합니다. 원래 팀별 경계는 사라지며 에셋 경로·시간 오프셋이 조정될 수 있습니다.",
+          "explanationEn": "The root stack merges while variant arcs remain; original team boundaries are lost and asset paths/time offsets may be adjusted."
         },
         {
           "id": "C",
           "text": "Variant sets are reduced to the current selection, as with Stage.Flatten",
           "textKo": "Stage.Flatten처럼 배리언트 세트가 현재 선택만 남는다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 두 평탄화는 같다] 현재 선택만 남기는 것은 Stage.Flatten입니다. FlattenLayerStack은 배리언트 세트를 유지합니다.",
-          "explanationEn": "Baking only the selected variant is characteristic of stage flattening, not layer-stack flattening."
+          "explanationKo": "[오답] Stage.Flatten은 현재 합성 결과를 굽고 인스턴싱 보존용 내부 레퍼런스를 생성할 수 있습니다. 레이어 스택 평탄화와 다릅니다.",
+          "explanationEn": "Stage flattening bakes the resolved selection and may generate internal references for instancing; layer-stack flattening is different."
         },
         {
           "id": "D",
@@ -9853,7 +9853,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. FlattenLayerStack은 배리언트 세트를 남기지만 팀별 서브레이어를 하나로 합칩니다.\n\n왜 그런가요?\n평탄화는 두 가지입니다. Stage.Flatten()은 모든 아크를 풀어 현재 선택만 남기고, UsdUtils.FlattenLayerStack()은 서브레이어만 합치고 다른 아크는 둡니다. 하위 팀이 무엇을 유지해야 하는지에 따라 수용 기준을 정해야 합니다.\n\n기억 팁: Stage.Flatten = 전부 굽기, FlattenLayerStack = 레이어만 합치기.\n\n다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 · 복습 키워드: USD 지원",
+      "explanationKo": "정답: B. UsdUtils.FlattenLayerStack()은 루트 레이어 스택을 하나로 합치고 배리언트·레퍼런스·페이로드 등 다른 합성 아크를 평탄화하지 않습니다. 원래 팀별 서브레이어 경계는 사라집니다. Stage.Flatten()은 원래 합성 아크를 해소하지만 씬그래프 인스턴싱 보존을 위한 새 내부 레퍼런스를 만들 수 있습니다.\n\n복습: 도구 호환성: 'USD 지원'을 넘어서.",
       "sourceIds": [
         "R16",
         "R17"
@@ -10084,16 +10084,16 @@
           "text": "1, because all racks share one asset",
           "textKo": "1개, 모두 같은 에셋을 쓰므로",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 같은 파일 = 같은 프로토타입] 공유 여부는 파일이 아니라 합성 결과로 정해집니다. 배리언트 선택이 다르면 결과가 다릅니다.",
-          "explanationEn": "A shared source file does not guarantee one prototype when relevant variant selections differ."
+          "explanationKo": "[오답] 같은 파일만으로 공유를 결정할 수 없습니다. 배리언트 선택 등 인스턴싱 키를 확인합니다.",
+          "explanationEn": "The filename alone is insufficient; relevant selections contribute to the instancing key."
         },
         {
           "id": "B",
           "text": "4, one per instanceable rack",
           "textKo": "4개, instanceable 랙마다 하나",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 인스턴스마다 복사] 같은 결과를 내는 인스턴스는 프로토타입 하나를 공유합니다. 그것이 인스턴싱의 목적입니다.",
-          "explanationEn": "Equivalent instances can share a prototype, so one per rack is unnecessary."
+          "explanationKo": "[오답] 호환 키를 가진 실제 인스턴스는 프로토타입을 공유합니다.",
+          "explanationEn": "Actual instances with compatible keys can share a prototype."
         },
         {
           "id": "C",
@@ -10108,12 +10108,12 @@
           "text": "2, one per distinct composed result",
           "textKo": "2개, 서로 다른 합성 결과마다 하나",
           "correct": true,
-          "explanationKo": "[정답] Rack_0~2는 같은 결과라 프로토타입 하나를 공유하고, 배리언트가 다른 Rack_3은 별도 프로토타입을 씁니다.",
-          "explanationEn": "There are two prototype groups in the stated scenario: the common configuration and Rack_3's alternative."
+          "explanationKo": "[정답] 다른 조건이 동일한 실제 인스턴스라면 두 size 선택이 두 인스턴싱 키 그룹을 형성합니다.",
+          "explanationEn": "Assuming otherwise equivalent eligible instances, the two size selections form two key groups."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 합성 결과가 다른 묶음마다 프로토타입이 하나씩 생기므로 2개입니다.\n\n왜 그런가요?\n장면 그래프 인스턴싱은 '합성 결과가 같은' 인스턴스끼리 프로토타입을 공유합니다. 배리언트 선택처럼 인스턴스 루트에 적힌 차이가 있으면 다른 프로토타입이 필요합니다. 인스턴스 종류가 늘수록 공유 효과는 줄어듭니다.\n\n기억 팁: 같은 결과끼리만 공유한다.\n\n다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 · 복습 키워드: 인스턴스 루트는 각자 다를 수 있다",
+      "explanationKo": "정답: D. 네 랙이 실제 인스턴스로 성립하며 다른 합성 조건이 같다면 같은 size를 선택한 세 랙과 다른 size를 선택한 Rack_3은 두 인스턴싱 키 그룹을 이룹니다. 프로토타입은 2개입니다. 단순히 같은 파일이나 보이는 결과가 아니라 계산된 인스턴싱 키가 공유를 결정하며 루트 위치 차이는 반드시 분리하지 않습니다.\n\n복습: 대규모 씬 확장성: 페이로드와 인스턴싱.",
       "sourceIds": [
         "R26",
         "R19"
@@ -11060,8 +11060,8 @@
           "text": "Times 0, 5 and 10; value 99.0",
           "textKo": "시간 0, 5, 10 / 값 99.0",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 샘플이 합쳐진다] 타임 샘플은 레이어끼리 합쳐지지 않습니다. 가장 강한 레이어의 샘플 묶음 전체가 이깁니다.",
-          "explanationEn": "The weaker sample does not merge into the stronger ordinary time-sample sequence."
+          "explanationKo": "[오답] 이 일반적인 타임 샘플 충돌에서는 약한 샘플이 강한 샘플 소스에 합쳐지지 않습니다.",
+          "explanationEn": "In this ordinary case, weaker samples do not merge into the stronger source."
         },
         {
           "id": "B",
@@ -11089,7 +11089,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 가장 강한 레이어의 샘플 묶음 전체가 이기므로 샘플은 0과 10, 시간 5의 값은 보간한 5.0입니다.\n\n왜 그런가요?\n타임 샘플은 샘플 하나하나가 아니라 레이어 단위로 경쟁합니다. 더 강한 레이어에 샘플이 있으면 약한 레이어의 샘플은 모두 가려집니다. 그다음 이긴 샘플들 사이를 보간해 값을 계산합니다.\n\n기억 팁: 샘플은 묶음으로 이긴다.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 · 복습 키워드: 샘플 사이의 값: 보간",
+      "explanationKo": "정답: B. 일반적인 스칼라 타임 샘플과 기본 선형 보간 조건에서 strong.usda가 유효한 샘플 소스를 제공합니다. 합성 샘플은 0과 10이며 약한 시간 5의 99.0은 합쳐지지 않습니다. 선형 보간으로 5.0입니다. 값 클립 등 특수 구조에 그대로 일반화하지 않습니다.\n\n복습: 기본값, 타임코드, 타임 샘플.",
       "sourceIds": [
         "R06",
         "R13"
