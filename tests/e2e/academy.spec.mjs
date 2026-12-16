@@ -212,13 +212,13 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     await expect(page.locator('#bankClock')).toHaveText(/\d+:\d+/);
     await expect(page.locator('.translation')).toHaveCount(0);
     await page.locator('.answer-pick').first().click();
-    const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
+    const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('sssAcademyGuest:v2')).bankDraft);
     await page.locator('.quiz-session .language-segment button').first().click();
     await expect(page.locator('.quiz-session .language-segment button').first()).toHaveAttribute('aria-pressed','true');
     await expect(page.locator('.quiz-stem .selectable-english')).toHaveCount(0);
     await page.locator('.quiz-session .language-segment button').nth(1).click();
     await expect(page.locator('.quiz-stem .translation')).toBeVisible();
-    const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft);
+    const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('sssAcademyGuest:v2')).bankDraft);
     expect(after).toEqual(before);
     await expect(page.locator('.focused-answer-review')).toHaveCount(0);
     await expect(page.locator('#bankClock')).toHaveText(/\d+:\d+/);
@@ -265,7 +265,7 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     await expect(page.locator('.result-ring strong')).toContainText('%');
     await expect(page.locator('.phase3-result-heading h1')).toHaveText('학습 결과');
     await expect(page.locator('.phase3-domain-results')).toBeVisible();
-    const savedOutcomes=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankHistory.at(-1).outcomes);
+    const savedOutcomes=await page.evaluate(()=>JSON.parse(localStorage.getItem('sssAcademyGuest:v2')).bankHistory.at(-1).outcomes);
     expect(savedOutcomes).toHaveLength(1);
     expect([0,1]).toContain(savedOutcomes[0][1]);
     expect(errors).toEqual([]);
@@ -292,10 +292,10 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
 
     // Seed wrong note + history -> delete one wrong note -> verify history preserved
     await page.evaluate(() => {
-      const st = JSON.parse(localStorage.getItem('sss-academy-v1') || '{}');
+      const st = JSON.parse(localStorage.getItem('sssAcademyGuest:v2') || '{}');
       st.bankWrong = ['Q-D1-001', 'Q-D2-001'];
       st.bankHistory = [{ sessionId: 'h1', date: '2026-12-12', correct: 8, total: 10, timed: false, scores: { D1: { correct: 8, total: 10 } } }];
-      localStorage.setItem('sss-academy-v1', JSON.stringify(st));
+      localStorage.setItem('sssAcademyGuest:v2', JSON.stringify(st));
     });
     await page.reload();
     await page.locator('nav button[data-tab="wrong"]').click();
@@ -305,7 +305,7 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     await page.locator('#app button.review-delete', { hasText: /^오답 삭제$/ }).first().click();
     await expect(page.locator('#app button.review-delete', { hasText: /^오답 삭제$/ })).toHaveCount(1);
 
-    const historyLen = await page.evaluate(() => JSON.parse(localStorage.getItem('sss-academy-v1') || '{}').bankHistory?.length);
+    const historyLen = await page.evaluate(() => JSON.parse(localStorage.getItem('sssAcademyGuest:v2') || '{}').bankHistory?.length);
     expect(historyLen).toBe(1);
     expect(errors).toEqual([]);
   });
@@ -320,11 +320,11 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     await expect(page.locator('#flashTapCard')).toHaveAttribute('aria-pressed', 'true');
     await page.locator('.term-state button', { hasText: '암기 완료' }).click();
     await expect(page.locator('.term-state button', { hasText: '암기 완료' })).toHaveAttribute('aria-pressed','true');
-    expect(await page.evaluate(()=>Object.values(JSON.parse(localStorage.getItem('sss-academy-v1')||'{}').termStatus||{}).filter(v=>v==='known').length)).toBe(1);
+    expect(await page.evaluate(()=>Object.values(JSON.parse(localStorage.getItem('sssAcademyGuest:v2')||'{}').termStatus||{}).filter(v=>v==='known').length)).toBe(1);
 
     await page.reload();
     const knownCount = await page.evaluate(
-      () => Object.values(JSON.parse(localStorage.getItem('sss-academy-v1') || '{}').termStatus || {}).filter((v) => v === 'known').length
+      () => Object.values(JSON.parse(localStorage.getItem('sssAcademyGuest:v2') || '{}').termStatus || {}).filter((v) => v === 'known').length
     );
     expect(knownCount).toBe(1);
 
@@ -393,7 +393,7 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     await expect(page.locator('.focus-hero')).toBeVisible();
     await page.evaluate(() => {
       localStorage.setItem(
-        'sss-academy-v1',
+        'sssAcademyGuest:v2',
         JSON.stringify({
           done: [0, 1],
           wrong: [2],
@@ -416,7 +416,7 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     });
     await page.reload();
     await expect(page.locator('.focus-hero')).toBeVisible();
-    const preserved = await page.evaluate(() => JSON.parse(localStorage.getItem('sss-academy-v1') || '{}'));
+    const preserved = await page.evaluate(() => JSON.parse(localStorage.getItem('sssAcademyGuest:v2') || '{}'));
     expect(preserved.libraryDone).toEqual(['L-D1-01', 'L-D1-02']);
     expect(preserved.bookmarks).toEqual(['Q-D1-001']);
     expect(preserved.bankWrong).toEqual(['Q-D1-002']);
@@ -630,7 +630,7 @@ test('Phase 4: filtered analytics, repeat history, legacy data and responsive co
   await page.goto('/');
   await expect(page.locator('.focus-home')).toBeVisible();
   await page.evaluate(()=>{
-    const st=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');
+    const st=JSON.parse(localStorage.getItem('sssAcademyGuest:v2')||'{}');
     const date=new Date().toLocaleDateString('sv-SE');
     st.bankHistory=[
       {date,total:2,correct:1,timed:false,scores:{D1:{total:2,correct:1}},outcomes:[['Q-D1-001',0],['Q-D1-002',1]]},
@@ -639,7 +639,7 @@ test('Phase 4: filtered analytics, repeat history, legacy data and responsive co
       {date,total:10,correct:8,timed:true,form:'A',scores:{D2:{total:10,correct:8}}}
     ];
     st.bankWrong=['Q-D1-001'];
-    localStorage.setItem('sss-academy-v1',JSON.stringify(st));
+    localStorage.setItem('sssAcademyGuest:v2',JSON.stringify(st));
   });
   await page.reload();
   await page.locator('nav button[data-tab="report"]').click();
@@ -656,7 +656,7 @@ test('Phase 4: filtered analytics, repeat history, legacy data and responsive co
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1)).toBe(false);
   await page.locator('.report-segment button').filter({hasText:'전체 유형'}).click();
   await expect(metric('제출 문항')).toHaveText('15');
-  const preserved=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankHistory.length);
+  const preserved=await page.evaluate(()=>JSON.parse(localStorage.getItem('sssAcademyGuest:v2')).bankHistory.length);
   expect(preserved).toBe(4);
   expect(errors).toEqual([]);
 });
@@ -668,10 +668,10 @@ test('Phase 5: saved English review, search, source navigation and highlight fil
   await page.goto('/');
   await expect(page.locator('.focus-home')).toBeVisible();
   await page.evaluate(()=>{
-    const st=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');
+    const st=JSON.parse(localStorage.getItem('sssAcademyGuest:v2')||'{}');
     st.expressions=[{text:'Stage',question:'L-D1-01',created:Date.now(),source:'Stage and layers',ko:'스테이지',note:'개념'},{text:'Layer',question:'L-D1-01',created:Date.now(),source:'Layer',ko:'레이어',note:''}];
     st.highlights=[{lesson:'L-D1-01',start:0,end:5,quote:'Stage',field:'summaryEn'},{lesson:'L-D1-01',start:0,end:3,quote:'레이어',field:'ko'}];
-    localStorage.setItem('sss-academy-v1',JSON.stringify(st));
+    localStorage.setItem('sssAcademyGuest:v2',JSON.stringify(st));
   });
   await page.reload();
   await page.evaluate(()=>window.expressionsPage());
@@ -700,7 +700,7 @@ test('Phase 5: saved English review, search, source navigation and highlight fil
   await expect(page.locator('.vocab-highlight')).toHaveCount(1);
   await page.locator('#highlightSearch').fill('unmatched');
   await expect(page.locator('.vocab-highlight')).toHaveCount(0);
-  const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')));
+  const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('sssAcademyGuest:v2')));
   expect(stored.expressions[0].review.status).toBe('known');
   expect(stored.highlights.length).toBe(2);
   expect(errors).toEqual([]);
@@ -736,7 +736,7 @@ test('Phase 6: optional start guide, simplified settings and safe data managemen
   await page.locator('.study-tool-heading button').click();
   await expect(page.locator('#app h1')).toHaveText('설정');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1)).toBe(false);
-  const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')));
+  const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('sssAcademyGuest:v2')));
   expect(stored.dailyGoal).toBe(4);
   expect(errors).toEqual([]);
 });
@@ -1150,7 +1150,7 @@ test('Archived M6 timed draft restores exact previous revision after reload', as
   const archive=(await (await fetch('content/associate-v2/questions.previous-bilingual-v4-20261215.json')).json()).questions;
   const prior=archive.find(q=>q.id==='QM-06-051');const qs=current.map(q=>q.id===prior.id?prior:q);const pos=qs.findIndex(q=>q.id===prior.id);
   const now=Date.now();const draft=serializeBank({id:'stage18-archive-m6',qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:'A'},flags:[0,pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form:'M6'});
-  const stored=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sss-academy-v1',JSON.stringify(stored));return draft;
+  const stored=JSON.parse(localStorage.getItem('sssAcademyGuest:v2')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sssAcademyGuest:v2',JSON.stringify(stored));return draft;
  });
  expect(saved.ids).toHaveLength(55);
  await page.reload();
@@ -1222,7 +1222,7 @@ test('Selection recovery: guided text can translate, save, highlight and survive
   await expect(page.locator('#selectionToolbar button').filter({hasText:'번역'})).toBeHidden();
   await page.locator('#selectionToolbar [data-highlight-action]').click();
   await expect(ko.locator('mark')).toBeVisible();
-  const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')));
+  const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('sssAcademyGuest:v2')));
   expect(stored.highlights.some(x=>x.field==='guide-intro-en'&&x.quote===quote)).toBe(true);
   expect(stored.highlights.some(x=>x.field==='guide-intro-ko')).toBe(true);
   expect(stored.expressions.some(x=>x.text===quote.trim()&&x.translation)).toBe(true);
@@ -1255,7 +1255,7 @@ test('Archived M1 timed draft restores exact previous revision after reload', as
   const archive=(await (await fetch('content/associate-v2/questions.previous-bilingual-v4-20261215.json')).json()).questions;
   const prior=archive.find(q=>q.id==='QM-01-026');const older=archive.find(q=>q.id==='QM-01-042');const qs=current.map(q=>q.id===prior.id?prior:q.id===older.id?older:q);const pos=qs.findIndex(q=>q.id===prior.id);
   const now=Date.now();const draft=serializeBank({id:'p0-archive-m1',qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:'A'},flags:[0,pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form:'M1'});
-  const stored=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sss-academy-v1',JSON.stringify(stored));return draft;
+  const stored=JSON.parse(localStorage.getItem('sssAcademyGuest:v2')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sssAcademyGuest:v2',JSON.stringify(stored));return draft;
  });
  expect(saved.ids).toHaveLength(55);
  await page.reload();
@@ -1275,7 +1275,7 @@ test('Archived M2 timed draft restores exact previous revisions after reload', a
   const archive=(await (await fetch('content/associate-v2/questions.previous-bilingual-v4-20261215.json')).json()).questions;
   const ids=["QM-02-017","QM-02-023","QM-02-029","QM-02-039","QM-02-045","QM-02-054"];const qs=current.map(q=>ids.includes(q.id)?archive.find(x=>x.id===q.id):q);const pos=qs.findIndex(q=>q.id==='QM-02-029');
   const now=Date.now();const draft=serializeBank({id:'p0-archive-m2-stage20',qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:'A',[pos]:'B'},flags:[0,pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form:'M2'});
-  const stored=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sss-academy-v1',JSON.stringify(stored));return draft;
+  const stored=JSON.parse(localStorage.getItem('sssAcademyGuest:v2')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sssAcademyGuest:v2',JSON.stringify(stored));return draft;
  });
  expect(saved.ids).toHaveLength(55);
  await page.reload();await page.evaluate(()=>resumeBank());await expect(page.locator('.quiz-position')).toBeVisible();
@@ -1287,7 +1287,7 @@ for (const form of ['M4','M5']) test('Stage22 archived '+form+' timed draft rest
   const current=(await (await fetch('content/associate-v2/mock-rounds/20261214-v1/'+form+'.json')).json()).questions;const archive=(await (await fetch('content/associate-v2/questions.previous-bilingual-v4-20261215.json')).json()).questions;
   const ids=["QM-04-021","QM-04-045","QM-04-051","QM-04-053","QM-05-003"].filter(id=>id.startsWith('QM-0'+form.slice(1)+'-'));const qs=current.map(q=>ids.includes(q.id)?archive.filter(x=>x.id===q.id).slice(-1)[0]:q);const pos=qs.findIndex(q=>ids.includes(q.id));const now=Date.now();
   const draft=serializeBank({id:'stage22-archive-'+form,qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:qs[0].answer,[pos]:qs[pos].answer},flags:[0,pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form});
-  const stored=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sss-academy-v1',JSON.stringify(stored));return draft;
+  const stored=JSON.parse(localStorage.getItem('sssAcademyGuest:v2')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sssAcademyGuest:v2',JSON.stringify(stored));return draft;
  },form);expect(saved.ids).toHaveLength(55);await page.reload();await page.evaluate(()=>resumeBank());await expect(page.locator('.quiz-position')).toBeVisible();const actual=await page.evaluate(()=>({draft:serializeBank(bankRun),prior:bankRun.priorRevision}));expect(actual.prior).toBe(true);expect(actual.draft).toEqual(saved);
 });
 
@@ -1296,7 +1296,7 @@ for (const form of ['M5','M6']) test('Stage23 archived '+form+' timed draft rest
   const current=(await (await fetch('content/associate-v2/mock-rounds/20261214-v1/'+form+'.json')).json()).questions;const archive=(await (await fetch('content/associate-v2/questions.previous-bilingual-v4-20261215.json')).json()).questions;
   const ids=["QM-05-018","QM-05-020","QM-05-053","QM-06-014"].filter(id=>id.startsWith('QM-0'+form.slice(1)+'-'));const qs=current.map(q=>ids.includes(q.id)?archive.filter(x=>x.id===q.id).slice(-1)[0]:q);const pos=qs.findIndex(q=>ids.includes(q.id));const now=Date.now();
   const draft=serializeBank({id:'stage23-archive-'+form,qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:qs[0].answer,[pos]:qs[pos].answer},flags:[0,pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form});
-  const stored=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sss-academy-v1',JSON.stringify(stored));return draft;
+  const stored=JSON.parse(localStorage.getItem('sssAcademyGuest:v2')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sssAcademyGuest:v2',JSON.stringify(stored));return draft;
  },form);expect(saved.ids).toHaveLength(55);await page.reload();await page.evaluate(()=>resumeBank());await expect(page.locator('.quiz-position')).toBeVisible();const actual=await page.evaluate(()=>({draft:serializeBank(bankRun),prior:bankRun.priorRevision}));expect(actual.prior).toBe(true);expect(actual.draft).toEqual(saved);
 });
 
@@ -1305,7 +1305,7 @@ for (const form of ['M6','M7']) test('Stage24 archived '+form+' timed draft rest
   const current=(await (await fetch('content/associate-v2/mock-rounds/20261214-v1/'+form+'.json')).json()).questions;const archive=(await (await fetch('content/associate-v2/questions.previous-bilingual-v4-20261215.json')).json()).questions;
   const ids=["QM-06-027","QM-06-037","QM-06-045","QM-06-055","QM-07-001","QM-07-009"].filter(id=>id.startsWith('QM-0'+form.slice(1)+'-'));const qs=current.map(q=>ids.includes(q.id)?archive.filter(x=>x.id===q.id).slice(-1)[0]:q);const pos=qs.findIndex(q=>ids.includes(q.id));const now=Date.now();
   const draft=serializeBank({id:'stage24-archive-'+form,qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:qs[0].answer,[pos]:qs[pos].answer},flags:[0,pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form});
-  const stored=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sss-academy-v1',JSON.stringify(stored));return draft;
+  const stored=JSON.parse(localStorage.getItem('sssAcademyGuest:v2')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sssAcademyGuest:v2',JSON.stringify(stored));return draft;
  },form);expect(saved.ids).toHaveLength(55);await page.reload();await page.evaluate(()=>resumeBank());await expect(page.locator('.quiz-position')).toBeVisible();const actual=await page.evaluate(()=>({draft:serializeBank(bankRun),prior:bankRun.priorRevision}));expect(actual.prior).toBe(true);expect(actual.draft).toEqual(saved);
 });
 
@@ -1314,7 +1314,7 @@ for (const form of ['M7','M8']) test('Stage25 archived '+form+' timed draft rest
   const current=(await (await fetch('content/associate-v2/mock-rounds/20261214-v1/'+form+'.json')).json()).questions;const archive=(await (await fetch('content/associate-v2/questions.previous-bilingual-v4-20261215.json')).json()).questions;
   const ids=["QM-07-010","QM-07-012","QM-07-013","QM-07-016","QM-07-018","QM-07-019","QM-07-020","QM-07-023","QM-07-024","QM-07-027","QM-07-031","QM-07-035","QM-07-038","QM-07-041","QM-07-043","QM-07-045","QM-07-046","QM-07-052","QM-07-053","QM-08-010"].filter(id=>id.startsWith('QM-0'+form.slice(1)+'-'));const qs=current.map(q=>ids.includes(q.id)?archive.filter(x=>x.id===q.id).slice(-1)[0]:q);const pos=qs.findIndex(q=>ids.includes(q.id));const now=Date.now();
   const draft=serializeBank({id:'stage25-archive-'+form,qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:qs[0].answer,[pos]:qs[pos].answer},flags:[0,pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form});
-  const stored=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sss-academy-v1',JSON.stringify(stored));return draft;
+  const stored=JSON.parse(localStorage.getItem('sssAcademyGuest:v2')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sssAcademyGuest:v2',JSON.stringify(stored));return draft;
  },form);expect(saved.ids).toHaveLength(55);await page.reload();await page.evaluate(()=>resumeBank());await expect(page.locator('.quiz-position')).toBeVisible();const actual=await page.evaluate(()=>({draft:serializeBank(bankRun),prior:bankRun.priorRevision}));expect(actual.prior).toBe(true);expect(actual.draft).toEqual(saved);
 });
 
@@ -1323,7 +1323,7 @@ for (const form of ['M8','M9','M10']) test('Stage26 archived '+form+' timed draf
   const current=(await (await fetch('content/associate-v2/mock-rounds/20261214-v1/'+form+'.json')).json()).questions;const archive=(await (await fetch('content/associate-v2/questions.previous-bilingual-v4-20261215.json')).json()).questions;
   const ids=["QM-08-012","QM-08-014","QM-08-018","QM-08-019","QM-08-021","QM-08-026","QM-08-034","QM-08-038","QM-08-053","QM-09-013","QM-09-017","QM-10-013"].filter(id=>id.startsWith('QM-'+form.slice(1).padStart(2,'0')+'-'));const qs=current.map(q=>ids.includes(q.id)?archive.filter(x=>x.id===q.id).slice(-1)[0]:q);const pos=qs.findIndex(q=>ids.includes(q.id));const now=Date.now();
   const draft=serializeBank({id:'stage26-archive-'+form,qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:qs[0].answer,[pos]:qs[pos].answer},flags:[0,pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form});
-  const stored=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sss-academy-v1',JSON.stringify(stored));return draft;
+  const stored=JSON.parse(localStorage.getItem('sssAcademyGuest:v2')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sssAcademyGuest:v2',JSON.stringify(stored));return draft;
  },form);expect(saved.ids).toHaveLength(55);await page.reload();await page.evaluate(()=>resumeBank());await expect(page.locator('.quiz-position')).toBeVisible();const actual=await page.evaluate(()=>({draft:serializeBank(bankRun),prior:bankRun.priorRevision}));expect(actual.prior).toBe(true);expect(actual.draft).toEqual(saved);
 });
 
@@ -1332,7 +1332,7 @@ for (const form of ['M9','M10']) test('Stage27 archived '+form+' timed draft res
   const current=(await (await fetch('content/associate-v2/mock-rounds/20261214-v1/'+form+'.json')).json()).questions;const archive=(await (await fetch('content/associate-v2/questions.previous-bilingual-v4-20261215.json')).json()).questions;
   const ids=["QM-09-018","QM-09-020","QM-09-024","QM-09-032","QM-09-035","QM-09-041","QM-09-045","QM-09-052","QM-10-023","QM-10-027","QM-10-037","QM-10-046","QM-10-048","QM-10-053","QM-10-055"].filter(id=>id.startsWith('QM-'+form.slice(1).padStart(2,'0')+'-'));const qs=current.map(q=>ids.includes(q.id)?archive.filter(x=>x.id===q.id).slice(-1)[0]:q);const pos=qs.findIndex(q=>ids.includes(q.id));const now=Date.now();
   const draft=serializeBank({id:'stage27-archive-'+form,qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:qs[0].answer,[pos]:qs[pos].answer},flags:[0,pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form});
-  const stored=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sss-academy-v1',JSON.stringify(stored));return draft;
+  const stored=JSON.parse(localStorage.getItem('sssAcademyGuest:v2')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sssAcademyGuest:v2',JSON.stringify(stored));return draft;
  },form);expect(saved.ids).toHaveLength(55);await page.reload();await page.evaluate(()=>resumeBank());await expect(page.locator('.quiz-position')).toBeVisible();const actual=await page.evaluate(()=>({draft:serializeBank(bankRun),prior:bankRun.priorRevision}));expect(actual.prior).toBe(true);expect(actual.draft).toEqual(saved);
 });
 
@@ -1448,9 +1448,9 @@ for (const [form, expectedCount] of Object.entries({practice:49,M1:8,M2:10,M3:2,
         answers:Object.fromEntries(positions.map(i=>[i,qs[i].answer])),flags:positions,pos,timed,started:now,
         end:timed?now+3600000:0,source:'bank',form:timed?form:null});
       if(!saved)throw Error('invalid synthetic draft: '+form);
-      const stored=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');
+      const stored=JSON.parse(localStorage.getItem('sssAcademyGuest:v2')||'{}');
       stored.bankDraft=saved;stored.onboarded=true;stored.questionLanguage='en';
-      localStorage.setItem('sss-academy-v1',JSON.stringify(stored));
+      localStorage.setItem('sssAcademyGuest:v2',JSON.stringify(stored));
       return {saved,positions,prior:positions.map(i=>({id:qs[i].id,revision:questionRevision(qs[i]),stem:qs[i].stem,stemKo:qs[i].stemKo,answer:qs[i].answer}))};
     },{form,expectedCount});
     expect(fixture.positions).toHaveLength(expectedCount);
@@ -1461,7 +1461,7 @@ for (const [form, expectedCount] of Object.entries({practice:49,M1:8,M2:10,M3:2,
     const actual=await page.evaluate(positions=>({
       draft:serializeBank(bankRun),priorRevision:bankRun.priorRevision,
       prior:positions.map(i=>{const q=bankRun.qs[i];return {id:q.id,revision:questionRevision(q),stem:q.stem,stemKo:q.stemKo,answer:q.answer}}),
-      persisted:JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft
+      persisted:JSON.parse(localStorage.getItem('sssAcademyGuest:v2')).bankDraft
     }),fixture.positions);
     expect(actual.priorRevision).toBe(true);
     expect(actual.draft).toEqual(fixture.saved);
@@ -1503,7 +1503,7 @@ test('v7.1 invalid first bootstrap falls back to the exact canonical split',asyn
 // v5.7: restore the immediately previous wording without overwriting the earlier archive.
 for(const [form,id] of [['M2','QM-02-027'],['M8','QM-08-026']]){
  test('v5.7 restores separate prior revision '+id,async({page})=>{
- await page.goto('/');const fixture=await page.evaluate(async ({form,id})=>{const old=(await readQuestionPack('content/associate-v2/questions.previous-v57-20261216.json',2)).find(q=>q.id===id);const qs=(await loadDedicatedRound(form)).map(q=>q.id===id?old:q),pos=qs.findIndex(q=>q.id===id),now=Date.now();const saved=serializeBank({id:'v57-archive-'+form,qs,orders:qs.map(q=>[...q.options].reverse()),answers:{[pos]:old.answer},flags:[pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form});const stored=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');stored.bankDraft=saved;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sss-academy-v1',JSON.stringify(stored));return {saved,old,pos}},{form,id});
+ await page.goto('/');const fixture=await page.evaluate(async ({form,id})=>{const old=(await readQuestionPack('content/associate-v2/questions.previous-v57-20261216.json',2)).find(q=>q.id===id);const qs=(await loadDedicatedRound(form)).map(q=>q.id===id?old:q),pos=qs.findIndex(q=>q.id===id),now=Date.now();const saved=serializeBank({id:'v57-archive-'+form,qs,orders:qs.map(q=>[...q.options].reverse()),answers:{[pos]:old.answer},flags:[pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form});const stored=JSON.parse(localStorage.getItem('sssAcademyGuest:v2')||'{}');stored.bankDraft=saved;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sssAcademyGuest:v2',JSON.stringify(stored));return {saved,old,pos}},{form,id});
  await page.reload();await page.evaluate(()=>resumeBank());await expect(page.locator('.quiz-position')).toBeVisible();const actual=await page.evaluate(pos=>({draft:serializeBank(bankRun),old:bankRun.qs[pos],prior:bankRun.priorRevision}),fixture.pos);expect(actual.prior).toBe(true);expect(actual.draft).toEqual(fixture.saved);expect(actual.old).toEqual(fixture.old);
  });
 }
@@ -1566,7 +1566,7 @@ test('v7.5 readiness evidence integrity and actual smart review session at 320px
   await page.goto('/');
   await expect(page.locator('.focus-home')).toBeVisible();
   await page.evaluate(()=>{
-    const st=JSON.parse(localStorage.getItem('sss-academy-v1')||'{}');
+    const st=JSON.parse(localStorage.getItem('sssAcademyGuest:v2')||'{}');
     const date=today(),older=new Date(Date.parse(date+'T00:00:00Z')-8*86400000).toISOString().slice(0,10);
     const scores=Object.fromEntries(['D1','D2','D3','D4'].map(d=>[d,{total:10,correct:8}]));
     st.bankHistory=[
@@ -1578,7 +1578,7 @@ test('v7.5 readiness evidence integrity and actual smart review session at 320px
       {date,total:55,correct:40,timed:true,form:'M1'}
     ];
     st.bankWrong=['Q-D1-001','Q-D2-001'];st.bankDraft=null;st.onboarded=true;
-    localStorage.setItem('sss-academy-v1',JSON.stringify(st));
+    localStorage.setItem('sssAcademyGuest:v2',JSON.stringify(st));
   });
   await page.reload();
   const readiness=page.locator('.focus-panel').filter({has:page.getByRole('heading',{name:'시험 준비도 점검',exact:true})});
@@ -1597,7 +1597,7 @@ test('v7.5 readiness evidence integrity and actual smart review session at 320px
   await smart.getByRole('button',{name:'맞춤 문제 풀기'}).click();
   await expect(page.locator('.quiz-position')).toContainText('1 / 10');
   const result=await page.evaluate(()=>{
-    const qs=bankRun.qs,draft=JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft;
+    const qs=bankRun.qs,draft=JSON.parse(localStorage.getItem('sssAcademyGuest:v2')).bankDraft;
     const concepts=new Set(qs.slice(0,2).map(q=>q.domainId+'|'+q.objectiveId));
     return {ids:qs.map(q=>q.id),draftIds:draft.ids,related:qs.slice(2).some(q=>concepts.has(q.domainId+'|'+q.objectiveId)),history:JSON.stringify(state.bankHistory)};
   });
@@ -1612,8 +1612,8 @@ test('v8.5 stale guest tab cannot overwrite saved progress, draft or intentional
  await page.goto('/');await expect(page.locator('.focus-home')).toBeVisible();
  await page.evaluate(()=>{state.onboarded=true;state.bankWrong=['Q-D1-001'];if(!save())throw Error('seed failed')});
  const other=await context.newPage();await other.goto('/');await expect(other.locator('.focus-home')).toBeVisible();
- const winner=await page.evaluate(async()=>{const qs=(await loadPracticePacks()).pool.slice(0,2);state.libraryDone=['L-D1-01'];state.bankWrong=[];state.bankDraft=serializeBank({id:'v85-data-01',qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:qs[0].answer},flags:[1],pos:1,timed:false,started:Date.now(),end:0,source:'bank'});if(!save())throw Error('winner failed');return JSON.parse(localStorage.getItem('sss-academy-v1'))});
- const rejected=await other.evaluate(()=>{state.bankHistory=[{date:today(),total:1,correct:1}];return {saved:save(),stored:JSON.parse(localStorage.getItem('sss-academy-v1')),rejected:JSON.parse(guestRejectedSnapshot)}});
+ const winner=await page.evaluate(async()=>{const qs=(await loadPracticePacks()).pool.slice(0,2);state.libraryDone=['L-D1-01'];state.bankWrong=[];state.bankDraft=serializeBank({id:'v85-data-01',qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:qs[0].answer},flags:[1],pos:1,timed:false,started:Date.now(),end:0,source:'bank'});if(!save())throw Error('winner failed');return JSON.parse(localStorage.getItem('sssAcademyGuest:v2'))});
+ const rejected=await other.evaluate(()=>{state.bankHistory=[{date:today(),total:1,correct:1}];return {saved:save(),stored:JSON.parse(localStorage.getItem('sssAcademyGuest:v2')),rejected:JSON.parse(guestRejectedSnapshot)}});
  expect(rejected.saved).toBe(false);expect(rejected.stored).toEqual(winner);expect(rejected.rejected.bankHistory).toHaveLength(1);expect(rejected.stored.bankWrong).toEqual([]);expect(rejected.stored.bankDraft).toEqual(winner.bankDraft);
  await expect(other.locator('#guestStorageConflict')).toBeVisible();
  const downloadPromise=other.waitForEvent('download');await other.getByRole('button',{name:'이 창의 저장되지 않은 기록 백업'}).click();const download=await downloadPromise;expect(download.suggestedFilename()).toMatch(/\.json$/);
@@ -1624,18 +1624,18 @@ test('v8.5 stale guest tab cannot overwrite saved progress, draft or intentional
 test('v8.5 incomplete backup rejected, legacy empty backup preview and cancel preserved', async ({page})=>{
  await page.goto('/');await expect(page.locator('.focus-home')).toBeVisible();
  await page.evaluate(()=>{state.libraryDone=['L-D1-01'];state.onboarded=true;if(!save())throw Error('seed failed');backupPage()});
- const before=await page.evaluate(()=>localStorage.getItem('sss-academy-v1'));
+ const before=await page.evaluate(()=>localStorage.getItem('sssAcademyGuest:v2'));
  await page.evaluate(()=>importProgress(new File([JSON.stringify({format:'sss-academy-backup',version:1,state:{}})],'bad.json')));
  await expect(page.locator('#backupMsg')).toContainText('필수 항목');
- expect(await page.evaluate(()=>localStorage.getItem('sss-academy-v1'))).toBe(before);
+ expect(await page.evaluate(()=>localStorage.getItem('sssAcademyGuest:v2'))).toBe(before);
  const messages=[];page.on('dialog',async d=>{messages.push(d.message());await d.dismiss()});
  await page.evaluate(()=>importProgress(new File([JSON.stringify({format:'sss-academy-backup',version:1,state:{done:[],wrong:[],total:0,right:0}})],'legacy.json')));
  await expect(page.locator('#backupMsg')).toContainText('취소');
  expect(messages[0]).toContain('현재: 완료 레슨 1개');expect(messages[0]).toContain('복원: 완료 레슨 0개');
- expect(await page.evaluate(()=>localStorage.getItem('sss-academy-v1'))).toBe(before);
+ expect(await page.evaluate(()=>localStorage.getItem('sssAcademyGuest:v2'))).toBe(before);
  await page.evaluate(()=>importProgress({size:16000001,text:()=>{throw Error('must not read')}}));
  await expect(page.locator('#backupMsg')).toContainText('16MB');
- expect(await page.evaluate(()=>localStorage.getItem('sss-academy-v1'))).toBe(before);
+ expect(await page.evaluate(()=>localStorage.getItem('sssAcademyGuest:v2'))).toBe(before);
 });
 
 test('v8.7 exclusive guest writer protects a timed draft, simultaneous writes and downloaded recovery',async({page,context,browser})=>{
@@ -1647,16 +1647,64 @@ test('v8.7 exclusive guest writer protects a timed draft, simultaneous writes an
  await expect(other.locator('#guestStorageConflict')).toBeVisible();
  const fire=async(p,owner,n)=>p.evaluate(({owner,n})=>{if(owner){state.libraryDone=['L-D1-01'];state.bankWrong=[];state.bankDraft.answers[1]=state.bankDraft.orders[1][0];state.bankDraft.pos=5}else{state.bankDraft.answers[2]=state.bankDraft.orders[2][0];state.bankDraft.pos=n;state.notes={'L-D1-01':'unsaved '+n}}return save()},{owner,n});
  for(let i=0;i<8;i++){expect(await Promise.all([fire(page,true,i),fire(other,false,i)])).toEqual([true,false])}
- const final=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')));
+ const final=await page.evaluate(()=>JSON.parse(localStorage.getItem('sssAcademyGuest:v2')));
  expect(final.libraryDone).toEqual(['L-D1-01']);expect(final.bankWrong).toEqual([]);expect(final.bankDraft.ids).toEqual(initial.ids);expect(final.bankDraft.orders).toEqual(initial.orders);expect(final.bankDraft.revisions).toEqual(initial.revisions);expect(final.bankDraft.end).toBe(initial.end);expect(final.bankDraft.flags).toEqual([4]);expect(final.bankDraft.answers[1]).toBeDefined();expect(final.bankDraft.answers[2]).toBeUndefined();
  const latest=await other.evaluate(()=>JSON.parse(guestLatestRejectedSnapshot));expect(latest.notes['L-D1-01']).toBe('unsaved 7');expect(latest.bankDraft.answers[2]).toBeDefined();
  const promise=other.waitForEvent('download');await other.getByRole('button',{name:'이 창의 최신 미저장 기록 백업'}).click();const download=await promise;const bytes=await readFile(await download.path());expect(JSON.parse(bytes.toString('utf8')).state).toEqual(latest);
- const isolated=await browser.newContext();try{const restore=await isolated.newPage();await restore.goto(page.url());await expect(restore.locator('.focus-home')).toBeVisible();restore.on('dialog',d=>d.accept());await restore.evaluate(()=>backupPage());await restore.locator('#backupFile').setInputFiles({name:'v87-recovery.json',mimeType:'application/json',buffer:bytes});await expect.poll(()=>restore.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft?.id)).toBe('v87-timed-draft');const restored=await restore.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')));expect(restored.bankDraft).toEqual(latest.bankDraft);expect(restored.notes).toEqual(latest.notes);expect(restored.bankWrong).toEqual(latest.bankWrong)}finally{await isolated.close()}
+ const isolated=await browser.newContext();try{const restore=await isolated.newPage();await restore.goto(page.url());await expect(restore.locator('.focus-home')).toBeVisible();restore.on('dialog',d=>d.accept());await restore.evaluate(()=>backupPage());await restore.locator('#backupFile').setInputFiles({name:'v87-recovery.json',mimeType:'application/json',buffer:bytes});await expect.poll(()=>restore.evaluate(()=>JSON.parse(localStorage.getItem('sssAcademyGuest:v2')).bankDraft?.id)).toBe('v87-timed-draft');const restored=await restore.evaluate(()=>JSON.parse(localStorage.getItem('sssAcademyGuest:v2')));expect(restored.bankDraft).toEqual(latest.bankDraft);expect(restored.notes).toEqual(latest.notes);expect(restored.bankWrong).toEqual(latest.bankWrong)}finally{await isolated.close()}
  await page.close();other.on('dialog',d=>d.accept());await other.reload();await expect(other.locator('.focus-home')).toBeVisible();expect(await other.evaluate(()=>guestWriterHeld)).toBe(true);expect(await other.evaluate(()=>state.bankDraft)).toEqual(final.bankDraft);
 });
 test('v8.7 unavailable Web Locks fails closed without changing stored data',async({page,context})=>{
  await context.addInitScript(()=>Object.defineProperty(navigator,'locks',{configurable:true,value:undefined}));
  await page.goto('/');await expect(page.locator('.focus-home')).toBeVisible();await expect(page.locator('#guestStorageConflict')).toBeVisible();
- const result=await page.evaluate(()=>{const before=localStorage.getItem('sss-academy-v1');state.libraryDone=['L-D1-01'];return {held:guestWriterHeld,saved:save(),same:before===localStorage.getItem('sss-academy-v1'),snapshot:JSON.parse(guestRejectedSnapshot)}});
+ const result=await page.evaluate(()=>{const before=localStorage.getItem('sssAcademyGuest:v2');state.libraryDone=['L-D1-01'];return {held:guestWriterHeld,saved:save(),same:before===localStorage.getItem('sssAcademyGuest:v2'),snapshot:JSON.parse(guestRejectedSnapshot)}});
  expect(result.held).toBe(false);expect(result.saved).toBe(false);expect(result.same).toBe(true);expect(result.snapshot.libraryDone).toEqual(['L-D1-01']);
+});
+
+// Exact save() extracted from PR base 08332a24692605232ece5ef6f941659b9d4bdf8d.
+const legacyV130Save="function save(){if(typeof resettingDevice!=='undefined'&&resettingDevice)return false;let accountSaved=saveAccountState();if(accountSaved!==null)return accountSaved;try{localStorage.setItem('sss-academy-v1',JSON.stringify(state));return true}catch{return false}}";
+test('v9.0 real legacy save function in separate page cannot overwrite migrated timed draft',async({page,context,browser})=>{
+ const old=await context.newPage();
+ await old.route('**/legacy-v130-fixture',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><script>let state={done:[],wrong:[],total:0,right:0,libraryDone:["L-D1-01"],bankWrong:["Q-D1-001"],onboarded:true};function saveAccountState(){return null}'+legacyV130Save+';save();</script>'}));
+ await old.goto('/legacy-v130-fixture');
+ const initial=await old.evaluate(()=>localStorage.getItem('sss-academy-v1'));
+ await page.goto('/');await expect(page.locator('.focus-home')).toBeVisible();
+ expect(await page.evaluate(()=>state.libraryDone)).toEqual(['L-D1-01']);
+ expect(await old.evaluate(()=>localStorage.getItem('sss-academy-v1'))).toBe(initial);
+ const draft=await page.evaluate(async()=>{const qs=await loadDedicatedRound('M1'),now=Date.now();state.libraryDone.push('L-D1-02');state.bankWrong=[];state.bankDraft=serializeBank({id:'v90-migration',qs,orders:qs.map(q=>[...q.options].reverse()),answers:Object.fromEntries(qs.map((q,i)=>[i,q.answer])),flags:[4,54],pos:54,timed:true,started:now,end:now+3600000,source:'bank',form:'M1'});if(!save())throw Error('new save failed');return state.bankDraft});
+ const preserved=await page.evaluate(()=>localStorage.getItem('sssAcademyGuest:v2'));
+ expect(await old.evaluate(()=>{state.bankHistory=[{date:'2026-12-16',total:1,correct:1}];return save()})).toBe(true);
+ await expect(page.locator('#legacyRecoveryNotice')).toBeVisible();
+ expect(await page.evaluate(()=>localStorage.getItem('sssAcademyGuest:v2'))).toBe(preserved);
+ const late=await old.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')));
+ const wait=page.waitForEvent('download');await page.getByRole('button',{name:'이전 버전 변경 기록 백업'}).click();const download=await wait;const bytes=await readFile(await download.path());expect(JSON.parse(bytes.toString('utf8')).state).toEqual(late);
+ // Simulate the old reset implementation: it deletes the old prefix but cannot remove the new namespace.
+ await old.evaluate(()=>{for(const k of Object.keys(localStorage))if(k.startsWith('sss-academy-'))localStorage.removeItem(k);localStorage.setItem('sss-academy-reset-epoch','old-reset')});
+ await expect(page.locator('#legacyRecoveryNotice')).toBeVisible();
+ expect(await page.evaluate(()=>localStorage.getItem('sssAcademyGuest:v2'))).toBe(preserved);
+ await old.close();await page.reload();await expect(page.locator('.focus-home')).toBeVisible();
+ expect(await page.evaluate(()=>state.bankDraft)).toEqual(draft);expect(Object.keys(draft.answers)).toHaveLength(55);expect(await page.evaluate(()=>state.bankWrong)).toEqual([]);
+ await expect(page.getByRole('button',{name:'이전 버전 변경 기록 백업'})).toBeVisible();
+});
+
+test('v9.0 Chromium old service worker waits for old clients, then activates new cache without losing migrated draft',async({page,context,browserName})=>{
+ test.skip(browserName!=='chromium','actual service worker activation and offline coverage is Chromium');
+ await page.route('**/legacy-v130-pwa-fixture',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><script>let state={done:[],wrong:[],total:0,right:0,libraryDone:["L-D1-01"],bankWrong:["Q-D1-001"],onboarded:true};function saveAccountState(){return null}'+legacyV130Save+';save();navigator.serviceWorker.register("/__legacy-v130-sw.js");</script>'}));
+ await page.goto('/legacy-v130-pwa-fixture');
+ await expect.poll(()=>page.evaluate(()=>navigator.serviceWorker.controller?.scriptURL.endsWith('/__legacy-v130-sw.js')||false),{timeout:20000}).toBe(true);
+ const candidate=await context.newPage();await candidate.goto('/');await expect(candidate.locator('.focus-home')).toBeVisible();
+ const draft=await candidate.evaluate(async()=>{const qs=await loadDedicatedRound('M1'),now=Date.now();state.bankDraft=serializeBank({id:'v90-pwa-update',qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:qs[0].answer,54:qs[54].answer},flags:[54],pos:54,timed:true,started:now,end:now+3600000,source:'bank',form:'M1'});state.bankWrong=[];if(!save())throw Error('candidate save failed');return state.bankDraft});
+ await expect.poll(()=>candidate.evaluate(async()=>Boolean((await navigator.serviceWorker.getRegistration())?.waiting?.scriptURL.endsWith('/sw.js'))),{timeout:20000}).toBe(true);
+ expect(await page.evaluate(()=>navigator.serviceWorker.controller.scriptURL.endsWith('/__legacy-v130-sw.js'))).toBe(true);
+ await page.evaluate(()=>{state.bankHistory=[{date:'2026-12-16',total:1,correct:1}];if(!save())throw Error('legacy save failed')});
+ await expect(candidate.locator('#legacyRecoveryNotice')).toBeVisible();
+ await page.close();await candidate.close();
+ // No controlled documents remain; the platform can activate the waiting worker.
+ let reopened=null;try{for(let i=0;i<5;i++){reopened=await context.newPage();await reopened.goto('/');await expect(reopened.locator('.focus-home')).toBeVisible();if(await reopened.evaluate(()=>navigator.serviceWorker.controller?.scriptURL.endsWith('/sw.js')||false))break;await reopened.close();reopened=null}
+ if(!reopened)throw Error('new worker did not take control');
+ await expect.poll(()=>reopened.evaluate(async()=>{const keys=await caches.keys();return keys.includes('sss-academy-v147-public-assets')&&!keys.includes('sss-academy-v130-learning-selection')})).toBe(true);
+ expect(await reopened.evaluate(()=>state.bankDraft)).toEqual(draft);expect(await reopened.evaluate(()=>state.bankWrong)).toEqual([]);
+ await expect(reopened.getByRole('button',{name:'이전 버전 변경 기록 백업'})).toBeVisible();
+ await context.setOffline(true);try{await reopened.reload({waitUntil:'domcontentloaded'});await expect(reopened.locator('.focus-home')).toBeVisible();expect(await reopened.evaluate(()=>state.bankDraft)).toEqual(draft)}finally{await context.setOffline(false)}
+ }finally{if(reopened)await reopened.close()}
 });

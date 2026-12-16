@@ -22,7 +22,7 @@ const MIME = {
 
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
-  let filePath = path.join(ROOT, urlPath === '/' ? 'index.html' : urlPath);
+  let filePath = path.join(ROOT, urlPath === '/__legacy-v130-sw.js' ? 'tests/e2e/fixtures/legacy-v130-sw.js' : urlPath === '/' ? 'index.html' : urlPath);
   if (!filePath.startsWith(ROOT)) {
     res.writeHead(403);
     res.end();
