@@ -4655,6 +4655,138 @@
         "reviewedOn": "2026-12-11"
       },
       "explanationEn": "A maximum polygon count is a measurable acceptance limit in the asset contract. Such numerical constraints, including geometry budgets or permitted size ranges, can be validated automatically. Release labels, default prims and allowed variant sets belong to other contract categories. Remember: define measurable limits explicitly."
+    },
+    {
+      "id": "Q-D4-029",
+      "domainId": "D4",
+      "objectiveId": "4.5",
+      "lessonIds": [
+        "L-D4-05"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A CAD model in millimeters is brought into a stage authored in meters without any conversion. What is the likely symptom?",
+      "stemKo": "밀리미터 단위 CAD 모델을 변환 없이 미터 단위로 작성된 스테이지(Stage)에 가져왔습니다. 예상되는 증상은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The robot appears 1000 times too large",
+          "textKo": "로봇이 1000배 크게 보인다",
+          "correct": true,
+          "explanationKo": "[정답] 500 mm(= 0.5 m)인 값을 500 m로 읽으므로 1000배 크게 보입니다. 원본 단위를 선언하고 변환해야 합니다.",
+          "explanationEn": "Millimeter numbers treated as meters make the model 1,000 times too large."
+        },
+        {
+          "id": "B",
+          "text": "The robot appears 1000 times too small",
+          "textKo": "로봇이 1000배 작게 보인다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 방향 혼동] mm 숫자는 m 숫자보다 큽니다. 그 큰 숫자를 m로 읽으면 커집니다.",
+          "explanationEn": "The direction is reversed: a millimeter-based numeric value interpreted in meters becomes larger, not smaller."
+        },
+        {
+          "id": "C",
+          "text": "The robot is rotated by 90 degrees",
+          "textKo": "로봇이 90도 회전해 보인다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 단위와 축 혼동] 90도 회전은 upAxis(Y/Z) 불일치의 증상입니다. 단위 문제는 크기로 나타납니다.",
+          "explanationEn": "A 90-degree orientation mismatch is associated with conflicting up-axis conventions rather than linear units."
+        },
+        {
+          "id": "D",
+          "text": "Nothing changes, because USD ignores units",
+          "textKo": "아무 변화 없다. USD는 단위를 무시한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 단위는 상관없다] USD는 단위를 자동 변환하지 않을 뿐, 숫자는 스테이지 단위로 해석됩니다. 그래서 크기 오류가 납니다.",
+          "explanationEn": "USD's lack of automatic unit conversion does not make the discrepancy disappear; the receiving stage interprets the numeric geometry using its conventions."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 로봇이 1000배 크게 보입니다.\n\n왜 그런가요?\n단위 문제는 크기로, 축 문제는 방향으로 나타난다고 기억하면 쉽습니다. 레퍼런스로 가져와도 단위는 자동으로 바뀌지 않으므로, 1단계에서 원본 단위를 기록하고 2단계에서 맞춥니다.\n\n기억 팁: 단위 오류 → 크기, 축 오류 → 방향.\n\n다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 【보충: 단위를 빠뜨리면 생기는 일】 문단",
+      "sourceIds": [
+        "R24"
+      ],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      },
+      "explanationEn": "Without conversion, numeric millimeter coordinates interpreted as meter coordinates produce a model 1,000 times too large in linear dimensions. For example, a length of 500 mm should be 0.5 m, not 500 m. Referencing does not automatically perform this conversion. Remember: unit mismatches affect scale; axis mismatches affect orientation."
+    },
+    {
+      "id": "Q-D4-063",
+      "domainId": "D4",
+      "objectiveId": "4.6",
+      "lessonIds": [
+        "L-D4-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Three instanceable shelves reference one asset. A and B select short, C selects tall with a different child structure. How many prototypes are needed?",
+      "stemKo": "인스턴싱 가능한 선반 3개가 같은 에셋을 참조합니다. A와 B는 short, C는 다른 자식 구조의 tall을 선택합니다. 필요한 프로토타입 수는?",
+      "options": [
+        {
+          "id": "A",
+          "text": "0",
+          "textKo": "0",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 선택 = 해제] 배리언트 선택은 인스턴싱을 끄지 않습니다. 인스턴스 루트에 선택을 적어도 인스턴스는 유지됩니다.",
+          "explanationEn": "Authoring a variant selection at an instance root does not inherently disable native instancing."
+        },
+        {
+          "id": "B",
+          "text": "1",
+          "textKo": "1",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 모두 공유] 같은 에셋을 레퍼런스해도 배리언트 선택이 다르면 컴포지션이 달라집니다. 하나의 프로토타입으로 묶이지 않습니다.",
+          "explanationEn": "The different tall configuration does not share the short configuration's prototype in this example."
+        },
+        {
+          "id": "C",
+          "text": "3",
+          "textKo": "3",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 프림마다 하나] 컴포지션이 같은 A와 B는 프로토타입 하나를 공유합니다. 인스턴스마다 따로 생기지 않습니다.",
+          "explanationEn": "A and B share equivalent composition, so they do not require separate prototypes."
+        },
+        {
+          "id": "D",
+          "text": "2",
+          "textKo": "2",
+          "correct": true,
+          "explanationKo": "[정답] 배리언트 선택이 다르면 컴포지션이 달라지므로 별도 프로토타입이 생깁니다. A와 B가 하나를 공유하고 C가 따로 하나를 써서 2개입니다.",
+          "explanationEn": "One prototype serves A and B, and a second serves C."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "왜 그런가요?\ninstanceable 프림 중 컴포지션이 같은 것들은 하나의 프로토타입을 공유합니다. 인스턴스 루트에는 배리언트 선택 같은 오피니언을 적을 수 있지만, 선택이 다르면 컴포지션이 달라지므로 별도 프로토타입이 생깁니다.\n\n기억 팁: 선택이 같으면 공유, 다르면 따로.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "sourceIds": [
+        "R26",
+        "R19",
+        "R10"
+      ],
+      "tags": [
+        "practice-extra",
+        "skill:분석",
+        "associate:concept"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Two prototypes are needed in the stated scenario. A and B have the same short variant and equivalent composition, so they share a prototype. C selects tall with a different child hierarchy and requires a separate prototype. Remember: count equivalent composition groups, not individual instance roots."
     }
   ]
 }

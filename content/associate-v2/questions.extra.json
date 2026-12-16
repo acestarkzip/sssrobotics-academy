@@ -5407,8 +5407,8 @@
           "text": "The renderer version each reviewer runs",
           "textKo": "리뷰어마다 쓰는 렌더러 버전",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 렌더러 탓] 렌더러 버전은 모양이나 색감에 영향을 줄 수 있지만, 팔이 올라가고 내려간 자세 차이는 보고 있는 시간(타임코드)에서 옵니다.",
-          "explanationEn": "Renderer version can affect appearance, but the evaluated animation time is the more direct first check for different poses."
+          "explanationKo": "[오답] 렌더러 버전 차이도 표시 결과에 영향을 줄 수 있지만 실제 애니메이션 자세를 조사하려면 먼저 시간과 장면 상태를 비교합니다.",
+          "explanationEn": "Renderer versions can affect appearance, but time and scene state are more direct checks for an animated pose."
         },
         {
           "id": "B",
@@ -5423,8 +5423,8 @@
           "text": "The camera each reviewer is looking through",
           "textKo": "리뷰어마다 보고 있는 카메라",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 카메라와 혼동] 카메라는 보는 방향을 바꿀 뿐 팔의 자세를 바꾸지 않습니다. 자세 차이는 타임코드 차이입니다.",
-          "explanationEn": "Camera viewpoint can affect how a pose appears, but does not change the actual evaluated joint or transform values."
+          "explanationKo": "[오답] 카메라는 실제 로봇 트랜스폼을 변경하지 않지만 자세의 보이는 인상에는 영향을 줄 수 있습니다. 시간과 실제 장면 값을 먼저 확인합니다.",
+          "explanationEn": "Camera angle may alter apparent pose without changing the actual robot transform; compare time and scene data first."
         },
         {
           "id": "D",
@@ -5436,7 +5436,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 자세가 다르면 먼저 타임코드를 맞춥니다.\n\n왜 그런가요?\n시각화 결과를 맞추려면 렌더러와 설정, 색 관리, 카메라, 조명뿐 아니라 씬 상태(배리언트 선택, 페이로드 로드 여부, 타임코드, 세션 레이어 오버라이드)도 맞춰야 합니다.\n\n기억 팁: 자세가 다르면 시간부터.\n\n다시 볼 곳: 레슨 「시각화 전략」 · 복습 키워드: 씬 상태",
+      "explanationKo": "정답: D. 먼저 각 리뷰어가 보는 시간 코드를 비교합니다.\n\n애니메이션된 팔은 시간에 따라 실제 자세가 달라질 수 있습니다. 다만 시간 차이가 원인으로 확정된 것은 아닙니다. 같은 시간이라면 배리언트, 세션 오피니언, 로드 상태, 시뮬레이션 상태 및 실제 트랜스폼을 조사합니다. 카메라 차이는 자세의 보이는 인상을 바꿀 수 있으므로 함께 확인할 수 있습니다.\n\n복습: L-D4-03.",
       "sourceIds": [
         "R18",
         "R11"
@@ -5452,7 +5452,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "First compare the time code each reviewer is viewing, because animated attribute values can produce different robot poses at different times. If the time codes match, check variants, session-layer opinions and other scene-state differences next. Remember: match the animation time before comparing a pose."
+      "explanationEn": "Compare the queried time codes first when investigating an animated pose. A different time is a plausible cause, not proof. If times agree, inspect variants, session opinions, load and simulation state and actual transforms; camera angle can also change apparent pose."
     },
     {
       "id": "Q-D4-054",
@@ -5551,8 +5551,8 @@
           "text": "Yes; the stage must have been changed",
           "textKo": "그렇다. 스테이지가 바뀌었을 것이다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 데이터 변경] 렌더 델리게이트는 스테이지를 수정하지 않습니다. 같은 데이터를 다르게 해석한 결과입니다.",
-          "explanationEn": "Different rendering results do not prove the source stage was modified."
+          "explanationKo": "[오답] 서로 다른 이미지가 원본 스테이지 변경을 증명하지는 않습니다. 일반 렌더링과 앱의 별도 편집은 구분하고 실제 데이터 변경 여부를 조사합니다.",
+          "explanationEn": "Different images do not prove a stage edit; distinguish ordinary rendering from separate application authoring and inspect actual changes."
         },
         {
           "id": "D",
@@ -5737,8 +5737,8 @@
           "text": "0 1",
           "textKo": "0 1",
           "correct": true,
-          "explanationKo": "[정답] Stage.Flatten()은 모든 아크를 풀어 선택된 배리언트 내용만 남기므로 배리언트 세트가 0개입니다. FlattenLayerStack()은 서브레이어만 합치고 배리언트 세트를 그대로 두어 1개입니다.",
-          "explanationEn": "The stage snapshot contains zero variant sets, while the layer-stack output retains one."
+          "explanationKo": "[정답] 현재 합성 결과를 기록하는 전체 평탄화는 원래 세트 정의를 없애고, 스택만 병합하는 연산은 주어진 세트 하나를 보존합니다.",
+          "explanationEn": "Stage flattening bakes the selected result, whereas stack flattening retains the one stated variant set."
         },
         {
           "id": "C",
@@ -5758,7 +5758,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "왜 그런가요?\nStage.Flatten()은 모든 아크를 풀어 합성 결과를 한 레이어로 굽기 때문에 레퍼런스와 배리언트 세트가 사라집니다. UsdUtils.FlattenLayerStack()은 서브레이어(레이어 스택)만 합치고 레퍼런스·페이로드·배리언트 세트는 그대로 둡니다.\n\n기억 팁: 하위 팀이 배리언트를 바꿔야 하면 FlattenLayerStack.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "explanationKo": "정답: B. 전체 스테이지 평탄화 0개, 레이어 스택 병합 1개입니다.\n\nStage.Flatten은 현재 선택된 결과를 기록하므로 기존 배리언트 세트 정의가 남지 않습니다. 인스턴싱 보존용 내부 레퍼런스가 생길 수 있지만 선택 가능한 세트를 복구하지는 않습니다. FlattenLayerStack은 스택만 병합하므로 주어진 한 세트는 남습니다.\n\n복습: L-D4-04.",
       "sourceIds": [
         "R16",
         "R17",
@@ -5777,7 +5777,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Stage.Flatten() produces zero selectable variant sets in the stated output, because the currently selected opinions are baked into the composed result. UsdUtils.FlattenLayerStack() merges the layer stack while retaining other composition mechanisms, so the one variant set remains. Remember: stage flattening and layer-stack flattening have different scopes."
+      "explanationEn": "For the stated variant set, Stage.Flatten yields zero selectable sets and FlattenLayerStack retains one. Generated internal references for native instancing do not restore the original variant alternatives. The operations flatten different scopes."
     },
     {
       "id": "Q-D4-059",
@@ -5885,12 +5885,12 @@
           "text": "Joints, mass and colliders",
           "textKo": "조인트, 질량, 충돌체",
           "correct": true,
-          "explanationKo": "[정답] 소비자마다 수용 기준이 다릅니다. 시각화 리뷰는 형상과 재질이면 될 수 있지만 시뮬레이션용이라면 조인트·질량·충돌체가 필수입니다.",
-          "explanationEn": "Joint, mass and collider data directly address the simulator's required physical scene description."
+          "explanationKo": "[정답] 해당 로봇 시뮬레이션에 필요한 물리 표현을 보존하고 실제 동작으로 검증합니다. 모든 물리 작업에 동일 필드가 필요한 것은 아닙니다.",
+          "explanationEn": "Preserve the required physical descriptions for this robot simulation; exact authored fields depend on the consumer requirements."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 시뮬레이션에는 조인트·질량·충돌체가 필수입니다.\n\n왜 그런가요?\n상호운용성은 각 경계에서 '무엇이 반드시 살아남아야 하는가'를 정하는 것에서 시작하며, 소비자마다 수용 기준이 다릅니다. 고객 시각화 리뷰용이라면 형상·재질만 맞으면 될 수 있고, 시뮬레이션용이라면 조인트·질량·충돌체가 필수입니다.\n\n기억 팁: 소비자마다 살아남을 데이터가 다르다.\n\n다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 · 복습 키워드: 패턴이지 규칙은 아니다, 소비자마다 기준이 다르다",
+      "explanationKo": "정답: D. 이 로봇의 물리 시뮬레이션에 필요한 조인트·질량·충돌체 정보를 보존합니다.\n\n모든 시뮬레이션에 동일한 명시적 필드가 필수인 것은 아닙니다. 모델의 요구 기능과 물리 엔진에 따라 계산된 질량이나 다른 충돌 표현을 사용할 수도 있습니다. 소비자별 수용 기준으로 실제 물리 동작과 단위·축, 관절 제한 등을 검사합니다.\n\n복습: L-D4-05.",
       "sourceIds": [
         "R16",
         "R25",
@@ -5907,7 +5907,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "For the physics simulation workflow, preserve the required joint descriptions, mass properties and collision geometry, together with other simulation-specific data and conventions as defined by the acceptance criteria. A visual review may need only geometry and materials. Remember: data-preservation requirements depend on the consumer."
+      "explanationEn": "For the stated robot simulation, preserve required joints, mass and collider information. Exact authored properties depend on the simulation and engine; some quantities may be derived. Validate physical behavior, conventions and relevant joint limits against consumer acceptance criteria."
     },
     {
       "id": "Q-D4-061",
@@ -6048,8 +6048,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "Three instanceable shelves reference one asset. A and B select short, C selects tall with a different child structure. How many prototypes are needed?",
-      "stemKo": "인스턴싱 가능한 선반 3개가 같은 에셋을 참조합니다. A와 B는 short, C는 다른 자식 구조의 tall을 선택합니다. 필요한 프로토타입 수는?",
+      "stem": "Three shelves are valid native instances. A and B have identical instancing keys with the short variant; C has a distinct key with the tall variant. Considering only these shelves, how many prototypes do they use?",
+      "stemKo": "선반 3개가 모두 유효한 네이티브 인스턴스입니다. A와 B는 short 배리언트와 동일한 인스턴싱 키를, C는 tall 배리언트와 다른 키를 갖습니다. 이 세 선반이 사용하는 프로토타입은 몇 개입니까?",
       "options": [
         {
           "id": "A",
@@ -6080,12 +6080,12 @@
           "text": "2",
           "textKo": "2",
           "correct": true,
-          "explanationKo": "[정답] 배리언트 선택이 다르면 컴포지션이 달라지므로 별도 프로토타입이 생깁니다. A와 B가 하나를 공유하고 C가 따로 하나를 써서 2개입니다.",
-          "explanationEn": "One prototype serves A and B, and a second serves C."
+          "explanationKo": "[정답] A·B의 키는 동일하고 C의 키는 다르므로 이 세 인스턴스가 사용하는 프로토타입은 두 개입니다.",
+          "explanationEn": "Identical keys for A and B and a distinct key for C imply two prototypes used by these three actual instances."
         }
       ],
       "answer": "D",
-      "explanationKo": "왜 그런가요?\ninstanceable 프림 중 컴포지션이 같은 것들은 하나의 프로토타입을 공유합니다. 인스턴스 루트에는 배리언트 선택 같은 오피니언을 적을 수 있지만, 선택이 다르면 컴포지션이 달라지므로 별도 프로토타입이 생깁니다.\n\n기억 팁: 선택이 같으면 공유, 다르면 따로.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "explanationKo": "정답: D. 이 세 선반이 사용하는 프로토타입은 2개입니다.\n\nA와 B는 실제 인스턴스이고 키가 동일하므로 공유합니다. C는 다른 배리언트 구성에 해당하는 별도 키를 사용합니다. 같은 에셋만 참조한다는 사실로는 개수를 확정할 수 없으며 다른 기존 프로토타입의 재사용 여부도 고려합니다.\n\n복습: L-D4-06.",
       "sourceIds": [
         "R26",
         "R19",
@@ -6104,7 +6104,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Two prototypes are needed in the stated scenario. A and B have the same short variant and equivalent composition, so they share a prototype. C selects tall with a different child hierarchy and requires a separate prototype. Remember: count equivalent composition groups, not individual instance roots."
+      "explanationEn": "The three actual instances use two prototypes: A and B share an identical instancing key, and C has a distinct key for its different variant composition. The count is limited to the prototypes used by these three shelves, not unrelated stage prototypes."
     },
     {
       "id": "Q-D4-064",
@@ -6123,8 +6123,8 @@
           "text": "Un-instance it or pick another variant",
           "textKo": "instanceable 해제나 배리언트 변경",
           "correct": true,
-          "explanationKo": "[정답] 인스턴스 루트 아래 자식은 인스턴스 프록시라 개별 편집이 불가능합니다. 그 프림의 instanceable을 해제하거나 배리언트를 다르게 선택해야 합니다.",
-          "explanationEn": "A different variant or de-instancing the one shelf permits its required configuration to differ."
+          "explanationKo": "[정답] 적절한 브래킷 배리언트가 미리 정의되어 있다면 루트에서 선택합니다. 없다면 해당 인스턴스만 instanceable=false로 작성한 후 유효한 편집 대상으로 자식을 수정합니다.",
+          "explanationEn": "Select an existing suitable bracket variant, or de-instance that shelf and author the child change at a valid edit target."
         },
         {
           "id": "B",
@@ -6139,8 +6139,8 @@
           "text": "Edit the prototype for that shelf only",
           "textKo": "그 선반의 프로토타입만 편집",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 프로토타입 = 개별] 프로토타입은 같은 구조의 선반들이 공유합니다. 고치면 하나만이 아니라 모두 영향을 받습니다.",
-          "explanationEn": "Generated prototypes are not individually editable in this manner and are shared by equivalent instances."
+          "explanationKo": "[오답] 프로토타입은 내부적으로 생성된 공유 구조이며 개별 선반만을 위해 직접 편집하는 대상이 아닙니다. 원본 수정의 영향도 공유 인스턴스에 미칠 수 있습니다.",
+          "explanationEn": "Generated prototypes are not directly editable targets for one shelf; changing source data may affect other sharing instances."
         },
         {
           "id": "D",

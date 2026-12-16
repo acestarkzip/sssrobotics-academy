@@ -89,7 +89,7 @@ for(const id of ['Q-D1-067','Q-D4-051','QM-09-046']){
 assert(!liveById.get('Q-D1-002').explanationKo.includes('오답 A는'));
 assert(!liveById.get('Q-D4-010').explanationKo.includes('선택지 A의 함정'));
 const bilingualArchive=read('content/associate-v2/questions.previous-bilingual-v4-20261215.json').questions;
-assert.equal(bilingualArchive.length,72);
+assert.equal(bilingualArchive.length,74);
 const revisionStart=html.indexOf('function questionRevision('),revisionEnd=html.indexOf('function cleanBankDraft(',revisionStart);
 vm.runInContext(html.slice(revisionStart,revisionEnd),ctx);
 for(const old of bilingualArchive){
@@ -98,7 +98,7 @@ for(const old of bilingualArchive){
  assert.deepEqual(current.options.map(o=>[o.id,o.correct]),old.options.map(o=>[o.id,o.correct]));
  assert.notEqual(ctx.questionRevision(current),ctx.questionRevision(old));
 }
-assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',72)"));
+assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-bilingual-v4-20261215.json',74)"));
 console.log('PASS: 850 canonical bilingual question and explanation fields, 3400 options, objective links, answer IDs, targeted language parity and archived prior revisions');
 
 /* v4.0 stage 2: guard targeted Korean technical qualifications. */
@@ -343,5 +343,14 @@ console.log('PASS: explicit M1 copy condition, old revision recovery and missing
  const r=new Function(src+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
  const ids=["Q-D3-057","Q-D3-059","Q-D3-067"],qs=ids.map(id=>bilingualArchive.find(q=>q.id===id)),current=ids.map(id=>liveById.get(id));assert(qs.every(Boolean));
  const saved=r.serializeBank({id:'stage15-d3-final',qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:qs[0].answer,2:qs[2].answer},flags:[1],pos:2,timed:false,started:Date.now()-1000,end:0,source:'bank'});
+ assert.equal(r.restoreBankDraft(saved,current),null);const restored=r.restoreBankDraft(saved,r.priorRevisionPool(saved,current,bilingualArchive));assert(restored);assert.deepEqual(r.serializeBank(restored),saved);
+}
+
+/* Intensive stage 16: D4 previous wording remains recoverable. */
+{
+ const src=html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'));
+ const r=new Function(src+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
+ const ids=["Q-D4-029","Q-D4-063"],qs=ids.map(id=>bilingualArchive.find(q=>q.id===id)),current=ids.map(id=>liveById.get(id));assert(qs.every(Boolean));
+ const saved=r.serializeBank({id:'stage16-d4-prior',qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:qs[0].answer},flags:[1],pos:1,timed:false,started:Date.now()-1000,end:0,source:'bank'});
  assert.equal(r.restoreBankDraft(saved,current),null);const restored=r.restoreBankDraft(saved,r.priorRevisionPool(saved,current,bilingualArchive));assert(restored);assert.deepEqual(r.serializeBank(restored),saved);
 }

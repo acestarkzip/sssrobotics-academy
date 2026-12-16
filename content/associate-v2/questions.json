@@ -11320,8 +11320,8 @@
           "text": "Round-trip an asset and check that the custom data survives",
           "textKo": "에셋을 왕복시켜 커스텀 데이터가 남는지 확인한다",
           "correct": true,
-          "explanationKo": "[정답] 도구가 이해하지 못하는 커스텀 프로퍼티도 지우지 않고 보존하는지는 가져오기→내보내기 왕복으로만 확인할 수 있습니다.",
-          "explanationEn": "A round-trip comparison directly tests whether the required custom property is preserved."
+          "explanationKo": "[정답] 대표 에셋을 가져와 다시 내보낸 뒤 필요한 프로퍼티의 이름·타입·값을 비교합니다. 도구가 의미를 구현하는지와 데이터를 보존하는지는 별개입니다.",
+          "explanationEn": "A representative import-export test compares property name, type and value; preservation and semantic support are separate."
         },
         {
           "id": "C",
@@ -11400,8 +11400,8 @@
           "text": "Flattening removes arcs and unselected variants, losing team layers",
           "textKo": "평탄화로 아크와 선택 안 된 배리언트가 사라져 구조를 잃는다",
           "correct": true,
-          "explanationKo": "[정답] 하위 팀은 더 이상 그리퍼를 바꾸거나 팀별 레이어로 작업할 수 없습니다. 수용 기준에 '컴포지션 보존'을 넣어야 하는 이유입니다.",
-          "explanationEn": "Resolving the composed result removes the original editable alternatives and layer separation needed downstream."
+          "explanationKo": "[정답] 원래 팀 레이어 및 배리언트 정의를 잃어 기존 편집 계약을 유지할 수 없습니다. 새 레이어나 대안을 다시 작성할 수는 있지만 원래 구조가 자동 복원되지는 않습니다.",
+          "explanationEn": "The original team layers and editable variant definitions are lost; newly authoring alternatives does not automatically restore that structure."
         }
       ],
       "answer": "D",
@@ -11689,8 +11689,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A CAD model in millimeters is brought into a stage authored in meters without any conversion. What is the likely symptom?",
-      "stemKo": "밀리미터 단위 CAD 모델을 변환 없이 미터 단위로 작성된 스테이지(Stage)에 가져왔습니다. 예상되는 증상은 무엇입니까?",
+      "stem": "A CAD model's millimeter coordinates are interpreted directly as meters in the receiving stage, with no corrective transform or consumer conversion. What is the likely scale symptom?",
+      "stemKo": "CAD 모델의 밀리미터 좌표 수치를 보정 트랜스폼이나 소비 도구의 변환 없이 수신 스테이지에서 미터로 직접 해석합니다. 크기는 어떻게 달라집니까?",
       "options": [
         {
           "id": "A",
@@ -11726,7 +11726,7 @@
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 로봇이 1000배 크게 보입니다.\n\n왜 그런가요?\n단위 문제는 크기로, 축 문제는 방향으로 나타난다고 기억하면 쉽습니다. 레퍼런스로 가져와도 단위는 자동으로 바뀌지 않으므로, 1단계에서 원본 단위를 기록하고 2단계에서 맞춥니다.\n\n기억 팁: 단위 오류 → 크기, 축 오류 → 방향.\n\n다시 볼 곳: 레슨 「상호운용성과 데이터 교환」 【보충: 단위를 빠뜨리면 생기는 일】 문단",
+      "explanationKo": "정답: A. 밀리미터 수치를 변환 없이 미터로 해석하면 선형 크기가 1000배가 됩니다.\n\n예: 500 mm는 0.5 m입니다. 같은 숫자 500을 미터로 해석하면 500 m가 됩니다. 문제는 추가 스케일 변환이나 소비 도구의 자동 보정이 없는 상황입니다. 스테이지 단위와 실제 좌표 변환을 함께 확인합니다.\n\n복습: L-D4-05.",
       "sourceIds": [
         "R24"
       ],
@@ -11743,7 +11743,7 @@
         ],
         "reviewedOn": "2026-12-10"
       },
-      "explanationEn": "Without conversion, numeric millimeter coordinates interpreted as meter coordinates produce a model 1,000 times too large in linear dimensions. For example, a length of 500 mm should be 0.5 m, not 500 m. Referencing does not automatically perform this conversion. Remember: unit mismatches affect scale; axis mismatches affect orientation."
+      "explanationEn": "When unchanged millimeter coordinates are interpreted as meters, with no corrective scale or consumer conversion, linear dimensions become 1,000 times larger. For example, 500 mm is 0.5 m, not 500 m. Verify the target stage convention and actual transforms."
     },
     {
       "id": "Q-D4-030",
@@ -11826,8 +11826,8 @@
           "text": "active = false",
           "textKo": "active = false",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 끄면 가벼워진다] active = false는 프림을 합성 결과에서 빼 버립니다. 공유가 아니라 제거입니다.",
-          "explanationEn": "active = false deactivates a prim rather than enabling shared scenegraph structure."
+          "explanationKo": "[오답] active=false는 프림을 비활성화하고 하위 합성을 제외합니다. 비활성 프림 자체가 존재할 수 있으며 구조 공유 기능은 아닙니다.",
+          "explanationEn": "Deactivation excludes descendants from composition while the inactive prim may remain accessible; it does not enable structural sharing."
         },
         {
           "id": "B",
@@ -11842,8 +11842,8 @@
           "text": "visibility = \"invisible\"",
           "textKo": "visibility = \"invisible\"",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 안 보이면 메모리 절약] visibility는 표시 여부를 정하는 어트리뷰트입니다. 데이터는 그대로 메모리에 있습니다.",
-          "explanationEn": "Visibility controls appearance, not whether a prim shares an instance prototype."
+          "explanationKo": "[오답] visibility는 표시를 제어하며 공유 프로토타입을 만들지 않습니다. 실제 메모리 사용량은 구현과 장면에 따라 다릅니다.",
+          "explanationEn": "Visibility controls presentation rather than prototype sharing; actual memory usage depends on implementation and scene."
         },
         {
           "id": "D",
@@ -12096,8 +12096,8 @@
           "text": "Yes; referencing the same file always makes them share a prototype",
           "textKo": "그렇다. 같은 파일을 레퍼런스하면 항상 프로토타입 하나를 공유한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 레퍼런스 = 공유] instanceable이 없으면 프로토타입이 만들어지지 않습니다.",
-          "explanationEn": "Sharing a reference source alone does not guarantee a shared scenegraph prototype."
+          "explanationKo": "[오답] 같은 파일을 참조하는 것만으로 네이티브 프로토타입이 공유되지는 않습니다. 실제 인스턴싱 상태를 확인해야 합니다.",
+          "explanationEn": "Sharing the same referenced file does not itself enable native prototype sharing; check actual instancing state."
         },
         {
           "id": "C",
@@ -12117,7 +12117,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 공유하지 않습니다.\n\n왜 그런가요?\n레퍼런스는 '같은 원본에서 가져온다'일 뿐, 장면 안에서는 100개의 독립된 사본이 생깁니다. 구조까지 공유하려면 instanceable = true를 명시해야 합니다.\n\n기억 팁: 레퍼런스 = 같은 원본, 인스턴싱 = 같은 구조 공유.\n\n다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 본문 4번째 문단",
+      "explanationKo": "정답: C. 일반 레퍼런스만으로 네이티브 씬그래프 인스턴싱이 활성화되지는 않습니다.\n\n각 랙에는 독립적으로 합성된 프림 계층이 있지만 파일, 레이어 또는 렌더 리소스의 구현 수준 캐싱은 공유될 수 있습니다. 프로토타입 공유와 모든 메모리의 복제를 혼동하지 않습니다.\n\n복습: L-D4-06.",
       "sourceIds": [
         "R26",
         "R19"
@@ -12135,7 +12135,7 @@
         ],
         "reviewedOn": "2026-12-10"
       },
-      "explanationEn": "Referencing the same asset does not automatically enable native scenegraph instancing. Without instanceable metadata, each rack has its own composed prim hierarchy, although lower-level data or resources may still be cached or reused by implementations. Remember: source reuse is not the same as native prototype sharing."
+      "explanationEn": "Ordinary references do not enable native scenegraph instancing. Racks have independently composed prim hierarchies, though implementations may share cached layers or rendering resources. Prototype sharing is distinct from all memory duplication."
     },
     {
       "id": "Q-D4-036",
