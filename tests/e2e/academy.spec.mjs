@@ -1702,7 +1702,7 @@ test('v9.0 Chromium old service worker waits for old clients, then activates new
  // No controlled documents remain; the platform can activate the waiting worker.
  let reopened=null;try{for(let i=0;i<5;i++){reopened=await context.newPage();await reopened.goto('/');await expect(reopened.locator('.focus-home')).toBeVisible();if(await reopened.evaluate(()=>navigator.serviceWorker.controller?.scriptURL.endsWith('/sw.js')||false))break;await reopened.close();reopened=null}
  if(!reopened)throw Error('new worker did not take control');
- await expect.poll(()=>reopened.evaluate(async()=>{const keys=await caches.keys();return keys.includes('sss-academy-v148-public-assets')&&!keys.includes('sss-academy-v130-learning-selection')})).toBe(true);
+ await expect.poll(()=>reopened.evaluate(async()=>{const keys=await caches.keys();return keys.includes('sss-academy-v149-public-assets')&&!keys.includes('sss-academy-v130-learning-selection')})).toBe(true);
  expect(await reopened.evaluate(()=>state.bankDraft)).toEqual(draft);expect(await reopened.evaluate(()=>state.bankWrong)).toEqual([]);
  await expect(reopened.getByRole('button',{name:'이전 버전 변경 기록 백업'})).toBeVisible();
  await context.setOffline(true);try{await reopened.reload({waitUntil:'domcontentloaded'});await expect(reopened.locator('.focus-home')).toBeVisible();expect(await reopened.evaluate(()=>state.bankDraft)).toEqual(draft)}finally{await context.setOffline(false)}
@@ -1778,4 +1778,27 @@ test('v9.4 reset signal failure cannot undo committed reset or let another tab o
  await expect.poll(()=>other.evaluate(()=>state.libraryDone)).toEqual([]);
  await expect.poll(()=>other.evaluate(()=>JSON.parse(localStorage.getItem(GUEST_KEY)).libraryDone)).toEqual([]);
  await other.close();
+});
+
+// v147 exact startup and save functions from 72e0fb0; shared readGuest/cleanState are byte-identical.
+const v147Save="function save(){if(typeof resettingDevice!=='undefined'&&resettingDevice)return false;let accountSaved=saveAccountState();if(accountSaved!==null)return accountSaved;try{const key=GUEST_KEY,next=JSON.stringify(state),current=localStorage.getItem(key);if(!guestWriterHeld||guestConflict||!guestBaselineReadable||current!==guestBaseline){showGuestConflict(next);return false}if(current!==next)localStorage.setItem(key,next);guestBaseline=next;return true}catch{return false}}";
+const v147Startup="function startAcademyAfterWriter(held){if(held)state=readGuest();if(held&&!guestBaselineReadable){guestConflict=true;guestStorageNotice();checkLegacyRecovery(null,true)}else checkLegacyRecovery();applyReadingSize();if(!state.target||!state.onboarded){state.target=DEFAULT_EXAM_DATE;state.period=Math.max(1,Math.min(90,rawDaysLeft()));if(held)save()}if(!held)guestStorageNotice();initBackNavigation();restoreInitialView();initScrollToTop();";
+test('v9.6 interrupted reset survives v147 writer handoff and preserves late learner data until explicit retry',async({page,browser})=>{
+ await page.goto('/');const origin=new URL(page.url()).origin;
+ const isolated=await browser.newContext({baseURL:origin,serviceWorkers:'block'});
+ try{
+  const fresh=await isolated.newPage();await fresh.goto('/');await expect(fresh.locator('.focus-home')).toBeVisible();
+  const pending=await fresh.evaluate(()=>{state.libraryDone=['L-D1-01'];if(!save())throw Error('seed failed');localStorage.setItem('sss-academy-v1',JSON.stringify(state));localStorage.setItem('sss-academy-test-setting','keep');const orig=Storage.prototype.setItem,prompt=window.prompt;window.prompt=()=> '초기화';Storage.prototype.setItem=function(k,v){if(this===localStorage&&k===LEGACY_BASELINE_KEY)throw new DOMException('forced','QuotaExceededError');return orig.call(this,k,v)};try{resetDeviceData();return {journal:localStorage.getItem(RESET_JOURNAL_KEY),pending:pendingDeviceReset(localStorage.getItem(GUEST_KEY))}}finally{Storage.prototype.setItem=orig;window.prompt=prompt}});
+  expect(pending.journal).toBeTruthy();expect(pending.pending).toBe(pending.journal);await fresh.close();
+  const oldPage=await isolated.newPage();const source=await readFile(new URL('../../index.html',import.meta.url),'utf8');const oldSource=source.replace(/function save\(\)\{.*?(?=function legacyHome)/s,()=>v147Save).replace(/function startAcademyAfterWriter\(held\)\{.*?(?=\n\/\/ Full library)/s,()=>v147Startup);
+  expect(oldSource).not.toBe(source);await oldPage.route('**/__v147-fixture',route=>route.fulfill({contentType:'text/html',body:oldSource}));await oldPage.goto('/__v147-fixture');await expect(oldPage.locator('.focus-home')).toBeVisible();expect(await oldPage.evaluate(()=>guestWriterHeld)).toBe(true);
+  expect(await oldPage.evaluate(()=>pendingDeviceReset(localStorage.getItem(GUEST_KEY)))).toBeNull();expect(await oldPage.evaluate(()=>localStorage.getItem(RESET_JOURNAL_KEY))).toBe(pending.journal);
+  const late=await oldPage.evaluate(()=>{state.libraryDone=['L-D1-02'];if(!save())throw Error('old save failed');return localStorage.getItem(GUEST_KEY)});await oldPage.close();
+  const reopened=await isolated.newPage();await reopened.goto('/');await expect(reopened.locator('#deviceResetPending')).toBeVisible();
+  const result=await reopened.evaluate(()=>({raw:localStorage.getItem(GUEST_KEY),journal:localStorage.getItem(RESET_JOURNAL_KEY),legacy:!!localStorage.getItem('sss-academy-v1'),setting:localStorage.getItem('sss-academy-test-setting'),done:state.libraryDone,saved:save()}));
+  expect(result).toEqual({raw:late,journal:pending.journal,legacy:true,setting:'keep',done:['L-D1-02'],saved:false});
+  const wait=reopened.waitForEvent('download');await reopened.getByRole('button',{name:'현재 기록 백업',exact:true}).click();const dl=await wait;expect(JSON.parse(await readFile(await dl.path(),'utf8')).state.libraryDone).toEqual(['L-D1-02']);
+  reopened.on('dialog',d=>d.accept('초기화'));const reload=reopened.waitForEvent('framenavigated',{predicate:f=>f===reopened.mainFrame()});await reopened.getByRole('button',{name:'백업 후 초기화 다시 확인'}).click();await reload;await expect(reopened.locator('.focus-home')).toBeVisible();
+  expect(await reopened.evaluate(()=>({journal:localStorage.getItem(RESET_JOURNAL_KEY),legacy:localStorage.getItem('sss-academy-v1'),setting:localStorage.getItem('sss-academy-test-setting'),done:state.libraryDone}))).toEqual({journal:null,legacy:null,setting:null,done:[]});
+ }finally{await isolated.close()}
 });
