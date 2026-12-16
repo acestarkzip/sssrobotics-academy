@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
 
 function trackErrors(page) {
   const errors = [];
@@ -1635,4 +1636,27 @@ test('v8.5 incomplete backup rejected, legacy empty backup preview and cancel pr
  await page.evaluate(()=>importProgress({size:16000001,text:()=>{throw Error('must not read')}}));
  await expect(page.locator('#backupMsg')).toContainText('16MB');
  expect(await page.evaluate(()=>localStorage.getItem('sss-academy-v1'))).toBe(before);
+});
+
+test('v8.7 exclusive guest writer protects a timed draft, simultaneous writes and downloaded recovery',async({page,context,browser})=>{
+ await page.goto('/');await expect(page.locator('.focus-home')).toBeVisible();
+ expect(await page.evaluate(()=>guestWriterHeld)).toBe(true);
+ const initial=await page.evaluate(async()=>{const qs=await loadDedicatedRound('M1'),now=Date.now();state.onboarded=true;state.bankWrong=['Q-D1-001'];state.bankDraft=serializeBank({id:'v87-timed-draft',qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:qs[0].answer},flags:[4],pos:4,timed:true,started:now,end:now+3600000,source:'bank',form:'M1'});if(!save())throw Error('initial save failed');return state.bankDraft});
+ const other=await context.newPage();await other.goto('/');await expect(other.locator('.focus-home')).toBeVisible();
+ expect(await other.evaluate(()=>guestWriterHeld)).toBe(false);
+ await expect(other.locator('#guestStorageConflict')).toBeVisible();
+ const fire=async(p,owner,n)=>p.evaluate(({owner,n})=>{if(owner){state.libraryDone=['L-D1-01'];state.bankWrong=[];state.bankDraft.answers[1]=state.bankDraft.orders[1][0];state.bankDraft.pos=5}else{state.bankDraft.answers[2]=state.bankDraft.orders[2][0];state.bankDraft.pos=n;state.notes={'L-D1-01':'unsaved '+n}}return save()},{owner,n});
+ for(let i=0;i<8;i++){expect(await Promise.all([fire(page,true,i),fire(other,false,i)])).toEqual([true,false])}
+ const final=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')));
+ expect(final.libraryDone).toEqual(['L-D1-01']);expect(final.bankWrong).toEqual([]);expect(final.bankDraft.ids).toEqual(initial.ids);expect(final.bankDraft.orders).toEqual(initial.orders);expect(final.bankDraft.revisions).toEqual(initial.revisions);expect(final.bankDraft.end).toBe(initial.end);expect(final.bankDraft.flags).toEqual([4]);expect(final.bankDraft.answers[1]).toBeDefined();expect(final.bankDraft.answers[2]).toBeUndefined();
+ const latest=await other.evaluate(()=>JSON.parse(guestLatestRejectedSnapshot));expect(latest.notes['L-D1-01']).toBe('unsaved 7');expect(latest.bankDraft.answers[2]).toBeDefined();
+ const promise=other.waitForEvent('download');await other.getByRole('button',{name:'이 창의 최신 미저장 기록 백업'}).click();const download=await promise;const bytes=await readFile(await download.path());expect(JSON.parse(bytes.toString('utf8')).state).toEqual(latest);
+ const isolated=await browser.newContext();try{const restore=await isolated.newPage();await restore.goto(page.url());await expect(restore.locator('.focus-home')).toBeVisible();restore.on('dialog',d=>d.accept());await restore.evaluate(()=>backupPage());await restore.locator('#backupFile').setInputFiles({name:'v87-recovery.json',mimeType:'application/json',buffer:bytes});await expect.poll(()=>restore.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')).bankDraft?.id)).toBe('v87-timed-draft');const restored=await restore.evaluate(()=>JSON.parse(localStorage.getItem('sss-academy-v1')));expect(restored.bankDraft).toEqual(latest.bankDraft);expect(restored.notes).toEqual(latest.notes);expect(restored.bankWrong).toEqual(latest.bankWrong)}finally{await isolated.close()}
+ await page.close();other.on('dialog',d=>d.accept());await other.reload();await expect(other.locator('.focus-home')).toBeVisible();expect(await other.evaluate(()=>guestWriterHeld)).toBe(true);expect(await other.evaluate(()=>state.bankDraft)).toEqual(final.bankDraft);
+});
+test('v8.7 unavailable Web Locks fails closed without changing stored data',async({page,context})=>{
+ await context.addInitScript(()=>Object.defineProperty(navigator,'locks',{configurable:true,value:undefined}));
+ await page.goto('/');await expect(page.locator('.focus-home')).toBeVisible();await expect(page.locator('#guestStorageConflict')).toBeVisible();
+ const result=await page.evaluate(()=>{const before=localStorage.getItem('sss-academy-v1');state.libraryDone=['L-D1-01'];return {held:guestWriterHeld,saved:save(),same:before===localStorage.getItem('sss-academy-v1'),snapshot:JSON.parse(guestRejectedSnapshot)}});
+ expect(result.held).toBe(false);expect(result.saved).toBe(false);expect(result.same).toBe(true);expect(result.snapshot.libraryDone).toEqual(['L-D1-01']);
 });
