@@ -1364,3 +1364,42 @@ for (const form of ['M9','M10']) test('Stage27 archived '+form+' timed draft res
      expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
    }
  });
+
+test('Stage30 current dense passage previews and related lesson bridge preserve lesson source',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('.focus-hero')).toBeVisible();
+  await page.locator('nav button[data-tab="road"]').click();
+  await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
+  await page.locator('#lessonList .lesson-action').first().click();
+  const audit=await page.evaluate(()=>{
+    let count=0,covered=0;const d=document.createElement('div');
+    for(const l of library){
+      const dense=l.explanationKo.split(/\n\s*\n/).filter(p=>p.length>300),items=beginnerLongBlockCues[l.id]||[];
+      if(JSON.stringify(items.map(x=>x.source))!==JSON.stringify(dense))return {error:l.id};
+      if(items.length)covered++;
+      for(const mode of ['ko','en','both']){
+        d.innerHTML=beginnerLongBlockMarkup(l,mode);
+        if(d.querySelectorAll('.beginner-long-block-item').length!==dense.length)return {error:l.id+'/count'};
+        if(mode==='ko'&&d.querySelector('[lang="en"]')||mode==='en'&&d.querySelector('[lang="ko"]'))return {error:l.id+'/language'};
+        d.innerHTML=beginnerReviewBridge(l,mode);
+        if(!d.querySelector('.beginner-review-bridge'))return {error:l.id+'/bridge'};
+      }
+      if(beginnerLongBlockMarkup({...l,explanationKo:'changed source'},'both')!=='')return {error:l.id+'/stale'};
+      count+=items.length;
+    }
+    return {error:null,count,covered};
+  });
+  expect(audit).toEqual({error:null,count:20,covered:15});
+  await page.locator('#readerJump').selectOption('explanation');
+  const source=await page.locator('#highlightText').textContent();
+  await page.locator('.beginner-long-block-guide > summary').click();
+  await expect(page.locator('.beginner-long-block-item')).toHaveCount(2);
+  expect(await page.locator('#highlightText').textContent()).toBe(source);
+  await page.locator('nav button[data-tab="bankMenu"]').click();
+  await page.locator('#practiceMenu button',{hasText:'OpenUSD 기초'}).click();
+  await page.locator('.answer-pick').first().click();
+  await page.locator('button.related-lesson').first().click();
+  await expect(page.locator('.beginner-review-bridge').first()).toBeVisible();
+  await page.locator('.backline button').first().click();
+  await expect(page.locator('.quiz-position')).toHaveText('문항 1 / 10');
+});
