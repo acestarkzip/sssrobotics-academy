@@ -1766,10 +1766,15 @@ test('v9.4 reset signal failure cannot undo committed reset or let another tab o
  await page.goto('/');await expect(page.locator('.focus-home')).toBeVisible();
  await page.evaluate(()=>{state.libraryDone=['L-D1-01'];if(!save())throw Error('seed failed')});
  const other=await context.newPage();await other.goto('/');await expect(other.locator('.focus-home')).toBeVisible();
+ expect(await other.evaluate(()=>state.libraryDone)).toEqual(['L-D1-01']);
+ const otherReload=other.waitForEvent('framenavigated',{predicate:frame=>frame===other.mainFrame()});
  await page.evaluate(()=>{
   const orig=Storage.prototype.setItem,prompt=window.prompt;window.prompt=()=> '초기화';Storage.prototype.setItem=function(k,v){if(this===localStorage&&k===DEVICE_RESET_SIGNAL)throw new DOMException('forced','QuotaExceededError');return orig.call(this,k,v)};
   try{resetDeviceData()}finally{Storage.prototype.setItem=orig;window.prompt=prompt}
  }).catch(e=>{if(!/Execution context was destroyed/.test(String(e)))throw e});
+ await otherReload;
+ await expect(other.locator('.focus-home')).toBeVisible();
+ await other.waitForFunction(()=>typeof state!=='undefined'&&Array.isArray(state.libraryDone)&&state.libraryDone.length===0);
  await expect.poll(()=>other.evaluate(()=>state.libraryDone)).toEqual([]);
  await expect.poll(()=>other.evaluate(()=>JSON.parse(localStorage.getItem(GUEST_KEY)).libraryDone)).toEqual([]);
  await other.close();
