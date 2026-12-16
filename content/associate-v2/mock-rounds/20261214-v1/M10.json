@@ -303,12 +303,12 @@
           "text": "asset",
           "textKo": "asset",
           "correct": true,
-          "explanationKo": "[정답] asset 타입은 파일 경로를 담는 타입입니다. 텍스처처럼 다른 파일을 가리킬 때 씁니다.",
+          "explanationKo": "[정답] asset은 텍스처 경로 같은 에셋 식별자를 표현하며 리졸버 해소 의미를 갖습니다.",
           "explanationEn": "The asset value type represents an asset identifier such as a texture path and supports asset-resolution semantics."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 파일 경로는 asset 타입 어트리뷰트에 담습니다.\n\n왜 그런가요?\n어트리뷰트는 타입이 정해진 값을 담습니다. double, float3, color3f, token, string, asset(파일 경로) 같은 스칼라 타입과 point3f[] 같은 배열 타입이 있습니다.\n\n기억 팁: 파일 경로 = asset.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 · 복습 키워드: 어트리뷰트: 타입이 정해진 값",
+      "explanationKo": "정답: D. asset 타입은 에셋 식별자를 나타냅니다. 실제 파일시스템 경로만 의미하는 것은 아니며 리졸버가 식별자를 해소할 수 있습니다.\n\n복습: 연결 레슨의 핵심 개념.",
       "sourceIds": [
         "R03",
         "R28"
@@ -360,7 +360,7 @@
           "text": ".usdc, the compact and fast Crate binary",
           "textKo": ".usdc. 작고 빠른 Crate 바이너리",
           "correct": true,
-          "explanationKo": "[정답] .usdc는 용량이 작고 로딩이 빨라 대용량 지오메트리나 캐시에 적합합니다.",
+          "explanationKo": "[정답] .usdc Crate는 일반적으로 대용량 수치 캐시에 효율적입니다. 실제 크기·읽기 성능을 측정합니다.",
           "explanationEn": "USDC crate encoding is usually well suited to compact storage and efficient access to large numeric caches; benchmark actual use."
         },
         {
@@ -373,7 +373,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 대용량 지오메트리나 캐시는 .usdc가 알맞습니다.\n\n왜 그런가요?\n.usdc는 'Crate'라 불리는 바이너리 포맷입니다. 용량이 작고 로딩이 빨라 대용량 지오메트리나 캐시에 적합합니다. 사람이 직접 읽기는 어렵습니다.\n\n기억 팁: 큰 데이터 = .usdc.\n\n다시 볼 곳: 레슨 「USD 파일 포맷: usda, usdc, usd, usdz」 · 복습 키워드: .usdc: 빠르고 작은 바이너리",
+      "explanationKo": "정답: C. 자주 로드하는 대용량 포인트 캐시는 일반적으로 .usdc Crate가 적합합니다. 실제 압축·접근 성능은 데이터와 환경에 따라 달라질 수 있습니다.\n\n복습: 연결 레슨의 핵심 개념.",
       "sourceIds": [
         "R04",
         "R33"

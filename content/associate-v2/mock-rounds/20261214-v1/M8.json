@@ -230,8 +230,8 @@
           "text": "A relationship: rel targets = [</Cell/A>, </Cell/B>]",
           "textKo": "릴레이션십: rel targets = [</Cell/A>, </Cell/B>]",
           "correct": true,
-          "explanationKo": "[정답] 릴레이션십 하나는 여러 타깃을 가질 수 있습니다. 타깃 경로는 컴포지션 과정에서도 의미가 유지됩니다.",
-          "explanationEn": "A relationship can hold a list of multiple prim paths, including both target cameras."
+          "explanationKo": "[정답] 한 릴레이션십에 두 타깃 경로를 담을 수 있습니다. 적격 타깃 경로는 합성 매핑에 참여합니다.",
+          "explanationEn": "A relationship can hold a list of multiple prim paths, including both stated targets."
         },
         {
           "id": "D",
@@ -260,7 +260,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "A relationship can hold a list of multiple prim paths, including both target cameras."
+      "explanationEn": "A relationship can hold multiple prim paths and participates in eligible namespace mapping, unlike a plain string or token."
     },
     {
       "id": "QM-08-005",
@@ -279,7 +279,7 @@
           "text": "Both stay exactly as written, since target paths are plain text",
           "textKo": "타깃 경로는 단순한 글자이므로 둘 다 적힌 그대로 남는다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: rel = 문자열] 문자열과 달리 릴레이션십 타깃은 컴포지션에서 의미가 유지되어 자동 변환(remap)됩니다.",
+          "explanationKo": "[오답] 타깃은 일반 문자열이 아니며 적격 경로는 합성 매핑에 참여합니다.",
           "explanationEn": "Relationship target paths participate in namespace mapping rather than behaving like ordinary text."
         },
         {
@@ -287,7 +287,7 @@
           "text": "The first is remapped under /World/Robot_01; the second may break",
           "textKo": "첫째는 /World/Robot_01 아래로, 둘째는 깨질 수 있다",
           "correct": true,
-          "explanationKo": "[정답] 레퍼런스된 서브트리 안을 가리키던 타깃은 새 위치로 자동 변환됩니다. 서브트리 밖을 가리키던 타깃은 새 위치에서 존재하지 않을 수 있습니다.",
+          "explanationKo": "[정답] 적격 내부 타깃은 새 위치로 매핑됩니다. 외부 타깃은 매핑할 수 없거나 해소되지 않을 수 있습니다.",
           "explanationEn": "The target inside the referenced subtree maps to the new location; the external target may be unmappable or unresolved."
         },
         {
