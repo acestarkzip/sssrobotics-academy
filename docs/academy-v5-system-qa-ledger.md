@@ -140,3 +140,7 @@ Comparison 49720060949 same-run mobile home 1667.51→1480.03, LCP 1544→1376, 
 
 #139 45 additional bilingual comparisons, 36 retain and nine concept reasoning revisions. Cumulative 159/198, 39 pending. Existing 114 dispositions, 850/300/187/95 records, 152 archives retained. Only nine help fingerprints changed, no question stems/options/answers modified. Candidate SW version bumped for revised public shards. Review notes below.
 See docs/academy-v68-pr-reconciliation.md for 45 individual dispositions. No production release.
+
+## v6.9 — #139 final targeted dispositions / HOLD
+
+Previous a0636cb exact-head CI 5/5; E2E 309 pass/6 skip, Stage30 across all three engines. Mobile home/combined/exam/practice improved; isolated first lesson +11.9% in current run. #139 final 39 compared, 28 retain/11 revised, cumulative 198/198 targeted dispositions, 850 rows and 152 archives preserved; 11 help fingerprints updated, no stems/options/answers or hints changed. Two separate precision follow-ups D4-053 and D4-062; not independent full source certification. See docs/academy-v69-pr-reconciliation.md. Fresh exact-head CI, field/device/provider/staging/security and final equivalence gates open. HOLD; no production changes.
