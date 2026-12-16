@@ -18,8 +18,8 @@
           "text": "A value authored in a layer, which other layers may contradict",
           "textKo": "레이어에 적힌 값. 다른 레이어는 다른 값을 적을 수 있다",
           "correct": true,
-          "explanationKo": "[정답] 레이어에 적힌 값 하나하나가 오피니언입니다. 같은 프로퍼티에 여러 레이어가 서로 다른 오피니언을 낼 수 있고, 컴포지션이 그중 하나를 고릅니다.",
-          "explanationEn": "An authored value is an opinion even when another layer supplies a conflicting value."
+          "explanationKo": "[정답] 오피니언은 레이어에 작성된 장면 정보입니다. 프로퍼티 값이 대표적이며 메타데이터와 아크 등도 작성 정보가 될 수 있습니다.",
+          "explanationEn": "An opinion is authored scene-description information, such as a property value, metadata or composition field."
         },
         {
           "id": "B",
@@ -34,20 +34,20 @@
           "text": "The final value that the composed stage reports for a property",
           "textKo": "합성된 스테이지가 프로퍼티에 대해 보고하는 최종 값",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 오피니언 = 최종 결과] 최종 값은 여러 오피니언 중 가장 강한 것이 선택된 결과입니다. 오피니언 자체는 선택 전의 후보 값입니다.",
-          "explanationEn": "The composed value is the result of resolution, not necessarily every authored opinion."
+          "explanationKo": "[오답] 최종 값은 해소 결과이며 작성된 개별 오피니언과 같은 개념이 아닙니다. 단순 스칼라와 리스트·딕셔너리에는 서로 다른 해소 규칙이 있습니다.",
+          "explanationEn": "A resolved result is distinct from an authored opinion; scalar values and list/dictionary fields resolve differently."
         },
         {
           "id": "D",
           "text": "A prim that exists only in memory and is never saved",
           "textKo": "메모리에만 있고 파일로는 저장되지 않는 임시 프림",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 오피니언 = 임시 데이터] 저장되지 않는 임시 변경은 세션 레이어의 특징입니다. 오피니언은 저장 여부와 관계없는 값의 단위입니다.",
-          "explanationEn": "Opinions can be persistent or temporary; they are not defined by whether a prim is saved."
+          "explanationKo": "[오답] 오피니언은 저장 여부와 관계없는 작성 정보이며 세션 레이어는 선택적이고 별도 저장할 수도 있습니다.",
+          "explanationEn": "An opinion is authored information regardless of persistence; a session layer is optional and may be preserved separately."
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 오피니언은 레이어에 적힌 값 하나이며, 같은 값에 대해 여러 개가 있을 수 있습니다.\n\n왜 그런가요?\n레이어는 장면을 만드는 재료이고, 그 안의 값 하나하나가 오피니언입니다. 컴포지션은 여러 오피니언 중 가장 강한 것을 골라 스테이지의 최종 값으로 만듭니다. 그래서 '오피니언'과 '최종 값'은 같은 말이 아닙니다.\n\n기억 팁: 오피니언 = 후보 값, 스테이지 값 = 이긴 오피니언.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 1단계 '레이어: 내용을 적어 두는 문서'",
+      "explanationKo": "정답: A. 오피니언은 레이어에 작성된 장면 정보입니다. 프로퍼티 값은 대표적인 예이며 메타데이터와 컴포지션 필드도 포함됩니다. 단순 스칼라 충돌은 강도에 따라 유효한 값을 해소하지만 리스트 편집이나 딕셔너리에는 별도 합성 규칙이 있습니다. 작성 정보와 해소 결과를 구분하세요.\n\n복습: 스테이지·레이어·프림·프로퍼티.",
       "sourceIds": [
         "R01",
         "R21"
@@ -83,8 +83,8 @@
           "text": "Yes, because the session layer is the strongest layer and always wins",
           "textKo": "예. 세션 레이어가 가장 강하므로 항상 이긴다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 가장 강함 = 영구 저장] 세션 레이어는 열려 있는 동안 가장 강할 뿐입니다. 파일로 남지 않으면 다시 열었을 때 그 값도 없습니다.",
-          "explanationEn": "A strong session opinion cannot affect the reopened stage if it was not retained."
+          "explanationKo": "[오답] 세션 레이어가 강하더라도 다시 연 스테이지에서 그 의견을 유지하지 않았다면 적용되지 않습니다.",
+          "explanationEn": "A stronger session opinion cannot affect a reopened stage unless retained."
         },
         {
           "id": "B",
@@ -99,8 +99,8 @@
           "text": "No, because the session layer is not saved with the root layer by default",
           "textKo": "아니요. 세션 레이어는 기본적으로 루트 레이어와 함께 저장되지 않는다",
           "correct": true,
-          "explanationKo": "[정답] 세션 레이어는 '이번에만 적용할 변경'을 담는 임시 레이어입니다. 루트 레이어를 저장해도 기록되지 않아 다시 열면 로봇이 보입니다.",
-          "explanationEn": "The temporary session visibility opinion is absent on reopening the root layer alone."
+          "explanationKo": "[정답] 루트 레이어만 다시 열고 다른 숨김 의견이 없다는 조건에서 임시 숨김 값은 사라집니다.",
+          "explanationEn": "Reopening the root alone without a retained session or other hiding opinion removes the temporary visibility override."
         },
         {
           "id": "D",
@@ -112,7 +112,7 @@
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 세션 레이어의 변경은 기본적으로 저장되지 않으므로 다시 열면 로봇이 보입니다.\n\n왜 그런가요?\n세션 레이어는 스테이지를 열 때 함께 생기는 임시 레이어로, 루트 레이어보다 강하지만 파일과 함께 저장되지 않습니다. 그래서 뷰어에서 잠깐 숨겨 보는 것 같은 변경에 쓰고, 영구 변경은 담당 레이어에 써야 합니다.\n\n기억 팁: 세션 레이어 = 강하지만 임시.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 5단계 '알아 둘 레이어 두 가지: 루트 레이어와 세션 레이어'",
+      "explanationKo": "정답: C. 루트 레이어만 저장하고 다시 열면 세션 레이어의 임시 숨김 의견은 자동으로 포함되지 않습니다. 별도 세션을 복원하지 않고 다른 숨김 의견도 없다면 로봇이 다시 보입니다. 세션 레이어는 선택 사항이며 별도로 저장·재사용할 수도 있습니다. 강도와 저장 여부는 별개의 개념입니다.\n\n복습: 루트 레이어와 세션 레이어.",
       "sourceIds": [
         "R01",
         "R21"
@@ -148,8 +148,8 @@
           "text": "A relationship, so that it can point at different prims over time",
           "textKo": "릴레이션십. 시간에 따라 다른 프림을 가리킬 수 있다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 릴레이션십도 애니메이션된다] 릴레이션십은 타임 샘플을 가질 수 없습니다. 시간에 따라 다른 대상을 가리키게 만들 수 없습니다.",
-          "explanationEn": "Relationships store target paths without time samples; changing numeric values belong in suitable attributes."
+          "explanationKo": "[오답] 릴레이션십의 타깃 목록에는 숫자 시간 샘플을 작성할 수 없습니다. 편집 또는 재합성으로 타깃을 바꾸는 것은 가능합니다.",
+          "explanationEn": "Relationship targets cannot be time-sampled; editing or recomposition can change the target list."
         },
         {
           "id": "B",
@@ -177,7 +177,7 @@
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 타임 샘플을 가질 수 있는 프로퍼티는 어트리뷰트입니다.\n\n왜 그런가요?\n어트리뷰트는 타입이 있는 값을 담고, 기본값과 타임 샘플을 둘 다 가질 수 있습니다. 릴레이션십은 대상 경로를 담으며 시간에 따라 바꿀 수 없고, 메타데이터도 타임 샘플을 갖지 못합니다.\n\n기억 팁: 시간에 따라 변하면 어트리뷰트.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 · 복습 키워드: 어트리뷰트는 시간에 따라 변할 수 있다",
+      "explanationKo": "정답: B. 어트리뷰트는 타입 있는 기본값과 숫자 시간 샘플을 담을 수 있습니다. 릴레이션십 타깃과 메타데이터에는 숫자 시간 샘플을 작성하지 않습니다. 다만 편집이나 재합성으로 릴레이션십의 타깃을 변경할 수 있으며 시간에 따른 대상 선택은 소비 앱에서 샘플링된 선택자 속성 등을 해석할 수 있습니다.\n\n복습: 어트리뷰트와 릴레이션십.",
       "sourceIds": [
         "R03",
         "R28"
@@ -295,20 +295,20 @@
           "text": "tool still targets /Tools/Gripper; inner is remapped to /Cell/R1/Hand",
           "textKo": "tool은 여전히 /Tools/Gripper, inner는 /Cell/R1/Hand로 다시 매핑",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 범위 밖 타깃 유지] 범위 밖 타깃은 그대로 남지 않고 끊어집니다. 셀 스테이지에는 /Tools/Gripper가 없을 수도 있기 때문입니다.",
-          "explanationEn": "The external target is not preserved by this reference mapping, although the internal target maps correctly."
+          "explanationKo": "[오답] 이 레퍼런스의 매핑으로는 범위 밖의 /Tools/Gripper 타깃을 보존하지 못합니다. 다른 유효한 타깃 의견이 없는 사례를 전제로 합니다.",
+          "explanationEn": "The out-of-scope path is not preserved through this reference mapping; assume no other applicable target opinion."
         },
         {
           "id": "D",
           "text": "tool has no target; inner is remapped to /Cell/R1/Hand",
           "textKo": "tool은 타깃 없음, inner는 /Cell/R1/Hand로 다시 매핑",
           "correct": true,
-          "explanationKo": "[정답] 레퍼런스 범위 안의 타깃(/Robot/Hand)만 /Cell/R1/Hand로 다시 매핑되고, 범위 밖 타깃(/Tools/Gripper)은 끊어져 빈 목록이 됩니다.",
-          "explanationEn": "The out-of-scope tool target is omitted, and the internal Hand target maps beneath /Cell/R1."
+          "explanationKo": "[정답] 주어진 레퍼런스에서는 내부 /Robot/Hand가 /Cell/R1/Hand로 매핑됩니다. 범위 밖 타깃은 매핑할 수 없어 해당 기여가 빠지며 다른 타깃 의견이 없다면 빈 목록입니다.",
+          "explanationEn": "The internal target maps to /Cell/R1/Hand; the out-of-scope contribution is omitted, leaving no target absent other applicable opinions."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 레퍼런스로 가져온 프림 범위 안의 타깃만 새 위치로 다시 매핑되고, 범위 밖 타깃은 끊어집니다.\n\n왜 그런가요?\n레퍼런스는 지정한 프림(/Robot)과 그 아래만 가져옵니다. 그래서 /Robot/Hand 같은 내부 타깃은 /Cell/R1/Hand로 따라오지만, /Tools/Gripper처럼 바깥을 가리키던 타깃은 가져올 대상이 없어 끊어집니다. 에셋의 릴레이션십은 에셋 안쪽만 가리키게 설계해야 하는 이유입니다.\n\n기억 팁: 레퍼런스 = 안쪽만 따라온다, 바깥은 끊긴다.\n\n다시 볼 곳: 레슨 「어트리뷰트와 릴레이션십」 · 복습 키워드: 왜 문자열 대신 릴레이션십을 쓸까",
+      "explanationKo": "정답: D. 이 사례의 레퍼런스 매핑에서는 /Robot/Hand가 /Cell/R1/Hand로 옮겨집니다. /Tools/Gripper는 범위 밖이라 해당 레퍼런스에서 타깃 기여가 빠집니다. 다른 유효한 타깃 의견이나 매핑이 있는 경우는 별도로 확인해야 합니다.\n\n복습: 릴레이션십 타깃의 네임스페이스 매핑.",
       "sourceIds": [
         "R03",
         "R28"
@@ -345,8 +345,8 @@
           "text": ".usdc",
           "textKo": ".usdc",
           "correct": true,
-          "explanationKo": "[정답] .usdc는 Crate라 불리는 바이너리 포맷입니다. 용량이 작고 로딩이 빨라 대용량 지오메트리나 캐시에 알맞습니다.",
-          "explanationEn": "USDC is binary crate encoding, commonly useful for large data; measure actual size and load performance."
+          "explanationKo": "[정답] USDC는 Crate 바이너리 인코딩입니다. 큰 데이터에 유용할 수 있으며 실제 용량과 로딩 성능은 측정해야 합니다.",
+          "explanationEn": "USDC is Crate binary encoding; it can benefit large data, but benchmark actual size and loading."
         },
         {
           "id": "B",
@@ -426,8 +426,8 @@
           "text": "Both compose normally; their order in the list decides strength",
           "textKo": "둘 다 정상적으로 합성되며, 강도는 목록 순서로 정해진다",
           "correct": true,
-          "explanationKo": "[정답] 레이어의 인코딩은 컴포지션에 영향을 주지 않습니다. 두 레이어는 평소처럼 합성되고, 목록에서 앞에 있는 쪽이 강합니다.",
-          "explanationEn": "Both layers participate normally, with strength determined by their authored stack positions."
+          "explanationKo": "[정답] 두 레이어가 유효하고 경로가 해석된다면 인코딩이 달라도 합성됩니다. 해당 형제 서브레이어의 강도는 목록 순서에 따릅니다.",
+          "explanationEn": "Valid resolved layers of mixed encodings can compose; sibling sublayer order determines relative strength."
         },
         {
           "id": "D",
@@ -499,8 +499,8 @@
           "text": "UsdSkel",
           "textKo": "UsdSkel",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 계층 = 스켈레톤] UsdSkel은 스켈레톤과 스키닝을 다룹니다. 일반 메시와 Xform은 포함하지 않습니다.",
-          "explanationEn": "UsdSkel provides skeletal and skinning data rather than defining general Xform and Mesh types."
+          "explanationKo": "[오답] UsdSkel은 스켈레톤과 스키닝을 기술합니다. Mesh와 Xform의 타입 스키마 자체는 UsdGeom에서 정의합니다.",
+          "explanationEn": "UsdSkel describes skeletal/skinning data; the Mesh and Xform typed schemas are defined in UsdGeom."
         }
       ],
       "answer": "B",
@@ -613,16 +613,16 @@
           "text": "The tool understands the gripper data, because the schema is in the file",
           "textKo": "스키마가 파일에 들어 있으므로 도구가 그리퍼 데이터를 이해한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 파일에 적으면 의미가 전달된다] 파일에는 적용 기록만 있습니다. 의미와 폴백 값은 스키마 정의(플러그인)를 가진 도구만 압니다.",
-          "explanationEn": "The applied-schema identifier alone does not supply its definition or behavior to an unsupported tool."
+          "explanationKo": "[오답] 적용 식별자만으로 스키마 정의나 동작이 전달되지는 않습니다. 명시적으로 작성된 값은 일반 API로 읽을 수 있지만 등록된 정의와 폴백은 별도이며 의미를 아는 앱의 구현도 필요합니다.",
+          "explanationEn": "An applied identifier alone does not supply registered definitions or runtime behavior; authored values may still be read generically."
         },
         {
           "id": "C",
           "text": "The data can still be read, but the tool does not know what it means",
           "textKo": "데이터는 읽을 수 있지만 도구는 그 의미를 모른다",
           "correct": true,
-          "explanationKo": "[정답] 스키마의 가치는 합의된 의미입니다. 정의를 모르는 도구는 값을 일반 데이터로 볼 뿐, 그리퍼에 관한 뜻이나 폴백 값을 알지 못합니다.",
-          "explanationEn": "Explicitly authored data may be accessible without the plugin, but the schema's intended meaning and fallbacks may be unavailable."
+          "explanationKo": "[정답] 명시적으로 작성된 데이터는 일반 API로 읽을 수 있습니다. 스키마 정의가 등록되지 않으면 그 정의와 폴백을 사용할 수 없을 수 있으며 앱의 해석 로직은 별도입니다.",
+          "explanationEn": "Explicitly authored data may remain accessible; unregistered schema definitions/fallbacks and application semantics are distinct."
         },
         {
           "id": "D",
@@ -760,8 +760,8 @@
           "text": "No value, because 5 has no sample",
           "textKo": "값 없음, 시간 5에는 샘플이 없으므로",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 샘플 시간에만 값이 있음] 샘플 사이 시간에도 항상 값이 나옵니다. 방식(held/linear)에 따라 계산법만 다릅니다.",
-          "explanationEn": "A value can resolve at a time without an exact authored sample."
+          "explanationKo": "[오답] 이 사례에서는 유효한 샘플이 있으므로 정확한 시간 5의 샘플 없이도 앞 값이 해소됩니다.",
+          "explanationEn": "Given the stated valid samples, a value resolves at time 5 without an exact sample."
         }
       ],
       "answer": "B",
@@ -831,7 +831,7 @@
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. Default 시간은 기본값(7.0), 숫자 시간은 타임 샘플(마지막 샘플 뒤라 3.0)을 읽습니다.\n\n왜 그런가요?\n같은 레이어에 기본값과 타임 샘플이 함께 있으면, 숫자 시간 조회에서는 타임 샘플이 이깁니다. 샘플 범위 밖에서는 가장 가까운 끝 샘플 값을 유지합니다. 기본값은 시간 없이(Default) 물을 때만 나옵니다.\n\n기억 팁: Default = 기본값, 숫자 시간 = 샘플.\n\n다시 볼 곳: 레슨 「기본값, 타임코드, 타임 샘플」 · 복습 키워드: 기본값 ≠ 0프레임 값",
+      "explanationKo": "정답: D. 같은 유효한 값 소스에 기본값 7.0과 타임 샘플이 함께 있으면 Default 질의는 7.0, 숫자 시간 20은 마지막 샘플 3.0을 반환합니다. 다른 레이어에 더 강한 기본값이 있으면 약한 샘플을 가릴 수 있고, 샘플이 없는 경우 숫자 시간 질의도 기본값을 사용할 수 있습니다.\n\n복습: 기본값과 타임 샘플.",
       "sourceIds": [
         "R06",
         "R13"
@@ -957,8 +957,8 @@
           "text": "It cannot be known, because upAxis = Z changes the scale",
           "textKo": "upAxis = Z가 크기를 바꾸므로 알 수 없다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 축이 크기를 바꾼다] upAxis는 위쪽 방향만 정합니다. 크기 해석은 metersPerUnit만으로 계산합니다.",
-          "explanationEn": "The up-axis declaration does not change the calculation of linear size."
+          "explanationKo": "[오답] upAxis는 위쪽 축의 선언이며 크기를 바꾸지 않습니다. 이 문제처럼 스케일 변환이 없을 때 100×0.001 m로 계산합니다.",
+          "explanationEn": "upAxis declares orientation, not scale; given no scale transform, compute 100×0.001 m."
         }
       ],
       "answer": "A",
@@ -1006,8 +1006,8 @@
           "text": "The variant set and payload too, so the shot can switch and load them",
           "textKo": "배리언트 세트와 페이로드도 함께 와서 샷에서 선택과 로드를 할 수 있다",
           "correct": true,
-          "explanationKo": "[정답] 컴포지션 아크는 함께 쓸 수 있고 안쪽 아크도 그대로 합성됩니다. 샷에서 배리언트 선택을 바꾸고 페이로드를 로드·언로드할 수 있습니다.",
-          "explanationEn": "The composed asset retains its configuration and selective-loading mechanisms."
+          "explanationKo": "[정답] 유효한 레퍼런스는 관련 배리언트와 페이로드 아크를 합성할 수 있습니다. 샷은 편집 가능한 위치에서 강한 선택을 작성하고 적용 가능한 로드 규칙을 사용할 수 있습니다.",
+          "explanationEn": "A valid reference composes relevant nested variants and payloads; the shot can author applicable selections and load rules."
         },
         {
           "id": "C",
@@ -1087,12 +1087,12 @@
           "text": "Specializes (S)",
           "textKo": "스페셜라이즈(S)",
           "correct": true,
-          "explanationKo": "[정답] LIVRPS의 마지막 S, 스페셜라이즈가 가장 약합니다. 어디서든 덮어쓸 수 있는 기본값을 주는 아크입니다.",
-          "explanationEn": "Specializes is the weakest category and can provide overridable baseline opinions."
+          "explanationKo": "[정답] 직접적인 아크 비교에서 S는 LIVRPS의 마지막에 위치합니다. 적용 가능한 강한 의견이 기본값을 덮어쓸 수 있으며 중첩 합성은 별도 판단합니다.",
+          "explanationEn": "S is last in direct LIVRPS ordering; stronger applicable opinions may override baselines, subject to nested context."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 가장 약한 아크는 스페셜라이즈(S)입니다.\n\n왜 그런가요?\nLIVRPS는 강한 순서로 Local, Inherits, VariantSets, References, Payloads, Specializes입니다. 스페셜라이즈는 다른 어떤 아크나 로컬 값도 덮어쓸 수 있도록 가장 약하게 설계되었습니다.\n\n기억 팁: L이 가장 강하고 S가 가장 약하다.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS'",
+      "explanationKo": "정답: D. LIVRPS 직접 아크 비교에서 스페셜라이즈는 가장 약한 범주입니다. 약한 기본 오피니언을 제공하는 데 적합하나 모든 중첩 합성에서 무조건 덮어써진다고 일반화하지 않습니다.\n\n복습: 강도 순서.",
       "sourceIds": [
         "R12",
         "R08"
@@ -1136,8 +1136,8 @@
           "text": "7.0, the two values summed",
           "textKo": "7.0, 두 값을 더한 값",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 값을 합친다] 오피니언은 더하지 않습니다. 가장 강한 오피니언 하나가 이깁니다.",
-          "explanationEn": "Adding competing scalar values misapplies composition; the stronger applicable value source determines the result."
+          "explanationKo": "[오답] 이 사례의 두 스칼라 값은 합산하지 않고 유효한 소스를 강도에 따라 해소합니다.",
+          "explanationEn": "The stated competing scalar values are resolved by strength, not summed."
         },
         {
           "id": "C",
@@ -1218,12 +1218,12 @@
           "text": "1.0, because the two opinions are averaged inside the asset",
           "textKo": "1.0. 에셋 안에서 두 오피니언의 평균을 낸다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 충돌하면 평균] 컴포지션은 값을 합치거나 평균내지 않습니다. 가장 강한 하나만 선택합니다.",
-          "explanationEn": "Competing scalar values resolve by strength, not averaging."
+          "explanationKo": "[오답] 이 사례의 스칼라 값은 평균내지 않습니다. 리스트 편집과 딕셔너리 등은 별도 규칙을 따릅니다.",
+          "explanationEn": "The stated scalar values are not averaged; lists and dictionaries follow distinct composition rules."
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 에셋 안에서 로컬(1.5)이 배리언트(0.5)를 이기고, 그 결과가 샷까지 전달됩니다.\n\n왜 그런가요?\n아크 안에 또 아크가 있으면 안쪽부터 판단합니다. 에셋 안에서는 직접 적은 값(L)이 배리언트(V)보다 강하므로 1.5가 이기고, 바깥 샷에서는 그 에셋 전체가 R 한 칸으로 보입니다. 샷에 로컬 값이 없으므로 최종 값은 1.5입니다.\n\n기억 팁: 중첩되면 안쪽 승자부터.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 3단계 '두 번째 순서: 아크끼리 비교하는 LIVRPS', 5단계 '고급: 아크 안에 또 아크가 있을 때'",
+      "explanationKo": "정답: A. 주어진 에셋의 직접 로컬 값 1.5는 그 에셋의 선택된 배리언트 안 값 0.5보다 강하며, 샷에서 다른 강한 값이 없으므로 1.5가 해소됩니다. 이 사례에서는 에셋 내부의 직접 충돌을 비교할 수 있지만 복잡한 중첩 합성을 항상 안쪽 승자 하나로 축약할 수는 없습니다. 실제 합성 구조와 값의 소스를 추적하세요.\n\n복습: 강도 순서와 중첩 합성.",
       "sourceIds": [
         "R12",
         "R08"
