@@ -1461,11 +1461,11 @@ for (const [form, expectedCount] of Object.entries({practice:49,M1:8,M2:10,M3:2,
 }
 
 
-test('v5.5 cold reader loads one split and defers full pack until search',async({page})=>{
+test('v6.6 cold library warms one split and defers full pack until search',async({page})=>{
  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
  await page.evaluate(()=>{const original=window.fetch.bind(window);let full=0,split=0;window.__v55Counts=()=>({full,split});window.fetch=async(input,init)=>{if(typeof input==='string'&&input.endsWith('/lessons.json'))full++;if(typeof input==='string'&&input.includes('/lesson-splits/v1/'))split++;return original(input,init)}});
  await page.locator('nav button[data-tab="road"]').click();await expect(page.locator('#lessonList .lesson-action')).toHaveCount(30);
- expect(await page.evaluate(()=>window.__v55Counts())).toEqual({full:0,split:0});
+ expect(await page.evaluate(()=>window.__v55Counts())).toEqual({full:0,split:1});
  await page.locator('#lessonList .lesson-action').first().click();await expect(page.locator('#app h1')).toContainText('Stages, Layers, Prims and Properties');
  expect(await page.evaluate(()=>({counts:window.__v55Counts(),fullLoaded:!!library}))).toEqual({counts:{full:0,split:1},fullLoaded:false});
  await page.locator('#lessonNote').fill('split reader note');expect(await page.evaluate(()=>state.notes['L-D1-01'])).toBe('split reader note');
@@ -1499,4 +1499,26 @@ test('v6.5 practice help is lazy, domain-specific and restores archived stem',as
  await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
  const result=await page.evaluate(async()=>{const original=window.fetch.bind(window),calls=[];window.fetch=(input,init)=>{if(typeof input==='string'&&input.includes('/study-help/v1/'))calls.push(input);return original(input,init)};const before=questionHelpCache.size;const [a,b]=await Promise.all([loadQuestionHelp('D2'),loadQuestionHelp('D2')]);const old=(await readQuestionPack('content/associate-v2/questions.previous-v65-20261216.json',1))[0];const q=(await loadPracticePacks()).pool.find(x=>x.id===old.id);const saved=serializeBank({id:'v65-archived-e2e',qs:[old],orders:[[...old.options].reverse()],answers:{0:old.answer},flags:[0],pos:0,timed:false,started:Date.now(),end:0,source:'bank'});state.bankDraft=saved;if(!save())throw Error('save failed');return {before,count:calls.length,same:a===b,rows:Object.keys(a.focusedHintsByQuestion).length,old:old.stem,current:q.stem}});
  expect(result.before).toBe(0);expect(result.count).toBe(1);expect(result.same).toBe(true);expect(result.rows).toBe(78);expect(result.old).not.toBe(result.current);await page.evaluate(()=>resumeBank());await expect(page.locator('.quiz-stem')).toContainText(result.old);
+});
+
+
+test('v6.6 help failure retry, active selection protection and language/draft parity',async({page})=>{
+ await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+ const fixture=await page.evaluate(async()=>{const q=(await loadPracticePacks()).pool.find(x=>x.id==='Q-D2-049');state.questionLanguage='both';const original=window.fetch.bind(window);let calls=0;window.__helpCalls=()=>calls;window.fetch=(input,init)=>{if(typeof input==='string'&&input.includes('/study-help/v1/D2.json')){calls++;if(calls===1)return Promise.resolve(new Response('unavailable',{status:503}));return new Promise(resolve=>window.__releaseHelp=()=>resolve(original(input,init)))}return original(input,init)};if(!newBankSession({qs:[q],orders:[q.options],answers:{},pos:0,timed:false,source:'bank'}))throw Error('start failed');bankScreen();return serializeBank(bankRun)});
+ await expect(page.locator('.help-retry')).toBeVisible();await page.locator('.focused-hint > summary').click();await page.locator('.help-retry').click();
+ const hint=page.locator('.focused-hint .hint-stage p .selectable-english').first();await expect(hint).toBeVisible();const text=await hint.evaluate(el=>{const r=document.createRange();r.selectNodeContents(el);const s=window.getSelection();s.removeAllRanges();s.addRange(r);document.dispatchEvent(new Event('selectionchange'));return s.toString()});
+ await page.evaluate(()=>window.__releaseHelp());await expect(page.locator('.help-apply')).toBeVisible();expect(await page.evaluate(()=>window.getSelection().toString())).toBe(text);
+ await page.locator('.help-apply').click();await expect(page.locator('.focused-hint')).toHaveAttribute('open','');await expect(page.locator('.focused-hint .hint-stage p').first()).toContainText('Separate authoring destination');
+ expect(await page.evaluate(()=>window.__helpCalls())).toBe(2);expect(await page.evaluate(()=>serializeBank(bankRun))).toEqual(fixture);
+ for(const mode of ['ko','en','both']){await page.evaluate(mode=>setQuestionLanguage(mode,'quiz'),mode);expect(await page.evaluate(()=>serializeBank(bankRun))).toEqual(fixture);expect(await page.evaluate(()=>languageMode())).toBe(mode)}
+ await page.reload();await expect(page.locator('.quiz-position')).toBeVisible();expect(await page.evaluate(()=>serializeBank(bankRun))).toEqual(fixture);
+});
+
+test('v6.6 offline cached domain help restores current practice draft',async({page,context,browserName})=>{
+ test.skip(browserName!=='chromium','service worker offline context is covered in Chromium');
+ await page.goto('/');await expect(page.locator('.focus-hero')).toBeVisible();
+ await expect.poll(()=>page.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;return !!(reg.active&&navigator.serviceWorker.controller&&await caches.match('content/associate-v2/study-help/v1/D2.json'))})).toBe(true);
+ const fixture=await page.evaluate(async()=>{const q=(await loadPracticePacks()).pool.find(x=>x.id==='Q-D2-049');state.questionLanguage='en';if(!newBankSession({qs:[q],orders:[q.options],answers:{},pos:0,timed:false,source:'bank'}))throw Error('start failed');bankScreen();return serializeBank(bankRun)});
+ await expect.poll(()=>page.evaluate(()=>questionHelpCache.has('D2'))).toBe(true);await context.setOffline(true);
+ try{await page.reload({waitUntil:'domcontentloaded'});await expect(page.locator('.quiz-position')).toBeVisible();await expect.poll(()=>page.evaluate(()=>questionHelpCache.has('D2'))).toBe(true);await page.locator('.focused-hint > summary').click();await expect(page.locator('.focused-hint .hint-stage p').first()).toContainText('Separate authoring destination');expect(await page.evaluate(()=>serializeBank(bankRun))).toEqual(fixture)}finally{await context.setOffline(false)}
 });

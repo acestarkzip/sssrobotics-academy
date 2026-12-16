@@ -338,3 +338,14 @@ const helpRequests=[];const helpLoad=new Function('fetch',helpLoader+';return {l
 assert.equal(helpLoad.questionHelpCache.size,0);const [a65,b65]=await Promise.all([helpLoad.loadQuestionHelp('D2'),helpLoad.loadQuestionHelp('D2')]);assert.equal(a65,b65);assert.equal(helpRequests.length,1);assert.equal(helpLoad.questionHelpCache.size,1);assert.deepEqual(a65,helpShards[1]);await assert.rejects(()=>helpLoad.loadQuestionHelp('D5'));
 assert(!helpMap('focusedHintsByQuestion')['Q-D2-052'].slice(1).some(v=>/inactive|unloaded|비활성|언로드/i.test(v)));assert(!helpMap('questionConceptByItem')['Q-D2-049'].slice(3).some(v=>/GetEditTarget/.test(v)));
 console.log('PASS: domain shard counts, lazy deduplicated help fetch, timed help hidden and all existing help rendering checks');
+
+// v6.6: transient errors and malformed shards must never poison the cache.
+{
+ const variants=[{ok:false},{ok:true,json:async()=>({...helpShards[1],domain:'D1'})},{ok:true,json:async()=>helpShards[1]}];let calls=0;
+ const api=new Function('fetch',helpLoader+';return {loadQuestionHelp,questionHelpCache,questionHelpPending}')(async()=>variants[calls++]);
+ for(let i=0;i<2;i++){await assert.rejects(()=>api.loadQuestionHelp('D2'));assert.equal(api.questionHelpCache.size,0);assert.equal(api.questionHelpPending.size,0)}
+ assert.deepEqual(await api.loadQuestionHelp('D2'),helpShards[1]);assert.equal(calls,3);
+ const q=live.get('Q-D2-025');const sentinel={...q,options:[],explanationEn:'ENGLISH_SENTINEL',explanationKo:'KOREAN_SENTINEL'};
+ const en=help(sentinel,false,true,'en');assert(en.includes('ENGLISH_SENTINEL'));assert(!en.includes('KOREAN_SENTINEL'));
+ console.log('PASS: failed/malformed domain fetch retry, exact cache recovery and PR140 English-only fallback sentinel');
+}
