@@ -14,7 +14,7 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
-from pxr import Sdf, Usd
+from pxr import Sdf, Usd, UsdGeom, UsdPhysics
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "content" / "associate-v2"
@@ -96,3 +96,40 @@ if failures:
     for identifier, error in failures:
         print(identifier, error, file=sys.stderr)
     sys.exit(1)
+
+# Stage 29: port PR #135's independent API behavior assertions to the existing runtime CI.
+# Keep the candidate's pinned OpenUSD version and existing 53 example checks.
+# Semantic regressions for selected corrected educational concepts.
+stage = Usd.Stage.CreateInMemory()
+parent = stage.DefinePrim("/Robot", "Xform")
+stage.DefinePrim("/Robot/Arm", "Xform")
+parent.SetActive(False)
+assert stage.GetPrimAtPath("/Robot").IsValid()
+assert not stage.GetPrimAtPath("/Robot").IsActive()
+assert not stage.GetPrimAtPath("/Robot/Arm").IsValid()
+assert not list(stage.Traverse())
+parent.SetActive(True)
+assert stage.GetPrimAtPath("/Robot/Arm").IsValid()
+attr = parent.CreateAttribute("sss:width", Sdf.ValueTypeNames.Double, custom=True)
+attr.Set(1., 10); attr.Set(3., 20)
+assert attr.Get() is None and attr.Get(0) == 1. and attr.Get(15) == 2. and attr.Get(30) == 3.
+stage.SetInterpolationType(Usd.InterpolationTypeHeld)
+assert attr.Get(15) == 1.
+v = parent.GetVariantSets().AddVariantSet("qaLoad")
+v.AddVariant("empty"); v.AddVariant("full")
+assert v.GetVariantSelection() == ""
+v.SetVariantSelection("full"); assert v.GetVariantSelection() == "full"
+v.BlockVariantSelection(); assert v.GetVariantSelection() == ""
+cube = UsdGeom.Cube.Define(stage, "/Cube")
+assert cube.GetSizeAttr().Get() == 2.
+assert UsdPhysics.RigidBodyAPI.Apply(cube.GetPrim())
+assert cube.GetPrim().GetTypeName() == "Cube"
+assert not cube.GetPrim().HasAPI(UsdPhysics.CollisionAPI)
+assert UsdGeom.GetStageMetersPerUnit(stage) == 0.01
+# Relationship target encapsulation: internal path maps at new destination.
+asset = Sdf.Layer.CreateAnonymous("qaAsset.usda")
+assert asset.ImportFromString('#usda 1.0\ndef Xform "Asset"\n{\n rel tool = </Asset/Tool>\n def Xform "Tool"\n {\n }\n}\n')
+ref = stage.DefinePrim("/Instance")
+assert ref.GetReferences().AddReference(asset.identifier, "/Asset")
+assert ref.GetRelationship("tool").GetTargets() == [Sdf.Path("/Instance/Tool")]
+print("PASS semantic checks: inactive prim, time samples, empty variant selection, typed/applied schemas, units, relationship mapping.", flush=True)
