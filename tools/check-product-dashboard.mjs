@@ -11,7 +11,7 @@ assert.equal(rows[6].total,40);
 assert.equal(rows[0].pct,null);
 assert.equal(ctx.productDailyAccuracy([],'invalid').length,0);
 assert.ok(html.includes("reportFilteredMarkup()+'</div>'+examFocusReadiness()"));
-assert.ok(html.includes(`'<div class="focus-home">'+homeGuideEntry()+examFocusHome()+homeExamTitle()+homeSavedPractice()+examFocusReadiness(true)`));
+assert.ok(html.includes(`'<div class="focus-home">'+homeGuideEntry()+examFocusHome(model)+homeExamTitle()+homeSavedPractice()+examFocusReadiness(true,model)`));
 assert.ok(html.includes('+productWorkspaceTiles()+'));
 console.log('PASS: actual-record weighted accuracy and product integrations');
 
@@ -31,7 +31,7 @@ assert.equal(readiness.covered,2);
 assert.equal(readiness.weak.d,'a');
 assert.equal(readiness.rows[2].pct,null);
 assert.equal(ctx.productReadiness([],{a:'A'}).weak,null);
-assert.ok(html.includes('+examFocusReadiness(true)+'));
+assert.ok(html.includes('+examFocusReadiness(true,model)+'));
 
 vm.runInContext(html.slice(html.indexOf('function productSearchMatches('),html.indexOf('function productSearchRender(')),ctx);
 assert.equal(ctx.productSearchMatches('stage 레이어',['Stage','레이어 구성']),true);
@@ -98,14 +98,20 @@ const practice=Array.from({length:20},(_,i)=>({id:'Q'+i,domainId:i<10?'D1':'D2'}
 console.log('PASS: readiness evidence thresholds, recent weighted accuracy, unique mixed review');
 
 const homeHtml=html.slice(html.indexOf('async function academyHome()'),html.indexOf('function skipSetup()'));
-assert(homeHtml.includes("'<div class=\"focus-home\">'+homeGuideEntry()+examFocusHome()+homeExamTitle()+homeSavedPractice()+examFocusReadiness(true)"));
-assert(homeHtml.indexOf('examFocusReadiness(true)')<homeHtml.indexOf('학습 도구'));
-assert(homeHtml.indexOf('homeSavedPractice()')<homeHtml.indexOf('examFocusReadiness(true)'));
-assert(homeHtml.indexOf('examFocusReadiness(true)')<homeHtml.indexOf('학습 도구'));
-assert(homeHtml.indexOf('homeGuideEntry()')<homeHtml.indexOf('examFocusHome()'));
-assert(homeHtml.indexOf('examFocusHome()')<homeHtml.indexOf('homeExamTitle()'));
-assert(homeHtml.indexOf('homeExamTitle()')<homeHtml.indexOf('examFocusReadiness(true)'));
+assert(homeHtml.includes("'<div class=\"focus-home\">'+homeGuideEntry()+examFocusHome(model)+homeExamTitle()+homeSavedPractice()+examFocusReadiness(true,model)"));
+assert(homeHtml.indexOf('examFocusReadiness(true,model)')<homeHtml.indexOf('학습 도구'));
+assert(homeHtml.indexOf('homeSavedPractice()')<homeHtml.indexOf('examFocusReadiness(true,model)'));
+assert(homeHtml.indexOf('examFocusReadiness(true,model)')<homeHtml.indexOf('학습 도구'));
+assert(homeHtml.indexOf('homeGuideEntry()')<homeHtml.indexOf('examFocusHome(model)'));
+assert(homeHtml.indexOf('examFocusHome(model)')<homeHtml.indexOf('homeExamTitle()'));
+assert(homeHtml.indexOf('homeExamTitle()')<homeHtml.indexOf('examFocusReadiness(true,model)'));
 assert.equal((homeHtml.match(/homeGuideEntry\(\)/g)||[]).length,1);
+assert.equal((homeHtml.match(/examFocusModel\(\)/g)||[]).length,1);
+const sharedModel={weighted:null,covered:0,latest:null};
+let modelCalls=0;const testApp={innerHTML:''};
+const runHome=new Function('app','examFocusModel','homeGuideEntry','examFocusHome','homeExamTitle','homeSavedPractice','examFocusReadiness','basicHome','let libraryView=0;'+homeHtml+';return academyHome()');
+await runHome(testApp,()=>{modelCalls++;return sharedModel},()=>'<guide>',x=>{assert.equal(x,sharedModel);return '<hero>'},()=>'<title>',()=>'<saved>',(mode,x)=>{assert.equal(mode,true);assert.equal(x,sharedModel);return '<readiness>'},()=>assert.fail('home render fell back'));
+assert.equal(modelCalls,1);assert(testApp.innerHTML.includes('<guide><hero><title><saved><readiness>'));
 assert(html.includes('NVIDIA-Certified Associate: OpenUSD Foundations and Workflows <span>(NCA-OFW)</span>'));
 assert(!homeHtml.includes('examFocusSmart()'));assert(!homeHtml.includes('examFocusTrend()'));
 const readinessSource=html.slice(html.indexOf('function cleanSessionOutcomes('),html.indexOf('function sessionOutcomes('))+html.slice(html.indexOf('function observedAttemptStats('),html.indexOf('function examFocusSmart('));
@@ -114,7 +120,7 @@ assert(readinessMarkup(true).includes('기록상 첫 응답'));assert(readinessM
 assert(readinessMarkup(true).includes('분석 가능 영역'));assert(readinessMarkup(true).includes('FULL DOMAIN BARS'));assert(readinessMarkup(true).includes('최근 실전 모의고사'));assert(!readinessMarkup(true).includes('스마트 맞춤 복습'));assert.equal((readinessMarkup(true).match(/onclick="report\(\)"/g)||[]).length,1);
 assert(readinessMarkup(false).includes('FULL DOMAIN BARS'));assert(readinessMarkup(false).includes('스마트 맞춤 복습'));
 assert(ctx.productGuideItems().some(x=>x[0]==='스마트 맞춤 복습'&&x[2]==='report()'));
-const heroSource=html.slice(html.indexOf('function examFocusHome()'),html.indexOf('function homeSavedPractice()'));
+const heroSource=html.slice(html.indexOf('function examFocusHome('),html.indexOf('function homeSavedPractice()'));
 const sampleLessons=[{id:'L-D1-01',titleKo:'기초'},{id:'L-D2-05',titleKo:'비파괴 협업'}];
 const makeHero=(saved,done=[])=>new Function('examFocusModel','rawDaysLeft','library','state','latestReaderPosition','DEFAULT_EXAM_DATE','readerLabels','esc',heroSource+';return examFocusHome()')(()=>({done:done.length,lessonTotal:2,total:0}),()=>24,sampleLessons,{libraryDone:done},()=>saved,'2027-01-05',{english:'영어 개념'},String);
 const resumed=makeHero({index:1,position:{section:'english'}});
@@ -125,7 +131,9 @@ console.log('PASS: exam summary first, unique resume action, home spacing');
 
 assert(!homeHtml.includes('beginnerGuide()'));
 assert(homeHtml.includes('onclick="detailedRoad()">전체 학습 로드맵'));
-assert(html.includes("async function road(){routeSub('library')"));
+assert(html.includes("async function road(){libraryList(true);}"));
+const roadSource=html.slice(html.indexOf('async function road()'),html.indexOf('function wrong(){return bankWrongPage()}'));
+let listCalls=0;await new Function('libraryList',roadSource+';return road()')((reset)=>{assert.equal(reset,true);listCalls++});assert.equal(listCalls,1);
 assert(html.includes('libraryList(true)'));
 const listSource=html.slice(html.indexOf('const lessonDomainInfo='),html.indexOf('function renderLessonList('));
 const group=new Function('lessonState','lessonMatches',listSource+';return groupVisibleLessons')(l=>l.status,(l,q)=>l.title.includes(q));
