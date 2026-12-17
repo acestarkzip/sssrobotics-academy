@@ -555,7 +555,9 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  }
  for(const set of definition.sets){
   assert.equal(set.durationMinutes,60,set.id);
-  for(const [label,n] of Object.entries({Beginner:17,Intermediate:27,Advanced:11})){
+  const expectedDifficulty=({"M2":{"Beginner":18,"Intermediate":27,"Advanced":10},"M9":{"Beginner":18,"Intermediate":27,"Advanced":10},"M10":{"Beginner":17,"Intermediate":28,"Advanced":10}})[set.id]||{Beginner:17,Intermediate:27,Advanced:11};
+  assert.deepEqual(set.difficultyCounts,expectedDifficulty,set.id+' approved difficulty counts');
+  for(const [label,n] of Object.entries(expectedDifficulty)){
    assert.equal(set.questionIds.map(id=>liveById.get(id)).filter(q=>q.difficulty===label).length,n,set.id+' '+label);
   }
  }
@@ -600,7 +602,7 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  const evidence=read('content/audit/nca-ofw/pr-135-140-revision-reconciliation-v59.json');
  assert.deepEqual(evidence.sources.map(s=>[s.pr,s.rows.length]),[[135,24],[140,22]]);
  const root='content/associate-v2/';
- const names=['questions.previous-20261212.json','questions.previous-round4-20261212.json','questions.previous-round7-20261212.json','questions.previous-bilingual-v4-20261215.json','questions.previous-v57-20261216.json','questions.previous-v65-20261216.json','questions.previous-education-effect-stage4-20261217.json','questions.previous-education-effect-stage5-20261217.json','questions.previous-education-effect-stage5b-20261217.json','questions.previous-education-effect-stage5c-20261217.json','questions.previous-education-effect-stage6a-20261217.json'];
+ const names=['questions.previous-20261212.json','questions.previous-round4-20261212.json','questions.previous-round7-20261212.json','questions.previous-bilingual-v4-20261215.json','questions.previous-v57-20261216.json','questions.previous-v65-20261216.json','questions.previous-education-effect-stage4-20261217.json','questions.previous-education-effect-stage5-20261217.json','questions.previous-education-effect-stage5b-20261217.json','questions.previous-education-effect-stage5c-20261217.json','questions.previous-education-effect-stage6a-20261217.json','questions.previous-education-effect-stage6b-20261217.json'];
  const all=names.flatMap(n=>read(root+n).questions),live=Array.from(liveById.values());
  const src=html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'));
  const r=new Function(src+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
@@ -649,10 +651,20 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  const approvedId='QM-02-052',prior=read('content/associate-v2/questions.previous-education-effect-stage5c-20261217.json').questions[0],historical=evidence.rows.find(q=>q.id===approvedId);
  assert.equal(prior.id,approvedId);assert(historical);assert.equal(r.questionRevision(prior),historical.canonicalRevision);assert.equal(historical.canonicalRevision,historical.inactiveRevision);assert.deepEqual(historical.fields,[]);assert.deepEqual(historical.optionFields,[]);assert.equal(historical.answer,prior.answer);
  const approvedCurrent=liveById.get(approvedId);assert.equal(r.questionRevision(approvedCurrent),'5ee3da4c');assert.deepEqual(approvedCurrent,expansionById.get(approvedId));
- const expected=evidence.rows.map(row=>row.id===approvedId?{...row,canonicalRevision:r.questionRevision(approvedCurrent),inactiveRevision:r.questionRevision(approvedCurrent)}:row);
+ const stage6Ids=["QM-02-004","QM-02-047","QM-02-051"],stage6Old=read('content/associate-v2/questions.previous-education-effect-stage6b-20261217.json').questions,stage6Inactive=read('content/audit/nca-ofw/stage6b-inactive-m2-prior.json').questions;
+ const stage6Revisions={"QM-02-004":"3345381d","QM-02-047":"504b5b27","QM-02-051":"c6732c9f"};
+ for(const id of stage6Ids){
+  const before=stage6Old.find(q=>q.id===id),beforeInactive=stage6Inactive.find(q=>q.id===id),row=evidence.rows.find(q=>q.id===id),now=liveById.get(id);
+  assert(before&&beforeInactive&&row&&now,id);
+  assert.equal(r.questionRevision(before),row.canonicalRevision);assert.equal(r.questionRevision(beforeInactive),row.inactiveRevision);
+  assert.deepEqual(diff(before,beforeInactive),row.fields);assert.deepEqual(before.options.flatMap((o,i)=>diff(o,beforeInactive.options[i]).map(k=>o.id+'.'+k)),row.optionFields);
+  assert.equal(before.answer,row.answer);assert.deepEqual(before.options.map(o=>[o.id,o.correct]),beforeInactive.options.map(o=>[o.id,o.correct]));
+  assert.equal(r.questionRevision(now),stage6Revisions[id]);assert.deepEqual(now,expansionById.get(id));
+ }
+ const expected=evidence.rows.map(row=>row.id===approvedId?{...row,canonicalRevision:r.questionRevision(approvedCurrent),inactiveRevision:r.questionRevision(approvedCurrent)}:stage6Ids.includes(row.id)?{...row,fields:[],optionFields:[],canonicalRevision:stage6Revisions[row.id],inactiveRevision:stage6Revisions[row.id],archiveSources:[]}:row);
  assert.deepEqual(actual,expected,'M1/M2 duplicate dispositions changed beyond explicitly archived stage5c revision');
- assert.equal(actual.length,110);assert.equal(actual.filter(q=>q.fields.length).length,95);assert.equal(actual.filter(q=>q.canonicalRevision!==q.inactiveRevision).length,11);
- console.log('PASS: 110 M1/M2 duplicate dispositions, 95 field differences, 11 inactive revision recoveries with exact serialized draft round trip');
+ assert.equal(actual.length,110);assert.equal(actual.filter(q=>q.fields.length).length,92);assert.equal(actual.filter(q=>q.canonicalRevision!==q.inactiveRevision).length,11);
+ console.log('PASS: 110 M1/M2 duplicate dispositions, 92 field differences, 11 inactive revision recoveries with exact serialized draft round trip');
 }
 
 // v6.5: preserve the immediately previous practice question revision separately.
@@ -810,4 +822,27 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  const restored=r.restoreBankDraft(saved,r.priorRevisionPool(saved,live,[...archives,...prior]));assert(restored);assert.deepEqual(restored.qs,qs);assert.deepEqual(r.serializeBank(restored),saved);
  assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-education-effect-stage6a-20261217.json',10)"));assert(readFileSync('sw.js','utf8').includes('./content/associate-v2/questions.previous-education-effect-stage6a-20261217.json'));
  console.log('PASS: stage6a ten exact practice revisions and mixed draft recovery');
+}
+
+// Stage 6b: exact prior canonical and inactive M2 records, reclassification and timed draft recovery.
+{
+ const prior=read('content/associate-v2/questions.previous-education-effect-stage6b-20261217.json').questions;
+ const r=new Function(html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'))+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
+ assert.deepEqual(prior.map(q=>q.id),["QM-02-004","QM-09-007","QM-10-009","QM-02-047","QM-02-051","QM-04-017","QM-04-048"]);
+ assert.deepEqual(prior.map(q=>r.questionRevision(q)),["c6c06d0e","c5a5fd03","6694191f","2fb4b9a9","e32a7e92","1dfb5e71","e5db1d66"]);
+ const fp=value=>{let h=2166136261,s=JSON.stringify(value);for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0).toString(16).padStart(8,'0')};assert.deepEqual(prior.map(fp),["b18bd078","56dd4dc0","ea338744","05565131","59eae39c","e134de8d","a8925cac"]);assert.deepEqual(read('content/audit/nca-ofw/stage6b-inactive-m2-prior.json').questions.map(fp),["169ba21c","ce1293b3","5790caa5"]);
+ const current=prior.map(q=>liveById.get(q.id)),labels={'QM-02-004':'Beginner','QM-09-007':'Beginner','QM-10-009':'Intermediate'};
+ for(let i=0;i<prior.length;i++){assert.equal(current[i].answer,prior[i].answer);assert.equal(current[i].difficulty,labels[prior[i].id]||prior[i].difficulty);assert.deepEqual(current[i].options.map(o=>[o.id,o.correct]),prior[i].options.map(o=>[o.id,o.correct]));assert.notEqual(r.questionRevision(current[i]),r.questionRevision(prior[i]));}
+ const archives=[...bilingualArchive,...['questions.previous-v57-20261216.json','questions.previous-v65-20261216.json','questions.previous-v70-20261216.json','questions.previous-education-effect-20261217.json','questions.previous-education-effect-stage4-20261217.json','questions.previous-education-effect-stage5-20261217.json','questions.previous-education-effect-stage5b-20261217.json','questions.previous-education-effect-stage5c-20261217.json','questions.previous-education-effect-stage6a-20261217.json'].flatMap(n=>read('content/associate-v2/'+n).questions)];
+ assert.equal(new Set([...archives,...prior].map(q=>q.id+':'+r.questionRevision(q))).size,199);
+ const live=Array.from(liveById.values());
+ for(const formId of ['M2','M4','M9','M10']){
+  const set=definition.sets.find(s=>s.id===formId),form=set.questionIds.map(id=>liveById.get(id));assert.deepEqual(read('content/associate-v2/mock-rounds/20261214-v1/'+formId+'.json').questions,form);
+  const qs=form.map(q=>prior.find(x=>x.id===q.id)||q),pos=qs.findIndex(q=>r.questionRevision(q)!==r.questionRevision(liveById.get(q.id))),now=Date.now();assert.equal(qs.length,55);assert(pos>=0);
+  const saved=r.serializeBank({id:'stage6b-'+formId,qs,orders:qs.map(q=>[...q.options].reverse()),answers:{[pos]:qs[pos].answer},flags:[pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form:formId});
+  assert(saved);assert.equal(r.restoreBankDraft(saved,live),null);assert.equal(r.restoreBankDraft(saved,r.priorRevisionPool(saved,live,archives)),null);
+  const restored=r.restoreBankDraft(saved,r.priorRevisionPool(saved,live,[...archives,...prior]));assert(restored);assert.deepEqual(restored.qs,qs);assert.deepEqual(r.serializeBank(restored),saved);
+ }
+ assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-education-effect-stage6b-20261217.json',7)"));assert(readFileSync('sw.js','utf8').includes('./content/associate-v2/questions.previous-education-effect-stage6b-20261217.json'));
+ console.log('PASS: stage6b seven exact prior mock revisions, three reclassifications, four complete round projections and mixed timed recovery');
 }
