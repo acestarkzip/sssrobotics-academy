@@ -600,7 +600,7 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  const evidence=read('content/audit/nca-ofw/pr-135-140-revision-reconciliation-v59.json');
  assert.deepEqual(evidence.sources.map(s=>[s.pr,s.rows.length]),[[135,24],[140,22]]);
  const root='content/associate-v2/';
- const names=['questions.previous-20261212.json','questions.previous-round4-20261212.json','questions.previous-round7-20261212.json','questions.previous-bilingual-v4-20261215.json','questions.previous-v57-20261216.json','questions.previous-v65-20261216.json'];
+ const names=['questions.previous-20261212.json','questions.previous-round4-20261212.json','questions.previous-round7-20261212.json','questions.previous-bilingual-v4-20261215.json','questions.previous-v57-20261216.json','questions.previous-v65-20261216.json','questions.previous-education-effect-stage4-20261217.json'];
  const all=names.flatMap(n=>read(root+n).questions),live=Array.from(liveById.values());
  const src=html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'));
  const r=new Function(src+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
