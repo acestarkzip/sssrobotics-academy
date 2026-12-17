@@ -1,0 +1,394 @@
+{
+  "schemaVersion": "1.1.0",
+  "questions": [
+    {
+      "id": "Q-D2-057",
+      "domainId": "D2",
+      "objectiveId": "2.2",
+      "lessonIds": [
+        "L-D2-02"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Two sublayers disagree on a value, and safety.usda was re-saved more recently than layout.usda. Does the newer save make its opinion stronger?",
+      "stemKo": "두 서브레이어가 한 값에 대해 서로 다른 오피니언을 가졌고, safety.usda가 layout.usda보다 더 최근에 다시 저장되었습니다. 최근 저장 때문에 그 오피니언이 더 강해집니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "No; resaving alone does not change composition strength",
+          "textKo": "아니다. 다시 저장하는 것만으로 합성 강도가 바뀌지 않는다",
+          "correct": true,
+          "explanationKo": "[정답] 저장 시각 자체는 강도 규칙이 아닙니다. 작성 내용과 연결 구조가 같다면 다시 저장해도 강도는 같습니다.",
+          "explanationEn": "Composition structure, rather than the save timestamp, determines strength."
+        },
+        {
+          "id": "B",
+          "text": "Yes; the latest save always wins",
+          "textKo": "그렇다. 가장 최근 저장이 늘 이긴다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 최신 = 강함] 저장 시각은 강도 판단에 쓰이지 않습니다. 같은 구조라면 다시 저장해도 결과가 바뀌지 않습니다.",
+          "explanationEn": "OpenUSD does not use latest-save-wins as its composition strength rule."
+        },
+        {
+          "id": "C",
+          "text": "Yes, if the name sorts first",
+          "textKo": "이름이 알파벳순으로 앞서면 그렇다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름순 = 강도] 파일 이름의 순서도 강도와 무관합니다. 서브레이어 목록에 적힌 순서가 기준입니다.",
+          "explanationEn": "Alphabetical ordering of filenames does not replace authored sublayer order."
+        },
+        {
+          "id": "D",
+          "text": "Only if both layers are .usdc",
+          "textKo": "두 레이어가 모두 .usdc일 때만 그렇다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 포맷 조건] 포맷 역시 강도와 관계없습니다. 저장 시각과 포맷 모두 결과에 영향을 주지 않습니다.",
+          "explanationEn": "Binary encoding does not make timestamps relevant to composition strength."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 저장 시각 자체는 합성 강도를 바꾸지 않습니다.\n\n왜 그런가요?\n단순 스칼라 값의 충돌에서 유효한 값 소스는 레이어 및 아크의 강도와 값 해소 규칙에 따라 결정됩니다. 리스트 편집과 딕셔너리 메타데이터에는 별도의 합성 규칙이 있습니다. 저장 시각만 최신이라고 오피니언이 더 강해지지 않습니다. 저장하면서 실제 내용을 바꾼 경우와 구분하세요.\n\n기억 팁: 최신 저장 시각 ≠ 더 강한 오피니언.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 핵심 먼저: 3줄 요약",
+      "sourceIds": [
+        "R12",
+        "R08",
+        "R10"
+      ],
+      "tags": [
+        "practice-extra",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Resaving a layer does not change its composition strength merely by changing its modification timestamp. Strength follows the authored composition structure, including sublayer ordering and relevant arcs. Remember: newer is not necessarily stronger."
+    },
+    {
+      "id": "Q-D2-069",
+      "domainId": "D2",
+      "objectiveId": "2.5",
+      "lessonIds": [
+        "L-D2-05"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "In a non-destructive workflow, what does each team edit?",
+      "stemKo": "비파괴 워크플로에서 각 팀은 무엇을 편집합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The layer or layers assigned to that team's authoring responsibility",
+          "textKo": "해당 팀의 작성 책임에 따라 배정된 레이어",
+          "correct": true,
+          "explanationKo": "[정답] 합의된 소유권과 편집 대상에 따라 담당 레이어에 작성합니다. 한 팀이 여러 레이어를 담당하거나 승인된 공유 레이어를 편집할 수도 있습니다.",
+          "explanationEn": "Separate owned layers preserve the source and support concurrent authoring."
+        },
+        {
+          "id": "B",
+          "text": "The shared asset file directly",
+          "textKo": "공유 에셋 파일을 직접",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 원본 수정] 원본을 직접 고치면 다른 팀의 작업과 충돌하고 되돌리기 어렵습니다. 비파괴 방식과 반대입니다.",
+          "explanationEn": "Directly editing another team's shared source risks destructive changes and conflicting ownership."
+        },
+        {
+          "id": "C",
+          "text": "A flattened copy of the scene",
+          "textKo": "장면의 평탄화 복사본",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 복사 = 비파괴] 평탄화 복사본을 고치면 원본과 연결이 끊깁니다. 원본이 업데이트되어도 반영되지 않습니다.",
+          "explanationEn": "A flattened copy loses the original live composition structure and is not the intended collaborative workflow."
+        },
+        {
+          "id": "D",
+          "text": "Whichever layer opened first",
+          "textKo": "가장 먼저 연 레이어 아무거나",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 아무 레이어] 편집할 레이어는 소유권에 따라 정해져야 합니다. 아무 레이어에나 쓰면 남의 파일을 바꾸게 됩니다.",
+          "explanationEn": "Layer ownership and the edit target, rather than opening order, determine the proper authoring location."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 합의된 작성 책임에 따라 담당 레이어를 편집합니다.\n\n왜 그런가요?\n비파괴 협업은 원본을 보존하면서 필요한 의견을 별도 레이어에 기록하는 방식입니다. 팀별 레이어는 좋은 설계 패턴이지만 USD가 팀당 파일 하나를 강제하지는 않습니다. 소유권과 편집 대상을 합의하면 여러 레이어도 안전하게 관리할 수 있습니다.\n\n기억 팁: 담당 레이어와 올바른 편집 대상.\n\n다시 볼 곳: 레슨 「비파괴 협업」",
+      "sourceIds": [
+        "R14"
+      ],
+      "tags": [
+        "practice-extra",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Author in the layer or layers assigned by the agreed ownership policy. Separate authoring preserves source data; OpenUSD does not mandate exactly one layer per team."
+    },
+    {
+      "id": "Q-D3-007",
+      "domainId": "D3",
+      "objectiveId": "3.2",
+      "lessonIds": [
+        "L-D3-02"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "Which elements should a useful workflow diagram show?",
+      "stemKo": "유용한 워크플로 다이어그램이 보여 줘야 하는 요소는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only the final rendered image with a caption",
+          "textKo": "설명이 달린 최종 렌더 이미지만",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 결과만 보이면 된다] 결과 이미지는 누가 무엇을 넘기는지, 어디서 검사하는지를 보여 주지 않습니다.",
+          "explanationEn": "A final image does not reveal publication boundaries, handoffs or validation steps."
+        },
+        {
+          "id": "B",
+          "text": "Only the file format names, drawn as boxes connected in one row",
+          "textKo": "파일 포맷 이름만 상자로 그려 한 줄로 이은 것",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 포맷 = 흐름] 포맷 이름만으로는 생산자, 소비자, 검사 단계를 알 수 없습니다.",
+          "explanationEn": "File-format names alone do not identify producers, consumers or checks."
+        },
+        {
+          "id": "C",
+          "text": "Producers, artifacts, consumers and checks, with labeled flows",
+          "textKo": "생산자, 산출물, 소비자, 검사와 이름 붙은 흐름",
+          "correct": true,
+          "explanationKo": "[정답] 누가 만들고(생산자), 무엇이 이동하고(산출물), 누가 받고(소비자), 어디서 확인하는지(검사)를 화살표 라벨과 함께 보여 줍니다.",
+          "explanationEn": "Producers, artifacts, consumers and labeled validation flows provide traceable workflow information."
+        },
+        {
+          "id": "D",
+          "text": "Only the software licenses that each team has purchased",
+          "textKo": "각 팀이 구매한 소프트웨어 라이선스 목록만",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 도구 목록 = 워크플로] 라이선스 목록은 데이터 흐름을 설명하지 않습니다.",
+          "explanationEn": "A software-license inventory does not describe how scene data moves through a pipeline."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 생산자·산출물·소비자·검사와 라벨 붙은 흐름입니다.\n\n왜 그런가요?\n워크플로 다이어그램은 택배 추적표와 같습니다. 보내는 사람, 물건, 받는 사람, 중간 검수 지점이 모두 적혀 있어야 문제가 생겼을 때 어디서 잘못됐는지 찾을 수 있습니다.\n\n기억 팁: 누가 → 무엇을 → 누구에게, 어디서 검사.\n\n다시 볼 곳: 레슨 「워크플로 다이어그램」 본문 2번째 문단",
+      "sourceIds": [
+        "R16"
+      ],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      },
+      "explanationEn": "A useful workflow diagram identifies producers, published artifacts, consumers and validation steps. Label the connections to explain what data crosses each handoff. This helps teams trace responsibility and identify where data problems arise. Remember: who produces what, who receives it, and where it is checked."
+    },
+    {
+      "id": "Q-D1-004",
+      "domainId": "D1",
+      "objectiveId": "1.1",
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A stage is opened from shot.usda. shot.usda sublayers layout.usda and lighting.usda, and its /Cell/Robot prim references robot.usda. Which layers can contribute opinions to /Cell/Robot?",
+      "stemKo": "shot.usda로 스테이지(Stage)를 열었습니다. shot.usda는 layout.usda와 lighting.usda를 서브레이어(Sublayer)로 두고, /Cell/Robot 프림(Prim)은 robot.usda를 레퍼런스(Reference)합니다. /Cell/Robot에 오피니언(Opinion)을 줄 수 있는 레이어(Layer)는 어느 것입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only robot.usda, because a referenced prim gets all of its data from the asset",
+          "textKo": "robot.usda뿐이다. 레퍼런스된 프림은 모든 데이터를 에셋에서만 받기 때문이다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레퍼런스하면 에셋만 본다] 레퍼런스한 쪽(shot.usda와 그 서브레이어들)도 같은 프림에 오피니언을 줄 수 있고, 오히려 더 강합니다. 그래서 에셋을 고치지 않고 위치나 색을 바꿀 수 있습니다.",
+          "explanationEn": "Local layers can still contribute opinions to the referenced prim."
+        },
+        {
+          "id": "B",
+          "text": "Only shot.usda, because only the root layer may override a referenced prim",
+          "textKo": "shot.usda뿐이다. 레퍼런스된 프림은 루트 레이어만 덮어쓸 수 있기 때문이다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 루트 레이어만 특별하다] layout.usda와 lighting.usda도 shot.usda의 레이어 스택에 속하므로 같은 프림에 오피니언을 적을 수 있습니다.",
+          "explanationEn": "The root is not the only local layer that can author opinions."
+        },
+        {
+          "id": "C",
+          "text": "All four: shot, layout, lighting and robot",
+          "textKo": "네 개 모두: shot, layout, lighting, robot",
+          "correct": true,
+          "explanationKo": "[정답] 연결된 네 레이어가 해당 경로에 의견을 작성하고 레퍼런스 대상이 정상 해석된다면 모두 기여할 수 있습니다. 연결되었다는 사실만으로 실제 값이 작성되었거나 선택되었음을 보장하지는 않습니다.",
+          "explanationEn": "All four layers can contribute to the same composed prim."
+        },
+        {
+          "id": "D",
+          "text": "Exactly one layer, since every prim is defined in a single file",
+          "textKo": "정확히 하나다. 모든 프림은 파일 하나에서만 정의되기 때문이다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 물체 하나 = 파일 하나] 프림은 여러 레이어에서 오피니언을 동시에 받을 수 있습니다. '한 물체는 한 파일에만 있다'는 이 레슨에서 바로잡은 대표적인 오해입니다.",
+          "explanationEn": "A prim does not require all its opinions to come from one layer."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 네 레이어 모두 /Cell/Robot에 오피니언을 줄 수 있습니다.\n\n왜 그런가요?\nshot.usda와 두 서브레이어는 같은 레이어 스택의 경로를 사용하고, robot.usda는 유효한 레퍼런스 대상의 경로를 /Cell/Robot에 대응시킵니다. 각 레이어가 해당 경로에 유효한 오피니언을 작성했다면 기여할 수 있습니다. 실제 기여 여부와 최종 값은 합성 및 값 해소 규칙에 따릅니다.\n\n기억 팁: 연결 가능성, 실제 기여, 최종 값은 서로 다릅니다.\n\n다시 볼 곳: 레슨 「스테이지·레이어·프림·프로퍼티」 6단계",
+      "sourceIds": [
+        "R01",
+        "R21",
+        "SRC-TR-STAGE-SETTING"
+      ],
+      "tags": [
+        "pilot-v2",
+        "skill:적용",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "The shot layer and its sublayers share a namespace, while the referenced robot layer maps its source subtree to /Cell/Robot. All four may contribute opinions at that composed path."
+    },
+    {
+      "id": "Q-D1-006",
+      "domainId": "D1",
+      "objectiveId": "1.1",
+      "lessonIds": [
+        "L-D1-01"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "An in-memory stage contains defined active prims /World (Xform), /World/Robot (Xform), and /World/Robot/Base (Cube). Which prims and types does normal traversal visit before saving?",
+      "stemKo": "메모리 스테이지에 정의된 활성 프림 /World(Xform), /World/Robot(Xform), /World/Robot/Base(Cube)가 있습니다. 저장 전에 일반 순회로 방문하는 프림과 타입은?",
+      "options": [
+        {
+          "id": "A",
+          "text": "/World, /World/Robot and /World/Robot/Base, each with its type name",
+          "textKo": "/World, /World/Robot, /World/Robot/Base와 각각의 타입 이름",
+          "correct": true,
+          "explanationKo": "[정답] 이 예제처럼 기본 순회 조건을 충족하는 프림은 메모리에서도 저장 전에 방문할 수 있습니다. 기본 순회는 활성·로드·정의·비추상 프림을 깊이 우선으로 방문합니다.",
+          "explanationEn": "The three defined, active, loaded, non-abstract prims are visited depth-first: the two Xform parents and their Cube child. The stage need not be saved."
+        },
+        {
+          "id": "B",
+          "text": "Nothing, because an in-memory stage has no prims until it is saved",
+          "textKo": "아무것도 출력되지 않는다. 메모리 스테이지는 저장하기 전에는 프림이 없기 때문이다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 저장해야 존재한다] Define()한 프림은 그 즉시 스테이지에 있습니다. 저장은 디스크에 기록하는 일일 뿐, 프림이 생기는 조건이 아닙니다.",
+          "explanationEn": "Creating prims modifies the in-memory stage immediately. Saving serializes the layer to storage; it is not a prerequisite for traversal."
+        },
+        {
+          "id": "C",
+          "text": "Only /World/Robot/Base, because Traverse returns only leaf prims with geometry",
+          "textKo": "/World/Robot/Base만. Traverse는 지오메트리가 있는 마지막 프림만 돌려주기 때문이다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 눈에 보이는 것만 센다] Traverse는 Xform처럼 그룹 역할만 하는 프림도 방문합니다. 지오메트리 여부로 걸러 내지 않습니다.",
+          "explanationEn": "Default traversal includes qualifying parent prims as well as leaf prims. Xform parents do not have to contain geometry themselves."
+        },
+        {
+          "id": "D",
+          "text": "The identifiers of the layers in the stage's layer stack",
+          "textKo": "스테이지 레이어 스택에 있는 레이어 식별자들",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 프림과 레이어 혼동] 레이어 목록은 stage.GetLayerStack()으로 얻습니다. Traverse()는 레이어가 아니라 프림을 순회합니다.",
+          "explanationEn": "GetLayerStack() lists the local session/root layer stack; Traverse() visits qualifying prims in the composed scene. GetUsedLayers() is a separate query for currently used layers."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "왜 그런가요?\nstage.Traverse()는 스테이지의 프림(장면 노드)을 차례로 보는 기본 도구입니다. 활성·로드·정의·비추상 조건을 만족하는 프림을 깊이 우선으로 방문하며, 메모리에만 있는 스테이지라도 만든 즉시 결과에 나타납니다.\n\n기억 팁: Traverse = 프림을 차례로 본다, GetLayerStack = 레이어를 본다.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "sourceIds": [
+        "R01",
+        "R21",
+        "SRC-TR-STAGE-SETTING"
+      ],
+      "tags": [
+        "skill:적용",
+        "v2",
+        "associate:concept"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Normal traversal visits active, loaded, defined, non-abstract prims depth-first. The three prims satisfy the stated conditions even before disk serialization."
+    },
+    {
+      "id": "Q-D3-004",
+      "domainId": "D3",
+      "objectiveId": "3.1",
+      "lessonIds": [
+        "L-D3-01"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "The safety review team's speed limits must win over the layout team's values in a shot. How should their sublayers be ordered?",
+      "stemKo": "샷에서 안전 검토 팀의 속도 제한 값이 레이아웃 팀의 값보다 이겨야 합니다. 서브레이어(Sublayer) 순서를 어떻게 해야 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "List safety_review.usda before (stronger than) layout.usda",
+          "textKo": "safety_review.usda를 layout.usda보다 앞(더 강한 쪽)에 둔다",
+          "correct": true,
+          "explanationKo": "[정답] subLayers 목록은 앞쪽이 더 강합니다. 이겨야 할 안전 검토 레이어를 앞에 둡니다.",
+          "explanationEn": "The earlier safety review sublayer has stronger opinions than the later layout sublayer in the stated stack."
+        },
+        {
+          "id": "B",
+          "text": "Put both teams' values together in one shared layer",
+          "textKo": "두 팀의 값을 공유 레이어 하나에 함께 넣는다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 합치면 충돌이 없다] 한 레이어에 넣으면 소유권 분리가 깨지고, 누가 어떤 값을 바꿨는지 추적하기 어렵습니다.",
+          "explanationEn": "Combining the teams' values in one file undermines separate ownership and traceability."
+        },
+        {
+          "id": "C",
+          "text": "Order does not matter, because USD merges both layers' values",
+          "textKo": "USD가 두 레이어의 값을 병합하므로 순서는 상관없다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 값이 합쳐진다] USD는 값을 섞지 않고 가장 강한 하나를 고릅니다. 순서가 결과를 정합니다.",
+          "explanationEn": "Competing scalar opinions are resolved by strength rather than merged numerically."
+        },
+        {
+          "id": "D",
+          "text": "List safety_review.usda last so it is applied last",
+          "textKo": "safety_review.usda를 목록 맨 끝에 둬서 마지막에 적용되게 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 마지막 = 최종] 서브레이어 목록에서 맨 끝은 가장 약한 자리입니다. 안전 값이 오히려 집니다.",
+          "explanationEn": "The last sublayer in the list is weaker than earlier entries, so this ordering does not meet the requirement."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. safety_review.usda를 목록 앞쪽에 둡니다.\n\n왜 그런가요?\n레이어 스택에서는 '먼저 적힌 레이어가 더 강하다'고 기억하면 됩니다. 충돌할 때 이겨야 하는 워크스트림을 더 강한 위치에 두는 것이 강도 설계입니다.\n\n기억 팁: subLayers는 앞이 강하다.\n\n다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 본문 2번째 문단(강도 순서)\n\n같은 부모 목록에서 두 값이 유효하고 더 강한 경쟁 오피니언이 없다는 조건입니다. 스테이지에 안전 제한값이 해소되었다고 실제 로봇의 안전 제어가 검증된 것은 아닙니다.",
+      "sourceIds": [
+        "R14",
+        "R12"
+      ],
+      "tags": [
+        "skill:적용",
+        "v2"
+      ],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      },
+      "explanationEn": "Place safety_review.usda before layout.usda in the same sublayer list, assuming no stronger conflicting opinion elsewhere. Earlier entries are stronger, allowing the safety team's limit to override layout's value in the composed stage. This is a composition decision, not a substitute for independent safety enforcement. Remember: earlier sublayers are stronger."
+    }
+  ]
+}
