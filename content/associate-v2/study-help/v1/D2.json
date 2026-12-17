@@ -282,7 +282,7 @@
       "Consider whether mesh loading and gripper selection can work independently inside a reference."
     ],
     "Q-D2-057": [
-      "Two sublayers disagree on a value, and safety.usda was re-saved more recently than layout.usda. Does the newer save make its opinion stronger?",
+      "Two sublayers disagree on a scalar value. The files are re-saved without changing their opinions or composition structure. What determines which value wins?",
       "파일을 최근에 저장했다는 사실이 스택 순서를 변경하는지 판단하세요.",
       "Ask whether saving a file more recently changes its stack position."
     ],
@@ -342,7 +342,7 @@
       "For 2 KB assets, load-control benefit and absolute-path repair are separate decisions."
     ],
     "Q-D2-069": [
-      "In a non-destructive workflow, what does each team edit?",
+      "Two teams must author different properties on a shared robot prim without overwriting each other's files. The pipeline has assigned ownership for these contributions. Where should each team author its opinions?",
       "원본을 공유하되 팀마다 변경 사항을 기록하는 책임 경계를 떠올리세요.",
       "Think of authoring ownership boundaries while sharing the source asset."
     ],
@@ -786,7 +786,7 @@
       "Ask whether external asset inclusion, internal load control, and gripper choice are conflicting requirements."
     ],
     "Q-D2-057": [
-      "Two sublayers disagree on a value, and safety.usda was re-saved more recently than layout.usda. Does the newer save make its opinion stronger?",
+      "Two sublayers disagree on a scalar value. The files are re-saved without changing their opinions or composition structure. What determines which value wins?",
       "저장 시각과 레이어 강도의 구분",
       "Save timestamps versus layer strength",
       "두 파일의 수정 시각이 달라도 합성 구조에 변경이 없으면 우선순위가 바뀌는지 따져보세요.",
@@ -870,7 +870,7 @@
       "Evaluate additional loading complexity for 2 KB bolts separately from invalid texture paths."
     ],
     "Q-D2-069": [
-      "In a non-destructive workflow, what does each team edit?",
+      "Two teams must author different properties on a shared robot prim without overwriting each other's files. The pipeline has assigned ownership for these contributions. Where should each team author its opinions?",
       "비파괴 협업의 편집 권한",
       "Editing ownership in non-destructive collaboration",
       "여러 팀이 같은 장면을 사용해도 작성 책임에 따라 원본 파일 수정 권한을 분리해야 합니다.",

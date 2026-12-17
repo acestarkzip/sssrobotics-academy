@@ -2044,40 +2044,40 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "Two sublayers disagree on a value, and safety.usda was re-saved more recently than layout.usda. Does the newer save make its opinion stronger?",
-      "stemKo": "두 서브레이어가 한 값에 대해 서로 다른 오피니언을 가졌고, safety.usda가 layout.usda보다 더 최근에 다시 저장되었습니다. 최근 저장 때문에 그 오피니언이 더 강해집니까?",
+      "stem": "Two sublayers disagree on a scalar value. The files are re-saved without changing their opinions or composition structure. What determines which value wins?",
+      "stemKo": "두 서브레이어가 스칼라 값에 대해 서로 다른 오피니언을 가집니다. 오피니언이나 합성 구조를 바꾸지 않고 파일을 다시 저장했습니다. 어떤 값이 이기는지는 무엇으로 결정됩니까?",
       "options": [
         {
           "id": "A",
-          "text": "No; resaving alone does not change composition strength",
-          "textKo": "아니다. 다시 저장하는 것만으로 합성 강도가 바뀌지 않는다",
+          "text": "The applicable strength order in the composition structure",
+          "textKo": "합성 구조에서 적용되는 강도 순서",
           "correct": true,
-          "explanationKo": "[정답] 저장 시각 자체는 강도 규칙이 아닙니다. 작성 내용과 연결 구조가 같다면 다시 저장해도 강도는 같습니다.",
-          "explanationEn": "Composition structure, rather than the save timestamp, determines strength."
+          "explanationKo": "[정답] 오피니언이나 합성 구조를 바꾸지 않고 다시 저장해도 강도는 바뀌지 않습니다. 적용되는 강도 순서가 스칼라 결과를 결정합니다.",
+          "explanationEn": "Resaving without changing opinions or composition structure does not change strength; the applicable strength order determines the scalar result."
         },
         {
           "id": "B",
-          "text": "Yes; the latest save always wins",
-          "textKo": "그렇다. 가장 최근 저장이 늘 이긴다",
+          "text": "The modification timestamps of the contributing layers",
+          "textKo": "기여 레이어의 수정 시각",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 최신 = 강함] 저장 시각은 강도 판단에 쓰이지 않습니다. 같은 구조라면 다시 저장해도 결과가 바뀌지 않습니다.",
-          "explanationEn": "OpenUSD does not use latest-save-wins as its composition strength rule."
+          "explanationKo": "[오답] 수정 시각은 OpenUSD에서 작성 오피니언의 강도를 정하지 않습니다.",
+          "explanationEn": "Modification timestamps do not set the strength of authored opinions in OpenUSD."
         },
         {
           "id": "C",
-          "text": "Yes, if the name sorts first",
-          "textKo": "이름이 알파벳순으로 앞서면 그렇다",
+          "text": "The alphabetic order of the layer identifiers",
+          "textKo": "레이어 식별자의 알파벳 순서",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이름순 = 강도] 파일 이름의 순서도 강도와 무관합니다. 서브레이어 목록에 적힌 순서가 기준입니다.",
-          "explanationEn": "Alphabetical ordering of filenames does not replace authored sublayer order."
+          "explanationKo": "[오답] 레이어 식별자가 아니라 작성된 레이어 스택이 오피니언 순서를 정합니다.",
+          "explanationEn": "Layer identifiers do not determine the ordering of opinions; the authored layer stack does."
         },
         {
           "id": "D",
-          "text": "Only if both layers are .usdc",
-          "textKo": "두 레이어가 모두 .usdc일 때만 그렇다",
+          "text": "The file encoding of the contributing layers",
+          "textKo": "기여 레이어의 파일 인코딩",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 포맷 조건] 포맷 역시 강도와 관계없습니다. 저장 시각과 포맷 모두 결과에 영향을 주지 않습니다.",
-          "explanationEn": "Binary encoding does not make timestamps relevant to composition strength."
+          "explanationKo": "[오답] USDA와 USDC는 같은 오피니언을 표현할 수 있습니다. 저장 인코딩이 강도를 결정하지 않습니다.",
+          "explanationEn": "USDA and USDC can represent the same opinions; storage encoding does not determine strength."
         }
       ],
       "answer": "A",
@@ -2830,40 +2830,40 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "In a non-destructive workflow, what does each team edit?",
-      "stemKo": "비파괴 워크플로에서 각 팀은 무엇을 편집합니까?",
+      "stem": "Two teams must author different properties on a shared robot prim without overwriting each other's files. The pipeline has assigned ownership for these contributions. Where should each team author its opinions?",
+      "stemKo": "두 팀이 서로의 파일을 덮어쓰지 않고 공유 로봇 프림의 서로 다른 프로퍼티를 작성해야 합니다. 파이프라인은 기여 내용의 책임 범위를 배정했습니다. 각 팀은 어디에 오피니언을 작성해야 합니까?",
       "options": [
         {
           "id": "A",
-          "text": "The layer or layers assigned to that team's authoring responsibility",
-          "textKo": "해당 팀의 작성 책임에 따라 배정된 레이어",
+          "text": "In layers assigned to its authoring responsibility",
+          "textKo": "자신의 작성 책임에 배정된 레이어",
           "correct": true,
-          "explanationKo": "[정답] 합의된 소유권과 편집 대상에 따라 담당 레이어에 작성합니다. 한 팀이 여러 레이어를 담당하거나 승인된 공유 레이어를 편집할 수도 있습니다.",
-          "explanationEn": "Separate owned layers preserve the source and support concurrent authoring."
+          "explanationKo": "[정답] 합의된 책임 정책에 따라 각 팀의 기여를 작성할 레이어가 정해집니다. 여러 레이어를 배정할 수도 있습니다.",
+          "explanationEn": "The agreed ownership policy defines where each team authors its contributions; several layers may be assigned."
         },
         {
           "id": "B",
-          "text": "The shared asset file directly",
-          "textKo": "공유 에셋 파일을 직접",
+          "text": "In the shared asset definition used by both teams",
+          "textKo": "두 팀이 사용하는 공유 에셋 정의",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 원본 수정] 원본을 직접 고치면 다른 팀의 작업과 충돌하고 되돌리기 어렵습니다. 비파괴 방식과 반대입니다.",
-          "explanationEn": "Directly editing another team's shared source risks destructive changes and conflicting ownership."
+          "explanationKo": "[오답] 같은 원본 파일을 편집하면 다른 팀의 작업을 덮어쓸 수 있으며 제시된 분리 작성 정책을 구현하지 못합니다.",
+          "explanationEn": "Editing the same source file risks overwriting another team's work; it does not implement the stated separate authoring policy."
         },
         {
           "id": "C",
-          "text": "A flattened copy of the scene",
-          "textKo": "장면의 평탄화 복사본",
+          "text": "In independent flattened copies of the composed scene",
+          "textKo": "합성된 씬의 독립적인 평탄화 복사본",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 복사 = 비파괴] 평탄화 복사본을 고치면 원본과 연결이 끊깁니다. 원본이 업데이트되어도 반영되지 않습니다.",
-          "explanationEn": "A flattened copy loses the original live composition structure and is not the intended collaborative workflow."
+          "explanationKo": "[오답] 평탄화 복사본은 납품에 유용할 수 있지만 공유 비파괴 기여 구조를 유지하지 못합니다.",
+          "explanationEn": "Flattened copies can serve delivery needs, but they do not retain the shared non-destructive contribution structure."
         },
         {
           "id": "D",
-          "text": "Whichever layer opened first",
-          "textKo": "가장 먼저 연 레이어 아무거나",
+          "text": "In the layer with the strongest existing opinion",
+          "textKo": "기존 오피니언이 가장 강한 레이어",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 아무 레이어] 편집할 레이어는 소유권에 따라 정해져야 합니다. 아무 레이어에나 쓰면 남의 파일을 바꾸게 됩니다.",
-          "explanationEn": "Layer ownership and the edit target, rather than opening order, determine the proper authoring location."
+          "explanationKo": "[오답] 강도는 합성 결과를 정하며 작성 권한이나 소유권을 정하지 않습니다.",
+          "explanationEn": "Strength determines composition results, not authoring permission or ownership."
         }
       ],
       "answer": "A",
