@@ -167,10 +167,16 @@ jobs:
           done
           mkdir -p performance-report/public-content
           status=0
+          # Canonical homepage is /; keep the explicit index.html check as well.
+          if curl --fail --silent --show-error --compressed --retry 2 --retry-delay 1 --max-time 20 -H 'Cache-Control: no-cache' -D performance-report/public-content/home.headers 'https://academy.sssrobotics.com/' -o performance-report/public-content/home.html && cmp -s index.html performance-report/public-content/home.html; then
+            printf 'PUBLIC_MATCH / '; sha256sum index.html | cut -d' ' -f1
+          else
+            echo 'PUBLIC_MISMATCH_OR_UNAVAILABLE /'; status=1
+          fi
           for f in "${files[@]}"; do
             dest="performance-report/public-content/$f"
             mkdir -p "$(dirname "$dest")"
-            if curl --fail --silent --show-error --compressed --max-time 20 -H 'Cache-Control: no-cache' -D "$dest.headers" "https://academy.sssrobotics.com/$f" -o "$dest" && cmp -s "$f" "$dest"; then
+            if curl --fail --silent --show-error --compressed --retry 2 --retry-delay 1 --max-time 20 -H 'Cache-Control: no-cache' -D "$dest.headers" "https://academy.sssrobotics.com/$f" -o "$dest" && cmp -s "$f" "$dest"; then
               printf 'PUBLIC_MATCH %s ' "$f"; sha256sum "$f" | cut -d' ' -f1
             else
               echo "PUBLIC_MISMATCH_OR_UNAVAILABLE $f"; status=1
