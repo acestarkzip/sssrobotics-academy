@@ -1,0 +1,517 @@
+{
+  "schemaVersion": "1.1.0",
+  "questions": [
+    {
+      "id": "Q-D1-081",
+      "domainId": "D1",
+      "objectiveId": "1.7",
+      "lessonIds": [
+        "L-D1-07"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A planner sets active = false on /Cell/OldFixture in a stronger layer. A week later they want it back. What happened to its authored opinions and its child prims?",
+      "stemKo": "계획 담당자가 더 강한 레이어에서 /Cell/OldFixture에 active = false를 지정했습니다. 일주일 뒤 이것을 되돌리려 합니다. 이 프림에 적힌 오피니언과 자식 프림은 어떻게 되었습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only the parent left; children stay visible",
+          "textKo": "부모만 빠지고 자식 프림은 계속 보인다",
+          "correct": false,
+          "explanationKo": "[오답] 부모의 비활성화는 자손의 합성을 막습니다. 비활성 프림 자체는 여전히 조회할 수 있지만 기본 순회에서는 제외됩니다.",
+          "explanationEn": "Deactivating a parent also prevents composition of its descendants."
+        },
+        {
+          "id": "B",
+          "text": "They were deleted from every layer",
+          "textKo": "모든 레이어에서 완전히 삭제되었다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 비활성 = 삭제] 비활성화는 삭제가 아닙니다. 다른 레이어에 적힌 오피니언은 그대로 남아 있습니다.",
+          "explanationEn": "Deactivation does not erase the authored specifications in contributing layers."
+        },
+        {
+          "id": "C",
+          "text": "They remain; set active true to restore",
+          "textKo": "남아 있다. active를 true로 복구",
+          "correct": true,
+          "explanationKo": "[정답] 원래 작성 스펙은 삭제되지 않습니다. 비활성 오피니언을 제거하거나 충분히 강한 active=true를 작성하면 다른 합성 조건이 허용하는 범위에서 복구할 수 있습니다.",
+          "explanationEn": "The original opinions remain, and reactivation can restore the prim and descendants."
+        },
+        {
+          "id": "D",
+          "text": "They must be re-imported from the source",
+          "textKo": "원본 파일에서 처음부터 다시 가져와야 한다",
+          "correct": false,
+          "explanationKo": "[오답] 원본 스펙이 남아 있다면 다시 가져오는 대신 활성 상태의 해소 결과를 바꿀 수 있습니다.",
+          "explanationEn": "Re-importing the source is unnecessary when the authored opinions remain intact."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 작성 오피니언은 보존됩니다.\n\nactive=false는 원본 스펙의 삭제가 아닙니다. 비활성 프림 자체는 조회 가능하지만 기본 순회에서 제외되고 자손은 합성되지 않습니다. 비활성 오피니언을 제거하거나 충분히 강한 active=true를 작성하면 다른 합성 및 로드 조건에 따라 계층을 복구할 수 있습니다.\n\n복습: 프림 메타데이터와 컴포지션.",
+      "sourceIds": [
+        "R07",
+        "R06",
+        "R24"
+      ],
+      "tags": [
+        "practice-extra",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Deactivation preserves the original authored opinions. Setting active = false excludes the prim from normal traversal and prevents composition of its descendants, while the inactive prim itself remains inspectable. Removing the deactivation or authoring a sufficiently strong true opinion can restore the hierarchy. Remember: deactivation is reversible, not deletion."
+    },
+    {
+      "id": "Q-D4-035",
+      "domainId": "D4",
+      "objectiveId": "4.6",
+      "lessonIds": [
+        "L-D4-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "100 racks reference the same asset, but instanceable is not set. Do they share scenegraph structure?",
+      "stemKo": "랙 100개가 같은 에셋을 레퍼런스(Reference)하지만 instanceable은 설정되지 않았습니다. 이들이 씬그래프 구조를 공유합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only if all 100 racks are authored in the same sublayer",
+          "textKo": "100개 랙이 모두 같은 서브레이어에 작성된 경우에만",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 같은 파일이면 공유] 레이어 위치는 인스턴싱 여부를 정하지 않습니다.",
+          "explanationEn": "Authoring all references in one sublayer does not automatically enable native instancing."
+        },
+        {
+          "id": "B",
+          "text": "Yes; referencing the same file always makes them share a prototype",
+          "textKo": "그렇다. 같은 파일을 레퍼런스하면 항상 프로토타입 하나를 공유한다",
+          "correct": false,
+          "explanationKo": "[오답] 같은 파일을 참조하는 것만으로 네이티브 프로토타입이 공유되지는 않습니다. 실제 인스턴싱 상태를 확인해야 합니다.",
+          "explanationEn": "Sharing the same referenced file does not itself enable native prototype sharing; check actual instancing state."
+        },
+        {
+          "id": "C",
+          "text": "No; references alone do not instance, so each rack has its own prims",
+          "textKo": "아니다. 레퍼런스만으로는 인스턴싱되지 않아 랙마다 자기 프림을 가진다",
+          "correct": true,
+          "explanationKo": "[정답] 레퍼런스는 원본을 공유하지만, 장면 안에서는 랙마다 프림이 따로 만들어집니다. 공유하려면 instanceable을 지정해야 합니다.",
+          "explanationEn": "Native instancing must be enabled for eligible equivalent prims; ordinary references do not automatically create such shared prototypes."
+        },
+        {
+          "id": "D",
+          "text": "Yes, but only when the referenced asset is stored as .usdc",
+          "textKo": "그렇다. 단, 레퍼런스된 에셋이 .usdc로 저장된 경우에만",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 바이너리면 공유] 저장 포맷은 인스턴싱과 관계가 없습니다. .usda든 .usdc든 instanceable 지정이 있어야 공유됩니다.",
+          "explanationEn": "USDC encoding does not enable scenegraph instancing by itself."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 일반 레퍼런스만으로 네이티브 씬그래프 인스턴싱이 활성화되지는 않습니다.\n\n각 랙에는 독립적으로 합성된 프림 계층이 있지만 파일, 레이어 또는 렌더 리소스의 구현 수준 캐싱은 공유될 수 있습니다. 프로토타입 공유와 모든 메모리의 복제를 혼동하지 않습니다.\n\n복습: L-D4-06.",
+      "sourceIds": [
+        "R26",
+        "R19"
+      ],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs",
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      },
+      "explanationEn": "Ordinary references do not enable native scenegraph instancing. Racks have independently composed prim hierarchies, though implementations may share cached layers or rendering resources. Prototype sharing is distinct from all memory duplication."
+    },
+    {
+      "id": "Q-D2-005",
+      "domainId": "D2",
+      "objectiveId": "2.1",
+      "lessonIds": [
+        "L-D2-01"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Fifty bolt prims should all pick up a change made once on a shared class prim. Which arc provides this broadcast?",
+      "stemKo": "볼트 프림 50개가 공유 클래스 프림(Class Prim)에서 한 번 수정한 내용을 모두 받아야 합니다. 이런 전파를 제공하는 아크는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Relocates",
+          "textKo": "리로케이트(Relocates)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 이름이 낯설면 고급 기능이 정답] 리로케이트는 합성된 프림을 다른 경로로 옮기는 기능입니다. 수정 전파와는 관계가 없습니다.",
+          "explanationEn": "Relocates changes the namespace location of composed prims, rather than broadcasting a class opinion."
+        },
+        {
+          "id": "B",
+          "text": "Payloads",
+          "textKo": "페이로드(Payload)",
+          "correct": false,
+          "explanationKo": "[오답] 페이로드는 내용을 합성하고 로드 여부를 제어하는 아크입니다. 공유 클래스의 변경 전파를 위한 인헤릿과는 역할이 다릅니다.",
+          "explanationEn": "Payloads control content loading and do not provide class-based propagation of edits."
+        },
+        {
+          "id": "C",
+          "text": "Inherits",
+          "textKo": "인헤릿(Inherits)",
+          "correct": true,
+          "explanationKo": "[정답] 인헤릿을 사용하는 프림은 공유 클래스 오피니언을 합성에 제공받을 수 있습니다. 더 강한 오피니언이 없다면 변경된 값이 해소 결과에 반영됩니다.",
+          "explanationEn": "All bolt prims inheriting the class can receive its revised opinions, subject to stronger overrides."
+        },
+        {
+          "id": "D",
+          "text": "Sublayers",
+          "textKo": "서브레이어(Sublayer)",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어로 일괄 수정] 서브레이어는 같은 경로에 오피니언을 겹칠 뿐입니다. 경로가 서로 다른 50개 프림에 한 번에 전파하지 못합니다.",
+          "explanationEn": "Sublayers stack opinions at corresponding paths but do not automatically broadcast one class edit across many different paths."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 인헤릿은 공유 클래스의 오피니언을 여러 프림에 제공하는 데 적합합니다.\n\n클래스를 수정하면 이를 상속하는 프림들의 합성 결과에 변경이 반영될 수 있습니다. 단, 각 볼트에 더 강한 오피니언이 있으면 해당 값은 그대로일 수 있습니다. 공유 정의의 수정과 최종 해소 값의 변경을 구분하세요.\n\n복습: 컴포지션 메커니즘 개요.",
+      "sourceIds": [
+        "R12",
+        "SRC-TR-ARCS"
+      ],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "An inherits arc allows prims to receive opinions from a shared class prim. Changing the class can propagate a common update to all inheriting bolt prims, while stronger local opinions may override the inherited values. Remember: inherits broadcasts a common class definition."
+    },
+    {
+      "id": "Q-D3-003",
+      "domainId": "D3",
+      "objectiveId": "3.1",
+      "lessonIds": [
+        "L-D3-01"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A team adds a new sublayer every time someone makes a fix, and now has 40 sublayers. What is the main problem?",
+      "stemKo": "한 팀이 누군가 수정할 때마다 서브레이어(Sublayer)를 새로 추가해 40개가 되었습니다. 주된 문제는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Each extra sublayer doubles the time it takes to render the shot",
+          "textKo": "서브레이어가 하나 늘 때마다 샷 렌더 시간이 두 배가 된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레이어 수 = 성능 폭발] 레이어 수와 렌더 시간은 그런 관계가 아닙니다. 핵심 문제는 구조입니다.",
+          "explanationEn": "There is no rule that each additional sublayer doubles render time; the main problem is maintainability."
+        },
+        {
+          "id": "B",
+          "text": "Sublayers cannot hold fixes; fixes must go into the asset file",
+          "textKo": "서브레이어는 수정을 담을 수 없고, 수정은 에셋 파일에 해야 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 수정은 원본에만] 서브레이어에도 수정 오피니언을 적을 수 있습니다. 문제는 수정마다 레이어를 새로 만드는 방식입니다.",
+          "explanationEn": "Sublayers can contain corrective opinions; creating a separate layer for every fix is the issue."
+        },
+        {
+          "id": "C",
+          "text": "USD refuses to open a stage once it has more than 32 sublayers",
+          "textKo": "USD는 서브레이어가 32개를 넘는 스테이지를 열지 않는다",
+          "correct": false,
+          "explanationKo": "[오답] 일반적인 32개 서브레이어 제한은 없습니다. 레이어 수만으로 열기 성공·실패를 단정할 수 없으며 핵심 문제는 책임과 이력 관리입니다.",
+          "explanationEn": "OpenUSD has no general 32-sublayer limit of this kind."
+        },
+        {
+          "id": "D",
+          "text": "It mixes version history into workstream layers, blurring ownership",
+          "textKo": "버전 이력을 워크스트림 레이어에 섞어 소유권을 흐린다",
+          "correct": true,
+          "explanationKo": "[정답] 레이어는 '누가 책임지는가'를 나타내야 하는데, 수정 이력이 섞이면 어느 레이어가 누구 것인지 알 수 없게 됩니다.",
+          "explanationEn": "Mixing individual revisions into the layer stack obscures which team owns each contribution."
+        }
+      ],
+      "answer": "D",
+      "explanationKo": "정답: D. 워크스트림 구조와 버전 이력을 혼동한 것이 문제입니다.\n\n왜 그런가요?\n레이어 스택은 책임 구조이고, 수정 이력은 Git이나 에셋 관리 시스템이 다룰 일입니다. 수정마다 레이어를 쌓으면 충돌이 생겼을 때 누구에게 물어야 할지 알 수 없습니다.\n\n기억 팁: 구조는 레이어로, 이력은 버전 관리로.\n\n다시 볼 곳: 레슨 「레이어 스택으로 워크스트림 모델링」 본문 4번째 문단",
+      "sourceIds": [
+        "R14"
+      ],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      },
+      "explanationEn": "Creating a new sublayer for each fix mixes version history with workstream structure. The resulting stack makes ownership and conflict diagnosis difficult. Keep stable layers aligned with responsibilities and track revisions using version control or asset management. Remember: layers express structure; version control records history."
+    },
+    {
+      "id": "Q-D4-004",
+      "domainId": "D4",
+      "objectiveId": "4.1",
+      "lessonIds": [
+        "L-D4-01"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Which capability-to-outcome pairing is most accurate?",
+      "stemKo": "기능과 결과를 가장 정확하게 짝지은 것은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Non-destructive layering → fewer overwrites between teams",
+          "textKo": "비파괴 레이어링 → 팀 간 덮어쓰기 감소",
+          "correct": true,
+          "explanationKo": "[정답] 팀마다 자기 레이어에 쓰므로 동시에 작업해도 서로의 파일을 덮어쓰는 일이 줄어듭니다.",
+          "explanationEn": "Separate layers allow teams to author their contributions without directly overwriting each other's files. Conflicting opinions still require composition and coordination policies."
+        },
+        {
+          "id": "B",
+          "text": "Variant sets → guaranteed real-time physics for every robot",
+          "textKo": "배리언트 세트 → 모든 로봇의 실시간 물리 성능 보장",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 아무 기능이나 성능과 연결] 배리언트는 대안을 고르는 기능입니다. 물리 성능과는 관계가 없습니다.",
+          "explanationEn": "Variant sets select configurations; they do not guarantee real-time physics performance."
+        },
+        {
+          "id": "C",
+          "text": "Payloads → more accurate materials in every renderer",
+          "textKo": "페이로드 → 모든 렌더러에서 더 정확한 재질",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 로딩 기능 = 품질 기능] 페이로드는 로딩을 제어합니다. 재질 정확도와는 관계가 없습니다.",
+          "explanationEn": "Payloads control loading rather than guaranteeing material accuracy across renderers."
+        },
+        {
+          "id": "D",
+          "text": "USDA text format → smaller files than binary USDC",
+          "textKo": "USDA 텍스트 포맷 → 바이너리 USDC보다 작은 파일",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 텍스트가 가볍다] 큰 데이터에서는 보통 텍스트가 바이너리보다 큽니다.",
+          "explanationEn": "USDA is human-readable, but USDC is generally more compact for large numerical scene data."
+        }
+      ],
+      "answer": "A",
+      "explanationKo": "정답: A. 비파괴 레이어링 → 덮어쓰기 감소가 정확합니다.\n\n왜 그런가요?\n효과를 말할 때는 각 기능이 실제로 해결하는 문제와 짝지어야 합니다. 레이어는 협업, 레퍼런스·인스턴싱은 반복과 메모리, 페이로드는 로딩, 공통 장면 기술은 도구 간 변환 문제를 줄입니다.\n\n기억 팁: 기능은 자기가 푸는 문제와만 짝짓는다.\n\n다시 볼 곳: 레슨 「이해관계자 가치」 본문 2번째 문단\n\n레이어 분리는 직접 파일 덮어쓰기를 줄일 수 있지만 동일 프로퍼티의 경쟁 오피니언이나 팀 간 조율이 없어지는 것은 아닙니다.",
+      "sourceIds": [
+        "R21",
+        "R14"
+      ],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      },
+      "explanationEn": "Non-destructive layering can reduce direct overwrites between teams by keeping authoring contributions in separate files. This is a capability-to-outcome match: layering addresses collaboration, while payloads address loading and instancing addresses repeated data. Remember: match a feature to the problem it actually addresses."
+    },
+    {
+      "id": "Q-D4-005",
+      "domainId": "D4",
+      "objectiveId": "4.1",
+      "lessonIds": [
+        "L-D4-01"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Besides the expected outcome, what should a stakeholder benefit statement include?",
+      "stemKo": "기대 결과 외에 이해관계자 이점 설명에 포함해야 하는 것은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Nothing else; a clear outcome speaks for itself",
+          "textKo": "없다. 분명한 결과는 그 자체로 충분하다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 결과만 말하면 된다] 전제를 숨기면 결과가 나오지 않았을 때 이유를 설명할 수 없습니다.",
+          "explanationEn": "An outcome alone conceals the conditions needed to achieve it."
+        },
+        {
+          "id": "B",
+          "text": "Only the vendor's marketing claims about USD",
+          "textKo": "USD에 관한 벤더의 마케팅 주장만",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 공급사 자료가 근거] 마케팅 주장은 우리 환경에서 검증된 것이 아닙니다.",
+          "explanationEn": "Vendor marketing does not establish that the benefit will occur in the team's specific workflow."
+        },
+        {
+          "id": "C",
+          "text": "Its assumptions and the remaining integration work",
+          "textKo": "전제 조건과 남은 통합 작업",
+          "correct": true,
+          "explanationKo": "[정답] 도구가 필요한 기능을 지원하는지, 교육이 필요한지(전제), 변환기·검증 스크립트처럼 아직 해야 할 일(통합 작업)을 함께 적습니다.",
+          "explanationEn": "Stating prerequisites and remaining integration work supports an informed decision about the expected benefit."
+        },
+        {
+          "id": "D",
+          "text": "A list of every OpenUSD feature the team might use someday",
+          "textKo": "팀이 언젠가 쓸지도 모르는 OpenUSD 기능 목록 전체",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 많이 보여 줄수록 좋다] 쓰지 않을 기능 목록은 판단을 흐립니다. 이번 결과와 관련된 전제가 중요합니다.",
+          "explanationEn": "Unrelated future features do not clarify what is necessary for the current outcome."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 전제 조건과 남은 통합 작업을 함께 적습니다.\n\n왜 그런가요?\n이점 설명은 '이 조건이 맞으면, 이 일을 더 하면, 이런 결과가 기대된다'는 형태여야 합니다. 전제와 남은 일을 밝혀야 의사결정자가 비용과 위험을 함께 판단할 수 있습니다.\n\n기억 팁: 결과 + 전제 + 남은 일.\n\n다시 볼 곳: 레슨 「이해관계자 가치」 본문 3번째 문단",
+      "sourceIds": [
+        "R21"
+      ],
+      "tags": [
+        "skill:기억",
+        "v2"
+      ],
+      "review": {
+        "status": "guide-aligned",
+        "methods": [
+          "study-guide-task"
+        ],
+        "reviewedOn": "2026-12-10"
+      },
+      "explanationEn": "Include the assumptions under which the expected outcome is achievable and the remaining integration work, such as converter changes, tool support, training or validation. This lets stakeholders assess the costs and risks as well as the proposed benefit. Remember: outcome, assumptions and remaining work."
+    },
+    {
+      "id": "Q-D1-013",
+      "domainId": "D1",
+      "objectiveId": "1.2",
+      "lessonIds": [
+        "L-D1-02"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "After an asset is referenced into a new scene, one of its relationship targets no longer resolves. What is the most likely reason?",
+      "stemKo": "에셋을 새 씬에 레퍼런스(Reference)한 뒤, 그 에셋의 릴레이션십(Relationship) 타깃 하나가 더 이상 해석되지 않습니다. 가장 가능성 높은 이유는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Relationships only work when the layer is saved as .usdc",
+          "textKo": "릴레이션십은 레이어를 .usdc로 저장했을 때만 동작한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 포맷이 기능을 정한다] 텍스트든 바이너리든 릴레이션십은 똑같이 동작합니다.",
+          "explanationEn": "USDA text and USDC binary encode the same relationship semantics. Inspect whether the target can map into the referenced namespace rather than converting the file format."
+        },
+        {
+          "id": "B",
+          "text": "References delete every relationship target in the asset",
+          "textKo": "레퍼런스하면 에셋의 모든 릴레이션십 타깃이 삭제된다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 레퍼런스는 연결을 끊는다] 매핑 가능한 내부 타깃은 새 위치로 변환될 수 있습니다. 레퍼런스가 모든 타깃을 삭제하는 것은 아닙니다.",
+          "explanationEn": "References do not delete every target; internal targets can map correctly."
+        },
+        {
+          "id": "C",
+          "text": "The target points to a prim outside the referenced subtree",
+          "textKo": "타깃이 레퍼런스된 범위(서브트리) 밖의 프림을 가리킨다",
+          "correct": true,
+          "explanationKo": "[정답] 레퍼런스는 지정한 서브트리를 합성합니다. 그 범위 밖의 타깃은 매핑되지 않거나 새 씬에서 해석되지 않을 수 있습니다.",
+          "explanationEn": "A target outside the referenced subtree may fail namespace mapping or resolution; the presence of a similarly named prim in the receiving scene does not by itself guarantee a valid mapped target."
+        },
+        {
+          "id": "D",
+          "text": "The target must be time-sampled to survive composition",
+          "textKo": "컴포지션을 통과하려면 타깃에 타임 샘플이 있어야 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 어트리뷰트 규칙을 적용] 릴레이션십은 타임 샘플을 가질 수 없고, 해석 여부와도 관계가 없습니다.",
+          "explanationEn": "Relationships do not support time-sampled targets. The missing target should be diagnosed through namespace mapping and composition, not by adding time samples."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 레퍼런스된 서브트리 밖을 가리키는 타깃은 해석되지 않을 수 있습니다.\n\n왜 그런가요?\n에셋 내부 타깃은 해당 경로가 매핑 가능하고 합성 결과에 필요한 대상이 존재할 때 새 위치에서도 유효할 수 있습니다. 외부 타깃은 참조 범위를 벗어나므로 매핑되지 않거나 필요한 대상이 없을 수 있습니다. 내부 연결도 합성 및 로드 상태에 따라 검증해야 합니다.\n\n기억 팁: 내부 경로는 매핑 가능 여부를, 외부 경로는 참조 경계와 해석 결과를 확인하세요.\n\n복습: 어트리뷰트와 릴레이션십.",
+      "sourceIds": [
+        "R03",
+        "R28"
+      ],
+      "tags": [
+        "skill:이해",
+        "v2"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "A reference imports a selected subtree. Eligible internal relationship targets map into the new namespace; targets outside that subtree may not resolve."
+    },
+    {
+      "id": "Q-D1-036",
+      "domainId": "D1",
+      "objectiveId": "1.5",
+      "lessonIds": [
+        "L-D1-05"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "A teammate converts an asset from .usda to .usdc, hoping tool B will then understand a custom 'sss:payloadKg' property. Why will this not help?",
+      "stemKo": "팀원이 툴 B가 커스텀 프로퍼티 'sss:payloadKg'를 이해하기를 기대하며 에셋을 .usda에서 .usdc로 변환합니다. 이것이 도움이 되지 않는 이유는 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It will help, because binary files describe the meaning of every property",
+          "textKo": "도움이 된다. 바이너리 파일은 모든 프로퍼티의 의미를 설명해 담기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 바이너리는 더 똑똑하다] .usdc는 값과 타입을 저장할 뿐, 그 값이 무슨 뜻인지는 담지 않습니다.",
+          "explanationEn": "USDC stores values and types efficiently but does not automatically define the intended semantics of custom properties."
+        },
+        {
+          "id": "B",
+          "text": "Encoding adds no meaning; tool B needs agreed semantics and support",
+          "textKo": "인코딩은 의미를 더하지 않는다. 툴 B가 그 의미를 알고 지원해야 한다",
+          "correct": true,
+          "explanationKo": "[정답] 텍스트를 바이너리로 바꿔도 내용은 같습니다. 'sss:payloadKg'가 무엇인지는 팀이 합의하고 툴 B가 지원해야 해석됩니다.",
+          "explanationEn": "Changing the encoding preserves the data; tool B must still understand the agreed meaning of sss:payloadKg."
+        },
+        {
+          "id": "C",
+          "text": "Custom properties are always deleted when a file is exported",
+          "textKo": "파일을 내보낼 때 커스텀 프로퍼티는 항상 삭제되기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 모르는 값은 버려진다] 정상적으로 저장하면 커스텀 프로퍼티도 그대로 남습니다. 문제는 받는 쪽이 의미를 모른다는 점입니다.",
+          "explanationEn": "Custom properties are not inherently removed by saving or export. The issue here is interpretation by the receiving tool."
+        },
+        {
+          "id": "D",
+          "text": ".usdc cannot store namespaced custom properties such as sss:",
+          "textKo": ".usdc는 sss: 같은 네임스페이스 커스텀 프로퍼티를 저장할 수 없기 때문",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 바이너리는 제약이 많다] .usdc도 네임스페이스가 있는 커스텀 프로퍼티를 그대로 저장합니다. 저장은 문제가 아닙니다.",
+          "explanationEn": "USDC can store namespaced custom properties, so the namespace is not an encoding limitation."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "정답: B. 인코딩을 바꿔도 의미는 생기지 않습니다.\n\n왜 그런가요?\n스키마의 가치는 '모두가 같은 뜻으로 이해한다'는 합의에 있습니다. 같은 문장을 손글씨로 쓰든 타자로 치든 읽는 사람이 그 단어를 모르면 뜻이 전달되지 않는 것과 같습니다.\n\n기억 팁: 포맷은 그릇, 의미는 합의.\n\n다시 볼 곳: 레슨 「스키마: 타입 스키마(IsA)와 API 스키마」 본문 4번째 문단",
+      "sourceIds": [
+        "R05"
+      ],
+      "tags": [
+        "skill:분석",
+        "v2"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Re-encoding USDA as USDC does not give a custom property new semantics. The receiving tool must understand what sss:payloadKg means through shared conventions, schemas, or other explicit support. Both encodings can preserve the same authored property data. Remember: format stores the data; agreement and implementation supply meaning."
+    }
+  ]
+}

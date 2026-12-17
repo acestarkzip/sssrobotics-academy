@@ -1,1 +1,943 @@
-{"domain":"D2","focusedHintsByQuestion":{"Q-D2-001":["What is composition in OpenUSD?","각 레이어의 작성 정보와 그것을 하나의 장면으로 해석하는 규칙을 구분하세요.","Distinguish authored layer data from the rules that resolve it into a scene."],"Q-D2-002":["Layout, lighting and animation teams each keep a separate layer, and all three layers write opinions for the same prim paths. Which composition mechanism stacks these whole layers?","세 팀은 같은 프림 경로에 작성합니다. 개별 프림을 가져오기보다 파일 전체를 겹치는 방식을 생각하세요.","All teams author the same prim paths; consider stacking whole files rather than importing individual prims."],"Q-D2-003":["Which mechanism works like a reference but also lets you choose whether its content is loaded?","외부 데이터를 가져오는 기능과 그 데이터를 필요할 때만 불러오는 기능을 비교하세요.","Compare importing external data with controlling whether that data is loaded."],"Q-D2-004":["Which statement about combining composition arcs is correct?","에셋의 구조를 나무 그림으로 표현하고 각 연결이 담당하는 요구를 표시하세요.","Draw the asset as a tree and label the requirement each connection serves."],"Q-D2-005":["Fifty bolt prims should all pick up a change made once on a shared class prim. Which arc provides this broadcast?","50개 볼트가 공유하는 정의를 별도 클래스에 두고 한 번 수정할 방법을 찾아보세요.","Look for a way to keep a shared definition in a class and edit it once for 50 bolts."],"Q-D2-006":["Which USDA snippet authors a reference to the default prim of robot.usda?","파일 경로는 @ 기호로 표현합니다. 대상 프림 경로를 생략하는 외부 아크의 선언을 찾으세요.","File paths use @ notation; identify an external arc that omits the target prim path."],"Q-D2-007":["A team needs: (1) one robot asset placed 30 times, (2) each robot can switch gripper type, (3) heavy CAD meshes load only on demand. Which combination fits?","30개 배치, 그리퍼 선택, 무거운 메시 로딩은 각각 별도의 요구사항입니다.","Thirty placements, gripper selection, and heavy mesh loading are three distinct requirements."],"Q-D2-008":["Which description of relocates is accurate?","원본 파일을 직접 이동하는 작업과 합성된 장면 경로의 매핑을 바꾸는 작업을 구분하세요.","Distinguish moving the original file from changing the composed scene's path mapping."],"Q-D2-009":["Which list shows the LIVRPS composition arcs in order from strongest to weakest?","문제의 여섯 글자 약어를 강한 쪽부터 읽으세요.","Read the six-letter mnemonic from strongest to weakest."],"Q-D2-010":["A root layer has subLayers = [@safety.usda@, @layout.usda@]. Both sublayers set the same attribute with different values. Which value appears on the stage?","두 파일의 이름이 아니라 subLayers 목록에서의 위치가 중요합니다.","The position in subLayers, not the names of the two files, matters."],"Q-D2-011":["Which statement about LIVRPS strength ordering is correct?","선택지마다 두 아크의 상대 위치를 같은 강도표에서 비교하세요.","Compare the relative positions of each pair on the same strength chart."],"Q-D2-012":["A robot prim references robot.usda, which sets sss:maxSpeed = 1.5. On the same prim, the selected variant 'safe' sets sss:maxSpeed = 0.25. There is no local opinion. Which value wins?","V와 R 중 어느 아크가 먼저 평가되는지 보고 두 속도 값을 비교하세요.","Determine which of V and R is stronger before comparing the two speed values."],"Q-D2-013":["A prim has a reference that sets x = 1 and a payload that sets x = 2. The payload is loaded, and there is no local opinion. What is x?","로드된 상태라고 해서 강도가 더 높아지는 것은 아닙니다. R과 P의 순서를 확인하세요.","Being loaded does not increase strength; check the order of R and P."],"Q-D2-014":["Two layers author different values for the same attribute. What decides which opinion is stronger?","파일의 특징과 장면에서 파일이 연결된 구조를 별개로 분류하세요.","Classify file characteristics separately from the structure connecting files to the scene."],"Q-D2-015":["A prim inherits from the class prim /_RobotBase, which sets x = 5. The prim also has a selected variant that sets x = 7. There is no local opinion. What is x, and why?","I와 V 중 강한 아크를 찾고 해당 값만 선택하세요.","Identify the stronger of I and V and select its value."],"Q-D2-016":["A shot's root layer references asset.usda. Inside asset.usda, the sublayer detail.usda sets color = red, while asset.usda itself sets color = blue. The shot authors no color. What is the composed color?","참조된 에셋 내부에서 루트와 서브레이어 중 어느 쪽이 더 강한지 생각하세요.","Inside the referenced asset, determine the relative strength of its root and sublayer."],"Q-D2-017":["You need to place the same workbench asset at five different locations in a cell. Which arc is the natural choice?","같은 원본을 여러 프림 위치에 배치하되 원본 연결을 유지해야 합니다.","The same source must be placed at several prim paths while retaining its link."],"Q-D2-018":["A product must be shown in red, blue or black, chosen per scene. Which arc fits?","색상은 원본을 복제할 이유가 아니라 장면별로 선택할 대안입니다.","Colors are scene-specific alternatives, not a reason to duplicate the source."],"Q-D2-019":["Lighting, layout and simulation-setup teams work on the same shot paths in parallel. Which structure best separates their contributions?","같은 샷의 세 팀 의견을 동시에 겹치면서 작성 파일을 분리할 수 있는지 생각하세요.","Consider combining three teams' opinions at shared shot paths while separating authoring files."],"Q-D2-020":["An environment includes a dense forest that most users do not need while editing robot paths. Which arc best lets them open the scene without it?","경로 편집 중에는 숲의 무거운 내용을 메모리에 올리지 않아도 되는 구조를 찾으세요.","Find a structure that avoids loading heavy forest content during path editing."],"Q-D2-021":["In a simple strength comparison at the same composed scalar property, which arc is designed to supply a weak baseline that stronger applicable opinions can override?","약한 기본값과 강한 재정의가 경쟁할 때 강도표의 어느 쪽인지 생각하세요.","Consider which end of the strength chart supplies a weak baseline rather than an override."],"Q-D2-022":["Forty sensor mounts across many robots must share a tilt angle that engineers can change in one place, while individual robots may still override it locally. Which design fits best?","공유 클래스의 각도와 로컬에서 작성하는 예외 값을 함께 지원해야 합니다.","The design must support a shared class angle and locally authored exceptions."],"Q-D2-023":["A requirement says: \"Assemble the factory from department contributions, place 200 identical racks, and let reviewers switch racks between 'empty' and 'stocked'.\" Which mapping is most appropriate?","부서별 겹치기, 랙 반복 배치, 재고 상태 선택을 서로 다른 문제로 나누세요.","Separate departmental layering, repeated rack placement, and inventory-state selection."],"Q-D2-024":["A prim references robot.usda without a prim path, but robot.usda has no defaultPrim. What happens?","대상 경로도 대표 프림 정보도 없으면 참조가 어느 프림을 가져올 수 있을까요?","If neither target path nor representative prim metadata exists, what prim can the reference import?"],"Q-D2-025":["By default, what does Usd.Stage.Open(path) do with payloads?","Stage.Open의 기본 로딩 정책과 명시적으로 로딩을 제한하는 정책을 구분하세요.","Distinguish the default Stage.Open load policy from an explicitly restricted policy."],"Q-D2-026":["A factory stage contains lightweight asset interfaces and heavy geometry behind payloads. A planner needs only the interfaces for an initial layout review. Which opening strategy best fits this goal?","첫 화면에 필요한 정보와 나중에 필요한 정보를 각각 적으세요.","List the information needed on opening separately from what is needed later."],"Q-D2-027":["Why should an asset's kind and identifying assetInfo be authored outside its payload?","로드하기 전에도 알아야 하는 정보와 로드 후 사용할 정보를 나누세요.","Separate information needed before loading from information used afterward."],"Q-D2-028":["All payloads in a cell stage are initially unloaded. Each robot is a separate payload root with no payload-bearing ancestor. The team needs Robot_07 and its payload descendants for inspection while other robots stay unloaded. What should the team do?","요구된 로드 범위를 트리에서 표시하고 형제 경로와 구분하세요.","Mark the required loading scope in a tree and distinguish sibling paths."],"Q-D2-029":["Which USDA syntax authors an internal reference to a prim in the containing layer stack, without an external asset identifier?","각 선언에서 에셋 식별자와 프림 경로의 구분 기호를 찾아보세요.","Identify delimiters for asset identifiers and prim paths in each declaration."],"Q-D2-030":["A teammate proposes turning every reference in a small 12-prim test scene into a payload \"for performance\", and believes this also fixes broken absolute texture paths. What is the best assessment?","팀원이 기대하는 두 효과를 각각 독립적으로 검증할 방법을 생각하세요.","Consider how to verify the two expected benefits independently."],"Q-D2-031":["An active, defined Conveyor prim has local kind=component with no competing kind opinion. Its payload is the only source of a Belt child. With that payload unloaded, is Belt present and is kind still component, respectively?","Belt와 kind의 작성 위치를 각각 표시하세요.","Mark where Belt and kind are authored."],"Q-D2-032":["What is the main idea of non-destructive editing in OpenUSD?","원본 파일의 보존과 새 수정의 작성 위치를 구분하세요.","Distinguish preserving the source file from where a new edit is authored."],"Q-D2-033":["Which specifier adds opinions to a prim without defining it?","프림의 정의 여부와 프로퍼티 선언 여부를 따로 판단하세요.","Determine prim definition and property declaration separately."],"Q-D2-034":["In the Python API, how do you make sure your edits are written into layout.usda rather than the root layer?","화면에서 보이는 값의 출처와 새 값을 쓰는 위치를 분리하세요.","Separate the source of a displayed value from the destination for a new edit."],"Q-D2-035":["The layout team needs to move Robot_01. The robot asset belongs to the mechanical team. What is the non-destructive approach?","형상과 배치의 소유 팀을 나누고 이번 수정이 어떤 정보에 해당하는지 표시하세요.","Separate geometry and placement ownership and identify the information being changed."],"Q-D2-036":["The layout team authors a stronger position override for Robot_01. The mechanical team updates only its geometry. The shot uses the updated asset, paths and composition structure remain compatible, and both contributions are loaded and unmasked. What happens?","형상과 위치를 두 열에 적고 각 값의 작성자를 표시하세요.","Write geometry and position in two columns and mark their authors."],"Q-D2-037":["Two teams author different positions for the same prim in two sublayers, and the stronger one wins. A manager says the conflict is resolved because both files are preserved. What is the best response?","합성된 화면과 두 팀이 합의한 설계 요구사항을 각각 생각하세요.","Consider the composed view separately from the design requirements agreed by the teams."],"Q-D2-038":["A vendor layer defines robot speed=1. A stronger layout sublayer is the edit target; speed=0.5 is authored there. What happens to the two layers?","두 레이어의 초기 상태와 편집 후 상태를 표로 작성하세요.","Draw a table of both layers before and after editing."],"Q-D2-039":["How many variants of a single variant set can be selected on a prim at the same time?","한 세트와 여러 세트에서 선택하는 경우를 나누어 보세요.","Separate selecting within one set from selecting across multiple sets."],"Q-D2-040":["Which statement about variant selections is true?","대안 내용과 대안을 고르는 정보를 구분하세요.","Separate the contents of alternatives from the information selecting them."],"Q-D2-041":["When designing a gripper variant set, where should the robot's shared mounting flange be authored?","모든 그리퍼에서 필요한 공통 플랜지와 대안별 부품을 분리하세요.","Separate the mounting flange common to all grippers from alternative-specific parts."],"Q-D2-042":["Which content can be authored inside a variant?","대안을 단순 수치 변경과 장면 구조 변경으로 나누어 생각하세요.","Consider alternatives as both value changes and scene-structure changes."],"Q-D2-043":["A prim declares a color variant set with one alternative red authoring x=1. There is no authored selection, applicable variant fallback, or other value source (including schema fallback) for x. What is the resolved value of x?","대안을 정의하는 단계와 실제 선택을 해소하는 단계를 분리하세요.","Separate defining alternatives from resolving an actual selection."],"Q-D2-044":["A prim's 'module' variant set has 'lift' selected, with 'conveyor' as the alternative. After stage.Flatten(), what does the flattened layer contain?","원본의 선택 구조와 현재 해소된 장면 데이터의 차이를 비교하세요.","Compare the original selection structure with the currently resolved scene data."],"Q-D2-045":["A defined active Robot has a gripper variant set whose only child definitions are Cup in suction and FingerL in twoFinger. Both selections succeed in sequence, first suction then twoFinger, with no other child opinions or load restrictions. Which prim paths are composed in each selection?","각 선택 시점의 프림 트리를 따로 그려 보세요.","Draw the prim tree separately at each selection."],"Q-D2-046":["An authored value does not appear on the stage. What is the recommended first step?","의도한 결과와 실제 결과가 다른 지점을 하나씩 표시하세요.","Mark each difference between the intended and observed results."],"Q-D2-047":["A layout team authored a robot's position in the intended layer, but the composed value differs. The layer participates in the stage and the prim path is correct. What should the team investigate next before adding another override?","경로와 레이어 참여가 이미 맞으므로 프로퍼티 스펙의 강도 및 질의 시간을 확인하세요.","Path and layer participation are confirmed; check property-spec strength and query time."],"Q-D2-048":["Your camera override lives inside the 'wideLens' variant, but the stage shows the old camera settings. Which check is most relevant?","작성된 대안과 현재 해소된 선택을 비교하세요.","Compare the authored alternative with the composed selection."],"Q-D2-049":["A Python script set a value, but the change does not show up in the layer you expected. What is the most likely cause?","쓰기 대상, Set 성공 여부, 디스크 저장 여부를 구분하세요.","Separate authoring destination, Set success and saving to disk."],"Q-D2-050":["An animator authored time samples for a light's intensity, but a script calling attr.Get() reports no animated value. What should you check?","시간 인자가 없는 질의와 숫자 시점 질의의 차이를 생각하세요.","Compare queries without a time argument and at numeric time."],"Q-D2-051":["You authored sss:payloadKg = 12 in my_edit.usda, but the stage reports 5. The property stack shows site_override.usda (5) above my_edit.usda (12). What is the correct conclusion?","스택의 위쪽에 있는 5와 아래쪽에 있는 12가 같은 프로퍼티에 경쟁합니다.","The upper value 5 and lower value 12 in the stack compete for the same property."],"Q-D2-052":["A prim's override is authored correctly in a participating layer, but the prim is missing from the stage's default traversal of active, loaded, defined, non-abstract prims. Which cause should you check?","파일에 스펙이 존재한다는 사실과 순회 필터를 통과한다는 사실을 구분하세요.","Distinguish a spec existing in a file from meeting the traversal filter."],"Q-D2-053":["Sublayers, references, payloads and variant sets are each a different way of combining scene description. What is each of these methods called?","장면 설명을 합성하는 각각의 연결 메커니즘을 묶어 부르는 용어를 찾으세요.","Find the collective term for each mechanism that combines scene description."],"Q-D2-054":["In a .usda file, a prim must pull in /Library/Bolt, which lives in that same file. Which metadata line does this?","프림 경로와 외부 에셋 식별자를 나타내는 기호를 비교하세요.","Compare notation for a prim path and an external asset identifier."],"Q-D2-055":["Which composition arc makes an already composed prim appear at a different path in the scene?","원본 파일을 수정하는 이름 변경과 도입된 경로의 매핑을 비교하세요.","Compare renaming source data with remapping an introduced namespace path."],"Q-D2-056":["A robot asset referenced into a cell contains a payload for its heavy mesh and a variant set for grippers. A reviewer says this is invalid because 'a prim can use only one composition arc'. Who is right?","참조 안에서 메시 로딩과 그리퍼 선택이 독립적으로 동작하는지 생각하세요.","Consider whether mesh loading and gripper selection can work independently inside a reference."],"Q-D2-057":["Two sublayers disagree on a value, and safety.usda was re-saved more recently than layout.usda. Does the newer save make its opinion stronger?","파일을 최근에 저장했다는 사실이 스택 순서를 변경하는지 판단하세요.","Ask whether saving a file more recently changes its stack position."],"Q-D2-058":["/Cell/R1 references an asset with speed 1.5 and inherits a class with speed 0.5. With no local opinion, what is the resolved speed?","속도의 크기가 아니라 값이 작성된 출처에 주목하세요.","Focus on where each speed was authored rather than its magnitude."],"Q-D2-059":["In the LIVERPS form of the strength order, what does the letter E stand for, and where does it sit?","LIVERPS에서 추가된 E가 뜻하는 경로 변경 메커니즘과 양옆의 글자를 찾으세요.","Identify the path-changing mechanism denoted by E in LIVERPS and its neighboring letters."],"Q-D2-060":["The referenced asset's root sets reach=2.0 and its sublayer sets 5.0. A loaded payload directly on the same shot prim sets 9.0. All are valid scalar defaults, with no other competing value sources. What reach resolves?","숫자의 크기가 아니라 내부 레이어와 직접 아크의 강도를 비교하세요.","Compare internal layer and direct arc strength, not magnitudes."],"Q-D2-061":["Every safety sign gets its color from a shared class prim, with no stronger competing color opinions. Which composition arc enables a single edit to the class to update the signs?","표지마다 값을 복사하는 것과 공통 출처를 공유하는 것을 비교하세요.","Compare copying a value onto each sign with sharing a source."],"Q-D2-062":["The lighting, layout and animation teams all need to edit the same /World scene paths at the same time, each in their own file. Which arc fits?","세 팀의 /World 경로는 동일하므로 경로를 이동하지 않고 파일을 겹쳐야 합니다.","All teams use the same /World paths, so stack files without remapping paths."],"Q-D2-063":["A material library needs a weak baseline roughness that yields to stronger applicable opinions in a direct scalar property conflict. Which composition arc expresses that intent?","기준값을 다른 값으로 덮어쓸 수 있으려면 상대 강도가 어떠해야 할까요?","What relative strength allows a baseline to be overridden?"],"Q-D2-064":["A warehouse scene needs 200 identical pallets on the floor, three paint schemes to choose from per pallet, and high-resolution scan meshes that load only for close-up review. Which combination fits?","팔레트의 위치 반복, 페인트 대안, 고해상도 스캔 로딩을 각각 분리하세요.","Separate repeated pallet placement, paint alternatives, and high-resolution scan loading."],"Q-D2-065":["In the strength order, how does a payload compare with a reference on the same prim?","같은 프림의 R과 P 위치를 강도 순서에서 직접 비교하세요.","Compare R and P directly in the strength order for the same prim."],"Q-D2-066":["R1 and R2 are independent locally defined sibling prims. Each has a valid loaded payload that exclusively contributes one Mesh child; neither has other children. Only R2 is unloaded. Does R2 remain, and how many children do R2 and R1 have respectively?","로컬에 정의된 프림과 페이로드만 제공하는 자식을 구분하세요.","Separate locally defined prims from payload-only children."],"Q-D2-067":["A robot asset puts its heavy mesh behind a payload. When the payload is unloaded, artists must still tell what each robot is. What should stay outside the payload?","무거운 형상을 제외해도 식별에 필요한 메타데이터와 경계 정보를 남기는 위치를 생각하세요.","Consider where to keep identification metadata and bounds when heavy geometry is excluded."],"Q-D2-068":["A lead wants to convert every reference in the library into a payload, including 2 KB bolt assets, and expects this to also fix broken absolute texture paths. What is the best assessment?","2KB 에셋의 로드 제어 이점과 절대 경로 문제의 해결책은 별개의 판단입니다.","For 2 KB assets, load-control benefit and absolute-path repair are separate decisions."],"Q-D2-069":["In a non-destructive workflow, what does each team edit?","원본을 공유하되 팀마다 변경 사항을 기록하는 책임 경계를 떠올리세요.","Think of authoring ownership boundaries while sharing the source asset."],"Q-D2-070":["Layout authored a stronger sparse translation override on Robot_01. The shot now uses an updated source with new mesh and color, compatible prim paths and transform stack, and no stronger opinions masking those updates. What does the shot show?","변경된 원본 프로퍼티와 배치팀이 작성한 이동 값이 직접 경쟁하는지 확인하세요.","Check whether the updated source properties compete with the authored translation."],"Q-D2-071":["Lighting and layout each author /World/Lamp.intensity with different values in their own layers. Both layers are kept, and the scene shows the lighting value. Is the disagreement resolved?","두 레이어가 보존된 사실과 intensity에 대한 작성 책임 합의는 구분해야 합니다.","Distinguish preservation of both layers from agreement over intensity ownership."],"Q-D2-072":["A robot prim has two available variant sets, 'gripper' and 'lod', each containing valid alternatives. What is the maximum number of simultaneous valid variant selections across these two sets?","선택 제한이 프림 전체에 적용되는지 각 세트에 적용되는지 생각하세요.","Does the selection limit apply to the whole prim or to each set?"],"Q-D2-073":["Where does a variant selection live in OpenUSD?","선택을 클릭한 UI와 실제 저장되는 USD 오피니언을 구분하세요.","Distinguish the UI used to select a variant from the authored USD opinion."],"Q-D2-074":["An asset defines a 'color' variant set with red, blue and green, but no layer authors a selection and there is no fallback. What is applied?","정의한 대안 수와 실제 선택된 대안 수가 반드시 같은지 생각하세요.","Ask whether the number of defined alternatives must match the number actually selected."],"Q-D2-075":["Before delivery, a vendor flattens the whole composed stage using Stage.Flatten() with the suction gripper selected. Later the client wants to select the magnetic gripper using the delivered layer. What is the situation?","납품 파일에서 선택 목록을 다시 사용할 수 있는지를 먼저 확인하세요.","First determine whether the delivered file still has a usable selection list."],"Q-D2-076":["An animator authored time samples in a weaker layer, but the robot's speed remains constant at numeric time codes. A stronger layer may supply a default. What evidence best distinguishes the cause?","숫자 시간에서 실제 값을 공급한 스펙과 더 강한 기본값 존재 여부를 함께 조사하세요.","Inspect the spec supplying the numeric-time value and whether a stronger default exists."],"Q-D2-077":["An artist writes over \"Robt_01\" (a typo for Robot_01) under /World to change its color. No error appears, yet the robot does not change. What happened?","경로 철자가 다르면 같은 프림으로 해석되지 않습니다. 정의 없는 오버라이드가 남을 수 있는지 생각하세요.","Different path spelling means a different prim; consider whether an undefined override may remain."],"Q-D2-078":["An artist's color opinion sits inside the 'damaged' variant of the robot, but the robot's variant selection in the shot is 'clean'. Which check in the diagnosis order catches this?","색상 오피니언이 작성된 damaged와 현재 선택된 clean을 비교하세요.","Compare the damaged alternative containing the color opinion with the selected clean alternative."]},"questionConceptByItem":{"Q-D2-001":["What is composition in OpenUSD?","합성의 입력과 결과","Inputs and outputs of composition","작성된 개별 정보와 사용자에게 표시되는 결과 사이에 어떤 규칙이 적용되는지 판단하세요.","Identify what rules intervene between individual authored data and the displayed result."],"Q-D2-002":["Layout, lighting and animation teams each keep a separate layer, and all three layers write opinions for the same prim paths. Which composition mechanism stacks these whole layers?","동일 경로의 팀별 기여","Team contributions at matching paths","세 파일을 합친 후에도 동일한 프림 경로를 유지해야 한다는 조건을 기준으로 고르세요.","Choose based on the requirement that the same prim paths remain after combining all three files."],"Q-D2-003":["Which mechanism works like a reference but also lets you choose whether its content is loaded?","선택적인 데이터 참여","Selective participation of data","단순히 가져오는 기능과 가져온 내용의 참여를 켜거나 끌 수 있는 기능을 비교하세요.","Compare simple inclusion with inclusion whose contribution can be enabled or disabled."],"Q-D2-004":["Which statement about combining composition arcs is correct?","합성 아크의 중첩","Nested composition arcs","선택, 로드, 재사용이 같은 목적의 기능인지 서로 다른 역할인지 비교하세요.","Compare whether selection, loading and reuse serve identical or different roles."],"Q-D2-005":["Fifty bolt prims should all pick up a change made once on a shared class prim. Which arc provides this broadcast?","공통 정의를 통한 일괄 변경","Bulk changes through shared definitions","각 볼트에 값을 복사하는 방식과 여러 프림이 같은 클래스의 작성 정보를 받는 방식을 비교하세요.","Compare copying a value onto each bolt with multiple prims receiving authored data from a shared class."],"Q-D2-006":["Which USDA snippet authors a reference to the default prim of robot.usda?","외부 파일의 대표 대상","External file's representative target","프림 경로가 생략되어 있으므로 외부 에셋 파일을 가리키는 구문과 대표 프림 선택 규칙을 확인하세요.","With the prim path omitted, check external asset syntax and representative-prim selection."],"Q-D2-007":["A team needs: (1) one robot asset placed 30 times, (2) each robot can switch gripper type, (3) heavy CAD meshes load only on demand. Which combination fits?","재사용·선택·로드의 결합","Combining reuse, alternatives, and loading","세 요구사항에 각각 하나씩 대응하는 연결 방식을 고르고 결합이 가능한지 살피세요.","Match a mechanism to each of the three requirements and check whether they can coexist."],"Q-D2-008":["Which description of relocates is accurate?","합성 네임스페이스의 재매핑","Remapping the composed namespace","작성 원본의 프림 이름을 직접 변경하는 것과 합성된 경로를 다시 대응시키는 방식을 구분하세요.","Distinguish renaming source prims directly from remapping composed paths."],"Q-D2-009":["Which list shows the LIVRPS composition arcs in order from strongest to weakest?","강도 순서 기억과 적용","Recalling and applying strength order","약어의 각 글자를 해당 오피니언 출처에 연결하고, 순서를 뒤집거나 바꾼 선택지를 찾아보세요.","Associate each mnemonic letter with its opinion source and look for reversed or swapped orderings."],"Q-D2-010":["A root layer has subLayers = [@safety.usda@, @layout.usda@]. Both sublayers set the same attribute with different values. Which value appears on the stage?","서브레이어 목록의 우선순위","Sublayer list precedence","파일에 기록한 속성 이름이 같으므로 목록의 위치만 비교하고 시간이나 인코딩은 배제하세요.","With the same attribute authored in both files, compare list positions rather than dates or encodings."],"Q-D2-011":["Which statement about LIVRPS strength ordering is correct?","직접 강도 비교와 중첩 합성","Direct strength comparison versus nested composition","같은 스칼라 값의 단순 충돌에서는 순서를 비교합니다. 중첩 아크나 다른 값 출처는 실제 경로를 확인해야 합니다.","Compare the simple ordering for a direct scalar conflict; inspect actual paths for nested arcs and other value sources."],"Q-D2-012":["A robot prim references robot.usda, which sets sss:maxSpeed = 1.5. On the same prim, the selected variant 'safe' sets sss:maxSpeed = 0.25. There is no local opinion. Which value wins?","선택된 대안과 외부 에셋의 경쟁","Competition between an active alternative and an external asset","속도값의 숫자 크기가 아닌 값을 제공한 합성 아크의 상대적 강도를 비교하세요.","Compare the relative strength of the contributing arcs, not the numerical magnitude of speed."],"Q-D2-013":["A prim has a reference that sets x = 1 and a payload that sets x = 2. The payload is loaded, and there is no local opinion. What is x?","로드 여부와 값 우선순위","Load state versus value precedence","두 데이터 출처가 모두 장면에 참여한다는 조건에서 강도 규칙만 적용하세요.","Given that both sources participate, apply only the strength rules."],"Q-D2-014":["Two layers author different values for the same attribute. What decides which opinion is stronger?","오피니언의 구조적 강도","Structural opinion strength","파일 이름·크기·저장 시각을 그대로 두고 합성 순서만 바꾸는 경우를 생각하세요.","Imagine changing composition order without changing file names, sizes or timestamps."],"Q-D2-015":["A prim inherits from the class prim /_RobotBase, which sets x = 5. The prim also has a selected variant that sets x = 7. There is no local opinion. What is x, and why?","클래스와 대안의 값 충돌","Value conflict between class and alternative","로컬 오피니언이 없으므로 클래스에서 전달된 값과 활성 대안의 값만 비교하세요.","With no local opinion, compare only the class-contributed and active-alternative values."],"Q-D2-016":["A shot's root layer references asset.usda. Inside asset.usda, the sublayer detail.usda sets color = red, while asset.usda itself sets color = blue. The shot authors no color. What is the composed color?","참조 내부 스택의 값 선택","Value selection within a referenced stack","샷 쪽에서는 값이 없으므로 에셋 내부 루트와 그 하위 레이어의 관계만 먼저 해석하세요.","Since the shot contributes no value, resolve the asset root and its subordinate layer first."],"Q-D2-017":["You need to place the same workbench asset at five different locations in a cell. Which arc is the natural choice?","동일 에셋의 다중 배치","Multiple placements of one asset","작업대의 원본 정의를 보존하면서 배치된 각 위치에 독립적인 프림 경로를 가질 수 있는지 판단하세요.","Determine whether placements can have distinct prim paths while retaining the source workbench definition."],"Q-D2-018":["A product must be shown in red, blue or black, chosen per scene. Which arc fits?","제품 외관의 선택 가능한 대안","Selectable product appearances","색상을 서로 다른 장면에서 고르되 나머지 공통 구조를 유지한다는 요구에 집중하세요.","Focus on selecting colors per scene while retaining the rest of the shared structure."],"Q-D2-019":["Lighting, layout and simulation-setup teams work on the same shot paths in parallel. Which structure best separates their contributions?","협업 작업 영역의 분리","Separating collaborative workstreams","세 팀이 같은 장면을 읽되 독립적으로 수정해야 할 때, 선택지별로 작성 충돌과 소유권을 비교하세요.","Compare authoring conflicts and ownership for each option when three teams read the same scene but edit independently."],"Q-D2-020":["An environment includes a dense forest that most users do not need while editing robot paths. Which arc best lets them open the scene without it?","대규모 배경의 지연 참여","Deferred participation of large backgrounds","숲의 프림 정의를 삭제하는 것이 아니라 필요한 경우 다시 장면에 포함할 수 있는지를 확인하세요.","Check whether the forest can be included again when needed rather than deleting its prim definitions."],"Q-D2-021":["In a simple strength comparison at the same composed scalar property, which arc is designed to supply a weak baseline that stronger applicable opinions can override?","약한 기본값의 적용 조건","Conditions for a weak baseline","같은 스칼라 프로퍼티의 단순 비교에서 더 강한 유효 의견에 양보하는 구조를 찾습니다. 중첩 합성으로 무조건 일반화하지 않습니다.","Look for a baseline yielding to stronger applicable opinions in a direct scalar comparison, not an arbitrary nested-composition guarantee."],"Q-D2-022":["Forty sensor mounts across many robots must share a tilt angle that engineers can change in one place, while individual robots may still override it locally. Which design fits best?","공유 각도와 개별 예외","Shared tilt and individual exceptions","공통 각도를 한 출처에서 관리하면서 각 로봇이 독립적으로 예외를 작성할 수 있어야 합니다.","A single source must manage the shared tilt while individual robots can author their own exceptions."],"Q-D2-023":["A requirement says: \"Assemble the factory from department contributions, place 200 identical racks, and let reviewers switch racks between 'empty' and 'stocked'.\" Which mapping is most appropriate?","대형 공장 조립의 요구사항 분해","Decomposing factory assembly requirements","같은 경로의 부서별 작업, 반복 랙의 구조 공유, 선택 가능한 상태를 서로 다른 설계 결정으로 나누세요.","Separate department work on matching paths, shared rack structure, and selectable states into design decisions."],"Q-D2-024":["A prim references robot.usda without a prim path, but robot.usda has no defaultPrim. What happens?","대표 프림 정보의 필요성","Need for a representative prim","파일 경로만 전달된 참조가 어느 내부 프림을 포함해야 하는지 자동으로 결정할 수 있는지 확인하세요.","Ask whether a reference supplying only a file path can determine which internal prim to include."],"Q-D2-025":["By default, what does Usd.Stage.Open(path) do with payloads?","초기 스테이지 로딩 정책","Initial stage loading policy","함수 호출에 로딩 인자를 생략했을 때 API 기본 정책이 적용된다는 점을 기준으로 판단하세요.","Evaluate the API default policy when the load argument is omitted."],"Q-D2-026":["A factory stage contains lightweight asset interfaces and heavy geometry behind payloads. A planner needs only the interfaces for an initial layout review. Which opening strategy best fits this goal?","초기 작업 범위","Initial working set","표시 여부, 합성 참여 여부, 파일 구조 변경이 각각 어떤 영향을 주는지 비교하세요.","Compare the effects of display state, composition participation and file-structure changes."],"Q-D2-027":["Why should an asset's kind and identifying assetInfo be authored outside its payload?","에셋 식별 정보와 로드 경계","Asset identity and load boundaries","페이로드의 참여 상태를 바꿨을 때 각 정보의 출처가 유지되는지 추적하세요.","Trace whether each information source remains when payload participation changes."],"Q-D2-028":["All payloads in a cell stage are initially unloaded. Each robot is a separate payload root with no payload-bearing ancestor. The team needs Robot_07 and its payload descendants for inspection while other robots stay unloaded. What should the team do?","로드 규칙의 범위","Scope of load rules","로드 정책이 조상과 자손에 어떤 영향을 주는지, 이 문제의 독립 루트 조건을 함께 확인하세요.","Check the effect on ancestors and descendants together with the independent-root condition."],"Q-D2-029":["Which USDA syntax authors an internal reference to a prim in the containing layer stack, without an external asset identifier?","내부 레퍼런스 문법","Internal reference syntax","컴포지션 아크 선언과 릴레이션십 프로퍼티 선언을 구별한 뒤 외부 에셋 식별자의 유무를 확인하세요.","Distinguish composition-arc declarations from relationship properties, then check for an external asset identifier."],"Q-D2-030":["A teammate proposes turning every reference in a small 12-prim test scene into a payload \"for performance\", and believes this also fixes broken absolute texture paths. What is the best assessment?","로딩 최적화와 경로 해석","Loading optimization versus path resolution","가져오는 범위를 제어하는 기능이 절대 경로를 새 환경에 맞게 변환하는 기능인지 검토하세요.","Check whether controlling inclusion scope also translates absolute paths to a new environment."],"Q-D2-031":["An active, defined Conveyor prim has local kind=component with no competing kind opinion. Its payload is the only source of a Belt child. With that payload unloaded, is Belt present and is kind still component, respectively?","페이로드와 로컬 정보","Payload and local information","각 항목의 유일한 출처가 로드 규칙의 영향을 받는지 따로 판단하세요.","Evaluate separately whether each sole source is affected by the load rule."],"Q-D2-032":["What is the main idea of non-destructive editing in OpenUSD?","비파괴 작성 방식","Non-destructive authoring","파일 보관, 파일 잠금, 결과 내보내기, 레이어 작성의 역할을 비교하세요.","Compare the roles of version retention, file locking, exporting and layered authoring."],"Q-D2-033":["Which specifier adds opinions to a prim without defining it?","프림 스펙의 지정자","Prim specifiers","각 키워드가 정의 상태와 작성 오피니언에 어떤 영향을 주는지 비교하세요.","Compare how each keyword affects definition status and authored opinions."],"Q-D2-034":["In the Python API, how do you make sure your edits are written into layout.usda rather than the root layer?","편집 위치와 합성 강도","Edit destination versus strength","선택지의 동작이 작성 위치 지정인지, 강도나 파일 형태를 바꾸는 것인지 확인하세요.","Determine whether each action selects an authoring destination or changes strength or file representation."],"Q-D2-035":["The layout team needs to move Robot_01. The robot asset belongs to the mechanical team. What is the non-destructive approach?","팀별 작성 범위","Team authoring scope","각 선택지가 원본 연결, 다른 팀 파일, 이번 변경 범위에 미치는 영향을 비교하세요.","Compare effects on source connections, other teams' files and the scope of this change."],"Q-D2-036":["The layout team authors a stronger position override for Robot_01. The mechanical team updates only its geometry. The shot uses the updated asset, paths and composition structure remain compatible, and both contributions are loaded and unmasked. What happens?","희소 변경의 합성","Composition of sparse changes","갱신된 에셋의 경로와 기여 상태가 유지된다는 전제에서 동일 프로퍼티의 충돌인지 판단하세요.","Under the stated compatible-path and participation conditions, determine whether the edits compete at the same property."],"Q-D2-037":["Two teams author different positions for the same prim in two sublayers, and the stronger one wins. A manager says the conflict is resolved because both files are preserved. What is the best response?","합성 결과와 팀 의도","Composed result and team intent","두 파일이 남았다는 증거로 무엇을 확인할 수 있고 무엇은 추가 합의가 필요한지 판단하세요.","Determine what retaining both files demonstrates and what still requires agreement."],"Q-D2-038":["A vendor layer defines robot speed=1. A stronger layout sublayer is the edit target; speed=0.5 is authored there. What happens to the two layers?","편집 대상별 기록","Authoring by edit target","작성 대상과 합성 결과를 구분하여 각 레이어에 새 값이 실제 적혔는지 판단하세요.","Distinguish the edit target from the composed result and check which layer receives the new value."],"Q-D2-039":["How many variants of a single variant set can be selected on a prim at the same time?","대안 선택 개수","Cardinality of variant selection","세트별 선택값의 형태와 유효한 선택이 없는 상태를 함께 생각하세요.","Consider the form of the selection value per set and the possibility of no valid selection."],"Q-D2-040":["Which statement about variant selections is true?","선택 메타데이터","Selection metadata","선택지마다 작성 위치, 강도, 시간 샘플 중 어떤 규칙을 주장하는지 확인하세요.","Identify whether each choice makes a claim about authoring location, strength or time samples."],"Q-D2-041":["When designing a gripper variant set, where should the robot's shared mounting flange be authored?","공통 부품과 대안별 구조","Shared components versus alternative-specific structure","모든 그리퍼에서 플랜지가 동일해야 하므로 중복 작성과 선택 경계 밖의 구조를 비교하세요.","Since the flange is shared by all grippers, compare duplicated authoring with structure outside the selection boundary."],"Q-D2-042":["Which content can be authored inside a variant?","대안의 작성 범위","Variant authoring scope","선택지에 나온 값, 프림, 연결의 종류를 구분하고 일반 합성 제약도 고려하세요.","Classify the values, prims and links in the choices while considering normal composition constraints."],"Q-D2-043":["A prim declares a color variant set with one alternative red authoring x=1. There is no authored selection, applicable variant fallback, or other value source (including schema fallback) for x. What is the resolved value of x?","선택 및 값 출처","Selection and value sources","작성된 선택, 배리언트 폴백, 다른 값 출처가 있는지를 각각 확인하세요.","Check separately for an authored selection, variant fallback and other value sources."],"Q-D2-044":["A prim's 'module' variant set has 'lift' selected, with 'conveyor' as the alternative. After stage.Flatten(), what does the flattened layer contain?","현재 합성 결과의 단일화","Baking the current composed result","선택 가능한 원본 구조를 보존하는 작업인지 현재 보이는 결과를 기록하는 작업인지 구분하세요.","Distinguish preserving selectable source structure from recording the currently composed result."],"Q-D2-045":["A defined active Robot has a gripper variant set whose only child definitions are Cup in suction and FingerL in twoFinger. Both selections succeed in sequence, first suction then twoFinger, with no other child opinions or load restrictions. Which prim paths are composed in each selection?","선택별 프림 구조","Prim structure by selection","공통 루트와 대안별 자식의 작성 출처를 표시한 뒤 두 상태를 비교하세요.","Mark the common root and each child's authoring source before comparing the states."],"Q-D2-046":["An authored value does not appear on the stage. What is the recommended first step?","합성 문제 진단","Composition diagnostics","파일 수정 전에 대상 경로, 참여 레이어, 값 해소 조건을 확인할 수 있는 행동을 비교하세요.","Compare actions that check target paths, participating layers and resolution conditions before editing."],"Q-D2-047":["A layout team authored a robot's position in the intended layer, but the composed value differs. The layer participates in the stage and the prim path is correct. What should the team investigate next before adding another override?","프로퍼티의 값 출처 조사","Inspecting the property value source","레이어 참여와 경로가 확인되었으므로 현재 시점에 값을 공급하는 스펙을 조사하세요.","With participation and path confirmed, inspect the spec supplying the value at the current query time."],"Q-D2-048":["Your camera override lives inside the 'wideLens' variant, but the stage shows the old camera settings. Which check is most relevant?","배리언트 참여와 값 해소","Variant participation and value resolution","선택은 참여 여부를 결정하지만 더 강한 값이나 질의 시간이 최종 값에 영향을 줄 수 있습니다.","Selection determines participation; stronger values or query time can affect the final value."],"Q-D2-049":["A Python script set a value, but the change does not show up in the layer you expected. What is the most likely cause?","편집 대상과 저장","Edit target and persistence","작성 성공 여부, 실제 기록 위치, 디스크 저장 여부를 따로 추적하세요.","Trace authoring success, the actual write location and disk persistence separately."],"Q-D2-050":["An animator authored time samples for a light's intensity, but a script calling attr.Get() reports no animated value. What should you check?","기본 시간과 숫자 시간","Default and numeric time","숫자 시간의 값은 샘플이나 보간값, 더 강한 기본값 또는 폴백일 수 있습니다.","A numeric-time result may be a sample, interpolated value, stronger default or fallback."],"Q-D2-051":["You authored sss:payloadKg = 12 in my_edit.usda, but the stage reports 5. The property stack shows site_override.usda (5) above my_edit.usda (12). What is the correct conclusion?","스택에 나타난 값의 우선순위","Value precedence shown by the stack","5와 12가 서로 다른 작성 스펙에 존재하므로 스택에서 어느 값이 먼저 해석되는지 확인하세요.","Since 5 and 12 are authored in different specs, determine which is resolved first in the stack."],"Q-D2-052":["A prim's override is authored correctly in a participating layer, but the prim is missing from the stage's default traversal of active, loaded, defined, non-abstract prims. Which cause should you check?","정상 순회의 참여 조건","Participation conditions for normal traversal","대상 프림과 조상의 상태를 확인하고 기본 순회 조건과 비교하세요.","Inspect the state of the target prim and its ancestors against the default traversal conditions."],"Q-D2-053":["Sublayers, references, payloads and variant sets are each a different way of combining scene description. What is each of these methods called?","합성 연결의 공통 분류","Common category of composition mechanisms","나열된 네 가지는 장면을 만드는 연결 방식이며 프림 타입이나 파일 형식이 아닙니다.","The four listed items are scene-assembly mechanisms rather than prim types or file formats."],"Q-D2-054":["In a .usda file, a prim must pull in /Library/Bolt, which lives in that same file. Which metadata line does this?","내부 참조와 레이어 스택","Internal reference and layer stack","외부 식별자를 생략하면 작성 레이어가 속한 레이어 스택의 유효한 프림을 참조할 수 있습니다.","Omitting an external identifier targets a valid prim in the authoring layer stack, not necessarily the same file."],"Q-D2-055":["Which composition arc makes an already composed prim appear at a different path in the scene?","도입된 경로의 재매핑","Remapping introduced namespace paths","원격 레이어 스택에서 도입된 적격 프림의 경로와 로컬 주소를 비교하세요. 임의 이름 변경이나 경로 충돌과 구분합니다.","Compare an eligible prim path introduced from a remote layer stack with its local destination. Distinguish this from arbitrary renames and path collisions."],"Q-D2-056":["A robot asset referenced into a cell contains a payload for its heavy mesh and a variant set for grippers. A reviewer says this is invalid because 'a prim can use only one composition arc'. Who is right?","중첩 연결의 독립적 목적","Independent purposes of nested links","외부 에셋 가져오기, 내부 로딩 제어, 그리퍼 선택이 서로 충돌하는 요구인지 판단하세요.","Ask whether external asset inclusion, internal load control, and gripper choice are conflicting requirements."],"Q-D2-057":["Two sublayers disagree on a value, and safety.usda was re-saved more recently than layout.usda. Does the newer save make its opinion stronger?","저장 시각과 레이어 강도의 구분","Save timestamps versus layer strength","두 파일의 수정 시각이 달라도 합성 구조에 변경이 없으면 우선순위가 바뀌는지 따져보세요.","With no composition-structure change, ask whether different file timestamps alter precedence."],"Q-D2-058":["/Cell/R1 references an asset with speed 1.5 and inherits a class with speed 0.5. With no local opinion, what is the resolved speed?","클래스와 외부 에셋의 오피니언 충돌","Conflicting opinions from a class and an external asset","로컬 오피니언이 없다는 조건에서 두 컴포지션 아크의 강도를 비교한 뒤, 더 강한 출처에 적힌 값을 찾으세요.","With no local opinion, compare the strength of the two composition arcs, then locate the value authored by the stronger source."],"Q-D2-059":["In the LIVERPS form of the strength order, what does the letter E stand for, and where does it sit?","강도 약어의 경로 매핑 항목","Path-mapping entry in the strength mnemonic","LIVERPS에서 새로 추가된 문자를 기존 LIVRPS와 비교하여 위치 및 역할을 확인하세요.","Compare LIVERPS with LIVRPS to identify the added letter's position and role."],"Q-D2-060":["The referenced asset's root sets reach=2.0 and its sublayer sets 5.0. A loaded payload directly on the same shot prim sets 9.0. All are valid scalar defaults, with no other competing value sources. What reach resolves?","중첩 강도 비교","Nested strength comparison","참조 내부 루트와 서브레이어를 비교한 뒤 직접 Reference와 Payload를 비교합니다.","Compare the referenced root and sublayer, then the direct reference and payload."],"Q-D2-061":["Every safety sign gets its color from a shared class prim, with no stronger competing color opinions. Which composition arc enables a single edit to the class to update the signs?","공유 클래스의 색상 기준","Shared class color standard","색상 기준의 작성 위치와 각 표지판이 그 정보를 받아오는 연결을 구분하세요.","Distinguish where the color standard is authored from the connection supplying it to each sign."],"Q-D2-062":["The lighting, layout and animation teams all need to edit the same /World scene paths at the same time, each in their own file. Which arc fits?","동일 네임스페이스의 병렬 작업","Parallel work in a shared namespace","각 팀의 파일이 동일한 /World 경로에 작성하므로 새로운 배치 주소를 만들지 않는 방식을 고려하세요.","Because each team authors the same /World paths, consider an approach without new placement addresses."],"Q-D2-063":["A material library needs a weak baseline roughness that yields to stronger applicable opinions in a direct scalar property conflict. Which composition arc expresses that intent?","약한 기준값","Weak baseline opinion","직접 스칼라 충돌에서 약한 값은 더 강한 적용 가능한 값에 양보합니다. 중첩 구조는 별도로 추적합니다.","In a direct scalar conflict a weak value yields to a stronger applicable value; trace nested structures separately."],"Q-D2-064":["A warehouse scene needs 200 identical pallets on the floor, three paint schemes to choose from per pallet, and high-resolution scan meshes that load only for close-up review. Which combination fits?","창고 구성의 복합 요구사항","Combined warehouse assembly requirements","배치 200개, 페인트 대안, 상세 스캔 참여 조건을 각각 어떤 기능이 담당할지 결정하세요.","Decide which mechanism handles 200 placements, paint alternatives, and conditional inclusion of detailed scans."],"Q-D2-065":["In the strength order, how does a payload compare with a reference on the same prim?","같은 프림의 아크 상대 강도","Relative strength of arcs on one prim","두 아크가 같은 속성을 작성할 때 로딩 여부와 별개로 강도 약어의 위치를 비교하세요.","When both arcs author the same property, compare their mnemonic positions independently of loading."],"Q-D2-066":["R1 and R2 are independent locally defined sibling prims. Each has a valid loaded payload that exclusively contributes one Mesh child; neither has other children. Only R2 is unloaded. Does R2 remain, and how many children do R2 and R1 have respectively?","페이로드 로드 상태와 로컬 정의","Payload load state versus local definition","독립된 형제 프림 하나를 언로드할 때 해당 페이로드의 기여와 다른 로컬 정의를 따로 추적합니다.","Track the unloaded payload's contribution separately from local definitions and independent siblings."],"Q-D2-067":["A robot asset puts its heavy mesh behind a payload. When the payload is unloaded, artists must still tell what each robot is. What should stay outside the payload?","언로드된 에셋의 식별 인터페이스","Identification interface of an unloaded asset","메시가 없더라도 검토자가 이름과 크기 등을 식별할 수 있도록 데이터의 작성 경계를 검토하세요.","Inspect authoring boundaries so reviewers can identify names and extents even without meshes."],"Q-D2-068":["A lead wants to convert every reference in the library into a payload, including 2 KB bolt assets, and expects this to also fix broken absolute texture paths. What is the best assessment?","작은 에셋의 로딩 비용과 이식성","Load cost and portability of small assets","2KB 볼트의 추가 로딩 복잡도와 잘못된 텍스처 경로를 서로 다른 문제로 평가하세요.","Evaluate additional loading complexity for 2 KB bolts separately from invalid texture paths."],"Q-D2-069":["In a non-destructive workflow, what does each team edit?","비파괴 협업의 편집 권한","Editing ownership in non-destructive collaboration","여러 팀이 같은 장면을 사용해도 작성 책임에 따라 원본 파일 수정 권한을 분리해야 합니다.","Even when teams share a scene, separate source-file editing rights by authoring responsibility."],"Q-D2-070":["Layout authored a stronger sparse translation override on Robot_01. The shot now uses an updated source with new mesh and color, compatible prim paths and transform stack, and no stronger opinions masking those updates. What does the shot show?","희소 오버라이드와 갱신 범위","Sparse override and update scope","레이아웃에서 작성한 속성과 원본에서 갱신한 속성을 각각 표시한 뒤 충돌 여부를 판단하세요.","Mark the property authored by layout and the properties updated in the source separately, then test for conflicts."],"Q-D2-071":["Lighting and layout each author /World/Lamp.intensity with different values in their own layers. Both layers are kept, and the scene shows the lighting value. Is the disagreement resolved?","같은 속성에 대한 팀별 충돌","Team conflict on the same property","화면에 표시되는 하나의 intensity 값이 두 팀의 목표에 대한 합의를 증명하는지 검토하세요.","Consider whether the displayed intensity value proves agreement between the teams' goals."],"Q-D2-072":["A robot prim has two available variant sets, 'gripper' and 'lod', each containing valid alternatives. What is the maximum number of simultaneous valid variant selections across these two sets?","세트별 최대 선택 수","Maximum selections per set","각 세트의 유효한 대안 선택은 독립적으로 계산하며 선택이 없을 수도 있습니다.","Count valid alternatives independently per set; a set may have no selection."],"Q-D2-073":["Where does a variant selection live in OpenUSD?","선택 정보의 작성 위치","Authoring location of selection information","뷰어의 일시적 상태와 합성에 참여하는 작성 정보를 구별하고 저장 여부도 별도로 생각하세요.","Distinguish temporary viewer state from authored composition information, and consider persistence separately."],"Q-D2-074":["An asset defines a 'color' variant set with red, blue and green, but no layer authors a selection and there is no fallback. What is applied?","선택 없는 여러 대안의 해석","Resolving alternatives without a selection","정의된 대안의 수와 실제 활성화되는 대안의 수를 구분하고 폴백 없음 조건을 적용하세요.","Separate the number of defined alternatives from active alternatives, applying the no-fallback condition."],"Q-D2-075":["Before delivery, a vendor flattens the whole composed stage using Stage.Flatten() with the suction gripper selected. Later the client wants to select the magnetic gripper using the delivered layer. What is the situation?","단일화된 배포 결과의 변경 가능성","Editability of a baked delivery artifact","원본 대안 정의가 남아 있는 파일인지 선택 결과만 저장된 파일인지 판단하세요.","Determine whether the file retains original alternative definitions or only the selected result."],"Q-D2-076":["An animator authored time samples in a weaker layer, but the robot's speed remains constant at numeric time codes. A stronger layer may supply a default. What evidence best distinguishes the cause?","숫자 시간의 값 출처 검증","Validating value sources at numeric time","숫자 시점에 해석되는 값의 실제 공급 스펙이 약한 샘플인지 강한 기본값인지 조사하세요.","Inspect whether the value resolved at numeric time comes from weaker samples or a stronger default."],"Q-D2-077":["An artist writes over \"Robt_01\" (a typo for Robot_01) under /World to change its color. No error appears, yet the robot does not change. What happened?","잘못된 프림 경로에 작성한 스펙","Spec authored at an incorrect prim path","Robt_01과 Robot_01을 별개 주소로 보고 기존 정의와 일치하는지 확인하세요.","Treat Robt_01 and Robot_01 as separate addresses and check which matches the existing definition."],"Q-D2-078":["An artist's color opinion sits inside the 'damaged' variant of the robot, but the robot's variant selection in the shot is 'clean'. Which check in the diagnosis order catches this?","비활성 대안 내부의 작성 정보","Authored data inside an inactive alternative","색을 바꾼 위치와 현재 선택된 대안이 다르면 그 색 정보가 합성에 참여하는지 판단하세요.","If the edited and selected alternatives differ, determine whether the color opinion participates."]}}
+{
+  "domain": "D2",
+  "focusedHintsByQuestion": {
+    "Q-D2-001": [
+      "What is composition in OpenUSD?",
+      "각 레이어의 작성 정보와 그것을 하나의 장면으로 해석하는 규칙을 구분하세요.",
+      "Distinguish authored layer data from the rules that resolve it into a scene."
+    ],
+    "Q-D2-002": [
+      "Layout, lighting and animation teams each keep a separate layer, and all three layers write opinions for the same prim paths. Which composition mechanism stacks these whole layers?",
+      "세 팀은 같은 프림 경로에 작성합니다. 개별 프림을 가져오기보다 파일 전체를 겹치는 방식을 생각하세요.",
+      "All teams author the same prim paths; consider stacking whole files rather than importing individual prims."
+    ],
+    "Q-D2-003": [
+      "Which mechanism works like a reference but also lets you choose whether its content is loaded?",
+      "외부 데이터를 가져오는 기능과 그 데이터를 필요할 때만 불러오는 기능을 비교하세요.",
+      "Compare importing external data with controlling whether that data is loaded."
+    ],
+    "Q-D2-004": [
+      "Which statement about combining composition arcs is correct?",
+      "에셋의 구조를 나무 그림으로 표현하고 각 연결이 담당하는 요구를 표시하세요.",
+      "Draw the asset as a tree and label the requirement each connection serves."
+    ],
+    "Q-D2-005": [
+      "Fifty bolt prims should receive the same opinion from a shared class prim. Assuming no stronger competing opinions, which arc provides the intended update when the class is edited?",
+      "50개 볼트가 공유하는 정의를 별도 클래스에 두고 한 번 수정할 방법을 찾아보세요.",
+      "Look for a way to keep a shared definition in a class and edit it once for 50 bolts."
+    ],
+    "Q-D2-006": [
+      "Which USDA snippet authors a reference to the default prim of robot.usda?",
+      "파일 경로는 @ 기호로 표현합니다. 대상 프림 경로를 생략하는 외부 아크의 선언을 찾으세요.",
+      "File paths use @ notation; identify an external arc that omits the target prim path."
+    ],
+    "Q-D2-007": [
+      "A team needs: (1) one robot asset placed 30 times, (2) each robot can switch gripper type, (3) heavy CAD meshes load only on demand. Which combination fits?",
+      "30개 배치, 그리퍼 선택, 무거운 메시 로딩은 각각 별도의 요구사항입니다.",
+      "Thirty placements, gripper selection, and heavy mesh loading are three distinct requirements."
+    ],
+    "Q-D2-008": [
+      "Which description of relocates is accurate?",
+      "원본 파일을 직접 이동하는 작업과 합성된 장면 경로의 매핑을 바꾸는 작업을 구분하세요.",
+      "Distinguish moving the original file from changing the composed scene's path mapping."
+    ],
+    "Q-D2-009": [
+      "Which list shows the LIVRPS composition arcs in order from strongest to weakest?",
+      "문제의 여섯 글자 약어를 강한 쪽부터 읽으세요.",
+      "Read the six-letter mnemonic from strongest to weakest."
+    ],
+    "Q-D2-010": [
+      "A root layer has subLayers = [@safety.usda@, @layout.usda@]. Both sublayers set the same attribute with different values. Which value appears on the stage?",
+      "두 파일의 이름이 아니라 subLayers 목록에서의 위치가 중요합니다.",
+      "The position in subLayers, not the names of the two files, matters."
+    ],
+    "Q-D2-011": [
+      "Which statement about LIVRPS strength ordering is correct?",
+      "선택지마다 두 아크의 상대 위치를 같은 강도표에서 비교하세요.",
+      "Compare the relative positions of each pair on the same strength chart."
+    ],
+    "Q-D2-012": [
+      "A robot prim references robot.usda, which sets sss:maxSpeed = 1.5. On the same prim, the selected variant 'safe' sets sss:maxSpeed = 0.25. There is no local opinion. Which value wins?",
+      "V와 R 중 어느 아크가 먼저 평가되는지 보고 두 속도 값을 비교하세요.",
+      "Determine which of V and R is stronger before comparing the two speed values."
+    ],
+    "Q-D2-013": [
+      "A prim has a reference that sets x = 1 and a payload that sets x = 2. The payload is loaded, and there is no local opinion. What is x?",
+      "로드된 상태라고 해서 강도가 더 높아지는 것은 아닙니다. R과 P의 순서를 확인하세요.",
+      "Being loaded does not increase strength; check the order of R and P."
+    ],
+    "Q-D2-014": [
+      "Two layers author different values for the same attribute. What decides which opinion is stronger?",
+      "파일의 특징과 장면에서 파일이 연결된 구조를 별개로 분류하세요.",
+      "Classify file characteristics separately from the structure connecting files to the scene."
+    ],
+    "Q-D2-015": [
+      "A prim inherits from the class prim /_RobotBase, which sets x = 5. The prim also has a selected variant that sets x = 7. There is no local opinion. What is x, and why?",
+      "I와 V 중 강한 아크를 찾고 해당 값만 선택하세요.",
+      "Identify the stronger of I and V and select its value."
+    ],
+    "Q-D2-016": [
+      "A shot's root layer references asset.usda. Inside asset.usda, the sublayer detail.usda sets color = red, while asset.usda itself sets color = blue. The shot authors no color. What is the composed color?",
+      "참조된 에셋 내부에서 루트와 서브레이어 중 어느 쪽이 더 강한지 생각하세요.",
+      "Inside the referenced asset, determine the relative strength of its root and sublayer."
+    ],
+    "Q-D2-017": [
+      "You need to place the same workbench asset at five different locations in a cell. Which arc is the natural choice?",
+      "같은 원본을 여러 프림 위치에 배치하되 원본 연결을 유지해야 합니다.",
+      "The same source must be placed at several prim paths while retaining its link."
+    ],
+    "Q-D2-018": [
+      "A product must be shown in red, blue or black, chosen per scene. Which arc fits?",
+      "색상은 원본을 복제할 이유가 아니라 장면별로 선택할 대안입니다.",
+      "Colors are scene-specific alternatives, not a reason to duplicate the source."
+    ],
+    "Q-D2-019": [
+      "Lighting, layout and simulation-setup teams work on the same shot paths in parallel. Which structure best separates their contributions?",
+      "같은 샷의 세 팀 의견을 동시에 겹치면서 작성 파일을 분리할 수 있는지 생각하세요.",
+      "Consider combining three teams' opinions at shared shot paths while separating authoring files."
+    ],
+    "Q-D2-020": [
+      "An environment includes a dense forest that most users do not need while editing robot paths. Which arc best lets them open the scene without it?",
+      "경로 편집 중에는 숲의 무거운 내용을 메모리에 올리지 않아도 되는 구조를 찾으세요.",
+      "Find a structure that avoids loading heavy forest content during path editing."
+    ],
+    "Q-D2-021": [
+      "In a simple strength comparison at the same composed scalar property, which arc is designed to supply a weak baseline that stronger applicable opinions can override?",
+      "약한 기본값과 강한 재정의가 경쟁할 때 강도표의 어느 쪽인지 생각하세요.",
+      "Consider which end of the strength chart supplies a weak baseline rather than an override."
+    ],
+    "Q-D2-022": [
+      "Forty sensor mounts across many robots must share a tilt angle that engineers can change in one place, while individual robots may still override it locally. Which design fits best?",
+      "공유 클래스의 각도와 로컬에서 작성하는 예외 값을 함께 지원해야 합니다.",
+      "The design must support a shared class angle and locally authored exceptions."
+    ],
+    "Q-D2-023": [
+      "A requirement says: \"Assemble the factory from department contributions, place 200 identical racks, and let reviewers switch racks between 'empty' and 'stocked'.\" Which mapping is most appropriate?",
+      "부서별 겹치기, 랙 반복 배치, 재고 상태 선택을 서로 다른 문제로 나누세요.",
+      "Separate departmental layering, repeated rack placement, and inventory-state selection."
+    ],
+    "Q-D2-024": [
+      "A prim references robot.usda without a prim path, but robot.usda has no defaultPrim. What happens?",
+      "대상 경로도 대표 프림 정보도 없으면 참조가 어느 프림을 가져올 수 있을까요?",
+      "If neither target path nor representative prim metadata exists, what prim can the reference import?"
+    ],
+    "Q-D2-025": [
+      "By default, what does Usd.Stage.Open(path) do with payloads?",
+      "Stage.Open의 기본 로딩 정책과 명시적으로 로딩을 제한하는 정책을 구분하세요.",
+      "Distinguish the default Stage.Open load policy from an explicitly restricted policy."
+    ],
+    "Q-D2-026": [
+      "A factory stage contains lightweight asset interfaces and heavy geometry behind payloads. A planner needs only the interfaces for an initial layout review. Which opening strategy best fits this goal?",
+      "첫 화면에 필요한 정보와 나중에 필요한 정보를 각각 적으세요.",
+      "List the information needed on opening separately from what is needed later."
+    ],
+    "Q-D2-027": [
+      "Why should an asset's kind and identifying assetInfo be authored outside its payload?",
+      "로드하기 전에도 알아야 하는 정보와 로드 후 사용할 정보를 나누세요.",
+      "Separate information needed before loading from information used afterward."
+    ],
+    "Q-D2-028": [
+      "All payloads in a cell stage are initially unloaded. Each robot is a separate payload root with no payload-bearing ancestor. The team needs Robot_07 and its payload descendants for inspection while other robots stay unloaded. What should the team do?",
+      "요구된 로드 범위를 트리에서 표시하고 형제 경로와 구분하세요.",
+      "Mark the required loading scope in a tree and distinguish sibling paths."
+    ],
+    "Q-D2-029": [
+      "Which USDA syntax authors an internal reference to a prim in the containing layer stack, without an external asset identifier?",
+      "각 선언에서 에셋 식별자와 프림 경로의 구분 기호를 찾아보세요.",
+      "Identify delimiters for asset identifiers and prim paths in each declaration."
+    ],
+    "Q-D2-030": [
+      "A teammate proposes turning every reference in a small 12-prim test scene into a payload \"for performance\", and believes this also fixes broken absolute texture paths. What is the best assessment?",
+      "팀원이 기대하는 두 효과를 각각 독립적으로 검증할 방법을 생각하세요.",
+      "Consider how to verify the two expected benefits independently."
+    ],
+    "Q-D2-031": [
+      "An active, defined Conveyor prim has local kind=component with no competing kind opinion. Its payload is the only source of a Belt child. With that payload unloaded, is Belt present and is kind still component, respectively?",
+      "Belt와 kind의 작성 위치를 각각 표시하세요.",
+      "Mark where Belt and kind are authored."
+    ],
+    "Q-D2-032": [
+      "What is the main idea of non-destructive editing in OpenUSD?",
+      "원본 파일의 보존과 새 수정의 작성 위치를 구분하세요.",
+      "Distinguish preserving the source file from where a new edit is authored."
+    ],
+    "Q-D2-033": [
+      "Which specifier adds opinions to a prim without defining it?",
+      "프림의 정의 여부와 프로퍼티 선언 여부를 따로 판단하세요.",
+      "Determine prim definition and property declaration separately."
+    ],
+    "Q-D2-034": [
+      "In the Python API, how do you make sure your edits are written into layout.usda rather than the root layer?",
+      "화면에서 보이는 값의 출처와 새 값을 쓰는 위치를 분리하세요.",
+      "Separate the source of a displayed value from the destination for a new edit."
+    ],
+    "Q-D2-035": [
+      "The layout team needs to move Robot_01. The robot asset belongs to the mechanical team. What is the non-destructive approach?",
+      "형상과 배치의 소유 팀을 나누고 이번 수정이 어떤 정보에 해당하는지 표시하세요.",
+      "Separate geometry and placement ownership and identify the information being changed."
+    ],
+    "Q-D2-036": [
+      "The layout team authors a stronger position override for Robot_01. The mechanical team updates only its geometry. The shot uses the updated asset, paths and composition structure remain compatible, and both contributions are loaded and unmasked. What happens?",
+      "형상과 위치를 두 열에 적고 각 값의 작성자를 표시하세요.",
+      "Write geometry and position in two columns and mark their authors."
+    ],
+    "Q-D2-037": [
+      "Two teams author different positions for the same prim in two sublayers, and the stronger one wins. A manager says the conflict is resolved because both files are preserved. What is the best response?",
+      "합성된 화면과 두 팀이 합의한 설계 요구사항을 각각 생각하세요.",
+      "Consider the composed view separately from the design requirements agreed by the teams."
+    ],
+    "Q-D2-038": [
+      "A vendor layer defines robot speed=1. A stronger layout sublayer is the edit target; speed=0.5 is authored there. What happens to the two layers?",
+      "두 레이어의 초기 상태와 편집 후 상태를 표로 작성하세요.",
+      "Draw a table of both layers before and after editing."
+    ],
+    "Q-D2-039": [
+      "How many variants of a single variant set can be selected on a prim at the same time?",
+      "한 세트와 여러 세트에서 선택하는 경우를 나누어 보세요.",
+      "Separate selecting within one set from selecting across multiple sets."
+    ],
+    "Q-D2-040": [
+      "Which statement about variant selections is true?",
+      "대안 내용과 대안을 고르는 정보를 구분하세요.",
+      "Separate the contents of alternatives from the information selecting them."
+    ],
+    "Q-D2-041": [
+      "When designing a gripper variant set, where should the robot's shared mounting flange be authored?",
+      "모든 그리퍼에서 필요한 공통 플랜지와 대안별 부품을 분리하세요.",
+      "Separate the mounting flange common to all grippers from alternative-specific parts."
+    ],
+    "Q-D2-042": [
+      "Which content can be authored inside a variant?",
+      "대안을 단순 수치 변경과 장면 구조 변경으로 나누어 생각하세요.",
+      "Consider alternatives as both value changes and scene-structure changes."
+    ],
+    "Q-D2-043": [
+      "A prim declares a color variant set with one alternative red authoring x=1. There is no authored selection, applicable variant fallback, or other value source (including schema fallback) for x. What is the resolved value of x?",
+      "대안을 정의하는 단계와 실제 선택을 해소하는 단계를 분리하세요.",
+      "Separate defining alternatives from resolving an actual selection."
+    ],
+    "Q-D2-044": [
+      "A prim's 'module' variant set has 'lift' selected, with 'conveyor' as the alternative. After stage.Flatten(), what does the flattened layer contain?",
+      "원본의 선택 구조와 현재 해소된 장면 데이터의 차이를 비교하세요.",
+      "Compare the original selection structure with the currently resolved scene data."
+    ],
+    "Q-D2-045": [
+      "A defined active Robot has a gripper variant set whose only child definitions are Cup in suction and FingerL in twoFinger. Both selections succeed in sequence, first suction then twoFinger, with no other child opinions or load restrictions. Which prim paths are composed in each selection?",
+      "각 선택 시점의 프림 트리를 따로 그려 보세요.",
+      "Draw the prim tree separately at each selection."
+    ],
+    "Q-D2-046": [
+      "An authored value does not appear on the stage. What is the recommended first step?",
+      "의도한 결과와 실제 결과가 다른 지점을 하나씩 표시하세요.",
+      "Mark each difference between the intended and observed results."
+    ],
+    "Q-D2-047": [
+      "A layout team authored a robot's position in the intended layer, but the composed value differs. The layer participates in the stage and the prim path is correct. What should the team investigate next before adding another override?",
+      "경로와 레이어 참여가 이미 맞으므로 프로퍼티 스펙의 강도 및 질의 시간을 확인하세요.",
+      "Path and layer participation are confirmed; check property-spec strength and query time."
+    ],
+    "Q-D2-048": [
+      "Your camera override lives inside the 'wideLens' variant, but the stage shows the old camera settings. Which check is most relevant?",
+      "작성된 대안과 현재 해소된 선택을 비교하세요.",
+      "Compare the authored alternative with the composed selection."
+    ],
+    "Q-D2-049": [
+      "A Python script set a value, but the change does not show up in the layer you expected. What is the most likely cause?",
+      "쓰기 대상, Set 성공 여부, 디스크 저장 여부를 구분하세요.",
+      "Separate authoring destination, Set success and saving to disk."
+    ],
+    "Q-D2-050": [
+      "An animator authored time samples for a light's intensity, but a script calling attr.Get() reports no animated value. What should you check?",
+      "시간 인자가 없는 질의와 숫자 시점 질의의 차이를 생각하세요.",
+      "Compare queries without a time argument and at numeric time."
+    ],
+    "Q-D2-051": [
+      "You authored sss:payloadKg = 12 in my_edit.usda, but the stage reports 5. The property stack shows site_override.usda (5) above my_edit.usda (12). What is the correct conclusion?",
+      "스택의 위쪽에 있는 5와 아래쪽에 있는 12가 같은 프로퍼티에 경쟁합니다.",
+      "The upper value 5 and lower value 12 in the stack compete for the same property."
+    ],
+    "Q-D2-052": [
+      "A prim's override is authored correctly in a participating layer, but the prim is missing from the stage's default traversal of active, loaded, defined, non-abstract prims. Which cause should you check?",
+      "파일에 스펙이 존재한다는 사실과 순회 필터를 통과한다는 사실을 구분하세요.",
+      "Distinguish a spec existing in a file from meeting the traversal filter."
+    ],
+    "Q-D2-053": [
+      "Sublayers, references, payloads and variant sets are each a different way of combining scene description. What is each of these methods called?",
+      "장면 설명을 합성하는 각각의 연결 메커니즘을 묶어 부르는 용어를 찾으세요.",
+      "Find the collective term for each mechanism that combines scene description."
+    ],
+    "Q-D2-054": [
+      "In a .usda file, a prim must pull in /Library/Bolt, which lives in that same file. Which metadata line does this?",
+      "프림 경로와 외부 에셋 식별자를 나타내는 기호를 비교하세요.",
+      "Compare notation for a prim path and an external asset identifier."
+    ],
+    "Q-D2-055": [
+      "Which composition arc makes an already composed prim appear at a different path in the scene?",
+      "원본 파일을 수정하는 이름 변경과 도입된 경로의 매핑을 비교하세요.",
+      "Compare renaming source data with remapping an introduced namespace path."
+    ],
+    "Q-D2-056": [
+      "A robot asset referenced into a cell contains a payload for its heavy mesh and a variant set for grippers. A reviewer says this is invalid because 'a prim can use only one composition arc'. Who is right?",
+      "참조 안에서 메시 로딩과 그리퍼 선택이 독립적으로 동작하는지 생각하세요.",
+      "Consider whether mesh loading and gripper selection can work independently inside a reference."
+    ],
+    "Q-D2-057": [
+      "Two sublayers disagree on a value, and safety.usda was re-saved more recently than layout.usda. Does the newer save make its opinion stronger?",
+      "파일을 최근에 저장했다는 사실이 스택 순서를 변경하는지 판단하세요.",
+      "Ask whether saving a file more recently changes its stack position."
+    ],
+    "Q-D2-058": [
+      "/Cell/R1 references an asset with speed 1.5 and inherits a class with speed 0.5. With no local opinion, what is the resolved speed?",
+      "속도의 크기가 아니라 값이 작성된 출처에 주목하세요.",
+      "Focus on where each speed was authored rather than its magnitude."
+    ],
+    "Q-D2-059": [
+      "In the LIVERPS form of the strength order, what does the letter E stand for, and where does it sit?",
+      "LIVERPS에서 추가된 E가 뜻하는 경로 변경 메커니즘과 양옆의 글자를 찾으세요.",
+      "Identify the path-changing mechanism denoted by E in LIVERPS and its neighboring letters."
+    ],
+    "Q-D2-060": [
+      "The referenced asset's root sets reach=2.0 and its sublayer sets 5.0. A loaded payload directly on the same shot prim sets 9.0. All are valid scalar defaults, with no other competing value sources. What reach resolves?",
+      "숫자의 크기가 아니라 내부 레이어와 직접 아크의 강도를 비교하세요.",
+      "Compare internal layer and direct arc strength, not magnitudes."
+    ],
+    "Q-D2-061": [
+      "Every safety sign gets its color from a shared class prim, with no stronger competing color opinions. Which composition arc enables a single edit to the class to update the signs?",
+      "표지마다 값을 복사하는 것과 공통 출처를 공유하는 것을 비교하세요.",
+      "Compare copying a value onto each sign with sharing a source."
+    ],
+    "Q-D2-062": [
+      "The lighting, layout and animation teams all need to edit the same /World scene paths at the same time, each in their own file. Which arc fits?",
+      "세 팀의 /World 경로는 동일하므로 경로를 이동하지 않고 파일을 겹쳐야 합니다.",
+      "All teams use the same /World paths, so stack files without remapping paths."
+    ],
+    "Q-D2-063": [
+      "A material library needs a weak baseline roughness that yields to stronger applicable opinions in a direct scalar property conflict. Which composition arc expresses that intent?",
+      "기준값을 다른 값으로 덮어쓸 수 있으려면 상대 강도가 어떠해야 할까요?",
+      "What relative strength allows a baseline to be overridden?"
+    ],
+    "Q-D2-064": [
+      "A warehouse scene needs 200 identical pallets on the floor, three paint schemes to choose from per pallet, and high-resolution scan meshes that load only for close-up review. Which combination fits?",
+      "팔레트의 위치 반복, 페인트 대안, 고해상도 스캔 로딩을 각각 분리하세요.",
+      "Separate repeated pallet placement, paint alternatives, and high-resolution scan loading."
+    ],
+    "Q-D2-065": [
+      "In the strength order, how does a payload compare with a reference on the same prim?",
+      "같은 프림의 R과 P 위치를 강도 순서에서 직접 비교하세요.",
+      "Compare R and P directly in the strength order for the same prim."
+    ],
+    "Q-D2-066": [
+      "R1 and R2 are independent locally defined sibling prims. Each has a valid loaded payload that exclusively contributes one Mesh child; neither has other children. Only R2 is unloaded. Does R2 remain, and how many children do R2 and R1 have respectively?",
+      "로컬에 정의된 프림과 페이로드만 제공하는 자식을 구분하세요.",
+      "Separate locally defined prims from payload-only children."
+    ],
+    "Q-D2-067": [
+      "A robot asset puts its heavy mesh behind a payload. When the payload is unloaded, artists must still tell what each robot is. What should stay outside the payload?",
+      "무거운 형상을 제외해도 식별에 필요한 메타데이터와 경계 정보를 남기는 위치를 생각하세요.",
+      "Consider where to keep identification metadata and bounds when heavy geometry is excluded."
+    ],
+    "Q-D2-068": [
+      "A lead wants to convert every reference in the library into a payload, including 2 KB bolt assets, and expects this to also fix broken absolute texture paths. What is the best assessment?",
+      "2KB 에셋의 로드 제어 이점과 절대 경로 문제의 해결책은 별개의 판단입니다.",
+      "For 2 KB assets, load-control benefit and absolute-path repair are separate decisions."
+    ],
+    "Q-D2-069": [
+      "In a non-destructive workflow, what does each team edit?",
+      "원본을 공유하되 팀마다 변경 사항을 기록하는 책임 경계를 떠올리세요.",
+      "Think of authoring ownership boundaries while sharing the source asset."
+    ],
+    "Q-D2-070": [
+      "Layout authored a stronger sparse translation override on Robot_01. The shot now uses an updated source with new mesh and color, compatible prim paths and transform stack, and no stronger opinions masking those updates. What does the shot show?",
+      "변경된 원본 프로퍼티와 배치팀이 작성한 이동 값이 직접 경쟁하는지 확인하세요.",
+      "Check whether the updated source properties compete with the authored translation."
+    ],
+    "Q-D2-071": [
+      "Lighting and layout each author /World/Lamp.intensity with different values in their own layers. Both layers are kept, and the scene shows the lighting value. Is the disagreement resolved?",
+      "두 레이어가 보존된 사실과 intensity에 대한 작성 책임 합의는 구분해야 합니다.",
+      "Distinguish preservation of both layers from agreement over intensity ownership."
+    ],
+    "Q-D2-072": [
+      "A robot prim has two available variant sets, 'gripper' and 'lod', each containing valid alternatives. What is the maximum number of simultaneous valid variant selections across these two sets?",
+      "선택 제한이 프림 전체에 적용되는지 각 세트에 적용되는지 생각하세요.",
+      "Does the selection limit apply to the whole prim or to each set?"
+    ],
+    "Q-D2-073": [
+      "Where does a variant selection live in OpenUSD?",
+      "선택을 클릭한 UI와 실제 저장되는 USD 오피니언을 구분하세요.",
+      "Distinguish the UI used to select a variant from the authored USD opinion."
+    ],
+    "Q-D2-074": [
+      "An asset defines a 'color' variant set with red, blue and green, but no layer authors a selection and there is no fallback. What is applied?",
+      "정의한 대안 수와 실제 선택된 대안 수가 반드시 같은지 생각하세요.",
+      "Ask whether the number of defined alternatives must match the number actually selected."
+    ],
+    "Q-D2-075": [
+      "Before delivery, a vendor flattens the whole composed stage using Stage.Flatten() with the suction gripper selected. Later the client wants to select the magnetic gripper using the delivered layer. What is the situation?",
+      "납품 파일에서 선택 목록을 다시 사용할 수 있는지를 먼저 확인하세요.",
+      "First determine whether the delivered file still has a usable selection list."
+    ],
+    "Q-D2-076": [
+      "An animator authored time samples in a weaker layer, but the robot's speed remains constant at numeric time codes. A stronger layer may supply a default. What evidence best distinguishes the cause?",
+      "숫자 시간에서 실제 값을 공급한 스펙과 더 강한 기본값 존재 여부를 함께 조사하세요.",
+      "Inspect the spec supplying the numeric-time value and whether a stronger default exists."
+    ],
+    "Q-D2-077": [
+      "An artist writes over \"Robt_01\" (a typo for Robot_01) under /World to change its color. No error appears, yet the robot does not change. What happened?",
+      "경로 철자가 다르면 같은 프림으로 해석되지 않습니다. 정의 없는 오버라이드가 남을 수 있는지 생각하세요.",
+      "Different path spelling means a different prim; consider whether an undefined override may remain."
+    ],
+    "Q-D2-078": [
+      "An artist's color opinion sits inside the 'damaged' variant of the robot, but the robot's variant selection in the shot is 'clean'. Which check in the diagnosis order catches this?",
+      "색상 오피니언이 작성된 damaged와 현재 선택된 clean을 비교하세요.",
+      "Compare the damaged alternative containing the color opinion with the selected clean alternative."
+    ]
+  },
+  "questionConceptByItem": {
+    "Q-D2-001": [
+      "What is composition in OpenUSD?",
+      "합성의 입력과 결과",
+      "Inputs and outputs of composition",
+      "작성된 개별 정보와 사용자에게 표시되는 결과 사이에 어떤 규칙이 적용되는지 판단하세요.",
+      "Identify what rules intervene between individual authored data and the displayed result."
+    ],
+    "Q-D2-002": [
+      "Layout, lighting and animation teams each keep a separate layer, and all three layers write opinions for the same prim paths. Which composition mechanism stacks these whole layers?",
+      "동일 경로의 팀별 기여",
+      "Team contributions at matching paths",
+      "세 파일을 합친 후에도 동일한 프림 경로를 유지해야 한다는 조건을 기준으로 고르세요.",
+      "Choose based on the requirement that the same prim paths remain after combining all three files."
+    ],
+    "Q-D2-003": [
+      "Which mechanism works like a reference but also lets you choose whether its content is loaded?",
+      "선택적인 데이터 참여",
+      "Selective participation of data",
+      "단순히 가져오는 기능과 가져온 내용의 참여를 켜거나 끌 수 있는 기능을 비교하세요.",
+      "Compare simple inclusion with inclusion whose contribution can be enabled or disabled."
+    ],
+    "Q-D2-004": [
+      "Which statement about combining composition arcs is correct?",
+      "합성 아크의 중첩",
+      "Nested composition arcs",
+      "선택, 로드, 재사용이 같은 목적의 기능인지 서로 다른 역할인지 비교하세요.",
+      "Compare whether selection, loading and reuse serve identical or different roles."
+    ],
+    "Q-D2-005": [
+      "Fifty bolt prims should receive the same opinion from a shared class prim. Assuming no stronger competing opinions, which arc provides the intended update when the class is edited?",
+      "공통 정의를 통한 일괄 변경",
+      "Bulk changes through shared definitions",
+      "각 볼트에 값을 복사하는 방식과 여러 프림이 같은 클래스의 작성 정보를 받는 방식을 비교하세요.",
+      "Compare copying a value onto each bolt with multiple prims receiving authored data from a shared class."
+    ],
+    "Q-D2-006": [
+      "Which USDA snippet authors a reference to the default prim of robot.usda?",
+      "외부 파일의 대표 대상",
+      "External file's representative target",
+      "프림 경로가 생략되어 있으므로 외부 에셋 파일을 가리키는 구문과 대표 프림 선택 규칙을 확인하세요.",
+      "With the prim path omitted, check external asset syntax and representative-prim selection."
+    ],
+    "Q-D2-007": [
+      "A team needs: (1) one robot asset placed 30 times, (2) each robot can switch gripper type, (3) heavy CAD meshes load only on demand. Which combination fits?",
+      "재사용·선택·로드의 결합",
+      "Combining reuse, alternatives, and loading",
+      "세 요구사항에 각각 하나씩 대응하는 연결 방식을 고르고 결합이 가능한지 살피세요.",
+      "Match a mechanism to each of the three requirements and check whether they can coexist."
+    ],
+    "Q-D2-008": [
+      "Which description of relocates is accurate?",
+      "합성 네임스페이스의 재매핑",
+      "Remapping the composed namespace",
+      "작성 원본의 프림 이름을 직접 변경하는 것과 합성된 경로를 다시 대응시키는 방식을 구분하세요.",
+      "Distinguish renaming source prims directly from remapping composed paths."
+    ],
+    "Q-D2-009": [
+      "Which list shows the LIVRPS composition arcs in order from strongest to weakest?",
+      "강도 순서 기억과 적용",
+      "Recalling and applying strength order",
+      "약어의 각 글자를 해당 오피니언 출처에 연결하고, 순서를 뒤집거나 바꾼 선택지를 찾아보세요.",
+      "Associate each mnemonic letter with its opinion source and look for reversed or swapped orderings."
+    ],
+    "Q-D2-010": [
+      "A root layer has subLayers = [@safety.usda@, @layout.usda@]. Both sublayers set the same attribute with different values. Which value appears on the stage?",
+      "서브레이어 목록의 우선순위",
+      "Sublayer list precedence",
+      "파일에 기록한 속성 이름이 같으므로 목록의 위치만 비교하고 시간이나 인코딩은 배제하세요.",
+      "With the same attribute authored in both files, compare list positions rather than dates or encodings."
+    ],
+    "Q-D2-011": [
+      "Which statement about LIVRPS strength ordering is correct?",
+      "직접 강도 비교와 중첩 합성",
+      "Direct strength comparison versus nested composition",
+      "같은 스칼라 값의 단순 충돌에서는 순서를 비교합니다. 중첩 아크나 다른 값 출처는 실제 경로를 확인해야 합니다.",
+      "Compare the simple ordering for a direct scalar conflict; inspect actual paths for nested arcs and other value sources."
+    ],
+    "Q-D2-012": [
+      "A robot prim references robot.usda, which sets sss:maxSpeed = 1.5. On the same prim, the selected variant 'safe' sets sss:maxSpeed = 0.25. There is no local opinion. Which value wins?",
+      "선택된 대안과 외부 에셋의 경쟁",
+      "Competition between an active alternative and an external asset",
+      "속도값의 숫자 크기가 아닌 값을 제공한 합성 아크의 상대적 강도를 비교하세요.",
+      "Compare the relative strength of the contributing arcs, not the numerical magnitude of speed."
+    ],
+    "Q-D2-013": [
+      "A prim has a reference that sets x = 1 and a payload that sets x = 2. The payload is loaded, and there is no local opinion. What is x?",
+      "로드 여부와 값 우선순위",
+      "Load state versus value precedence",
+      "두 데이터 출처가 모두 장면에 참여한다는 조건에서 강도 규칙만 적용하세요.",
+      "Given that both sources participate, apply only the strength rules."
+    ],
+    "Q-D2-014": [
+      "Two layers author different values for the same attribute. What decides which opinion is stronger?",
+      "오피니언의 구조적 강도",
+      "Structural opinion strength",
+      "파일 이름·크기·저장 시각을 그대로 두고 합성 순서만 바꾸는 경우를 생각하세요.",
+      "Imagine changing composition order without changing file names, sizes or timestamps."
+    ],
+    "Q-D2-015": [
+      "A prim inherits from the class prim /_RobotBase, which sets x = 5. The prim also has a selected variant that sets x = 7. There is no local opinion. What is x, and why?",
+      "클래스와 대안의 값 충돌",
+      "Value conflict between class and alternative",
+      "로컬 오피니언이 없으므로 클래스에서 전달된 값과 활성 대안의 값만 비교하세요.",
+      "With no local opinion, compare only the class-contributed and active-alternative values."
+    ],
+    "Q-D2-016": [
+      "A shot's root layer references asset.usda. Inside asset.usda, the sublayer detail.usda sets color = red, while asset.usda itself sets color = blue. The shot authors no color. What is the composed color?",
+      "참조 내부 스택의 값 선택",
+      "Value selection within a referenced stack",
+      "샷 쪽에서는 값이 없으므로 에셋 내부 루트와 그 하위 레이어의 관계만 먼저 해석하세요.",
+      "Since the shot contributes no value, resolve the asset root and its subordinate layer first."
+    ],
+    "Q-D2-017": [
+      "You need to place the same workbench asset at five different locations in a cell. Which arc is the natural choice?",
+      "동일 에셋의 다중 배치",
+      "Multiple placements of one asset",
+      "작업대의 원본 정의를 보존하면서 배치된 각 위치에 독립적인 프림 경로를 가질 수 있는지 판단하세요.",
+      "Determine whether placements can have distinct prim paths while retaining the source workbench definition."
+    ],
+    "Q-D2-018": [
+      "A product must be shown in red, blue or black, chosen per scene. Which arc fits?",
+      "제품 외관의 선택 가능한 대안",
+      "Selectable product appearances",
+      "색상을 서로 다른 장면에서 고르되 나머지 공통 구조를 유지한다는 요구에 집중하세요.",
+      "Focus on selecting colors per scene while retaining the rest of the shared structure."
+    ],
+    "Q-D2-019": [
+      "Lighting, layout and simulation-setup teams work on the same shot paths in parallel. Which structure best separates their contributions?",
+      "협업 작업 영역의 분리",
+      "Separating collaborative workstreams",
+      "세 팀이 같은 장면을 읽되 독립적으로 수정해야 할 때, 선택지별로 작성 충돌과 소유권을 비교하세요.",
+      "Compare authoring conflicts and ownership for each option when three teams read the same scene but edit independently."
+    ],
+    "Q-D2-020": [
+      "An environment includes a dense forest that most users do not need while editing robot paths. Which arc best lets them open the scene without it?",
+      "대규모 배경의 지연 참여",
+      "Deferred participation of large backgrounds",
+      "숲의 프림 정의를 삭제하는 것이 아니라 필요한 경우 다시 장면에 포함할 수 있는지를 확인하세요.",
+      "Check whether the forest can be included again when needed rather than deleting its prim definitions."
+    ],
+    "Q-D2-021": [
+      "In a simple strength comparison at the same composed scalar property, which arc is designed to supply a weak baseline that stronger applicable opinions can override?",
+      "약한 기본값의 적용 조건",
+      "Conditions for a weak baseline",
+      "같은 스칼라 프로퍼티의 단순 비교에서 더 강한 유효 의견에 양보하는 구조를 찾습니다. 중첩 합성으로 무조건 일반화하지 않습니다.",
+      "Look for a baseline yielding to stronger applicable opinions in a direct scalar comparison, not an arbitrary nested-composition guarantee."
+    ],
+    "Q-D2-022": [
+      "Forty sensor mounts across many robots must share a tilt angle that engineers can change in one place, while individual robots may still override it locally. Which design fits best?",
+      "공유 각도와 개별 예외",
+      "Shared tilt and individual exceptions",
+      "공통 각도를 한 출처에서 관리하면서 각 로봇이 독립적으로 예외를 작성할 수 있어야 합니다.",
+      "A single source must manage the shared tilt while individual robots can author their own exceptions."
+    ],
+    "Q-D2-023": [
+      "A requirement says: \"Assemble the factory from department contributions, place 200 identical racks, and let reviewers switch racks between 'empty' and 'stocked'.\" Which mapping is most appropriate?",
+      "대형 공장 조립의 요구사항 분해",
+      "Decomposing factory assembly requirements",
+      "같은 경로의 부서별 작업, 반복 랙의 구조 공유, 선택 가능한 상태를 서로 다른 설계 결정으로 나누세요.",
+      "Separate department work on matching paths, shared rack structure, and selectable states into design decisions."
+    ],
+    "Q-D2-024": [
+      "A prim references robot.usda without a prim path, but robot.usda has no defaultPrim. What happens?",
+      "대표 프림 정보의 필요성",
+      "Need for a representative prim",
+      "파일 경로만 전달된 참조가 어느 내부 프림을 포함해야 하는지 자동으로 결정할 수 있는지 확인하세요.",
+      "Ask whether a reference supplying only a file path can determine which internal prim to include."
+    ],
+    "Q-D2-025": [
+      "By default, what does Usd.Stage.Open(path) do with payloads?",
+      "초기 스테이지 로딩 정책",
+      "Initial stage loading policy",
+      "함수 호출에 로딩 인자를 생략했을 때 API 기본 정책이 적용된다는 점을 기준으로 판단하세요.",
+      "Evaluate the API default policy when the load argument is omitted."
+    ],
+    "Q-D2-026": [
+      "A factory stage contains lightweight asset interfaces and heavy geometry behind payloads. A planner needs only the interfaces for an initial layout review. Which opening strategy best fits this goal?",
+      "초기 작업 범위",
+      "Initial working set",
+      "표시 여부, 합성 참여 여부, 파일 구조 변경이 각각 어떤 영향을 주는지 비교하세요.",
+      "Compare the effects of display state, composition participation and file-structure changes."
+    ],
+    "Q-D2-027": [
+      "Why should an asset's kind and identifying assetInfo be authored outside its payload?",
+      "에셋 식별 정보와 로드 경계",
+      "Asset identity and load boundaries",
+      "페이로드의 참여 상태를 바꿨을 때 각 정보의 출처가 유지되는지 추적하세요.",
+      "Trace whether each information source remains when payload participation changes."
+    ],
+    "Q-D2-028": [
+      "All payloads in a cell stage are initially unloaded. Each robot is a separate payload root with no payload-bearing ancestor. The team needs Robot_07 and its payload descendants for inspection while other robots stay unloaded. What should the team do?",
+      "로드 규칙의 범위",
+      "Scope of load rules",
+      "로드 정책이 조상과 자손에 어떤 영향을 주는지, 이 문제의 독립 루트 조건을 함께 확인하세요.",
+      "Check the effect on ancestors and descendants together with the independent-root condition."
+    ],
+    "Q-D2-029": [
+      "Which USDA syntax authors an internal reference to a prim in the containing layer stack, without an external asset identifier?",
+      "내부 레퍼런스 문법",
+      "Internal reference syntax",
+      "컴포지션 아크 선언과 릴레이션십 프로퍼티 선언을 구별한 뒤 외부 에셋 식별자의 유무를 확인하세요.",
+      "Distinguish composition-arc declarations from relationship properties, then check for an external asset identifier."
+    ],
+    "Q-D2-030": [
+      "A teammate proposes turning every reference in a small 12-prim test scene into a payload \"for performance\", and believes this also fixes broken absolute texture paths. What is the best assessment?",
+      "로딩 최적화와 경로 해석",
+      "Loading optimization versus path resolution",
+      "가져오는 범위를 제어하는 기능이 절대 경로를 새 환경에 맞게 변환하는 기능인지 검토하세요.",
+      "Check whether controlling inclusion scope also translates absolute paths to a new environment."
+    ],
+    "Q-D2-031": [
+      "An active, defined Conveyor prim has local kind=component with no competing kind opinion. Its payload is the only source of a Belt child. With that payload unloaded, is Belt present and is kind still component, respectively?",
+      "페이로드와 로컬 정보",
+      "Payload and local information",
+      "각 항목의 유일한 출처가 로드 규칙의 영향을 받는지 따로 판단하세요.",
+      "Evaluate separately whether each sole source is affected by the load rule."
+    ],
+    "Q-D2-032": [
+      "What is the main idea of non-destructive editing in OpenUSD?",
+      "비파괴 작성 방식",
+      "Non-destructive authoring",
+      "파일 보관, 파일 잠금, 결과 내보내기, 레이어 작성의 역할을 비교하세요.",
+      "Compare the roles of version retention, file locking, exporting and layered authoring."
+    ],
+    "Q-D2-033": [
+      "Which specifier adds opinions to a prim without defining it?",
+      "프림 스펙의 지정자",
+      "Prim specifiers",
+      "각 키워드가 정의 상태와 작성 오피니언에 어떤 영향을 주는지 비교하세요.",
+      "Compare how each keyword affects definition status and authored opinions."
+    ],
+    "Q-D2-034": [
+      "In the Python API, how do you make sure your edits are written into layout.usda rather than the root layer?",
+      "편집 위치와 합성 강도",
+      "Edit destination versus strength",
+      "선택지의 동작이 작성 위치 지정인지, 강도나 파일 형태를 바꾸는 것인지 확인하세요.",
+      "Determine whether each action selects an authoring destination or changes strength or file representation."
+    ],
+    "Q-D2-035": [
+      "The layout team needs to move Robot_01. The robot asset belongs to the mechanical team. What is the non-destructive approach?",
+      "팀별 작성 범위",
+      "Team authoring scope",
+      "각 선택지가 원본 연결, 다른 팀 파일, 이번 변경 범위에 미치는 영향을 비교하세요.",
+      "Compare effects on source connections, other teams' files and the scope of this change."
+    ],
+    "Q-D2-036": [
+      "The layout team authors a stronger position override for Robot_01. The mechanical team updates only its geometry. The shot uses the updated asset, paths and composition structure remain compatible, and both contributions are loaded and unmasked. What happens?",
+      "희소 변경의 합성",
+      "Composition of sparse changes",
+      "갱신된 에셋의 경로와 기여 상태가 유지된다는 전제에서 동일 프로퍼티의 충돌인지 판단하세요.",
+      "Under the stated compatible-path and participation conditions, determine whether the edits compete at the same property."
+    ],
+    "Q-D2-037": [
+      "Two teams author different positions for the same prim in two sublayers, and the stronger one wins. A manager says the conflict is resolved because both files are preserved. What is the best response?",
+      "합성 결과와 팀 의도",
+      "Composed result and team intent",
+      "두 파일이 남았다는 증거로 무엇을 확인할 수 있고 무엇은 추가 합의가 필요한지 판단하세요.",
+      "Determine what retaining both files demonstrates and what still requires agreement."
+    ],
+    "Q-D2-038": [
+      "A vendor layer defines robot speed=1. A stronger layout sublayer is the edit target; speed=0.5 is authored there. What happens to the two layers?",
+      "편집 대상별 기록",
+      "Authoring by edit target",
+      "작성 대상과 합성 결과를 구분하여 각 레이어에 새 값이 실제 적혔는지 판단하세요.",
+      "Distinguish the edit target from the composed result and check which layer receives the new value."
+    ],
+    "Q-D2-039": [
+      "How many variants of a single variant set can be selected on a prim at the same time?",
+      "대안 선택 개수",
+      "Cardinality of variant selection",
+      "세트별 선택값의 형태와 유효한 선택이 없는 상태를 함께 생각하세요.",
+      "Consider the form of the selection value per set and the possibility of no valid selection."
+    ],
+    "Q-D2-040": [
+      "Which statement about variant selections is true?",
+      "선택 메타데이터",
+      "Selection metadata",
+      "선택지마다 작성 위치, 강도, 시간 샘플 중 어떤 규칙을 주장하는지 확인하세요.",
+      "Identify whether each choice makes a claim about authoring location, strength or time samples."
+    ],
+    "Q-D2-041": [
+      "When designing a gripper variant set, where should the robot's shared mounting flange be authored?",
+      "공통 부품과 대안별 구조",
+      "Shared components versus alternative-specific structure",
+      "모든 그리퍼에서 플랜지가 동일해야 하므로 중복 작성과 선택 경계 밖의 구조를 비교하세요.",
+      "Since the flange is shared by all grippers, compare duplicated authoring with structure outside the selection boundary."
+    ],
+    "Q-D2-042": [
+      "Which content can be authored inside a variant?",
+      "대안의 작성 범위",
+      "Variant authoring scope",
+      "선택지에 나온 값, 프림, 연결의 종류를 구분하고 일반 합성 제약도 고려하세요.",
+      "Classify the values, prims and links in the choices while considering normal composition constraints."
+    ],
+    "Q-D2-043": [
+      "A prim declares a color variant set with one alternative red authoring x=1. There is no authored selection, applicable variant fallback, or other value source (including schema fallback) for x. What is the resolved value of x?",
+      "선택 및 값 출처",
+      "Selection and value sources",
+      "작성된 선택, 배리언트 폴백, 다른 값 출처가 있는지를 각각 확인하세요.",
+      "Check separately for an authored selection, variant fallback and other value sources."
+    ],
+    "Q-D2-044": [
+      "A prim's 'module' variant set has 'lift' selected, with 'conveyor' as the alternative. After stage.Flatten(), what does the flattened layer contain?",
+      "현재 합성 결과의 단일화",
+      "Baking the current composed result",
+      "선택 가능한 원본 구조를 보존하는 작업인지 현재 보이는 결과를 기록하는 작업인지 구분하세요.",
+      "Distinguish preserving selectable source structure from recording the currently composed result."
+    ],
+    "Q-D2-045": [
+      "A defined active Robot has a gripper variant set whose only child definitions are Cup in suction and FingerL in twoFinger. Both selections succeed in sequence, first suction then twoFinger, with no other child opinions or load restrictions. Which prim paths are composed in each selection?",
+      "선택별 프림 구조",
+      "Prim structure by selection",
+      "공통 루트와 대안별 자식의 작성 출처를 표시한 뒤 두 상태를 비교하세요.",
+      "Mark the common root and each child's authoring source before comparing the states."
+    ],
+    "Q-D2-046": [
+      "An authored value does not appear on the stage. What is the recommended first step?",
+      "합성 문제 진단",
+      "Composition diagnostics",
+      "파일 수정 전에 대상 경로, 참여 레이어, 값 해소 조건을 확인할 수 있는 행동을 비교하세요.",
+      "Compare actions that check target paths, participating layers and resolution conditions before editing."
+    ],
+    "Q-D2-047": [
+      "A layout team authored a robot's position in the intended layer, but the composed value differs. The layer participates in the stage and the prim path is correct. What should the team investigate next before adding another override?",
+      "프로퍼티의 값 출처 조사",
+      "Inspecting the property value source",
+      "레이어 참여와 경로가 확인되었으므로 현재 시점에 값을 공급하는 스펙을 조사하세요.",
+      "With participation and path confirmed, inspect the spec supplying the value at the current query time."
+    ],
+    "Q-D2-048": [
+      "Your camera override lives inside the 'wideLens' variant, but the stage shows the old camera settings. Which check is most relevant?",
+      "배리언트 참여와 값 해소",
+      "Variant participation and value resolution",
+      "선택은 참여 여부를 결정하지만 더 강한 값이나 질의 시간이 최종 값에 영향을 줄 수 있습니다.",
+      "Selection determines participation; stronger values or query time can affect the final value."
+    ],
+    "Q-D2-049": [
+      "A Python script set a value, but the change does not show up in the layer you expected. What is the most likely cause?",
+      "편집 대상과 저장",
+      "Edit target and persistence",
+      "작성 성공 여부, 실제 기록 위치, 디스크 저장 여부를 따로 추적하세요.",
+      "Trace authoring success, the actual write location and disk persistence separately."
+    ],
+    "Q-D2-050": [
+      "An animator authored time samples for a light's intensity, but a script calling attr.Get() reports no animated value. What should you check?",
+      "기본 시간과 숫자 시간",
+      "Default and numeric time",
+      "숫자 시간의 값은 샘플이나 보간값, 더 강한 기본값 또는 폴백일 수 있습니다.",
+      "A numeric-time result may be a sample, interpolated value, stronger default or fallback."
+    ],
+    "Q-D2-051": [
+      "You authored sss:payloadKg = 12 in my_edit.usda, but the stage reports 5. The property stack shows site_override.usda (5) above my_edit.usda (12). What is the correct conclusion?",
+      "스택에 나타난 값의 우선순위",
+      "Value precedence shown by the stack",
+      "5와 12가 서로 다른 작성 스펙에 존재하므로 스택에서 어느 값이 먼저 해석되는지 확인하세요.",
+      "Since 5 and 12 are authored in different specs, determine which is resolved first in the stack."
+    ],
+    "Q-D2-052": [
+      "A prim's override is authored correctly in a participating layer, but the prim is missing from the stage's default traversal of active, loaded, defined, non-abstract prims. Which cause should you check?",
+      "정상 순회의 참여 조건",
+      "Participation conditions for normal traversal",
+      "대상 프림과 조상의 상태를 확인하고 기본 순회 조건과 비교하세요.",
+      "Inspect the state of the target prim and its ancestors against the default traversal conditions."
+    ],
+    "Q-D2-053": [
+      "Sublayers, references, payloads and variant sets are each a different way of combining scene description. What is each of these methods called?",
+      "합성 연결의 공통 분류",
+      "Common category of composition mechanisms",
+      "나열된 네 가지는 장면을 만드는 연결 방식이며 프림 타입이나 파일 형식이 아닙니다.",
+      "The four listed items are scene-assembly mechanisms rather than prim types or file formats."
+    ],
+    "Q-D2-054": [
+      "In a .usda file, a prim must pull in /Library/Bolt, which lives in that same file. Which metadata line does this?",
+      "내부 참조와 레이어 스택",
+      "Internal reference and layer stack",
+      "외부 식별자를 생략하면 작성 레이어가 속한 레이어 스택의 유효한 프림을 참조할 수 있습니다.",
+      "Omitting an external identifier targets a valid prim in the authoring layer stack, not necessarily the same file."
+    ],
+    "Q-D2-055": [
+      "Which composition arc makes an already composed prim appear at a different path in the scene?",
+      "도입된 경로의 재매핑",
+      "Remapping introduced namespace paths",
+      "원격 레이어 스택에서 도입된 적격 프림의 경로와 로컬 주소를 비교하세요. 임의 이름 변경이나 경로 충돌과 구분합니다.",
+      "Compare an eligible prim path introduced from a remote layer stack with its local destination. Distinguish this from arbitrary renames and path collisions."
+    ],
+    "Q-D2-056": [
+      "A robot asset referenced into a cell contains a payload for its heavy mesh and a variant set for grippers. A reviewer says this is invalid because 'a prim can use only one composition arc'. Who is right?",
+      "중첩 연결의 독립적 목적",
+      "Independent purposes of nested links",
+      "외부 에셋 가져오기, 내부 로딩 제어, 그리퍼 선택이 서로 충돌하는 요구인지 판단하세요.",
+      "Ask whether external asset inclusion, internal load control, and gripper choice are conflicting requirements."
+    ],
+    "Q-D2-057": [
+      "Two sublayers disagree on a value, and safety.usda was re-saved more recently than layout.usda. Does the newer save make its opinion stronger?",
+      "저장 시각과 레이어 강도의 구분",
+      "Save timestamps versus layer strength",
+      "두 파일의 수정 시각이 달라도 합성 구조에 변경이 없으면 우선순위가 바뀌는지 따져보세요.",
+      "With no composition-structure change, ask whether different file timestamps alter precedence."
+    ],
+    "Q-D2-058": [
+      "/Cell/R1 references an asset with speed 1.5 and inherits a class with speed 0.5. With no local opinion, what is the resolved speed?",
+      "클래스와 외부 에셋의 오피니언 충돌",
+      "Conflicting opinions from a class and an external asset",
+      "로컬 오피니언이 없다는 조건에서 두 컴포지션 아크의 강도를 비교한 뒤, 더 강한 출처에 적힌 값을 찾으세요.",
+      "With no local opinion, compare the strength of the two composition arcs, then locate the value authored by the stronger source."
+    ],
+    "Q-D2-059": [
+      "In the LIVERPS form of the strength order, what does the letter E stand for, and where does it sit?",
+      "강도 약어의 경로 매핑 항목",
+      "Path-mapping entry in the strength mnemonic",
+      "LIVERPS에서 새로 추가된 문자를 기존 LIVRPS와 비교하여 위치 및 역할을 확인하세요.",
+      "Compare LIVERPS with LIVRPS to identify the added letter's position and role."
+    ],
+    "Q-D2-060": [
+      "The referenced asset's root sets reach=2.0 and its sublayer sets 5.0. A loaded payload directly on the same shot prim sets 9.0. All are valid scalar defaults, with no other competing value sources. What reach resolves?",
+      "중첩 강도 비교",
+      "Nested strength comparison",
+      "참조 내부 루트와 서브레이어를 비교한 뒤 직접 Reference와 Payload를 비교합니다.",
+      "Compare the referenced root and sublayer, then the direct reference and payload."
+    ],
+    "Q-D2-061": [
+      "Every safety sign gets its color from a shared class prim, with no stronger competing color opinions. Which composition arc enables a single edit to the class to update the signs?",
+      "공유 클래스의 색상 기준",
+      "Shared class color standard",
+      "색상 기준의 작성 위치와 각 표지판이 그 정보를 받아오는 연결을 구분하세요.",
+      "Distinguish where the color standard is authored from the connection supplying it to each sign."
+    ],
+    "Q-D2-062": [
+      "The lighting, layout and animation teams all need to edit the same /World scene paths at the same time, each in their own file. Which arc fits?",
+      "동일 네임스페이스의 병렬 작업",
+      "Parallel work in a shared namespace",
+      "각 팀의 파일이 동일한 /World 경로에 작성하므로 새로운 배치 주소를 만들지 않는 방식을 고려하세요.",
+      "Because each team authors the same /World paths, consider an approach without new placement addresses."
+    ],
+    "Q-D2-063": [
+      "A material library needs a weak baseline roughness that yields to stronger applicable opinions in a direct scalar property conflict. Which composition arc expresses that intent?",
+      "약한 기준값",
+      "Weak baseline opinion",
+      "직접 스칼라 충돌에서 약한 값은 더 강한 적용 가능한 값에 양보합니다. 중첩 구조는 별도로 추적합니다.",
+      "In a direct scalar conflict a weak value yields to a stronger applicable value; trace nested structures separately."
+    ],
+    "Q-D2-064": [
+      "A warehouse scene needs 200 identical pallets on the floor, three paint schemes to choose from per pallet, and high-resolution scan meshes that load only for close-up review. Which combination fits?",
+      "창고 구성의 복합 요구사항",
+      "Combined warehouse assembly requirements",
+      "배치 200개, 페인트 대안, 상세 스캔 참여 조건을 각각 어떤 기능이 담당할지 결정하세요.",
+      "Decide which mechanism handles 200 placements, paint alternatives, and conditional inclusion of detailed scans."
+    ],
+    "Q-D2-065": [
+      "In the strength order, how does a payload compare with a reference on the same prim?",
+      "같은 프림의 아크 상대 강도",
+      "Relative strength of arcs on one prim",
+      "두 아크가 같은 속성을 작성할 때 로딩 여부와 별개로 강도 약어의 위치를 비교하세요.",
+      "When both arcs author the same property, compare their mnemonic positions independently of loading."
+    ],
+    "Q-D2-066": [
+      "R1 and R2 are independent locally defined sibling prims. Each has a valid loaded payload that exclusively contributes one Mesh child; neither has other children. Only R2 is unloaded. Does R2 remain, and how many children do R2 and R1 have respectively?",
+      "페이로드 로드 상태와 로컬 정의",
+      "Payload load state versus local definition",
+      "독립된 형제 프림 하나를 언로드할 때 해당 페이로드의 기여와 다른 로컬 정의를 따로 추적합니다.",
+      "Track the unloaded payload's contribution separately from local definitions and independent siblings."
+    ],
+    "Q-D2-067": [
+      "A robot asset puts its heavy mesh behind a payload. When the payload is unloaded, artists must still tell what each robot is. What should stay outside the payload?",
+      "언로드된 에셋의 식별 인터페이스",
+      "Identification interface of an unloaded asset",
+      "메시가 없더라도 검토자가 이름과 크기 등을 식별할 수 있도록 데이터의 작성 경계를 검토하세요.",
+      "Inspect authoring boundaries so reviewers can identify names and extents even without meshes."
+    ],
+    "Q-D2-068": [
+      "A lead wants to convert every reference in the library into a payload, including 2 KB bolt assets, and expects this to also fix broken absolute texture paths. What is the best assessment?",
+      "작은 에셋의 로딩 비용과 이식성",
+      "Load cost and portability of small assets",
+      "2KB 볼트의 추가 로딩 복잡도와 잘못된 텍스처 경로를 서로 다른 문제로 평가하세요.",
+      "Evaluate additional loading complexity for 2 KB bolts separately from invalid texture paths."
+    ],
+    "Q-D2-069": [
+      "In a non-destructive workflow, what does each team edit?",
+      "비파괴 협업의 편집 권한",
+      "Editing ownership in non-destructive collaboration",
+      "여러 팀이 같은 장면을 사용해도 작성 책임에 따라 원본 파일 수정 권한을 분리해야 합니다.",
+      "Even when teams share a scene, separate source-file editing rights by authoring responsibility."
+    ],
+    "Q-D2-070": [
+      "Layout authored a stronger sparse translation override on Robot_01. The shot now uses an updated source with new mesh and color, compatible prim paths and transform stack, and no stronger opinions masking those updates. What does the shot show?",
+      "희소 오버라이드와 갱신 범위",
+      "Sparse override and update scope",
+      "레이아웃에서 작성한 속성과 원본에서 갱신한 속성을 각각 표시한 뒤 충돌 여부를 판단하세요.",
+      "Mark the property authored by layout and the properties updated in the source separately, then test for conflicts."
+    ],
+    "Q-D2-071": [
+      "Lighting and layout each author /World/Lamp.intensity with different values in their own layers. Both layers are kept, and the scene shows the lighting value. Is the disagreement resolved?",
+      "같은 속성에 대한 팀별 충돌",
+      "Team conflict on the same property",
+      "화면에 표시되는 하나의 intensity 값이 두 팀의 목표에 대한 합의를 증명하는지 검토하세요.",
+      "Consider whether the displayed intensity value proves agreement between the teams' goals."
+    ],
+    "Q-D2-072": [
+      "A robot prim has two available variant sets, 'gripper' and 'lod', each containing valid alternatives. What is the maximum number of simultaneous valid variant selections across these two sets?",
+      "세트별 최대 선택 수",
+      "Maximum selections per set",
+      "각 세트의 유효한 대안 선택은 독립적으로 계산하며 선택이 없을 수도 있습니다.",
+      "Count valid alternatives independently per set; a set may have no selection."
+    ],
+    "Q-D2-073": [
+      "Where does a variant selection live in OpenUSD?",
+      "선택 정보의 작성 위치",
+      "Authoring location of selection information",
+      "뷰어의 일시적 상태와 합성에 참여하는 작성 정보를 구별하고 저장 여부도 별도로 생각하세요.",
+      "Distinguish temporary viewer state from authored composition information, and consider persistence separately."
+    ],
+    "Q-D2-074": [
+      "An asset defines a 'color' variant set with red, blue and green, but no layer authors a selection and there is no fallback. What is applied?",
+      "선택 없는 여러 대안의 해석",
+      "Resolving alternatives without a selection",
+      "정의된 대안의 수와 실제 활성화되는 대안의 수를 구분하고 폴백 없음 조건을 적용하세요.",
+      "Separate the number of defined alternatives from active alternatives, applying the no-fallback condition."
+    ],
+    "Q-D2-075": [
+      "Before delivery, a vendor flattens the whole composed stage using Stage.Flatten() with the suction gripper selected. Later the client wants to select the magnetic gripper using the delivered layer. What is the situation?",
+      "단일화된 배포 결과의 변경 가능성",
+      "Editability of a baked delivery artifact",
+      "원본 대안 정의가 남아 있는 파일인지 선택 결과만 저장된 파일인지 판단하세요.",
+      "Determine whether the file retains original alternative definitions or only the selected result."
+    ],
+    "Q-D2-076": [
+      "An animator authored time samples in a weaker layer, but the robot's speed remains constant at numeric time codes. A stronger layer may supply a default. What evidence best distinguishes the cause?",
+      "숫자 시간의 값 출처 검증",
+      "Validating value sources at numeric time",
+      "숫자 시점에 해석되는 값의 실제 공급 스펙이 약한 샘플인지 강한 기본값인지 조사하세요.",
+      "Inspect whether the value resolved at numeric time comes from weaker samples or a stronger default."
+    ],
+    "Q-D2-077": [
+      "An artist writes over \"Robt_01\" (a typo for Robot_01) under /World to change its color. No error appears, yet the robot does not change. What happened?",
+      "잘못된 프림 경로에 작성한 스펙",
+      "Spec authored at an incorrect prim path",
+      "Robt_01과 Robot_01을 별개 주소로 보고 기존 정의와 일치하는지 확인하세요.",
+      "Treat Robt_01 and Robot_01 as separate addresses and check which matches the existing definition."
+    ],
+    "Q-D2-078": [
+      "An artist's color opinion sits inside the 'damaged' variant of the robot, but the robot's variant selection in the shot is 'clean'. Which check in the diagnosis order catches this?",
+      "비활성 대안 내부의 작성 정보",
+      "Authored data inside an inactive alternative",
+      "색을 바꾼 위치와 현재 선택된 대안이 다르면 그 색 정보가 합성에 참여하는지 판단하세요.",
+      "If the edited and selected alternatives differ, determine whether the color opinion participates."
+    ]
+  }
+}
