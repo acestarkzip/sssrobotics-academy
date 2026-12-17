@@ -600,7 +600,7 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  const evidence=read('content/audit/nca-ofw/pr-135-140-revision-reconciliation-v59.json');
  assert.deepEqual(evidence.sources.map(s=>[s.pr,s.rows.length]),[[135,24],[140,22]]);
  const root='content/associate-v2/';
- const names=['questions.previous-20261212.json','questions.previous-round4-20261212.json','questions.previous-round7-20261212.json','questions.previous-bilingual-v4-20261215.json','questions.previous-v57-20261216.json','questions.previous-v65-20261216.json','questions.previous-education-effect-stage4-20261217.json'];
+ const names=['questions.previous-20261212.json','questions.previous-round4-20261212.json','questions.previous-round7-20261212.json','questions.previous-bilingual-v4-20261215.json','questions.previous-v57-20261216.json','questions.previous-v65-20261216.json','questions.previous-education-effect-stage4-20261217.json','questions.previous-education-effect-stage5-20261217.json'];
  const all=names.flatMap(n=>read(root+n).questions),live=Array.from(liveById.values());
  const src=html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'));
  const r=new Function(src+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
@@ -730,4 +730,24 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  const restored=r.restoreBankDraft(draft,r.priorRevisionPool(draft,current,[...archives,...prior]));assert(restored);assert.deepEqual(restored.qs,qs);assert.deepEqual(r.serializeBank(restored),draft);
  assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-education-effect-stage4-20261217.json',8)"));assert(readFileSync('sw.js','utf8').includes('./content/associate-v2/questions.previous-education-effect-stage4-20261217.json'));
  console.log('PASS: stage4 eight exact prior practice questions and mixed revision draft round-trip');
+}
+
+// Education effect stage 5: exact old composition practice revisions.
+{
+ const prior=read('content/associate-v2/questions.previous-education-effect-stage5-20261217.json').questions;
+ const r=new Function(html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'))+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
+ assert.deepEqual(prior.map(q=>q.id),["Q-D2-004","Q-D2-024","Q-D2-042"]);
+ assert.deepEqual(prior.map(q=>r.questionRevision(q)),["bc055a5b","34523d10","c4133cc7"]);
+ const fp=value=>{let h=2166136261,s=JSON.stringify(value);for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0).toString(16).padStart(8,'0')};
+ assert.deepEqual(prior.map(fp),["f0c3b0e2","c7edd7a5","4cccde2a"]);
+ const current=prior.map(q=>liveById.get(q.id));
+ for(let i=0;i<prior.length;i++){assert.equal(current[i].answer,prior[i].answer);assert.equal(current[i].difficulty,prior[i].difficulty);assert.deepEqual(current[i].options.map(o=>[o.id,o.correct]),prior[i].options.map(o=>[o.id,o.correct]));assert.notEqual(r.questionRevision(current[i]),r.questionRevision(prior[i]));}
+ const archives=[...bilingualArchive,...['questions.previous-v57-20261216.json','questions.previous-v65-20261216.json','questions.previous-v70-20261216.json','questions.previous-education-effect-20261217.json','questions.previous-education-effect-stage4-20261217.json'].flatMap(n=>read('content/associate-v2/'+n).questions)];
+ assert.equal(new Set([...archives,...prior].map(q=>q.id+':'+r.questionRevision(q))).size,175);
+ const qs=[prior[0],current[1],prior[2]];
+ const draft=r.serializeBank({id:'education-stage5-mixed-practice',qs,orders:qs.map(q=>[...q.options].reverse()),answers:{0:qs[0].answer},flags:[2],pos:2,timed:false,started:Date.now(),end:0,source:'bank'});
+ assert(draft);assert.equal(r.restoreBankDraft(draft,current),null);assert.equal(r.restoreBankDraft(draft,r.priorRevisionPool(draft,current,archives)),null);
+ const restored=r.restoreBankDraft(draft,r.priorRevisionPool(draft,current,[...archives,...prior]));assert(restored);assert.deepEqual(restored.qs,qs);assert.deepEqual(r.serializeBank(restored),draft);
+ assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-education-effect-stage5-20261217.json',3)"));assert(readFileSync('sw.js','utf8').includes('./content/associate-v2/questions.previous-education-effect-stage5-20261217.json'));
+ console.log('PASS: stage5 three exact prior practice questions and mixed revision recovery');
 }
