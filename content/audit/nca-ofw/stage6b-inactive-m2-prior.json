@@ -1,0 +1,197 @@
+{
+  "baseline": "a03f9e2d292ec08def3466e3d0da2e9e21c2ce73",
+  "questions": [
+    {
+      "id": "QM-02-004",
+      "domainId": "D1",
+      "objectiveId": "1.2",
+      "lessonIds": [
+        "L-D1-02"
+      ],
+      "difficulty": "Advanced",
+      "type": "single-choice",
+      "stem": "A camera relationship authors targets /A then /B, with no other opinions. Which target list is resolved?",
+      "stemKo": "카메라 릴레이션십에 /A, /B 순서로 타깃을 작성했고 다른 오피니언은 없습니다. 최종 타깃 목록은?",
+      "options": [
+        {
+          "id": "A",
+          "text": "/B, /A",
+          "textKo": "/B, /A",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 나중에 더한 것이 앞에 온다] AddTarget은 목록 끝에 더하므로 순서가 유지됩니다. 먼저 더한 /A가 앞에 옵니다.",
+          "explanationEn": "There is no competing opinion that reverses the stated authored order."
+        },
+        {
+          "id": "B",
+          "text": "/A, /B",
+          "textKo": "/A, /B",
+          "correct": true,
+          "explanationKo": "[정답] 릴레이션십 하나는 여러 타깃을 가질 수 있습니다. AddTarget으로 더한 /A와 /B가 순서대로 나옵니다.",
+          "explanationEn": "Both absolute targets resolve in their authored order, /A and then /B."
+        },
+        {
+          "id": "C",
+          "text": "/Cell/Camera/A, /Cell/Camera/B",
+          "textKo": "/Cell/Camera/A, /Cell/Camera/B",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 타깃은 자기 프림 아래에 붙는다] /A처럼 절대 경로로 지정한 타깃은 그대로 저장됩니다. 릴레이션십이 있는 프림 아래로 붙지 않습니다.",
+          "explanationEn": "Absolute scene paths are not automatically appended beneath the prim owning the relationship."
+        },
+        {
+          "id": "D",
+          "text": "Error: only one target is allowed",
+          "textKo": "오류: 타깃 하나만 허용",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 타깃은 하나뿐] 릴레이션십은 여러 타깃 경로를 가질 수 있습니다. 다만 타깃 목록에 타임 샘플을 작성하는 것은 지원하지 않습니다.",
+          "explanationEn": "A relationship can hold multiple target paths; target lists themselves do not support time samples."
+        }
+      ],
+      "answer": "B",
+      "explanationKo": "왜 그런가요?\n릴레이션십은 경로를 '값'이 아니라 '연결'로 저장합니다. 그래서 GetTargets()는 Sdf.Path 목록을 주고, 레퍼런스로 옮겨지면 경로도 함께 리맵됩니다.\n\n기억 팁: 타깃 여러 개 OK, 타임 샘플 X.\n\n관련 레슨에서 해당 개념을 복습하세요.",
+      "sourceIds": [
+        "R03",
+        "R28"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M2",
+        "skill:적용",
+        "associate:concept"
+      ],
+      "review": {
+        "status": "code-verified",
+        "methods": [
+          "usd-core-26.11-execution",
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "The resolved target list is /A followed by /B, because that is the authored order and no other opinions modify it. Relationship target lists can contain multiple paths and participate in composition and namespace mapping. Remember: preserve the authored list order in the absence of competing edits."
+    },
+    {
+      "id": "QM-02-047",
+      "domainId": "D4",
+      "objectiveId": "4.4",
+      "lessonIds": [
+        "L-D4-04"
+      ],
+      "difficulty": "Beginner",
+      "type": "single-choice",
+      "stem": "When checking tool compatibility, which data directions should you test?",
+      "stemKo": "도구 호환성을 확인할 때 어떤 데이터 방향을 시험해야 합니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only import, because export is the vendor's responsibility",
+          "textKo": "내보내기는 공급사 책임이니 가져오기만",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 한 방향이면 충분] 데이터가 다시 다음 단계로 가야 한다면 내보내기도 우리 파이프라인의 문제입니다."
+        },
+        {
+          "id": "B",
+          "text": "Only whether the file opens without warnings",
+          "textKo": "파일이 경고 없이 열리는지만",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 열리면 호환] 경고 없이 열려도 내보낼 때 데이터를 잃을 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "Import, export and a round trip of import then export",
+          "textKo": "가져오기, 내보내기, 왕복",
+          "correct": true,
+          "explanationKo": "[정답] 방향마다 남는 데이터가 다릅니다. 가져오기, 내보내기, 왕복 각각에서 필요한 데이터가 남는지 확인합니다."
+        },
+        {
+          "id": "D",
+          "text": "Only export, because import is handled by USD itself",
+          "textKo": "가져오기는 USD가 처리하니 내보내기만",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 가져오기는 자동] 도구마다 가져올 때 이해하는 범위가 다릅니다. 가져오기도 시험해야 합니다."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 가져오기, 내보내기, 왕복을 모두 시험합니다.\n\n왜 그런가요?\n'USD 지원'은 방향별·기능별로 확인합니다. 수용 기준에는 데이터 방향, 컴포지션 보존, 지오메트리, 재질, 애니메이션, 물리, 커스텀 데이터, 버전이 들어갑니다.\n\n기억 팁: 들어가고, 나오고, 돌아오고.\n\n다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 1단계 '데이터 방향'",
+      "sourceIds": [
+        "R16",
+        "R17"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M2",
+        "skill:기억"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      }
+    },
+    {
+      "id": "QM-02-051",
+      "domainId": "D4",
+      "objectiveId": "4.6",
+      "lessonIds": [
+        "L-D4-06"
+      ],
+      "difficulty": "Intermediate",
+      "type": "single-choice",
+      "stem": "Can payloads and instancing be used together, for example a payload inside an instanced robot asset?",
+      "stemKo": "페이로드와 인스턴싱을 함께 쓸 수 있습니까? 예를 들어 인스턴싱된 로봇 에셋 안에 페이로드를 둘 수 있습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "No; instanced prims cannot contain any payloads",
+          "textKo": "아니다. 인스턴싱된 프림은 페이로드를 가질 수 없다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 둘은 배타적] 인스턴스 안에 페이로드를 둘 수 있습니다. 두 기능은 서로 다른 문제를 다룹니다.",
+          "explanationEn": "Native instanceable structures can contain payload arcs; structural sharing and selective loading address different concerns."
+        },
+        {
+          "id": "B",
+          "text": "Yes, but only if every payload is loaded before instancing",
+          "textKo": "그렇다. 단, 모든 페이로드를 인스턴싱 전에 로드해야 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 순서 제약] 그런 순서 규칙은 없습니다. 로드 정책은 평소처럼 적용됩니다.",
+          "explanationEn": "There is no general requirement that every payload be loaded before instancing is used."
+        },
+        {
+          "id": "C",
+          "text": "Yes; payloads control loading and instancing shares what loads",
+          "textKo": "그렇다. 페이로드는 로드를, 인스턴싱은 공유를 맡는다",
+          "correct": true,
+          "explanationKo": "[정답] 페이로드와 인스턴싱은 함께 쓸 수 있습니다. 하나는 무엇을 로드할지, 다른 하나는 로드된 구조를 공유할지 정합니다.",
+          "explanationEn": "The two mechanisms are complementary: payloads manage loading, and instancing shares equivalent composed structure."
+        },
+        {
+          "id": "D",
+          "text": "No; you must choose one, because both change prim types",
+          "textKo": "아니다. 둘 다 프림 타입을 바꾸므로 하나만 골라야 한다",
+          "correct": false,
+          "explanationKo": "[오답 · 함정: 아크가 타입을 바꾼다] 두 기능 모두 프림 타입을 바꾸지 않습니다.",
+          "explanationEn": "Neither mechanism inherently changes a prim's typed schema."
+        }
+      ],
+      "answer": "C",
+      "explanationKo": "정답: C. 함께 쓸 수 있습니다. 역할이 다르기 때문입니다.\n\n왜 그런가요?\n페이로드는 '무엇을 로드할지', 인스턴싱은 '로드된 것을 공유'입니다. 효과는 실제 규모의 대표 장면에서 측정해 확인합니다.\n\n기억 팁: 로드 제어 + 공유 = 함께 가능.\n\n다시 볼 곳: 레슨 「대규모 씬 확장성: 페이로드와 인스턴싱」 본문 5번째 문단",
+      "sourceIds": [
+        "R26",
+        "R19"
+      ],
+      "tags": [
+        "mock",
+        "mock-set:M2",
+        "skill:이해"
+      ],
+      "review": {
+        "status": "doc-verified",
+        "methods": [
+          "official-docs"
+        ],
+        "reviewedOn": "2026-12-11"
+      },
+      "explanationEn": "Yes. Payloads control the loading of scene content, while native instancing allows eligible equivalent structures to share prototypes. They can be combined in a reusable robot asset, subject to applicable load rules and instancing constraints. Measure the combined effect on the actual scene. Remember: selective loading and structural sharing solve different problems."
+    }
+  ]
+}

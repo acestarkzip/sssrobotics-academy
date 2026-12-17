@@ -2,6 +2,9 @@ name: Academy final Lighthouse and deployment verification
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -143,3 +146,46 @@ jobs:
           name: academy-production-verification
           path: performance-report/
           retention-days: 14
+
+  production-content:
+    # Read-only public byte comparison; PRs compare the already merged base, not unpublished head.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          persist-credentials: false
+      - name: Compare actual public learning assets with the expected deployed revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "EXPECTED_COMMIT $(git rev-parse HEAD)"
+          files=(index.html release.json pwa.js sw.js content/associate-v2/questions.json content/associate-v2/questions.extra.json content/associate-v2/questions.mock.json content/associate-v2/questions.mock.expansion.json content/associate-v2/mock-sets.expansion.json)
+          for f in content/associate-v2/mock-rounds/20261214-v1/M*.json content/associate-v2/study-help/v1/D*.json content/associate-v2/questions.previous-education-effect*.json; do
+            [ -f "$f" ] && files+=("$f")
+          done
+          mkdir -p performance-report/public-content
+          status=0
+          # Canonical homepage is /; keep the explicit index.html check as well.
+          if curl --fail --silent --show-error --compressed --retry 2 --retry-delay 1 --max-time 20 -H 'Cache-Control: no-cache' -D performance-report/public-content/home.headers 'https://academy.sssrobotics.com/' -o performance-report/public-content/home.html && cmp -s index.html performance-report/public-content/home.html; then
+            printf 'PUBLIC_MATCH / '; sha256sum index.html | cut -d' ' -f1
+          else
+            echo 'PUBLIC_MISMATCH_OR_UNAVAILABLE /'; status=1
+          fi
+          for f in "${files[@]}"; do
+            dest="performance-report/public-content/$f"
+            mkdir -p "$(dirname "$dest")"
+            if curl --fail --silent --show-error --compressed --retry 2 --retry-delay 1 --max-time 20 -H 'Cache-Control: no-cache' -D "$dest.headers" "https://academy.sssrobotics.com/$f" -o "$dest" && cmp -s "$f" "$dest"; then
+              printf 'PUBLIC_MATCH %s ' "$f"; sha256sum "$f" | cut -d' ' -f1
+            else
+              echo "PUBLIC_MISMATCH_OR_UNAVAILABLE $f"; status=1
+            fi
+          done
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: academy-public-content-evidence
+          path: performance-report/public-content/
+          retention-days: 7
