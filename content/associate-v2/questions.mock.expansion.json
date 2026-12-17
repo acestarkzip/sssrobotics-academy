@@ -8788,44 +8788,44 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "In a robot-cell workflow diagram, which box is a consumer?",
-      "stemKo": "로봇 셀 워크플로 다이어그램에서 소비자(consumer)에 해당하는 상자는 무엇입니까?",
+      "stem": "A workflow shows CAD team → robot_asset.usd → simulator. The simulator loads the robot but cannot use its joints. Which diagram improvement best exposes the failing handoff?",
+      "stemKo": "워크플로에 CAD 팀 → robot_asset.usd → 시뮬레이터가 표시됩니다. 시뮬레이터는 로봇을 불러오지만 조인트를 사용하지 못합니다. 실패한 인수인계를 가장 잘 드러내는 다이어그램 개선은 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "The CAD team that exports the robot model",
-          "textKo": "로봇 모델을 내보내는 CAD 팀",
+          "text": "Label the CAD team's software version",
+          "textKo": "CAD 팀 소프트웨어 버전 표시",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 시작점 = 소비자] CAD 팀은 데이터를 만들어 내보내는 생산자(producer)입니다.",
-          "explanationEn": "The CAD team is the producer that creates and exports the model."
+          "explanationKo": "[오답] 소프트웨어 버전은 필요한 조인트 데이터와 검사 여부를 드러내지 못합니다.",
+          "explanationEn": "Software version provides context but does not identify required joint data or validation."
         },
         {
           "id": "B",
-          "text": "robot_asset.usd, the published file",
-          "textKo": "퍼블리시된 파일 robot_asset.usd",
+          "text": "Add the simulator's rendering settings to the artifact box",
+          "textKo": "산출물 상자에 시뮬레이터 렌더링 설정 추가",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 파일 = 소비자] 파일은 생산자와 소비자 사이를 오가는 산출물(artifact)입니다.",
-          "explanationEn": "The USD file is the delivered artifact rather than the consuming role."
+          "explanationKo": "[오답] 렌더링 설정은 조인트 의미가 전달되었는지 입증하지 못합니다.",
+          "explanationEn": "Rendering settings do not establish whether joint semantics survived the handoff."
         },
         {
           "id": "C",
-          "text": "The usdchecker validation step",
-          "textKo": "usdchecker 검증 단계",
+          "text": "Add a file-size measurement to the exported artifact",
+          "textKo": "내보낸 산출물에 파일 크기 측정값 추가",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 검사 = 소비자] 검증 단계는 다이어그램의 검사(check) 요소입니다. 데이터를 최종 사용하는 쪽이 아닙니다.",
-          "explanationEn": "usdchecker is the validation step in this workflow diagram."
+          "explanationKo": "[오답] 파일 크기만으로 필요한 조인트 데이터를 사용할 수 있는지 알 수 없습니다.",
+          "explanationEn": "File size cannot establish that required joint data is usable."
         },
         {
           "id": "D",
-          "text": "The simulator that loads the cell for testing",
-          "textKo": "셀을 불러와 시험하는 시뮬레이터",
+          "text": "Label joint data on the handoff and add a consumer-side check",
+          "textKo": "인수인계 연결선에 조인트 데이터를 명시하고 소비자 측 검사 추가",
           "correct": true,
-          "explanationKo": "[정답] 시뮬레이터는 산출물을 받아 사용하는 소비자입니다. 리뷰 툴이나 고객사도 소비자가 될 수 있습니다.",
-          "explanationEn": "The simulator reads the published cell and uses it for testing, making it a consumer."
+          "explanationKo": "[정답] 연결선으로 필요한 데이터를 명시하고 검사로 사용 가능 여부를 확인합니다.",
+          "explanationEn": "The labeled edge identifies required data and the check verifies its usability."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 데이터를 받아 사용하는 시뮬레이터가 소비자입니다.\n\n왜 그런가요?\n좋은 다이어그램은 생산자(CAD 팀, 변환 툴), 산출물(파일), 소비자(시뮬레이터, 리뷰 툴, 고객사), 검사(usdchecker, 단위 확인)를 구분해 보여 줍니다.\n\n기억 팁: 만든다 = 생산자, 받는다 = 소비자.\n\n다시 볼 곳: 레슨 「워크플로 다이어그램」 · 복습 키워드: 생산자, 산출물, 소비자",
+      "explanationKo": "정답: D. 인수인계에서 전달해야 할 데이터를 명시하고 시뮬레이터에서 사용 가능한지 검증합니다.\n\n복습: L-D3-02",
       "sourceIds": [
         "R16",
         "R17"
@@ -8833,7 +8833,7 @@
       "tags": [
         "mock",
         "mock-set:M3",
-        "skill:기억"
+        "skill:적용"
       ],
       "review": {
         "status": "doc-verified",
@@ -8842,7 +8842,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "The simulator is the consumer because it receives and uses the published cell data. The CAD team produces the artifact, robot_asset.usd is the artifact, and usdchecker represents a validation gate in this workflow. Remember: producer creates, consumer uses."
+      "explanationEn": "Label the data crossing the handoff and validate whether the simulator can consume it."
     },
     {
       "id": "QM-03-033",
@@ -11453,44 +11453,44 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "A weaker sublayer is re-saved today, after the stronger sublayer was saved last week. Does the weaker layer now win conflicts?",
-      "stemKo": "더 강한 서브레이어는 지난주에 저장되었고, 더 약한 서브레이어를 오늘 다시 저장했습니다. 이제 약한 레이어가 충돌에서 이깁니까?",
+      "stem": "A root layer lists subLayers = [layout.usda, safety.usda]. Layout authors speed = 2 and safety authors speed = 1 on the same scalar attribute, at default time, with no other opinions. Safety was saved later. What value resolves?",
+      "stemKo": "루트 레이어의 subLayers = [layout.usda, safety.usda]입니다. 같은 스칼라 어트리뷰트의 기본값으로 layout은 speed = 2, safety는 speed = 1을 작성했고 다른 오피니언은 없습니다. safety를 나중에 저장했다면 어떤 값이 해소됩니까?",
       "options": [
         {
           "id": "A",
-          "text": "No; strength comes from structure, not from save time",
-          "textKo": "아니요. 강도는 저장 시각이 아니라 구조로 정해진다",
+          "text": "2, from the earlier sublayer",
+          "textKo": "2, 목록 앞쪽 서브레이어에서",
           "correct": true,
-          "explanationKo": "[정답] 강도는 레이어 스택에서의 위치와 연결 방식으로 미리 정해집니다. 저장 시각은 영향을 주지 않습니다.",
-          "explanationEn": "The authored structure determines strength regardless of the most recent save."
+          "explanationKo": "[정답] 이 경우 목록 앞쪽 서브레이어가 더 강한 스칼라 오피니언을 제공합니다.",
+          "explanationEn": "The earlier sublayer supplies the stronger scalar opinion in this case."
         },
         {
           "id": "B",
-          "text": "Yes; the most recently saved opinion always wins",
-          "textKo": "예. 가장 최근에 저장된 오피니언이 항상 이긴다",
+          "text": "1, from the later sublayer",
+          "textKo": "1, 목록 뒤쪽 서브레이어에서",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 최신 = 최강] '누가 마지막에 말했는가'가 아니라 '누구의 자리가 더 강한가'로 정해집니다.",
-          "explanationEn": "A latest-save-wins rule is not how USD resolves competing opinions."
+          "explanationKo": "[오답] 주어진 조건에서 목록 뒤쪽의 서브레이어는 더 약합니다.",
+          "explanationEn": "The later sublayer is weaker under the stated conditions."
         },
         {
           "id": "C",
-          "text": "Yes, but only until the stage is closed and reopened",
-          "textKo": "예. 단, 스테이지를 닫고 다시 열기 전까지만",
+          "text": "1.5, the average of both values",
+          "textKo": "1.5, 두 값의 평균",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 임시로 이긴다] 열고 닫는 것과 관계없이 처음부터 약한 레이어는 약합니다.",
-          "explanationEn": "Reopening the stage does not reverse the stated strength order."
+          "explanationKo": "[오답] 일반적인 스칼라 충돌 해소는 경쟁하는 작성 값을 평균 내지 않습니다.",
+          "explanationEn": "Ordinary scalar conflict resolution does not average competing authored values."
         },
         {
           "id": "D",
-          "text": "Only if the weaker layer is saved in binary format",
-          "textKo": "약한 레이어를 바이너리로 저장한 경우에만",
+          "text": "No value until both layers agree",
+          "textKo": "두 레이어 값이 일치할 때까지 값 없음",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 포맷이 강도를 바꾼다] 포맷은 강도와 관계없습니다. 텍스트든 바이너리든 목록에서의 위치가 같으면 강도도 같습니다.",
-          "explanationEn": "Binary encoding does not confer additional opinion strength."
+          "explanationKo": "[오답] 합성은 작성자 간 사전 합의 없이도 충돌을 해소합니다.",
+          "explanationEn": "Composition resolves the conflict without requiring authors to agree beforehand."
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 아니요. 강도는 구조로 정해지며 저장 시각과 무관합니다.\n\n왜 그런가요?\n강도는 '어디에, 어떤 방식으로 연결되었는가'로 정해집니다. 레이어 스택에서는 subLayers 목록의 앞쪽이 강하고, 다시 저장했다고 순서가 바뀌지 않습니다.\n\n기억 팁: 자리가 강도를 정한다.\n\n다시 볼 곳: 레슨 「강도 순서: LIVRPS와 LIVERPS」 핵심 먼저: 3줄 요약",
+      "explanationKo": "정답: A. 서브레이어 목록에서 layout이 safety보다 앞서므로 2가 해소됩니다. 저장 시각은 강도 판단 기준이 아닙니다.\n\n복습: L-D2-02",
       "sourceIds": [
         "R12",
         "R08"
@@ -11498,7 +11498,7 @@
       "tags": [
         "mock",
         "mock-set:M4",
-        "skill:이해"
+        "skill:적용"
       ],
       "review": {
         "status": "doc-verified",
@@ -11507,7 +11507,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "No. Resaving a weaker layer changes neither its authored position in the layer stack nor the type of composition arc through which it contributes. Modification timestamps are not the composition-strength rule. Remember: structural strength, not save recency."
+      "explanationEn": "Layout wins because it precedes safety in the sublayer list. Save time does not determine strength."
     },
     {
       "id": "QM-04-019",
@@ -14769,44 +14769,44 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "You must record, on each sensor prim, the name of the technician who calibrated it. The value never changes over time and no tool computes with it. Where should it go?",
-      "stemKo": "각 센서 프림에 보정을 담당한 기술자 이름을 기록해야 합니다. 값은 시간에 따라 바뀌지 않고 어떤 도구도 이 값으로 계산하지 않습니다. 어디에 두어야 합니까?",
+      "stem": "A sensor needs a human-only calibration note under an agreed project metadata key, plus a numeric temperature that varies with time codes. Which design meets both requirements?",
+      "stemKo": "센서에 합의된 프로젝트 메타데이터 키로 저장할 교정 메모와 시간 코드에 따라 달라지는 숫자 온도 값이 필요합니다. 두 요구를 충족하는 설계는 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "In a time-sampled string attribute on each sensor",
-          "textKo": "타임 샘플이 있는 string 어트리뷰트",
+          "text": "Store both in typed time-sampled attributes",
+          "textKo": "둘 다 타입 지정 타임 샘플 어트리뷰트에 저장",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 모든 값은 시간별로] 시간에 따라 변하지 않는 주석에 타임 샘플은 필요하지 않습니다.",
-          "explanationEn": "Time samples are unnecessary for a static annotation."
+          "explanationKo": "[오답] 온도에는 어트리뷰트가 적합하지만 메모를 메타데이터에 저장한다는 계약을 충족하지 않습니다.",
+          "explanationEn": "Temperature fits an attribute but the specified metadata-note contract is not met."
         },
         {
           "id": "B",
-          "text": "In the layer's defaultPrim field",
-          "textKo": "레이어의 defaultPrim 필드",
+          "text": "Store both under keys in prim customData",
+          "textKo": "둘 다 프림 customData의 키로 저장",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 아무 메타데이터나 쓴다] defaultPrim은 레퍼런스 기본 대상을 정하는 필드입니다. 다른 용도로 쓰면 안 됩니다.",
-          "explanationEn": "defaultPrim identifies the default prim for composition, not a technician."
+          "explanationKo": "[오답] customData는 주석 메타데이터이며 시간별 숫자 값의 소스가 아닙니다.",
+          "explanationEn": "CustomData is annotation metadata rather than a time-sampled numeric source."
         },
         {
           "id": "C",
-          "text": "In customData, under a key the team agreed on",
-          "textKo": "팀이 합의한 키로 customData에",
+          "text": "Store the note in customData and temperature in a typed time-sampled attribute",
+          "textKo": "메모는 customData에, 온도는 타입 지정 타임 샘플 어트리뷰트에 저장",
           "correct": true,
-          "explanationKo": "[정답] 프로젝트 고유 주석은 customData에 팀이 합의한 키로 기록합니다. 시간 불변이고 계산에 쓰이지 않는 정보에 알맞습니다.",
-          "explanationEn": "An agreed customData key records an annotation; document its interpretation among consuming tools."
+          "explanationKo": "[정답] 합의된 주석은 메타데이터에, 변화하는 숫자 값은 어트리뷰트 타임 샘플에 작성합니다.",
+          "explanationEn": "The agreed annotation uses metadata and varying numeric values use attribute time samples."
         },
         {
           "id": "D",
-          "text": "In the prim's kind metadata",
-          "textKo": "프림의 kind 메타데이터",
+          "text": "Store the note as kind and temperature in layer metadata",
+          "textKo": "메모는 kind에, 온도는 레이어 메타데이터에 저장",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 분류 필드에 주석] kind는 모델 계층 분류용입니다. 사람 이름을 넣으면 모델 계층이 깨집니다.",
-          "explanationEn": "Kind is intended for model classification rather than arbitrary names."
+          "explanationKo": "[오답] kind는 모델 분류용이며 레이어 메타데이터는 온도 타임 샘플을 제공하지 않습니다.",
+          "explanationEn": "Kind classifies models and layer metadata does not provide temperature time samples."
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 시간 불변의 프로젝트 주석은 합의된 키로 customData에 둡니다.\n\n왜 그런가요?\ncustomData는 사용자 정의 키-값 메타데이터입니다. 프로젝트 고유 주석에 쓰되, 팀이 합의한 키를 써야 다른 사람이 읽을 수 있습니다. 시간에 따라 변하는 값이었다면 어트리뷰트가 맞습니다.\n\n기억 팁: 변하지 않는 메모 = customData.\n\n다시 볼 곳: 레슨 「메타데이터」 · 복습 키워드: 프로젝트 고유 기록은 customData",
+      "explanationKo": "정답: C. 명시된 메타데이터 요구에는 customData를 사용하고 변화하는 온도는 타입 지정 어트리뷰트의 타임 샘플로 작성합니다.\n\n복습: L-D1-07",
       "sourceIds": [
         "R07",
         "R06"
@@ -14823,7 +14823,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "For static, project-specific annotations that do not drive computation, customData is a suitable key-value metadata field. Agree on a key and its meaning so consumers can interpret it consistently."
+      "explanationEn": "The explicit metadata requirement calls for customData; varying temperature belongs in a typed attribute with time samples."
     },
     {
       "id": "QM-05-015",
@@ -18343,44 +18343,44 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A reviewer sets active = false on /Line/Station_2 in a review layer. The manager later wants it back. Which statement correctly describes default traversal, composed descendants, and reactivation?",
-      "stemKo": "리뷰 레이어에서 /Line/Station_2에 active=false를 작성했습니다. 관리자가 다시 활성화하려 할 때 기본 순회, 합성된 하위 프림 및 재활성화에 관한 올바른 설명은 무엇입니까?",
+      "stem": "A reviewer authors active = false on /Line/Station_2. Assume this is the effective active opinion and other composition conditions are met. Which statement correctly describes traversal, descendants and reactivation?",
+      "stemKo": "리뷰 담당자가 /Line/Station_2에 active = false를 작성합니다. 이 값이 유효한 활성 오피니언이고 다른 합성 조건이 충족된다고 가정합니다. 기본 순회, 하위 프림 및 재활성화에 관한 옳은 설명은 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "The station's opinions were deleted, so it must be rebuilt",
-          "textKo": "스테이션의 오피니언이 삭제되어 다시 만들어야 한다",
+          "text": "The station's authored specs are deleted and must be rebuilt",
+          "textKo": "스테이션의 작성 스펙이 삭제되어 다시 만들어야 한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 비활성화 = 삭제] active = false는 오피니언을 지우지 않습니다. 스테이지에서 빼 둘 뿐입니다.",
-          "explanationEn": "Deactivation retains authored specs; a stronger active=true opinion may reactivate the prim without rebuilding data."
+          "explanationKo": "[오답] 비활성화는 원래 작성된 프림 스펙을 삭제하지 않습니다.",
+          "explanationEn": "Deactivation does not delete original authored prim specs."
         },
         {
           "id": "B",
-          "text": "The station prim hides, but its children stay on the stage",
-          "textKo": "스테이션 프림은 숨겨지지만 자식 프림은 스테이지에 그대로 남는다",
+          "text": "The station is skipped but its descendants remain composed",
+          "textKo": "스테이션은 건너뛰지만 하위 프림은 합성된 상태로 남는다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 자식은 남음] 비활성화는 그 프림과 아래 전체를 스테이지에서 뺍니다. 자식만 남지 않습니다.",
-          "explanationEn": "Deactivation prevents descendants from being composed, rather than keeping them active."
+          "explanationKo": "[오답] 유효하게 비활성화된 프림은 하위 프림 합성을 막습니다.",
+          "explanationEn": "An effectively inactive prim prevents its descendants from being composed."
         },
         {
           "id": "C",
-          "text": "Renderers hide it, but scene queries still find the station",
-          "textKo": "렌더러에서만 숨고, 장면 조회에는 계속 나온다",
+          "text": "The station is hidden from rendering but remains in default traversal",
+          "textKo": "스테이션은 렌더링에서 숨겨지지만 기본 순회에 포함된다",
           "correct": false,
-          "explanationKo": "[오답] 단순 렌더 가시성과 다릅니다. 비활성 프림 자체는 직접 조회할 수 있어도 기본 순회에서 제외되고 자식은 합성되지 않습니다.",
-          "explanationEn": "Unlike visibility, deactivation excludes the prim from default traversal and suppresses descendants, even if direct lookup finds the inactive root."
+          "explanationKo": "[오답] 활성 상태는 단순 렌더 가시성과 달리 합성과 순회에 영향을 줍니다.",
+          "explanationEn": "Activation affects composition and traversal, unlike mere render visibility."
         },
         {
           "id": "D",
-          "text": "The root is excluded from default traversal and descendants are not composed; an effective active = true can restore them",
-          "textKo": "루트는 기본 순회에서 제외되고 하위 프림은 합성되지 않으며, 유효한 active=true로 복원할 수 있다",
+          "text": "The inactive station is skipped; descendants are not composed; effective activation can restore them",
+          "textKo": "비활성 스테이션은 기본 순회에서 제외되고 하위 프림은 합성되지 않으며 유효한 재활성화로 복원할 수 있다",
           "correct": true,
-          "explanationKo": "[정답] 기본 순회 제외와 하위 합성 억제를 구분합니다. 원본 스펙은 남으며 유효한 활성 오피니언으로 복원할 수 있습니다.",
-          "explanationEn": "Default traversal excludes the inactive root; descendants are not composed. Effective activation can restore them subject to other conditions."
+          "explanationKo": "[정답] 직접 경로 조회는 비활성 스테이션을 찾을 수 있지만 기본 순회에는 포함되지 않습니다.",
+          "explanationEn": "Direct lookup can find the inactive station, while default traversal excludes it."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 비활성 프림 자체는 경로로 조회될 수 있으나 기본 순회에서 제외되고 하위 프림은 합성되지 않습니다. 원래 작성된 스펙은 삭제되지 않습니다. 더 강한 active=true 또는 비활성 오피니언 제거로 재활성화할 수 있으며 나머지 합성 조건도 충족해야 합니다.\n\n복습: 메타데이터.",
+      "explanationKo": "정답: D. 비활성 스테이션 자체는 기본 순회에서 제외되고 하위 프림은 합성되지 않으며 작성 스펙은 남습니다. 비활성 오피니언 제거 또는 충분히 강한 active=true 작성으로 주어진 조건에서 복원할 수 있습니다.\n\n복습: L-D1-07",
       "sourceIds": [
         "R07",
         "R06"
@@ -18397,7 +18397,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Deactivation excludes the subtree from normal active traversal and removes composed descendants; a stronger active=true opinion can restore them. The inactive prim itself can still exist on the stage."
+      "explanationEn": "The inactive station itself is skipped by default traversal; descendants are not composed and authored specs are retained. Removing the inactive opinion or authoring a sufficiently strong active=true can restore them under the stated conditions."
     },
     {
       "id": "QM-06-015",
@@ -19578,44 +19578,44 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A customer received a USDZ with missing textures. The workflow diagram shows a packaging step with no owner and no check. What is the best fix to the workflow?",
-      "stemKo": "고객이 텍스처가 빠진 USDZ를 받았습니다. 워크플로 다이어그램에는 패키징 단계에 소유자도 검사도 없습니다. 워크플로를 고치는 가장 좋은 방법은 무엇입니까?",
+      "stem": "The source manifest includes a required texture and intake passed, but the delivered USDZ cannot resolve that texture in a clean receiving environment. Which publication check directly targets the failure?",
+      "stemKo": "원본 매니페스트에 필수 텍스처가 있고 인수 검사는 통과했지만 납품 USDZ가 깨끗한 수신 환경에서 해당 텍스처를 해소하지 못합니다. 어느 출판 검사가 이 실패를 직접 확인합니까?",
       "options": [
         {
           "id": "A",
-          "text": "Ask the customer to report missing files earlier",
-          "textKo": "고객에게 빠진 파일을 더 빨리 알려 달라고 요청한다",
+          "text": "Repeat the CAD geometry check before source export",
+          "textKo": "원본 내보내기 전 CAD 형상 검사 반복",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 소비자가 검사한다] 문제를 고객에게 넘기는 것은 워크플로 개선이 아닙니다. 검사는 납품 전에 있어야 합니다.",
-          "explanationEn": "Relying on the customer to detect missing dependencies is too late."
+          "explanationKo": "[오답] 원본 형상 검사는 납품 패키지의 의존성을 검증하지 못합니다.",
+          "explanationEn": "Source geometry checks do not verify dependencies of the delivered package."
         },
         {
           "id": "B",
-          "text": "Convert all textures into the USD layers as attributes",
-          "textKo": "모든 텍스처를 USD 레이어 안에 어트리뷰트로 넣는다",
+          "text": "Compare source and package file sizes",
+          "textKo": "원본과 패키지 파일 크기 비교",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 데이터를 옮기면 해결] 텍스처는 에셋 의존성 파일입니다. 소유자와 검사가 없는 구조는 그대로 남습니다.",
-          "explanationEn": "Embedding textures as attributes is not a general replacement for asset dependency packaging."
+          "explanationKo": "[오답] 파일 크기로 특정 텍스처의 경로 해소 여부를 알 수 없습니다.",
+          "explanationEn": "File size cannot establish whether a particular texture resolves."
         },
         {
           "id": "C",
-          "text": "Give packaging an owner and add a dependency check there",
-          "textKo": "패키징 단계에 소유자를 정하고 의존성 검사를 둔다",
+          "text": "Reopen the published package in a clean environment and verify texture resolution",
+          "textKo": "깨끗한 환경에서 출판된 패키지를 다시 열고 텍스처 해소 확인",
           "correct": true,
-          "explanationKo": "[정답] 패키징 책임자를 지정하고 수신 환경에서 의존성이 해소되는지 납품 전 검사합니다.",
-          "explanationEn": "Assign responsibility and validate resolved/package dependencies before delivery."
+          "explanationKo": "[정답] 실제 납품 경계와 수신 환경에서의 의존성을 검사합니다.",
+          "explanationEn": "This tests the actual delivery boundary and dependency in the receiving environment."
         },
         {
           "id": "D",
-          "text": "Remove the packaging step and send loose files",
-          "textKo": "패키징 단계를 없애고 파일을 낱개로 보낸다",
+          "text": "Revalidate the source manifest on the author workstation",
+          "textKo": "작성자 워크스테이션에서 원본 매니페스트 재검사",
           "correct": false,
-          "explanationKo": "[오답] 낱개 파일로 보내도 의존성 누락과 책임 부재는 해결되지 않습니다.",
-          "explanationEn": "Loose files can still have missing dependencies and do not solve accountability."
+          "explanationKo": "[오답] 원본은 이미 통과했고 로컬 의존성이 패키징 결함을 가릴 수 있습니다.",
+          "explanationEn": "The source already passed and local dependencies may mask a packaging defect."
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 소유자와 검사가 없는 단계에 소유자와 의존성 검사를 둡니다.\n\n왜 그런가요?\n퍼블리시 경계마다 누가 산출물을 확정하고 책임지는지 표시해야 합니다. 고객이 받은 USDZ에 텍스처가 빠졌다면 패키징 단계에 소유자를 정하고 그곳에 의존성 검사를 둡니다.\n\n기억 팁: 문제 난 단계 = 소유자 + 검사.\n\n다시 볼 곳: 레슨 「워크플로 다이어그램」 · 복습 키워드: 퍼블리시 경계와 소유자",
+      "explanationKo": "정답: C. 실패한 출판 경계에서 납품 산출물 자체를 깨끗한 수신 환경으로 검증합니다.\n\n복습: L-D3-02",
       "sourceIds": [
         "R16",
         "R17"
@@ -19632,7 +19632,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Assign responsibility and validate resolved/package dependencies before delivery."
+      "explanationEn": "Test the published artifact in a clean receiving environment at the boundary where the failure occurs."
     },
     {
       "id": "QM-06-034",
@@ -24125,44 +24125,44 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A design tool reads USD files well, but it can save only in its own format and FBX. How should your team plan around it?",
-      "stemKo": "어떤 디자인 툴은 USD 파일을 잘 읽지만, 저장은 자체 포맷과 FBX로만 할 수 있습니다. 팀은 이 툴을 어떻게 계획에 넣어야 합니까?",
+      "stem": "A tool reads USD variants but exports only its native format and FBX. Reviewers need its images; downstream editors need editable USD variants. Which workflow fits both needs?",
+      "stemKo": "어떤 도구는 USD 배리언트를 읽지만 자체 포맷과 FBX로만 내보냅니다. 리뷰 담당자는 이 도구의 이미지가 필요하고 후속 편집자는 편집 가능한 USD 배리언트가 필요합니다. 어떤 워크플로가 적절합니까?",
       "options": [
         {
           "id": "A",
-          "text": "Export through FBX, since FBX keeps USD layers and variants",
-          "textKo": "FBX는 USD 레이어와 배리언트를 유지하므로 FBX로 내보낸다",
+          "text": "Use FBX output as the authoritative editable variant source",
+          "textKo": "FBX 출력을 편집 가능한 배리언트 원본으로 사용",
           "correct": false,
-          "explanationKo": "[오답 · 함정: FBX = USD 구조 보존] FBX에는 USD의 레이어와 배리언트 구조가 없습니다. 컴포지션 정보가 사라집니다.",
-          "explanationEn": "FBX does not guarantee preservation of USD-specific composition semantics."
+          "explanationKo": "[오답] FBX 내보내기는 선택 가능한 USD 배리언트의 보존을 입증하지 못합니다.",
+          "explanationEn": "FBX export does not establish preservation of selectable USD variants."
         },
         {
           "id": "B",
-          "text": "Treat it as full USD support, since reading is the hard part",
-          "textKo": "읽기가 어려운 부분이므로 완전한 USD 지원으로 본다",
+          "text": "Require a USD round trip through the review tool",
+          "textKo": "리뷰 도구를 통해 USD 왕복 변환 요구",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 읽으면 다 된다] 'USD 지원'은 방향별로 확인합니다. 저장하지 못하면 다음 단계로 USD를 넘길 수 없습니다.",
-          "explanationEn": "Import support is not equivalent to export or round-trip support."
+          "explanationKo": "[오답] 주어진 리뷰 도구는 이 왕복 변환에 필요한 USD를 내보낼 수 없습니다.",
+          "explanationEn": "The stated review tool cannot export USD for this round trip."
         },
         {
           "id": "C",
-          "text": "Treat it as import-only, with no USD export or round trip",
-          "textKo": "가져오기 전용. USD 내보내기·왕복은 없다고 본다",
+          "text": "Use it for review and retain the editable USD master in the authoring pipeline",
+          "textKo": "리뷰용으로 활용하고 편집 가능한 USD 원본은 제작 파이프라인에 유지",
           "correct": true,
-          "explanationKo": "[정답] USD를 읽지만 USD로 저장하지 못하면 가져오기만 지원하는 것입니다. 내보내기와 왕복은 없다고 보고 계획합니다.",
-          "explanationEn": "Classify this tool as USD import-only and design the pipeline around that limitation."
+          "explanationKo": "[정답] 지원되지 않는 USD 내보내기를 요구하지 않고 소비자와 제작 역할을 분리합니다.",
+          "explanationEn": "This separates consumer and authoring roles without an unsupported USD export."
         },
         {
           "id": "D",
-          "text": "Assume round trips work once the tool is updated next year",
-          "textKo": "내년에 툴이 업데이트되면 왕복이 될 것으로 가정한다",
+          "text": "Flatten the USD master and edit variants in the flattened result",
+          "textKo": "USD 원본을 평탄화하고 결과에서 배리언트 편집",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 언젠가 될 것] 확인되지 않은 기능을 계획의 전제로 두면 일정이 무너집니다. 지금 되는 것으로 계획합니다.",
-          "explanationEn": "Unreleased future support is not a validated current capability."
+          "explanationKo": "[오답] 스테이지 평탄화는 선택된 배리언트를 반영하며 선택 가능한 대안을 유지하지 않습니다.",
+          "explanationEn": "Stage flattening bakes the selected variants rather than retaining alternatives."
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. USD를 읽기만 하고 저장하지 못하는 툴은 가져오기 전용으로 계획합니다.\n\n왜 그런가요?\n도구 호환성은 데이터 방향부터 확인합니다. 가져오기만 되는지, 내보내기도 되는지, 왕복 시 무엇이 남는지 봅니다. USD를 잘 읽지만 자기 포맷과 FBX로만 저장한다면 가져오기만 지원하는 것이므로, USD 내보내기와 왕복은 없다고 보고 계획합니다.\n\n기억 팁: 읽기 ≠ 쓰기 ≠ 왕복.\n\n다시 볼 곳: 레슨 「도구 호환성: 'USD 지원'을 넘어서」 · 복습 키워드: USD 지원",
+      "explanationKo": "정답: C. 리뷰 소비자와 편집 가능한 USD 원본을 분리하고 가져오기·내보내기·왕복 능력을 각각 검증합니다.\n\n복습: L-D4-04",
       "sourceIds": [
         "R16",
         "R17"
@@ -24179,7 +24179,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Classify this tool as USD import-only and design the pipeline around that limitation."
+      "explanationEn": "Separate the review consumer from the editable USD master. Verify import, export and round-trip capability separately."
     },
     {
       "id": "QM-07-049",
@@ -27114,44 +27114,44 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "The asset team will move from v1.3 to v1.4 and rename several materials. Ten shots use the robot. Which handoff procedure is best?",
-      "stemKo": "에셋팀이 v1.3에서 v1.4로 올리며 재질 이름 몇 개를 바꿀 예정입니다. 샷 10개가 이 로봇을 씁니다. 가장 좋은 핸드오프 절차는 무엇입니까?",
+      "stem": "Robot v1.4 renames public material prims; geometry and units are unchanged. Four shots migrate now, six must remain on immutable v1.3. Which plan preserves traceability and valid reviews?",
+      "stemKo": "로봇 v1.4에서 공개 재질 프림 이름이 바뀌었지만 형상과 단위는 그대로입니다. 네 샷은 지금 이전하고 여섯 샷은 불변 v1.3을 유지합니다. 추적성과 유효한 리뷰를 보존하는 계획은 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Announce, keep shots pinned, and rerun checks as each one moves",
-          "textKo": "미리 공지, 샷 버전 고정, 옮길 때 검사 재실행",
+          "text": "Publish path mappings, pin both releases, and recheck bindings in migrated shots",
+          "textKo": "경로 매핑 공개, 두 릴리스 고정, 이전한 샷의 바인딩 재검사",
           "correct": true,
-          "explanationKo": "[정답] 바뀌는 내용을 미리 공지하고, 각 샷은 버전을 고정해 갑자기 깨지지 않게 하며, v1.4로 옮길 때 영향받는 검사를 다시 실행합니다.",
-          "explanationEn": "Announce interface changes, preserve pinned versions, assess consumers and revalidate shots as they migrate."
+          "explanationKo": "[정답] 고정된 소비자를 보호하고 이전한 샷의 변경된 인터페이스를 검증합니다.",
+          "explanationEn": "The plan preserves pinned consumers and validates the changed interface in migrated shots."
         },
         {
           "id": "B",
-          "text": "Switch all ten shots to v1.4 at once overnight without notice",
-          "textKo": "공지 없이 밤사이 샷 10개를 한꺼번에 v1.4로 바꾼다",
+          "text": "Point all shots to v1.4 and reuse earlier approvals",
+          "textKo": "모든 샷을 v1.4로 연결하고 기존 승인 재사용",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 한 번에 빨리] 몰래 한꺼번에 바꾸면 준비되지 않은 샷이 갑자기 깨집니다.",
-          "explanationEn": "Updating every shot without notice risks broken material targets; coordinate migration and validate consumers first."
+          "explanationKo": "[오답] 고정된 샷이 변경되고 기존 재질 승인이 유효하지 않을 수 있습니다.",
+          "explanationEn": "Pinned shots would change and prior material approvals may no longer apply."
         },
         {
           "id": "C",
-          "text": "Forbid material renames forever so no shot ever has to change",
-          "textKo": "어떤 샷도 바뀌지 않도록 재질 이름 변경을 영원히 금지한다",
+          "text": "Pin both releases but recheck geometry only in migrated shots",
+          "textKo": "두 릴리스 고정 후 이전한 샷의 형상만 재검사",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 변경 금지] 이름 변경을 영원히 막는 것은 좋은 방법이 아닙니다.",
-          "explanationEn": "A permanent prohibition is not necessary when changes are managed and versioned."
+          "explanationKo": "[오답] 변경된 재질 경로에는 형상 검사만이 아닌 바인딩 검사가 필요합니다.",
+          "explanationEn": "The changed material paths require binding checks rather than geometry-only checks."
         },
         {
           "id": "D",
-          "text": "Keep the v1.3 approvals, since the geometry did not change at all",
-          "textKo": "형상은 바뀌지 않았으니 v1.3 승인을 그대로 유지한다",
+          "text": "Revalidate unchanged shots and carry over migrated-shot approvals",
+          "textKo": "변경되지 않은 샷 재검사, 이전한 샷의 승인 유지",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 형상만 중요] 재질 이름이 바뀌면 재질 바인딩과 렌더 확인을 다시 해야 합니다.",
-          "explanationEn": "Material renames can invalidate dependent bindings and prior approval assumptions even without geometry changes."
+          "explanationKo": "[오답] 인터페이스 의존성이 변경된 소비자에 대한 검사를 생략합니다.",
+          "explanationEn": "This skips validation of consumers whose interface dependencies changed."
         }
       ],
       "answer": "A",
-      "explanationKo": "정답: A. 상위 에셋이 바뀔 때는 공지, 버전 고정, 검사 재실행을 지킵니다.\n\n왜 그런가요?\n에셋팀이 v1.3에서 v1.4로 올리며 재질 이름을 바꿨다면 세 가지를 지킵니다. ① 바뀌는 내용을 미리 공지합니다. ② 각 샷은 사용하는 버전을 고정(pin)해 두어 준비되지 않은 샷이 갑자기 깨지지 않게 합니다. ③ 샷을 v1.4로 옮길 때 영향을 받는 검사(재질 바인딩, 렌더 확인 등)를 다시 실행합니다.\n\n기억 팁: 공지 → 고정 → 옮기며 재검사.\n\n다시 볼 곳: 레슨 「의존성과 핸드오프」 · 복습 키워드: 상위 에셋이 바뀔 때의 핸드오프 절차",
+      "explanationKo": "정답: A. 두 불변 릴리스를 고정하고 이전한 샷의 영향을 받는 바인딩을 검증합니다. 나머지 여섯 샷은 v1.3을 유지합니다.\n\n복습: L-D3-06",
       "sourceIds": [
         "R16",
         "R15"
@@ -27159,7 +27159,7 @@
       "tags": [
         "mock",
         "mock-set:M8",
-        "skill:적용"
+        "skill:분석"
       ],
       "review": {
         "status": "doc-verified",
@@ -27168,7 +27168,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Announce interface changes, preserve pinned versions, assess consumers and revalidate shots as they migrate."
+      "explanationEn": "Pin both immutable releases and validate affected bindings in the migrated shots. Keep the six other shots on v1.3."
     },
     {
       "id": "QM-08-040",
@@ -31010,44 +31010,44 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "Which benefit statement for an OpenUSD pilot is written best?",
-      "stemKo": "OpenUSD 파일럿의 효과 문장으로 가장 잘 쓴 것은 무엇입니까?",
+      "stem": "A pilot targets reducing layout rework from 12 to 6 tickets per sprint on one line, assuming simulator support for team layers. It records 7 tickets after one sprint, but half the shots skipped simulator checks. What is the strongest stakeholder conclusion?",
+      "stemKo": "한 라인의 레이아웃 재작업을 스프린트당 12건에서 6건으로 줄이는 파일럿이며 시뮬레이터의 팀 레이어 지원을 전제로 합니다. 한 스프린트 후 7건이 기록됐지만 절반의 샷은 시뮬레이터 검사를 생략했습니다. 가장 타당한 결론은 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "We will convert 1,000 files and train 30 staff by the next quarter",
-          "textKo": "다음 분기까지 파일 1,000개를 변환하고 직원 30명을 교육한다",
+          "text": "Declare success and expand immediately because rework fell",
+          "textKo": "재작업이 감소했으므로 성공 선언 후 즉시 확대",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 활동 = 결과] 변환 파일 수와 교육 인원은 활동 지표입니다. 목표한 문제가 줄었는지 보여 주지 않습니다.",
-          "explanationEn": "Conversion and training counts measure activities rather than the proposed outcome."
+          "explanationKo": "[오답] 감소는 긍정적이지만 목표와 통합 전제가 검증되지 않았습니다.",
+          "explanationEn": "The improvement is promising but the target and integration assumption remain unverified."
         },
         {
           "id": "B",
-          "text": "OpenUSD will transform our whole company and remove all rework",
-          "textKo": "OpenUSD가 회사 전체를 바꾸고 모든 재작업을 없앨 것이다",
+          "text": "Abandon USD because the result missed the target by one",
+          "textKo": "목표보다 한 건 많으므로 USD 도입 중단",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 큰 약속이 설득력] 목표가 측정 불가능하고 범위와 가정이 없습니다.",
-          "explanationEn": "This broad promise has no measurable scope or prerequisites."
+          "explanationKo": "[오답] 불완전한 파일럿 한 번으로 기술이 효과 없다고 단정할 수 없습니다.",
+          "explanationEn": "One incomplete pilot cannot establish that the capability is ineffective."
         },
         {
           "id": "C",
-          "text": "Rework 14→5 per sprint on one line, if our sim reads team layers",
-          "textKo": "한 라인, 재작업 14→5건, 시뮬레이터가 팀 레이어를 읽는다는 가정",
+          "text": "Report the partial result, complete checks, and reassess against the target",
+          "textKo": "부분 결과 보고, 검사 완료 후 목표 대비 재평가",
           "correct": true,
-          "explanationKo": "[정답] 한 라인에서 스프린트당 재작업 14→5건이라는 목표와 시뮬레이터의 팀 레이어 지원이라는 가정이 있어 검증 가능한 가설입니다. 기준값과 측정 방법을 먼저 확정합니다.",
-          "explanationEn": "A target of 14→5 rework events per sprint on one line with a stated integration assumption is testable. Establish baseline and measurement method beforehand."
+          "explanationKo": "[정답] 측정된 개선과 미달한 목표, 검증되지 않은 전제를 구분합니다.",
+          "explanationEn": "This distinguishes measured progress from the missed target and untested assumption."
         },
         {
           "id": "D",
-          "text": "OpenUSD offers layers, references, variants, payloads and Hydra",
-          "textKo": "OpenUSD는 레이어, 레퍼런스, 배리언트, 페이로드, Hydra를 제공한다",
+          "text": "Replace the rework metric with converted file count",
+          "textKo": "재작업 지표를 변환 파일 수로 대체",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 기능 목록] 기능 나열은 누구에게 어떤 결과가 생기는지 말하지 않습니다.",
-          "explanationEn": "A feature list does not specify what business result the pilot should achieve."
+          "explanationKo": "[오답] 변환 활동량으로 이해관계자가 원하는 재작업 성과를 입증할 수 없습니다.",
+          "explanationEn": "Conversion activity cannot demonstrate the stakeholder's desired rework outcome."
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 한 라인에서 스프린트당 재작업 14→5건이라는 목표와 시뮬레이터의 팀 레이어 지원이라는 가정이 있어 검증 가능한 가설입니다. 기준값과 측정 방법을 먼저 확정합니다.\n\n복습: L-D4-01",
+      "explanationKo": "정답: C. 기준 12건과 목표 6건 대비 실제 7건을 보고합니다. 파일럿 전제를 검증하려면 시뮬레이터 검사를 완료해야 합니다.\n\n복습: L-D4-01",
       "sourceIds": [
         "R21",
         "R14"
@@ -31064,7 +31064,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "A target of 14→5 rework events per sprint on one line with a stated integration assumption is testable. Establish baseline and measurement method beforehand."
+      "explanationEn": "Report 7 versus baseline 12 and target 6. Complete simulator checks before treating the pilot's assumption as established."
     },
     {
       "id": "QM-09-045",
@@ -33801,51 +33801,51 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "Why are an asset's prim paths described as its 'interface'?",
-      "stemKo": "에셋의 프림 경로를 '인터페이스'라고 부르는 이유는 무엇입니까?",
+      "stem": "A layout layer overrides /Robot/Gripper. The asset renames that public prim to /Robot/Tool with no path migration. Where should the layout team author the migrated override?",
+      "stemKo": "레이아웃 레이어가 /Robot/Gripper를 오버라이드합니다. 에셋이 공개 프림을 /Robot/Tool로 변경했고 경로 이전은 없습니다. 레이아웃 팀은 이전된 오버라이드를 어디에 작성해야 합니까?",
       "options": [
         {
           "id": "A",
-          "text": "They define how fast the asset loads in each tool",
-          "textKo": "각 툴에서 에셋이 얼마나 빨리 열리는지 정하기 때문",
+          "text": "At /Robot/Gripper in the layout layer",
+          "textKo": "레이아웃 레이어의 /Robot/Gripper",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 경로 = 속도] 프림 경로는 로딩 속도와 관계없습니다. 경로는 다른 레이어와 툴이 같은 프림을 찾아가는 주소 역할을 합니다.",
-          "explanationEn": "Stable prim paths do not directly specify load speed."
+          "explanationKo": "[오답] 경로 이전이 없으면 기존 경로는 이름이 변경된 프림을 가리키지 않습니다.",
+          "explanationEn": "The old path does not address the renamed prim without migration."
         },
         {
           "id": "B",
-          "text": "Other teams' overrides and targets depend on them",
-          "textKo": "다른 팀의 오버라이드와 타깃이 그 경로에 기대기 때문",
+          "text": "At /Robot/Tool in the layout layer",
+          "textKo": "레이아웃 레이어의 /Robot/Tool",
           "correct": true,
-          "explanationKo": "[정답] 에셋의 프림 경로는 다른 팀이 의존하는 인터페이스입니다. 경로가 바뀌면 그 경로에 작성된 오버라이드가 갈 곳을 잃습니다.",
-          "explanationEn": "Downstream overrides, references to prim paths and relationship targets can depend on those paths, making them part of the asset interface."
+          "explanationKo": "[정답] 새 프림을 가리키면서 레이아웃 작성 책임 경계를 유지합니다.",
+          "explanationEn": "This addresses the new prim while preserving the layout authoring boundary."
         },
         {
           "id": "C",
-          "text": "They are shown to users as buttons in every viewer",
-          "textKo": "모든 뷰어에서 사용자에게 버튼으로 보이기 때문",
+          "text": "At /Robot in the asset source layer",
+          "textKo": "에셋 원본 레이어의 /Robot",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 인터페이스 = 화면] 여기서 인터페이스는 화면이 아니라 팀 간 약속을 뜻합니다.",
-          "explanationEn": "Paths identify scene elements; a viewer may display them in many ways, not necessarily as buttons."
+          "explanationKo": "[오답] 잘못된 프림 주소를 사용하며 책임 경계를 넘습니다.",
+          "explanationEn": "This changes the wrong prim address and crosses the ownership boundary."
         },
         {
           "id": "D",
-          "text": "They are encrypted so only the asset team can read them",
-          "textKo": "에셋팀만 읽을 수 있도록 암호화되어 있기 때문",
+          "text": "At /Robot/Gripper in the asset source layer",
+          "textKo": "에셋 원본 레이어의 /Robot/Gripper",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 경로 = 보안] 프림 경로는 암호화되지 않습니다. 누구나 그 경로로 오버라이드를 작성합니다.",
-          "explanationEn": "USD prim paths are scene identifiers, not encrypted access-control mechanisms; permissions are separate."
+          "explanationKo": "[오답] 기존 주소가 잘못되었고 원본 작성은 책임 경계를 넘습니다.",
+          "explanationEn": "The old address is wrong and source authoring crosses ownership boundaries."
         }
       ],
       "answer": "B",
-      "explanationKo": "정답: B. 프림 경로는 다른 팀이 의존하는 인터페이스이므로 안정적으로 유지해야 합니다.\n\n왜 그런가요?\n에셋의 프림 경로는 다른 팀이 의존하는 '인터페이스'입니다. 레이아웃 팀이 over \"Robot\" { over \"Gripper\" {...} } 처럼 오버라이드를 작성했다면, 에셋에서 Gripper의 이름만 바꿔도 그 오버라이드는 더 이상 아무 프림에도 적용되지 않습니다.\n\n기억 팁: 경로 = 팀 간 약속.\n\n다시 볼 곳: 레슨 「명명 규칙과 에셋 인터페이스」 · 복습 키워드: 프림 경로는 인터페이스다",
+      "explanationKo": "정답: B. 자체 레이아웃 레이어에서 오피니언을 /Robot/Tool로 이전하고 의존 소비자를 검증합니다.\n\n복습: L-D3-03",
       "sourceIds": [
         "R15"
       ],
       "tags": [
         "mock",
         "mock-set:M10",
-        "skill:이해"
+        "skill:적용"
       ],
       "review": {
         "status": "doc-verified",
@@ -33854,7 +33854,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Downstream overrides, references to prim paths and relationship targets can depend on those paths, making them part of the asset interface."
+      "explanationEn": "Migrate the layout opinion to /Robot/Tool in its own layer and validate dependent consumers."
     },
     {
       "id": "QM-10-033",
@@ -34708,44 +34708,44 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "After switching a viewport from Storm to a path-tracing render delegate, a teammate searches the layers to find which opinions changed. What should you tell them?",
-      "stemKo": "뷰포트를 Storm에서 패스 트레이싱 렌더 델리게이트로 바꾼 뒤, 동료가 어떤 오피니언이 바뀌었는지 레이어를 뒤집니다. 무엇이라고 알려 줘야 합니까?",
+      "stem": "An application switches from Storm to another supported Hydra renderer. Authored root-layer opinions are unchanged, but a separate application preferences file records the renderer selection. Which conclusion fits the evidence?",
+      "stemKo": "애플리케이션에서 Storm을 다른 지원 Hydra 렌더러로 전환합니다. 루트 레이어의 작성 오피니언은 그대로지만 별도 애플리케이션 환경설정 파일에 렌더러 선택이 기록됩니다. 증거에 부합하는 결론은 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Check the root layer, which the new renderer rewrote",
-          "textKo": "새 렌더러가 다시 쓴 루트 레이어를 확인하라",
+          "text": "The renderer rewrote the root layer and reverted its opinions",
+          "textKo": "렌더러가 루트 레이어를 다시 작성한 뒤 오피니언을 되돌렸다",
           "correct": false,
-          "explanationKo": "[오답] 렌더러 교체 자체가 루트 레이어를 다시 작성하는 것은 아닙니다.",
-          "explanationEn": "A renderer switch does not inherently rewrite the root layer."
+          "explanationKo": "[오답] 관찰된 파일만으로 그러한 작성 순서를 입증할 수 없습니다.",
+          "explanationEn": "The observed files do not establish that alleged sequence of writes."
         },
         {
           "id": "B",
-          "text": "Check the session layer, where delegates store settings",
-          "textKo": "델리게이트가 설정을 저장하는 세션 레이어를 확인하라",
+          "text": "The preferences file is a stronger contributing USD layer",
+          "textKo": "환경설정 파일이 더 강한 합성 기여 USD 레이어이다",
           "correct": false,
-          "explanationKo": "[오답] 호스트 앱은 설정을 별도 저장할 수 있지만 교체 자체가 세션 레이어 편집을 요구하지 않습니다.",
-          "explanationEn": "A host may persist settings separately; a switch does not require session layer edits."
+          "explanationKo": "[오답] 별도 환경설정 파일이 자동으로 합성 기여 USD 레이어가 되는 것은 아닙니다.",
+          "explanationEn": "A separate preferences file is not automatically a contributing USD layer."
         },
         {
           "id": "C",
-          "text": "The switch itself need not change authored opinions; check any separate host settings changes",
-          "textKo": "교체 자체는 작성된 오피니언 변경을 요구하지 않는다. 별도 호스트 설정 변경은 확인한다",
+          "text": "The renderer selection is host state here, distinct from authored USD opinions",
+          "textKo": "이 사례에서 렌더러 선택은 작성된 USD 오피니언과 별개의 호스트 상태이다",
           "correct": true,
-          "explanationKo": "[정답] 지원 렌더러로 교체하는 행위 자체는 USD 레이어 오피니언 변경을 요구하지 않습니다. 호스트 앱이 별도로 렌더 설정을 작성하거나 저장하는 경우는 구분해서 확인합니다.",
-          "explanationEn": "Switching the supported renderer itself does not require changing USD authored opinions. Host-specific settings persistence or separate edits are distinct."
+          "explanationKo": "[정답] 환경설정은 장면 오피니언을 작성하지 않고 렌더러 선택을 저장할 수 있습니다.",
+          "explanationEn": "The preferences can persist renderer selection without authoring scene opinions."
         },
         {
           "id": "D",
-          "text": "Check every material, since delegates convert them",
-          "textKo": "델리게이트가 변환한 모든 재질을 확인하라",
+          "text": "The stage must be flattened to persist the renderer choice",
+          "textKo": "렌더러 선택 저장을 위해 스테이지를 평탄화해야 한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 델리게이트가 재질 수정] 렌더러마다 해석은 다를 수 있지만, 재질 데이터 자체를 고치지는 않습니다.",
-          "explanationEn": "Changing a renderer does not automatically convert or rewrite authored materials."
+          "explanationKo": "[오답] 장면 표현을 변경하지 않고 호스트 환경설정을 별도로 저장할 수 있습니다.",
+          "explanationEn": "Host preferences can be stored without changing the scene representation."
         }
       ],
       "answer": "C",
-      "explanationKo": "정답: C. 지원 렌더러로 교체하는 행위 자체는 USD 레이어 오피니언 변경을 요구하지 않습니다. 호스트 앱이 별도로 렌더 설정을 작성하거나 저장하는 경우는 구분해서 확인합니다.\n\n복습: L-D4-02",
+      "explanationKo": "정답: C. 증거는 루트 레이어 오피니언 변경이 아니라 호스트 환경설정 변경을 보여줍니다. 별도의 작성 작업은 구분하여 확인합니다.\n\n복습: L-D4-02",
       "sourceIds": [
         "R18"
       ],
@@ -34761,7 +34761,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "Switching the supported renderer itself does not require changing USD authored opinions. Host-specific settings persistence or separate edits are distinct."
+      "explanationEn": "The evidence shows a host preference change, not a root-layer opinion change. Examine any separate authoring operations independently."
     },
     {
       "id": "QM-10-047",
