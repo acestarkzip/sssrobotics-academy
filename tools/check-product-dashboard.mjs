@@ -340,6 +340,19 @@ const conceptQueue=ctx.examFocusQueue(objectivePool,objectivePool,['wrong'],empt
 assert.equal(conceptQueue[0].id,'wrong');assert.equal(conceptQueue[1].id,'same-concept');assert.equal(new Set(conceptQueue.map(q=>q.id)).size,3);
 assert.equal(ctx.examFocusQueue(objectivePool,objectivePool,[],empty.ranked,2)[0].id,'other-domain');
 console.log('PASS: observed first/repeated response separation, legacy exclusion, immutable history, concept-linked review priority');
+// Education effect stage 1: recorded-unanswered transfer item wins over a previously answered peer.
+{
+ const pool=[{id:'saved-wrong',domainId:'D2',objectiveId:'2.4'},{id:'answered-peer',domainId:'D2',objectiveId:'2.4'},{id:'unanswered-peer',domainId:'D2',objectiveId:'2.4'}];
+ const observed=new Set(['saved-wrong','answered-peer']),before=JSON.stringify(pool);
+ const baseline=ctx.examFocusQueue(pool,pool,['saved-wrong'],empty.ranked,2,new Map());
+ assert.equal(baseline[1].id,'answered-peer');
+ const improved=ctx.examFocusQueue(pool,pool,['saved-wrong'],empty.ranked,2,new Map(),observed);
+ assert.equal(improved[0].id,'saved-wrong');assert.equal(improved[1].id,'unanswered-peer');
+ const allSeen=ctx.examFocusQueue(pool,pool,['saved-wrong'],empty.ranked,3,new Map(),new Set(pool.map(q=>q.id)));
+ assert.equal(allSeen.length,3);assert.equal(new Set(allSeen.map(q=>q.id)).size,3);
+ assert.equal(JSON.stringify(pool),before);assert.equal(observed.size,2);
+}
+console.log('PASS: recorded-unanswered transfer preference and reviewed fallback');
 
 // v6.2: initial dashboard and lesson action geometry remain stable.
 {

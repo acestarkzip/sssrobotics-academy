@@ -600,7 +600,7 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  const evidence=read('content/audit/nca-ofw/pr-135-140-revision-reconciliation-v59.json');
  assert.deepEqual(evidence.sources.map(s=>[s.pr,s.rows.length]),[[135,24],[140,22]]);
  const root='content/associate-v2/';
- const names=['questions.previous-20261212.json','questions.previous-round4-20261212.json','questions.previous-round7-20261212.json','questions.previous-bilingual-v4-20261215.json','questions.previous-v57-20261216.json','questions.previous-v65-20261216.json'];
+ const names=['questions.previous-20261212.json','questions.previous-round4-20261212.json','questions.previous-round7-20261212.json','questions.previous-bilingual-v4-20261215.json','questions.previous-v57-20261216.json','questions.previous-v65-20261216.json','questions.previous-education-effect-stage4-20261217.json'];
  const all=names.flatMap(n=>read(root+n).questions),live=Array.from(liveById.values());
  const src=html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'));
  const r=new Function(src+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
@@ -685,4 +685,49 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  const primers=JSON.parse(html.match(/const beginnerPrimerData=(\{[^\n]+\});/)[1]);assert(primers[l.id].tipEn.includes('compatible plugins')&&primers[l.id].tipKo.includes('설치·버전·빌드'));
  for(const [id,token] of [['L-D1-03','Stage.Export'],['L-D3-02','CAD-to-simulation'],['L-D3-04','unresolved paths'],['L-D4-03','display transforms'],['L-D4-05','Sdf file-format plugin'],['L-D4-08','December 17, 2025']])assert(lessonById.get(id).learningPath.core.en.includes(token),id);
  console.log('PASS: seven targeted lesson precision revisions, Hydra bilingual body, guided core, quick concept and primer');
+}
+
+
+// Education effect stage 3: exact archived mock revisions and affected round projections.
+{
+ const archive=read('content/associate-v2/questions.previous-education-effect-20261217.json').questions;
+ assert.deepEqual(archive.map(q=>q.id),["QM-03-032","QM-04-018","QM-05-014","QM-06-033","QM-07-048","QM-08-039","QM-09-044","QM-10-032","QM-10-046","QM-06-014"]);
+ const r=new Function(html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'))+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
+ const live=Array.from(liveById.values());
+ const legacy=[...bilingualArchive,...read('content/associate-v2/questions.previous-v57-20261216.json').questions,...read('content/associate-v2/questions.previous-v65-20261216.json').questions,...read('content/associate-v2/questions.previous-v70-20261216.json').questions];
+ assert.equal(new Set([...legacy,...archive].map(q=>q.id+':'+r.questionRevision(q))).size,164);
+ const exactBefore=["300e4b47","cbdfd724","293d869","d1093c7a","2cb744a2","41b5127b","ae446b95","70b5ddb9","795a7bc1","b4295d0a"];
+ assert.deepEqual(archive.map(q=>r.questionRevision(q)),exactBefore);
+ for(const old of archive){const q=liveById.get(old.id);assert.equal(q.answer,old.answer);assert.deepEqual(q.options.map(o=>[o.id,o.correct]),old.options.map(o=>[o.id,o.correct]));assert.notEqual(r.questionRevision(q),r.questionRevision(old));assert.equal(q.difficulty,old.difficulty);}
+ for(const n of [3,4,5,6,7,8,9,10]){
+  const form='M'+n,set=definition.sets.find(s=>s.id===form),current=set.questionIds.map(id=>liveById.get(id));
+  assert.deepEqual(read('content/associate-v2/mock-rounds/20261214-v1/'+form+'.json').questions,current);
+  const qs=current.map(q=>archive.find(a=>a.id===q.id)||q),pos=qs.findIndex((q,i)=>r.questionRevision(q)!==r.questionRevision(current[i])),now=Date.now();
+  assert(pos>=0);const saved=r.serializeBank({id:'education-effect-stage3-'+form,qs,orders:qs.map(q=>[...q.options].reverse()),answers:{[pos]:qs[pos].answer},flags:[pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form});
+  assert(saved);assert.equal(r.restoreBankDraft(saved,current),null);assert.equal(r.restoreBankDraft(saved,r.priorRevisionPool(saved,live,legacy)),null);
+  const restored=r.restoreBankDraft(saved,r.priorRevisionPool(saved,live,[...legacy,...archive]));assert(restored);assert.deepEqual(restored.qs,qs);assert.deepEqual(r.serializeBank(restored),saved);
+ }
+ assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-education-effect-20261217.json',10)"));
+ assert(readFileSync('sw.js','utf8').includes('./content/associate-v2/questions.previous-education-effect-20261217.json'));
+ console.log('PASS: stage3 ten exact prior revisions, eight mixed 55-item timed drafts, affected projections and unchanged keys');
+}
+
+// Education effect stage 4: exact old practice items and draft restore.
+{
+ const prior=read('content/associate-v2/questions.previous-education-effect-stage4-20261217.json').questions;
+ const r=new Function(html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'))+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
+ assert.deepEqual(prior.map(q=>q.id),["Q-D1-081","Q-D4-035","Q-D2-005","Q-D3-003","Q-D4-004","Q-D4-005","Q-D1-013","Q-D1-036"]);
+ assert.deepEqual(prior.map(q=>r.questionRevision(q)),["26b84a35","6d395a98","8ec54d2d","8e2a6ffb","71720cb7","10813eee","33b34e2f","15594a06"]);
+ const fp=value=>{let h=2166136261,s=JSON.stringify(value);for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0).toString(16).padStart(8,'0')};
+ assert.deepEqual(prior.map(fp),["b3099222","bc8fbf65","93ae64b9","cdee3219","6a2e916f","93ca88ca","06a56f3b","d0daf934"]);
+ const current=prior.map(q=>liveById.get(q.id));
+ for(let i=0;i<prior.length;i++){assert.equal(current[i].answer,prior[i].answer);assert.equal(current[i].difficulty,prior[i].difficulty);assert.deepEqual(current[i].options.map(o=>[o.id,o.correct]),prior[i].options.map(o=>[o.id,o.correct]));assert.notEqual(r.questionRevision(current[i]),r.questionRevision(prior[i]));}
+ const archives=[...bilingualArchive,...read('content/associate-v2/questions.previous-v57-20261216.json').questions,...read('content/associate-v2/questions.previous-v65-20261216.json').questions,...read('content/associate-v2/questions.previous-v70-20261216.json').questions,...read('content/associate-v2/questions.previous-education-effect-20261217.json').questions];
+ assert.equal(new Set([...archives,...prior].map(q=>q.id+':'+r.questionRevision(q))).size,172);
+ const qs=prior.map((q,i)=>i%2?q:current[i]);
+ const draft=r.serializeBank({id:'education-stage4-mixed-practice',qs,orders:qs.map(q=>[...q.options].reverse()),answers:{1:qs[1].answer},flags:[1,3],pos:3,timed:false,started:Date.now(),end:0,source:'bank'});
+ assert(draft);assert.equal(r.restoreBankDraft(draft,current),null);assert.equal(r.restoreBankDraft(draft,r.priorRevisionPool(draft,current,archives)),null);
+ const restored=r.restoreBankDraft(draft,r.priorRevisionPool(draft,current,[...archives,...prior]));assert(restored);assert.deepEqual(restored.qs,qs);assert.deepEqual(r.serializeBank(restored),draft);
+ assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-education-effect-stage4-20261217.json',8)"));assert(readFileSync('sw.js','utf8').includes('./content/associate-v2/questions.previous-education-effect-stage4-20261217.json'));
+ console.log('PASS: stage4 eight exact prior practice questions and mixed revision draft round-trip');
 }

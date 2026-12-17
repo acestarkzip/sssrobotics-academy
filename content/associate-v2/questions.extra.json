@@ -1740,11 +1740,11 @@
         },
         {
           "id": "C",
-          "text": "They remain; set active true to restore",
-          "textKo": "남아 있다. active를 true로 복구",
+          "text": "Authored specs remain; descendants are pruned until reactivation",
+          "textKo": "작성 스펙은 남지만 자손은 재활성화 전까지 합성에서 제외된다",
           "correct": true,
-          "explanationKo": "[정답] 원래 작성 스펙은 삭제되지 않습니다. 비활성 오피니언을 제거하거나 충분히 강한 active=true를 작성하면 다른 합성 조건이 허용하는 범위에서 복구할 수 있습니다.",
-          "explanationEn": "The original opinions remain, and reactivation can restore the prim and descendants."
+          "explanationKo": "[정답] 레이어의 작성 스펙은 남지만 자손은 합성되지 않습니다. 비활성 오피니언을 제거하거나 충분히 강한 active=true를 작성하면 다른 합성 조건이 허용하는 범위에서 복구할 수 있습니다.",
+          "explanationEn": "Deactivation preserves layer specs but prunes composed descendants. Removing the inactive opinion or authoring a sufficiently strong true opinion can restore them if other composition conditions allow."
         },
         {
           "id": "D",

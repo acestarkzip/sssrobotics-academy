@@ -813,24 +813,24 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "After an asset is referenced into a new scene, one of its relationship targets no longer resolves. What is the most likely reason?",
-      "stemKo": "에셋을 새 씬에 레퍼런스(Reference)한 뒤, 그 에셋의 릴레이션십(Relationship) 타깃 하나가 더 이상 해석되지 않습니다. 가장 가능성 높은 이유는 무엇입니까?",
+      "stem": "An asset is referenced by selecting a subtree. One relationship target is dropped during namespace mapping. Which target layout best explains the failure?",
+      "stemKo": "에셋의 서브트리를 선택해 레퍼런스했습니다. 릴레이션십 타깃 하나가 네임스페이스 매핑 과정에서 누락되었습니다. 이 문제를 가장 잘 설명하는 타깃 경로 구조는 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Relationships only work when the layer is saved as .usdc",
-          "textKo": "릴레이션십은 레이어를 .usdc로 저장했을 때만 동작한다",
+          "text": "The target is a property on the referenced root prim",
+          "textKo": "타깃이 레퍼런스 루트 프림의 프로퍼티를 가리킨다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 포맷이 기능을 정한다] 텍스트든 바이너리든 릴레이션십은 똑같이 동작합니다.",
-          "explanationEn": "USDA text and USDC binary encode the same relationship semantics. Inspect whether the target can map into the referenced namespace rather than converting the file format."
+          "explanationKo": "[오답] 참조 범위 내부의 프로퍼티 경로도 매핑될 수 있습니다. 프로퍼티를 가리킨다는 사실 자체가 오류 원인은 아닙니다.",
+          "explanationEn": "A property path within the referenced subtree can be mapped through the reference; targeting a property is not itself a mapping error."
         },
         {
           "id": "B",
-          "text": "References delete every relationship target in the asset",
-          "textKo": "레퍼런스하면 에셋의 모든 릴레이션십 타깃이 삭제된다",
+          "text": "The target is a descendant at a different depth from the relationship owner",
+          "textKo": "타깃이 릴레이션십 소유 프림과 깊이가 다른 자손 프림을 가리킨다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 레퍼런스는 연결을 끊는다] 매핑 가능한 내부 타깃은 새 위치로 변환될 수 있습니다. 레퍼런스가 모든 타깃을 삭제하는 것은 아닙니다.",
-          "explanationEn": "References do not delete every target; internal targets can map correctly."
+          "explanationKo": "[오답] 두 경로가 참조 경계 안에 있다면 계층 깊이가 다른 것 자체는 매핑을 막지 않습니다.",
+          "explanationEn": "Different hierarchy depths do not prevent namespace translation when both paths are within the reference boundary."
         },
         {
           "id": "C",
@@ -842,11 +842,11 @@
         },
         {
           "id": "D",
-          "text": "The target must be time-sampled to survive composition",
-          "textKo": "컴포지션을 통과하려면 타깃에 타임 샘플이 있어야 한다",
+          "text": "The target uses an absolute path inside the referenced subtree",
+          "textKo": "타깃이 레퍼런스된 서브트리 안의 절대 경로를 사용한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 어트리뷰트 규칙을 적용] 릴레이션십은 타임 샘플을 가질 수 없고, 해석 여부와도 관계가 없습니다.",
-          "explanationEn": "Relationships do not support time-sampled targets. The missing target should be diagnosed through namespace mapping and composition, not by adding time samples."
+          "explanationKo": "[오답] 참조 범위 내부의 매핑 가능한 절대 씬 경로는 수신 네임스페이스로 변환될 수 있습니다.",
+          "explanationEn": "Eligible absolute scene paths inside the referenced subtree can be translated into the receiving namespace."
         }
       ],
       "answer": "C",
@@ -2288,11 +2288,11 @@
       "options": [
         {
           "id": "A",
-          "text": "It will help, because binary files describe the meaning of every property",
-          "textKo": "도움이 된다. 바이너리 파일은 모든 프로퍼티의 의미를 설명해 담기 때문",
+          "text": "Binary encoding registers the property's namespace with tool B",
+          "textKo": "바이너리 인코딩이 툴 B에 프로퍼티 네임스페이스를 등록한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 바이너리는 더 똑똑하다] .usdc는 값과 타입을 저장할 뿐, 그 값이 무슨 뜻인지는 담지 않습니다.",
-          "explanationEn": "USDC stores values and types efficiently but does not automatically define the intended semantics of custom properties."
+          "explanationKo": "[오답] 프로퍼티 이름을 인코딩하는 것만으로 수신 애플리케이션의 의미 해석 규칙이 등록되지는 않습니다.",
+          "explanationEn": "Encoding a property name does not register semantic interpretation rules in the receiving application."
         },
         {
           "id": "B",
@@ -2304,19 +2304,19 @@
         },
         {
           "id": "C",
-          "text": "Custom properties are always deleted when a file is exported",
-          "textKo": "파일을 내보낼 때 커스텀 프로퍼티는 항상 삭제되기 때문",
+          "text": "The conversion substitutes a standard schema for the custom property",
+          "textKo": "변환 과정이 커스텀 프로퍼티를 표준 스키마로 대체한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 모르는 값은 버려진다] 정상적으로 저장하면 커스텀 프로퍼티도 그대로 남습니다. 문제는 받는 쪽이 의미를 모른다는 점입니다.",
-          "explanationEn": "Custom properties are not inherently removed by saving or export. The issue here is interpretation by the receiving tool."
+          "explanationKo": "[오답] 단순 형식 변환은 커스텀 프로퍼티를 표준 스키마로 대체하지 않습니다. 별도의 의미 매핑이 필요합니다.",
+          "explanationEn": "A format conversion does not inherently translate a custom property into a standard schema; that requires explicit semantic mapping."
         },
         {
           "id": "D",
-          "text": ".usdc cannot store namespaced custom properties such as sss:",
-          "textKo": ".usdc는 sss: 같은 네임스페이스 커스텀 프로퍼티를 저장할 수 없기 때문",
+          "text": "The receiving tool infers the property's physical unit from its numeric type",
+          "textKo": "수신 도구가 숫자 타입에서 프로퍼티의 물리 단위를 추론한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 바이너리는 제약이 많다] .usdc도 네임스페이스가 있는 커스텀 프로퍼티를 그대로 저장합니다. 저장은 문제가 아닙니다.",
-          "explanationEn": "USDC can store namespaced custom properties, so the namespace is not an encoding limitation."
+          "explanationKo": "[오답] 숫자 타입은 표현 방식을 정의합니다. 임의 커스텀 프로퍼티의 물리 단위나 의미를 정하지 않습니다.",
+          "explanationEn": "Numeric types encode representation, not the physical unit or intended interpretation of an arbitrary custom property."
         }
       ],
       "answer": "B",
@@ -3757,8 +3757,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "Fifty bolt prims should all pick up a change made once on a shared class prim. Which arc provides this broadcast?",
-      "stemKo": "볼트 프림 50개가 공유 클래스 프림(Class Prim)에서 한 번 수정한 내용을 모두 받아야 합니다. 이런 전파를 제공하는 아크는 무엇입니까?",
+      "stem": "Fifty bolt prims should receive the same opinion from a shared class prim. Assuming no stronger competing opinions, which arc provides the intended update when the class is edited?",
+      "stemKo": "볼트 프림 50개가 공유 클래스 프림의 동일한 오피니언을 받아야 합니다. 더 강한 경쟁 오피니언이 없다면 클래스를 수정했을 때 의도한 변경을 전파하는 아크는 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -6962,32 +6962,32 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A team adds a new sublayer every time someone makes a fix, and now has 40 sublayers. What is the main problem?",
-      "stemKo": "한 팀이 누군가 수정할 때마다 서브레이어(Sublayer)를 새로 추가해 40개가 되었습니다. 주된 문제는 무엇입니까?",
+      "stem": "A team adds a sublayer for each individual fix. Forty layers later, reviewers cannot identify who owns conflicting opinions. Which design problem best explains this?",
+      "stemKo": "팀이 개별 수정마다 서브레이어를 추가했습니다. 레이어가 40개가 된 뒤 검수자가 충돌하는 오피니언의 책임자를 찾지 못합니다. 이 상황을 가장 잘 설명하는 설계 문제는 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Each extra sublayer doubles the time it takes to render the shot",
-          "textKo": "서브레이어가 하나 늘 때마다 샷 렌더 시간이 두 배가 된다",
+          "text": "It uses layer offsets instead of a common stage time scale",
+          "textKo": "공통 스테이지 시간 척도 대신 레이어 오프셋을 사용한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 레이어 수 = 성능 폭발] 레이어 수와 렌더 시간은 그런 관계가 아닙니다. 핵심 문제는 구조입니다.",
-          "explanationEn": "There is no rule that each additional sublayer doubles render time; the main problem is maintainability."
+          "explanationKo": "[오답] 레이어 오프셋은 시간 매핑에 관한 것이며 충돌 오피니언의 책임자를 식별하는 문제와 다릅니다.",
+          "explanationEn": "Layer offsets concern time mapping, not identification of the author responsible for a conflicting opinion."
         },
         {
           "id": "B",
-          "text": "Sublayers cannot hold fixes; fixes must go into the asset file",
-          "textKo": "서브레이어는 수정을 담을 수 없고, 수정은 에셋 파일에 해야 한다",
+          "text": "It keeps corrections separate from the referenced asset definition",
+          "textKo": "수정 사항을 레퍼런스된 에셋 정의와 분리한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 수정은 원본에만] 서브레이어에도 수정 오피니언을 적을 수 있습니다. 문제는 수정마다 레이어를 새로 만드는 방식입니다.",
-          "explanationEn": "Sublayers can contain corrective opinions; creating a separate layer for every fix is the issue."
+          "explanationKo": "[오답] 원본 에셋과 수정 오피니언을 분리하는 것은 적절한 비파괴 워크플로일 수 있습니다. 수정 건마다 레이어를 만드는 구조가 문제입니다.",
+          "explanationEn": "Keeping corrective opinions outside an asset may be a sound non-destructive workflow; the problem is organizing by each fix rather than by ownership."
         },
         {
           "id": "C",
-          "text": "USD refuses to open a stage once it has more than 32 sublayers",
-          "textKo": "USD는 서브레이어가 32개를 넘는 스테이지를 열지 않는다",
+          "text": "It uses layer strength instead of namespace to resolve opinions",
+          "textKo": "오피니언 해소에 네임스페이스 대신 레이어 강도를 사용한다",
           "correct": false,
-          "explanationKo": "[오답] 일반적인 32개 서브레이어 제한은 없습니다. 레이어 수만으로 열기 성공·실패를 단정할 수 없으며 핵심 문제는 책임과 이력 관리입니다.",
-          "explanationEn": "OpenUSD has no general 32-sublayer limit of this kind."
+          "explanationKo": "[오답] 동일 경로에서 경쟁하는 오피니언을 강도로 해소하는 것은 정상적인 동작입니다. 그것만으로 책임이 불명확해진 이유를 설명하지 못합니다.",
+          "explanationEn": "Layer strength is a normal part of resolving competing opinions at the same path. It does not by itself explain unclear ownership."
         },
         {
           "id": "D",
@@ -10096,27 +10096,27 @@
         },
         {
           "id": "B",
-          "text": "Variant sets → guaranteed real-time physics for every robot",
-          "textKo": "배리언트 세트 → 모든 로봇의 실시간 물리 성능 보장",
+          "text": "Variant sets → consistent physics interpretation across tools",
+          "textKo": "배리언트 세트 → 도구 간 일관된 물리 해석",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 아무 기능이나 성능과 연결] 배리언트는 대안을 고르는 기능입니다. 물리 성능과는 관계가 없습니다.",
-          "explanationEn": "Variant sets select configurations; they do not guarantee real-time physics performance."
+          "explanationKo": "[오답] 배리언트는 작성된 구성을 선택합니다. 물리 해석의 일관성은 지원 스키마와 런타임 동작에 달려 있습니다.",
+          "explanationEn": "Variants select authored configurations; consistent physics interpretation depends on supported schemas and runtime behavior."
         },
         {
           "id": "C",
-          "text": "Payloads → more accurate materials in every renderer",
-          "textKo": "페이로드 → 모든 렌더러에서 더 정확한 재질",
+          "text": "Payloads → consistent material interpretation across renderers",
+          "textKo": "페이로드 → 렌더러 간 일관된 재질 해석",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 로딩 기능 = 품질 기능] 페이로드는 로딩을 제어합니다. 재질 정확도와는 관계가 없습니다.",
-          "explanationEn": "Payloads control loading rather than guaranteeing material accuracy across renderers."
+          "explanationKo": "[오답] 페이로드는 로드 제어 기능입니다. 재질 해석은 렌더러와 셰이딩 지원에 달려 있습니다.",
+          "explanationEn": "Payloads provide load control; material interpretation depends on renderer and shading support."
         },
         {
           "id": "D",
-          "text": "USDA text format → smaller files than binary USDC",
-          "textKo": "USDA 텍스트 포맷 → 바이너리 USDC보다 작은 파일",
+          "text": "USDA text encoding → reduced duplication of composed prim hierarchies",
+          "textKo": "USDA 텍스트 인코딩 → 합성된 프림 계층의 중복 감소",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 텍스트가 가볍다] 큰 데이터에서는 보통 텍스트가 바이너리보다 큽니다.",
-          "explanationEn": "USDA is human-readable, but USDC is generally more compact for large numerical scene data."
+          "explanationKo": "[오답] 텍스트 인코딩은 표현 형식과 가독성에 영향을 줍니다. 합성 계층의 중복을 줄이는 기능은 네이티브 인스턴싱 등입니다.",
+          "explanationEn": "Text encoding affects representation and readability; native instancing, not text encoding, can reduce duplicated composed hierarchies."
         }
       ],
       "answer": "A",
@@ -10147,24 +10147,24 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "Besides the expected outcome, what should a stakeholder benefit statement include?",
-      "stemKo": "기대 결과 외에 이해관계자 이점 설명에 포함해야 하는 것은 무엇입니까?",
+      "stem": "A stakeholder must decide whether to fund a proposed OpenUSD workflow. Besides the expected outcome, what information is most useful for assessing feasibility and remaining cost?",
+      "stemKo": "이해관계자가 제안된 OpenUSD 워크플로의 투자 여부를 판단해야 합니다. 기대 결과 외에 실현 가능성과 남은 비용을 평가하는 데 가장 유용한 정보는 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "Nothing else; a clear outcome speaks for itself",
-          "textKo": "없다. 분명한 결과는 그 자체로 충분하다",
+          "text": "The target delivery date and the proposed pilot title",
+          "textKo": "목표 납품 날짜와 제안된 파일럿 명칭",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 결과만 말하면 된다] 전제를 숨기면 결과가 나오지 않았을 때 이유를 설명할 수 없습니다.",
-          "explanationEn": "An outcome alone conceals the conditions needed to achieve it."
+          "explanationKo": "[오답] 일정과 프로젝트 명칭만으로 기대 효과를 위한 전제 조건이나 필요한 작업을 판단할 수 없습니다.",
+          "explanationEn": "A schedule and project title do not establish the prerequisites or the work required to achieve the benefit."
         },
         {
           "id": "B",
-          "text": "Only the vendor's marketing claims about USD",
-          "textKo": "USD에 관한 벤더의 마케팅 주장만",
+          "text": "The vendor's benchmark results and supported file extensions",
+          "textKo": "벤더의 벤치마크 결과와 지원 파일 확장자",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 공급사 자료가 근거] 마케팅 주장은 우리 환경에서 검증된 것이 아닙니다.",
-          "explanationEn": "Vendor marketing does not establish that the benefit will occur in the team's specific workflow."
+          "explanationKo": "[오답] 벤치마크와 형식 목록은 참고 자료지만 팀의 실제 환경에서 실현 가능성이나 남은 작업량을 설명하지 못합니다.",
+          "explanationEn": "Vendor benchmarks and format lists can be useful inputs, but they do not establish feasibility or remaining effort in the team's workflow."
         },
         {
           "id": "C",
@@ -10176,11 +10176,11 @@
         },
         {
           "id": "D",
-          "text": "A list of every OpenUSD feature the team might use someday",
-          "textKo": "팀이 언젠가 쓸지도 모르는 OpenUSD 기능 목록 전체",
+          "text": "The planned feature catalog and product comparison table",
+          "textKo": "계획된 기능 목록과 제품 비교표",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 많이 보여 줄수록 좋다] 쓰지 않을 기능 목록은 판단을 흐립니다. 이번 결과와 관련된 전제가 중요합니다.",
-          "explanationEn": "Unrelated future features do not clarify what is necessary for the current outcome."
+          "explanationKo": "[오답] 기능 목록은 해당 결과를 달성하는 데 필요한 전제 조건과 통합 작업을 설명하지 않습니다.",
+          "explanationEn": "A feature inventory is not a statement of the assumptions and integration effort needed for the specific outcome."
         }
       ],
       "answer": "C",
@@ -12080,8 +12080,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "100 racks reference the same asset, but instanceable is not set. Do they share scenegraph structure?",
-      "stemKo": "랙 100개가 같은 에셋을 레퍼런스(Reference)하지만 instanceable은 설정되지 않았습니다. 이들이 씬그래프 구조를 공유합니까?",
+      "stem": "100 racks reference the same asset. The resolved instanceable metadata is false on each rack. Do they share a native scenegraph prototype through those references?",
+      "stemKo": "랙 100개가 같은 에셋을 레퍼런스합니다. 각 랙의 해소된 instanceable 메타데이터 값은 false입니다. 이 레퍼런스를 통해 네이티브 씬그래프 프로토타입을 공유합니까?",
       "options": [
         {
           "id": "A",
