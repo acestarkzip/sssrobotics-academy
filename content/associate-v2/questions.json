@@ -430,27 +430,27 @@
         },
         {
           "id": "B",
-          "text": "Correct, because each USD file must define exactly one root prim",
-          "textKo": "맞다. 모든 USD 파일은 최상위 프림을 정확히 하나 정의해야 하기 때문이다",
+          "text": "Count root prims in the individual source layers to obtain the object count",
+          "textKo": "개별 원본 레이어의 루트 프림을 세어 물체 수를 구한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 파일마다 물체 하나] USD 파일 하나에 최상위 프림이 여러 개 있을 수 있고, 프림을 새로 정의하지 않고 덮어쓰기(over)만 담을 수도 있습니다.",
-          "explanationEn": "A layer can define many prims or author only overrides."
+          "explanationKo": "[오답] 서로 다른 레이어가 같은 합성 프림에 기여할 수 있어 개별 루트 수로 물체 수를 확정할 수 없습니다.",
+          "explanationEn": "Different layers can contribute to the same composed prim; individual root counts do not establish physical object count."
         },
         {
           "id": "C",
-          "text": "Correct only when all 12 files use the binary .usdc format",
-          "textKo": "12개 파일이 모두 바이너리 .usdc 포맷일 때만 맞다",
+          "text": "Count the layer files that contain mesh definitions as the object count",
+          "textKo": "메시 정의를 담은 레이어 파일 수를 물체 수로 사용한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 포맷이 구조를 바꾼다] 텍스트(.usda)든 바이너리(.usdc)든 저장 방식은 물체 수와 관계없습니다. 포맷은 '어떻게 저장했는가'일 뿐입니다.",
-          "explanationEn": "Text versus binary encoding does not determine object count."
+          "explanationKo": "[오답] 한 레이어에 여러 메시가 있을 수 있고 여러 레이어가 한 메시에 기여할 수도 있습니다.",
+          "explanationEn": "A layer can contain multiple meshes, and multiple layers may contribute to a mesh."
         },
         {
           "id": "D",
-          "text": "Incorrect, because the session layer adds a 13th object",
-          "textKo": "틀렸다. 세션 레이어가 13번째 물체를 더하기 때문이다",
+          "text": "Count asset references without inspecting the composed scene hierarchy",
+          "textKo": "합성 장면 계층을 조사하지 않고 에셋 레퍼런스 수를 센다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 세션 레이어의 역할 오해] 세션 레이어는 물체를 추가하는 장치가 아니라 루트보다 강한 임시 레이어입니다. 결론(틀렸다)은 맞지만 이유가 틀렸습니다.",
-          "explanationEn": "A session layer can contribute opinions but does not necessarily add any object."
+          "explanationKo": "[오답] 레퍼런스마다 도입하는 계층의 물체 수가 다를 수 있어 레퍼런스 수만으로는 부족합니다.",
+          "explanationEn": "References can introduce hierarchies with different numbers of objects; the reference count is not sufficient."
         }
       ],
       "answer": "A",
@@ -1004,8 +1004,8 @@
       ],
       "difficulty": "Advanced",
       "type": "single-choice",
-      "stem": "An asset's /Robot/Body has a material relationship to /Robot/Looks/Steel. The asset is referenced at /Cell/Robot_01. What is the composed target?",
-      "stemKo": "에셋 /Robot/Body가 내부 재질 /Robot/Looks/Steel을 연결합니다. /Cell/Robot_01에 레퍼런스하면 합성된 타깃은?",
+      "stem": "An asset's /Robot/Body has a material relationship to /Robot/Looks/Steel. A valid reference maps /Robot to /Cell/Robot_01 with no competing target opinions. What is the composed target?",
+      "stemKo": "에셋의 /Robot/Body가 내부 재질 /Robot/Looks/Steel을 연결합니다. 유효한 레퍼런스가 /Robot을 /Cell/Robot_01로 매핑하며 경쟁 타깃 오피니언은 없습니다. 합성된 타깃은 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -3947,10 +3947,10 @@
       "lessonIds": [
         "L-D2-01"
       ],
-      "difficulty": "Advanced",
+      "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "Which description of relocates is accurate?",
-      "stemKo": "리로케이트(Relocates)에 대한 정확한 설명은 무엇입니까?",
+      "stem": "Which description correctly identifies the role of relocates and its position in the LIVERPS mnemonic?",
+      "stemKo": "리로케이트(Relocates)의 역할과 LIVERPS 기억법에서의 위치를 올바르게 설명한 것은 무엇입니까?",
       "options": [
         {
           "id": "A",
@@ -3992,7 +3992,7 @@
       ],
       "tags": [
         "scope:advanced",
-        "skill:기억",
+        "skill:이해",
         "v2"
       ],
       "review": {
@@ -4078,8 +4078,8 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "A root layer has subLayers = [@safety.usda@, @layout.usda@]. Both sublayers set the same attribute with different values. Which value appears on the stage?",
-      "stemKo": "루트 레이어(Root Layer)에 subLayers = [@safety.usda@, @layout.usda@]가 있고, 두 서브레이어(Sublayer)가 같은 어트리뷰트(Attribute)에 서로 다른 값을 적었습니다. 스테이지(Stage)에는 어느 값이 나타납니까?",
+      "stem": "A root layer has subLayers = [@safety.usda@, @layout.usda@]. Both author valid scalar values for the same attribute at the same prim path, with no stronger competing opinions. Which value resolves?",
+      "stemKo": "루트 레이어에 subLayers = [@safety.usda@, @layout.usda@]가 있습니다. 두 레이어는 같은 프림 경로의 동일 어트리뷰트에 유효한 스칼라 값을 작성하며 더 강한 경쟁 오피니언은 없습니다. 어느 값이 해소됩니까?",
       "options": [
         {
           "id": "A",
@@ -4209,8 +4209,8 @@
       ],
       "difficulty": "Intermediate",
       "type": "single-choice",
-      "stem": "A robot prim references robot.usda, which sets sss:maxSpeed = 1.5. On the same prim, the selected variant 'safe' sets sss:maxSpeed = 0.25. There is no local opinion. Which value wins?",
-      "stemKo": "로봇 프림(Prim)이 robot.usda를 레퍼런스(Reference)하고, robot.usda에는 sss:maxSpeed = 1.5가 적혀 있습니다. 같은 프림에서 선택된 배리언트(Variant) 'safe'는 sss:maxSpeed = 0.25를 적습니다. 로컬 오피니언(Opinion)은 없습니다. 어느 값이 이깁니까?",
+      "stem": "At the same composition site, a robot prim directly references robot.usda (sss:maxSpeed = 1.5) and the selected local variant 'safe' authors sss:maxSpeed = 0.25. There are no other competing opinions. Which value wins?",
+      "stemKo": "같은 합성 지점에서 로봇 프림이 robot.usda(sss:maxSpeed = 1.5)를 직접 레퍼런스하고 선택된 로컬 배리언트 'safe'가 sss:maxSpeed = 0.25를 작성합니다. 다른 경쟁 오피니언은 없습니다. 어느 값이 이깁니까?",
       "options": [
         {
           "id": "A",
@@ -7094,27 +7094,27 @@
       "options": [
         {
           "id": "A",
-          "text": "It guarantees faster rendering because layers load in parallel",
-          "textKo": "레이어가 병렬로 로드되므로 렌더링이 빨라지는 것을 보장한다",
+          "text": "It reduces renderer setup work by sharing a common render configuration",
+          "textKo": "공통 렌더링 설정을 공유해 렌더러 설정 작업을 줄인다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 분리 = 성능] 레이어 분리는 협업 구조입니다. 렌더 속도를 보장하지 않습니다.",
-          "explanationEn": "Layer separation is an authoring structure and does not guarantee faster rendering."
+          "explanationKo": "[오답] 공통 렌더링 설정은 별도의 파이프라인 결정이며 작성 레이어 분리의 직접적 협업 이점은 아닙니다.",
+          "explanationEn": "A shared render configuration is a separate pipeline decision, not the direct collaboration benefit of separate authoring layers."
         },
         {
           "id": "B",
-          "text": "It automatically validates every asset that a team publishes",
-          "textKo": "팀이 퍼블리시하는 모든 에셋을 자동으로 검증한다",
+          "text": "It establishes asset acceptance through the layer structure",
+          "textKo": "레이어 구조를 통해 에셋 수용 여부를 정한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 구조가 검사를 대신한다] 레이어를 나눠도 검증은 따로 해야 합니다. 검사는 파이프라인 단계로 넣어야 합니다.",
-          "explanationEn": "Separate layers do not automatically validate published assets; validation requires its own checks."
+          "explanationKo": "[오답] 수용에는 검증이 필요하며 레이어 구조만으로 수용 여부를 정할 수 없습니다.",
+          "explanationEn": "Acceptance still requires validation checks; layer structure alone cannot establish it."
         },
         {
           "id": "C",
-          "text": "It removes the need for communication or review between teams",
-          "textKo": "팀 간 소통이나 리뷰가 필요 없어진다",
+          "text": "It resolves conflicts by assigning each layer a unique file name",
+          "textKo": "각 레이어에 고유 파일명을 배정해 충돌을 해소한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 분리하면 협의 불필요] 같은 값을 두 팀이 적으면 여전히 합의가 필요합니다. 리뷰도 계속해야 합니다.",
-          "explanationEn": "Teams must still communicate about shared paths, competing opinions and publication requirements."
+          "explanationKo": "[오답] 고유 파일명으로 공유 경로의 경쟁 오피니언을 해소할 수 없으며 합성 및 책임 규칙이 필요합니다.",
+          "explanationEn": "Unique filenames do not resolve competing opinions at shared paths; teams still need composition and ownership rules."
         },
         {
           "id": "D",
@@ -9899,19 +9899,19 @@
       "options": [
         {
           "id": "A",
-          "text": "Promise that delivery will become faster for every team and project",
-          "textKo": "모든 팀과 프로젝트의 납기가 빨라진다고 약속한다",
+          "text": "Present the expected project schedule before identifying bottlenecks",
+          "textKo": "병목을 파악하기 전에 예상 프로젝트 일정을 제시한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 크게 약속할수록 설득력] 측정 근거 없는 일괄 약속은 결과가 안 나오면 신뢰를 잃게 합니다.",
-          "explanationEn": "A universal delivery-speed promise lacks evidence about each project's actual bottleneck."
+          "explanationKo": "[오답] 일정 추정에는 기능이 이해관계자의 병목을 해결한다는 근거가 필요합니다.",
+          "explanationEn": "A schedule estimate needs evidence linking the capability to the stakeholder's bottleneck."
         },
         {
           "id": "B",
-          "text": "List every OpenUSD feature alphabetically so that nothing is missed",
-          "textKo": "빠짐없이 보이도록 OpenUSD 기능을 알파벳순으로 모두 나열한다",
+          "text": "Organize supported features by the tool that implements them",
+          "textKo": "지원 기능을 구현 도구별로 정리한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 기능이 많으면 가치도 크다] 기능 목록은 '그래서 나에게 무엇이 좋아지나'에 답하지 않습니다.",
-          "explanationEn": "An alphabetical feature list does not explain what improvement a stakeholder can observe."
+          "explanationKo": "[오답] 도구 목록은 기능을 설명하지만 이해관계자가 체감할 결과를 입증하지 못합니다.",
+          "explanationEn": "A tool inventory describes capabilities but does not establish stakeholder outcomes."
         },
         {
           "id": "C",
@@ -9923,11 +9923,11 @@
         },
         {
           "id": "D",
-          "text": "Show only the number of files converted so far as proof of value",
-          "textKo": "가치의 증거로 지금까지 변환한 파일 수만 보여 준다",
+          "text": "Report conversion counts as the primary measure of value",
+          "textKo": "변환 건수를 가치의 주요 측정값으로 보고한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 많이 했으면 효과도 있다] 파일 수는 활동 지표입니다. 시간이나 품질이 나아졌는지는 보여 주지 않습니다.",
-          "explanationEn": "Conversion counts measure activity, not necessarily improved quality, time or cost."
+          "explanationKo": "[오답] 변환 건수는 활동량이며 품질·시간·비용 개선을 반드시 의미하지는 않습니다.",
+          "explanationEn": "Conversion counts measure activity, not necessarily improvements in quality, time or cost."
         }
       ],
       "answer": "C",
@@ -10215,27 +10215,27 @@
       "options": [
         {
           "id": "A",
-          "text": "No, because OpenUSD works only for film and animation pipelines",
-          "textKo": "아니다. OpenUSD는 영화·애니메이션 파이프라인에서만 쓸 수 있다",
+          "text": "Estimate delivery time using the number of supported schemas",
+          "textKo": "지원 스키마 수를 이용해 납기를 추정한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 출신 분야에만 쓰인다] OpenUSD는 로보틱스, 디지털 트윈, 제조 등 여러 분야에서 쓰입니다.",
-          "explanationEn": "OpenUSD is used beyond film and animation, including robotics and industrial workflows."
+          "explanationKo": "[오답] 스키마 지원 범위만으로 납기 병목이나 개선 정도를 정량화할 수 없습니다.",
+          "explanationEn": "Schema coverage alone does not quantify the delivery bottleneck or its improvement."
         },
         {
           "id": "B",
-          "text": "Yes, guaranteed, because it is the industry standard for 3D data",
-          "textKo": "그렇다. 3D 데이터 업계 표준이므로 보장된다",
+          "text": "Use an industry adoption benchmark as the project's delivery forecast",
+          "textKo": "업계 도입 벤치마크를 해당 프로젝트의 납기 예측값으로 사용한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 표준 = 효과 보장] 표준이라는 사실이 우리 프로젝트의 납기 단축을 보장하지 않습니다.",
-          "explanationEn": "Being an industry standard does not guarantee shorter delivery times for a particular project."
+          "explanationKo": "[오답] 다른 프로젝트는 제약이 다를 수 있으므로 자체 기준값과 파일럿이 필요합니다.",
+          "explanationEn": "Other projects may have different constraints; a local baseline and pilot are needed."
         },
         {
           "id": "C",
-          "text": "Yes, as soon as every staff member finishes the training course",
-          "textKo": "그렇다. 전 직원이 교육 과정을 마치는 즉시",
+          "text": "Measure training completion and use it as the delivery outcome",
+          "textKo": "교육 완료율을 측정해 납기 성과로 사용한다",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 교육 = 성과] 교육은 활동입니다. 납기에 영향을 주는 병목이 해결되는지는 별개입니다.",
-          "explanationEn": "Completing training is an activity and does not prove that a delivery bottleneck has been resolved."
+          "explanationKo": "[오답] 교육 완료는 활동 지표이지 납기가 빨라졌다는 증거는 아닙니다.",
+          "explanationEn": "Training completion is an activity measure, not evidence of faster delivery."
         },
         {
           "id": "D",
@@ -10731,11 +10731,11 @@
       "options": [
         {
           "id": "A",
-          "text": "Only the file name and the folder where the file is stored",
-          "textKo": "파일 이름과 파일이 저장된 폴더만",
+          "text": "Asset revision, file identifier and layer stack",
+          "textKo": "에셋 버전, 파일 식별자, 레이어 스택",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 같은 파일이면 충분] 같은 파일이라도 렌더 조건이 다르면 이미지가 다릅니다.",
-          "explanationEn": "The same filename does not ensure identical scene state or rendering settings."
+          "explanationKo": "[오답] 작성 데이터 재현에 도움이 되지만 렌더러·카메라·관련 장면 상태가 빠져 있습니다.",
+          "explanationEn": "These help reproduce authored data but omit renderer, camera and relevant scene state."
         },
         {
           "id": "B",
@@ -10747,19 +10747,19 @@
         },
         {
           "id": "C",
-          "text": "Only the number of prims, which must match on both machines",
-          "textKo": "양쪽 장비에서 같아야 하는 프림 개수만",
+          "text": "Prim counts, geometry bounds and texture dimensions",
+          "textKo": "프림 수, 지오메트리 경계, 텍스처 크기",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 개수가 같으면 같은 장면] 프림 수가 같아도 렌더러, 카메라, 조명이 다르면 이미지가 다릅니다.",
-          "explanationEn": "Equal prim counts do not guarantee equal geometry, materials, camera settings or rendered images."
+          "explanationKo": "[오답] 이 장면 통계만으로 동일한 뷰 및 렌더링 설정을 보장할 수 없습니다.",
+          "explanationEn": "These scene statistics cannot establish consistent view and rendering configurations."
         },
         {
           "id": "D",
-          "text": "Only the monitor brightness and the room lighting of each reviewer",
-          "textKo": "각 리뷰어의 모니터 밝기와 리뷰어가 앉은 방의 조명만",
+          "text": "Display calibration, monitor brightness and ambient lighting",
+          "textKo": "디스플레이 보정, 모니터 밝기, 주변 조명",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 보는 환경만 맞추면 된다] 표시 환경도 영향이 있지만, 렌더 조건을 맞추지 않으면 비교할 수 없습니다.",
-          "explanationEn": "Display conditions can affect perception, but they cannot replace consistent rendering and scene settings."
+          "explanationKo": "[오답] 디스플레이 조건은 지각에 영향을 주지만 렌더링 장면과 렌더러 입력을 일치시키지는 않습니다.",
+          "explanationEn": "Display conditions affect perception but do not align the rendered scene and renderer inputs."
         }
       ],
       "answer": "B",
@@ -11447,27 +11447,27 @@
         },
         {
           "id": "B",
-          "text": "Converting every text .usda file into binary .usdc during each export",
-          "textKo": "내보낼 때 모든 .usda 텍스트 파일을 .usdc 바이너리로 바꾸는 것",
+          "text": "Selecting the storage encoding for the exported layer",
+          "textKo": "내보낼 레이어의 저장 인코딩을 선택하는 것",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 변환 = 매핑] 인코딩을 바꾸는 것은 의미를 대응시키는 일이 아닙니다.",
-          "explanationEn": "Changing USDA to USDC changes storage encoding, not the conceptual data model."
+          "explanationKo": "[오답] 인코딩은 표현 방식을 바꾸며 원본과 대상 개념 사이의 대응을 정의하지 않습니다.",
+          "explanationEn": "Encoding changes representation rather than defining the correspondence between source and target concepts."
         },
         {
           "id": "C",
-          "text": "Drawing a map of the office network that the exchange runs on",
-          "textKo": "교환이 이뤄지는 사무실 네트워크 지도를 그리는 것",
+          "text": "Recording the locations and transfer routes of exchanged files",
+          "textKo": "교환 파일의 위치와 전달 경로를 기록하는 것",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 매핑 = 지도] 네트워크 구성은 데이터 개념 대응과 관계가 없습니다.",
-          "explanationEn": "A network diagram does not define how CAD or other source concepts map to USD data."
+          "explanationKo": "[오답] 파일 전달 정보는 원본 의미를 USD에서 어떻게 표현할지 지정하지 않습니다.",
+          "explanationEn": "Transfer logistics do not specify how source semantics are represented in USD."
         },
         {
           "id": "D",
-          "text": "Renaming every prim alphabetically so that both tools sort them alike",
-          "textKo": "두 도구가 같은 순서로 정렬하도록 모든 프림 이름을 알파벳순으로 바꾸는 것",
+          "text": "Defining a consistent naming convention for exported prim paths",
+          "textKo": "내보낸 프림 경로의 일관된 명명 규칙을 정의하는 것",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 이름 맞추기 = 매핑] 이름 정렬은 의미를 대응시키지 않습니다.",
-          "explanationEn": "Alphabetical prim naming does not establish semantic equivalence between the source and target models."
+          "explanationKo": "[오답] 명명 규칙은 교환에 도움을 주지만 부품·조인트 등의 의미 표현을 정의하지는 않습니다.",
+          "explanationEn": "Naming conventions can aid exchange but do not establish the representation of parts, joints or other semantics."
         }
       ],
       "answer": "A",

@@ -37,7 +37,7 @@
       "Thirty placements, gripper selection, and heavy mesh loading are three distinct requirements."
     ],
     "Q-D2-008": [
-      "Which description of relocates is accurate?",
+      "Which description correctly identifies the role of relocates and its position in the LIVERPS mnemonic?",
       "원본 파일을 직접 이동하는 작업과 합성된 장면 경로의 매핑을 바꾸는 작업을 구분하세요.",
       "Distinguish moving the original file from changing the composed scene's path mapping."
     ],
@@ -47,7 +47,7 @@
       "Read the six-letter mnemonic from strongest to weakest."
     ],
     "Q-D2-010": [
-      "A root layer has subLayers = [@safety.usda@, @layout.usda@]. Both sublayers set the same attribute with different values. Which value appears on the stage?",
+      "A root layer has subLayers = [@safety.usda@, @layout.usda@]. Both author valid scalar values for the same attribute at the same prim path, with no stronger competing opinions. Which value resolves?",
       "두 파일의 이름이 아니라 subLayers 목록에서의 위치가 중요합니다.",
       "The position in subLayers, not the names of the two files, matters."
     ],
@@ -57,7 +57,7 @@
       "Compare the relative positions of each pair on the same strength chart."
     ],
     "Q-D2-012": [
-      "A robot prim references robot.usda, which sets sss:maxSpeed = 1.5. On the same prim, the selected variant 'safe' sets sss:maxSpeed = 0.25. There is no local opinion. Which value wins?",
+      "At the same composition site, a robot prim directly references robot.usda (sss:maxSpeed = 1.5) and the selected local variant 'safe' authors sss:maxSpeed = 0.25. There are no other competing opinions. Which value wins?",
       "V와 R 중 어느 아크가 먼저 평가되는지 보고 두 속도 값을 비교하세요.",
       "Determine which of V and R is stronger before comparing the two speed values."
     ],
@@ -443,7 +443,7 @@
       "Match a mechanism to each of the three requirements and check whether they can coexist."
     ],
     "Q-D2-008": [
-      "Which description of relocates is accurate?",
+      "Which description correctly identifies the role of relocates and its position in the LIVERPS mnemonic?",
       "합성 네임스페이스의 재매핑",
       "Remapping the composed namespace",
       "작성 원본의 프림 이름을 직접 변경하는 것과 합성된 경로를 다시 대응시키는 방식을 구분하세요.",
@@ -457,7 +457,7 @@
       "Associate each mnemonic letter with its opinion source and look for reversed or swapped orderings."
     ],
     "Q-D2-010": [
-      "A root layer has subLayers = [@safety.usda@, @layout.usda@]. Both sublayers set the same attribute with different values. Which value appears on the stage?",
+      "A root layer has subLayers = [@safety.usda@, @layout.usda@]. Both author valid scalar values for the same attribute at the same prim path, with no stronger competing opinions. Which value resolves?",
       "서브레이어 목록의 우선순위",
       "Sublayer list precedence",
       "파일에 기록한 속성 이름이 같으므로 목록의 위치만 비교하고 시간이나 인코딩은 배제하세요.",
@@ -471,7 +471,7 @@
       "Compare the simple ordering for a direct scalar conflict; inspect actual paths for nested arcs and other value sources."
     ],
     "Q-D2-012": [
-      "A robot prim references robot.usda, which sets sss:maxSpeed = 1.5. On the same prim, the selected variant 'safe' sets sss:maxSpeed = 0.25. There is no local opinion. Which value wins?",
+      "At the same composition site, a robot prim directly references robot.usda (sss:maxSpeed = 1.5) and the selected local variant 'safe' authors sss:maxSpeed = 0.25. There are no other competing opinions. Which value wins?",
       "선택된 대안과 외부 에셋의 경쟁",
       "Competition between an active alternative and an external asset",
       "속도값의 숫자 크기가 아닌 값을 제공한 합성 아크의 상대적 강도를 비교하세요.",
