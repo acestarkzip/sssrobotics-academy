@@ -6524,51 +6524,51 @@
       ],
       "difficulty": "Beginner",
       "type": "single-choice",
-      "stem": "In an adoption case, what is a baseline?",
-      "stemKo": "도입 사례에서 기준값(baseline)은 무엇입니까?",
+      "stem": "Before an OpenUSD pilot, a team measured a median asset handoff time of 12 hours. The target is 6 hours. After the pilot the median for comparable handoffs is 8 hours. Which comparison evaluates the measured improvement against the baseline?",
+      "stemKo": "OpenUSD 파일럿 전 팀이 에셋 인계 시간의 중앙값을 12시간으로 측정했습니다. 목표는 6시간이고 파일럿 후 비교 가능한 인계의 중앙값은 8시간입니다. 기준값 대비 측정된 개선을 평가하는 비교는 무엇입니까?",
       "options": [
         {
           "id": "A",
-          "text": "The minimum budget the pilot is allowed to spend",
-          "textKo": "파일럿에 허용된 최소 예산",
+          "text": "6 hours versus 8 hours: compare the target with the result",
+          "textKo": "6시간과 8시간 비교: 목표와 결과를 비교",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 기준 = 예산] 비용은 사례의 다른 요소입니다. 기준값은 현재 문제의 측정값입니다.",
-          "explanationEn": "The allowed pilot budget is a cost constraint rather than the stated outcome baseline."
+          "explanationKo": "[오답] 목표는 원하는 결과이지 측정된 시작 조건이 아닙니다. 이 비교는 목표까지 남은 차이를 평가합니다.",
+          "explanationEn": "The target is a desired outcome, not the measured starting condition. This comparison measures the remaining target gap instead."
         },
         {
           "id": "B",
-          "text": "The target the team hopes to reach after the change",
-          "textKo": "변경 후 팀이 도달하려는 목표",
+          "text": "8 hours versus the pilot's training cost: compare time with spending",
+          "textKo": "8시간과 파일럿 교육 비용 비교: 시간과 지출 비교",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 기준값 = 목표] 목표는 기대 결과입니다. 기준값은 변경 전 현재 상태입니다.",
-          "explanationEn": "A target is an intended future result; a baseline records the measured starting condition."
+          "explanationKo": "[오답] 교육 비용은 별도 비용 평가 항목이며 측정된 인계 시간의 기준값이 아닙니다.",
+          "explanationEn": "Training cost belongs in a separate cost assessment; it is not the baseline for the measured handoff duration."
         },
         {
           "id": "C",
-          "text": "The oldest USD version that the tools still support",
-          "textKo": "도구가 아직 지원하는 가장 오래된 USD 버전",
+          "text": "12 hours versus 6 hours: compare the baseline with the target",
+          "textKo": "12시간과 6시간 비교: 기준값과 목표를 비교",
           "correct": false,
-          "explanationKo": "[오답 · 함정: 기준 = 버전] 버전 호환성은 도구 평가 항목입니다. 기준값과 다릅니다.",
-          "explanationEn": "A minimum supported software version is a compatibility constraint, not the measured starting problem."
+          "explanationKo": "[오답] 시작 측정값과 의도한 목표를 비교하며 실제 파일럿 후 결과를 사용하지 않습니다.",
+          "explanationEn": "This compares the starting measurement with the intended target rather than the observed post-pilot result."
         },
         {
           "id": "D",
-          "text": "A measurement of the current problem before any change",
-          "textKo": "변경 전에 잰 현재 문제의 측정값",
+          "text": "12 hours versus 8 hours: measured improvement of 4 hours",
+          "textKo": "12시간과 8시간 비교: 측정된 개선은 4시간",
           "correct": true,
-          "explanationKo": "[정답] 기준값은 변경 전 상태를 잰 숫자입니다(예: 레이아웃 변경 반영에 평균 3일). 이것이 있어야 개선을 비교할 수 있습니다.",
-          "explanationEn": "The measured pre-change condition is the baseline for evaluating improvement."
+          "explanationKo": "[정답] 비교 가능한 파일럿 전 중앙값이 기준값입니다. 파일럿 후 중앙값을 빼면 4시간 감소입니다. 6시간 목표는 아직 달성하지 못했습니다.",
+          "explanationEn": "The comparable pre-pilot median is the baseline; subtract the observed post-pilot median to obtain a four-hour reduction. The six-hour target remains unmet."
         }
       ],
       "answer": "D",
-      "explanationKo": "정답: D. 기준값 = 변경 전 현재 문제의 측정값입니다.\n\n왜 그런가요?\n도입 사례의 첫 요소는 현재 문제와 기준값입니다. 그 뒤에 변경, 기대 결과, 비용, 수용 증거, 대안 계획이 이어집니다.\n\n기억 팁: 기준값 없이는 '얼마나 나아졌나'를 말할 수 없다.\n\n다시 볼 곳: 레슨 「신뢰할 수 있는 도입 사례 만들기」 본문 2번째 문단",
+      "explanationKo": "정답: D. 측정된 기준값 12시간과 파일럿 후 중앙값 8시간을 비교하면 4시간 감소했습니다. 6시간 목표는 별도이며 아직 달성하지 못했습니다. 같은 조건의 측정값을 비교하고 목표와 실제 결과를 구분하세요.\n\n복습: 신뢰할 수 있는 도입 사례 만들기.",
       "sourceIds": [
         "R21"
       ],
       "tags": [
         "mock",
         "mock-set:M2",
-        "skill:기억"
+        "skill:적용"
       ],
       "review": {
         "status": "doc-verified",
@@ -6577,7 +6577,7 @@
         ],
         "reviewedOn": "2026-12-11"
       },
-      "explanationEn": "A baseline is a measurement of the existing problem before the proposed change, such as average handoff duration or rework count. Compare the pilot's measured result against a comparable baseline to determine whether improvement occurred. Remember: a baseline is the starting measurement, not the desired target."
+      "explanationEn": "The measured baseline is 12 hours and the measured post-pilot median is 8 hours, giving a four-hour reduction. The 6-hour target is separate and has not been reached. Compare like-for-like metrics rather than treating a target as an observation."
     },
     {
       "id": "QM-02-053",
