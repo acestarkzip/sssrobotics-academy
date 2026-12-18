@@ -1340,7 +1340,57 @@ function outcomeSummary(history){const wrong=new Map(),reviewed=new Set(),recove
  return {sessions,attempts,wrong,repeat:[...wrong.values()].filter(n=>n>=2).length,reviewAttempts,reviewCorrect,reviewed:reviewed.size,recovered:recovered.size};
 }
 function cleanState(s){if(!s||typeof s!=='object'||Array.isArray(s))throw Error('잘못된 학습 기록');let out={done:[],wrong:[],total:0,right:0};for(const k of ['done','wrong'])out[k]=Array.isArray(s[k])?[...new Set(s[k].filter(x=>Number.isInteger(x)&&x>=0&&x<lessons.length))]:[];for(const k of ['libraryDone','bankWrong','bookmarks'])out[k]=Array.isArray(s[k])?[...new Set(s[k].filter(x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,80}$/.test(x)))]:[];for(const k of ['total','right'])out[k]=Number.isSafeInteger(s[k])&&s[k]>=0?s[k]:0;out.right=Math.min(out.right,out.total);for(const k of ['history','bankHistory'])out[k]=Array.isArray(s[k])?s[k].filter(x=>x&&typeof x==='object'&&typeof x.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number.isSafeInteger(x.total)&&x.total>0&&Number.isSafeInteger(x.correct)&&x.correct>=0&&x.correct<=x.total).map(x=>({date:x.date,time:typeof x.time==='string'?x.time.slice(0,40):'',correct:x.correct,total:x.total,timed:x.timed===true,form:/^(?:[A-E]|M(?:[1-9]|10))$/.test(x.form||'')?x.form:null,contentVersion:x.contentVersion==='v2'?'v2':'v1',sessionId:typeof x.sessionId==='string'?x.sessionId.slice(0,100):null,scores:Object.fromEntries(Object.entries(x.scores||{}).filter(([d,v])=>['D1','D2','D3','D4'].includes(d)&&v&&Number.isSafeInteger(v.total)&&v.total>0&&Number.isSafeInteger(v.correct)&&v.correct>=0&&v.correct<=v.total).map(([d,v])=>[d,{correct:v.correct,total:v.total}])),...(cleanSessionOutcomes(x.outcomes,x.total,x.correct)!==null?{outcomes:cleanSessionOutcomes(x.outcomes,x.total,x.correct)}:{})})):[];if(typeof s.target==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s.target)&&Number.isFinite(dayNum(s.target))&&new Date(dayNum(s.target)*86400000).toISOString().slice(0,10)===s.target)out.target=s.target;out.period=Number.isInteger(s.period)&&s.period>=1&&s.period<=90?s.period:14;out.onboarded=s.onboarded===true;out.questionLanguage=['ko','both','en'].includes(s.questionLanguage)?s.questionLanguage:'both';out.highlights=cleanHighlights(s.highlights);out.bankDraft=cleanBankDraft(s.bankDraft);return Object.assign(out,cleanStudyExtras(s))}
-async function importProgress(file){if(!file)return;let msg=document.getElementById('backupMsg');try{if(file.size>BACKUP_MAX_BYTES)throw Error('파일이 너무 큽니다. (최대 16MB)');let d=JSON.parse(await file.text());if(d.format!=='sss-academy-backup'||d.version!==1)throw Error('지원하지 않는 백업 형식');let next=cleanState(validateBackupState(d.state));if(!confirm('현재 학습 기록을 백업 파일의 기록으로 교체할까요? 먼저 기존 기록을 백업하세요.\n현재: '+backupCounts(state)+'\n복원: '+backupCounts(next))){if(msg)msg.textContent='복원이 취소되었습니다.';return;}if(!next.target)next.target=DEFAULT_EXAM_DATE;let prev=state;state=next;if(!save()){state=prev;throw Error('기기 저장 실패')}home()}catch(e){if(msg)msg.textContent='복원 실패: '+e.message}finally{let el=document.getElementById('backupFile');if(el)el.value=''}}
+let progressImporting=false;
+async function importProgress(file){
+ if(!file||progressImporting)return;
+ const msg=document.getElementById('backupMsg'),input=document.getElementById('backupFile'),identity=accountIdentity;
+ let acquiredHere=false,committed=false;progressImporting=true;if(input)input.disabled=true;
+ const ensureScope=()=>{
+   if(accountIdentity!==identity||accountBusy||!msg?.isConnected||bankRun||mock)throw Error('학습 화면 또는 계정 상태가 변경되었습니다. 시험을 종료하고 다시 시도하세요. / Study or account context changed; retry after ending the exam.');
+   if(resettingDevice||localStorage.getItem(RESET_JOURNAL_KEY)!==null)throw Error('기록 초기화 복구 중입니다. 기존 기록을 백업하고 복구를 완료한 뒤 다시 시도하세요. / Pending reset recovery.');
+ };
+ try{
+   if(file.size>BACKUP_MAX_BYTES)throw Error('파일이 너무 큽니다. (최대 16MB)');
+   let d=JSON.parse(await file.text());if(d.format!=='sss-academy-backup'||d.version!==1)throw Error('지원하지 않는 백업 형식');
+   let next=cleanState(validateBackupState(d.state));if(!next.target)next.target=DEFAULT_EXAM_DATE;
+   ensureScope();
+   let current=state,raw=null;
+   if(!identity){
+     if(!guestWriterHeld){
+       if(typeof navigator.locks?.request!=='function')throw Error('이 브라우저는 안전한 저장 잠금을 지원하지 않습니다. 최신 브라우저에서 시도하세요. / Web Locks unavailable.');
+       if(!await acquireGuestWriter())throw Error('다른 학습 창이 기록을 사용 중입니다. 다른 탭·앱 창을 닫고 이 파일을 다시 선택하세요. / Another study window holds the lock; close it and retry.');
+       acquiredHere=true;ensureScope();
+     }
+     raw=localStorage.getItem(GUEST_KEY);
+     // Never overwrite unreadable, pending-reset or unexpectedly replaced storage.
+     if(raw===null||pendingDeviceReset(raw)||(!acquiredHere&&(!guestBaselineReadable||raw!==guestBaseline)))throw Error('기존 저장 기록을 안전하게 확인할 수 없습니다. 먼저 백업한 뒤 새로고침하고 다시 시도하세요. / Stored record changed or cannot be verified.');
+     current=cleanState(validateBackupState(JSON.parse(raw)));
+   }
+   const warning=(!identity&&(guestRejectedSnapshot!==null||guestConflict||acquiredHere))?'\n이 창의 미저장 기록은 먼저 백업하세요. 복원하면 현재 창의 기록도 교체됩니다. / Back up any unsaved record before replacing it.':'';
+   if(!confirm('현재 학습 기록을 백업 파일의 기록으로 교체할까요? 먼저 기존 기록을 백업하세요.\n현재: '+backupCounts(current)+'\n복원: '+backupCounts(next)+warning)){if(msg)msg.textContent='복원이 취소되었습니다.';return}
+   ensureScope();
+   if(identity){
+     const dirty=accountDirty;accountDirty=true;
+     if(!writeAccountCache(next)){accountDirty=dirty;throw Error('기기 저장 실패: 브라우저 저장 공간 또는 권한을 확인하세요. / Storage quota or permission error.')}
+   }else{
+     if(!guestWriterHeld||localStorage.getItem(GUEST_KEY)!==raw)throw Error('저장 권한 또는 기존 기록이 변경되었습니다. 백업 후 다시 시도하세요. / Storage lock or record changed.');
+     const serialized=JSON.stringify(next);
+     // Atomic single-key write under the exclusive lock; do not alter memory on failure.
+     localStorage.setItem(GUEST_KEY,serialized);
+     guestBaseline=serialized;guestBaselineReadable=true;guestConflict=false;
+     guestRejectedSnapshot=null;guestLatestRejectedSnapshot=null;
+     document.getElementById('guestStorageConflict')?.remove();
+   }
+   state=next;lastBankSession=null;committed=true;
+ }catch(e){
+   const reason=e?.name==='QuotaExceededError'||e?.name==='SecurityError'?'기기 저장 실패: 브라우저 저장 공간 또는 권한을 확인하세요. / Storage quota or permission error.':e.message;
+   if(msg)msg.textContent='복원 실패: '+reason;
+ }finally{
+   if(acquiredHere&&!committed)releaseGuestWriter();
+   progressImporting=false;if(input){input.disabled=false;input.value=''}
+ }
+ if(committed){home();notifyAcademy('학습 기록 복원 완료 / Study records restored')}
+}
 let cards=[],cardPos=0,revealed=false,cardMode='all';async function flashcards(mode='all'){cardMode=mode==='due'?'due':'all';routeSub('cards',[cardMode]);scrollTopView();let v=++libraryView;try{await loadLibrary();if(v!==libraryView)return;cards=shuffle(reviewQueue(uniqueTerms(library),state,today(),cardMode));cardPos=0;revealed=false;showCard()}catch(e){if(v===libraryView)app.innerHTML='<div class="backline study-tool-heading"><button type="button" class="page-back" onclick="routeBack()" aria-label="이전 화면" title="이전 화면"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><h1>핵심 용어 암기</h1></div><p>'+esc(e.message)+'</p><button onclick="routeBack()">이전 화면</button>'}}
 function flashAnswerMarkup(t){return revealed?'<h3>'+esc(t.ko)+'</h3><p>'+esc(t.definitionKo)+'</p><p class="muted">'+termReviewLabel(t)+'</p>':'<p class="muted">카드를 눌러 뜻을 확인하세요.</p>'}
 function flashSwipeDirection(dx,dy){return Math.abs(dx)>=45&&Math.abs(dx)>Math.abs(dy)*1.4?(dx>0?1:-1):0}
