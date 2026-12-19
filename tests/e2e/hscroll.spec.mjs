@@ -21,6 +21,7 @@ const pageOverflow = async (page) => {
   if (r.over) console.log('PAGE OVERFLOW', JSON.stringify(r));
   return r.over;
 };
+const settled = async (page) => { await expect.poll(async () => (await consistent(page)).every((s) => s.ui === s.real), { timeout: 3000 }).toBe(true); };
 const frames = (page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 
 async function ready(page) {
@@ -38,8 +39,8 @@ test('All 30 lesson readers: wide code is detected, fitting content shows no scr
   for (let i = 0; i < 30; i++) {
     await page.evaluate((n) => { window.libraryLesson(n); document.querySelectorAll('#app details').forEach((d) => { d.open = true; }); }, i);
     await frames(page); await frames(page);
+    await settled(page);
     const states = await consistent(page);
-    for (const s of states) expect(s.ui).toBe(s.real);
     enhanced += states.length; overflowing += states.filter((s) => s.ui).length;
     expect(await pageOverflow(page)).toBe(false);
   }
@@ -58,7 +59,8 @@ test('Resources and lessons: indicator, arrows, track, keyboard and hint stay in
     await page.evaluate((idx) => window.openResource(idx), i);
     await expect(page.locator('#app h1')).not.toBeEmpty();
     await frames(page);
-    for (const s of await consistent(page)) expect(s.ui).toBe(s.real);
+    // The indicator follows layout asynchronously (ResizeObserver); it must settle on the real state.
+    await settled(page);
     expect(await pageOverflow(page)).toBe(false);
   }
   // Interaction checks on the first lesson reader with wide code.
@@ -117,7 +119,7 @@ test('Light theme colours, rotation/resize and practice questions with code', as
   for (const size of [{ width: 844, height: 390 }, { width: 390, height: 844 }, { width: 1280, height: 800 }]) {
     await page.setViewportSize(size);
     await page.waitForTimeout(200);
-    for (const s of await consistent(page)) expect(s.ui).toBe(s.real);
+    await settled(page);
     expect(await pageOverflow(page)).toBe(false);
   }
 });
