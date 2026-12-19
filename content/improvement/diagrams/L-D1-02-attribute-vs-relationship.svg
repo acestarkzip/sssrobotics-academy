@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="t d">
+  <title id="t">어트리뷰트는 값, 릴레이션십은 화살표</title>
+  <desc id="d">어트리뷰트와 릴레이션십의 차이, 레퍼런스할 때 타깃 경로가 바뀌는 모습</desc>
+  <style>
+    text { font-family: 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif; fill:#1f2937; }
+    .h { font-size:20px; font-weight:700; }
+    .b { font-size:15px; font-weight:700; }
+    .s { font-size:14px; }
+    .xs { font-size:12.5px; fill:#4b5563; }
+    .mono { font-family: ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace; font-size:13px; }
+    .ok { fill:#15803d; font-weight:700; }
+    .ng { fill:#b91c1c; font-weight:700; }
+  </style>
+  <rect width="800" height="440" fill="#ffffff"/>
+  <text x="40" y="40" class="h">어트리뷰트 = 값을 담는다 / 릴레이션십 = 다른 대상을 가리킨다</text>
+  <rect x="40" y="70" width="330" height="150" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="54" y="96" class="b" text-anchor="start">어트리뷰트 (Attribute)</text>
+  <text x="54" y="116" class="mono" text-anchor="start">double mass = 2.0</text>
+  <text x="54" y="136" class="s" text-anchor="start">• 타입이 정해진 값</text>
+  <text x="54" y="156" class="s" text-anchor="start">• 기본값 + 타임 샘플 가능</text>
+  <text x="54" y="176" class="s" text-anchor="start">• USDA: 값 타입 이름으로 선언</text>
+  <rect x="430" y="70" width="330" height="150" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+  <text x="444" y="96" class="b" text-anchor="start">릴레이션십 (Relationship)</text>
+  <text x="444" y="116" class="mono" text-anchor="start">rel material:binding = &lt;/Looks/Steel&gt;</text>
+  <text x="444" y="136" class="s" text-anchor="start">• 다른 프림·프로퍼티의 경로(타깃)</text>
+  <text x="444" y="156" class="s" text-anchor="start">• 타깃 여러 개 가능</text>
+  <text x="444" y="176" class="s" text-anchor="start">• 타임 샘플 불가 (시간에 따라 못 바꿈)</text>
+  <text x="40" y="258" class="b" text-anchor="start">레퍼런스하면 릴레이션십 타깃은 어떻게 될까?</text>
+  <rect x="40" y="272" width="300" height="130" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.6"/>
+  <text x="54" y="298" class="b" text-anchor="start">에셋 robot.usda</text>
+  <text x="54" y="318" class="mono" text-anchor="start">/Asset</text>
+  <text x="54" y="338" class="mono" text-anchor="start">  /Asset/Hand   ← 안쪽 타깃</text>
+  <text x="54" y="358" class="mono" text-anchor="start">/Fixture   ← 서브트리 밖 타깃</text>
+  <line x1="350" y1="337" x2="426.0" y2="337.0" stroke="#2563eb" stroke-width="2.4"/>
+  <polygon points="440,337 426.0,330.0 426.0,344.0" fill="#2563eb"/>
+  <text x="362" y="327" class="xs" text-anchor="start">레퍼런스</text>
+  <rect x="450" y="272" width="310" height="130" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="464" y="298" class="b" text-anchor="start">씬: /World/Robot_01</text>
+  <text x="464" y="318" class="mono" text-anchor="start">안쪽: &lt;/World/Robot_01/Hand&gt;</text>
+  <text x="464" y="338" class="ok" text-anchor="start">  → 새 위치로 자동 변환 ✓</text>
+  <text x="464" y="358" class="mono" text-anchor="start">밖: &lt;/Fixture&gt; → 가져오지 않음 ✗</text>
+</svg>
