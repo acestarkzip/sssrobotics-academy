@@ -10,7 +10,17 @@ const consistent = (page) => page.evaluate(() => [...document.querySelectorAll('
   const v = w.querySelector('.sss-hs-viewport');
   return { ui: w.classList.contains('is-overflow'), real: v.scrollWidth - v.clientWidth > 2 };
 }));
-const pageOverflow = (page) => page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+const pageOverflow = async (page) => {
+  const r = await page.evaluate(() => {
+    const over = document.documentElement.scrollWidth > window.innerWidth + 1;
+    if (!over) return { over };
+    const offenders = [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest('.sss-hs-viewport, [hidden]'))
+      .slice(0, 6).map((e) => (e.className && String(e.className)) || e.tagName);
+    return { over, sw: document.documentElement.scrollWidth, iw: innerWidth, offenders };
+  });
+  if (r.over) console.log('PAGE OVERFLOW', JSON.stringify(r));
+  return r.over;
+};
 const frames = (page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 
 async function ready(page) {
