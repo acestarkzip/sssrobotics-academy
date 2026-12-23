@@ -145,24 +145,24 @@
       "options": [
         {
           "id": "A",
-          "text": "Only files on disk, using asset paths",
-          "textKo": "에셋 경로로 된 디스크 위의 파일만",
+          "text": "Files on disk, named by asset paths",
+          "textKo": "에셋 경로로 지정한 디스크 위의 파일",
           "correct": false,
           "explanationKo": "[오답 · 함정: 릴레이션십 = 파일 연결] 파일을 가리키는 것은 asset 타입 어트리뷰트나 컴포지션 아크입니다.",
           "explanationEn": "External file identifiers are represented by asset paths in asset-valued attributes or relevant composition fields."
         },
         {
           "id": "B",
-          "text": "Only time samples of other attributes",
-          "textKo": "다른 어트리뷰트의 타임 샘플만",
+          "text": "Time samples of other attributes",
+          "textKo": "다른 어트리뷰트의 타임 샘플",
           "correct": false,
           "explanationKo": "[오답 · 함정: 시간 값을 가리킨다] 릴레이션십은 경로를 담습니다. 특정 시간의 값을 가리키는 기능은 없습니다.",
           "explanationEn": "Relationships do not target individual time samples as values."
         },
         {
           "id": "C",
-          "text": "Only prims that are defined in the same layer",
-          "textKo": "같은 레이어에 정의된 프림만",
+          "text": "Prims in the same layer, but not those in other layers",
+          "textKo": "같은 레이어의 프림. 다른 레이어의 프림은 제외",
           "correct": false,
           "explanationKo": "[오답 · 함정: 같은 파일만 가능] 릴레이션십 타깃은 합성된 스테이지 기준 경로입니다. 다른 레이어에서 온 프림도 가리킬 수 있습니다.",
           "explanationEn": "Targets can identify prims composed from other layers, not just the relationship's authoring layer."
@@ -277,16 +277,16 @@
       "options": [
         {
           "id": "A",
-          "text": "No; a .usd file must contain binary data to be valid",
-          "textKo": "아니다. .usd 파일은 반드시 바이너리여야 유효하다",
+          "text": "No; a .usd file has to contain binary data to be valid",
+          "textKo": "아니다. .usd 파일은 바이너리 데이터여야 유효하다",
           "correct": false,
           "explanationKo": "[오답 · 함정: .usd = 바이너리] .usd는 텍스트와 바이너리 중 어느 쪽이든 담을 수 있는 확장자입니다.",
           "explanationEn": "A .usd layer is not required to use binary encoding."
         },
         {
           "id": "B",
-          "text": "No; text USD files must always keep the .usda extension",
-          "textKo": "아니다. 텍스트 USD 파일은 항상 .usda 확장자를 유지해야 한다",
+          "text": "No; a text USD file has to keep the .usda extension to be recognized as text",
+          "textKo": "아니다. 텍스트 USD 파일은 .usda 확장자를 유지해야 인식된다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 텍스트는 .usda만] 텍스트 내용을 .usd에 담아도 됩니다. .usda는 '항상 텍스트'라는 뜻일 뿐입니다.",
           "explanationEn": "Valid text USD data may also be stored under the generic .usd extension."
@@ -342,8 +342,8 @@
       "options": [
         {
           "id": "A",
-          "text": "It flattens all referenced assets into robot.usda",
-          "textKo": "레퍼런스된 모든 에셋을 robot.usda 하나로 평탄화한다",
+          "text": "It flattens the referenced assets into robot.usda",
+          "textKo": "레퍼런스된 에셋을 robot.usda 하나로 평탄화한다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 변환 = 평탄화] 포맷 변환은 레이어 하나의 표기 방식만 바꿉니다. 아크를 풀어 합치는 것은 평탄화입니다.",
           "explanationEn": "Format conversion without flattening changes layer representation rather than resolving the original composition arcs."
@@ -480,8 +480,8 @@
         },
         {
           "id": "B",
-          "text": "Agree, as long as every simulator opens the file without errors",
-          "textKo": "모든 시뮬레이터가 오류 없이 파일을 열기만 하면 동의한다",
+          "text": "Agree, provided that the simulators open the file without errors",
+          "textKo": "시뮬레이터들이 오류 없이 파일을 연다면 동의한다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 열리면 같다] 파일이 열린다는 것은 동작이 같다는 증거가 아닙니다. 물리 속성을 무시하는 도구도 있습니다.",
           "explanationEn": "Opening the file successfully does not prove that its physics properties are interpreted or simulated."
@@ -496,8 +496,8 @@
         },
         {
           "id": "D",
-          "text": "Disagree, because physics data cannot be stored in USD at all",
-          "textKo": "반대한다. 물리 데이터는 애초에 USD에 저장할 수 없기 때문",
+          "text": "Disagree, because physics data such as mass and joints cannot be stored in USD",
+          "textKo": "반대한다. 질량이나 조인트 같은 물리 데이터는 USD에 저장할 수 없기 때문",
           "correct": false,
           "explanationKo": "[오답 · 함정: USD엔 물리가 없다] UsdPhysics로 질량, 충돌체, 조인트를 기술할 수 있습니다. 문제는 실행이 같다는 주장입니다.",
           "explanationEn": "UsdPhysics can describe rigid bodies, joints, collision properties and other physics data."
@@ -602,24 +602,24 @@
       "options": [
         {
           "id": "A",
-          "text": "They make every file smaller, so transfers finish faster",
-          "textKo": "모든 파일을 작게 만들어 전송이 빨리 끝나게 하기 때문",
+          "text": "They make robot files smaller, so transfers between the tools finish faster",
+          "textKo": "로봇 파일을 작게 만들어 도구 사이의 전송을 더 빨리 끝내기 때문",
           "correct": false,
           "explanationKo": "[오답 · 함정: 스키마 = 압축] 스키마는 크기를 줄이는 기능이 아닙니다. 의미를 정의하는 설계도입니다.",
           "explanationEn": "Schema definitions are not primarily a file-compression mechanism."
         },
         {
           "id": "B",
-          "text": "They lock files so that only one tool can edit them at a time",
-          "textKo": "파일을 잠가 한 번에 한 도구만 편집하게 하기 때문",
+          "text": "They lock files so that two tools cannot edit them at the same time",
+          "textKo": "두 도구가 동시에 편집하지 못하게 파일을 잠그기 때문",
           "correct": false,
           "explanationKo": "[오답 · 함정: 스키마 = 잠금] 스키마는 접근을 제어하지 않습니다. 동시 편집 문제는 레이어와 소유권으로 다룹니다.",
           "explanationEn": "Schemas do not implement exclusive access or file-locking policies."
         },
         {
           "id": "C",
-          "text": "They guarantee every tool renders the robot identically",
-          "textKo": "모든 도구가 로봇을 똑같이 렌더링하도록 보장하기 때문",
+          "text": "They make the tools render the robot identically",
+          "textKo": "도구들이 로봇을 똑같이 렌더링하게 만들기 때문",
           "correct": false,
           "explanationKo": "[오답 · 함정: 같은 스키마 = 같은 결과] 스키마는 의미를 맞출 뿐, 렌더러나 시뮬레이터의 결과가 같다는 보장은 아닙니다.",
           "explanationEn": "Shared schema semantics do not guarantee identical rendering results across implementations."
@@ -756,8 +756,8 @@
         },
         {
           "id": "D",
-          "text": "Every type, because interpolation is always enabled",
-          "textKo": "보간은 항상 켜져 있으므로 모든 타입",
+          "text": "Numeric and text types alike, because interpolation is on by default",
+          "textKo": "보간이 기본으로 켜져 있으므로 숫자와 텍스트 타입 모두",
           "correct": false,
           "explanationKo": "[오답 · 함정: 보간은 전부 적용] 섞을 수 없는 타입은 보간 대신 이전 값을 유지합니다.",
           "explanationEn": "Linear interpolation does not apply to every USD attribute type."
@@ -797,8 +797,8 @@
       "options": [
         {
           "id": "A",
-          "text": "9.0 and 9.0, because a default value always wins over samples",
-          "textKo": "9.0과 9.0. 기본값은 항상 샘플보다 우선하기 때문",
+          "text": "9.0 and 9.0, because a default value wins over time samples",
+          "textKo": "9.0과 9.0. 기본값이 타임 샘플보다 우선하기 때문",
           "correct": false,
           "explanationKo": "[오답 · 함정: 기본값이 언제나 이긴다] 숫자 시간 질의에서는 강한 레이어의 타임 샘플이 쓰입니다. 강도가 먼저입니다.",
           "explanationEn": "A weaker default does not override the stronger numeric time-sample source."
@@ -863,16 +863,16 @@
       "options": [
         {
           "id": "A",
-          "text": "Every prim on the stage is exactly one meter tall",
-          "textKo": "스테이지의 모든 프림 높이가 정확히 1미터다",
+          "text": "The prims on the stage are each one meter tall",
+          "textKo": "스테이지의 프림 높이는 각각 1미터다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 단위 = 크기] metersPerUnit은 단위를 선언할 뿐, 물체의 크기를 정하지 않습니다.",
           "explanationEn": "Objects can have arbitrary authored dimensions regardless of the unit convention."
         },
         {
           "id": "B",
-          "text": "Authored geometry values are automatically converted into meters on load",
-          "textKo": "작성된 형상 값이 로드될 때 자동으로 미터로 변환된다",
+          "text": "Authored geometry values are converted into meters on load",
+          "textKo": "작성된 형상 값이 로드될 때 미터로 변환된다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 선언 = 자동 변환] USD는 단위를 자동 변환하지 않습니다. 값의 해석 방법만 알려 줍니다.",
           "explanationEn": "Declaring the unit metadata does not itself rescale existing geometry."
@@ -1009,16 +1009,16 @@
         },
         {
           "id": "C",
-          "text": "A list of every layer saved in a project folder",
-          "textKo": "프로젝트 폴더에 저장된 모든 레이어 목록",
+          "text": "A list of the layers saved in a project folder",
+          "textKo": "프로젝트 폴더에 저장된 레이어 목록",
           "correct": false,
           "explanationKo": "[오답 · 함정: 아크 = 파일 목록] 폴더의 파일 목록은 컴포지션과 관계가 없습니다. 실제로 연결된 것만 합성됩니다.",
           "explanationEn": "Files in a folder do not participate merely because they exist there."
         },
         {
           "id": "D",
-          "text": "A relationship that points from a mesh to its material",
-          "textKo": "메시에서 재질을 가리키는 릴레이션십",
+          "text": "A relationship that points from a mesh to the material it uses",
+          "textKo": "메시에서 그 메시가 사용하는 재질을 가리키는 릴레이션십",
           "correct": false,
           "explanationKo": "[오답 · 함정: 연결 = 아크] 재질 바인딩은 릴레이션십입니다. 오피니언을 가져오는 컴포지션 아크가 아닙니다.",
           "explanationEn": "A material-binding relationship targets an object; it does not import that object's opinions as a composition arc."
@@ -1058,16 +1058,16 @@
       "options": [
         {
           "id": "A",
-          "text": "Inherits works only across files; specializes only inside one file",
-          "textKo": "인헤릿은 파일 사이에서만, 스페셜라이즈는 한 파일 안에서만 동작한다",
+          "text": "Inherits works across files, while specializes is limited to arcs inside a single file",
+          "textKo": "인헤릿은 여러 파일 사이에서 동작하고, 스페셜라이즈는 한 파일 안의 아크로 제한된다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 범위가 다르다] 두 아크 모두 클래스 역할 프림의 오피니언을 전파합니다. 차이는 범위가 아니라 강도입니다.",
           "explanationEn": "Their distinguishing feature here is not a restriction to different files."
         },
         {
           "id": "B",
-          "text": "Specializes copies the class prim; inherits only reads it once",
-          "textKo": "스페셜라이즈는 클래스 프림을 복사하고, 인헤릿은 한 번만 읽는다",
+          "text": "Specializes copies the class prim; inherits reads it once at open time",
+          "textKo": "스페셜라이즈는 클래스 프림을 복사하고, 인헤릿은 열 때 한 번 읽는다",
           "correct": false,
           "explanationKo": "[오답] 두 아크는 복사가 아니라 합성 연결이며, 적용 가능한 원본 변경이 반영될 수 있습니다.",
           "explanationEn": "Both are composition connections; applicable source changes can propagate."
@@ -1335,8 +1335,8 @@
         },
         {
           "id": "C",
-          "text": "A flattened file per customer with every option baked in",
-          "textKo": "모든 선택지를 구워 넣은 고객별 평탄화 파일",
+          "text": "A flattened file per customer with the options baked in",
+          "textKo": "선택지를 구워 넣은 고객별 평탄화 파일",
           "correct": false,
           "explanationKo": "[오답] Stage.Flatten은 기존 선택 대안과 페이로드 아크를 해소하지만 인스턴싱을 보존하기 위한 내부 레퍼런스를 만들 수 있습니다. 이 요구에는 편집 가능한 구조가 적합합니다.",
           "explanationEn": "Stage flattening resolves original alternatives and payload arcs but can retain internal references for instancing; this task needs editable configuration."
@@ -1408,8 +1408,8 @@
         },
         {
           "id": "D",
-          "text": "Because a payload cannot contain any bounding information",
-          "textKo": "페이로드 안에는 바운딩 정보를 아예 넣을 수 없게 되어 있기 때문",
+          "text": "Because bounding information cannot be authored inside a payload's own layer",
+          "textKo": "페이로드 안에는 바운딩 정보를 작성할 수 없게 되어 있기 때문",
           "correct": false,
           "explanationKo": "[오답] 페이로드 안에 바운딩 정보를 작성할 수도 있습니다. 가벼운 정보를 밖에 두는 목적은 언로드 상태의 접근성입니다.",
           "explanationEn": "Bounds can be authored inside payload content too; keeping lightweight hints outside supports unloaded inspection."
@@ -1457,8 +1457,8 @@
         },
         {
           "id": "B",
-          "text": "USD falls back to the first root prim, Robot_v2, automatically",
-          "textKo": "USD가 첫 번째 루트 프림인 Robot_v2로 자동 대체한다",
+          "text": "USD falls back to the first root prim and composes Robot_v2, with a warning about the name",
+          "textKo": "USD가 이름이 다르다는 경고를 내고, 첫 번째 루트 프림인 Robot_v2로 대체해 합성한다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 알아서 대체한다] USD는 다른 프림을 추측해 고르지 않습니다. 정확한 defaultPrim이나 프림 경로가 필요합니다.",
           "explanationEn": "USD does not automatically select another root prim to repair a stale defaultPrim."
@@ -1604,7 +1604,7 @@
         {
           "id": "D",
           "text": "Copy the lamp into a new prim in lighting and hide the original",
-          "textKo": "조명 레이어에 램프를 새 프림으로 복사하고 원래 것은 숨긴다",
+          "textKo": "조명 레이어에 램프를 새 프림으로 복사하고 원래 레이아웃의 램프는 숨긴다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 복사본으로 우회] 같은 물체가 두 개가 되어 관리가 어려워지고, 원래 램프의 업데이트도 받지 못합니다.",
           "explanationEn": "Duplicating and hiding the lamp introduces unnecessary scene and maintenance complexity."
@@ -1716,8 +1716,8 @@
         },
         {
           "id": "B",
-          "text": "Yes; selecting a variant always forces its payloads to load",
-          "textKo": "그렇다. 배리언트를 선택하면 그 페이로드는 항상 강제로 로드된다",
+          "text": "Yes; selecting a variant makes USD load the payloads inside it despite LoadNone",
+          "textKo": "그렇다. 배리언트를 선택하면 LoadNone으로 열었더라도 그 안의 페이로드가 함께 로드되기 때문",
           "correct": false,
           "explanationKo": "[오답 · 함정: 선택 = 로드] 선택은 어떤 오피니언을 쓸지 정할 뿐, 로드 정책을 무시하지 않습니다.",
           "explanationEn": "Selecting a variant does not override the stage's payload load rules."
@@ -1798,8 +1798,8 @@
         },
         {
           "id": "D",
-          "text": "Session values are always shown until the stage is saved",
-          "textKo": "스테이지를 저장하기 전까지는 항상 세션 값이 보이기 때문",
+          "text": "Session values are shown until the stage is saved",
+          "textKo": "스테이지를 저장하기 전까지는 세션 값이 보이기 때문",
           "correct": false,
           "explanationKo": "[오답 · 함정: 저장하면 바뀐다] 저장 여부와 관계없이 강도 때문입니다. 세션 레이어는 기본적으로 저장되지도 않습니다.",
           "explanationEn": "Saving the stage does not inherently remove or weaken a session opinion."
@@ -1839,8 +1839,8 @@
       "options": [
         {
           "id": "A",
-          "text": "The attribute name is invalid; rename it without any namespace prefix",
-          "textKo": "어트리뷰트 이름이 잘못되었다. 네임스페이스 접두사 없이 이름을 다시 짓는다",
+          "text": "The attribute name is invalid; rename it without a namespace prefix",
+          "textKo": "어트리뷰트 이름이 잘못되었다. 네임스페이스 접두사를 빼고 다시 짓는다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 이름 문제] 네임스페이스 이름은 유효합니다. 오류는 편집 위치(인스턴스 프록시) 때문입니다.",
           "explanationEn": "The stated issue concerns an instance-proxy authoring restriction rather than an invalid namespace prefix."
@@ -1855,8 +1855,8 @@
         },
         {
           "id": "C",
-          "text": "The edit target is the session layer, which is read-only",
-          "textKo": "편집 대상이 읽기 전용인 세션 레이어이기 때문",
+          "text": "The edit target is the session layer, which cannot be written to",
+          "textKo": "편집 대상이 쓸 수 없는 세션 레이어이기 때문",
           "correct": false,
           "explanationKo": "[오답 · 함정: 세션 레이어 = 읽기 전용] 세션 레이어도 쓸 수 있습니다. 원인은 인스턴스 프록시입니다.",
           "explanationEn": "An anonymous session layer can be editable; it does not remove instance-proxy restrictions."
@@ -1864,7 +1864,7 @@
         {
           "id": "D",
           "text": "The rack's payload is unloaded; load it first and then retry the edit",
-          "textKo": "랙의 페이로드가 언로드 상태다. 로드한 뒤 다시 시도한다",
+          "textKo": "랙의 페이로드가 언로드 상태다. 페이로드를 먼저 로드한 뒤 같은 편집을 다시 시도한다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 로드하면 편집된다] 로드해도 인스턴스 프록시는 여전히 편집할 수 없습니다.",
           "explanationEn": "Loading a payload does not make a shared instance descendant individually editable."
@@ -1971,15 +1971,15 @@
         {
           "id": "A",
           "text": "Let both teams write to the physics layer and sort out conflicts later",
-          "textKo": "두 팀이 물리 레이어에 함께 쓰고 충돌은 나중에 정리한다",
+          "textKo": "두 팀이 물리 레이어에 함께 값을 쓰고, 충돌은 나중에 생길 때마다 정리한다",
           "correct": false,
           "explanationKo": "[오답] 합의 없이 한 레이어를 공유하면 소유권과 덮어쓰기 위험이 커집니다. 승인된 공유 편집 정책 자체가 금지되는 것은 아닙니다.",
           "explanationEn": "Uncoordinated shared authoring increases ownership and overwrite risk; an agreed shared-edit policy is not prohibited."
         },
         {
           "id": "B",
-          "text": "Make the perception layer the strongest so its values always win",
-          "textKo": "인식 팀 값이 항상 이기도록 그 레이어를 가장 강하게 둔다",
+          "text": "Make the perception layer the strongest so its values win",
+          "textKo": "인식 팀 값이 이기도록 그 레이어를 가장 강하게 둔다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 가장 강하면 해결] 순서를 정하기 전에 무엇을 책임지는지부터 정해야 합니다. 강도만으로는 충돌이 감춰질 뿐입니다.",
           "explanationEn": "Making one layer strongest does not establish which team should author each property."
@@ -2246,15 +2246,15 @@
         {
           "id": "C",
           "text": "Use latest everywhere and take screenshots as review records",
-          "textKo": "모든 곳에 latest를 쓰고 스크린샷을 리뷰 기록으로 남긴다",
+          "textKo": "모든 곳에 latest를 쓰고 리뷰 시점의 스크린샷을 찍어 리뷰 기록으로 남긴다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 이미지 = 재현] 스크린샷으로는 장면을 다시 열어 확인할 수 없습니다. 어떤 버전이었는지도 남지 않습니다.",
           "explanationEn": "Screenshots cannot reconstruct the exact USD data and do not make floating paths reproducible."
         },
         {
           "id": "D",
-          "text": "Copy all files into the review folder and rename them _final",
-          "textKo": "모든 파일을 리뷰 폴더에 복사하고 이름에 _final을 붙인다",
+          "text": "Copy the files into the review folder and rename them _final",
+          "textKo": "파일들을 리뷰 폴더에 복사하고 이름에 _final을 붙인다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 이름 붙이기 = 버전 관리] 이름은 정확한 버전을 보장하지 않습니다. 사본 관리 부담만 늘어납니다.",
           "explanationEn": "Renaming copies to final is not a reliable version record without precise provenance and dependencies."
@@ -2302,7 +2302,7 @@
         },
         {
           "id": "B",
-          "text": "Custom property first, because it never needs documentation",
+          "text": "Custom property first, because it needs no documentation",
           "textKo": "문서화가 필요 없으니 커스텀 프로퍼티부터",
           "correct": false,
           "explanationKo": "[오답 · 함정: 커스텀 프로퍼티는 공짜] 커스텀 프로퍼티도 네임스페이스와 문서화가 필요합니다. 그리고 기존 스키마 확인이 먼저입니다.",
@@ -2318,8 +2318,8 @@
         },
         {
           "id": "D",
-          "text": "Any order works, since all three give the same compatibility",
-          "textKo": "세 방법의 호환성이 같으므로 순서는 상관없다",
+          "text": "The order is open, since the three give equal compatibility",
+          "textKo": "세 방법의 호환성이 같으므로 순서는 자유롭게 정한다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 다 똑같다] 표준 스키마가 호환성이 가장 좋고, 커스텀 방식일수록 소비자가 직접 지원해야 합니다.",
           "explanationEn": "The approaches have different compatibility and maintenance implications."
@@ -2432,8 +2432,8 @@
         },
         {
           "id": "B",
-          "text": "The farm's renderer is broken and must be replaced",
-          "textKo": "렌더 팜의 렌더러가 고장 나 교체해야 한다",
+          "text": "Assume the farm's renderer is broken; replace it and render the same shot again with the new version",
+          "textKo": "렌더 팜의 렌더러가 고장 난 것으로 보고, 렌더러를 교체한 뒤 같은 샷을 새 버전으로 다시 렌더링한다",
           "correct": false,
           "explanationKo": "[오답] 누락 텍스처 색은 경로 해석 실패의 단서일 뿐입니다. 렌더러 고장을 단정하기 전에 의존성과 리졸버 설정을 확인합니다.",
           "explanationEn": "Missing-texture appearance is a clue, not proof; inspect dependencies and resolver configuration first."
@@ -2448,8 +2448,8 @@
         },
         {
           "id": "D",
-          "text": "Textures cannot be used with USD at all; bake colors into meshes",
-          "textKo": "USD에서는 텍스처를 아예 쓸 수 없으니 색을 메시에 구워 넣는다",
+          "text": "USD cannot reference textures; bake the colors into the meshes",
+          "textKo": "USD는 텍스처를 참조할 수 없으니 색을 메시에 구워 넣는다",
           "correct": false,
           "explanationKo": "[오답] USD는 에셋 경로와 재질 네트워크로 텍스처를 표현할 수 있습니다. 실제 누락 여부는 검사해야 합니다.",
           "explanationEn": "USD supports texture asset paths and material networks; verify whether files are missing."
@@ -2505,8 +2505,8 @@
         },
         {
           "id": "C",
-          "text": "Patch it quietly in every shot that uses the asset",
-          "textKo": "그 에셋을 쓰는 모든 샷에서 조용히 땜질한다",
+          "text": "Patch it quietly in each shot that happens to use the asset",
+          "textKo": "그 에셋을 쓰는 샷마다 조용히 땜질한다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 아래에서 고치면 된다] 샷마다 고치면 작업이 반복되고, 원본은 계속 규칙을 어긴 채 남습니다.",
           "explanationEn": "Quiet shot-specific patches leave the source defect in place and multiply maintenance work."
@@ -2749,16 +2749,16 @@
       "options": [
         {
           "id": "A",
-          "text": "Yes; every tool reads USD natively, so conversion ends at once",
-          "textKo": "그렇다. 모든 도구가 USD를 바로 읽으므로 변환이 즉시 끝난다",
+          "text": "Yes; tools read USD natively, so conversion ends once files are exchanged as USD",
+          "textKo": "그렇다. 도구들이 USD를 바로 읽으므로 변환이 즉시 끝난다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 표준 = 변환 끝] 도구마다 지원 범위가 다릅니다. 변환기와 통합 작업은 남습니다.",
           "explanationEn": "Not every tool supports the required USD features or data directions, so conversions may remain necessary."
         },
         {
           "id": "B",
-          "text": "No; OpenUSD only helps with rendering, not with data exchange",
-          "textKo": "아니다. OpenUSD는 렌더링에만 도움이 되고 데이터 교환과는 무관하다",
+          "text": "No; OpenUSD helps with rendering and has no effect on data exchange",
+          "textKo": "아니다. OpenUSD는 렌더링용이라 데이터 교환에는 효과가 없다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 너무 낮춰 말하기] OpenUSD는 데이터 교환과 협업에 실제 이점이 있습니다. 과장도 축소도 신뢰를 떨어뜨립니다.",
           "explanationEn": "OpenUSD supports scene exchange and collaborative authoring as well as rendering workflows."
@@ -2823,7 +2823,7 @@
         {
           "id": "B",
           "text": "Storm is the framework; Hydra is one renderer that plugs into it",
-          "textKo": "Storm이 프레임워크이고, Hydra는 거기에 꽂히는 렌더러 하나다",
+          "textKo": "Storm이 프레임워크이고, Hydra는 거기에 플러그인으로 꽂히는 렌더러 중 하나다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 역할을 반대로] 반대입니다. 프레임워크가 Hydra이고, Storm이 렌더 델리게이트입니다.",
           "explanationEn": "Hydra is the rendering framework and Storm is a renderer integrated with it, not the reverse."
@@ -2950,8 +2950,8 @@
         },
         {
           "id": "B",
-          "text": "Nothing; Hydra guarantees both renderers produce the same image",
-          "textKo": "합의할 필요 없다. Hydra가 두 렌더러의 같은 이미지를 보장한다",
+          "text": "Nothing; Hydra makes the two renderers produce the same image",
+          "textKo": "합의할 필요 없다. Hydra가 두 렌더러의 이미지를 같게 만든다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 아키텍처 호환 = 같은 이미지] Hydra는 같은 데이터를 넘길 뿐, 렌더러의 해석까지 같게 만들지 않습니다.",
           "explanationEn": "Hydra standardizes interfaces, not pixel-identical output across renderers."
@@ -3080,8 +3080,8 @@
         },
         {
           "id": "B",
-          "text": "From the newest USD release notes, covering every feature",
-          "textKo": "모든 기능을 다루는 최신 USD 릴리스 노트",
+          "text": "From the newest USD release notes, including features we do not use",
+          "textKo": "우리가 쓰지 않는 기능까지 다루는 최신 USD 릴리스 노트",
           "correct": false,
           "explanationKo": "[오답 · 함정: 전부 시험해야 한다] 모든 기능을 시험할 필요는 없습니다. 우리가 쓰는 기능이 기준입니다.",
           "explanationEn": "Testing every release feature is unnecessary when it is unrelated to the required workflow."
@@ -3203,7 +3203,7 @@
         {
           "id": "A",
           "text": "Give the review output to simulation and ask them to add joints",
-          "textKo": "리뷰용 결과물을 시뮬레이션 팀에 주고 조인트를 직접 추가하게 한다",
+          "textKo": "리뷰용 결과물을 시뮬레이션 팀에 주고, 빠진 조인트를 직접 추가하도록 요청한다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 아래에서 보충] 이미 버린 정보를 손으로 되살리면 오류가 생기고, 원본이 바뀔 때마다 반복해야 합니다.",
           "explanationEn": "Adding discarded joints manually downstream risks errors and repeated rework after source changes."
@@ -3218,8 +3218,8 @@
         },
         {
           "id": "C",
-          "text": "Stop decimating meshes so one output fits every consumer",
-          "textKo": "메시 단순화를 멈춰 결과물 하나가 모든 소비자에게 맞게 한다",
+          "text": "Stop decimating meshes so that one output fits the different consumers",
+          "textKo": "메시 단순화를 멈춰 결과물 하나가 여러 소비자에게 맞게 한다",
           "correct": false,
           "explanationKo": "[오답] 메시 단순화를 중단해도 이미 버린 조인트는 복구되지 않습니다. 각 소비자의 수용 기준을 따로 고려합니다.",
           "explanationEn": "Stopping decimation does not restore discarded joints; evaluate consumer-specific criteria."
@@ -3404,7 +3404,7 @@
         },
         {
           "id": "B",
-          "text": "As proof of success, since 30% beats any typical target",
+          "text": "As proof of success, since 30% beats a typical target",
           "textKo": "30%면 보통의 목표를 넘으니 성공의 증거로 본다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 숫자가 크면 성공] 비교 조건이 다르면 숫자의 의미가 없습니다.",
@@ -3460,8 +3460,8 @@
       "options": [
         {
           "id": "A",
-          "text": "Only in printed manuals sold by AOUSD member companies",
-          "textKo": "AOUSD 회원사가 판매하는 인쇄 매뉴얼에서만",
+          "text": "In the manuals that AOUSD member companies sell, since neither document is published openly on the web",
+          "textKo": "두 문서 모두 웹에 공개되어 있지 않으므로 AOUSD 회원사가 따로 판매하는 매뉴얼을 구해 찾아야 한다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 문서는 유료] OpenUSD 문서는 공개되어 있습니다. 판매 매뉴얼에 의존할 필요가 없습니다.",
           "explanationEn": "OpenUSD documentation is publicly accessible rather than restricted to printed paid manuals."
@@ -3484,8 +3484,8 @@
         },
         {
           "id": "D",
-          "text": "Only in each renderer vendor's private support portal",
-          "textKo": "각 렌더러 공급사의 비공개 지원 포털에서만",
+          "text": "In a renderer vendor's private support portal, which holds both documents",
+          "textKo": "두 문서를 모두 보관하는 렌더러 공급사의 비공개 지원 포털",
           "correct": false,
           "explanationKo": "[오답 · 함정: 공급사가 문서 주인] 공급사 문서는 자사 제품용입니다. OpenUSD 자체의 공식 문서는 따로 공개되어 있습니다.",
           "explanationEn": "Renderer vendors may document their integrations, but the core OpenUSD documentation is publicly available."
@@ -3525,16 +3525,16 @@
       "options": [
         {
           "id": "A",
-          "text": "It replaces the open-source code so only one implementation exists",
-          "textKo": "오픈소스 코드를 대체해 구현을 하나만 남긴다",
+          "text": "It replaces the open-source code with one official implementation",
+          "textKo": "오픈소스 코드를 공식 구현 하나로 대체한다",
           "correct": false,
           "explanationKo": "[오답 · 함정: 사양 = 단일 구현] 사양은 오히려 여러 구현이 같은 기준을 따르도록 돕습니다.",
           "explanationEn": "A specification enables independent implementations rather than requiring a single implementation."
         },
         {
           "id": "B",
-          "text": "It certifies that each member's product passes every pipeline test",
-          "textKo": "각 회원사 제품이 모든 파이프라인 시험을 통과했다고 인증한다",
+          "text": "It certifies that member products pass our pipeline tests",
+          "textKo": "회원사 제품이 우리 파이프라인 시험을 통과한다고 인증한다",
           "correct": false,
           "explanationKo": "[오답] 표준은 모든 회원사 제품의 모든 파이프라인 테스트 통과를 보장하지 않습니다. 제품별 실제 수용 검증이 필요합니다.",
           "explanationEn": "A common standard does not guarantee that every member product passes every pipeline test; verify actual products."

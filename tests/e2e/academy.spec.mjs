@@ -1336,6 +1336,24 @@ for (const form of ['M9','M10']) test('Stage27 archived '+form+' timed draft res
  },form);expect(saved.ids).toHaveLength(55);await page.reload();await page.evaluate(()=>resumeBank());await expect(page.locator('.quiz-position')).toBeVisible();const actual=await page.evaluate(()=>({draft:serializeBank(bankRun),prior:bankRun.priorRevision}));expect(actual.prior).toBe(true);expect(actual.draft).toEqual(saved);
 });
 
+for (const form of ['M1','M2','M6']) test('Mock wording 20261223 '+form+' in-progress exam keeps its original options and full score',async ({page})=>{
+ await page.goto('/');const fixture=await page.evaluate(async(form)=>{
+  const load=async path=>(await (await fetch('content/associate-v2/'+path)).json()).questions;
+  const current=await load('mock-rounds/20261214-v1/'+form+'.json'),archive=new Map((await load('questions.previous-mock-wording-20261223.json')).map(q=>[q.id,q]));
+  const qs=current.map(q=>archive.get(q.id)||q),pos=qs.findIndex(q=>archive.has(q.id)),now=Date.now();
+  const draft=serializeBank({id:'mock-wording-'+form,qs,orders:qs.map(q=>[...q.options].reverse()),answers:Object.fromEntries(qs.map((q,i)=>[i,q.answer])),flags:[pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form});
+  const stored=JSON.parse(localStorage.getItem('sssAcademyGuest:v2')||'{}');stored.bankDraft=draft;stored.onboarded=true;stored.questionLanguage='en';localStorage.setItem('sssAcademyGuest:v2',JSON.stringify(stored));
+  return {draft,pos,options:qs[pos].options.map(o=>o.text),currentOptions:current[pos].options.map(o=>o.text)};
+ },form);
+ expect(fixture.draft.ids).toHaveLength(55);expect(fixture.options).not.toEqual(fixture.currentOptions);
+ await page.reload();await page.evaluate(()=>resumeBank());await expect(page.locator('.quiz-position')).toBeVisible();
+ const actual=await page.evaluate(pos=>({draft:serializeBank(bankRun),prior:bankRun.priorRevision,options:bankRun.qs[pos].options.map(o=>o.text)}),fixture.pos);
+ expect(actual.prior).toBe(true);expect(actual.draft).toEqual(fixture.draft);expect(actual.options).toEqual(fixture.options);
+ page.on('dialog',d=>d.accept());await page.evaluate(()=>finishBank());
+ const result=await page.evaluate(()=>JSON.parse(localStorage.getItem('sssAcademyGuest:v2')).bankHistory.at(-1));
+ expect(result).toMatchObject({form,timed:true,correct:55,total:55});
+});
+
 
  // Stage 29: port PR #143's repeat/full timed language preservation checks.
  for (const form of ['A','M1']) test('Stage29 '+form+' timed language switching preserves exact saved state',async({page})=>{
