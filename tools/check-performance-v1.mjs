@@ -78,4 +78,35 @@ const coldMeta=JSON.parse(html.match(/const HOME_LESSON_INDEX=(\[[^\n]+\]);/)[1]
   for(const req of [{...request,method:'POST'},{...request,url:'https://other.test/a'},{...request,url:'https://academy.test/release.json'}])assert.equal(dispatch(req).delivered,undefined);
   fetchFail=false;event=dispatch({...request,url:'https://academy.test/academy-analytics.js?v=20261213.07'});assert.equal(await event.delivered,response);assert.deepEqual(lastOptions,{cache:'no-cache'});finishWrite();await event.lifetime;
 }
+// A connection that never answers: serve the saved copy after the wait, keep waiting when none exists.
+{
+  const handlers={};const request={method:'GET',url:'https://academy.test/content/associate-v2/lessons.json',mode:'cors',headers:new Headers(),cache:'default'};
+  const waits=[];let pending=[],cachedValue={kind:'cached'},now=1000,puts=0;
+  const response={ok:true,type:'basic',redirected:false,headers:new Headers(),clone:()=>({})};
+  new Function('self','caches','fetch','URL','Response','setTimeout','clearTimeout','Date',sw)(
+    {registration:{scope:'https://academy.test/'},addEventListener:(name,fn)=>handlers[name]=fn},
+    {open:async()=>({put:async()=>{puts++},match:async()=>cachedValue,delete:async()=>true})},
+    ()=>new Promise((resolve,reject)=>pending.push({resolve,reject})),URL,{error:()=>({kind:'error'})},
+    (fn,ms)=>{waits.push({fn,ms});return waits.length},()=>{},{now:()=>now}
+  );
+  const dispatch=()=>{let delivered,lifetime;handlers.fetch({request,respondWith:p=>{delivered=p},waitUntil:p=>{lifetime=p}});return {delivered,lifetime}};
+  const tick=()=>new Promise(r=>setTimeout(r,5));
+  let event=dispatch();await tick();assert.equal(waits[0].ms,3000);waits[0].fn();assert.equal(await event.delivered,cachedValue);
+  pending[0].resolve(response);await event.lifetime;assert.equal(puts,1,'late response still refreshes the saved copy');
+  event=dispatch();await tick();assert.equal(waits[1].ms,3000,'a successful response resets the slow state');waits[1].fn();assert.equal(await event.delivered,cachedValue);
+  event=dispatch();await tick();assert.equal(waits[2].ms,300,'following files do not each wait again');
+  cachedValue=undefined;waits[2].fn();let done=false;event.delivered.then(()=>done=true);await tick();assert.equal(done,false);
+  pending[2].resolve(response);assert.equal(await event.delivered,response);
+}
+{
+  const select=new Function('shuffle',part('function cleanSessionOutcomes(','function sessionOutcomes(')+part('function practiceSelection(','function startBank(')+';return practiceSelection')(x=>x);
+  const items=Array.from({length:25},(_,i)=>({id:'Q-D1-'+String(i+1).padStart(3,'0')}));
+  const session=(qs,wrong=[])=>({total:qs.length,correct:qs.length-wrong.length,outcomes:qs.map(q=>[q.id,wrong.includes(q.id)?0:1])});
+  const first=select(items,[],[],10),second=select(items,[session(first)],[],10);
+  assert.equal(new Set([...first,...second].map(q=>q.id)).size,20);
+  const history=[session(first),session(second)],third=select(items,history,[second[0].id],10).map(q=>q.id);
+  assert.deepEqual(third.slice(0,5),items.slice(20).map(q=>q.id));assert.equal(third[5],second[0].id);assert.deepEqual(third.slice(6),first.slice(0,4).map(q=>q.id));
+  assert.equal(select(items,[{total:10,correct:5}],undefined,10).length,10);
+}
+console.log('PASS: stalled network serves the saved copy; practice covers unanswered items, then errors, then oldest');
 console.log('PASS: nonblocking cache write, synchronous event lifetime, network-first, offline fallback, failed write, release/analytics policies');

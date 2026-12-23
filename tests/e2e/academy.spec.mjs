@@ -17,7 +17,7 @@ test.describe('S급로봇연구소 아카데미 — 상용 품질 회귀 E2E', (
     const errors = trackErrors(page);
     await page.goto('/');
     await expect(page.locator('.focus-hero')).toBeVisible();
-    await expect(page.locator('.focus-hero .focus-head h1')).toContainText(/D-/);
+    await expect(page.locator('.focus-hero .focus-head h1')).toHaveText('미설정');
     await expect(page.locator('.home-guide-entry')).toBeVisible();
 
     // Open Academy Guide & return
