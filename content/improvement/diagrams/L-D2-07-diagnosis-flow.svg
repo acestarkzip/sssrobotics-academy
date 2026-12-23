@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="t d">
+  <title id="t">값이 안 보일 때 진단 순서</title>
+  <desc id="d">예상과 다른 오피니언을 진단하는 여덟 단계</desc>
+  <style>
+    text { font-family: 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif; fill:#1f2937; }
+    .h { font-size:20px; font-weight:700; }
+    .b { font-size:15px; font-weight:700; }
+    .s { font-size:14px; }
+    .xs { font-size:12.5px; fill:#4b5563; }
+    .mono { font-family: ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace; font-size:13px; }
+    .ok { fill:#15803d; font-weight:700; }
+    .ng { fill:#b91c1c; font-weight:700; }
+  </style>
+  <rect width="800" height="440" fill="#ffffff"/>
+  <text x="40" y="40" class="h">값이 안 보인다! 레이어를 덧붙이기 전에 순서대로 확인</text>
+  <rect x="40" y="75" width="165" height="80" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+  <text x="52" y="99" class="b" text-anchor="start">1 대상</text>
+  <text x="52" y="119" class="xs" text-anchor="start">경로·프로퍼티·레이어·값</text>
+  <line x1="207" y1="115" x2="209.0" y2="115.0" stroke="#2563eb" stroke-width="2.4"/>
+  <polygon points="223,115 209.0,108.0 209.0,122.0" fill="#2563eb"/>
+  <rect x="225" y="75" width="165" height="80" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+  <text x="237" y="99" class="b" text-anchor="start">2 레이어 참여</text>
+  <text x="237" y="119" class="xs" text-anchor="start">서브레이어, 경로 오타</text>
+  <line x1="392" y1="115" x2="394.0" y2="115.0" stroke="#2563eb" stroke-width="2.4"/>
+  <polygon points="408,115 394.0,108.0 394.0,122.0" fill="#2563eb"/>
+  <rect x="410" y="75" width="165" height="80" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+  <text x="422" y="99" class="b" text-anchor="start">3 로드</text>
+  <text x="422" y="119" class="xs" text-anchor="start">언로드된 페이로드?</text>
+  <line x1="577" y1="115" x2="579.0" y2="115.0" stroke="#2563eb" stroke-width="2.4"/>
+  <polygon points="593,115 579.0,108.0 579.0,122.0" fill="#2563eb"/>
+  <rect x="595" y="75" width="165" height="80" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+  <text x="607" y="99" class="b" text-anchor="start">4 배리언트</text>
+  <text x="607" y="119" class="xs" text-anchor="start">선택 안 된 배리언트?</text>
+  <rect x="40" y="195" width="165" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="52" y="219" class="b" text-anchor="start">5 더 강한 오피니언</text>
+  <text x="52" y="239" class="xs" text-anchor="start">GetPropertyStack()</text>
+  <line x1="207" y1="235" x2="209.0" y2="235.0" stroke="#2563eb" stroke-width="2.4"/>
+  <polygon points="223,235 209.0,228.0 209.0,242.0" fill="#2563eb"/>
+  <rect x="225" y="195" width="165" height="80" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+  <text x="237" y="219" class="b" text-anchor="start">6 편집 대상</text>
+  <text x="237" y="239" class="xs" text-anchor="start">엉뚱한 레이어에 씀?</text>
+  <line x1="392" y1="235" x2="394.0" y2="235.0" stroke="#2563eb" stroke-width="2.4"/>
+  <polygon points="408,235 394.0,228.0 394.0,242.0" fill="#2563eb"/>
+  <rect x="410" y="195" width="165" height="80" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+  <text x="422" y="219" class="b" text-anchor="start">7 질의 시간</text>
+  <text x="422" y="239" class="xs" text-anchor="start">Default vs 타임 샘플</text>
+  <line x1="577" y1="235" x2="579.0" y2="235.0" stroke="#2563eb" stroke-width="2.4"/>
+  <polygon points="593,235 579.0,228.0 579.0,242.0" fill="#2563eb"/>
+  <rect x="595" y="195" width="165" height="80" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+  <text x="607" y="219" class="b" text-anchor="start">8 경로·활성</text>
+  <text x="607" y="239" class="xs" text-anchor="start">오타, active=false, 프록시</text>
+  <line x1="735" y1="157" x2="735.0" y2="178.0" stroke="#2563eb" stroke-width="2.4"/>
+  <polygon points="735,192 742.0,178.0 728.0,178.0" fill="#2563eb"/>
+  <rect x="40" y="330" width="350" height="90" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="54" y="356" class="ng" text-anchor="start">✗ 더 강한 레이어를 하나 더 얹기</text>
+  <text x="54" y="376" class="s" text-anchor="start">원인을 숨기고 설명 없는 레이어가 늘어남</text>
+  <rect x="410" y="330" width="350" height="90" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="424" y="356" class="b" text-anchor="start">진단 도구</text>
+  <text x="424" y="376" class="mono" text-anchor="start">GetPrimStack() · GetPropertyStack()</text>
+  <text x="424" y="396" class="mono" text-anchor="start">GetResolveInfo() · usdview 패널</text>
+</svg>

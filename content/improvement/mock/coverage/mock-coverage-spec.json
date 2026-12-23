@@ -1,0 +1,2062 @@
+{
+ "QM-01-001": {
+  "concept": "루트 레이어 = 스테이지를 연 파일(서브레이어가 아님)",
+  "needles": [
+   "루트 레이어",
+   "처음 연 파일|시작(점이 된|한) 파일"
+  ],
+  "prereq": []
+ },
+ "QM-01-002": {
+  "concept": "한 프림이 여러 레이어의 오피니언을 받아 하나로 합성",
+  "needles": [
+   "여러 레이어",
+   "한 프림"
+  ],
+  "prereq": []
+ },
+ "QM-01-003": {
+  "concept": "다른 프림을 가리키고 레퍼런스 시 경로가 바뀌는 것은 릴레이션십",
+  "needles": [
+   "릴레이션십.{0,40}(경로|가리)",
+   "자동 변환\\(remap\\)"
+  ],
+  "prereq": []
+ },
+ "QM-01-004": {
+  "concept": "색 같은 값은 color3f 같은 타입 어트리뷰트",
+  "needles": [
+   "color3f"
+  ],
+  "prereq": []
+ },
+ "QM-01-005": {
+  "concept": "자주 바뀌고 diff 리뷰하는 작은 레이어는 .usda",
+  "needles": [
+   "\\.usda.{0,40}(텍스트|읽을)",
+   "diff"
+  ],
+  "prereq": []
+ },
+ "QM-01-006": {
+  "concept": "Material/Shader/바인딩 = UsdShade",
+  "needles": [
+   "UsdShade.{0,40}재질"
+  ],
+  "prereq": []
+ },
+ "QM-01-007": {
+  "concept": "링크를 묶고 변환을 주는 프림은 Xform(UsdGeom)",
+  "needles": [
+   "Xform"
+  ],
+  "prereq": []
+ },
+ "QM-01-008": {
+  "concept": "Schema.Define은 그 타입의 프림을 정의(없으면 생성)",
+  "needles": [
+   "\\.Define\\(",
+   "없으면 새로 만듭니다"
+  ],
+  "prereq": []
+ },
+ "QM-01-009": {
+  "concept": "타입 하나 + API 스키마 여러 개, 적용해도 타입은 그대로",
+  "needles": [
+   "GetAppliedSchemas",
+   "타입 이름은 바뀌지 않"
+  ],
+  "prereq": []
+ },
+ "QM-01-010": {
+  "concept": "작성 안 된 값은 스키마 폴백, HasAuthoredValue는 False",
+  "needles": [
+   "폴백\\(fallback\\) 값",
+   "작성(하지 않았|된 값이 없)"
+  ],
+  "prereq": []
+ },
+ "QM-01-011": {
+  "concept": "타임코드 = 단위 없는 수, timeCodesPerSecond로 초와 연결",
+  "needles": [
+   "단위가 없는 숫자",
+   "timeCodesPerSecond"
+  ],
+  "prereq": []
+ },
+ "QM-01-012": {
+  "concept": "타임코드 ÷ timeCodesPerSecond = 초",
+  "needles": [
+   "timeCodesPerSecond\\(기본 24\\)로 초와 연결"
+  ],
+  "prereq": []
+ },
+ "QM-01-013": {
+  "concept": "샘플 사이 선형 보간, 범위 밖 경계 값 유지",
+  "needles": [
+   "선형 보간",
+   "경계 값이 유지"
+  ],
+  "prereq": []
+ },
+ "QM-01-014": {
+  "concept": "active = false는 오피니언을 지우지 않고 프림을 비활성화",
+  "needles": [
+   "active = false.{0,40}자식까지",
+   "오피니언은 지워지지 않"
+  ],
+  "prereq": []
+ },
+ "QM-01-015": {
+  "concept": "USD는 단위·축을 자동 변환하지 않음",
+  "needles": [
+   "metersPerUnit",
+   "100배|누워"
+  ],
+  "prereq": []
+ },
+ "QM-01-016": {
+  "concept": "서브레이어 = 같은 경로에 오피니언을 겹쳐 쌓기",
+  "needles": [
+   "서브레이어.{0,60}겹쳐 쌓"
+  ],
+  "prereq": []
+ },
+ "QM-01-017": {
+  "concept": "L = 로컬(자기 레이어 스택의 오피니언)",
+  "needles": [
+   "로컬|Local"
+  ],
+  "prereq": []
+ },
+ "QM-01-018": {
+  "concept": "씬의 로컬 배리언트 선택이 레퍼런스된 기본 선택을 이김",
+  "needles": [
+   "더 강한 (오피니언|레이어)으로 선택을 바꿀"
+  ],
+  "prereq": [
+   "L-D2-06"
+  ]
+ },
+ "QM-01-019": {
+  "concept": "로컬 오피니언은 레이어 강도와 관계없이 인헤릿보다 강함",
+  "needles": [
+   "로컬|Local",
+   "인헤릿|Inherits"
+  ],
+  "prereq": []
+ },
+ "QM-01-020": {
+  "concept": "대안 선택은 배리언트, 무거운 메시는 페이로드(조합)",
+  "needles": [
+   "배리언트 세트",
+   "페이로드",
+   "조합"
+  ],
+  "prereq": []
+ },
+ "QM-01-021": {
+  "concept": "Unload하면 페이로드로 들어온 프림만 사라짐",
+  "needles": [
+   "stage\\.Unload",
+   "페이로드를 가진 프림 자체는 남"
+  ],
+  "prereq": []
+ },
+ "QM-01-022": {
+  "concept": "프림 경로를 지정한 레퍼런스는 그 서브트리만 가져옴",
+  "needles": [
+   "@\\./robot\\.usda@</Robot>|파일과 프림 경로를 지정"
+  ],
+  "prereq": []
+ },
+ "QM-01-023": {
+  "concept": "원본을 고치지 않고 내 레이어에 오버라이드(active 등)",
+  "needles": [
+   "남의 원본 파일을 직접 고치지 않고",
+   "희소\\(sparse\\) 오버라이드"
+  ],
+  "prereq": []
+ },
+ "QM-01-024": {
+  "concept": "한 프림에 여러 배리언트 세트, 세트마다 선택 하나",
+  "needles": [
+   "여러 배리언트 세트",
+   "세트마다 한 번에 하나만"
+  ],
+  "prereq": []
+ },
+ "QM-01-025": {
+  "concept": "특정 프림만 씬 레이어에서 선택 변경",
+  "needles": [
+   "씬 레이어에서 더 강한 오피니언으로 선택을 바꿀"
+  ],
+  "prereq": []
+ },
+ "QM-01-026": {
+  "concept": "공통 부분은 배리언트 밖",
+  "needles": [
+   "공통.{0,30}밖",
+   "모든 배리언트를 고쳐야"
+  ],
+  "prereq": []
+ },
+ "QM-01-027": {
+  "concept": "usdview Layer Stack / Composition 패널",
+  "needles": [
+   "Layer Stack / Composition 패널"
+  ],
+  "prereq": []
+ },
+ "QM-01-028": {
+  "concept": "언로드된 페이로드 안의 오피니언은 반영되지 않음",
+  "needles": [
+   "언로드된 페이로드 안"
+  ],
+  "prereq": []
+ },
+ "QM-01-029": {
+  "concept": "경로 오타 over는 새 빈 프림 스펙을 만들 뿐",
+  "needles": [
+   "over는 오류 없이 정의되지 않은 새 프림 스펙"
+  ],
+  "prereq": []
+ },
+ "QM-01-030": {
+  "concept": "워크스트림 = 한 팀/역할이 책임지는 작업 흐름",
+  "needles": [
+   "워크스트림.{0,30}책임지는 작업 흐름"
+  ],
+  "prereq": []
+ },
+ "QM-01-031": {
+  "concept": "새 워크스트림은 자기 서브레이어, 강도 순서로 배치",
+  "needles": [
+   "워크스트림마다 서브레이어를 하나씩",
+   "이겨야 할 작업을 앞"
+  ],
+  "prereq": []
+ },
+ "QM-01-032": {
+  "concept": "화살표 = 생산자에서 소비자로 산출물 이동",
+  "needles": [
+   "화살표 라벨",
+   "생산자",
+   "소비자"
+  ],
+  "prereq": []
+ },
+ "QM-01-033": {
+  "concept": "변경의 직접 영향은 바로 아래 소비자",
+  "needles": [
+   "바로 다음 소비자가 가장 먼저 영향"
+  ],
+  "prereq": []
+ },
+ "QM-01-034": {
+  "concept": "프림 이름은 숫자로 시작할 수 없음",
+  "needles": [
+   "숫자로 시작하지 않"
+  ],
+  "prereq": []
+ },
+ "QM-01-035": {
+  "concept": "이름(final)은 버전 식별이 아님: 정확한 버전·승인 기록",
+  "needles": [
+   "_approved",
+   "어떤 버전을 승인"
+  ],
+  "prereq": []
+ },
+ "QM-01-036": {
+  "concept": "유동 경로는 재현 불가, 승인은 고정 버전에",
+  "needles": [
+   "유동\\(floating\\)",
+   "고정\\(pinned\\)"
+  ],
+  "prereq": []
+ },
+ "QM-01-037": {
+  "concept": "여러 소비자가 같은 의미로 → 커스텀 스키마",
+  "needles": [
+   "여러 소비자.{0,60}같은 의미",
+   "폴백 값이 정의"
+  ],
+  "prereq": []
+ },
+ "QM-01-038": {
+  "concept": "핸드오프: 무엇을 넘기고 무엇을 보장, 어떤 검사 통과",
+  "needles": [
+   "무엇을 넘기는지, 무엇을 보장하는지, 어떤 검사를 통과했는지"
+  ],
+  "prereq": []
+ },
+ "QM-01-039": {
+  "concept": "defaultPrim이 있어야 경로 없는 레퍼런스가 해석됨",
+  "needles": [
+   "defaultPrim"
+  ],
+  "prereq": [
+   "L-D2-04"
+  ]
+ },
+ "QM-01-040": {
+  "concept": "계약은 자동 검사로 검증(접수 단계)",
+  "needles": [
+   "자동 검사",
+   "접수 단계"
+  ],
+  "prereq": []
+ },
+ "QM-01-041": {
+  "concept": "텍스트 파싱 병목 → .usdc 바이너리(빠른 로딩)",
+  "needles": [
+   "측정",
+   "\\.usdc.{0,40}(로딩이 빨|빠른 로딩)"
+  ],
+  "prereq": [
+   "L-D1-03"
+  ]
+ },
+ "QM-01-042": {
+  "concept": "병목에 맞는 해결책: 페이로드는 로딩 제어일 뿐",
+  "needles": [
+   "먼저 병목을 측정",
+   "페이로드.{0,20}로드 정책"
+  ],
+  "prereq": []
+ },
+ "QM-01-043": {
+  "concept": "시뮬레이션 담당에게는 그 사람의 결과로 말하기",
+  "needles": [
+   "관찰 가능한 결과",
+   "시뮬레이션 담당"
+  ],
+  "prereq": []
+ },
+ "QM-01-044": {
+  "concept": "의사결정자: 측정된 기준, 목표, 범위, 가정",
+  "needles": [
+   "측정 가능한 목표",
+   "범위",
+   "가정"
+  ],
+  "prereq": []
+ },
+ "QM-01-045": {
+  "concept": "씬 델리게이트(UsdImaging)가 스테이지 데이터를 Hydra에 공급",
+  "needles": [
+   "씬 델리게이트|Scene Delegate",
+   "UsdImaging"
+  ],
+  "prereq": []
+ },
+ "QM-01-046": {
+  "concept": "새 렌더러를 Hydra에 붙이려면 렌더 델리게이트",
+  "needles": [
+   "렌더 델리게이트|Render Delegate"
+  ],
+  "prereq": []
+ },
+ "QM-01-047": {
+  "concept": "같은 씬을 용도별 델리게이트로(실시간/패스 트레이서)",
+  "needles": [
+   "Storm",
+   "패스 트레이서"
+  ],
+  "prereq": []
+ },
+ "QM-01-048": {
+  "concept": "리뷰 레이어로 배리언트·카메라·조명 고정",
+  "needles": [
+   "리뷰 레이어"
+  ],
+  "prereq": []
+ },
+ "QM-01-049": {
+  "concept": "하위 의존 기능(배리언트) 보존을 내보내기 후 시험",
+  "needles": [
+   "배리언트 구조를 유지|서브레이어/레퍼런스/배리언트 구조",
+   "테스트 케이스"
+  ],
+  "prereq": []
+ },
+ "QM-01-050": {
+  "concept": "내보내기가 커스텀 데이터를 잃으면 파이프라인 중간에 쓰지 않음",
+  "needles": [
+   "커스텀 프로퍼티·메타데이터를 그대로 보존",
+   "왕복"
+  ],
+  "prereq": []
+ },
+ "QM-01-051": {
+  "concept": "1단계는 원본에 충실: 다른 소비자용 변환을 다시 만들 수 있음",
+  "needles": [
+   "다른 소비자용 변환을 다시 만들 수"
+  ],
+  "prereq": []
+ },
+ "QM-01-052": {
+  "concept": "프로토타입 = 인스턴스들이 공유하는 구조",
+  "needles": [
+   "프로토타입\\(prototype\\)"
+  ],
+  "prereq": []
+ },
+ "QM-01-053": {
+  "concept": "페이로드(로드 지연) + 인스턴싱(공유) 함께",
+  "needles": [
+   "무엇을 로드할지",
+   "로드된 것을 공유",
+   "함께 쓸 수"
+  ],
+  "prereq": []
+ },
+ "QM-01-054": {
+  "concept": "신뢰할 사례: 범위, 기간, 기준값, 목표",
+  "needles": [
+   "기준값\\(baseline\\)",
+   "수용 증거"
+  ],
+  "prereq": []
+ },
+ "QM-01-055": {
+  "concept": "OpenUSD는 오픈소스, AOUSD 회원 불필요",
+  "needles": [
+   "2016년에 오픈소스",
+   "누구나 도입"
+  ],
+  "prereq": []
+ },
+ "QM-02-001": {
+  "concept": "프림 경로 = 계층에서 그 프림의 위치",
+  "needles": [
+   "경로\\(Path\\)로 찾",
+   "부모와 자식"
+  ],
+  "prereq": []
+ },
+ "QM-02-002": {
+  "concept": "어트리뷰트는 프림의 프로퍼티(자식 프림이 아님)",
+  "needles": [
+   "실제 데이터는 프로퍼티에",
+   "어트리뷰트"
+  ],
+  "prereq": []
+ },
+ "QM-02-003": {
+  "concept": "릴레이션십 타깃 = 프림 또는 프로퍼티 경로",
+  "needles": [
+   "다른 프림이나 프로퍼티를 가리키는 경로"
+  ],
+  "prereq": []
+ },
+ "QM-02-004": {
+  "concept": "릴레이션십은 여러 타깃을 가짐",
+  "needles": [
+   "여러 타깃"
+  ],
+  "prereq": []
+ },
+ "QM-02-005": {
+  "concept": ".usd는 텍스트/바이너리 모두, 내용을 보고 판단",
+  "needles": [
+   "\\.usd는 텍스트일 수도, 바이너리일 수도"
+  ],
+  "prereq": []
+ },
+ "QM-02-006": {
+  "concept": "usdcat으로 포맷 변환(같은 내용)",
+  "needles": [
+   "usdcat"
+  ],
+  "prereq": []
+ },
+ "QM-02-007": {
+  "concept": "PhysicsRigidBodyAPI는 UsdPhysics, UsdGeom 아님",
+  "needles": [
+   "UsdPhysics.{0,30}리지드 바디"
+  ],
+  "prereq": []
+ },
+ "QM-02-008": {
+  "concept": "USD는 기술, 동작은 각 런타임이 수행",
+  "needles": [
+   "기술\\(description\\)과 실행\\(behavior\\)",
+   "런타임"
+  ],
+  "prereq": []
+ },
+ "QM-02-009": {
+  "concept": "API 스키마는 타입을 바꾸지 않고 프로퍼티 추가",
+  "needles": [
+   "타입을 바꾸지 않고"
+  ],
+  "prereq": []
+ },
+ "QM-02-010": {
+  "concept": "스키마 = 툴들이 공유하는 합의된 의미",
+  "needles": [
+   "합의된 의미"
+  ],
+  "prereq": []
+ },
+ "QM-02-011": {
+  "concept": "USDA timeSamples 문법",
+  "needles": [
+   "\\.timeSamples = \\{"
+  ],
+  "prereq": []
+ },
+ "QM-02-012": {
+  "concept": "실수 타입은 선형 보간",
+  "needles": [
+   "double/float 계열은 기본적으로 선형 보간"
+  ],
+  "prereq": []
+ },
+ "QM-02-013": {
+  "concept": "Default 질의는 샘플을 무시하고 기본값을 찾음",
+  "needles": [
+   "Usd\\.TimeCode\\.Default\\(\\)",
+   "강한 쪽에 타임 샘플|가려집니다"
+  ],
+  "prereq": []
+ },
+ "QM-02-014": {
+  "concept": "metersPerUnit = 1단위가 몇 미터인지",
+  "needles": [
+   "metersPerUnit\\(1단위가 몇 미터인지\\)"
+  ],
+  "prereq": []
+ },
+ "QM-02-015": {
+  "concept": "kind는 프림 메타데이터",
+  "needles": [
+   "프림 메타데이터에는 kind"
+  ],
+  "prereq": []
+ },
+ "QM-02-016": {
+  "concept": "아크 = 다른 곳의 오피니언을 프림으로 가져오는 연결",
+  "needles": [
+   "합치는 방법 하나하나를 컴포지션 아크"
+  ],
+  "prereq": []
+ },
+ "QM-02-017": {
+  "concept": "스페셜라이즈는 가장 약해서 거의 모든 오피니언이 이김",
+  "needles": [
+   "스페셜라이즈",
+   "가장 약한"
+  ],
+  "prereq": [
+   "L-D2-03"
+  ]
+ },
+ "QM-02-018": {
+  "concept": "LIVERPS의 E = 리로케이트",
+  "needles": [
+   "리로케이트|Relocates"
+  ],
+  "prereq": []
+ },
+ "QM-02-019": {
+  "concept": "인헤릿(I)은 레퍼런스(R)보다 강함",
+  "needles": [
+   "LIVRPS",
+   "인헤릿|Inherits"
+  ],
+  "prereq": []
+ },
+ "QM-02-020": {
+  "concept": "합성된 프림 경로를 옮겨 보이게 하는 것은 리로케이트",
+  "needles": [
+   "리로케이트\\(Relocates\\)는 컴포지션된 프림의 경로를"
+  ],
+  "prereq": [
+   "L-D2-01"
+  ]
+ },
+ "QM-02-021": {
+  "concept": "요구사항 조합: 배리언트 + instanceable 레퍼런스 + 페이로드",
+  "needles": [
+   "instanceable 레퍼런스",
+   "조합"
+  ],
+  "prereq": []
+ },
+ "QM-02-022": {
+  "concept": "식별·바운딩 정보는 페이로드 밖",
+  "needles": [
+   "바운딩 정보",
+   "페이로드 '바깥'"
+  ],
+  "prereq": []
+ },
+ "QM-02-023": {
+  "concept": "defaultPrim 대상이 없으면 레퍼런스 해석 실패",
+  "needles": [
+   "해석되지 않고 컴포지션 오류"
+  ],
+  "prereq": []
+ },
+ "QM-02-024": {
+  "concept": "비파괴 편집: 원본은 그대로, 내 레이어에 오피니언",
+  "needles": [
+   "남의 원본 파일을 직접 고치지 않고, 내 레이어에"
+  ],
+  "prereq": []
+ },
+ "QM-02-025": {
+  "concept": "충돌은 강도가 아니라 소유권 합의로",
+  "needles": [
+   "소유권과 의도를 팀 간에 합의"
+  ],
+  "prereq": []
+ },
+ "QM-02-026": {
+  "concept": "배리언트 선택은 레이어에 적히는 메타데이터",
+  "needles": [
+   "선택' 자체도 오피니언\\(메타데이터\\)"
+  ],
+  "prereq": []
+ },
+ "QM-02-027": {
+  "concept": "배리언트 안 페이로드는 로드 전까지 언로드 상태",
+  "needles": [
+   "배리언트 안에는.{0,40}페이로드",
+   "LoadNone"
+  ],
+  "prereq": [
+   "L-D2-04"
+  ]
+ },
+ "QM-02-028": {
+  "concept": "세션 레이어는 루트 레이어 스택보다 강함",
+  "needles": [
+   "세션 레이어",
+   "루트 레이어보다 강"
+  ],
+  "prereq": [
+   "L-D1-01"
+  ]
+ },
+ "QM-02-029": {
+  "concept": "인스턴스 프록시는 편집 불가",
+  "needles": [
+   "인스턴스 프록시 편집 시도"
+  ],
+  "prereq": []
+ },
+ "QM-02-030": {
+  "concept": "팀 레이어에는 그 팀 책임 오피니언만",
+  "needles": [
+   "어떤 팀이 어떤 프림 경로와 프로퍼티를 작성"
+  ],
+  "prereq": []
+ },
+ "QM-02-031": {
+  "concept": "같은 프림: 프로퍼티 소유 합의 + 팀별 레이어",
+  "needles": [
+   "네임스페이스",
+   "팀마다 서브레이어를 하나씩"
+  ],
+  "prereq": []
+ },
+ "QM-02-032": {
+  "concept": "검사 = 다음 단계로 가기 전 통과해야 할 검증",
+  "needles": [
+   "검사\\(Check\\)"
+  ],
+  "prereq": []
+ },
+ "QM-02-033": {
+  "concept": "씬 배치(placement) = 프림 경로",
+  "needles": [
+   "씬 배치\\(placement\\)"
+  ],
+  "prereq": []
+ },
+ "QM-02-034": {
+  "concept": "매니페스트 = 모든 에셋과 의존성(텍스처 포함)의 정확한 버전",
+  "needles": [
+   "의존성\\(텍스처 포함\\)의 정확한 버전 목록"
+  ],
+  "prereq": []
+ },
+ "QM-02-035": {
+  "concept": "작업 중 유동, 리뷰는 고정",
+  "needles": [
+   "유동\\(floating\\)",
+   "고정\\(pinned\\)"
+  ],
+  "prereq": []
+ },
+ "QM-02-036": {
+  "concept": "확장 순서: 기존 스키마 → 커스텀 프로퍼티 → 커스텀 스키마",
+  "needles": [
+   "기존 스키마",
+   "커스텀 프로퍼티",
+   "커스텀 스키마"
+  ],
+  "prereq": []
+ },
+ "QM-02-037": {
+  "concept": "핸드오프는 모든 의존성을 명시",
+  "needles": [
+   "레이어 의존성",
+   "에셋 의존성"
+  ],
+  "prereq": []
+ },
+ "QM-02-038": {
+  "concept": "텍스처는 에셋 의존성, 함께 넘겨야 함",
+  "needles": [
+   "에셋 의존성은 텍스처"
+  ],
+  "prereq": []
+ },
+ "QM-02-039": {
+  "concept": "규칙 위반 납품은 접수 단계에서 실패 처리",
+  "needles": [
+   "접수 단계의 검증은 이 납품을 '실패'"
+  ],
+  "prereq": []
+ },
+ "QM-02-040": {
+  "concept": "축·단위가 계약과 다르면 실패 또는 기록된 변환",
+  "needles": [
+   "문서로 기록된 변환 절차"
+  ],
+  "prereq": []
+ },
+ "QM-02-041": {
+  "concept": "인스턴싱 = 반복 물체의 메모리 병목",
+  "needles": [
+   "수천 개 반복",
+   "인스턴싱"
+  ],
+  "prereq": []
+ },
+ "QM-02-042": {
+  "concept": "대표 씬에서 다시 측정",
+  "needles": [
+   "대표성 있는 씬"
+  ],
+  "prereq": []
+ },
+ "QM-02-043": {
+  "concept": "효과에는 남은 통합 작업과 전제를 함께",
+  "needles": [
+   "남은 통합 작업"
+  ],
+  "prereq": []
+ },
+ "QM-02-044": {
+  "concept": "Hydra는 프레임워크, Storm은 렌더 델리게이트",
+  "needles": [
+   "Storm"
+  ],
+  "prereq": []
+ },
+ "QM-02-045": {
+  "concept": "렌더 인덱스 = 변경 추적과 그릴 객체 관리",
+  "needles": [
+   "렌더 인덱스|Render Index"
+  ],
+  "prereq": []
+ },
+ "QM-02-046": {
+  "concept": "승인용 기준 렌더러·설정을 하나로 정해 문서화",
+  "needles": [
+   "렌더러 설정을 문서화"
+  ],
+  "prereq": []
+ },
+ "QM-02-047": {
+  "concept": "가져오기, 내보내기, 왕복을 모두 시험",
+  "needles": [
+   "가져오기\\(import\\)",
+   "내보내기\\(export\\)",
+   "왕복\\(round trip\\)"
+  ],
+  "prereq": []
+ },
+ "QM-02-048": {
+  "concept": "수용 기준은 하위 파이프라인이 기대는 기능에서",
+  "needles": [
+   "하위 파이프라인이 실제로 기대는"
+  ],
+  "prereq": []
+ },
+ "QM-02-049": {
+  "concept": "다른 포맷을 USD처럼 읽게 = Sdf file format plugin",
+  "needles": [
+   "Sdf file format plugin"
+  ],
+  "prereq": []
+ },
+ "QM-02-050": {
+  "concept": "원본 충실 1단계 + 시뮬레이션용 2단계",
+  "needles": [
+   "1단계\\(추출\\)",
+   "시뮬레이션용이라면 조인트"
+  ],
+  "prereq": []
+ },
+ "QM-02-051": {
+  "concept": "페이로드와 인스턴싱은 함께 쓸 수 있음",
+  "needles": [
+   "함께 쓸 수 있으며\\(인스턴스 안에 페이로드\\)"
+  ],
+  "prereq": []
+ },
+ "QM-02-052": {
+  "concept": "기준값 = 변경 전 현재 문제의 측정값",
+  "needles": [
+   "기준값\\(baseline\\)을 측정"
+  ],
+  "prereq": []
+ },
+ "QM-02-053": {
+  "concept": "비교 가능한 조건으로 측정해야 증거",
+  "needles": [
+   "기준값",
+   "결과'를 측정|결과를 측정"
+  ],
+  "prereq": []
+ },
+ "QM-02-054": {
+  "concept": "공식 문서는 openusd.org와 오픈소스 저장소",
+  "needles": [
+   "openusd\\.org"
+  ],
+  "prereq": []
+ },
+ "QM-02-055": {
+  "concept": "AOUSD 사양 문서화 → 여러 구현의 상호운용성",
+  "needles": [
+   "사양\\(specification\\)을 문서화"
+  ],
+  "prereq": []
+ },
+ "QM-03-001": {
+  "concept": "오피니언 = 레이어에 적힌 값, 여러 레이어가 서로 다른 오피니언 가능",
+  "needles": [
+   "오피니언\\(Opinion\\)",
+   "서로 다른 오피니언"
+  ],
+  "prereq": []
+ },
+ "QM-03-002": {
+  "concept": "세션 레이어: 루트보다 강하고 기본적으로 저장되지 않음",
+  "needles": [
+   "세션 레이어",
+   "저장되지 않"
+  ],
+  "prereq": []
+ },
+ "QM-03-003": {
+  "concept": "어트리뷰트만 타임 샘플 가능, 릴레이션십은 불가",
+  "needles": [
+   "기본값\\(default\\)과 시간별 값\\(time samples\\)을 가질 수 있",
+   "릴레이션십은 타임 샘플을 가질 수 없"
+  ],
+  "prereq": []
+ },
+ "QM-03-004": {
+  "concept": "uniform 변형성 = 시간에 따라 변하지 않는 값",
+  "needles": [
+   "uniform.{0,30}(변하지 않|variability)"
+  ],
+  "prereq": []
+ },
+ "QM-03-005": {
+  "concept": "릴레이션십 타깃은 리맵되고, 레퍼런스된 서브트리 밖 타깃은 유효하지 않을 수 있음",
+  "needles": [
+   "리맵|remap",
+   "서브트리 '?밖'?"
+  ],
+  "prereq": []
+ },
+ "QM-03-006": {
+  "concept": "usdc = Crate 바이너리",
+  "needles": [
+   "Crate"
+  ],
+  "prereq": []
+ },
+ "QM-03-007": {
+  "concept": "포맷은 강도와 무관하고 섞어 쓸 수 있음",
+  "needles": [
+   "포맷.{0,30}강도.{0,20}(영향|관계)"
+  ],
+  "prereq": []
+ },
+ "QM-03-008": {
+  "concept": "UsdGeom = 메시, Xform",
+  "needles": [
+   "UsdGeom.{0,10}(메시|변환)"
+  ],
+  "prereq": []
+ },
+ "QM-03-009": {
+  "concept": "기술과 실행 구분: 실행은 런타임이 수행",
+  "needles": [
+   "기술\\(description\\)과 실행\\(behavior\\)",
+   "런타임"
+  ],
+  "prereq": []
+ },
+ "QM-03-010": {
+  "concept": "스키마의 가치는 합의된 의미: 소비자가 스키마를 알아야 함",
+  "needles": [
+   "합의된 의미",
+   "(모든 )?소비자.{0,20}(같은 스키마|이해)"
+  ],
+  "prereq": []
+ },
+ "QM-03-011": {
+  "concept": "다중 적용 API 스키마는 인스턴스 이름과 함께 적용",
+  "needles": [
+   "CollectionAPI:"
+  ],
+  "prereq": []
+ },
+ "QM-03-012": {
+  "concept": "Held 보간이면 실수도 이전 값 유지",
+  "needles": [
+   "Held"
+  ],
+  "prereq": []
+ },
+ "QM-03-013": {
+  "concept": "기본값은 Default 질의용 별도 값, 마지막 샘플 뒤는 경계 값 유지",
+  "needles": [
+   "기본값 = 0프레임 값'?이 아닙니다",
+   "경계 값"
+  ],
+  "prereq": []
+ },
+ "QM-03-014": {
+  "concept": "kind = 모델 계층 분류",
+  "needles": [
+   "kind\\(component/assembly|kind.{0,20}모델 계층"
+  ],
+  "prereq": []
+ },
+ "QM-03-015": {
+  "concept": "metersPerUnit = 1단위가 몇 미터, upAxis는 축만",
+  "needles": [
+   "metersPerUnit\\(1단위가 몇 미터|1단위가 몇 미터",
+   "upAxis"
+  ],
+  "prereq": []
+ },
+ "QM-03-016": {
+  "concept": "아크는 조합 가능: 레퍼런스 에셋 안의 페이로드·배리언트 세트",
+  "needles": [
+   "함께 쓸 수 있습니다",
+   "레퍼런스한 로봇 에셋 내부에 페이로드"
+  ],
+  "prereq": []
+ },
+ "QM-03-017": {
+  "concept": "LIVRPS: S(스페셜라이즈)가 가장 약함",
+  "needles": [
+   "S 스페셜라이즈",
+   "가장 약한"
+  ],
+  "prereq": []
+ },
+ "QM-03-018": {
+  "concept": "LIVRPS: I가 P보다 강함",
+  "needles": [
+   "I 인헤릿",
+   "P 페이로드"
+  ],
+  "prereq": []
+ },
+ "QM-03-019": {
+  "concept": "중첩 아크는 안쪽(에셋 레이어 스택)부터 판단, L > V",
+  "needles": [
+   "안쪽부터 판단",
+   "L 로컬"
+  ],
+  "prereq": []
+ },
+ "QM-03-020": {
+  "concept": "여러 대안 중 선택 → 배리언트 세트",
+  "needles": [
+   "여러 대안 중 선택.{0,5}→ 배리언트 세트"
+  ],
+  "prereq": []
+ },
+ "QM-03-021": {
+  "concept": "LoadNone으로 열고 stage.Load로 필요한 것만 로드",
+  "needles": [
+   "LoadNone",
+   "stage\\.Load\\("
+  ],
+  "prereq": []
+ },
+ "QM-03-022": {
+  "concept": "내부 레퍼런스: 같은 레이어 안의 프림을 레퍼런스",
+  "needles": [
+   "같은 레이어 (내부 프림|스택 안의 프림)",
+   "Internal reference"
+  ],
+  "prereq": []
+ },
+ "QM-03-023": {
+  "concept": "희소 오버라이드 = 필요한 값만 덮어씀",
+  "needles": [
+   "희소\\(sparse\\)|Sparse override"
+  ],
+  "prereq": []
+ },
+ "QM-03-024": {
+  "concept": "비파괴 협업: 원본을 직접 고치지 않고 내 레이어에 작성",
+  "needles": [
+   "원본 파일을 직접 고치지 않고",
+   "over \\\"Robot_01\\\""
+  ],
+  "prereq": []
+ },
+ "QM-03-025": {
+  "concept": "미선택 배리언트는 보이지 않음(세트마다 하나만 선택)",
+  "needles": [
+   "한 번에 하나만 선택",
+   "선택되지 않은 배리언트"
+  ],
+  "prereq": []
+ },
+ "QM-03-026": {
+  "concept": "한 프림에 여러 배리언트 세트, 세트마다 하나 선택",
+  "needles": [
+   "여러 배리언트 세트",
+   "세트마다 한 번에 하나만"
+  ],
+  "prereq": []
+ },
+ "QM-03-027": {
+  "concept": "Resolve info = 값이 기본값/타임 샘플/폴백 중 어디서 왔는지",
+  "needles": [
+   "GetResolveInfo",
+   "Resolve info"
+  ],
+  "prereq": []
+ },
+ "QM-03-028": {
+  "concept": "active=false이면 프림과 하위 계층 비활성화",
+  "needles": [
+   "active ?= ?false"
+  ],
+  "prereq": []
+ },
+ "QM-03-029": {
+  "concept": "GetPropertyStack()은 강한 순서의 오피니언 목록",
+  "needles": [
+   "GetPropertyStack\\(\\)으로 강한 순서"
+  ],
+  "prereq": []
+ },
+ "QM-03-030": {
+  "concept": "서브레이어 목록 앞쪽이 강함",
+  "needles": [
+   "앞\\(더 강한 위치\\)"
+  ],
+  "prereq": []
+ },
+ "QM-03-031": {
+  "concept": "워크스트림마다 서브레이어 하나, 공동 편집 금지",
+  "needles": [
+   "워크스트림마다 서브레이어",
+   "하나의 레이어를 공동 편집|서로의 파일을 덮어쓰지 않고"
+  ],
+  "prereq": []
+ },
+ "QM-03-032": {
+  "concept": "생산자/산출물/소비자/검사 구분",
+  "needles": [
+   "소비자\\(Consumer\\)"
+  ],
+  "prereq": []
+ },
+ "QM-03-033": {
+  "concept": "화살표 라벨: 무엇이 이동하는가(형상, 재질, 조인트, 단위)",
+  "needles": [
+   "화살표 라벨"
+  ],
+  "prereq": []
+ },
+ "QM-03-034": {
+  "concept": "버전 번호를 프림 이름에 넣으면 경로가 바뀜",
+  "needles": [
+   "Robot_v3"
+  ],
+  "prereq": []
+ },
+ "QM-03-035": {
+  "concept": "고정(pinned) 경로 = 특정 릴리스, 유동은 latest",
+  "needles": [
+   "고정\\(pinned\\)|Pinned version"
+  ],
+  "prereq": []
+ },
+ "QM-03-036": {
+  "concept": "매니페스트는 텍스처 포함 모든 의존성의 버전 목록",
+  "needles": [
+   "의존성\\(텍스처 포함\\)"
+  ],
+  "prereq": []
+ },
+ "QM-03-037": {
+  "concept": "커스텀 프로퍼티는 타입·기본값·검증 강제 안 됨",
+  "needles": [
+   "강제되지 않습니다"
+  ],
+  "prereq": []
+ },
+ "QM-03-038": {
+  "concept": "코드리스 스키마 = C++ 없이 정의 파일만으로",
+  "needles": [
+   "코드리스\\(codeless\\)|Codeless schema"
+  ],
+  "prereq": []
+ },
+ "QM-03-039": {
+  "concept": "애플리케이션 가정: 단위, 축, 스키마/플러그인, 렌더러",
+  "needles": [
+   "애플리케이션 가정"
+  ],
+  "prereq": []
+ },
+ "QM-03-040": {
+  "concept": "에셋 의존성: 텍스처, MDL/셰이더 파일",
+  "needles": [
+   "에셋 의존성",
+   "MDL"
+  ],
+  "prereq": []
+ },
+ "QM-03-041": {
+  "concept": "가이드라인 '구성 선택': 허용되는 배리언트 세트와 기본 선택",
+  "needles": [
+   "허용되는 배리언트 세트와 기본 선택"
+  ],
+  "prereq": []
+ },
+ "QM-03-042": {
+  "concept": "병목을 먼저 측정하고 맞는 해결책 선택, 대표 씬에서 재측정",
+  "needles": [
+   "먼저 병목을 측정",
+   "대표성 있는 씬"
+  ],
+  "prereq": []
+ },
+ "QM-03-043": {
+  "concept": "표준 기반 데이터 → 벤더 종속 감소 (관리자)",
+  "needles": [
+   "벤더 종속 감소"
+  ],
+  "prereq": []
+ },
+ "QM-03-044": {
+  "concept": "OpenUSD에 포함된 델리게이트: Storm, HdEmbree, HdTiny",
+  "needles": [
+   "HdEmbree",
+   "HdTiny"
+  ],
+  "prereq": []
+ },
+ "QM-03-045": {
+  "concept": "리뷰 레이어: 리뷰용 카메라·조명·배리언트 선택",
+  "needles": [
+   "리뷰 레이어|Review layer",
+   "카메라·조명·배리언트"
+  ],
+  "prereq": []
+ },
+ "QM-03-046": {
+  "concept": "비교 가능한 리뷰: 렌더러·설정·카메라·조명·씬 상태를 맞추고 리뷰 레이어·설정 문서 공유",
+  "needles": [
+   "렌더러 설정을 문서화",
+   "리뷰 레이어|Review layer"
+  ],
+  "prereq": []
+ },
+ "QM-03-047": {
+  "concept": "왕복(round trip): 가져온 뒤 내보낼 때 무엇이 남는가",
+  "needles": [
+   "왕복\\(round trip\\)|Round trip"
+  ],
+  "prereq": []
+ },
+ "QM-03-048": {
+  "concept": "FlattenLayerStack은 레이어 스택만 합치고 배리언트 등 아크 유지",
+  "needles": [
+   "FlattenLayerStack"
+  ],
+  "prereq": []
+ },
+ "QM-03-049": {
+  "concept": "개념 데이터 매핑: 어셈블리→Xform, 파트→Mesh",
+  "needles": [
+   "어셈블리 → Xform"
+  ],
+  "prereq": []
+ },
+ "QM-03-050": {
+  "concept": "시뮬레이션용 수용 기준: 조인트·질량·충돌체",
+  "needles": [
+   "조인트·질량·충돌체"
+  ],
+  "prereq": []
+ },
+ "QM-03-051": {
+  "concept": "포인트 인스턴서: 대량 단순 복제를 배열로",
+  "needles": [
+   "PointInstancer"
+  ],
+  "prereq": []
+ },
+ "QM-03-052": {
+  "concept": "컴포지션이 같은 인스턴스끼리 프로토타입 공유, 배리언트를 다르게 하면 별도 프로토타입",
+  "needles": [
+   "별도 프로토타입"
+  ],
+  "prereq": []
+ },
+ "QM-03-053": {
+  "concept": "기준값(baseline)을 측정해 결과와 비교",
+  "needles": [
+   "기준값\\(baseline\\)"
+  ],
+  "prereq": []
+ },
+ "QM-03-054": {
+  "concept": "USD는 Pixar 개발, 2016년 오픈소스",
+  "needles": [
+   "2016"
+  ],
+  "prereq": []
+ },
+ "QM-03-055": {
+  "concept": "AOUSD = 사양 문서화·표준화, 제품 인증 아님",
+  "needles": [
+   "사양\\(specification\\)을 문서화하고 표준화"
+  ],
+  "prereq": []
+ },
+ "QM-04-001": {
+  "concept": "프림 경로 = 부모/자식 계층 주소",
+  "needles": [
+   "부모와 자식",
+   "/World/Robot/Base"
+  ],
+  "prereq": []
+ },
+ "QM-04-002": {
+  "concept": "스테이지 = 레이어의 오피니언을 합친 결과",
+  "needles": [
+   "스테이지는 여러 레이어의 오피니언을.{0,20}합친 결과"
+  ],
+  "prereq": []
+ },
+ "QM-04-003": {
+  "concept": "asset 타입 = 파일 경로",
+  "needles": [
+   "asset\\(파일 경로\\)"
+  ],
+  "prereq": []
+ },
+ "QM-04-004": {
+  "concept": "배열 타입 point3f[]",
+  "needles": [
+   "point3f\\[\\]"
+  ],
+  "prereq": []
+ },
+ "QM-04-005": {
+  "concept": ".usd는 내용을 보고 판단해 확장자 변경 없이 인코딩 교체 가능",
+  "needles": [
+   "확장자를 바꾸지 않고 내부 인코딩"
+  ],
+  "prereq": []
+ },
+ "QM-04-006": {
+  "concept": "기술 vs 실행: 시뮬레이션은 런타임이 수행",
+  "needles": [
+   "런타임\\(물리 엔진\\)"
+  ],
+  "prereq": []
+ },
+ "QM-04-007": {
+  "concept": "파일이 열려도 스키마를 모르면 동작은 무시될 수 있음",
+  "needles": [
+   "UsdSkel",
+   "파일이 열린다 = 동작이 동일하다'?가 아닙니다"
+  ],
+  "prereq": []
+ },
+ "QM-04-008": {
+  "concept": "타입 스키마(Mesh, Xform) vs API 스키마",
+  "needles": [
+   "def Mesh",
+   "API 스키마"
+  ],
+  "prereq": []
+ },
+ "QM-04-009": {
+  "concept": "단일 적용 vs 다중 적용",
+  "needles": [
+   "단일 적용\\(single-apply\\)",
+   "다중 적용"
+  ],
+  "prereq": []
+ },
+ "QM-04-010": {
+  "concept": "기본값과 타임 샘플의 USDA 표기",
+  "needles": [
+   "double size = 0\\.4",
+   "timeSamples"
+  ],
+  "prereq": []
+ },
+ "QM-04-011": {
+  "concept": "string·token·bool·int는 이전 값 유지(held)",
+  "needles": [
+   "string·token·bool·int"
+  ],
+  "prereq": []
+ },
+ "QM-04-012": {
+  "concept": "강한 레이어의 값이 약한 레이어의 타임 샘플을 가림, 선형 보간",
+  "needles": [
+   "약한 레이어의 타임 샘플은 가려집니다",
+   "선형 보간"
+  ],
+  "prereq": []
+ },
+ "QM-04-013": {
+  "concept": "documentation 메타데이터",
+  "needles": [
+   "documentation"
+  ],
+  "prereq": []
+ },
+ "QM-04-014": {
+  "concept": "assetInfo = 에셋 식별 정보",
+  "needles": [
+   "assetInfo"
+  ],
+  "prereq": []
+ },
+ "QM-04-015": {
+  "concept": "metersPerUnit 미작성 시 폴백 0.01(센티미터)",
+  "needles": [
+   "0\\.01, 즉 센티미터"
+  ],
+  "prereq": []
+ },
+ "QM-04-016": {
+  "concept": "서브레이어 = 레이어 전체를 레이어 스택에 쌓음, 프림 전체를 subLayers로 넣는 것과 구분",
+  "needles": [
+   "subLayers",
+   "레이어 전체를 레이어 스택에 쌓"
+  ],
+  "prereq": []
+ },
+ "QM-04-017": {
+  "concept": "아크 조합 가능",
+  "needles": [
+   "함께 쓸 수 있습니다"
+  ],
+  "prereq": []
+ },
+ "QM-04-018": {
+  "concept": "강도는 구조로 정해짐, 저장 시각과 무관",
+  "needles": [
+   "저장 시각"
+  ],
+  "prereq": []
+ },
+ "QM-04-019": {
+  "concept": "LIVRPS: R이 S보다 강함",
+  "needles": [
+   "S 스페셜라이즈",
+   "R 레퍼런스"
+  ],
+  "prereq": []
+ },
+ "QM-04-020": {
+  "concept": "중첩 아크: 에셋 안에서 먼저 승자를 정하고 바깥에서 R 한 칸",
+  "needles": [
+   "안쪽부터 판단",
+   "'R' 한 칸"
+  ],
+  "prereq": []
+ },
+ "QM-04-021": {
+  "concept": "약한 기본값 → 스페셜라이즈, 인헤릿은 의도보다 강함",
+  "needles": [
+   "어디서든 덮어쓸 수 있게.{0,8}스페셜라이즈",
+   "의도보다 강한 오피니언"
+  ],
+  "prereq": []
+ },
+ "QM-04-022": {
+  "concept": "요구사항 조합: 서브레이어/배리언트/instanceable 레퍼런스",
+  "needles": [
+   "instanceable 레퍼런스",
+   "아크를 조합"
+  ],
+  "prereq": []
+ },
+ "QM-04-023": {
+  "concept": "프림 경로 생략 시 defaultPrim 사용",
+  "needles": [
+   "프림 경로를 생략하면 대상 레이어의 defaultPrim"
+  ],
+  "prereq": []
+ },
+ "QM-04-024": {
+  "concept": "워킹 세트 = 현재 로드되어 메모리에 있는 범위",
+  "needles": [
+   "Working set"
+  ],
+  "prereq": []
+ },
+ "QM-04-025": {
+  "concept": "over로 희소 오버라이드, 원본 수정 금지",
+  "needles": [
+   "over=|over \\\"Robot_01\\\"",
+   "원본 파일을 직접 고치지 않고"
+  ],
+  "prereq": []
+ },
+ "QM-04-026": {
+  "concept": "배리언트 편집 컨텍스트",
+  "needles": [
+   "Variant edit context"
+  ],
+  "prereq": []
+ },
+ "QM-04-027": {
+  "concept": "세트마다 한 번에 하나만 선택, 선택은 메타데이터 오피니언",
+  "needles": [
+   "한 번에 하나만 선택",
+   "선택.{0,10}자체도 오피니언"
+  ],
+  "prereq": []
+ },
+ "QM-04-028": {
+  "concept": "레이어 참여 확인: 서브레이어 목록, 경로 오타",
+  "needles": [
+   "레이어 참여",
+   "경로 오타"
+  ],
+  "prereq": []
+ },
+ "QM-04-029": {
+  "concept": "더 강한 기본값이 타임 샘플을 가림, ResolveInfo로 확인",
+  "needles": [
+   "더 강한 기본값이 가리고",
+   "GetResolveInfo"
+  ],
+  "prereq": []
+ },
+ "QM-04-030": {
+  "concept": "퍼블리시 = 다른 팀이 쓰도록 결과를 공개·확정",
+  "needles": [
+   "출력\\(퍼블리시\\)|Publish"
+  ],
+  "prereq": []
+ },
+ "QM-04-031": {
+  "concept": "충돌 시 이겨야 할 작업을 앞에",
+  "needles": [
+   "이겨야 할 작업을 앞"
+  ],
+  "prereq": []
+ },
+ "QM-04-032": {
+  "concept": "산출물(Artifact) 예시",
+  "needles": [
+   "산출물\\(Artifact\\)"
+  ],
+  "prereq": []
+ },
+ "QM-04-033": {
+  "concept": "검사 단계 생략 → 문제 발생 지점 추적 불가",
+  "needles": [
+   "검사 단계를 다이어그램에서 생략"
+  ],
+  "prereq": []
+ },
+ "QM-04-034": {
+  "concept": "프림 이름 변경 시 오버라이드가 조용히 무시됨",
+  "needles": [
+   "조용히 무시"
+  ],
+  "prereq": []
+ },
+ "QM-04-035": {
+  "concept": "레이어 스택만 저장해도 버전 모르면 재현 불가",
+  "needles": [
+   "레이어 스택 구조만 저장해도"
+  ],
+  "prereq": []
+ },
+ "QM-04-036": {
+  "concept": "스키마 유지보수 책임: 배포·버전 관리·문서화",
+  "needles": [
+   "배포·버전 관리·문서화"
+  ],
+  "prereq": []
+ },
+ "QM-04-037": {
+  "concept": "핸드오프 = 결과물이 다음 팀으로 넘어가는 순간",
+  "needles": [
+   "핸드오프\\(handoff\\)는"
+  ],
+  "prereq": []
+ },
+ "QM-04-038": {
+  "concept": "입력이 바뀌면 관련 검사를 다시 실행, 토폴로지 변경 영향",
+  "needles": [
+   "관련 검사를 다시 실행",
+   "토폴로지"
+  ],
+  "prereq": []
+ },
+ "QM-04-039": {
+  "concept": "upAxis 폴백 Y",
+  "needles": [
+   "0\\.01, Y"
+  ],
+  "prereq": []
+ },
+ "QM-04-040": {
+  "concept": "usdchecker / UsdValidation 자동 검사",
+  "needles": [
+   "UsdValidation"
+  ],
+  "prereq": []
+ },
+ "QM-04-041": {
+  "concept": "population mask = 구성할 프림 경로 범위 제한",
+  "needles": [
+   "Population mask|population mask"
+  ],
+  "prereq": []
+ },
+ "QM-04-042": {
+  "concept": "병목별 해결책: 페이로드+로드 정책 / 프로세스 정비",
+  "needles": [
+   "리뷰 담당자·절차(를)? ?정비",
+   "LoadNone 후 필요한 부분만 로드"
+  ],
+  "prereq": []
+ },
+ "QM-04-043": {
+  "concept": "효과 문장 세 요소: 목표, 범위, 가정",
+  "needles": [
+   "측정 가능한 목표",
+   "가정"
+  ],
+  "prereq": []
+ },
+ "QM-04-044": {
+  "concept": "델리게이트만 바꿔 다른 렌더러로",
+  "needles": [
+   "델리게이트만 바꿔",
+   "swap delegates"
+  ],
+  "prereq": []
+ },
+ "QM-04-045": {
+  "concept": "렌더 인덱스 = 변경 추적과 그릴 대상 관리",
+  "needles": [
+   "렌더 인덱스\\(Render Index\\)"
+  ],
+  "prereq": []
+ },
+ "QM-04-046": {
+  "concept": "컬러 매니지먼트: 색 공간, 디스플레이 변환",
+  "needles": [
+   "컬러 매니지먼트"
+  ],
+  "prereq": []
+ },
+ "QM-04-047": {
+  "concept": "씬 상태: 배리언트 선택, 페이로드 로드, 타임코드, 세션 레이어 오버라이드",
+  "needles": [
+   "세션 레이어 오버라이드"
+  ],
+  "prereq": []
+ },
+ "QM-04-048": {
+  "concept": "패스스루 = 해석하지 않는 데이터 보존",
+  "needles": [
+   "Pass-through"
+  ],
+  "prereq": []
+ },
+ "QM-04-049": {
+  "concept": "호환성 항목: USD/스키마 버전",
+  "needles": [
+   "USD 버전/스키마 버전"
+  ],
+  "prereq": []
+ },
+ "QM-04-050": {
+  "concept": "2단계 패턴: 충실한 추출 후 소비자별 변환",
+  "needles": [
+   "2단계 교환 패턴|2단계\\(변환\\)",
+   "다른 소비자용 변환을 다시 만들"
+  ],
+  "prereq": []
+ },
+ "QM-04-051": {
+  "concept": "인스턴스 루트와 인스턴스 프록시",
+  "needles": [
+   "인스턴스 프록시"
+  ],
+  "prereq": []
+ },
+ "QM-04-052": {
+  "concept": "비용: 툴 라이선스, 변환기 개발, 교육, 유지보수",
+  "needles": [
+   "툴 라이선스, 변환기 개발, 교육"
+  ],
+  "prereq": []
+ },
+ "QM-04-053": {
+  "concept": "수용 증거 = 어떤 결과면 성공인지 미리 정함",
+  "needles": [
+   "수용 증거"
+  ],
+  "prereq": []
+ },
+ "QM-04-054": {
+  "concept": "커뮤니티 자원: NVIDIA Learn OpenUSD",
+  "needles": [
+   "Learn OpenUSD"
+  ],
+  "prereq": []
+ },
+ "QM-04-055": {
+  "concept": "표준화는 상호운용성의 기반이지 개별 검증을 대신하지 않음",
+  "needles": [
+   "개별 통합 검증을 대신하지 않"
+  ],
+  "prereq": []
+ },
+ "QM-05-001": {
+  "concept": "파일 하나 = 레이어 하나, 파일 수 ≠ 물체 수",
+  "needles": [
+   "USD 파일 하나가 레이어 하나",
+   "파일 하나에 물체 수백 개"
+  ],
+  "prereq": []
+ },
+ "QM-05-002": {
+  "concept": "평탄화하면 출처 정보 소실",
+  "needles": [
+   "평탄화\\(Flatten\\)하면.{0,40}출처 정보가 사라"
+  ],
+  "prereq": []
+ },
+ "QM-05-003": {
+  "concept": "세션 레이어는 스테이지와 함께 생기고 루트보다 강함",
+  "needles": [
+   "세션 레이어\\(Session Layer\\)",
+   "함께 생기는"
+  ],
+  "prereq": []
+ },
+ "QM-05-004": {
+  "concept": "rel 선언과 타깃 경로",
+  "needles": [
+   "rel material:binding"
+  ],
+  "prereq": []
+ },
+ "QM-05-005": {
+  "concept": "릴레이션십: 여러 타깃 가능, 타임 샘플 불가",
+  "needles": [
+   "여러 타깃",
+   "타임 샘플을 가질 수 없"
+  ],
+  "prereq": []
+ },
+ "QM-05-006": {
+  "concept": "USDZ는 전달용 패키지, 편집은 레이어로",
+  "needles": [
+   "\\.usdz: 배달 상자, 작업 파일이 아니다",
+   "직접 고쳐 쓰는 형식은 아니"
+  ],
+  "prereq": []
+ },
+ "QM-05-007": {
+  "concept": "USDZ 안 레이어는 읽을 수 있음, 포맷은 강도와 무관",
+  "needles": [
+   "그대로 열어 읽을 수는 있지만",
+   "포맷.{0,30}강도"
+  ],
+  "prereq": []
+ },
+ "QM-05-008": {
+  "concept": "기술 vs 실행",
+  "needles": [
+   "기술\\(description\\)과 실행\\(behavior\\)"
+  ],
+  "prereq": []
+ },
+ "QM-05-009": {
+  "concept": "파일이 열려도 물리 속성은 무시될 수 있음",
+  "needles": [
+   "물리 속성은 무시될 수도"
+  ],
+  "prereq": []
+ },
+ "QM-05-010": {
+  "concept": "폴백 값 = 값이 작성되지 않았을 때 스키마 제공 값",
+  "needles": [
+   "폴백\\(fallback\\)",
+   "Cube의 size 폴백"
+  ],
+  "prereq": []
+ },
+ "QM-05-011": {
+  "concept": "API 스키마로 메시이면서 리지드 바디·충돌체",
+  "needles": [
+   "메시이면서 동시에 리지드 바디"
+  ],
+  "prereq": []
+ },
+ "QM-05-012": {
+  "concept": "start/endTimeCode는 재생 범위 메타데이터, 범위 밖 질의도 오류 없음",
+  "needles": [
+   "재생 범위",
+   "오류가 나지 않습니다"
+  ],
+  "prereq": []
+ },
+ "QM-05-013": {
+  "concept": "instanceable 등 컴포지션에 영향을 주는 메타데이터",
+  "needles": [
+   "instanceable, active처럼 컴포지션"
+  ],
+  "prereq": []
+ },
+ "QM-05-014": {
+  "concept": "프로젝트 고유 주석은 합의된 키로 customData",
+  "needles": [
+   "customData에 팀이 합의한 키"
+  ],
+  "prereq": []
+ },
+ "QM-05-015": {
+  "concept": "active 메타데이터는 합성에 영향",
+  "needles": [
+   "active\\(비활성화 여부\\)",
+   "active처럼 컴포지션"
+  ],
+  "prereq": []
+ },
+ "QM-05-016": {
+  "concept": "컴포지션의 장점: 원본을 고치지 않고 결과 변경",
+  "needles": [
+   "원본 파일을 고치지 않고\\(비파괴\\)"
+  ],
+  "prereq": []
+ },
+ "QM-05-017": {
+  "concept": "인헤릿/스페셜라이즈: 클래스 프림의 오피니언 전파",
+  "needles": [
+   "클래스 역할의 프림"
+  ],
+  "prereq": []
+ },
+ "QM-05-018": {
+  "concept": "LIVRPS: I > V",
+  "needles": [
+   "I 인헤릿",
+   "V 배리언트"
+  ],
+  "prereq": []
+ },
+ "QM-05-019": {
+  "concept": "레이어 스택 순서: 세션 > 루트",
+  "needles": [
+   "\\[세션 레이어\\] 가장 강함"
+  ],
+  "prereq": []
+ },
+ "QM-05-020": {
+  "concept": "LIVRPS 전체 순서",
+  "needles": [
+   "I 인헤릿",
+   "V 배리언트",
+   "R 레퍼런스",
+   "S 스페셜라이즈"
+  ],
+  "prereq": []
+ },
+ "QM-05-021": {
+  "concept": "배리언트 대신 파일 복사본을 만드는 실수",
+  "needles": [
+   "파일 복사본을 여러 개"
+  ],
+  "prereq": []
+ },
+ "QM-05-022": {
+  "concept": "같은 에셋을 여러 위치에 배치 → 레퍼런스",
+  "needles": [
+   "같은 에셋을 여러 위치에 배치.{0,5}→ 레퍼런스"
+  ],
+  "prereq": []
+ },
+ "QM-05-023": {
+  "concept": "페이로드는 로딩 제어일 뿐 이식성 문제를 해결하지 않음",
+  "needles": [
+   "깨진 절대 경로"
+  ],
+  "prereq": []
+ },
+ "QM-05-024": {
+  "concept": "소유권 = 어떤 팀이 어떤 레이어/경로를 책임지는지",
+  "needles": [
+   "Ownership"
+  ],
+  "prereq": []
+ },
+ "QM-05-025": {
+  "concept": "편집 대상을 약한 레이어로 하면 결과가 안 보일 수 있음",
+  "needles": [
+   "약한 레이어에 써서 결과가 보이지 않는"
+  ],
+  "prereq": []
+ },
+ "QM-05-026": {
+  "concept": "배리언트 선택도 오피니언",
+  "needles": [
+   "선택.{0,10}자체도 오피니언"
+  ],
+  "prereq": []
+ },
+ "QM-05-027": {
+  "concept": "배리언트 안에 레퍼런스/자식 프림 가능",
+  "needles": [
+   "suction 배리언트 안에서만 진공 컵"
+  ],
+  "prereq": []
+ },
+ "QM-05-028": {
+  "concept": "원인 분석 없이 더 강한 레이어 추가는 원인을 숨김",
+  "needles": [
+   "원인이 숨겨질 뿐"
+  ],
+  "prereq": []
+ },
+ "QM-05-029": {
+  "concept": "GetPrimStack: 프림에 기여하는 스펙 목록(강한 순)",
+  "needles": [
+   "GetPrimStack",
+   "Prim stack"
+  ],
+  "prereq": []
+ },
+ "QM-05-030": {
+  "concept": "이력은 버전 관리 도구로, 수정마다 서브레이어 추가 금지",
+  "needles": [
+   "이력은 Git"
+  ],
+  "prereq": []
+ },
+ "QM-05-031": {
+  "concept": "생산자(Producer): CAD 팀, 변환 툴",
+  "needles": [
+   "생산자\\(Producer\\)"
+  ],
+  "prereq": []
+ },
+ "QM-05-032": {
+  "concept": "퍼블리시 경계와 소유자, 검사 단계",
+  "needles": [
+   "퍼블리시 경계와 소유자",
+   "검사\\(Check\\)"
+  ],
+  "prereq": []
+ },
+ "QM-05-033": {
+  "concept": "정체성/배치/릴리스 식별자 구분",
+  "needles": [
+   "에셋 정체성\\(identity\\)"
+  ],
+  "prereq": []
+ },
+ "QM-05-034": {
+  "concept": "프림 이름: 영문자·숫자·밑줄, 공백·하이픈 불가, 숫자로 시작 금지",
+  "needles": [
+   "공백·하이픈 불가"
+  ],
+  "prereq": []
+ },
+ "QM-05-035": {
+  "concept": "유동 참조 = latest",
+  "needles": [
+   "Floating reference|유동\\(floating\\)"
+  ],
+  "prereq": []
+ },
+ "QM-05-036": {
+  "concept": "ComputeAllDependencies: 레이어, 에셋, 찾지 못한 경로",
+  "needles": [
+   "ComputeAllDependencies",
+   "찾지 못한 경로"
+  ],
+  "prereq": []
+ },
+ "QM-05-037": {
+  "concept": "custom 키워드 = 스키마에 정의되지 않은 프로퍼티",
+  "needles": [
+   "custom 키워드"
+  ],
+  "prereq": []
+ },
+ "QM-05-038": {
+  "concept": "병렬 작업해도 예전 승인이 새 입력에 적용되지 않음",
+  "needles": [
+   "병렬 작업을 했다고 해서"
+  ],
+  "prereq": []
+ },
+ "QM-05-039": {
+  "concept": "버전 의존성: 어떤 릴리스의 에셋을 기준으로 작업했는가",
+  "needles": [
+   "버전 의존성"
+  ],
+  "prereq": []
+ },
+ "QM-05-040": {
+  "concept": "깨끗한 환경 = 작성자의 로컬 경로·플러그인·환경변수가 없는 곳",
+  "needles": [
+   "깨끗한 환경"
+  ],
+  "prereq": []
+ },
+ "QM-05-041": {
+  "concept": "허용 오차: 폴리곤 수, 크기 범위",
+  "needles": [
+   "폴리곤 수, 크기 범위"
+  ],
+  "prereq": []
+ },
+ "QM-05-042": {
+  "concept": "반복 → instanceable 레퍼런스, 매우 많은 단순 복제 → PointInstancer",
+  "needles": [
+   "instanceable 레퍼런스",
+   "PointInstancer"
+  ],
+  "prereq": []
+ },
+ "QM-05-043": {
+  "concept": "레퍼런스/인스턴싱 → 메모리 절감 (시뮬레이션 담당)",
+  "needles": [
+   "메모리 절감과 일괄 업데이트"
+  ],
+  "prereq": []
+ },
+ "QM-05-044": {
+  "concept": "전제와 남은 통합 작업(변환기, 검증 스크립트)",
+  "needles": [
+   "남은 통합 작업"
+  ],
+  "prereq": []
+ },
+ "QM-05-045": {
+  "concept": "Hydra는 공통 연결 구조로 앱-렌더러 연결 작업을 줄임",
+  "needles": [
+   "공통 연결 구조"
+  ],
+  "prereq": []
+ },
+ "QM-05-046": {
+  "concept": "렌더 델리게이트는 레이어에 오피니언을 쓰지 않음(한 방향)",
+  "needles": [
+   "렌더 델리게이트는 레이어에 오피니언을 쓰지 않습니다",
+   "한 방향"
+  ],
+  "prereq": []
+ },
+ "QM-05-047": {
+  "concept": "렌더링 계약 = 비교 가능한 이미지를 위한 합의된 조건 전체",
+  "needles": [
+   "Rendering contract"
+  ],
+  "prereq": []
+ },
+ "QM-05-048": {
+  "concept": "씬 상태: 타임코드 포함",
+  "needles": [
+   "씬 상태 ?\\(배리언트 선택, 페이로드 로드 여부, 타임코드"
+  ],
+  "prereq": []
+ },
+ "QM-05-049": {
+  "concept": "데이터 방향: 가져오기/내보내기/왕복",
+  "needles": [
+   "가져오기\\(import\\)만"
+  ],
+  "prereq": []
+ },
+ "QM-05-050": {
+  "concept": "수용 계획 = 기능별 테스트와 통과 기준",
+  "needles": [
+   "Acceptance plan",
+   "테스트 케이스"
+  ],
+  "prereq": []
+ },
+ "QM-05-051": {
+  "concept": "상호운용성 = 필요한 데이터가 살아남는 것",
+  "needles": [
+   "필요한 데이터가 살아남는"
+  ],
+  "prereq": []
+ },
+ "QM-05-052": {
+  "concept": "같은 에셋을 레퍼런스하는 프림에 instanceable = true",
+  "needles": [
+   "레퍼런스하는 프림에 instanceable = true"
+  ],
+  "prereq": []
+ },
+ "QM-05-053": {
+  "concept": "인스턴스 프록시",
+  "needles": [
+   "인스턴스 프록시"
+  ],
+  "prereq": []
+ },
+ "QM-05-054": {
+  "concept": "나중에 기준값을 바꾸는 것은 신뢰를 무너뜨림",
+  "needles": [
+   "나중에 기준값을 바꾸는"
+  ],
+  "prereq": []
+ },
+ "QM-05-055": {
+  "concept": "USD는 Pixar에서 시작, 2016 오픈소스, AOUSD 2023",
+  "needles": [
+   "Pixar에서",
+   "2016"
+  ],
+  "prereq": []
+ }
+}

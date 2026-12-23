@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="t d">
+  <title id="t">상위 에셋이 바뀔 때의 핸드오프</title>
+  <desc id="d">입력이 바뀌면 영향받는 검사를 다시 실행</desc>
+  <style>
+    text { font-family: 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif; fill:#1f2937; }
+    .h { font-size:20px; font-weight:700; }
+    .b { font-size:15px; font-weight:700; }
+    .s { font-size:14px; }
+    .xs { font-size:12.5px; fill:#4b5563; }
+    .mono { font-family: ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace; font-size:13px; }
+    .ok { fill:#15803d; font-weight:700; }
+    .ng { fill:#b91c1c; font-weight:700; }
+  </style>
+  <rect width="800" height="440" fill="#ffffff"/>
+  <text x="40" y="40" class="h">입력이 바뀌면 예전 승인은 그대로 유효하지 않다</text>
+  <rect x="40" y="70" width="220" height="90" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="54" y="96" class="b" text-anchor="start">에셋팀</text>
+  <text x="54" y="116" class="s" text-anchor="start">robot v1.3 → v1.4</text>
+  <text x="54" y="136" class="xs" text-anchor="start">메시·재질 이름 변경</text>
+  <line x1="262" y1="115" x2="298.0" y2="115.0" stroke="#2563eb" stroke-width="2.4"/>
+  <polygon points="312,115 298.0,108.0 298.0,122.0" fill="#2563eb"/>
+  <rect x="320" y="70" width="200" height="90" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+  <text x="334" y="96" class="b" text-anchor="start">① 변경 공지</text>
+  <text x="334" y="116" class="s" text-anchor="start">무엇이 바뀌는지</text>
+  <text x="334" y="136" class="s" text-anchor="start">미리 알림</text>
+  <line x1="522" y1="115" x2="558.0" y2="115.0" stroke="#2563eb" stroke-width="2.4"/>
+  <polygon points="572,115 558.0,108.0 558.0,122.0" fill="#2563eb"/>
+  <rect x="580" y="70" width="180" height="90" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+  <text x="594" y="96" class="b" text-anchor="start">② 버전 고정</text>
+  <text x="594" y="116" class="s" text-anchor="start">각 샷은 v1.3에 pin</text>
+  <text x="594" y="136" class="xs" text-anchor="start">갑자기 깨지지 않음</text>
+  <line x1="670" y1="162" x2="670.0" y2="186.0" stroke="#2563eb" stroke-width="2.4"/>
+  <polygon points="670,200 677.0,186.0 663.0,186.0" fill="#2563eb"/>
+  <rect x="360" y="205" width="400" height="120" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="374" y="231" class="b" text-anchor="start">③ 샷을 v1.4로 옮길 때 영향받는 검사 재실행</text>
+  <text x="374" y="251" class="s" text-anchor="start">• 재질 바인딩</text>
+  <text x="374" y="271" class="s" text-anchor="start">• 충돌체·센서 마운트 오프셋</text>
+  <text x="374" y="291" class="s" text-anchor="start">• 렌더 확인</text>
+  <rect x="40" y="205" width="290" height="120" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="54" y="231" class="ng" text-anchor="start">✗ 흔한 착각</text>
+  <text x="54" y="251" class="s" text-anchor="start">"v1.3에서 병렬로 작업했으니</text>
+  <text x="54" y="271" class="s" text-anchor="start">승인이 v1.4에도 적용된다"</text>
+  <text x="54" y="291" class="xs" text-anchor="start">→ 승인은 v1.3 입력 기준</text>
+  <rect x="40" y="345" width="720" height="70" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.6"/>
+  <text x="52" y="369" class="b" text-anchor="start">의존성 네 종류</text>
+  <text x="52" y="389" class="s" text-anchor="start">레이어(서브레이어·레퍼런스) · 에셋(텍스처·셰이더) · 버전(어떤 릴리스) · 애플리케이션 가정(단위·축·플러그인)</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="t d">
+  <title id="t">2단계 데이터 교환: 추출 → 변환</title>
+  <desc id="d">원본 충실 추출과 소비자별 변환</desc>
+  <style>
+    text { font-family: 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif; fill:#1f2937; }
+    .h { font-size:20px; font-weight:700; }
+    .b { font-size:15px; font-weight:700; }
+    .s { font-size:14px; }
+    .xs { font-size:12.5px; fill:#4b5563; }
+    .mono { font-family: ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace; font-size:13px; }
+    .ok { fill:#15803d; font-weight:700; }
+    .ng { fill:#b91c1c; font-weight:700; }
+  </style>
+  <rect width="800" height="440" fill="#ffffff"/>
+  <text x="40" y="40" class="h">1단계 추출(원본 충실) → 2단계 변환(소비자 맞춤)</text>
+  <rect x="40" y="80" width="170" height="120" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.6"/>
+  <text x="54" y="106" class="b" text-anchor="start">CAD 원본</text>
+  <text x="54" y="126" class="s" text-anchor="start">단위: mm</text>
+  <text x="54" y="146" class="s" text-anchor="start">어셈블리·파트</text>
+  <text x="54" y="166" class="s" text-anchor="start">조인트·재질</text>
+  <line x1="212" y1="140" x2="256.0" y2="140.0" stroke="#2563eb" stroke-width="2.4"/>
+  <polygon points="270,140 256.0,133.0 256.0,147.0" fill="#2563eb"/>
+  <text x="220" y="130" class="xs" text-anchor="start">1단계</text>
+  <rect x="278" y="80" width="220" height="120" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="292" y="106" class="mono" text-anchor="start">robot_extract.usd</text>
+  <text x="292" y="126" class="s" text-anchor="start">원본 단위·구조 유지</text>
+  <text x="292" y="146" class="mono" text-anchor="start">metersPerUnit = 0.001</text>
+  <text x="292" y="166" class="s" text-anchor="start">upAxis 기록</text>
+  <line x1="500" y1="120" x2="547.1" y2="100.4" stroke="#2563eb" stroke-width="2.4"/>
+  <polygon points="560,95 544.4,93.9 549.8,106.8" fill="#2563eb"/>
+  <text x="505" y="92" class="xs" text-anchor="start">2단계</text>
+  <line x1="500" y1="165" x2="547.1" y2="184.6" stroke="#2563eb" stroke-width="2.4"/>
+  <polygon points="560,190 549.8,178.2 544.4,191.1" fill="#2563eb"/>
+  <rect x="568" y="60" width="192" height="80" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+  <text x="578" y="82" class="b" text-anchor="start">시각화 리뷰용</text>
+  <text x="578" y="101" class="s" text-anchor="start">형상·재질만</text>
+  <text x="578" y="120" class="s" text-anchor="start">폴리곤 단순화</text>
+  <rect x="568" y="155" width="192" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="578" y="177" class="b" text-anchor="start">시뮬레이션용</text>
+  <text x="578" y="196" class="s" text-anchor="start">조인트·질량·충돌체</text>
+  <text x="578" y="215" class="s" text-anchor="start">단위 m로 맞춤</text>
+  <rect x="40" y="240" width="460" height="110" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1.6"/>
+  <text x="54" y="266" class="b" text-anchor="start">개념 데이터 매핑</text>
+  <text x="54" y="286" class="s" text-anchor="start">어셈블리 → Xform 계층</text>
+  <text x="54" y="306" class="s" text-anchor="start">파트 → Mesh</text>
+  <text x="54" y="326" class="s" text-anchor="start">조인트 → UsdPhysics 조인트 프림</text>
+  <rect x="520" y="255" width="240" height="95" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="530" y="277" class="ng" text-anchor="start">단위를 빠뜨리면</text>
+  <text x="530" y="297" class="s" text-anchor="start">500(mm) → 500 m로 읽힘</text>
+  <text x="530" y="317" class="s" text-anchor="start">로봇이 1000배 크게</text>
+  <text x="40" y="385" class="s" text-anchor="start">상호운용성 = 모든 데이터의 완벽한 왕복이 아니라, 소비자마다 필요한 데이터가 살아남는 것</text>
+  <text x="40" y="410" class="xs" text-anchor="start">2단계 패턴은 유용한 패턴이지 모든 툴에 필수인 규칙은 아니다</text>
+</svg>

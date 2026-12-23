@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="t d">
+  <title id="t">유동 경로와 고정 경로</title>
+  <desc id="d">편의와 재현을 위한 버전 경로 선택</desc>
+  <style>
+    text { font-family: 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif; fill:#1f2937; }
+    .h { font-size:20px; font-weight:700; }
+    .b { font-size:15px; font-weight:700; }
+    .s { font-size:14px; }
+    .xs { font-size:12.5px; fill:#4b5563; }
+    .mono { font-family: ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace; font-size:13px; }
+    .ok { fill:#15803d; font-weight:700; }
+    .ng { fill:#b91c1c; font-weight:700; }
+  </style>
+  <rect width="800" height="440" fill="#ffffff"/>
+  <text x="40" y="40" class="h">편의 = 유동(latest) / 재현 = 고정(v1.4.0) + 매니페스트</text>
+  <rect x="40" y="70" width="340" height="150" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="54" y="96" class="b" text-anchor="start">작업 중: 편의</text>
+  <text x="54" y="116" class="mono" text-anchor="start">@robot/latest/robot.usd@</text>
+  <text x="54" y="136" class="s" text-anchor="start">• 늘 최신 승인본</text>
+  <text x="54" y="156" class="s" text-anchor="start">• 시간이 지나면 내용이 바뀜</text>
+  <text x="54" y="176" class="ng" text-anchor="start">• 지난주 장면 재현 불가</text>
+  <rect x="420" y="70" width="340" height="150" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="434" y="96" class="b" text-anchor="start">리뷰·납품 시점: 재현</text>
+  <text x="434" y="116" class="mono" text-anchor="start">@robot/v1.4.0/robot.usd@</text>
+  <text x="434" y="136" class="s" text-anchor="start">• 같은 경로 = 같은 내용</text>
+  <text x="434" y="156" class="s" text-anchor="start">• 언제 열어도 같은 장면</text>
+  <text x="434" y="176" class="ok" text-anchor="start">• 재현 가능</text>
+  <rect x="40" y="245" width="450" height="175" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1.6"/>
+  <text x="54" y="271" class="b" text-anchor="start">매니페스트 (모든 에셋·의존성의 정확한 버전)</text>
+  <text x="54" y="293" class="mono" text-anchor="start">robot.usd        v1.4.0</text>
+  <text x="54" y="315" class="mono" text-anchor="start">gripper.usd      v2.1.0</text>
+  <text x="54" y="337" class="mono" text-anchor="start">steel_albedo.png v7</text>
+  <text x="54" y="359" class="xs" text-anchor="start">UsdUtils.ComputeAllDependencies()로 자동 수집</text>
+  <rect x="510" y="245" width="250" height="175" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+  <text x="524" y="271" class="b" text-anchor="start">승인 기록</text>
+  <text x="524" y="293" class="s" text-anchor="start">누가: 품질 담당 Lee</text>
+  <text x="524" y="315" class="s" text-anchor="start">언제: 12월 4일</text>
+  <text x="524" y="337" class="s" text-anchor="start">무엇을: robot v1.4.0</text>
+  <text x="524" y="359" class="ng" text-anchor="start">파일명 _approved ✗</text>
+</svg>
