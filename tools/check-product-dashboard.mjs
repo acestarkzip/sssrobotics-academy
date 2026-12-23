@@ -14,7 +14,7 @@ assert.equal(rows[6].total,40);
 assert.equal(rows[0].pct,null);
 assert.equal(ctx.productDailyAccuracy([],'invalid').length,0);
 assert.ok(html.includes("reportFilteredMarkup()+'</div>'+examFocusReadiness()"));
-assert.ok(html.includes(`'<div class="focus-home">'+homeGuideEntry()+examFocusHome(model)+homeExamTitle()+homeSavedPractice()+examFocusReadiness(true,model)`));
+assert.ok(html.includes(`'<div class="focus-home">'+homeGuideEntry()+examFocusHome(model)+homeExamTitle()+homeSavedPractice()+(typeof homeBackupNotice==='function'?homeBackupNotice():'')+examFocusReadiness(true,model)`));
 assert.ok(html.includes('+productWorkspaceTiles()+'));
 console.log('PASS: actual-record weighted accuracy and product integrations');
 
@@ -122,7 +122,7 @@ const practice=Array.from({length:20},(_,i)=>({id:'Q'+i,domainId:i<10?'D1':'D2'}
 console.log('PASS: readiness evidence thresholds, recent weighted accuracy, unique mixed review');
 
 const homeHtml=html.slice(html.indexOf('async function academyHome()'),html.indexOf('function activeTab(name)'));
-assert(homeHtml.includes("'<div class=\"focus-home\">'+homeGuideEntry()+examFocusHome(model)+homeExamTitle()+homeSavedPractice()+examFocusReadiness(true,model)"));
+assert(homeHtml.includes("'<div class=\"focus-home\">'+homeGuideEntry()+examFocusHome(model)+homeExamTitle()+homeSavedPractice()+(typeof homeBackupNotice==='function'?homeBackupNotice():'')+examFocusReadiness(true,model)"));
 assert(homeHtml.indexOf('examFocusReadiness(true,model)')<homeHtml.indexOf('학습 도구'));
 assert(homeHtml.indexOf('homeSavedPractice()')<homeHtml.indexOf('examFocusReadiness(true,model)'));
 assert(homeHtml.indexOf('examFocusReadiness(true,model)')<homeHtml.indexOf('학습 도구'));
