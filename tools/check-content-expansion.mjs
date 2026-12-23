@@ -271,7 +271,8 @@ console.log('PASS: targeted mass, class rendering and physics-validation explana
  assert(q.stem.includes('without a shared body definition or reference'));
  assert(q.stemKo.includes('공유 레퍼런스 없이'));
  assert(old && ctx.questionRevision(q)!==ctx.questionRevision(old));
- assert.equal(q.answer,old.answer);assert.deepEqual(q.options,old.options);
+ const beforeWording=read('content/associate-v2/questions.previous-mock-wording-20261223.json').questions.find(x=>x.id===q.id);
+ assert.equal(q.answer,old.answer);assert.deepEqual(beforeWording.options,old.options);assert.deepEqual(q.options.map(o=>[o.id,o.correct]),old.options.map(o=>[o.id,o.correct]));
  const src=html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'));
  const r=new Function(src+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
  // M1/M2 are legacy dedicated forms; expanded forms contain only M3–M10.
@@ -602,7 +603,7 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  const evidence=read('content/audit/nca-ofw/pr-135-140-revision-reconciliation-v59.json');
  assert.deepEqual(evidence.sources.map(s=>[s.pr,s.rows.length]),[[135,24],[140,22]]);
  const root='content/associate-v2/';
- const names=['questions.previous-20261212.json','questions.previous-round4-20261212.json','questions.previous-round7-20261212.json','questions.previous-bilingual-v4-20261215.json','questions.previous-v57-20261216.json','questions.previous-v65-20261216.json','questions.previous-education-effect-stage4-20261217.json','questions.previous-education-effect-stage5-20261217.json','questions.previous-education-effect-stage5b-20261217.json','questions.previous-education-effect-stage5c-20261217.json','questions.previous-education-effect-stage6a-20261217.json','questions.previous-education-effect-stage6b-20261217.json'];
+ const names=['questions.previous-20261212.json','questions.previous-round4-20261212.json','questions.previous-round7-20261212.json','questions.previous-bilingual-v4-20261215.json','questions.previous-v57-20261216.json','questions.previous-v65-20261216.json','questions.previous-education-effect-stage4-20261217.json','questions.previous-education-effect-stage5-20261217.json','questions.previous-education-effect-stage5b-20261217.json','questions.previous-education-effect-stage5c-20261217.json','questions.previous-education-effect-stage6a-20261217.json','questions.previous-education-effect-stage6b-20261217.json','questions.previous-mock-wording-20261223.json'];
  const all=names.flatMap(n=>read(root+n).questions),live=Array.from(liveById.values());
  const src=html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'));
  const r=new Function(src+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
@@ -661,10 +662,20 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
   assert.equal(before.answer,row.answer);assert.deepEqual(before.options.map(o=>[o.id,o.correct]),beforeInactive.options.map(o=>[o.id,o.correct]));
   assert.equal(r.questionRevision(now),stage6Revisions[id]);assert.deepEqual(now,expansionById.get(id));
  }
- const expected=evidence.rows.map(row=>row.id===approvedId?{...row,canonicalRevision:r.questionRevision(approvedCurrent),inactiveRevision:r.questionRevision(approvedCurrent)}:stage6Ids.includes(row.id)?{...row,fields:[],optionFields:[],canonicalRevision:stage6Revisions[row.id],inactiveRevision:stage6Revisions[row.id],archiveSources:[]}:row);
+ // 2026-12-23 distractor wording: exact prior canonical and inactive records still match the v6.0 evidence; both copies now share one text.
+ const wordingOld=read('content/associate-v2/questions.previous-mock-wording-20261223.json').questions.filter(q=>/^QM-0[12]-/.test(q.id)),wordingInactive=read('content/audit/nca-ofw/mock-wording-20261223-inactive-prior.json').questions;
+ assert.deepEqual(wordingInactive.map(q=>q.id),wordingOld.map(q=>q.id));const wordingIds=new Set(wordingOld.map(q=>q.id));
+ for(const [i,before] of wordingOld.entries()){
+  const beforeInactive=wordingInactive[i],row=evidence.rows.find(q=>q.id===before.id),now=liveById.get(before.id);assert(row&&now,before.id);
+  assert.equal(r.questionRevision(before),row.canonicalRevision);assert.equal(r.questionRevision(beforeInactive),row.inactiveRevision);
+  assert.deepEqual(diff(before,beforeInactive),row.fields);assert.deepEqual(before.options.flatMap((o,j)=>diff(o,beforeInactive.options[j]).map(k=>o.id+'.'+k)),row.optionFields);
+  assert.equal(before.answer,row.answer);assert.deepEqual(now,expansionById.get(before.id));
+  assert([...archives,...wordingOld].some(q=>equal(sig(q),sig(beforeInactive))),before.id+' inactive revision not archived');
+ }
+ const expected=evidence.rows.map(row=>wordingIds.has(row.id)?{...row,fields:[],optionFields:[],canonicalRevision:r.questionRevision(liveById.get(row.id)),inactiveRevision:r.questionRevision(liveById.get(row.id)),archiveSources:[]}:row.id===approvedId?{...row,canonicalRevision:r.questionRevision(approvedCurrent),inactiveRevision:r.questionRevision(approvedCurrent)}:stage6Ids.includes(row.id)?{...row,fields:[],optionFields:[],canonicalRevision:stage6Revisions[row.id],inactiveRevision:stage6Revisions[row.id],archiveSources:[]}:row);
  assert.deepEqual(actual,expected,'M1/M2 duplicate dispositions changed beyond explicitly archived stage5c revision');
- assert.equal(actual.length,110);assert.equal(actual.filter(q=>q.fields.length).length,92);assert.equal(actual.filter(q=>q.canonicalRevision!==q.inactiveRevision).length,11);
- console.log('PASS: 110 M1/M2 duplicate dispositions, 92 field differences, 11 inactive revision recoveries with exact serialized draft round trip');
+ assert.equal(actual.length,110);assert.equal(evidence.rows.filter(q=>q.fields.length).length,95);assert.equal(actual.filter(q=>q.fields.length).length,42);assert.equal(evidence.rows.filter(q=>q.canonicalRevision!==q.inactiveRevision).length,11);assert.equal(actual.filter(q=>q.canonicalRevision!==q.inactiveRevision).length,2);
+ console.log('PASS: 110 M1/M2 duplicate dispositions, 42 remaining field differences, 2 inactive revision recoveries with exact serialized draft round trip');
 }
 
 // v6.5: preserve the immediately previous practice question revision separately.
@@ -845,4 +856,41 @@ assert(liveById.get('QM-02-054').options.find(o=>o.id==='B').text.includes('Core
  }
  assert(html.includes("readQuestionPack('content/associate-v2/questions.previous-education-effect-stage6b-20261217.json',7)"));assert(readFileSync('sw.js','utf8').includes('./content/associate-v2/questions.previous-education-effect-stage6b-20261217.json'));
  console.log('PASS: stage6b seven exact prior mock revisions, three reclassifications, four complete round projections and mixed timed recovery');
+}
+
+// 2026-12-23: distractor wording for M1/M2/M6 and lesson pointers. Answers, stems, order and explanations stay fixed; old drafts restore exactly.
+{
+ const name='questions.previous-mock-wording-20261223.json',prior=read('content/associate-v2/'+name).questions;
+ const r=new Function(html.slice(html.indexOf('function questionRevision(q)'),html.indexOf('function persistBankDraft'))+';return {questionRevision,priorRevisionPool,restoreBankDraft,serializeBank}')();
+ const fp=value=>{let h=2166136261,s=JSON.stringify(value);for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0).toString(16).padStart(8,'0')};
+ assert.equal(prior.length,77);assert.deepEqual(['01','02','06'].map(n=>prior.filter(q=>q.id.startsWith('QM-'+n+'-')).length),[30,30,17]);assert.equal(fp(prior),'246d04de');
+ const strip=q=>({...q,options:q.options.map(o=>o.correct?o:{...o,text:'',textKo:''})});
+ for(const old of prior){
+  const now=liveById.get(old.id);assert.deepEqual(strip(now),strip(old),old.id+' changed beyond distractor wording');assert.notEqual(r.questionRevision(now),r.questionRevision(old));
+  for(const key of ['text','textKo'])assert.equal(new Set(now.options.map(o=>o[key])).size,4,old.id+' duplicate '+key);
+ }
+ const earlier=[...bilingualArchive,...['questions.previous-v57-20261216.json','questions.previous-v65-20261216.json','questions.previous-v70-20261216.json','questions.previous-education-effect-20261217.json','questions.previous-education-effect-stage4-20261217.json','questions.previous-education-effect-stage5-20261217.json','questions.previous-education-effect-stage5b-20261217.json','questions.previous-education-effect-stage5c-20261217.json','questions.previous-education-effect-stage6a-20261217.json','questions.previous-education-effect-stage6b-20261217.json'].flatMap(n=>read('content/associate-v2/'+n).questions)];
+ assert.equal(new Set([...earlier,...prior].map(q=>q.id+':'+r.questionRevision(q))).size,276);
+ const live=Array.from(liveById.values()),absolute=/\b(always|never|only|every|all|automatically|must|any|guarantees?)\b/i;
+ for(const formId of ['M1','M2','M6']){
+  const form=definition.sets.find(s=>s.id===formId).questionIds.map(id=>liveById.get(id));assert.deepEqual(read('content/associate-v2/mock-rounds/20261214-v1/'+formId+'.json').questions,form);
+  const qs=form.map(q=>prior.find(x=>x.id===q.id)||q),pos=qs.findIndex(q=>prior.includes(q)),now=Date.now();assert.equal(qs.length,55);assert(pos>=0);
+  const saved=r.serializeBank({id:'mock-wording-'+formId,qs,orders:qs.map(q=>[...q.options].reverse()),answers:{[pos]:qs[pos].answer},flags:[pos],pos,timed:true,started:now,end:now+3600000,source:'bank',form:formId});
+  assert(saved);assert.equal(r.restoreBankDraft(saved,live),null);assert.equal(r.restoreBankDraft(saved,r.priorRevisionPool(saved,live,earlier)),null);
+  const restored=r.restoreBankDraft(saved,r.priorRevisionPool(saved,live,[...earlier,...prior]));assert(restored);assert.deepEqual(restored.qs,qs);assert.deepEqual(r.serializeBank(restored),saved);
+  // Picking the longest option, or striking out absolute words, should not beat ordinary guessing by much.
+  for(const key of ['text','textKo']){
+   const hits=form.reduce((sum,q)=>{const max=Math.max(...q.options.map(o=>o[key].length)),longest=q.options.filter(o=>o[key].length===max);return sum+(longest.some(o=>o.correct)?1/longest.length:0)},0);
+   assert(hits/55>=.15&&hits/55<=.30,formId+' '+key+' longest-option score '+hits/55);
+  }
+  const giveaway=form.filter(q=>!absolute.test(q.options.find(o=>o.correct).text)&&q.options.some(o=>!o.correct&&absolute.test(o.text)));assert(giveaway.length<=2,formId+' absolute-word giveaway '+giveaway.map(q=>q.id));
+ }
+ const lessonByTitle=new Map([...lessonById.values()].map(l=>[l.titleKo,l]));let pointers=0;
+ for(const q of live)for(const m of q.explanationKo.matchAll(/레슨 「([^」]+)」([^\n]*)/g))for(const step of m[2].matchAll(/(\d+)단계 '([^']+)'/g)){
+  const lesson=lessonByTitle.get(m[1]);assert(lesson,q.id+' lesson title');pointers++;
+  const heading=lesson.explanationKo.split('\n').find(line=>line.startsWith(step[1]+'단계'));assert(heading&&heading.includes(step[2]),q.id+' stale lesson pointer '+step[0]);
+ }
+ assert(pointers>0);
+ assert(html.includes("readQuestionPack('content/associate-v2/"+name+"',77)"));assert(readFileSync('sw.js','utf8').includes('./content/associate-v2/'+name));
+ console.log('PASS: 77 exact prior mock revisions, distractor-only wording, M1/M2/M6 timed recovery, guess cues and '+pointers+' lesson pointers');
 }
