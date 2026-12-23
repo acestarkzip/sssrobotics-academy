@@ -121,7 +121,7 @@ const practice=Array.from({length:20},(_,i)=>({id:'Q'+i,domainId:i<10?'D1':'D2'}
 }
 console.log('PASS: readiness evidence thresholds, recent weighted accuracy, unique mixed review');
 
-const homeHtml=html.slice(html.indexOf('async function academyHome()'),html.indexOf('function skipSetup()'));
+const homeHtml=html.slice(html.indexOf('async function academyHome()'),html.indexOf('function activeTab(name)'));
 assert(homeHtml.includes("'<div class=\"focus-home\">'+homeGuideEntry()+examFocusHome(model)+homeExamTitle()+homeSavedPractice()+examFocusReadiness(true,model)"));
 assert(homeHtml.indexOf('examFocusReadiness(true,model)')<homeHtml.indexOf('학습 도구'));
 assert(homeHtml.indexOf('homeSavedPractice()')<homeHtml.indexOf('examFocusReadiness(true,model)'));
@@ -146,11 +146,12 @@ assert(readinessMarkup(false).includes('FULL DOMAIN BARS'));assert(readinessMark
 assert(ctx.productGuideItems().some(x=>x[0]==='스마트 맞춤 복습'&&x[2]==='report()'));
 const heroSource=html.slice(html.indexOf('function examFocusHome('),html.indexOf('function homeSavedPractice()'));
 const sampleLessons=[{id:'L-D1-01',titleKo:'기초'},{id:'L-D2-05',titleKo:'비파괴 협업'}];
-const makeHero=(saved,done=[])=>new Function('examFocusModel','rawDaysLeft','library','state','latestReaderPosition','DEFAULT_EXAM_DATE','readerLabels','esc',heroSource+';return examFocusHome()')(()=>({done:done.length,lessonTotal:2,total:0}),()=>24,sampleLessons,{libraryDone:done},()=>saved,'2027-01-05',{english:'영어 개념'},String);
+const makeHero=(saved,done=[],days=24,target='2027-01-05')=>new Function('examFocusModel','rawDaysLeft','library','state','latestReaderPosition','examTarget','readerLabels','esc',heroSource+';return examFocusHome()')(()=>({done:done.length,lessonTotal:2,total:0}),()=>days,sampleLessons,{libraryDone:done},()=>saved,()=>target,{english:'영어 개념'},String);
 const resumed=makeHero({index:1,position:{section:'english'}});
 assert(resumed.includes("resumeReading(1,'english')"));assert(resumed.includes('비파괴 협업'));assert(!resumed.includes('libraryLesson(0)'));assert.equal((resumed.match(/class="primary wide"/g)||[]).length,1);
 assert(makeHero(null).includes('libraryLesson(0)'));assert(makeHero(null,['L-D1-01','L-D2-05']).includes('bankMenu()'));
 assert(html.includes('.focus-home .focus-panel>.sectionhead{margin:0 0 14px'));
+{const undated=makeHero(null,[],null,null);assert(undated.includes('<h1>미설정</h1>'));assert(undated.includes('날짜 설정'));assert(!/D[-+]\d/.test(undated));assert(makeHero(null).includes('D-24'));assert(makeHero(null,[],-5).includes('새 날짜 설정'))}
 console.log('PASS: exam summary first, unique resume action, home spacing');
 
 assert(!homeHtml.includes('beginnerGuide()'));
