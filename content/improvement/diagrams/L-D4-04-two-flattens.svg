@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="t d">
+  <title id="t">두 가지 평탄화</title>
+  <desc id="d">Stage.Flatten과 FlattenLayerStack의 차이</desc>
+  <style>
+    text { font-family: 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif; fill:#1f2937; }
+    .h { font-size:20px; font-weight:700; }
+    .b { font-size:15px; font-weight:700; }
+    .s { font-size:14px; }
+    .xs { font-size:12.5px; fill:#4b5563; }
+    .mono { font-family: ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace; font-size:13px; }
+    .ok { fill:#15803d; font-weight:700; }
+    .ng { fill:#b91c1c; font-weight:700; }
+  </style>
+  <rect width="800" height="440" fill="#ffffff"/>
+  <text x="40" y="40" class="h">평탄화는 두 가지: 무엇이 남고 무엇이 사라지나</text>
+  <rect x="40" y="70" width="220" height="200" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.6"/>
+  <text x="54" y="96" class="b" text-anchor="start">원래 구조</text>
+  <text x="54" y="116" class="mono" text-anchor="start">subLayers:</text>
+  <text x="54" y="136" class="mono" text-anchor="start">  layout, lighting</text>
+  <text x="54" y="156" class="mono" text-anchor="start">references:</text>
+  <text x="54" y="176" class="mono" text-anchor="start">  @robot.usda@</text>
+  <text x="54" y="196" class="mono" text-anchor="start">variantSet gripper:</text>
+  <text x="54" y="216" class="mono" text-anchor="start">  suction / finger</text>
+  <line x1="262" y1="120" x2="316.1" y2="112.0" stroke="#2563eb" stroke-width="2.4"/>
+  <polygon points="330,110 315.1,105.1 317.2,119.0" fill="#2563eb"/>
+  <line x1="262" y1="230" x2="316.6" y2="246.0" stroke="#2563eb" stroke-width="2.4"/>
+  <polygon points="330,250 318.5,239.3 314.6,252.8" fill="#2563eb"/>
+  <rect x="340" y="70" width="420" height="120" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="354" y="96" class="mono" text-anchor="start">Stage.Flatten()</text>
+  <text x="354" y="116" class="s" text-anchor="start">모든 아크를 풀어 합성 결과를 한 레이어로 굽기</text>
+  <text x="354" y="136" class="s" text-anchor="start">레퍼런스·배리언트 세트 사라짐</text>
+  <text x="354" y="156" class="ng" text-anchor="start">지금 선택된 배리언트 내용만 남음</text>
+  <rect x="340" y="210" width="420" height="120" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="354" y="236" class="mono" text-anchor="start">UsdUtils.FlattenLayerStack()</text>
+  <text x="354" y="256" class="s" text-anchor="start">서브레이어(레이어 스택)만 한 레이어로 합치기</text>
+  <text x="354" y="276" class="s" text-anchor="start">레퍼런스·페이로드·배리언트 세트 유지</text>
+  <text x="354" y="296" class="ok" text-anchor="start">하위 팀이 배리언트를 계속 바꿀 수 있음</text>
+  <rect x="40" y="350" width="720" height="66" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="52" y="374" class="b" text-anchor="start">툴 호환성 점검표에 넣을 질문</text>
+  <text x="52" y="394" class="s" text-anchor="start">"이 툴은 내보낼 때 레이어·레퍼런스·배리언트를 유지하나, 평탄화하나?"</text>
+</svg>

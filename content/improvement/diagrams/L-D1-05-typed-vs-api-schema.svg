@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="t d">
+  <title id="t">타입 스키마는 하나, API 스키마는 여러 개</title>
+  <desc id="d">타입 스키마와 API 스키마의 관계</desc>
+  <style>
+    text { font-family: 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif; fill:#1f2937; }
+    .h { font-size:20px; font-weight:700; }
+    .b { font-size:15px; font-weight:700; }
+    .s { font-size:14px; }
+    .xs { font-size:12.5px; fill:#4b5563; }
+    .mono { font-family: ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace; font-size:13px; }
+    .ok { fill:#15803d; font-weight:700; }
+    .ng { fill:#b91c1c; font-weight:700; }
+  </style>
+  <rect width="800" height="440" fill="#ffffff"/>
+  <text x="40" y="40" class="h">타입 스키마 = 프림이 '무엇인지'(1개) / API 스키마 = 기능 추가(여러 개)</text>
+  <rect x="250" y="80" width="300" height="90" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+  <text x="264" y="106" class="mono" text-anchor="start">def Cube "Box"</text>
+  <text x="264" y="126" class="b" text-anchor="start">타입 스키마: Cube (프림당 하나)</text>
+  <text x="264" y="146" class="s" text-anchor="start">폴백 값: size = 2</text>
+  <rect x="40" y="230" width="220" height="70" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="54" y="256" class="mono" text-anchor="start">PhysicsRigidBodyAPI</text>
+  <text x="54" y="276" class="xs" text-anchor="start">강체 (단일 적용)</text>
+  <line x1="150" y1="228" x2="386.3" y2="177.0" stroke="#16a34a" stroke-width="2.4"/>
+  <polygon points="400,174 384.8,170.1 387.8,183.8" fill="#16a34a"/>
+  <rect x="290" y="230" width="220" height="70" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="304" y="256" class="mono" text-anchor="start">PhysicsCollisionAPI</text>
+  <text x="304" y="276" class="xs" text-anchor="start">충돌체 (단일 적용)</text>
+  <line x1="400" y1="228" x2="400.0" y2="188.0" stroke="#16a34a" stroke-width="2.4"/>
+  <polygon points="400,174 393.0,188.0 407.0,188.0" fill="#16a34a"/>
+  <rect x="540" y="230" width="220" height="70" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="554" y="256" class="mono" text-anchor="start">CollectionAPI:lidar</text>
+  <text x="554" y="276" class="xs" text-anchor="start">이름 붙인 다중 적용</text>
+  <line x1="650" y1="228" x2="413.7" y2="177.0" stroke="#16a34a" stroke-width="2.4"/>
+  <polygon points="400,174 412.2,183.8 415.2,170.1" fill="#16a34a"/>
+  <text x="40" y="215" class="xs" text-anchor="start">prepend apiSchemas = [...] 로 덧붙임</text>
+  <rect x="40" y="318" width="720" height="102" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.6"/>
+  <text x="54" y="344" class="b" text-anchor="start">코드로 확인</text>
+  <text x="54" y="364" class="mono" text-anchor="start">prim.GetTypeName()       → 'Cube'   (API를 붙여도 그대로)</text>
+  <text x="54" y="384" class="mono" text-anchor="start">prim.GetAppliedSchemas() →</text>
+  <text x="54" y="404" class="mono" text-anchor="start">    ['PhysicsRigidBodyAPI', 'PhysicsCollisionAPI', 'CollectionAPI:lidar']</text>
+</svg>

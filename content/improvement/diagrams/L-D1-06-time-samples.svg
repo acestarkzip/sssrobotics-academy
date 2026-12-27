@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="t d">
+  <title id="t">기본값과 타임 샘플</title>
+  <desc id="d">타임 샘플 보간과 기본값의 관계</desc>
+  <style>
+    text { font-family: 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif; fill:#1f2937; }
+    .h { font-size:20px; font-weight:700; }
+    .b { font-size:15px; font-weight:700; }
+    .s { font-size:14px; }
+    .xs { font-size:12.5px; fill:#4b5563; }
+    .mono { font-family: ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace; font-size:13px; }
+    .ok { fill:#15803d; font-weight:700; }
+    .ng { fill:#b91c1c; font-weight:700; }
+  </style>
+  <rect width="800" height="440" fill="#ffffff"/>
+  <text x="40" y="40" class="h">타임 샘플: 샘플 사이는 보간, 범위 밖은 경계 값 유지</text>
+  <line x1="90" y1="330" x2="570" y2="330" stroke="#374151" stroke-width="1.6"/>
+  <line x1="90" y1="330" x2="90" y2="110" stroke="#374151" stroke-width="1.6"/>
+  <text x="578" y="334" class="xs" text-anchor="start">타임코드</text>
+  <text x="80" y="102" class="xs" text-anchor="start">값</text>
+  <line x1="150" y1="330" x2="150" y2="336" stroke="#374151" stroke-width="1.6"/>
+  <text x="150" y="352" class="xs" text-anchor="middle">0</text>
+  <line x1="318" y1="330" x2="318" y2="336" stroke="#374151" stroke-width="1.6"/>
+  <text x="318" y="352" class="xs" text-anchor="middle">12</text>
+  <line x1="486" y1="330" x2="486" y2="336" stroke="#374151" stroke-width="1.6"/>
+  <text x="486" y="352" class="xs" text-anchor="middle">24</text>
+  <line x1="90" y1="234.0" x2="150" y2="234.0" stroke="#2563eb" stroke-width="3"/>
+  <line x1="150" y1="234.0" x2="486" y2="138.0" stroke="#2563eb" stroke-width="3"/>
+  <line x1="486" y1="138.0" x2="570" y2="138.0" stroke="#2563eb" stroke-width="3"/>
+  <circle cx="150" cy="234.0" r="6" fill="#2563eb"/>
+  <circle cx="486" cy="138.0" r="6" fill="#2563eb"/>
+  <circle cx="318" cy="186.0" r="5" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+  <text x="328" y="204.0" class="xs" text-anchor="start">Get(12) = 0.6 (선형 보간)</text>
+  <text x="146" y="222.0" class="xs" text-anchor="middle">샘플 0.4</text>
+  <text x="486" y="126.0" class="xs" text-anchor="middle">샘플 0.8</text>
+  <text x="94" y="252.0" class="xs" text-anchor="start">이전: 0.4 유지</text>
+  <text x="516" y="156.0" class="xs" text-anchor="start">이후: 0.8 유지</text>
+  <rect x="630" y="80" width="150" height="150" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="644" y="106" class="b" text-anchor="start">기본값</text>
+  <text x="644" y="126" class="xs" text-anchor="start">Get() 기본 시간</text>
+  <text x="644" y="146" class="xs" text-anchor="start">타임라인 밖의</text>
+  <text x="644" y="166" class="xs" text-anchor="start">별도 값</text>
+  <text x="644" y="186" class="xs" text-anchor="start">샘플만 있으면</text>
+  <text x="644" y="206" class="mono" text-anchor="start">→ None</text>
+  <rect x="630" y="250" width="150" height="110" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.6"/>
+  <text x="644" y="276" class="b" text-anchor="start">held 타입</text>
+  <text x="644" y="296" class="xs" text-anchor="start">string·bool·int</text>
+  <text x="644" y="316" class="xs" text-anchor="start">→ 계단식으로</text>
+  <text x="644" y="336" class="xs" text-anchor="start">이전 값 유지</text>
+  <text x="40" y="410" class="s" text-anchor="start">기본값 ≠ 0프레임 값 · 강한 레이어의 기본값은 약한 레이어의 샘플을 가린다</text>
+</svg>

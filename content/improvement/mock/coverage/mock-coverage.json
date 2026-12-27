@@ -1,0 +1,6209 @@
+[
+ {
+  "id": "QM-01-001",
+  "lessonIds": [
+   "L-D1-01"
+  ],
+  "prereq": [],
+  "concept": "루트 레이어 = 스테이지를 연 파일(서브레이어가 아님)",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "루트 레이어",
+    "status": "taught",
+    "lesson": "L-D1-01",
+    "section": "본문 P5",
+    "snippet": "의 스테이지가 됩니다. 이때 처음 연 파일을 루트 레이어(Root Layer)라고 합니다. 연결하는 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "처음 연 파일|시작(점이 된|한) 파일",
+    "status": "taught",
+    "lesson": "L-D1-01",
+    "section": "본문 P5",
+    "snippet": "모두 합쳐져 하나의 스테이지가 됩니다. 이때 처음 연 파일을 루트 레이어(Root Layer)라고 합니",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-002",
+  "lessonIds": [
+   "L-D1-01"
+  ],
+  "prereq": [],
+  "concept": "한 프림이 여러 레이어의 오피니언을 받아 하나로 합성",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "여러 레이어",
+    "status": "taught",
+    "lesson": "L-D1-01",
+    "section": "본문 P2",
+    "snippet": " 하나가 레이어 하나입니다. ② 스테이지 = 여러 레이어를 겹쳐 합친 최종 장면입니다. 뷰어에 보이는",
+    "elsewhere": []
+   },
+   {
+    "needle": "한 프림",
+    "status": "taught",
+    "lesson": "L-D1-01",
+    "section": "본문 P9",
+    "snippet": " 시험 포인트: 파일 수와 물체 수는 다르다 한 프림의 최종 모습은 여러 레이어가 나눠서 정할 수",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-003",
+  "lessonIds": [
+   "L-D1-02"
+  ],
+  "prereq": [],
+  "concept": "다른 프림을 가리키고 레퍼런스 시 경로가 바뀌는 것은 릴레이션십",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "릴레이션십.{0,40}(경로|가리)",
+    "status": "taught",
+    "lesson": "L-D1-02",
+    "section": "본문 P1",
+    "snippet": "니다. 특히 '경로를 문자열로 적는 것'과 '릴레이션십으로 가리키는 것'의 차이를 이해합니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "자동 변환\\(remap\\)",
+    "status": "taught",
+    "lesson": "L-D1-02",
+    "section": "본문 P8",
+    "snippet": "로도 /World/Robot_01/... 로 자동 변환(remap)됩니다. 단, 레퍼런스된 서브트리 '밖'을 가",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-004",
+  "lessonIds": [
+   "L-D1-02"
+  ],
+  "prereq": [],
+  "concept": "색 같은 값은 color3f 같은 타입 어트리뷰트",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "color3f",
+    "status": "taught",
+    "lesson": "L-D1-02",
+    "section": "본문 P4",
+    "snippet": "값을 담습니다. double, float3, color3f, token, string, asset(파일",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-005",
+  "lessonIds": [
+   "L-D1-03"
+  ],
+  "prereq": [],
+  "concept": "자주 바뀌고 diff 리뷰하는 작은 레이어는 .usda",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "\\.usda.{0,40}(텍스트|읽을)",
+    "status": "taught",
+    "lesson": "L-D1-03",
+    "section": "본문 P4",
+    "snippet": "1단계. .usda: 사람이 읽는 텍스트 .usda는 사람이 읽을 수 있는 텍스트입니다. 학습, 디버깅, 코드 리뷰(diff)",
+    "elsewhere": []
+   },
+   {
+    "needle": "diff",
+    "status": "taught",
+    "lesson": "L-D1-03",
+    "section": "본문 P4",
+    "snippet": "는 텍스트입니다. 학습, 디버깅, 코드 리뷰(diff), 작은 레이아웃·오버라이드 레이어에 적합합",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-006",
+  "lessonIds": [
+   "L-D1-04"
+  ],
+  "prereq": [],
+  "concept": "Material/Shader/바인딩 = UsdShade",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "UsdShade.{0,40}재질",
+    "status": "taught",
+    "lesson": "L-D1-04",
+    "section": "본문 P4",
+    "snippet": "본 도형, 포인트·커브, 카메라를 다룹니다. UsdShade는 재질(Material), 셰이더(Shader), 재질 바인딩을 다룹니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-007",
+  "lessonIds": [
+   "L-D1-04"
+  ],
+  "prereq": [],
+  "concept": "링크를 묶고 변환을 주는 프림은 Xform(UsdGeom)",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "Xform",
+    "status": "taught",
+    "lesson": "L-D1-04",
+    "section": "본문 P4",
+    "snippet": "을 제공합니다. UsdGeom은 메시, 변환(Xform), 기본 도형, 포인트·커브, 카메라를 다룹",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-008",
+  "lessonIds": [
+   "L-D1-05"
+  ],
+  "prereq": [],
+  "concept": "Schema.Define은 그 타입의 프림을 정의(없으면 생성)",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "\\.Define\\(",
+    "status": "taught",
+    "lesson": "L-D1-05",
+    "section": "본문 P5",
+    "snippet": "다. Python에서는 UsdGeom.Cube.Define(stage, \"/Box\")처럼 스키마 클래스의",
+    "elsewhere": []
+   },
+   {
+    "needle": "없으면 새로 만듭니다",
+    "status": "taught",
+    "lesson": "L-D1-05",
+    "section": "본문 P5",
+    "snippet": "으로 그 경로에 그 타입의 프림을 정의합니다(없으면 새로 만듭니다). 프림은 하나의 타입만 가집니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-009",
+  "lessonIds": [
+   "L-D1-05"
+  ],
+  "prereq": [],
+  "concept": "타입 하나 + API 스키마 여러 개, 적용해도 타입은 그대로",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "GetAppliedSchemas",
+    "status": "taught",
+    "lesson": "L-D1-05",
+    "section": "본문 P9",
+    "snippet": "TypeName()은 타입 이름을, prim.GetAppliedSchemas()는 적용된 API 스키마 목록을 돌려줍니다",
+    "elsewhere": []
+   },
+   {
+    "needle": "타입 이름은 바뀌지 않",
+    "status": "taught",
+    "lesson": "L-D1-05",
+    "section": "본문 P9",
+    "snippet": "']를 출력합니다. API 스키마를 적용해도 타입 이름은 바뀌지 않습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-010",
+  "lessonIds": [
+   "L-D1-05"
+  ],
+  "prereq": [],
+  "concept": "작성 안 된 값은 스키마 폴백, HasAuthoredValue는 False",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "폴백\\(fallback\\) 값",
+    "status": "taught",
+    "lesson": "L-D1-05",
+    "section": "본문 P6",
+    "snippet": "3단계. 폴백(fallback) 값 타입 스키마는 어떤 프로퍼티가 있고, 값이 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "작성(하지 않았|된 값이 없)",
+    "status": "taught",
+    "lesson": "L-D1-05",
+    "section": "본문 P6",
+    "snippet": "ze 폴백 값은 2입니다. 아무도 size를 작성하지 않았다면 Get()은 2를 돌려줍니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-011",
+  "lessonIds": [
+   "L-D1-06"
+  ],
+  "prereq": [],
+  "concept": "타임코드 = 단위 없는 수, timeCodesPerSecond로 초와 연결",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "단위가 없는 숫자",
+    "status": "taught",
+    "lesson": "L-D1-06",
+    "section": "본문 P8",
+    "snippet": "5단계. 타임코드와 초 타임코드는 단위가 없는 숫자이며, timeCodesPerSecond(기본",
+    "elsewhere": []
+   },
+   {
+    "needle": "timeCodesPerSecond",
+    "status": "taught",
+    "lesson": "L-D1-06",
+    "section": "본문 P8",
+    "snippet": "코드와 초 타임코드는 단위가 없는 숫자이며, timeCodesPerSecond(기본 24)로 초와 연결됩니다. startT",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-012",
+  "lessonIds": [
+   "L-D1-06"
+  ],
+  "prereq": [],
+  "concept": "타임코드 ÷ timeCodesPerSecond = 초",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "timeCodesPerSecond\\(기본 24\\)로 초와 연결",
+    "status": "taught",
+    "lesson": "L-D1-06",
+    "section": "본문 P8",
+    "snippet": "코드와 초 타임코드는 단위가 없는 숫자이며, timeCodesPerSecond(기본 24)로 초와 연결됩니다. startTimeCode/endTim",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-013",
+  "lessonIds": [
+   "L-D1-06"
+  ],
+  "prereq": [],
+  "concept": "샘플 사이 선형 보간, 범위 밖 경계 값 유지",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "선형 보간",
+    "status": "taught",
+    "lesson": "L-D1-06",
+    "section": "본문 P7",
+    "snippet": ". double/float 계열은 기본적으로 선형 보간(linear)되고, string·token·",
+    "elsewhere": []
+   },
+   {
+    "needle": "경계 값이 유지",
+    "status": "taught",
+    "lesson": "L-D1-06",
+    "section": "본문 P2",
+    "snippet": "tring·bool 등은 유지), 범위 밖은 경계 값이 유지됩니다. ③ 더 강한 레이어에 기본값만 있으면",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-014",
+  "lessonIds": [
+   "L-D1-07"
+  ],
+  "prereq": [],
+  "concept": "active = false는 오피니언을 지우지 않고 프림을 비활성화",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "active = false.{0,40}자식까지",
+    "status": "taught",
+    "lesson": "L-D1-07",
+    "section": "본문 P5",
+    "snippet": ", interpolation 등이 있습니다. active = false로 지정한 프림은 그 아래 자식까지 스테이지에서 빠지지만, 적어 둔 오피니언은 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "오피니언은 지워지지 않",
+    "status": "taught",
+    "lesson": "L-D1-07",
+    "section": "본문 P5",
+    "snippet": "래 자식까지 스테이지에서 빠지지만, 적어 둔 오피니언은 지워지지 않아 다시 true로 바꾸면 돌아옵니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-015",
+  "lessonIds": [
+   "L-D1-07"
+  ],
+  "prereq": [],
+  "concept": "USD는 단위·축을 자동 변환하지 않음",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "metersPerUnit",
+    "status": "taught",
+    "lesson": "L-D1-07",
+    "section": "본문 P2",
+    "snippet": ". ② defaultPrim, upAxis, metersPerUnit, kind, instanceable처럼 해석",
+    "elsewhere": []
+   },
+   {
+    "needle": "100배|누워",
+    "status": "taught",
+    "lesson": "L-D1-07",
+    "section": "본문 P6",
+    "snippet": "와 metersPerUnit이 틀리면 로봇이 누워 있거나 100배 크게 보일 수 있습니다. m",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-016",
+  "lessonIds": [
+   "L-D2-01"
+  ],
+  "prereq": [],
+  "concept": "서브레이어 = 같은 경로에 오피니언을 겹쳐 쌓기",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "서브레이어.{0,60}겹쳐 쌓",
+    "status": "taught",
+    "lesson": "L-D2-01",
+    "section": "본문 P5",
+    "snippet": "2단계. 서브레이어: 겹쳐 쌓기 서브레이어(Sublayer)는 여러 레이어를 '겹쳐 쌓습니다'. 각 레이어가 같은 경로(/World",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-017",
+  "lessonIds": [
+   "L-D2-02"
+  ],
+  "prereq": [],
+  "concept": "L = 로컬(자기 레이어 스택의 오피니언)",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "로컬|Local",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P6",
+    "snippet": "입니다. 강한 것부터 순서대로 외웁니다. L 로컬(Local): 지금 레이어 스택에 직접 적은",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-018",
+  "lessonIds": [
+   "L-D2-02"
+  ],
+  "prereq": [
+   "L-D2-06"
+  ],
+  "concept": "씬의 로컬 배리언트 선택이 레퍼런스된 기본 선택을 이김",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "더 강한 (오피니언|레이어)으로 선택을 바꿀",
+    "status": "taught",
+    "lesson": "L-D2-06",
+    "section": "본문 P5",
+    "snippet": "에셋에서 기본 선택을 정하고, 씬 레이어에서 더 강한 오피니언으로 선택을 바꿀 수 있습니다. 선택은 앱 설정이 아니라 레이",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-019",
+  "lessonIds": [
+   "L-D2-02"
+  ],
+  "prereq": [],
+  "concept": "로컬 오피니언은 레이어 강도와 관계없이 인헤릿보다 강함",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "로컬|Local",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P6",
+    "snippet": "입니다. 강한 것부터 순서대로 외웁니다. L 로컬(Local): 지금 레이어 스택에 직접 적은",
+    "elsewhere": []
+   },
+   {
+    "needle": "인헤릿|Inherits",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P6",
+    "snippet": "직접 적은 값 → '내가 직접 적은 것' I 인헤릿(Inherits): 공통 클래스에서 물려받은",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-020",
+  "lessonIds": [
+   "L-D2-03"
+  ],
+  "prereq": [],
+  "concept": "대안 선택은 배리언트, 무거운 메시는 페이로드(조합)",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "배리언트 세트",
+    "status": "taught",
+    "lesson": "L-D2-03",
+    "section": "본문 P6",
+    "snippet": "3단계. 여러 대안 중 선택 → 배리언트 세트 \"색상/모듈/LOD 등 여러 대안 중 선택\"",
+    "elsewhere": []
+   },
+   {
+    "needle": "페이로드",
+    "status": "taught",
+    "lesson": "L-D2-03",
+    "section": "본문 P2",
+    "snippet": "다 맞는 아크가 정해져 있습니다: 레퍼런스, 페이로드, 배리언트, 서브레이어, 인헤릿, 스페셜라이",
+    "elsewhere": []
+   },
+   {
+    "needle": "조합",
+    "status": "taught",
+    "lesson": "L-D2-03",
+    "section": "본문 P1",
+    "snippet": "게 됩니다. 여러 요구사항이 겹칠 때 아크를 조합하는 법도 익힙니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-021",
+  "lessonIds": [
+   "L-D2-04"
+  ],
+  "prereq": [],
+  "concept": "Unload하면 페이로드로 들어온 프림만 사라짐",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "stage\\.Unload",
+    "status": "taught",
+    "lesson": "L-D2-04",
+    "section": "본문 P7",
+    "snippet": " 안의 자식 프림이 스테이지에 보이지 않고, stage.Unload(경로)로 다시 내리면 페이로드가 가져온 자식",
+    "elsewhere": []
+   },
+   {
+    "needle": "페이로드를 가진 프림 자체는 남",
+    "status": "taught",
+    "lesson": "L-D2-04",
+    "section": "본문 P7",
+    "snippet": "리면 페이로드가 가져온 자식 프림만 사라지며 페이로드를 가진 프림 자체는 남습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-022",
+  "lessonIds": [
+   "L-D2-04"
+  ],
+  "prereq": [],
+  "concept": "프림 경로를 지정한 레퍼런스는 그 서브트리만 가져옴",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "@\\./robot\\.usda@</Robot>|파일과 프림 경로를 지정",
+    "status": "taught",
+    "lesson": "L-D2-04",
+    "section": "본문 P4",
+    "snippet": " 가져와 합성합니다. references = @./robot.usda@</Robot> 처럼 파일과 프림 경로를 지정하며, 프림 경",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-023",
+  "lessonIds": [
+   "L-D2-05"
+  ],
+  "prereq": [],
+  "concept": "원본을 고치지 않고 내 레이어에 오버라이드(active 등)",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "남의 원본 파일을 직접 고치지 않고",
+    "status": "taught",
+    "lesson": "L-D2-05",
+    "section": "본문 P4",
+    "snippet": "1단계. 비파괴 협업이란 비파괴 협업이란 '남의 원본 파일을 직접 고치지 않고, 내 레이어에 내 오피니언만 작성하는 방식'",
+    "elsewhere": []
+   },
+   {
+    "needle": "희소\\(sparse\\) 오버라이드",
+    "status": "taught",
+    "lesson": "L-D2-05",
+    "section": "본문 P5",
+    "snippet": "2단계. 희소(sparse) 오버라이드 레이아웃 팀이 로봇 위치를 바꿀 때 에셋 파",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-024",
+  "lessonIds": [
+   "L-D2-06"
+  ],
+  "prereq": [],
+  "concept": "한 프림에 여러 배리언트 세트, 세트마다 선택 하나",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "여러 배리언트 세트",
+    "status": "taught",
+    "lesson": "L-D2-06",
+    "section": "본문 P4",
+    "snippet": " 두고, 그중 하나를 선택합니다. 한 프림에 여러 배리언트 세트(그리퍼, 색상, LOD)를 둘 수 있고, 세",
+    "elsewhere": []
+   },
+   {
+    "needle": "세트마다 한 번에 하나만",
+    "status": "taught",
+    "lesson": "L-D2-06",
+    "section": "본문 P2",
+    "snippet": "프림에 붙인 '선택 가능한 대안 묶음'이며, 세트마다 한 번에 하나만 선택됩니다. ② 배리언트 선택 자체도 오피니",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-025",
+  "lessonIds": [
+   "L-D2-06"
+  ],
+  "prereq": [],
+  "concept": "특정 프림만 씬 레이어에서 선택 변경",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "씬 레이어에서 더 강한 오피니언으로 선택을 바꿀",
+    "status": "taught",
+    "lesson": "L-D2-06",
+    "section": "본문 P5",
+    "snippet": "니다. 따라서 에셋에서 기본 선택을 정하고, 씬 레이어에서 더 강한 오피니언으로 선택을 바꿀 수 있습니다. 선택은 앱 설정이 아니라 레이",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-026",
+  "lessonIds": [
+   "L-D2-06"
+  ],
+  "prereq": [],
+  "concept": "공통 부분은 배리언트 밖",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "공통.{0,30}밖",
+    "status": "taught",
+    "lesson": "L-D2-06",
+    "section": "본문 P2",
+    "snippet": "한 레이어에서 선택을 바꿀 수 있습니다. ③ 공통 부분은 배리언트 밖, 달라지는 부분만 안에 둡니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "모든 배리언트를 고쳐야",
+    "status": "taught",
+    "lesson": "L-D2-06",
+    "section": "본문 P9",
+    "snippet": " 넣으면 중복이 생기고, 공통 부분 수정 시 모든 배리언트를 고쳐야 합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-027",
+  "lessonIds": [
+   "L-D2-07"
+  ],
+  "prereq": [],
+  "concept": "usdview Layer Stack / Composition 패널",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "Layer Stack / Composition 패널",
+    "status": "taught",
+    "lesson": "L-D2-07",
+    "section": "본문 P9",
+    "snippet": "6단계. 진단 도구 usdview의 Layer Stack / Composition 패널, 또는 Python의 GetPrimStack",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-028",
+  "lessonIds": [
+   "L-D2-07"
+  ],
+  "prereq": [],
+  "concept": "언로드된 페이로드 안의 오피니언은 반영되지 않음",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "언로드된 페이로드 안",
+    "status": "taught",
+    "lesson": "L-D2-07",
+    "section": "본문 P6",
+    "snippet": "로드 상태와 배리언트 로드 상태: 오피니언이 언로드된 페이로드 안에 있지 않은가? 배리언트: 오피니언이 선택되",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-029",
+  "lessonIds": [
+   "L-D2-07"
+  ],
+  "prereq": [],
+  "concept": "경로 오타 over는 새 빈 프림 스펙을 만들 뿐",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "over는 오류 없이 정의되지 않은 새 프림 스펙",
+    "status": "taught",
+    "lesson": "L-D2-07",
+    "section": "본문 P8",
+    "snippet": "집 시도 등을 확인합니다. 경로를 잘못 적은 over는 오류 없이 정의되지 않은 새 프림 스펙을 만들 뿐이라, 원래 프림은 바뀌지 않습니다",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-030",
+  "lessonIds": [
+   "L-D3-01"
+  ],
+  "prereq": [],
+  "concept": "워크스트림 = 한 팀/역할이 책임지는 작업 흐름",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "워크스트림.{0,30}책임지는 작업 흐름",
+    "status": "taught",
+    "lesson": "L-D3-01",
+    "section": "본문 P1",
+    "snippet": "【이 레슨의 목표】 워크스트림(팀이 책임지는 작업 흐름)을 레이어 스택으로 나누는 방법을 알게 됩니",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-031",
+  "lessonIds": [
+   "L-D3-01"
+  ],
+  "prereq": [],
+  "concept": "새 워크스트림은 자기 서브레이어, 강도 순서로 배치",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "워크스트림마다 서브레이어를 하나씩",
+    "status": "taught",
+    "lesson": "L-D3-01",
+    "section": "본문 P2",
+    "snippet": "와 프로퍼티를 책임지는가'부터 정합니다. ② 워크스트림마다 서브레이어를 하나씩 두고, 충돌 시 이겨야 할 작업을 더 강한 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "이겨야 할 작업을 앞",
+    "status": "taught",
+    "lesson": "L-D3-01",
+    "section": "본문 P6",
+    "snippet": "usda, layout.usda]. 충돌 시 이겨야 할 작업을 앞(더 강한 위치)에 둡니다. 여러 팀이 각자 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-032",
+  "lessonIds": [
+   "L-D3-02"
+  ],
+  "prereq": [],
+  "concept": "화살표 = 생산자에서 소비자로 산출물 이동",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "화살표 라벨",
+    "status": "taught",
+    "lesson": "L-D3-02",
+    "section": "본문 P2",
+    "snippet": "니다. ② 생산자, 산출물, 소비자, 검사, 화살표 라벨, 퍼블리시 경계와 소유자가 필요합니다. ③ ",
+    "elsewhere": []
+   },
+   {
+    "needle": "생산자",
+    "status": "taught",
+    "lesson": "L-D3-02",
+    "section": "본문 P2",
+    "snippet": "떤 검사를 거쳐 이동하는지 보여 줍니다. ② 생산자, 산출물, 소비자, 검사, 화살표 라벨, 퍼",
+    "elsewhere": []
+   },
+   {
+    "needle": "소비자",
+    "status": "taught",
+    "lesson": "L-D3-02",
+    "section": "본문 P2",
+    "snippet": "동하는지 보여 줍니다. ② 생산자, 산출물, 소비자, 검사, 화살표 라벨, 퍼블리시 경계와 소유",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-033",
+  "lessonIds": [
+   "L-D3-02"
+  ],
+  "prereq": [],
+  "concept": "변경의 직접 영향은 바로 아래 소비자",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "바로 다음 소비자가 가장 먼저 영향",
+    "status": "taught",
+    "lesson": "L-D3-02",
+    "section": "본문 P6",
+    "snippet": " 둡니다. 상위 단계가 바뀌면 화살표를 따라 바로 다음 소비자가 가장 먼저 영향을 받으므로, 그 소비자에게 먼저 알리고 다시",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-034",
+  "lessonIds": [
+   "L-D3-03"
+  ],
+  "prereq": [],
+  "concept": "프림 이름은 숫자로 시작할 수 없음",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "숫자로 시작하지 않",
+    "status": "taught",
+    "lesson": "L-D3-03",
+    "section": "본문 P2",
+    "snippet": ". ③ 프림 이름은 영문자·숫자·밑줄만 쓰고 숫자로 시작하지 않으며, 버전 번호를 넣지 않습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-035",
+  "lessonIds": [
+   "L-D3-04"
+  ],
+  "prereq": [],
+  "concept": "이름(final)은 버전 식별이 아님: 정확한 버전·승인 기록",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "_approved",
+    "status": "taught",
+    "lesson": "L-D3-04",
+    "section": "본문 P2",
+    "snippet": "페스트)이 필요합니다. ③ 승인은 파일 이름(_approved)이 아니라 누가·언제·어떤 버전을 승인했는지",
+    "elsewhere": []
+   },
+   {
+    "needle": "어떤 버전을 승인",
+    "status": "taught",
+    "lesson": "L-D3-04",
+    "section": "본문 P2",
+    "snippet": "이름(_approved)이 아니라 누가·언제·어떤 버전을 승인했는지로 기록합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-036",
+  "lessonIds": [
+   "L-D3-04"
+  ],
+  "prereq": [],
+  "concept": "유동 경로는 재현 불가, 승인은 고정 버전에",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "유동\\(floating\\)",
+    "status": "taught",
+    "lesson": "L-D3-04",
+    "section": "본문 P1",
+    "snippet": " 관리의 두 목적(편의와 재현)을 구분하고, 유동(floating) 경로와 고정(pinned) 경로를 상황에 맞",
+    "elsewhere": []
+   },
+   {
+    "needle": "고정\\(pinned\\)",
+    "status": "taught",
+    "lesson": "L-D3-04",
+    "section": "본문 P1",
+    "snippet": "을 구분하고, 유동(floating) 경로와 고정(pinned) 경로를 상황에 맞게 고를 수 있게 됩니다. ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-037",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "여러 소비자가 같은 의미로 → 커스텀 스키마",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "여러 소비자.{0,60}같은 의미",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P2",
+    "snippet": " 커스텀 프로퍼티로 충분할 수 있습니다. ③ 여러 소비자가 같은 의미로 읽어야 하면 커스텀 스키마를 고려하되, 유",
+    "elsewhere": []
+   },
+   {
+    "needle": "폴백 값이 정의",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P6",
+    "snippet": "텀 스키마를 고려합니다. 프로퍼티 이름·타입·폴백 값이 정의되고, API 스키마 형태로 기존 프림에 적용",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-038",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "핸드오프: 무엇을 넘기고 무엇을 보장, 어떤 검사 통과",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "무엇을 넘기는지, 무엇을 보장하는지, 어떤 검사를 통과했는지",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P4",
+    "snippet": "가 가장 많이 생깁니다. 좋은 핸드오프에는 '무엇을 넘기는지, 무엇을 보장하는지, 어떤 검사를 통과했는지'가 명시되어야 합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-039",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [
+   "L-D2-04"
+  ],
+  "concept": "defaultPrim이 있어야 경로 없는 레퍼런스가 해석됨",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "defaultPrim",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P4",
+    "snippet": " 각각 0.01, Y가 폴백). 공개 구조는 defaultPrim, 루트 프림의 kind(component 등",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-040",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "계약은 자동 검사로 검증(접수 단계)",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "자동 검사",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P2",
+    "snippet": "습니다. ② 계약은 usdchecker 같은 자동 검사와 '깨끗한 환경'에서 열어 보기로 검증되어야",
+    "elsewhere": []
+   },
+   {
+    "needle": "접수 단계",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P2",
+    "snippet": "야 의미가 있습니다. ③ 계약을 어긴 납품은 접수 단계에서 실패로 처리하고 다시 받습니다. USD는",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-041",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [
+   "L-D1-03"
+  ],
+  "concept": "텍스트 파싱 병목 → .usdc 바이너리(빠른 로딩)",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "측정",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P1",
+    "snippet": "빨라진다'는 막연한 기대 대신, 먼저 병목을 측정하고 그 병목에 맞는 기능이나 절차를 고를 수",
+    "elsewhere": []
+   },
+   {
+    "needle": "\\.usdc.{0,40}(로딩이 빨|빠른 로딩)",
+    "status": "taught",
+    "lesson": "L-D1-03",
+    "section": "본문 P5",
+    "snippet": "2단계. .usdc: 빠르고 작은 바이너리 .usdc는 'Crate'라 불리는 바이너리 포맷입니다. 용량이 작고 로딩이 빨라 대용량 지오메트리나 캐시에 적합합니다. 사",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-042",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "병목에 맞는 해결책: 페이로드는 로딩 제어일 뿐",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "먼저 병목을 측정",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P1",
+    "snippet": "기능을 쓰면 빨라진다'는 막연한 기대 대신, 먼저 병목을 측정하고 그 병목에 맞는 기능이나 절차를 고를 수",
+    "elsewhere": []
+   },
+   {
+    "needle": "페이로드.{0,20}로드 정책",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P5",
+    "snippet": "씬을 여는 데 오래 걸리고 메모리가 부족하면 페이로드 + 로드 정책(LoadNone 후 필요한 부분만 로드), ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-043",
+  "lessonIds": [
+   "L-D4-01"
+  ],
+  "prereq": [],
+  "concept": "시뮬레이션 담당에게는 그 사람의 결과로 말하기",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "관찰 가능한 결과",
+    "status": "taught",
+    "lesson": "L-D4-01",
+    "section": "본문 P1",
+    "snippet": "과를 '기능 목록'이 아니라 '누구에게 어떤 관찰 가능한 결과가 생기는가'로 설명할 수 있게 됩니다. 효과",
+    "elsewhere": []
+   },
+   {
+    "needle": "시뮬레이션 담당",
+    "status": "taught",
+    "lesson": "L-D4-01",
+    "section": "본문 P5",
+    "snippet": "2단계. 엔지니어와 시뮬레이션 담당 레이어 기반 비파괴 편집은 여러 엔지니어가 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-044",
+  "lessonIds": [
+   "L-D4-01"
+  ],
+  "prereq": [],
+  "concept": "의사결정자: 측정된 기준, 목표, 범위, 가정",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "측정 가능한 목표",
+    "status": "taught",
+    "lesson": "L-D4-01",
+    "section": "본문 P9",
+    "snippet": "효과 문장의 세 요소 효과를 약속할 때는 ① 측정 가능한 목표(예: 스프린트당 덮어쓰기 재작업 14건 → ",
+    "elsewhere": []
+   },
+   {
+    "needle": "범위",
+    "status": "taught",
+    "lesson": "L-D4-01",
+    "section": "본문 P2",
+    "snippet": " ③ 효과는 증명된 사실이 아니라 측정 목표·범위·가정을 갖춘 검증할 가설입니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "가정",
+    "status": "taught",
+    "lesson": "L-D4-01",
+    "section": "본문 P2",
+    "snippet": "효과는 증명된 사실이 아니라 측정 목표·범위·가정을 갖춘 검증할 가설입니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-045",
+  "lessonIds": [
+   "L-D4-02"
+  ],
+  "prereq": [],
+  "concept": "씬 델리게이트(UsdImaging)가 스테이지 데이터를 Hydra에 공급",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "씬 델리게이트|Scene Delegate",
+    "status": "taught",
+    "lesson": "L-D4-02",
+    "section": "본문 P2",
+    "snippet": "프레임워크입니다. ② 세 부분으로 나뉩니다. 씬 델리게이트(데이터 공급) → 렌더 인덱스(변경 관리) ",
+    "elsewhere": []
+   },
+   {
+    "needle": "UsdImaging",
+    "status": "taught",
+    "lesson": "L-D4-02",
+    "section": "본문 P5",
+    "snippet": "해하는 형태로 넘겨줍니다. USD 스테이지는 UsdImaging이 이 역할을 합니다. 비유로는 '문서를 인쇄",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-046",
+  "lessonIds": [
+   "L-D4-02"
+  ],
+  "prereq": [],
+  "concept": "새 렌더러를 Hydra에 붙이려면 렌더 델리게이트",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "렌더 델리게이트|Render Delegate",
+    "status": "taught",
+    "lesson": "L-D4-02",
+    "section": "본문 P2",
+    "snippet": "이터 공급) → 렌더 인덱스(변경 관리) → 렌더 델리게이트(실제 그리기). ③ 렌더 델리게이트는 데이터",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-047",
+  "lessonIds": [
+   "L-D4-03"
+  ],
+  "prereq": [],
+  "concept": "같은 씬을 용도별 델리게이트로(실시간/패스 트레이서)",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "Storm",
+    "status": "taught",
+    "lesson": "L-D4-03",
+    "section": "본문 P4",
+    "snippet": "렌더러와 렌더러 설정 렌더 델리게이트와 버전(Storm vs 패스 트레이서)을 맞춥니다. 렌더러 설",
+    "elsewhere": []
+   },
+   {
+    "needle": "패스 트레이서",
+    "status": "taught",
+    "lesson": "L-D4-03",
+    "section": "본문 P4",
+    "snippet": "설정 렌더 델리게이트와 버전(Storm vs 패스 트레이서)을 맞춥니다. 렌더러 설정(샘플 수, 해상도",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-048",
+  "lessonIds": [
+   "L-D4-03"
+  ],
+  "prereq": [],
+  "concept": "리뷰 레이어로 배리언트·카메라·조명 고정",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "리뷰 레이어",
+    "status": "taught",
+    "lesson": "L-D4-03",
+    "section": "본문 P2",
+    "snippet": "다. ③ 리뷰용 카메라·조명·배리언트 선택을 리뷰 레이어로 묶고 렌더러 설정을 문서화해 공유합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-049",
+  "lessonIds": [
+   "L-D4-04"
+  ],
+  "prereq": [],
+  "concept": "하위 의존 기능(배리언트) 보존을 내보내기 후 시험",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "배리언트 구조를 유지|서브레이어/레퍼런스/배리언트 구조",
+    "status": "taught",
+    "lesson": "L-D4-04",
+    "section": "본문 P5",
+    "snippet": "2단계. 컴포지션 보존 서브레이어/레퍼런스/배리언트 구조를 유지하는가, 하나로 평탄화(flatten)",
+    "elsewhere": []
+   },
+   {
+    "needle": "테스트 케이스",
+    "status": "taught",
+    "lesson": "L-D4-04",
+    "section": "본문 P2",
+    "snippet": " 번 열렸다는 것은 관찰 하나일 뿐, 항목별 테스트 케이스를 통과해야 호환성을 말할 수 있습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-050",
+  "lessonIds": [
+   "L-D4-04"
+  ],
+  "prereq": [],
+  "concept": "내보내기가 커스텀 데이터를 잃으면 파이프라인 중간에 쓰지 않음",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "커스텀 프로퍼티·메타데이터를 그대로 보존",
+    "status": "taught",
+    "lesson": "L-D4-04",
+    "section": "본문 P7",
+    "snippet": "단계. 커스텀 데이터와 버전 이해하지 못하는 커스텀 프로퍼티·메타데이터를 그대로 보존하는지 확인합니다. 어떤 USD 버전/스키마 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "왕복",
+    "status": "taught",
+    "lesson": "L-D4-04",
+    "section": "본문 P4",
+    "snippet": " 되는가, 내보내기(export)도 되는가, 왕복(round trip) 시 무엇이 남는가를 확",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-051",
+  "lessonIds": [
+   "L-D4-05"
+  ],
+  "prereq": [],
+  "concept": "1단계는 원본에 충실: 다른 소비자용 변환을 다시 만들 수 있음",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "다른 소비자용 변환을 다시 만들 수",
+    "status": "taught",
+    "lesson": "L-D4-05",
+    "section": "본문 P6",
+    "snippet": "이렇게 나누면 원본 충실 데이터가 남아 있어 다른 소비자용 변환을 다시 만들 수 있습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-052",
+  "lessonIds": [
+   "L-D4-06"
+  ],
+  "prereq": [],
+  "concept": "프로토타입 = 인스턴스들이 공유하는 구조",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "프로토타입\\(prototype\\)",
+    "status": "taught",
+    "lesson": "L-D4-06",
+    "section": "본문 P5",
+    "snippet": "지정하면, 컴포지션이 동일한 프림들은 하나의 프로토타입(prototype)을 공유합니다. 창고 선반 5,000개가 모두",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-053",
+  "lessonIds": [
+   "L-D4-06"
+  ],
+  "prereq": [],
+  "concept": "페이로드(로드 지연) + 인스턴싱(공유) 함께",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "무엇을 로드할지",
+    "status": "taught",
+    "lesson": "L-D4-06",
+    "section": "본문 P1",
+    "snippet": "목표】 대규모 씬의 두 핵심 도구인 페이로드(무엇을 로드할지)와 씬그래프 인스턴싱(로드된 것을 공유)을 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "로드된 것을 공유",
+    "status": "taught",
+    "lesson": "L-D4-06",
+    "section": "본문 P1",
+    "snippet": "이로드(무엇을 로드할지)와 씬그래프 인스턴싱(로드된 것을 공유)을 구분하고, 인스턴싱의 규칙과 포인트 인스",
+    "elsewhere": []
+   },
+   {
+    "needle": "함께 쓸 수",
+    "status": "taught",
+    "lesson": "L-D4-06",
+    "section": "본문 P9",
+    "snippet": "cer)가 적합합니다. 페이로드와 인스턴싱은 함께 쓸 수 있으며(인스턴스 안에 페이로드), 효과는 실",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-054",
+  "lessonIds": [
+   "L-D4-07"
+  ],
+  "prereq": [],
+  "concept": "신뢰할 사례: 범위, 기간, 기준값, 목표",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "기준값\\(baseline\\)",
+    "status": "taught",
+    "lesson": "L-D4-07",
+    "section": "본문 P4",
+    "snippet": " 기준값 현재 문제: 지금 무엇이 문제인가? 기준값(baseline)을 측정해 제시합니다(예: 셀 레이아웃 변경 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "수용 증거",
+    "status": "taught",
+    "lesson": "L-D4-07",
+    "section": "본문 P2",
+    "snippet": "(기준값), 제안 변경, 기대 결과, 비용, 수용 증거, 대안의 여섯 요소입니다. ② 렌더 이미지나",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-01-055",
+  "lessonIds": [
+   "L-D4-08"
+  ],
+  "prereq": [],
+  "concept": "OpenUSD는 오픈소스, AOUSD 회원 불필요",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "2016년에 오픈소스",
+    "status": "taught",
+    "lesson": "L-D4-08",
+    "section": "본문 P2",
+    "snippet": "USD는 Pixar가 영화 제작용으로 만들어 2016년에 오픈소스로 공개했습니다. ② AOUSD는 2023년 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "누구나 도입",
+    "status": "taught",
+    "lesson": "L-D4-08",
+    "section": "본문 P4",
+    "snippet": "A나 Apple이 만든 독점 포맷이 아니므로 누구나 도입할 수 있습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-001",
+  "lessonIds": [
+   "L-D1-01"
+  ],
+  "prereq": [],
+  "concept": "프림 경로 = 계층에서 그 프림의 위치",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "경로\\(Path\\)로 찾",
+    "status": "taught",
+    "lesson": "L-D1-01",
+    "section": "본문 P6",
+    "snippet": "이고, /World/Robot/Base 같은 경로(Path)로 찾습니다. 컴퓨터의 폴더 경로를 읽는 방식과 같",
+    "elsewhere": []
+   },
+   {
+    "needle": "부모와 자식",
+    "status": "taught",
+    "lesson": "L-D1-01",
+    "section": "본문 P6",
+    "snippet": "요소 하나하나가 프림입니다. 프림은 폴더처럼 부모와 자식 관계로 쌓이고, /World/Robot/Ba",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-002",
+  "lessonIds": [
+   "L-D1-01"
+  ],
+  "prereq": [],
+  "concept": "어트리뷰트는 프림의 프로퍼티(자식 프림이 아님)",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "실제 데이터는 프로퍼티에",
+    "status": "taught",
+    "lesson": "L-D1-01",
+    "section": "본문 P7",
+    "snippet": " 물체가 가진 실제 데이터 프림은 그릇이고, 실제 데이터는 프로퍼티에 담깁니다. 프로퍼티는 두 종류뿐입니다. • ",
+    "elsewhere": []
+   },
+   {
+    "needle": "어트리뷰트",
+    "status": "taught",
+    "lesson": "L-D1-01",
+    "section": "본문 P7",
+    "snippet": " 담깁니다. 프로퍼티는 두 종류뿐입니다. • 어트리뷰트(Attribute): 크기, 질량, 위치처럼",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-003",
+  "lessonIds": [
+   "L-D1-02"
+  ],
+  "prereq": [],
+  "concept": "릴레이션십 타깃 = 프림 또는 프로퍼티 경로",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "다른 프림이나 프로퍼티를 가리키는 경로",
+    "status": "taught",
+    "lesson": "L-D1-02",
+    "section": "본문 P2",
+    "snippet": " 따라 바뀔 수 있습니다. ② 릴레이션십 = 다른 프림이나 프로퍼티를 가리키는 경로(타깃)를 담고, 타임 샘플은 가질 수 없습니",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-004",
+  "lessonIds": [
+   "L-D1-02"
+  ],
+  "prereq": [],
+  "concept": "릴레이션십은 여러 타깃을 가짐",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "여러 타깃",
+    "status": "taught",
+    "lesson": "L-D1-02",
+    "section": "본문 P6",
+    "snippet": "body1)를 나타냅니다. 릴레이션십 하나는 여러 타깃을 가질 수 있습니다(예: rel target",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-005",
+  "lessonIds": [
+   "L-D1-03"
+  ],
+  "prereq": [],
+  "concept": ".usd는 텍스트/바이너리 모두, 내용을 보고 판단",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "\\.usd는 텍스트일 수도, 바이너리일 수도",
+    "status": "taught",
+    "lesson": "L-D1-03",
+    "section": "본문 P6",
+    "snippet": ".usd: 내용을 보고 판단하는 범용 확장자 .usd는 텍스트일 수도, 바이너리일 수도 있는 범용 확장자입니다. 파일 내용을 보고 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-006",
+  "lessonIds": [
+   "L-D1-03"
+  ],
+  "prereq": [],
+  "concept": "usdcat으로 포맷 변환(같은 내용)",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "usdcat",
+    "status": "taught",
+    "lesson": "L-D1-03",
+    "section": "본문 P8",
+    "snippet": "이라서 쓰는 것이 아닙니다. 포맷 간 변환은 usdcat 도구로 합니다(예: usdcat robot.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-007",
+  "lessonIds": [
+   "L-D1-04"
+  ],
+  "prereq": [],
+  "concept": "PhysicsRigidBodyAPI는 UsdPhysics, UsdGeom 아님",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "UsdPhysics.{0,30}리지드 바디",
+    "status": "taught",
+    "lesson": "L-D1-04",
+    "section": "본문 P5",
+    "snippet": ", 스키닝, 스켈레탈 애니메이션을 다룹니다. UsdPhysics는 리지드 바디, 충돌체, 질량, 조인트, 물리 씬을 다룹니",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-008",
+  "lessonIds": [
+   "L-D1-04"
+  ],
+  "prereq": [],
+  "concept": "USD는 기술, 동작은 각 런타임이 수행",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "기술\\(description\\)과 실행\\(behavior\\)",
+    "status": "taught",
+    "lesson": "L-D1-04",
+    "section": "본문 P6",
+    "snippet": "3단계. 기술(description)과 실행(behavior)의 구분 USD 파일에 \"이 링크는 질량 2k",
+    "elsewhere": []
+   },
+   {
+    "needle": "런타임",
+    "status": "taught",
+    "lesson": "L-D1-04",
+    "section": "본문 P1",
+    "snippet": "on)'만 하고 '실행(behavior)'은 런타임이 한다는 차이를 설명할 수 있게 됩니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-009",
+  "lessonIds": [
+   "L-D1-05"
+  ],
+  "prereq": [],
+  "concept": "API 스키마는 타입을 바꾸지 않고 프로퍼티 추가",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "타입을 바꾸지 않고",
+    "status": "taught",
+    "lesson": "L-D1-05",
+    "section": "본문 P2",
+    "snippet": " 프림마다 하나뿐입니다. ③ API 스키마는 타입을 바꾸지 않고 기능을 덧붙이며, 여러 개를 함께 적용할 수",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-010",
+  "lessonIds": [
+   "L-D1-05"
+  ],
+  "prereq": [],
+  "concept": "스키마 = 툴들이 공유하는 합의된 의미",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "합의된 의미",
+    "status": "taught",
+    "lesson": "L-D1-05",
+    "section": "본문 P2",
+    "snippet": "3줄 요약】 ① 스키마 = USD 데이터에 '합의된 의미'를 주는 설계도입니다. ② 타입 스키마는 프",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-011",
+  "lessonIds": [
+   "L-D1-06"
+  ],
+  "prereq": [],
+  "concept": "USDA timeSamples 문법",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "\\.timeSamples = \\{",
+    "status": "taught",
+    "lesson": "L-D1-06",
+    "section": "본문 P4",
+    "snippet": "타임코드에서의 값입니다. double size.timeSamples = { 0: 0.4, 24: 0.8 } 처럼 작성합",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-012",
+  "lessonIds": [
+   "L-D1-06"
+  ],
+  "prereq": [],
+  "concept": "실수 타입은 선형 보간",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "double/float 계열은 기본적으로 선형 보간",
+    "status": "taught",
+    "lesson": "L-D1-06",
+    "section": "본문 P7",
+    "snippet": "의 값: 보간 샘플 사이의 값은 보간됩니다. double/float 계열은 기본적으로 선형 보간(linear)되고, string·token·",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-013",
+  "lessonIds": [
+   "L-D1-06"
+  ],
+  "prereq": [],
+  "concept": "Default 질의는 샘플을 무시하고 기본값을 찾음",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "Usd\\.TimeCode\\.Default\\(\\)",
+    "status": "taught",
+    "lesson": "L-D1-06",
+    "section": "본문 P5",
+    "snippet": "본값 = 0프레임 값'이 아닙니다. 기본값은 Usd.TimeCode.Default()로 질의하는 별도의 값입니다. 타임 샘플만 있",
+    "elsewhere": []
+   },
+   {
+    "needle": "강한 쪽에 타임 샘플|가려집니다",
+    "status": "taught",
+    "lesson": "L-D1-06",
+    "section": "본문 P2",
+    "snippet": " 기본값만 있으면 약한 레이어의 타임 샘플은 가려집니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-014",
+  "lessonIds": [
+   "L-D1-07"
+  ],
+  "prereq": [],
+  "concept": "metersPerUnit = 1단위가 몇 미터인지",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "metersPerUnit\\(1단위가 몇 미터인지\\)",
+    "status": "taught",
+    "lesson": "L-D1-07",
+    "section": "본문 P4",
+    "snippet": " 대상 프림), upAxis(Y 또는 Z), metersPerUnit(1단위가 몇 미터인지), timeCodesPerSecond, sta",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-015",
+  "lessonIds": [
+   "L-D1-07"
+  ],
+  "prereq": [],
+  "concept": "kind는 프림 메타데이터",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "프림 메타데이터에는 kind",
+    "status": "taught",
+    "lesson": "L-D1-07",
+    "section": "본문 P5",
+    "snippet": "2단계. 프림과 프로퍼티 메타데이터 프림 메타데이터에는 kind(component/assembly 등 모델 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-016",
+  "lessonIds": [
+   "L-D2-01"
+  ],
+  "prereq": [],
+  "concept": "아크 = 다른 곳의 오피니언을 프림으로 가져오는 연결",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "합치는 방법 하나하나를 컴포지션 아크",
+    "status": "taught",
+    "lesson": "L-D2-01",
+    "section": "본문 P4",
+    "snippet": " 바꿀 수 있다는 것이 가장 큰 장점입니다. 합치는 방법 하나하나를 컴포지션 아크라고 부릅니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-017",
+  "lessonIds": [
+   "L-D2-01"
+  ],
+  "prereq": [
+   "L-D2-03"
+  ],
+  "concept": "스페셜라이즈는 가장 약해서 거의 모든 오피니언이 이김",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "스페셜라이즈",
+    "status": "taught",
+    "lesson": "L-D2-01",
+    "section": "본문 P1",
+    "snippet": "퍼런스, 페이로드, 배리언트 세트, 인헤릿, 스페셜라이즈, 리로케이트)가 각각 어떤 일을 하는지 한 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "가장 약한",
+    "status": "taught",
+    "lesson": "L-D2-03",
+    "section": "본문 P8",
+    "snippet": " 있게\"는 스페셜라이즈입니다. 스페셜라이즈는 가장 약한 아크라서 다른 어떤 오피니언도 이 기본값을 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-018",
+  "lessonIds": [
+   "L-D2-02"
+  ],
+  "prereq": [],
+  "concept": "LIVERPS의 E = 리로케이트",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "리로케이트|Relocates",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P7",
+    "snippet": "PS】 최신 OpenUSD는 V와 R 사이에 리로케이트(Relocates, E)를 넣어 LIVERP",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-019",
+  "lessonIds": [
+   "L-D2-02"
+  ],
+  "prereq": [],
+  "concept": "인헤릿(I)은 레퍼런스(R)보다 강함",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "LIVRPS",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P2",
+    "snippet": "서브레이어 > 뒤쪽 서브레이어)와 아크 순서 LIVRPS입니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "인헤릿|Inherits",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P6",
+    "snippet": "직접 적은 값 → '내가 직접 적은 것' I 인헤릿(Inherits): 공통 클래스에서 물려받은",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-020",
+  "lessonIds": [
+   "L-D2-03"
+  ],
+  "prereq": [
+   "L-D2-01"
+  ],
+  "concept": "합성된 프림 경로를 옮겨 보이게 하는 것은 리로케이트",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "리로케이트\\(Relocates\\)는 컴포지션된 프림의 경로를",
+    "status": "taught",
+    "lesson": "L-D2-01",
+    "section": "본문 P8",
+    "snippet": "오피니언을 여러 프림에 한꺼번에 전파합니다. 리로케이트(Relocates)는 컴포지션된 프림의 경로를 다른 위치로 옮겨 보이게 합니다(최신 USD",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-021",
+  "lessonIds": [
+   "L-D2-03"
+  ],
+  "prereq": [],
+  "concept": "요구사항 조합: 배리언트 + instanceable 레퍼런스 + 페이로드",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "instanceable 레퍼런스",
+    "status": "taught",
+    "lesson": "L-D2-03",
+    "section": "본문 P4",
+    "snippet": "두 경로에 놓을 수 없습니다. 반복이 많다면 instanceable 레퍼런스를 고려합니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "조합",
+    "status": "taught",
+    "lesson": "L-D2-03",
+    "section": "본문 P1",
+    "snippet": "게 됩니다. 여러 요구사항이 겹칠 때 아크를 조합하는 법도 익힙니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-022",
+  "lessonIds": [
+   "L-D2-04"
+  ],
+  "prereq": [],
+  "concept": "식별·바운딩 정보는 페이로드 밖",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "바운딩 정보",
+    "status": "taught",
+    "lesson": "L-D2-04",
+    "section": "본문 P8",
+    "snippet": "록, 이름·kind·assetInfo·간단한 바운딩 정보 같은 식별 정보는 페이로드 '바깥'에 두고 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "페이로드 '바깥'",
+    "status": "taught",
+    "lesson": "L-D2-04",
+    "section": "본문 P8",
+    "snippet": "nfo·간단한 바운딩 정보 같은 식별 정보는 페이로드 '바깥'에 두고 무거운 메시는 '안'에 둡니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-023",
+  "lessonIds": [
+   "L-D2-04"
+  ],
+  "prereq": [],
+  "concept": "defaultPrim 대상이 없으면 레퍼런스 해석 실패",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "해석되지 않고 컴포지션 오류",
+    "status": "taught",
+    "lesson": "L-D2-04",
+    "section": "본문 P5",
+    "snippet": "가져올지 정할 수 없습니다. 이때 레퍼런스는 해석되지 않고 컴포지션 오류(경고)가 기록되며, 그 프림에는 아무것도 합",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-024",
+  "lessonIds": [
+   "L-D2-05"
+  ],
+  "prereq": [],
+  "concept": "비파괴 편집: 원본은 그대로, 내 레이어에 오피니언",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "남의 원본 파일을 직접 고치지 않고, 내 레이어에",
+    "status": "taught",
+    "lesson": "L-D2-05",
+    "section": "본문 P4",
+    "snippet": "1단계. 비파괴 협업이란 비파괴 협업이란 '남의 원본 파일을 직접 고치지 않고, 내 레이어에 내 오피니언만 작성하는 방식'입니다. 로봇 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-025",
+  "lessonIds": [
+   "L-D2-05"
+  ],
+  "prereq": [],
+  "concept": "충돌은 강도가 아니라 소유권 합의로",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "소유권과 의도를 팀 간에 합의",
+    "status": "taught",
+    "lesson": "L-D2-05",
+    "section": "본문 P7",
+    "snippet": "두 보존했다고 충돌이 해결된 것이 아니므로, 소유권과 의도를 팀 간에 합의해야 합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-026",
+  "lessonIds": [
+   "L-D2-06"
+  ],
+  "prereq": [],
+  "concept": "배리언트 선택은 레이어에 적히는 메타데이터",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "선택' 자체도 오피니언\\(메타데이터\\)",
+    "status": "taught",
+    "lesson": "L-D2-06",
+    "section": "본문 P5",
+    "snippet": "2단계. 선택도 오피니언이다 배리언트 '선택' 자체도 오피니언(메타데이터)입니다. 따라서 에셋에서 기본 선택을 정하고,",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-027",
+  "lessonIds": [
+   "L-D2-06"
+  ],
+  "prereq": [
+   "L-D2-04"
+  ],
+  "concept": "배리언트 안 페이로드는 로드 전까지 언로드 상태",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "배리언트 안에는.{0,40}페이로드",
+    "status": "taught",
+    "lesson": "L-D2-06",
+    "section": "본문 P7",
+    "snippet": "계. 배리언트 안에는 무엇이든 넣을 수 있다 배리언트 안에는 어트리뷰트 값뿐 아니라 자식 프림, 레퍼런스, 페이로드 등 어떤 오피니언이든 넣을 수 있습니다. 예",
+    "elsewhere": []
+   },
+   {
+    "needle": "LoadNone",
+    "status": "taught",
+    "lesson": "L-D2-04",
+    "section": "본문 P7",
+    "snippet": "age.Open(path, Usd.Stage.LoadNone)은 페이로드를 로드하지 않고 엽니다. 이후 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-028",
+  "lessonIds": [
+   "L-D2-07"
+  ],
+  "prereq": [
+   "L-D1-01"
+  ],
+  "concept": "세션 레이어는 루트 레이어 스택보다 강함",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "세션 레이어",
+    "status": "taught",
+    "lesson": "L-D1-01",
+    "section": "본문 P8",
+    "snippet": ". 알아 둘 레이어 두 가지: 루트 레이어와 세션 레이어 • 루트 레이어: 스테이지를 열 때 시작점이",
+    "elsewhere": []
+   },
+   {
+    "needle": "루트 레이어보다 강",
+    "status": "taught",
+    "lesson": "L-D1-01",
+    "section": "본문 P8",
+    "snippet": "이지를 열면 함께 생기는 임시 레이어입니다. 루트 레이어보다 강해서 여기에 적은 값이 우선하고, 기본적으로 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-029",
+  "lessonIds": [
+   "L-D2-07"
+  ],
+  "prereq": [],
+  "concept": "인스턴스 프록시는 편집 불가",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "인스턴스 프록시 편집 시도",
+    "status": "taught",
+    "lesson": "L-D2-07",
+    "section": "본문 P8",
+    "snippet": "림 경로 오타, active = false, 인스턴스 프록시 편집 시도 등을 확인합니다. 경로를 잘못 적은 over",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-030",
+  "lessonIds": [
+   "L-D3-01"
+  ],
+  "prereq": [],
+  "concept": "팀 레이어에는 그 팀 책임 오피니언만",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "어떤 팀이 어떤 프림 경로와 프로퍼티를 작성",
+    "status": "taught",
+    "lesson": "L-D3-01",
+    "section": "본문 P5",
+    "snippet": "2단계. 책임 정의 어떤 팀이 어떤 프림 경로와 프로퍼티를 작성하는가? 무엇을 입력으로 받고 무엇을 출력(퍼",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-031",
+  "lessonIds": [
+   "L-D3-01"
+  ],
+  "prereq": [],
+  "concept": "같은 프림: 프로퍼티 소유 합의 + 팀별 레이어",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "네임스페이스",
+    "status": "taught",
+    "lesson": "L-D3-01",
+    "section": "본문 P7",
+    "snippet": "어느 팀이 어떤 프로퍼티를 쓰는지 이름 앞에 네임스페이스(예: physics:..., sensor:.",
+    "elsewhere": []
+   },
+   {
+    "needle": "팀마다 서브레이어를 하나씩",
+    "status": "taught",
+    "lesson": "L-D3-01",
+    "section": "본문 P7",
+    "snippet": "1에 값을 적어야 할 때도 원칙은 같습니다. 팀마다 서브레이어를 하나씩 두고, 어느 팀이 어떤 프로퍼티를 쓰는지 이",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-032",
+  "lessonIds": [
+   "L-D3-02"
+  ],
+  "prereq": [],
+  "concept": "검사 = 다음 단계로 가기 전 통과해야 할 검증",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "검사\\(Check\\)",
+    "status": "taught",
+    "lesson": "L-D3-02",
+    "section": "본문 P5",
+    "snippet": "2단계. 검사와 화살표 라벨 검사(Check)는 에셋 검증(usdchecker 등), 단위",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-033",
+  "lessonIds": [
+   "L-D3-03"
+  ],
+  "prereq": [],
+  "concept": "씬 배치(placement) = 프림 경로",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "씬 배치\\(placement\\)",
+    "status": "taught",
+    "lesson": "L-D3-03",
+    "section": "본문 P5",
+    "snippet": "인가입니다(GripperTwoFinger). 씬 배치(placement)는 씬 어디에 놓였는가입니다(/Cell/Rob",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-034",
+  "lessonIds": [
+   "L-D3-04"
+  ],
+  "prereq": [],
+  "concept": "매니페스트 = 모든 에셋과 의존성(텍스처 포함)의 정확한 버전",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "의존성\\(텍스처 포함\\)의 정확한 버전 목록",
+    "status": "taught",
+    "lesson": "L-D3-04",
+    "section": "본문 P2",
+    "snippet": ".0)를 씁니다. ② 재현하려면 모든 에셋과 의존성(텍스처 포함)의 정확한 버전 목록(매니페스트)이 필요합니다. ③ 승인은 파일 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-035",
+  "lessonIds": [
+   "L-D3-04"
+  ],
+  "prereq": [],
+  "concept": "작업 중 유동, 리뷰는 고정",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "유동\\(floating\\)",
+    "status": "taught",
+    "lesson": "L-D3-04",
+    "section": "본문 P1",
+    "snippet": " 관리의 두 목적(편의와 재현)을 구분하고, 유동(floating) 경로와 고정(pinned) 경로를 상황에 맞",
+    "elsewhere": []
+   },
+   {
+    "needle": "고정\\(pinned\\)",
+    "status": "taught",
+    "lesson": "L-D3-04",
+    "section": "본문 P1",
+    "snippet": "을 구분하고, 유동(floating) 경로와 고정(pinned) 경로를 상황에 맞게 고를 수 있게 됩니다. ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-036",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "확장 순서: 기존 스키마 → 커스텀 프로퍼티 → 커스텀 스키마",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "기존 스키마",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P1",
+    "snippet": "D에 표준으로 없는 데이터를 담아야 할 때, 기존 스키마 → 커스텀 프로퍼티 → 커스텀 스키마 순서로",
+    "elsewhere": []
+   },
+   {
+    "needle": "커스텀 프로퍼티",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P1",
+    "snippet": "는 데이터를 담아야 할 때, 기존 스키마 → 커스텀 프로퍼티 → 커스텀 스키마 순서로 확장 방법을 고를 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "커스텀 스키마",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P1",
+    "snippet": "할 때, 기존 스키마 → 커스텀 프로퍼티 → 커스텀 스키마 순서로 확장 방법을 고를 수 있게 됩니다. ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-037",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "핸드오프는 모든 의존성을 명시",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "레이어 의존성",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P5",
+    "snippet": "2단계. 의존성의 네 종류 레이어 의존성은 서브레이어, 레퍼런스, 페이로드로 연결된 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "에셋 의존성",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P5",
+    "snippet": ", 레퍼런스, 페이로드로 연결된 파일입니다. 에셋 의존성은 텍스처, MDL/셰이더 파일 등입니다. 버",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-038",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "텍스처는 에셋 의존성, 함께 넘겨야 함",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "에셋 의존성은 텍스처",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P5",
+    "snippet": ", 레퍼런스, 페이로드로 연결된 파일입니다. 에셋 의존성은 텍스처, MDL/셰이더 파일 등입니다. 버전 의존성",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-039",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "규칙 위반 납품은 접수 단계에서 실패 처리",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "접수 단계의 검증은 이 납품을 '실패'",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P8",
+    "snippet": "인은 미터·Z-up을 요구한다고 해 봅시다. 접수 단계의 검증은 이 납품을 '실패'로 처리하고, 단위와 축을 제대로 선언해 다시",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-040",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "축·단위가 계약과 다르면 실패 또는 기록된 변환",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "문서로 기록된 변환 절차",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P8",
+    "snippet": ", 단위와 축을 제대로 선언해 다시 보내거나 문서로 기록된 변환 절차를 거치도록 요구해야 합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-041",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "인스턴싱 = 반복 물체의 메모리 병목",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "수천 개 반복",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P6",
+    "snippet": " 인스턴싱 같은 물체(선반, 로봇, 부품)가 수천 개 반복되어 메모리·씬 그래프가 비대하면 인스턴싱(i",
+    "elsewhere": []
+   },
+   {
+    "needle": "인스턴싱",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P2",
+    "snippet": "병목마다 맞는 해결책이 다릅니다: 페이로드, 인스턴싱, 소유권 규칙, 프로세스 정비. ③ 변경 후",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-042",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "대표 씬에서 다시 측정",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "대표성 있는 씬",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P9",
+    "snippet": "6단계. 대표 씬에서 다시 측정 변경 후에는 대표성 있는 씬(실제 규모와 비슷한 씬)에서 다시 측정해 효",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-043",
+  "lessonIds": [
+   "L-D4-01"
+  ],
+  "prereq": [],
+  "concept": "효과에는 남은 통합 작업과 전제를 함께",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "남은 통합 작업",
+    "status": "taught",
+    "lesson": "L-D4-01",
+    "section": "본문 P2",
+    "snippet": "과로 말합니다. ② 전제(툴 지원, 교육)와 남은 통합 작업을 함께 적습니다. ③ 효과는 증명된 사실이 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-044",
+  "lessonIds": [
+   "L-D4-02"
+  ],
+  "prereq": [],
+  "concept": "Hydra는 프레임워크, Storm은 렌더 델리게이트",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "Storm",
+    "status": "taught",
+    "lesson": "L-D4-02",
+    "section": "본문 P6",
+    "snippet": "고 그릴 대상을 관리 ↓ [렌더 델리게이트] Storm(실시간 미리보기), 고품질 렌더러, 센서 시",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-045",
+  "lessonIds": [
+   "L-D4-02"
+  ],
+  "prereq": [],
+  "concept": "렌더 인덱스 = 변경 추적과 그릴 객체 관리",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "렌더 인덱스|Render Index",
+    "status": "taught",
+    "lesson": "L-D4-02",
+    "section": "본문 P2",
+    "snippet": " 나뉩니다. 씬 델리게이트(데이터 공급) → 렌더 인덱스(변경 관리) → 렌더 델리게이트(실제 그리기",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-046",
+  "lessonIds": [
+   "L-D4-03"
+  ],
+  "prereq": [],
+  "concept": "승인용 기준 렌더러·설정을 하나로 정해 문서화",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "렌더러 설정을 문서화",
+    "status": "taught",
+    "lesson": "L-D4-03",
+    "section": "본문 P2",
+    "snippet": "라·조명·배리언트 선택을 리뷰 레이어로 묶고 렌더러 설정을 문서화해 공유합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-047",
+  "lessonIds": [
+   "L-D4-04"
+  ],
+  "prereq": [],
+  "concept": "가져오기, 내보내기, 왕복을 모두 시험",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "가져오기\\(import\\)",
+    "status": "taught",
+    "lesson": "L-D4-04",
+    "section": "본문 P4",
+    "snippet": "1단계. 데이터 방향 가져오기(import)만 되는가, 내보내기(export)도 되는가,",
+    "elsewhere": []
+   },
+   {
+    "needle": "내보내기\\(export\\)",
+    "status": "taught",
+    "lesson": "L-D4-04",
+    "section": "본문 P4",
+    "snippet": "이터 방향 가져오기(import)만 되는가, 내보내기(export)도 되는가, 왕복(round trip) 시 무",
+    "elsewhere": []
+   },
+   {
+    "needle": "왕복\\(round trip\\)",
+    "status": "taught",
+    "lesson": "L-D4-04",
+    "section": "본문 P4",
+    "snippet": " 되는가, 내보내기(export)도 되는가, 왕복(round trip) 시 무엇이 남는가를 확인합니다. USD를 잘",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-048",
+  "lessonIds": [
+   "L-D4-04"
+  ],
+  "prereq": [],
+  "concept": "수용 기준은 하위 파이프라인이 기대는 기능에서",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "하위 파이프라인이 실제로 기대는",
+    "status": "taught",
+    "lesson": "L-D4-04",
+    "section": "본문 P9",
+    "snippet": "환성을 말할 수 있습니다. 점검 항목은 우리 하위 파이프라인이 실제로 기대는 데이터와 기능(예: 배리언트 전환, 커스텀 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-049",
+  "lessonIds": [
+   "L-D4-05"
+  ],
+  "prereq": [],
+  "concept": "다른 포맷을 USD처럼 읽게 = Sdf file format plugin",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "Sdf file format plugin",
+    "status": "taught",
+    "lesson": "L-D4-05",
+    "section": "본문 P9",
+    "snippet": " USD처럼 읽게 해주는 파일 포맷 플러그인(Sdf file format plugin) 등이 있습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-050",
+  "lessonIds": [
+   "L-D4-05"
+  ],
+  "prereq": [],
+  "concept": "원본 충실 1단계 + 시뮬레이션용 2단계",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "1단계\\(추출\\)",
+    "status": "taught",
+    "lesson": "L-D4-05",
+    "section": "본문 P6",
+    "snippet": "3단계. 2단계 교환 패턴 1단계(추출)는 원본 데이터를 최대한 충실하게 USD로 옮",
+    "elsewhere": []
+   },
+   {
+    "needle": "시뮬레이션용이라면 조인트",
+    "status": "taught",
+    "lesson": "L-D4-05",
+    "section": "본문 P7",
+    "snippet": " 없고 형상·재질만 맞으면 될 수 있습니다. 시뮬레이션용이라면 조인트·질량·충돌체가 필수입니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-051",
+  "lessonIds": [
+   "L-D4-06"
+  ],
+  "prereq": [],
+  "concept": "페이로드와 인스턴싱은 함께 쓸 수 있음",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "함께 쓸 수 있으며\\(인스턴스 안에 페이로드\\)",
+    "status": "taught",
+    "lesson": "L-D4-06",
+    "section": "본문 P9",
+    "snippet": "cer)가 적합합니다. 페이로드와 인스턴싱은 함께 쓸 수 있으며(인스턴스 안에 페이로드), 효과는 실제 규모의 대표 씬에서 측정해야 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-052",
+  "lessonIds": [
+   "L-D4-07"
+  ],
+  "prereq": [],
+  "concept": "기준값 = 변경 전 현재 문제의 측정값",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "기준값\\(baseline\\)을 측정",
+    "status": "taught",
+    "lesson": "L-D4-07",
+    "section": "본문 P4",
+    "snippet": " 기준값 현재 문제: 지금 무엇이 문제인가? 기준값(baseline)을 측정해 제시합니다(예: 셀 레이아웃 변경 반영에 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-053",
+  "lessonIds": [
+   "L-D4-07"
+  ],
+  "prereq": [],
+  "concept": "비교 가능한 조건으로 측정해야 증거",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "기준값",
+    "status": "taught",
+    "lesson": "L-D4-07",
+    "section": "본문 P2",
+    "snippet": ": 3줄 요약】 ① 도입 사례 = 현재 문제(기준값), 제안 변경, 기대 결과, 비용, 수용 증",
+    "elsewhere": []
+   },
+   {
+    "needle": "결과'를 측정|결과를 측정",
+    "status": "taught",
+    "lesson": "L-D4-07",
+    "section": "본문 P2",
+    "snippet": "가 아니라 핸드오프 시간, 재작업 건수 같은 결과를 측정합니다. ③ 목표에 못 미치면 미리 정한 기준",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-054",
+  "lessonIds": [
+   "L-D4-08"
+  ],
+  "prereq": [],
+  "concept": "공식 문서는 openusd.org와 오픈소스 저장소",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "openusd\\.org",
+    "status": "taught",
+    "lesson": "L-D4-08",
+    "section": "본문 P6",
+    "snippet": "3단계. 커뮤니티 자원 오픈소스 저장소와 openusd.org 공식 문서(API, 스펙, 툴셋), NVID",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-02-055",
+  "lessonIds": [
+   "L-D4-08"
+  ],
+  "prereq": [],
+  "concept": "AOUSD 사양 문서화 → 여러 구현의 상호운용성",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "사양\\(specification\\)을 문서화",
+    "status": "taught",
+    "lesson": "L-D4-08",
+    "section": "본문 P5",
+    "snippet": "ation 산하에 있습니다. OpenUSD의 사양(specification)을 문서화하고 표준화하여 여러 산업과 툴 간 상호운용성",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-001",
+  "lessonIds": [
+   "L-D1-01"
+  ],
+  "prereq": [],
+  "concept": "오피니언 = 레이어에 적힌 값, 여러 레이어가 서로 다른 오피니언 가능",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "오피니언\\(Opinion\\)",
+    "status": "taught",
+    "lesson": "L-D1-01",
+    "section": "본문 P4",
+    "snippet": "SD에서는 레이어에 적힌 이런 값 하나하나를 오피니언(Opinion)이라고 부릅니다. 이름 그대로 여러 레이어가 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "서로 다른 오피니언",
+    "status": "taught",
+    "lesson": "L-D1-01",
+    "section": "본문 P4",
+    "snippet": " 이름 그대로 여러 레이어가 같은 값에 대해 서로 다른 오피니언을 낼 수 있습니다. 레이어 하나는 완성된 장",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-002",
+  "lessonIds": [
+   "L-D1-01"
+  ],
+  "prereq": [],
+  "concept": "세션 레이어: 루트보다 강하고 기본적으로 저장되지 않음",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "세션 레이어",
+    "status": "taught",
+    "lesson": "L-D1-01",
+    "section": "본문 P8",
+    "snippet": ". 알아 둘 레이어 두 가지: 루트 레이어와 세션 레이어 • 루트 레이어: 스테이지를 열 때 시작점이",
+    "elsewhere": []
+   },
+   {
+    "needle": "저장되지 않",
+    "status": "taught",
+    "lesson": "L-D1-01",
+    "section": "본문 P8",
+    "snippet": "적은 값이 우선하고, 기본적으로 파일과 함께 저장되지 않습니다. 뷰어에서 잠깐 물체를 숨겨 보는 것처",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-003",
+  "lessonIds": [
+   "L-D1-02"
+  ],
+  "prereq": [],
+  "concept": "어트리뷰트만 타임 샘플 가능, 릴레이션십은 불가",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "기본값\\(default\\)과 시간별 값\\(time samples\\)을 가질 수 있",
+    "status": "taught",
+    "lesson": "L-D1-02",
+    "section": "본문 P5",
+    "snippet": "트는 시간에 따라 변할 수 있다 어트리뷰트는 기본값(default)과 시간별 값(time samples)을 가질 수 있어 애니메이션이 가능합니다. 'uniform'",
+    "elsewhere": []
+   },
+   {
+    "needle": "릴레이션십은 타임 샘플을 가질 수 없",
+    "status": "taught",
+    "lesson": "L-D1-02",
+    "section": "본문 P7",
+    "snippet": "4단계. 릴레이션십은 타임 샘플을 가질 수 없다 릴레이션십은 타임 샘플을 가질 수 없습니다",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-004",
+  "lessonIds": [
+   "L-D1-02"
+  ],
+  "prereq": [],
+  "concept": "uniform 변형성 = 시간에 따라 변하지 않는 값",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "uniform.{0,30}(변하지 않|variability)",
+    "status": "taught",
+    "lesson": "L-D1-02",
+    "section": "본문 P5",
+    "snippet": "을 가질 수 있어 애니메이션이 가능합니다. 'uniform' 변형성(variability)이 지정된 어트리뷰트는 시간에 따라 변하지 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-005",
+  "lessonIds": [
+   "L-D1-02"
+  ],
+  "prereq": [],
+  "concept": "릴레이션십 타깃은 리맵되고, 레퍼런스된 서브트리 밖 타깃은 유효하지 않을 수 있음",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "리맵|remap",
+    "status": "taught",
+    "lesson": "L-D1-02",
+    "section": "본문 P8",
+    "snippet": "rld/Robot_01/... 로 자동 변환(remap)됩니다. 단, 레퍼런스된 서브트리 '밖'을 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "서브트리 '?밖'?",
+    "status": "taught",
+    "lesson": "L-D1-02",
+    "section": "본문 P8",
+    "snippet": "동 변환(remap)됩니다. 단, 레퍼런스된 서브트리 '밖'을 가리키던 타깃은 새 위치에서 존재하지 않을",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-006",
+  "lessonIds": [
+   "L-D1-03"
+  ],
+  "prereq": [],
+  "concept": "usdc = Crate 바이너리",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "Crate",
+    "status": "taught",
+    "lesson": "L-D1-03",
+    "section": "본문 P5",
+    "snippet": "sdc: 빠르고 작은 바이너리 .usdc는 'Crate'라 불리는 바이너리 포맷입니다. 용량이 작고",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-007",
+  "lessonIds": [
+   "L-D1-03"
+  ],
+  "prereq": [],
+  "concept": "포맷은 강도와 무관하고 섞어 쓸 수 있음",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "포맷.{0,30}강도.{0,20}(영향|관계)",
+    "status": "taught",
+    "lesson": "L-D1-03",
+    "section": "본문 P1",
+    "snippet": ", .usdz)의 차이를 알고, 상황에 맞는 포맷을 고를 수 있게 됩니다. 포맷이 컴포지션 강도와는 관계없다는 점도 확실히 이해합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-008",
+  "lessonIds": [
+   "L-D1-04"
+  ],
+  "prereq": [],
+  "concept": "UsdGeom = 메시, Xform",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "UsdGeom.{0,10}(메시|변환)",
+    "status": "taught",
+    "lesson": "L-D1-04",
+    "section": "본문 P4",
+    "snippet": " 있도록 스키마 묶음(도메인)을 제공합니다. UsdGeom은 메시, 변환(Xform), 기본 도형, 포인트·커브, 카",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-009",
+  "lessonIds": [
+   "L-D1-04"
+  ],
+  "prereq": [],
+  "concept": "기술과 실행 구분: 실행은 런타임이 수행",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "기술\\(description\\)과 실행\\(behavior\\)",
+    "status": "taught",
+    "lesson": "L-D1-04",
+    "section": "본문 P6",
+    "snippet": "3단계. 기술(description)과 실행(behavior)의 구분 USD 파일에 \"이 링크는 질량 2k",
+    "elsewhere": []
+   },
+   {
+    "needle": "런타임",
+    "status": "taught",
+    "lesson": "L-D1-04",
+    "section": "본문 P1",
+    "snippet": "on)'만 하고 '실행(behavior)'은 런타임이 한다는 차이를 설명할 수 있게 됩니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-010",
+  "lessonIds": [
+   "L-D1-05"
+  ],
+  "prereq": [],
+  "concept": "스키마의 가치는 합의된 의미: 소비자가 스키마를 알아야 함",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "합의된 의미",
+    "status": "taught",
+    "lesson": "L-D1-05",
+    "section": "본문 P2",
+    "snippet": "3줄 요약】 ① 스키마 = USD 데이터에 '합의된 의미'를 주는 설계도입니다. ② 타입 스키마는 프",
+    "elsewhere": []
+   },
+   {
+    "needle": "(모든 )?소비자.{0,20}(같은 스키마|이해)",
+    "status": "taught",
+    "lesson": "L-D1-05",
+    "section": "본문 P4",
+    "snippet": "D 데이터에 의미를 부여하는 설계도'입니다. 모든 소비자(툴)가 같은 스키마를 이해해야 데이터가 같은 뜻으로 해석됩니다. 파일을",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-011",
+  "lessonIds": [
+   "L-D1-05"
+  ],
+  "prereq": [],
+  "concept": "다중 적용 API 스키마는 인스턴스 이름과 함께 적용",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "CollectionAPI:",
+    "status": "taught",
+    "lesson": "L-D1-05",
+    "section": "본문 P8",
+    "snippet": "는 인스턴스 이름을 붙여 여러 번 적용합니다(CollectionAPI:visible, CollectionAPI:li",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-012",
+  "lessonIds": [
+   "L-D1-06"
+  ],
+  "prereq": [],
+  "concept": "Held 보간이면 실수도 이전 값 유지",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "Held",
+    "status": "taught",
+    "lesson": "L-D1-06",
+    "section": "본문 P7",
+    "snippet": "처럼 보간할 수 없는 타입은 이전 값을 유지(held)합니다. 스테이지 보간 방식을 Held로 바",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-013",
+  "lessonIds": [
+   "L-D1-06"
+  ],
+  "prereq": [],
+  "concept": "기본값은 Default 질의용 별도 값, 마지막 샘플 뒤는 경계 값 유지",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "기본값 = 0프레임 값'?이 아닙니다",
+    "status": "taught",
+    "lesson": "L-D1-06",
+    "section": "본문 P5",
+    "snippet": "본값 ≠ 0프레임 값 자주 틀리는 포인트: '기본값 = 0프레임 값'이 아닙니다. 기본값은 Usd.TimeCode.Defau",
+    "elsewhere": []
+   },
+   {
+    "needle": "경계 값",
+    "status": "taught",
+    "lesson": "L-D1-06",
+    "section": "본문 P2",
+    "snippet": "tring·bool 등은 유지), 범위 밖은 경계 값이 유지됩니다. ③ 더 강한 레이어에 기본값만",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-014",
+  "lessonIds": [
+   "L-D1-07"
+  ],
+  "prereq": [],
+  "concept": "kind = 모델 계층 분류",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "kind\\(component/assembly|kind.{0,20}모델 계층",
+    "status": "taught",
+    "lesson": "L-D1-07",
+    "section": "본문 P5",
+    "snippet": "림과 프로퍼티 메타데이터 프림 메타데이터에는 kind(component/assembly 등 모델 계층), active(비활성화 여부",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-015",
+  "lessonIds": [
+   "L-D1-07"
+  ],
+  "prereq": [],
+  "concept": "metersPerUnit = 1단위가 몇 미터, upAxis는 축만",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "metersPerUnit\\(1단위가 몇 미터|1단위가 몇 미터",
+    "status": "taught",
+    "lesson": "L-D1-07",
+    "section": "본문 P4",
+    "snippet": " 대상 프림), upAxis(Y 또는 Z), metersPerUnit(1단위가 몇 미터인지), timeCodesPerSecond, ",
+    "elsewhere": []
+   },
+   {
+    "needle": "upAxis",
+    "status": "taught",
+    "lesson": "L-D1-07",
+    "section": "본문 P2",
+    "snippet": "질 수 있습니다. ② defaultPrim, upAxis, metersPerUnit, kind, in",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-016",
+  "lessonIds": [
+   "L-D2-01"
+  ],
+  "prereq": [],
+  "concept": "아크는 조합 가능: 레퍼런스 에셋 안의 페이로드·배리언트 세트",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "함께 쓸 수 있습니다",
+    "status": "taught",
+    "lesson": "L-D2-01",
+    "section": "본문 P10",
+    "snippet": "단계. 아크는 조합해서 쓴다 이 메커니즘들은 함께 쓸 수 있습니다. 예를 들어 레퍼런스한 로봇 에셋 내부에 페",
+    "elsewhere": []
+   },
+   {
+    "needle": "레퍼런스한 로봇 에셋 내부에 페이로드",
+    "status": "taught",
+    "lesson": "L-D2-01",
+    "section": "본문 P10",
+    "snippet": "커니즘들은 함께 쓸 수 있습니다. 예를 들어 레퍼런스한 로봇 에셋 내부에 페이로드(무거운 메시)와 배리언트 세트(그리퍼 종류)",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-017",
+  "lessonIds": [
+   "L-D2-02"
+  ],
+  "prereq": [],
+  "concept": "LIVRPS: S(스페셜라이즈)가 가장 약함",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "S 스페셜라이즈",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P6",
+    "snippet": "오는 데이터 안의 값 → '나중에 싣는 짐' S 스페셜라이즈(Specializes): 어디서든 덮어쓸 수",
+    "elsewhere": []
+   },
+   {
+    "needle": "가장 약한",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P6",
+    "snippet": "s): 어디서든 덮어쓸 수 있는 기본값 → '가장 약한 추천값'",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-018",
+  "lessonIds": [
+   "L-D2-02"
+  ],
+  "prereq": [],
+  "concept": "LIVRPS: I가 P보다 강함",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "I 인헤릿",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P6",
+    "snippet": "에 직접 적은 값 → '내가 직접 적은 것' I 인헤릿(Inherits): 공통 클래스에서 물려받은",
+    "elsewhere": []
+   },
+   {
+    "needle": "P 페이로드",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P6",
+    "snippet": " 가져온 에셋 안의 값 → '납품받은 원본' P 페이로드(Payloads): 필요할 때 불러오는 데이",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-019",
+  "lessonIds": [
+   "L-D2-02"
+  ],
+  "prereq": [],
+  "concept": "중첩 아크는 안쪽(에셋 레이어 스택)부터 판단, L > V",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "안쪽부터 판단",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P9",
+    "snippet": "만의 레이어 스택과 아크가 있습니다. 이때는 안쪽부터 판단합니다. 에셋 안에서 먼저 승자를 정하고, 바",
+    "elsewhere": []
+   },
+   {
+    "needle": "L 로컬",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P6",
+    "snippet": "방법입니다. 강한 것부터 순서대로 외웁니다. L 로컬(Local): 지금 레이어 스택에 직접 적은",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-020",
+  "lessonIds": [
+   "L-D2-03"
+  ],
+  "prereq": [],
+  "concept": "여러 대안 중 선택 → 배리언트 세트",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "여러 대안 중 선택.{0,5}→ 배리언트 세트",
+    "status": "taught",
+    "lesson": "L-D2-03",
+    "section": "본문 P6",
+    "snippet": "3단계. 여러 대안 중 선택 → 배리언트 세트 \"색상/모듈/LOD 등 여러 대안 중 선택\"",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-021",
+  "lessonIds": [
+   "L-D2-04"
+  ],
+  "prereq": [],
+  "concept": "LoadNone으로 열고 stage.Load로 필요한 것만 로드",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "LoadNone",
+    "status": "taught",
+    "lesson": "L-D2-04",
+    "section": "본문 P7",
+    "snippet": "age.Open(path, Usd.Stage.LoadNone)은 페이로드를 로드하지 않고 엽니다. 이후 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "stage\\.Load\\(",
+    "status": "taught",
+    "lesson": "L-D2-04",
+    "section": "본문 P7",
+    "snippet": ")은 페이로드를 로드하지 않고 엽니다. 이후 stage.Load('/Cell/Robot_07')로 필요한 것만",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-022",
+  "lessonIds": [
+   "L-D2-04"
+  ],
+  "prereq": [],
+  "concept": "내부 레퍼런스: 같은 레이어 안의 프림을 레퍼런스",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "같은 레이어 (내부 프림|스택 안의 프림)",
+    "status": "taught",
+    "lesson": "L-D2-04",
+    "section": "본문 P4",
+    "snippet": "eference)는 다른 레이어의 프림(또는 같은 레이어 내부 프림)을 지정한 위치로 가져와 합성합니다. ref",
+    "elsewhere": []
+   },
+   {
+    "needle": "Internal reference",
+    "status": "taught",
+    "lesson": "L-D2-04",
+    "section": "용어",
+    "snippet": "재 로드되어 메모리에 있는 씬 데이터 범위. Internal reference 내부 레퍼런스 같은 레이어 스택 안의 프림을",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-023",
+  "lessonIds": [
+   "L-D2-05"
+  ],
+  "prereq": [],
+  "concept": "희소 오버라이드 = 필요한 값만 덮어씀",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "희소\\(sparse\\)|Sparse override",
+    "status": "taught",
+    "lesson": "L-D2-05",
+    "section": "본문 P1",
+    "snippet": "괴 협업이 무엇인지, 그리고 희소 오버라이드(sparse override)와 편집 대상(edit target)으로 남",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-024",
+  "lessonIds": [
+   "L-D2-05"
+  ],
+  "prereq": [],
+  "concept": "비파괴 협업: 원본을 직접 고치지 않고 내 레이어에 작성",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "원본 파일을 직접 고치지 않고",
+    "status": "taught",
+    "lesson": "L-D2-05",
+    "section": "본문 P4",
+    "snippet": "계. 비파괴 협업이란 비파괴 협업이란 '남의 원본 파일을 직접 고치지 않고, 내 레이어에 내 오피니언만 작성하는 방식'",
+    "elsewhere": []
+   },
+   {
+    "needle": "over \\\"Robot_01\\\"",
+    "status": "taught",
+    "lesson": "L-D2-05",
+    "section": "본문 P5",
+    "snippet": "열어 수정하는 대신, layout.usda에 over \"Robot_01\" { 위치 } 처럼 '필요한 부분만' 작성합니",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-025",
+  "lessonIds": [
+   "L-D2-06"
+  ],
+  "prereq": [],
+  "concept": "미선택 배리언트는 보이지 않음(세트마다 하나만 선택)",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "한 번에 하나만 선택",
+    "status": "taught",
+    "lesson": "L-D2-06",
+    "section": "본문 P2",
+    "snippet": "인 '선택 가능한 대안 묶음'이며, 세트마다 한 번에 하나만 선택됩니다. ② 배리언트 선택 자체도 오피니언이라",
+    "elsewhere": []
+   },
+   {
+    "needle": "선택되지 않은 배리언트",
+    "status": "taught",
+    "lesson": "L-D2-06",
+    "section": "본문 P8",
+    "snippet": "gerL이 Traverse()에 나타납니다. 선택되지 않은 배리언트의 프림은 보이지 않습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-026",
+  "lessonIds": [
+   "L-D2-06"
+  ],
+  "prereq": [],
+  "concept": "한 프림에 여러 배리언트 세트, 세트마다 하나 선택",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "여러 배리언트 세트",
+    "status": "taught",
+    "lesson": "L-D2-06",
+    "section": "본문 P4",
+    "snippet": " 두고, 그중 하나를 선택합니다. 한 프림에 여러 배리언트 세트(그리퍼, 색상, LOD)를 둘 수 있고, 세",
+    "elsewhere": []
+   },
+   {
+    "needle": "세트마다 한 번에 하나만",
+    "status": "taught",
+    "lesson": "L-D2-06",
+    "section": "본문 P2",
+    "snippet": "프림에 붙인 '선택 가능한 대안 묶음'이며, 세트마다 한 번에 하나만 선택됩니다. ② 배리언트 선택 자체도 오피니",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-027",
+  "lessonIds": [
+   "L-D2-07"
+  ],
+  "prereq": [],
+  "concept": "Resolve info = 값이 기본값/타임 샘플/폴백 중 어디서 왔는지",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "GetResolveInfo",
+    "status": "taught",
+    "lesson": "L-D2-07",
+    "section": "본문 P1",
+    "snippet": "Stack, GetPropertyStack, GetResolveInfo)도 알게 됩니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "Resolve info",
+    "status": "taught",
+    "lesson": "L-D2-07",
+    "section": "용어",
+    "snippet": "·프로퍼티에 기여하는 스펙 목록(강한 순). Resolve info 해석 정보 어트리뷰트 값이 기본값/타임 샘플",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-028",
+  "lessonIds": [
+   "L-D2-07"
+  ],
+  "prereq": [],
+  "concept": "active=false이면 프림과 하위 계층 비활성화",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "active ?= ?false",
+    "status": "taught",
+    "lesson": "L-D2-07",
+    "section": "본문 P8",
+    "snippet": "않은가? 경로/활성 상태: 프림 경로 오타, active = false, 인스턴스 프록시 편집 시도 등을 확인합니다",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-029",
+  "lessonIds": [
+   "L-D2-07"
+  ],
+  "prereq": [],
+  "concept": "GetPropertyStack()은 강한 순서의 오피니언 목록",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "GetPropertyStack\\(\\)으로 강한 순서",
+    "status": "taught",
+    "lesson": "L-D2-07",
+    "section": "본문 P2",
+    "snippet": " 시간 → 경로/활성 순서로 확인합니다. ③ GetPropertyStack()으로 강한 순서의 오피니언 목록을 보면 대부분 원인이 드러납",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-030",
+  "lessonIds": [
+   "L-D3-01"
+  ],
+  "prereq": [],
+  "concept": "서브레이어 목록 앞쪽이 강함",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "앞\\(더 강한 위치\\)",
+    "status": "taught",
+    "lesson": "L-D3-01",
+    "section": "본문 P6",
+    "snippet": "ut.usda]. 충돌 시 이겨야 할 작업을 앞(더 강한 위치)에 둡니다. 여러 팀이 각자 레이어에 작성하므",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-031",
+  "lessonIds": [
+   "L-D3-01"
+  ],
+  "prereq": [],
+  "concept": "워크스트림마다 서브레이어 하나, 공동 편집 금지",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "워크스트림마다 서브레이어",
+    "status": "taught",
+    "lesson": "L-D3-01",
+    "section": "본문 P2",
+    "snippet": "와 프로퍼티를 책임지는가'부터 정합니다. ② 워크스트림마다 서브레이어를 하나씩 두고, 충돌 시 이겨야 할 작업을 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "하나의 레이어를 공동 편집|서로의 파일을 덮어쓰지 않고",
+    "status": "taught",
+    "lesson": "L-D3-01",
+    "section": "본문 P6",
+    "snippet": "둡니다. 여러 팀이 각자 레이어에 작성하므로 서로의 파일을 덮어쓰지 않고 병렬 작업이 가능합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-032",
+  "lessonIds": [
+   "L-D3-02"
+  ],
+  "prereq": [],
+  "concept": "생산자/산출물/소비자/검사 구분",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "소비자\\(Consumer\\)",
+    "status": "taught",
+    "lesson": "L-D3-02",
+    "section": "본문 P4",
+    "snippet": "sda, delivery.usdz 등입니다. 소비자(Consumer)는 시뮬레이터, 리뷰 툴, 고객사입니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-033",
+  "lessonIds": [
+   "L-D3-02"
+  ],
+  "prereq": [],
+  "concept": "화살표 라벨: 무엇이 이동하는가(형상, 재질, 조인트, 단위)",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "화살표 라벨",
+    "status": "taught",
+    "lesson": "L-D3-02",
+    "section": "본문 P2",
+    "snippet": "니다. ② 생산자, 산출물, 소비자, 검사, 화살표 라벨, 퍼블리시 경계와 소유자가 필요합니다. ③ ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-034",
+  "lessonIds": [
+   "L-D3-03"
+  ],
+  "prereq": [],
+  "concept": "버전 번호를 프림 이름에 넣으면 경로가 바뀜",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "Robot_v3",
+    "status": "taught",
+    "lesson": "L-D3-03",
+    "section": "본문 P8",
+    "snippet": "넣지 않는다 버전 번호를 프림 이름에 넣으면(Robot_v3) 버전업마다 경로가 바뀌므로 피해야 합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-035",
+  "lessonIds": [
+   "L-D3-04"
+  ],
+  "prereq": [],
+  "concept": "고정(pinned) 경로 = 특정 릴리스, 유동은 latest",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "고정\\(pinned\\)|Pinned version",
+    "status": "taught",
+    "lesson": "L-D3-04",
+    "section": "본문 P1",
+    "snippet": "을 구분하고, 유동(floating) 경로와 고정(pinned) 경로를 상황에 맞게 고를 수 있게 됩니다. ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-036",
+  "lessonIds": [
+   "L-D3-04"
+  ],
+  "prereq": [],
+  "concept": "매니페스트는 텍스처 포함 모든 의존성의 버전 목록",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "의존성\\(텍스처 포함\\)",
+    "status": "taught",
+    "lesson": "L-D3-04",
+    "section": "본문 P2",
+    "snippet": ".0)를 씁니다. ② 재현하려면 모든 에셋과 의존성(텍스처 포함)의 정확한 버전 목록(매니페스트)이 필요합니다",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-037",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "커스텀 프로퍼티는 타입·기본값·검증 강제 안 됨",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "강제되지 않습니다",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P5",
+    "snippet": " 빠르고 가볍지만, 타입·기본값·검증 규칙이 강제되지 않습니다. USDA에서 custom 키워드는 그 프로",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-038",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "코드리스 스키마 = C++ 없이 정의 파일만으로",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "코드리스\\(codeless\\)|Codeless schema",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P6",
+    "snippet": " 코드 없이 생성된 정의 파일만으로 동작하는 코드리스(codeless) 스키마 방식도 있습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-039",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "애플리케이션 가정: 단위, 축, 스키마/플러그인, 렌더러",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "애플리케이션 가정",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P2",
+    "snippet": "입니다. ② 의존성은 레이어, 에셋, 버전, 애플리케이션 가정의 네 종류입니다. ③ 입력이 바뀌면 예전 승",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-040",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "에셋 의존성: 텍스처, MDL/셰이더 파일",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "에셋 의존성",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P5",
+    "snippet": ", 레퍼런스, 페이로드로 연결된 파일입니다. 에셋 의존성은 텍스처, MDL/셰이더 파일 등입니다. 버",
+    "elsewhere": []
+   },
+   {
+    "needle": "MDL",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P5",
+    "snippet": " 연결된 파일입니다. 에셋 의존성은 텍스처, MDL/셰이더 파일 등입니다. 버전 의존성은 어떤 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-041",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "가이드라인 '구성 선택': 허용되는 배리언트 세트와 기본 선택",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "허용되는 배리언트 세트와 기본 선택",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P5",
+    "snippet": ", 외부 절대 경로 금지입니다. 구성 선택은 허용되는 배리언트 세트와 기본 선택입니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-042",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "병목을 먼저 측정하고 맞는 해결책 선택, 대표 씬에서 재측정",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "먼저 병목을 측정",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P1",
+    "snippet": "기능을 쓰면 빨라진다'는 막연한 기대 대신, 먼저 병목을 측정하고 그 병목에 맞는 기능이나 절차를 고를 수",
+    "elsewhere": []
+   },
+   {
+    "needle": "대표성 있는 씬",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P9",
+    "snippet": "6단계. 대표 씬에서 다시 측정 변경 후에는 대표성 있는 씬(실제 규모와 비슷한 씬)에서 다시 측정해 효",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-043",
+  "lessonIds": [
+   "L-D4-01"
+  ],
+  "prereq": [],
+  "concept": "표준 기반 데이터 → 벤더 종속 감소 (관리자)",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "벤더 종속 감소",
+    "status": "taught",
+    "lesson": "L-D4-01",
+    "section": "본문 P6",
+    "snippet": "담당)로 말합니다. 표준 기반 데이터는 특정 벤더 종속 감소(관리자)로 말합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-044",
+  "lessonIds": [
+   "L-D4-02"
+  ],
+  "prereq": [],
+  "concept": "OpenUSD에 포함된 델리게이트: Storm, HdEmbree, HdTiny",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "HdEmbree",
+    "status": "taught",
+    "lesson": "L-D4-02",
+    "section": "본문 P7",
+    "snippet": "sdview가 이를 사용합니다. 구현 예제인 HdEmbree, HdTiny도 들어 있습니다. 여러 상용·",
+    "elsewhere": []
+   },
+   {
+    "needle": "HdTiny",
+    "status": "taught",
+    "lesson": "L-D4-02",
+    "section": "본문 P7",
+    "snippet": " 사용합니다. 구현 예제인 HdEmbree, HdTiny도 들어 있습니다. 여러 상용·오픈소스 렌더러",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-045",
+  "lessonIds": [
+   "L-D4-03"
+  ],
+  "prereq": [],
+  "concept": "리뷰 레이어: 리뷰용 카메라·조명·배리언트 선택",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "리뷰 레이어|Review layer",
+    "status": "taught",
+    "lesson": "L-D4-03",
+    "section": "본문 P2",
+    "snippet": "다. ③ 리뷰용 카메라·조명·배리언트 선택을 리뷰 레이어로 묶고 렌더러 설정을 문서화해 공유합니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "카메라·조명·배리언트",
+    "status": "taught",
+    "lesson": "L-D4-03",
+    "section": "본문 P2",
+    "snippet": "같은 이미지를 뜻하지는 않습니다. ③ 리뷰용 카메라·조명·배리언트 선택을 리뷰 레이어로 묶고 렌더러 설정을 문",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-046",
+  "lessonIds": [
+   "L-D4-03"
+  ],
+  "prereq": [],
+  "concept": "비교 가능한 리뷰: 렌더러·설정·카메라·조명·씬 상태를 맞추고 리뷰 레이어·설정 문서 공유",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "렌더러 설정을 문서화",
+    "status": "taught",
+    "lesson": "L-D4-03",
+    "section": "본문 P2",
+    "snippet": "라·조명·배리언트 선택을 리뷰 레이어로 묶고 렌더러 설정을 문서화해 공유합니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "리뷰 레이어|Review layer",
+    "status": "taught",
+    "lesson": "L-D4-03",
+    "section": "본문 P2",
+    "snippet": "다. ③ 리뷰용 카메라·조명·배리언트 선택을 리뷰 레이어로 묶고 렌더러 설정을 문서화해 공유합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-047",
+  "lessonIds": [
+   "L-D4-04"
+  ],
+  "prereq": [],
+  "concept": "왕복(round trip): 가져온 뒤 내보낼 때 무엇이 남는가",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "왕복\\(round trip\\)|Round trip",
+    "status": "taught",
+    "lesson": "L-D4-04",
+    "section": "본문 P4",
+    "snippet": " 되는가, 내보내기(export)도 되는가, 왕복(round trip) 시 무엇이 남는가를 확인합니다. USD를 잘",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-048",
+  "lessonIds": [
+   "L-D4-04"
+  ],
+  "prereq": [],
+  "concept": "FlattenLayerStack은 레이어 스택만 합치고 배리언트 등 아크 유지",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "FlattenLayerStack",
+    "status": "taught",
+    "lesson": "L-D4-04",
+    "section": "본문 P1",
+    "snippet": " 두 가지 평탄화(Stage.Flatten과 FlattenLayerStack)의 차이도 정확히 구분합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-049",
+  "lessonIds": [
+   "L-D4-05"
+  ],
+  "prereq": [],
+  "concept": "개념 데이터 매핑: 어셈블리→Xform, 파트→Mesh",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "어셈블리 → Xform",
+    "status": "taught",
+    "lesson": "L-D4-05",
+    "section": "본문 P5",
+    "snippet": ", 프로퍼티)에 대응시키는 작업입니다. 예: 어셈블리 → Xform 계층, 파트 → Mesh, 조인트 → Usd",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-050",
+  "lessonIds": [
+   "L-D4-05"
+  ],
+  "prereq": [],
+  "concept": "시뮬레이션용 수용 기준: 조인트·질량·충돌체",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "조인트·질량·충돌체",
+    "status": "taught",
+    "lesson": "L-D4-05",
+    "section": "본문 P7",
+    "snippet": " 맞으면 될 수 있습니다. 시뮬레이션용이라면 조인트·질량·충돌체가 필수입니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-051",
+  "lessonIds": [
+   "L-D4-06"
+  ],
+  "prereq": [],
+  "concept": "포인트 인스턴서: 대량 단순 복제를 배열로",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "PointInstancer",
+    "status": "taught",
+    "lesson": "L-D4-06",
+    "section": "본문 P9",
+    "snippet": "위치를 저장하는 포인트 인스턴서(UsdGeomPointInstancer)가 적합합니다. 페이로드와 인스턴싱은 함께 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-052",
+  "lessonIds": [
+   "L-D4-06"
+  ],
+  "prereq": [],
+  "concept": "컴포지션이 같은 인스턴스끼리 프로토타입 공유, 배리언트를 다르게 하면 별도 프로토타입",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "별도 프로토타입",
+    "status": "taught",
+    "lesson": "L-D4-06",
+    "section": "본문 P6",
+    "snippet": "배리언트 선택이 다르면 컴포지션이 달라지므로 별도 프로토타입이 생깁니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-053",
+  "lessonIds": [
+   "L-D4-07"
+  ],
+  "prereq": [],
+  "concept": "기준값(baseline)을 측정해 결과와 비교",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "기준값\\(baseline\\)",
+    "status": "taught",
+    "lesson": "L-D4-07",
+    "section": "본문 P4",
+    "snippet": " 기준값 현재 문제: 지금 무엇이 문제인가? 기준값(baseline)을 측정해 제시합니다(예: 셀 레이아웃 변경 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-054",
+  "lessonIds": [
+   "L-D4-08"
+  ],
+  "prereq": [],
+  "concept": "USD는 Pixar 개발, 2016년 오픈소스",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "2016",
+    "status": "taught",
+    "lesson": "L-D4-08",
+    "section": "본문 P1",
+    "snippet": "이 레슨의 목표】 USD의 출발(Pixar, 2016년 오픈소스)과 AOUSD의 역할을 알고, '",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-03-055",
+  "lessonIds": [
+   "L-D4-08"
+  ],
+  "prereq": [],
+  "concept": "AOUSD = 사양 문서화·표준화, 제품 인증 아님",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "사양\\(specification\\)을 문서화하고 표준화",
+    "status": "taught",
+    "lesson": "L-D4-08",
+    "section": "본문 P5",
+    "snippet": "ation 산하에 있습니다. OpenUSD의 사양(specification)을 문서화하고 표준화하여 여러 산업과 툴 간 상호운용성을 높이는 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-001",
+  "lessonIds": [
+   "L-D1-01"
+  ],
+  "prereq": [],
+  "concept": "프림 경로 = 부모/자식 계층 주소",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "부모와 자식",
+    "status": "taught",
+    "lesson": "L-D1-01",
+    "section": "본문 P6",
+    "snippet": "요소 하나하나가 프림입니다. 프림은 폴더처럼 부모와 자식 관계로 쌓이고, /World/Robot/Ba",
+    "elsewhere": []
+   },
+   {
+    "needle": "/World/Robot/Base",
+    "status": "taught",
+    "lesson": "L-D1-01",
+    "section": "본문 P6",
+    "snippet": "프림은 폴더처럼 부모와 자식 관계로 쌓이고, /World/Robot/Base 같은 경로(Path)로 찾습니다. 컴퓨터의 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-002",
+  "lessonIds": [
+   "L-D1-01"
+  ],
+  "prereq": [],
+  "concept": "스테이지 = 레이어의 오피니언을 합친 결과",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "스테이지는 여러 레이어의 오피니언을.{0,20}합친 결과",
+    "status": "taught",
+    "lesson": "L-D1-01",
+    "section": "본문 P5",
+    "snippet": "2단계. 스테이지: 레이어를 합친 최종 장면 스테이지는 여러 레이어의 오피니언을 정해진 규칙에 따라 합친 결과입니다. 이렇게 합치는 과정을 컴포지션(Com",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-003",
+  "lessonIds": [
+   "L-D1-02"
+  ],
+  "prereq": [],
+  "concept": "asset 타입 = 파일 경로",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "asset\\(파일 경로\\)",
+    "status": "taught",
+    "lesson": "L-D1-02",
+    "section": "본문 P4",
+    "snippet": " color3f, token, string, asset(파일 경로) 같은 스칼라 타입과 point3f[] 같은 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-004",
+  "lessonIds": [
+   "L-D1-02"
+  ],
+  "prereq": [],
+  "concept": "배열 타입 point3f[]",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "point3f\\[\\]",
+    "status": "taught",
+    "lesson": "L-D1-02",
+    "section": "본문 P4",
+    "snippet": " asset(파일 경로) 같은 스칼라 타입과 point3f[] 같은 배열 타입이 있습니다. 질량이나 크기처",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-005",
+  "lessonIds": [
+   "L-D1-03"
+  ],
+  "prereq": [],
+  "concept": ".usd는 내용을 보고 판단해 확장자 변경 없이 인코딩 교체 가능",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "확장자를 바꾸지 않고 내부 인코딩",
+    "status": "taught",
+    "lesson": "L-D1-03",
+    "section": "본문 P6",
+    "snippet": "다. 파일 내용을 보고 인코딩을 판단하므로, 확장자를 바꾸지 않고 내부 인코딩을 바꿀 수 있다는 장점이 있습니다. 그래서 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-006",
+  "lessonIds": [
+   "L-D1-04"
+  ],
+  "prereq": [],
+  "concept": "기술 vs 실행: 시뮬레이션은 런타임이 수행",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "런타임\\(물리 엔진\\)",
+    "status": "taught",
+    "lesson": "L-D1-04",
+    "section": "본문 P6",
+    "snippet": "습니다. 시뮬레이션은 Isaac Sim 같은 런타임(물리 엔진)이 이 데이터를 읽어 수행합니다. 이것이 이 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-007",
+  "lessonIds": [
+   "L-D1-04"
+  ],
+  "prereq": [],
+  "concept": "파일이 열려도 스키마를 모르면 동작은 무시될 수 있음",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "UsdSkel",
+    "status": "taught",
+    "lesson": "L-D1-04",
+    "section": "본문 P5",
+    "snippet": "ght, RectLight 등)을 다룹니다. UsdSkel은 스켈레톤, 스키닝, 스켈레탈 애니메이션을 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "파일이 열린다 = 동작이 동일하다'?가 아닙니다",
+    "status": "taught",
+    "lesson": "L-D1-04",
+    "section": "본문 P7",
+    "snippet": "그 동작을 실행할 런타임이 있어야 합니다. '파일이 열린다 = 동작이 동일하다'가 아닙니다. 형상은 보이지만 물리 속성은 무시될 수도 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-008",
+  "lessonIds": [
+   "L-D1-05"
+  ],
+  "prereq": [],
+  "concept": "타입 스키마(Mesh, Xform) vs API 스키마",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "def Mesh",
+    "status": "taught",
+    "lesson": "L-D1-05",
+    "section": "본문 P5",
+    "snippet": " 스키마는 프림이 '무엇인지'를 정의합니다. def Mesh, def Xform, def Camera처럼",
+    "elsewhere": []
+   },
+   {
+    "needle": "API 스키마",
+    "status": "taught",
+    "lesson": "L-D1-05",
+    "section": "본문 P1",
+    "snippet": "가 무엇인지, 그리고 타입 스키마(IsA)와 API 스키마가 어떻게 다른지 구분할 수 있게 됩니다. 단",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-009",
+  "lessonIds": [
+   "L-D1-05"
+  ],
+  "prereq": [],
+  "concept": "단일 적용 vs 다중 적용",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "단일 적용\\(single-apply\\)",
+    "status": "taught",
+    "lesson": "L-D1-05",
+    "section": "본문 P8",
+    "snippet": "5단계. 단일 적용과 다중 적용 단일 적용(single-apply) API는 한 번만 적용합니다(PhysicsR",
+    "elsewhere": []
+   },
+   {
+    "needle": "다중 적용",
+    "status": "taught",
+    "lesson": "L-D1-05",
+    "section": "본문 P1",
+    "snippet": "다른지 구분할 수 있게 됩니다. 단일 적용과 다중 적용 API 스키마, 폴백 값의 뜻도 이해합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-010",
+  "lessonIds": [
+   "L-D1-06"
+  ],
+  "prereq": [],
+  "concept": "기본값과 타임 샘플의 USDA 표기",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "double size = 0\\.4",
+    "status": "taught",
+    "lesson": "L-D1-06",
+    "section": "본문 P4",
+    "snippet": "(default)은 시간과 무관한 값입니다. double size = 0.4 처럼 작성합니다. 타임 샘플(time sam",
+    "elsewhere": []
+   },
+   {
+    "needle": "timeSamples",
+    "status": "taught",
+    "lesson": "L-D1-06",
+    "section": "본문 P4",
+    "snippet": "임코드에서의 값입니다. double size.timeSamples = { 0: 0.4, 24: 0.8 } 처럼",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-011",
+  "lessonIds": [
+   "L-D1-06"
+  ],
+  "prereq": [],
+  "concept": "string·token·bool·int는 이전 값 유지(held)",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "string·token·bool·int",
+    "status": "taught",
+    "lesson": "L-D1-06",
+    "section": "본문 P7",
+    "snippet": "은 기본적으로 선형 보간(linear)되고, string·token·bool·int처럼 보간할 수 없는 타입은 이전 값을 유지(",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-012",
+  "lessonIds": [
+   "L-D1-06"
+  ],
+  "prereq": [],
+  "concept": "강한 레이어의 값이 약한 레이어의 타임 샘플을 가림, 선형 보간",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "약한 레이어의 타임 샘플은 가려집니다",
+    "status": "taught",
+    "lesson": "L-D1-06",
+    "section": "본문 P2",
+    "snippet": "니다. ③ 더 강한 레이어에 기본값만 있으면 약한 레이어의 타임 샘플은 가려집니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "선형 보간",
+    "status": "taught",
+    "lesson": "L-D1-06",
+    "section": "본문 P7",
+    "snippet": ". double/float 계열은 기본적으로 선형 보간(linear)되고, string·token·",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-013",
+  "lessonIds": [
+   "L-D1-07"
+  ],
+  "prereq": [],
+  "concept": "documentation 메타데이터",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "documentation",
+    "status": "taught",
+    "lesson": "L-D1-07",
+    "section": "본문 P5",
+    "snippet": ", assetInfo, customData, documentation 등이 있습니다. 프로퍼티 메타데이터에는 do",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-014",
+  "lessonIds": [
+   "L-D1-07"
+  ],
+  "prereq": [],
+  "concept": "assetInfo = 에셋 식별 정보",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "assetInfo",
+    "status": "taught",
+    "lesson": "L-D1-07",
+    "section": "본문 P5",
+    "snippet": "le, apiSchemas, 배리언트 선택, assetInfo, customData, documentati",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-015",
+  "lessonIds": [
+   "L-D1-07"
+  ],
+  "prereq": [],
+  "concept": "metersPerUnit 미작성 시 폴백 0.01(센티미터)",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "0\\.01, 즉 센티미터",
+    "status": "taught",
+    "lesson": "L-D1-07",
+    "section": "본문 P6",
+    "snippet": "it을 작성하지 않으면 UsdGeom 폴백은 0.01, 즉 센티미터입니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-016",
+  "lessonIds": [
+   "L-D2-01"
+  ],
+  "prereq": [],
+  "concept": "서브레이어 = 레이어 전체를 레이어 스택에 쌓음, 프림 전체를 subLayers로 넣는 것과 구분",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "subLayers",
+    "status": "taught",
+    "lesson": "L-D2-01",
+    "section": "본문 P9",
+    "snippet": "레이션십)로 적는 것이 아니고, 프림 전체를 subLayers로 넣는 것도 아닙니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "레이어 전체를 레이어 스택에 쌓",
+    "status": "taught",
+    "lesson": "L-D2-01",
+    "section": "용어",
+    "snippet": "elocate). Sublayer 서브레이어 레이어 전체를 레이어 스택에 쌓는 방식. Reference 레퍼런스 다른 레",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-017",
+  "lessonIds": [
+   "L-D2-01"
+  ],
+  "prereq": [],
+  "concept": "아크 조합 가능",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "함께 쓸 수 있습니다",
+    "status": "taught",
+    "lesson": "L-D2-01",
+    "section": "본문 P10",
+    "snippet": "단계. 아크는 조합해서 쓴다 이 메커니즘들은 함께 쓸 수 있습니다. 예를 들어 레퍼런스한 로봇 에셋 내부에 페",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-018",
+  "lessonIds": [
+   "L-D2-02"
+  ],
+  "prereq": [],
+  "concept": "강도는 구조로 정해짐, 저장 시각과 무관",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "저장 시각",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P2",
+    "snippet": " 어떤 방식으로 연결되었는가'로 정해집니다. 저장 시각이나 파일 이름과는 무관합니다. ③ 두 가지 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-019",
+  "lessonIds": [
+   "L-D2-02"
+  ],
+  "prereq": [],
+  "concept": "LIVRPS: R이 S보다 강함",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "S 스페셜라이즈",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P6",
+    "snippet": "오는 데이터 안의 값 → '나중에 싣는 짐' S 스페셜라이즈(Specializes): 어디서든 덮어쓸 수",
+    "elsewhere": []
+   },
+   {
+    "needle": "R 레퍼런스",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P6",
+    "snippet": " 선택된 배리언트 안의 값 → '고른 옵션' R 레퍼런스(References): 가져온 에셋 안의 값",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-020",
+  "lessonIds": [
+   "L-D2-02"
+  ],
+  "prereq": [],
+  "concept": "중첩 아크: 에셋 안에서 먼저 승자를 정하고 바깥에서 R 한 칸",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "안쪽부터 판단",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P9",
+    "snippet": "만의 레이어 스택과 아크가 있습니다. 이때는 안쪽부터 판단합니다. 에셋 안에서 먼저 승자를 정하고, 바",
+    "elsewhere": []
+   },
+   {
+    "needle": "'R' 한 칸",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P9",
+    "snippet": "자를 정하고, 바깥에서 보면 그 에셋 전체가 'R' 한 칸이 됩니다. 예) asset.usda가 col",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-021",
+  "lessonIds": [
+   "L-D2-03"
+  ],
+  "prereq": [],
+  "concept": "약한 기본값 → 스페셜라이즈, 인헤릿은 의도보다 강함",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "어디서든 덮어쓸 수 있게.{0,8}스페셜라이즈",
+    "status": "taught",
+    "lesson": "L-D2-03",
+    "section": "본문 P8",
+    "snippet": "릿(클래스 프림)입니다. \"기본값은 제공하되 어디서든 덮어쓸 수 있게\"는 스페셜라이즈입니다. 스페셜라이즈는 가장 약한 아크라서 다",
+    "elsewhere": []
+   },
+   {
+    "needle": "의도보다 강한 오피니언",
+    "status": "taught",
+    "lesson": "L-D2-03",
+    "section": "보조",
+    "snippet": "장 약한 기본값이 필요할 때 인헤릿을 사용해 의도보다 강한 오피니언을 만듦 센서 마운트 일괄 변경 AMR 50대",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-022",
+  "lessonIds": [
+   "L-D2-03"
+  ],
+  "prereq": [],
+  "concept": "요구사항 조합: 서브레이어/배리언트/instanceable 레퍼런스",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "instanceable 레퍼런스",
+    "status": "taught",
+    "lesson": "L-D2-03",
+    "section": "본문 P4",
+    "snippet": "두 경로에 놓을 수 없습니다. 반복이 많다면 instanceable 레퍼런스를 고려합니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "아크를 조합",
+    "status": "taught",
+    "lesson": "L-D2-03",
+    "section": "본문 P1",
+    "snippet": " 수 있게 됩니다. 여러 요구사항이 겹칠 때 아크를 조합하는 법도 익힙니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-023",
+  "lessonIds": [
+   "L-D2-04"
+  ],
+  "prereq": [],
+  "concept": "프림 경로 생략 시 defaultPrim 사용",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "프림 경로를 생략하면 대상 레이어의 defaultPrim",
+    "status": "taught",
+    "lesson": "L-D2-04",
+    "section": "본문 P4",
+    "snippet": "bot> 처럼 파일과 프림 경로를 지정하며, 프림 경로를 생략하면 대상 레이어의 defaultPrim이 사용됩니다. 그래서 에셋 파일에는 defa",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-024",
+  "lessonIds": [
+   "L-D2-04"
+  ],
+  "prereq": [],
+  "concept": "워킹 세트 = 현재 로드되어 메모리에 있는 범위",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "Working set",
+    "status": "taught",
+    "lesson": "L-D2-04",
+    "section": "용어",
+    "snippet": "여부 (LoadAll / LoadNone). Working set 작업 집합 현재 로드되어 메모리에 있는 씬 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-025",
+  "lessonIds": [
+   "L-D2-05"
+  ],
+  "prereq": [],
+  "concept": "over로 희소 오버라이드, 원본 수정 금지",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "over=|over \\\"Robot_01\\\"",
+    "status": "taught",
+    "lesson": "L-D2-05",
+    "section": "본문 P5",
+    "snippet": "열어 수정하는 대신, layout.usda에 over \"Robot_01\" { 위치 } 처럼 '필요한 부분만' 작성합니",
+    "elsewhere": []
+   },
+   {
+    "needle": "원본 파일을 직접 고치지 않고",
+    "status": "taught",
+    "lesson": "L-D2-05",
+    "section": "본문 P4",
+    "snippet": "계. 비파괴 협업이란 비파괴 협업이란 '남의 원본 파일을 직접 고치지 않고, 내 레이어에 내 오피니언만 작성하는 방식'",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-026",
+  "lessonIds": [
+   "L-D2-06"
+  ],
+  "prereq": [],
+  "concept": "배리언트 편집 컨텍스트",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "Variant edit context",
+    "status": "taught",
+    "lesson": "L-D2-06",
+    "section": "용어",
+    "snippet": "된 배리언트를 지정하는 메타데이터 오피니언. Variant edit context 배리언트 편집 컨텍스트 Python에서 특정",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-027",
+  "lessonIds": [
+   "L-D2-06"
+  ],
+  "prereq": [],
+  "concept": "세트마다 한 번에 하나만 선택, 선택은 메타데이터 오피니언",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "한 번에 하나만 선택",
+    "status": "taught",
+    "lesson": "L-D2-06",
+    "section": "본문 P2",
+    "snippet": "인 '선택 가능한 대안 묶음'이며, 세트마다 한 번에 하나만 선택됩니다. ② 배리언트 선택 자체도 오피니언이라",
+    "elsewhere": []
+   },
+   {
+    "needle": "선택.{0,10}자체도 오피니언",
+    "status": "taught",
+    "lesson": "L-D2-06",
+    "section": "본문 P2",
+    "snippet": "다 한 번에 하나만 선택됩니다. ② 배리언트 선택 자체도 오피니언이라서, 더 강한 레이어에서 선택을 바꿀 수 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-028",
+  "lessonIds": [
+   "L-D2-07"
+  ],
+  "prereq": [],
+  "concept": "레이어 참여 확인: 서브레이어 목록, 경로 오타",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "레이어 참여",
+    "status": "taught",
+    "lesson": "L-D2-07",
+    "section": "본문 P2",
+    "snippet": "는 것은 원인을 숨길 뿐입니다. ② 대상 → 레이어 참여 → 로드 → 배리언트 → 더 강한 오피니언 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "경로 오타",
+    "status": "taught",
+    "lesson": "L-D2-07",
+    "section": "본문 P5",
+    "snippet": " 포함되어 있나? 서브레이어 목록, 레퍼런스 경로 오타, 에셋 경로 해석 실패를 확인합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-029",
+  "lessonIds": [
+   "L-D2-07"
+  ],
+  "prereq": [],
+  "concept": "더 강한 기본값이 타임 샘플을 가림, ResolveInfo로 확인",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "더 강한 기본값이 가리고",
+    "status": "taught",
+    "lesson": "L-D2-07",
+    "section": "본문 P8",
+    "snippet": " 썼는데 Default 시간으로 조회하거나, 더 강한 기본값이 가리고 있지 않은가? 경로/활성 상태: 프림 경로 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "GetResolveInfo",
+    "status": "taught",
+    "lesson": "L-D2-07",
+    "section": "본문 P1",
+    "snippet": "Stack, GetPropertyStack, GetResolveInfo)도 알게 됩니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-030",
+  "lessonIds": [
+   "L-D3-01"
+  ],
+  "prereq": [],
+  "concept": "퍼블리시 = 다른 팀이 쓰도록 결과를 공개·확정",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "출력\\(퍼블리시\\)|Publish",
+    "status": "taught",
+    "lesson": "L-D3-01",
+    "section": "본문 P5",
+    "snippet": "를 작성하는가? 무엇을 입력으로 받고 무엇을 출력(퍼블리시)하는가? 이 질문에 답이 있어야 레이어를 나눌",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-031",
+  "lessonIds": [
+   "L-D3-01"
+  ],
+  "prereq": [],
+  "concept": "충돌 시 이겨야 할 작업을 앞에",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "이겨야 할 작업을 앞",
+    "status": "taught",
+    "lesson": "L-D3-01",
+    "section": "본문 P6",
+    "snippet": "usda, layout.usda]. 충돌 시 이겨야 할 작업을 앞(더 강한 위치)에 둡니다. 여러 팀이 각자 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-032",
+  "lessonIds": [
+   "L-D3-02"
+  ],
+  "prereq": [],
+  "concept": "산출물(Artifact) 예시",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "산출물\\(Artifact\\)",
+    "status": "taught",
+    "lesson": "L-D3-02",
+    "section": "본문 P4",
+    "snippet": "D 팀, 시뮬레이션 팀, 변환 툴 등입니다. 산출물(Artifact)은 robot_asset.usd, cell_l",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-033",
+  "lessonIds": [
+   "L-D3-02"
+  ],
+  "prereq": [],
+  "concept": "검사 단계 생략 → 문제 발생 지점 추적 불가",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "검사 단계를 다이어그램에서 생략",
+    "status": "taught",
+    "lesson": "L-D3-02",
+    "section": "보조",
+    "snippet": "이터 흐름과 컴포지션 구조를 한 그림에 섞음 검사 단계를 다이어그램에서 생략해 문제 발생 지점을 추적할 수 없게 함 CA",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-034",
+  "lessonIds": [
+   "L-D3-03"
+  ],
+  "prereq": [],
+  "concept": "프림 이름 변경 시 오버라이드가 조용히 무시됨",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "조용히 무시",
+    "status": "taught",
+    "lesson": "L-D3-03",
+    "section": "본문 P2",
+    "snippet": " 프림 이름을 바꾸면 경로 기반 오버라이드가 조용히 무시되고, 파일 이름을 바꾸면 에셋 경로가 깨집니",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-035",
+  "lessonIds": [
+   "L-D3-04"
+  ],
+  "prereq": [],
+  "concept": "레이어 스택만 저장해도 버전 모르면 재현 불가",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "레이어 스택 구조만 저장해도",
+    "status": "taught",
+    "lesson": "L-D3-04",
+    "section": "본문 P6",
+    "snippet": "3단계. 구조만으로는 재현할 수 없다 레이어 스택 구조만 저장해도, 그 안의 각 파일이 어떤 버전이었는지 모르",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-036",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "스키마 유지보수 책임: 배포·버전 관리·문서화",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "배포·버전 관리·문서화",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P7",
+    "snippet": ". 스키마에는 책임이 따른다 스키마를 만들면 배포·버전 관리·문서화 등 유지보수 책임이 생깁니다. 또한 스키마를",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-037",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "핸드오프 = 결과물이 다음 팀으로 넘어가는 순간",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "핸드오프\\(handoff\\)는",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P4",
+    "snippet": "1단계. 핸드오프란 핸드오프(handoff)는 한 팀의 결과물이 다음 팀으로 넘어가는 순간",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-038",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "입력이 바뀌면 관련 검사를 다시 실행, 토폴로지 변경 영향",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "관련 검사를 다시 실행",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P8",
+    "snippet": " 것은 좋은 방법이 아닙니다. 입력이 바뀌면 관련 검사를 다시 실행하는 것이 원칙입니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "토폴로지",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P6",
+    "snippet": "는 것이 가장 흔한 함정입니다. 로봇 메시의 토폴로지(정점 구조)가 바뀌면, 그 메시에 맞춰 작성",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-039",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "upAxis 폴백 Y",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "0\\.01, Y",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P4",
+    "snippet": "pAxis를 명시합니다(작성하지 않으면 각각 0.01, Y가 폴백). 공개 구조는 defaultPrim",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-040",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "usdchecker / UsdValidation 자동 검사",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "UsdValidation",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P7",
+    "snippet": " 의미가 있다 usdchecker(또는 최신 UsdValidation 프레임워크) 같은 자동 검사로 규칙 위반을 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-041",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "population mask = 구성할 프림 경로 범위 제한",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "Population mask|population mask",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P5",
+    "snippet": "None 후 필요한 부분만 로드), 스테이지 population mask를 씁니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-042",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "병목별 해결책: 페이로드+로드 정책 / 프로세스 정비",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "리뷰 담당자·절차(를)? ?정비",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P7",
+    "snippet": "풉니다. 리뷰 승인이 늦어서 일정이 지연되면 리뷰 담당자·절차를 정비합니다. 이것은 프로세스 문제입니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "LoadNone 후 필요한 부분만 로드",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P5",
+    "snippet": "고 메모리가 부족하면 페이로드 + 로드 정책(LoadNone 후 필요한 부분만 로드), 스테이지 population mask를 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-043",
+  "lessonIds": [
+   "L-D4-01"
+  ],
+  "prereq": [],
+  "concept": "효과 문장 세 요소: 목표, 범위, 가정",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "측정 가능한 목표",
+    "status": "taught",
+    "lesson": "L-D4-01",
+    "section": "본문 P9",
+    "snippet": "효과 문장의 세 요소 효과를 약속할 때는 ① 측정 가능한 목표(예: 스프린트당 덮어쓰기 재작업 14건 → ",
+    "elsewhere": []
+   },
+   {
+    "needle": "가정",
+    "status": "taught",
+    "lesson": "L-D4-01",
+    "section": "본문 P2",
+    "snippet": "효과는 증명된 사실이 아니라 측정 목표·범위·가정을 갖춘 검증할 가설입니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-044",
+  "lessonIds": [
+   "L-D4-02"
+  ],
+  "prereq": [],
+  "concept": "델리게이트만 바꿔 다른 렌더러로",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "델리게이트만 바꿔",
+    "status": "taught",
+    "lesson": "L-D4-02",
+    "section": "본문 P7",
+    "snippet": " 제공하므로, Hydra를 지원하는 앱에서는 델리게이트만 바꿔 같은 장면을 다른 렌더러로 볼 수 있습니다.",
+    "elsewhere": []
+   },
+   {
+    "needle": "swap delegates",
+    "status": "taught",
+    "lesson": "L-D4-02",
+    "section": "본문 P11",
+    "snippet": "적하고 그릴 대상을 관리하는 Hydra 구조 swap delegates = 델리게이트를 바꾸다 consume sce",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-045",
+  "lessonIds": [
+   "L-D4-02"
+  ],
+  "prereq": [],
+  "concept": "렌더 인덱스 = 변경 추적과 그릴 대상 관리",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "렌더 인덱스\\(Render Index\\)",
+    "status": "taught",
+    "lesson": "L-D4-02",
+    "section": "본문 P5",
+    "snippet": "를 인쇄용 데이터로 바꾸는 단계'입니다. • 렌더 인덱스(Render Index): 무엇이 바뀌었는지 추적하고, 그릴 대상을 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-046",
+  "lessonIds": [
+   "L-D4-03"
+  ],
+  "prereq": [],
+  "concept": "컬러 매니지먼트: 색 공간, 디스플레이 변환",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "컬러 매니지먼트",
+    "status": "taught",
+    "lesson": "L-D4-03",
+    "section": "본문 P5",
+    "snippet": "2단계. 색 관리, 카메라, 조명 컬러 매니지먼트(색 공간, 디스플레이 변환)를 맞춥니다. 카",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-047",
+  "lessonIds": [
+   "L-D4-03"
+  ],
+  "prereq": [],
+  "concept": "씬 상태: 배리언트 선택, 페이로드 로드, 타임코드, 세션 레이어 오버라이드",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "세션 레이어 오버라이드",
+    "status": "taught",
+    "lesson": "L-D4-03",
+    "section": "본문 P6",
+    "snippet": "언트 선택, 페이로드 로드 여부, 타임코드, 세션 레이어 오버라이드)도 맞춰야 합니다. 예를 들어 두 리뷰어가 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-048",
+  "lessonIds": [
+   "L-D4-04"
+  ],
+  "prereq": [],
+  "concept": "패스스루 = 해석하지 않는 데이터 보존",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "Pass-through",
+    "status": "taught",
+    "lesson": "L-D4-04",
+    "section": "용어",
+    "snippet": " 다시 내보낼 때 데이터가 보존되는지 여부. Pass-through 통과 보존 툴이 해석하지 않는 데이터를 손대",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-049",
+  "lessonIds": [
+   "L-D4-04"
+  ],
+  "prereq": [],
+  "concept": "호환성 항목: USD/스키마 버전",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "USD 버전/스키마 버전",
+    "status": "taught",
+    "lesson": "L-D4-04",
+    "section": "본문 P7",
+    "snippet": "데이터를 그대로 보존하는지 확인합니다. 어떤 USD 버전/스키마 버전 기준인지도 확인합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-050",
+  "lessonIds": [
+   "L-D4-05"
+  ],
+  "prereq": [],
+  "concept": "2단계 패턴: 충실한 추출 후 소비자별 변환",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "2단계 교환 패턴|2단계\\(변환\\)",
+    "status": "taught",
+    "lesson": "L-D4-05",
+    "section": "본문 P6",
+    "snippet": "3단계. 2단계 교환 패턴 1단계(추출)는 원본 데이터를 최대한 충실하",
+    "elsewhere": []
+   },
+   {
+    "needle": "다른 소비자용 변환을 다시 만들",
+    "status": "taught",
+    "lesson": "L-D4-05",
+    "section": "본문 P6",
+    "snippet": "이렇게 나누면 원본 충실 데이터가 남아 있어 다른 소비자용 변환을 다시 만들 수 있습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-051",
+  "lessonIds": [
+   "L-D4-06"
+  ],
+  "prereq": [],
+  "concept": "인스턴스 루트와 인스턴스 프록시",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "인스턴스 프록시",
+    "status": "taught",
+    "lesson": "L-D4-06",
+    "section": "본문 P2",
+    "snippet": "타입을 공유합니다. ③ 인스턴스 아래 자식은 인스턴스 프록시라서 개별 편집할 수 없고 기본 Travers",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-052",
+  "lessonIds": [
+   "L-D4-07"
+  ],
+  "prereq": [],
+  "concept": "비용: 툴 라이선스, 변환기 개발, 교육, 유지보수",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "툴 라이선스, 변환기 개발, 교육",
+    "status": "taught",
+    "lesson": "L-D4-07",
+    "section": "본문 P6",
+    "snippet": "3단계. 비용, 수용 증거, 대안 비용: 툴 라이선스, 변환기 개발, 교육, 유지보수. 수용 증거: 어떤 결과가 나오면",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-053",
+  "lessonIds": [
+   "L-D4-07"
+  ],
+  "prereq": [],
+  "concept": "수용 증거 = 어떤 결과면 성공인지 미리 정함",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "수용 증거",
+    "status": "taught",
+    "lesson": "L-D4-07",
+    "section": "본문 P2",
+    "snippet": "(기준값), 제안 변경, 기대 결과, 비용, 수용 증거, 대안의 여섯 요소입니다. ② 렌더 이미지나",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-054",
+  "lessonIds": [
+   "L-D4-08"
+  ],
+  "prereq": [],
+  "concept": "커뮤니티 자원: NVIDIA Learn OpenUSD",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "Learn OpenUSD",
+    "status": "taught",
+    "lesson": "L-D4-08",
+    "section": "본문 P6",
+    "snippet": " 문서(API, 스펙, 툴셋), NVIDIA Learn OpenUSD 커리큘럼, 포럼과 커뮤니티 토론이 있습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-04-055",
+  "lessonIds": [
+   "L-D4-08"
+  ],
+  "prereq": [],
+  "concept": "표준화는 상호운용성의 기반이지 개별 검증을 대신하지 않음",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "개별 통합 검증을 대신하지 않",
+    "status": "taught",
+    "lesson": "L-D4-08",
+    "section": "본문 P7",
+    "snippet": ". 표준화는 장기적인 상호운용성의 기반이지, 개별 통합 검증을 대신하지 않습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-001",
+  "lessonIds": [
+   "L-D1-01"
+  ],
+  "prereq": [],
+  "concept": "파일 하나 = 레이어 하나, 파일 수 ≠ 물체 수",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "USD 파일 하나가 레이어 하나",
+    "status": "taught",
+    "lesson": "L-D1-01",
+    "section": "본문 P2",
+    "snippet": " = 장면 내용을 적어 둔 문서입니다. 보통 USD 파일 하나가 레이어 하나입니다. ② 스테이지 = 여러 레이어를 겹쳐 ",
+    "elsewhere": []
+   },
+   {
+    "needle": "파일 하나에 물체 수백 개",
+    "status": "taught",
+    "lesson": "L-D1-01",
+    "section": "본문 P9",
+    "snippet": "색은 디자인 파일이 정하는 식입니다. 반대로 파일 하나에 물체 수백 개가 들어 있을 수도 있습니다. 그래서 \"파일이",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-002",
+  "lessonIds": [
+   "L-D1-01"
+  ],
+  "prereq": [],
+  "concept": "평탄화하면 출처 정보 소실",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "평탄화\\(Flatten\\)하면.{0,40}출처 정보가 사라",
+    "status": "taught",
+    "lesson": "L-D1-01",
+    "section": "본문 P10",
+    "snippet": " 정보를 볼 수 있습니다. 반대로 스테이지를 평탄화(Flatten)하면 모든 레이어가 하나로 합쳐져 출처 정보가 사라지므로 출처 확인에는 쓸 수 없습니다. 어느 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-003",
+  "lessonIds": [
+   "L-D1-01"
+  ],
+  "prereq": [],
+  "concept": "세션 레이어는 스테이지와 함께 생기고 루트보다 강함",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "세션 레이어\\(Session Layer\\)",
+    "status": "taught",
+    "lesson": "L-D1-01",
+    "section": "본문 P8",
+    "snippet": "테이지를 열 때 시작점이 된 파일입니다. • 세션 레이어(Session Layer): 스테이지를 열면 함께 생기는 임시 레이어입",
+    "elsewhere": []
+   },
+   {
+    "needle": "함께 생기는",
+    "status": "taught",
+    "lesson": "L-D1-01",
+    "section": "본문 P8",
+    "snippet": "Session Layer): 스테이지를 열면 함께 생기는 임시 레이어입니다. 루트 레이어보다 강해서 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-004",
+  "lessonIds": [
+   "L-D1-02"
+  ],
+  "prereq": [],
+  "concept": "rel 선언과 타깃 경로",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "rel material:binding",
+    "status": "taught",
+    "lesson": "L-D1-02",
+    "section": "본문 P9",
+    "snippet": "레이션십은 rel 키워드로 선언합니다. 예: rel material:binding = </World/Looks/Steel>. ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-005",
+  "lessonIds": [
+   "L-D1-02"
+  ],
+  "prereq": [],
+  "concept": "릴레이션십: 여러 타깃 가능, 타임 샘플 불가",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "여러 타깃",
+    "status": "taught",
+    "lesson": "L-D1-02",
+    "section": "본문 P6",
+    "snippet": "body1)를 나타냅니다. 릴레이션십 하나는 여러 타깃을 가질 수 있습니다(예: rel target",
+    "elsewhere": []
+   },
+   {
+    "needle": "타임 샘플을 가질 수 없",
+    "status": "taught",
+    "lesson": "L-D1-02",
+    "section": "본문 P7",
+    "snippet": "4단계. 릴레이션십은 타임 샘플을 가질 수 없다 릴레이션십은 타임 샘플을 가질 수 없습니다",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-006",
+  "lessonIds": [
+   "L-D1-03"
+  ],
+  "prereq": [],
+  "concept": "USDZ는 전달용 패키지, 편집은 레이어로",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "\\.usdz: 배달 상자, 작업 파일이 아니다",
+    "status": "taught",
+    "lesson": "L-D1-03",
+    "section": "본문 P7",
+    "snippet": "4단계. .usdz: 배달 상자, 작업 파일이 아니다 .usdz는 여러 레이어와 텍스처 같은 의존",
+    "elsewhere": []
+   },
+   {
+    "needle": "직접 고쳐 쓰는 형식은 아니",
+    "status": "taught",
+    "lesson": "L-D1-03",
+    "section": "본문 P7",
+    "snippet": "어를 그대로 열어 읽을 수는 있지만 그 안을 직접 고쳐 쓰는 형식은 아니므로, 배포·전달용으로 읽기 전용처럼 다룹니다",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-007",
+  "lessonIds": [
+   "L-D1-03"
+  ],
+  "prereq": [],
+  "concept": "USDZ 안 레이어는 읽을 수 있음, 포맷은 강도와 무관",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "그대로 열어 읽을 수는 있지만",
+    "status": "taught",
+    "lesson": "L-D1-03",
+    "section": "본문 P7",
+    "snippet": "축한 것'이 아닙니다. 패키지 안의 레이어를 그대로 열어 읽을 수는 있지만 그 안을 직접 고쳐 쓰는 형식은 아니므로, ",
+    "elsewhere": []
+   },
+   {
+    "needle": "포맷.{0,30}강도",
+    "status": "taught",
+    "lesson": "L-D1-03",
+    "section": "본문 P1",
+    "snippet": ", .usdz)의 차이를 알고, 상황에 맞는 포맷을 고를 수 있게 됩니다. 포맷이 컴포지션 강도와는 관계없다는 점도 확실히 이해합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-008",
+  "lessonIds": [
+   "L-D1-04"
+  ],
+  "prereq": [],
+  "concept": "기술 vs 실행",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "기술\\(description\\)과 실행\\(behavior\\)",
+    "status": "taught",
+    "lesson": "L-D1-04",
+    "section": "본문 P6",
+    "snippet": "3단계. 기술(description)과 실행(behavior)의 구분 USD 파일에 \"이 링크는 질량 2k",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-009",
+  "lessonIds": [
+   "L-D1-04"
+  ],
+  "prereq": [],
+  "concept": "파일이 열려도 물리 속성은 무시될 수 있음",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "물리 속성은 무시될 수도",
+    "status": "taught",
+    "lesson": "L-D1-04",
+    "section": "본문 P7",
+    "snippet": "작이 동일하다'가 아닙니다. 형상은 보이지만 물리 속성은 무시될 수도 있습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-010",
+  "lessonIds": [
+   "L-D1-05"
+  ],
+  "prereq": [],
+  "concept": "폴백 값 = 값이 작성되지 않았을 때 스키마 제공 값",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "폴백\\(fallback\\)",
+    "status": "taught",
+    "lesson": "L-D1-05",
+    "section": "본문 P6",
+    "snippet": "3단계. 폴백(fallback) 값 타입 스키마는 어떤 프로퍼티가 있고, 값",
+    "elsewhere": []
+   },
+   {
+    "needle": "Cube의 size 폴백",
+    "status": "taught",
+    "lesson": "L-D1-05",
+    "section": "본문 P6",
+    "snippet": "ck) 값이 무엇인지 정의합니다. 예를 들어 Cube의 size 폴백 값은 2입니다. 아무도 size를 작성하지 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-011",
+  "lessonIds": [
+   "L-D1-05"
+  ],
+  "prereq": [],
+  "concept": "API 스키마로 메시이면서 리지드 바디·충돌체",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "메시이면서 동시에 리지드 바디",
+    "status": "taught",
+    "lesson": "L-D1-05",
+    "section": "본문 P7",
+    "snippet": "dyAPI\"] 처럼 메타데이터로 적용됩니다. 메시이면서 동시에 리지드 바디이자 충돌체가 될 수 있는 이유입니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-012",
+  "lessonIds": [
+   "L-D1-06"
+  ],
+  "prereq": [],
+  "concept": "start/endTimeCode는 재생 범위 메타데이터, 범위 밖 질의도 오류 없음",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "재생 범위",
+    "status": "taught",
+    "lesson": "L-D1-06",
+    "section": "본문 P6",
+    "snippet": "t(100)이 모두 2.0입니다. 스테이지의 재생 범위(start/endTimeCode) 밖의 시간",
+    "elsewhere": []
+   },
+   {
+    "needle": "오류가 나지 않습니다",
+    "status": "taught",
+    "lesson": "L-D1-06",
+    "section": "본문 P6",
+    "snippet": "rt/endTimeCode) 밖의 시간이라도 오류가 나지 않습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-013",
+  "lessonIds": [
+   "L-D1-07"
+  ],
+  "prereq": [],
+  "concept": "instanceable 등 컴포지션에 영향을 주는 메타데이터",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "instanceable, active처럼 컴포지션",
+    "status": "taught",
+    "lesson": "L-D1-07",
+    "section": "본문 P6",
+    "snippet": "한 주석이 아니다 레퍼런스, 배리언트 선택, instanceable, active처럼 컴포지션이나 해석에 직접 영향을 주는 필드가 있습니다",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-014",
+  "lessonIds": [
+   "L-D1-07"
+  ],
+  "prereq": [],
+  "concept": "프로젝트 고유 주석은 합의된 키로 customData",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "customData에 팀이 합의한 키",
+    "status": "taught",
+    "lesson": "L-D1-07",
+    "section": "본문 P8",
+    "snippet": "은 customData 프로젝트 고유 주석은 customData에 팀이 합의한 키로 기록합니다. 시간에 따라 변하지 않고 어떤",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-015",
+  "lessonIds": [
+   "L-D1-07"
+  ],
+  "prereq": [],
+  "concept": "active 메타데이터는 합성에 영향",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "active\\(비활성화 여부\\)",
+    "status": "taught",
+    "lesson": "L-D1-07",
+    "section": "본문 P5",
+    "snippet": "onent/assembly 등 모델 계층), active(비활성화 여부), instanceable, apiSchema",
+    "elsewhere": []
+   },
+   {
+    "needle": "active처럼 컴포지션",
+    "status": "taught",
+    "lesson": "L-D1-07",
+    "section": "본문 P6",
+    "snippet": ", 배리언트 선택, instanceable, active처럼 컴포지션이나 해석에 직접 영향을 주는 필드가 있습니다",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-016",
+  "lessonIds": [
+   "L-D2-01"
+  ],
+  "prereq": [],
+  "concept": "컴포지션의 장점: 원본을 고치지 않고 결과 변경",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "원본 파일을 고치지 않고\\(비파괴\\)",
+    "status": "taught",
+    "lesson": "L-D2-01",
+    "section": "본문 P2",
+    "snippet": "이지를 만드는 것입니다. ② 가장 큰 장점은 원본 파일을 고치지 않고(비파괴) 결과를 바꿀 수 있다는 점입니다. ③ 아크마",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-017",
+  "lessonIds": [
+   "L-D2-01"
+  ],
+  "prereq": [],
+  "concept": "인헤릿/스페셜라이즈: 클래스 프림의 오피니언 전파",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "클래스 역할의 프림",
+    "status": "taught",
+    "lesson": "L-D2-01",
+    "section": "본문 P8",
+    "snippet": "s)과 스페셜라이즈(Specializes)는 클래스 역할의 프림에 작성한 오피니언을 여러 프림에 한꺼번에 전",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-018",
+  "lessonIds": [
+   "L-D2-02"
+  ],
+  "prereq": [],
+  "concept": "LIVRPS: I > V",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "I 인헤릿",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P6",
+    "snippet": "에 직접 적은 값 → '내가 직접 적은 것' I 인헤릿(Inherits): 공통 클래스에서 물려받은",
+    "elsewhere": []
+   },
+   {
+    "needle": "V 배리언트",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P6",
+    "snippet": "통 클래스에서 물려받은 값 → '회사 표준' V 배리언트 세트(VariantSets): 선택된 배리언",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-019",
+  "lessonIds": [
+   "L-D2-02"
+  ],
+  "prereq": [],
+  "concept": "레이어 스택 순서: 세션 > 루트",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "\\[세션 레이어\\] 가장 강함",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P5",
+    "snippet": " 목록입니다. 강한 순서는 다음과 같습니다. [세션 레이어] 가장 강함 ↓ [루트 레이어] shot.usda ↓ [",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-020",
+  "lessonIds": [
+   "L-D2-02"
+  ],
+  "prereq": [],
+  "concept": "LIVRPS 전체 순서",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "I 인헤릿",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P6",
+    "snippet": "에 직접 적은 값 → '내가 직접 적은 것' I 인헤릿(Inherits): 공통 클래스에서 물려받은",
+    "elsewhere": []
+   },
+   {
+    "needle": "V 배리언트",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P6",
+    "snippet": "통 클래스에서 물려받은 값 → '회사 표준' V 배리언트 세트(VariantSets): 선택된 배리언",
+    "elsewhere": []
+   },
+   {
+    "needle": "R 레퍼런스",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P6",
+    "snippet": " 선택된 배리언트 안의 값 → '고른 옵션' R 레퍼런스(References): 가져온 에셋 안의 값",
+    "elsewhere": []
+   },
+   {
+    "needle": "S 스페셜라이즈",
+    "status": "taught",
+    "lesson": "L-D2-02",
+    "section": "본문 P6",
+    "snippet": "오는 데이터 안의 값 → '나중에 싣는 짐' S 스페셜라이즈(Specializes): 어디서든 덮어쓸 수",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-021",
+  "lessonIds": [
+   "L-D2-03"
+  ],
+  "prereq": [],
+  "concept": "배리언트 대신 파일 복사본을 만드는 실수",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "파일 복사본을 여러 개",
+    "status": "taught",
+    "lesson": "L-D2-03",
+    "section": "보조",
+    "snippet": "위치에 배치하려 함 배리언트를 써야 할 곳에 파일 복사본을 여러 개 만듦 가장 약한 기본값이 필요할 때 인헤릿을",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-022",
+  "lessonIds": [
+   "L-D2-03"
+  ],
+  "prereq": [],
+  "concept": "같은 에셋을 여러 위치에 배치 → 레퍼런스",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "같은 에셋을 여러 위치에 배치.{0,5}→ 레퍼런스",
+    "status": "taught",
+    "lesson": "L-D2-03",
+    "section": "본문 P4",
+    "snippet": "1단계. 같은 에셋을 여러 위치에 배치 → 레퍼런스 \"같은 에셋을 여러 위치에 배치\"하라는 요구",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-023",
+  "lessonIds": [
+   "L-D2-04"
+  ],
+  "prereq": [],
+  "concept": "페이로드는 로딩 제어일 뿐 이식성 문제를 해결하지 않음",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "깨진 절대 경로",
+    "status": "taught",
+    "lesson": "L-D2-04",
+    "section": "본문 P9",
+    "snippet": "니다. 또 페이로드는 로딩 제어 수단일 뿐, 깨진 절대 경로 같은 이식성 문제나 로드 정책 결정을 대신해",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-024",
+  "lessonIds": [
+   "L-D2-05"
+  ],
+  "prereq": [],
+  "concept": "소유권 = 어떤 팀이 어떤 레이어/경로를 책임지는지",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "Ownership",
+    "status": "taught",
+    "lesson": "L-D2-05",
+    "section": "본문 P11",
+    "snippet": "erride = 바꿀 부분만 적는 오버라이드 ownership = 어느 팀이 어느 레이어·경로를 책임지는지",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-025",
+  "lessonIds": [
+   "L-D2-05"
+  ],
+  "prereq": [],
+  "concept": "편집 대상을 약한 레이어로 하면 결과가 안 보일 수 있음",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "약한 레이어에 써서 결과가 보이지 않는",
+    "status": "taught",
+    "lesson": "L-D2-05",
+    "section": "본문 P6",
+    "snippet": "을 잘못 지정하면 남의 레이어를 수정하거나, 약한 레이어에 써서 결과가 보이지 않는 문제가 생깁니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-026",
+  "lessonIds": [
+   "L-D2-06"
+  ],
+  "prereq": [],
+  "concept": "배리언트 선택도 오피니언",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "선택.{0,10}자체도 오피니언",
+    "status": "taught",
+    "lesson": "L-D2-06",
+    "section": "본문 P2",
+    "snippet": "다 한 번에 하나만 선택됩니다. ② 배리언트 선택 자체도 오피니언이라서, 더 강한 레이어에서 선택을 바꿀 수 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-027",
+  "lessonIds": [
+   "L-D2-06"
+  ],
+  "prereq": [],
+  "concept": "배리언트 안에 레퍼런스/자식 프림 가능",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "suction 배리언트 안에서만 진공 컵",
+    "status": "taught",
+    "lesson": "L-D2-06",
+    "section": "본문 P7",
+    "snippet": " 오피니언이든 넣을 수 있습니다. 예를 들어 suction 배리언트 안에서만 진공 컵 메시를 레퍼런스할 수 있습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-028",
+  "lessonIds": [
+   "L-D2-07"
+  ],
+  "prereq": [],
+  "concept": "원인 분석 없이 더 강한 레이어 추가는 원인을 숨김",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "원인이 숨겨질 뿐",
+    "status": "taught",
+    "lesson": "L-D2-07",
+    "section": "본문 P4",
+    "snippet": ". 무작정 레이어를 하나 더 추가해 덮어쓰면 원인이 숨겨질 뿐이고, 설명할 수 없는 레이어가 늘어납니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-029",
+  "lessonIds": [
+   "L-D2-07"
+  ],
+  "prereq": [],
+  "concept": "GetPrimStack: 프림에 기여하는 스펙 목록(강한 순)",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "GetPrimStack",
+    "status": "taught",
+    "lesson": "L-D2-07",
+    "section": "본문 P1",
+    "snippet": "다. 진단에 쓰는 도구(usdview 패널, GetPrimStack, GetPropertyStack, GetRe",
+    "elsewhere": []
+   },
+   {
+    "needle": "Prim stack",
+    "status": "taught",
+    "lesson": "L-D2-07",
+    "section": "용어",
+    "snippet": "Prim stack / Property stack 프림 스택 /",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-030",
+  "lessonIds": [
+   "L-D3-01"
+  ],
+  "prereq": [],
+  "concept": "이력은 버전 관리 도구로, 수정마다 서브레이어 추가 금지",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "이력은 Git",
+    "status": "taught",
+    "lesson": "L-D3-01",
+    "section": "본문 P8",
+    "snippet": "누가 무엇을 책임지는지 알 수 없게 됩니다. 이력은 Git이나 에셋 관리 시스템 같은 버전 관리 도구로",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-031",
+  "lessonIds": [
+   "L-D3-02"
+  ],
+  "prereq": [],
+  "concept": "생산자(Producer): CAD 팀, 변환 툴",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "생산자\\(Producer\\)",
+    "status": "taught",
+    "lesson": "L-D3-02",
+    "section": "본문 P4",
+    "snippet": "1단계. 생산자, 산출물, 소비자 생산자(Producer)는 CAD 팀, 시뮬레이션 팀, 변환 툴 등입",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-032",
+  "lessonIds": [
+   "L-D3-02"
+  ],
+  "prereq": [],
+  "concept": "퍼블리시 경계와 소유자, 검사 단계",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "퍼블리시 경계와 소유자",
+    "status": "taught",
+    "lesson": "L-D3-02",
+    "section": "본문 P2",
+    "snippet": "자, 산출물, 소비자, 검사, 화살표 라벨, 퍼블리시 경계와 소유자가 필요합니다. ③ 데이터 흐름과 컴포지션 관",
+    "elsewhere": []
+   },
+   {
+    "needle": "검사\\(Check\\)",
+    "status": "taught",
+    "lesson": "L-D3-02",
+    "section": "본문 P5",
+    "snippet": "2단계. 검사와 화살표 라벨 검사(Check)는 에셋 검증(usdchecker 등), 단위",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-033",
+  "lessonIds": [
+   "L-D3-03"
+  ],
+  "prereq": [],
+  "concept": "정체성/배치/릴리스 식별자 구분",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "에셋 정체성\\(identity\\)",
+    "status": "taught",
+    "lesson": "L-D3-03",
+    "section": "본문 P5",
+    "snippet": "2단계. 세 가지 이름을 구분하기 에셋 정체성(identity)은 이것이 무엇인가입니다(GripperTwoF",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-034",
+  "lessonIds": [
+   "L-D3-03"
+  ],
+  "prereq": [],
+  "concept": "프림 이름: 영문자·숫자·밑줄, 공백·하이픈 불가, 숫자로 시작 금지",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "공백·하이픈 불가",
+    "status": "taught",
+    "lesson": "L-D3-03",
+    "section": "본문 P7",
+    "snippet": "프림 이름은 영문자, 숫자, 밑줄을 사용하고(공백·하이픈 불가), 숫자로 시작하지 않는 것이 규칙입니다. ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-035",
+  "lessonIds": [
+   "L-D3-04"
+  ],
+  "prereq": [],
+  "concept": "유동 참조 = latest",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "Floating reference|유동\\(floating\\)",
+    "status": "taught",
+    "lesson": "L-D3-04",
+    "section": "본문 P1",
+    "snippet": " 관리의 두 목적(편의와 재현)을 구분하고, 유동(floating) 경로와 고정(pinned) 경로를 상황에 맞",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-036",
+  "lessonIds": [
+   "L-D3-04"
+  ],
+  "prereq": [],
+  "concept": "ComputeAllDependencies: 레이어, 에셋, 찾지 못한 경로",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "ComputeAllDependencies",
+    "status": "taught",
+    "lesson": "L-D3-04",
+    "section": "본문 P7",
+    "snippet": "이 생깁니다. Python의 UsdUtils.ComputeAllDependencies(파일 경로)는 그 파일이 서브레이어·레퍼런스",
+    "elsewhere": []
+   },
+   {
+    "needle": "찾지 못한 경로",
+    "status": "taught",
+    "lesson": "L-D3-04",
+    "section": "본문 P7",
+    "snippet": " 연결한 레이어와 텍스처 같은 에셋, 그리고 찾지 못한 경로를 한 번에 돌려줍니다. 이 결과를 정확한 버",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-037",
+  "lessonIds": [
+   "L-D3-05"
+  ],
+  "prereq": [],
+  "concept": "custom 키워드 = 스키마에 정의되지 않은 프로퍼티",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "custom 키워드",
+    "status": "taught",
+    "lesson": "L-D3-05",
+    "section": "본문 P5",
+    "snippet": "검증 규칙이 강제되지 않습니다. USDA에서 custom 키워드는 그 프로퍼티가 프림의 스키마에 정의되지 않",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-038",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "병렬 작업해도 예전 승인이 새 입력에 적용되지 않음",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "병렬 작업을 했다고 해서",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P6",
+    "snippet": "트 오프셋 검사가 다시 필요할 수 있습니다. 병렬 작업을 했다고 해서 예전 승인이 새 입력에도 적용되는 것이 아닙",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-039",
+  "lessonIds": [
+   "L-D3-06"
+  ],
+  "prereq": [],
+  "concept": "버전 의존성: 어떤 릴리스의 에셋을 기준으로 작업했는가",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "버전 의존성",
+    "status": "taught",
+    "lesson": "L-D3-06",
+    "section": "본문 P5",
+    "snippet": "성은 텍스처, MDL/셰이더 파일 등입니다. 버전 의존성은 어떤 릴리스의 에셋을 기준으로 작업했는가입",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-040",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "깨끗한 환경 = 작성자의 로컬 경로·플러그인·환경변수가 없는 곳",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "깨끗한 환경",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P2",
+    "snippet": "약은 usdchecker 같은 자동 검사와 '깨끗한 환경'에서 열어 보기로 검증되어야 의미가 있습니다",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-041",
+  "lessonIds": [
+   "L-D3-07"
+  ],
+  "prereq": [],
+  "concept": "허용 오차: 폴리곤 수, 크기 범위",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "폴리곤 수, 크기 범위",
+    "status": "taught",
+    "lesson": "L-D3-07",
+    "section": "본문 P6",
+    "snippet": "등)입니다. 허용 오차(tolerance)는 폴리곤 수, 크기 범위처럼 에셋이 지켜야 할 수치 한계입니다. 수치",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-042",
+  "lessonIds": [
+   "L-D3-08"
+  ],
+  "prereq": [],
+  "concept": "반복 → instanceable 레퍼런스, 매우 많은 단순 복제 → PointInstancer",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "instanceable 레퍼런스",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P6",
+    "snippet": "복되어 메모리·씬 그래프가 비대하면 인스턴싱(instanceable 레퍼런스)을 씁니다. 매우 많은 단순 복제는 Poin",
+    "elsewhere": []
+   },
+   {
+    "needle": "PointInstancer",
+    "status": "taught",
+    "lesson": "L-D3-08",
+    "section": "본문 P6",
+    "snippet": "레퍼런스)을 씁니다. 매우 많은 단순 복제는 PointInstancer가 알맞습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-043",
+  "lessonIds": [
+   "L-D4-01"
+  ],
+  "prereq": [],
+  "concept": "레퍼런스/인스턴싱 → 메모리 절감 (시뮬레이션 담당)",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "메모리 절감과 일괄 업데이트",
+    "status": "taught",
+    "lesson": "L-D4-01",
+    "section": "본문 P5",
+    "snippet": "레퍼런스/인스턴싱은 동일 설비 반복 배치 시 메모리 절감과 일괄 업데이트(시뮬레이션 담당)로 말합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-044",
+  "lessonIds": [
+   "L-D4-01"
+  ],
+  "prereq": [],
+  "concept": "전제와 남은 통합 작업(변환기, 검증 스크립트)",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "남은 통합 작업",
+    "status": "taught",
+    "lesson": "L-D4-01",
+    "section": "본문 P2",
+    "snippet": "과로 말합니다. ② 전제(툴 지원, 교육)와 남은 통합 작업을 함께 적습니다. ③ 효과는 증명된 사실이 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-045",
+  "lessonIds": [
+   "L-D4-02"
+  ],
+  "prereq": [],
+  "concept": "Hydra는 공통 연결 구조로 앱-렌더러 연결 작업을 줄임",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "공통 연결 구조",
+    "status": "taught",
+    "lesson": "L-D4-02",
+    "section": "본문 P4",
+    "snippet": " 끝없이 늘어납니다. Hydra는 그 사이에 공통 연결 구조를 두어 이 문제를 줄입니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-046",
+  "lessonIds": [
+   "L-D4-02"
+  ],
+  "prereq": [],
+  "concept": "렌더 델리게이트는 레이어에 오피니언을 쓰지 않음(한 방향)",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "렌더 델리게이트는 레이어에 오피니언을 쓰지 않습니다",
+    "status": "taught",
+    "lesson": "L-D4-02",
+    "section": "본문 P8",
+    "snippet": "서 동작하는 렌더 델리게이트 하나입니다. • 렌더 델리게이트는 레이어에 오피니언을 쓰지 않습니다. 렌더러 교체는 USD 데이터 변경이 아닙니",
+    "elsewhere": []
+   },
+   {
+    "needle": "한 방향",
+    "status": "taught",
+    "lesson": "L-D4-02",
+    "section": "본문 P6",
+    "snippet": "뮬레이션용 렌더러 등 ↓ [이미지] 화살표는 한 방향입니다. 렌더 델리게이트에서 스테이지 쪽으로 ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-047",
+  "lessonIds": [
+   "L-D4-03"
+  ],
+  "prereq": [],
+  "concept": "렌더링 계약 = 비교 가능한 이미지를 위한 합의된 조건 전체",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "Rendering contract",
+    "status": "taught",
+    "lesson": "L-D4-03",
+    "section": "용어",
+    "snippet": "뷰용 카메라·조명·선택 상태를 담은 레이어. Rendering contract 렌더링 계약 비교 가능한 이미지를 위해 합의",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-048",
+  "lessonIds": [
+   "L-D4-03"
+  ],
+  "prereq": [],
+  "concept": "씬 상태: 타임코드 포함",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "씬 상태 ?\\(배리언트 선택, 페이로드 로드 여부, 타임코드",
+    "status": "taught",
+    "lesson": "L-D4-03",
+    "section": "본문 P6",
+    "snippet": "3단계. 씬 상태 씬 상태(배리언트 선택, 페이로드 로드 여부, 타임코드, 세션 레이어 오버라이드)도 맞춰야 합니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-049",
+  "lessonIds": [
+   "L-D4-04"
+  ],
+  "prereq": [],
+  "concept": "데이터 방향: 가져오기/내보내기/왕복",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "가져오기\\(import\\)만",
+    "status": "taught",
+    "lesson": "L-D4-04",
+    "section": "본문 P4",
+    "snippet": "1단계. 데이터 방향 가져오기(import)만 되는가, 내보내기(export)도 되는가, ",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-050",
+  "lessonIds": [
+   "L-D4-04"
+  ],
+  "prereq": [],
+  "concept": "수용 계획 = 기능별 테스트와 통과 기준",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "Acceptance plan",
+    "status": "taught",
+    "lesson": "L-D4-04",
+    "section": "용어",
+    "snippet": "Acceptance plan 수용 계획 기능별 테스트와 통과 기준을 정의",
+    "elsewhere": []
+   },
+   {
+    "needle": "테스트 케이스",
+    "status": "taught",
+    "lesson": "L-D4-04",
+    "section": "본문 P2",
+    "snippet": " 번 열렸다는 것은 관찰 하나일 뿐, 항목별 테스트 케이스를 통과해야 호환성을 말할 수 있습니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-051",
+  "lessonIds": [
+   "L-D4-05"
+  ],
+  "prereq": [],
+  "concept": "상호운용성 = 필요한 데이터가 살아남는 것",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "필요한 데이터가 살아남는",
+    "status": "taught",
+    "lesson": "L-D4-05",
+    "section": "본문 P2",
+    "snippet": " 데이터의 완벽한 왕복이 아니라, 소비자마다 필요한 데이터가 살아남는 것입니다. ② 개념 데이터 매핑으로 원본 툴",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-052",
+  "lessonIds": [
+   "L-D4-06"
+  ],
+  "prereq": [],
+  "concept": "같은 에셋을 레퍼런스하는 프림에 instanceable = true",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "레퍼런스하는 프림에 instanceable = true",
+    "status": "taught",
+    "lesson": "L-D4-06",
+    "section": "본문 P2",
+    "snippet": "'로드된 것을 공유'합니다. ② 같은 에셋을 레퍼런스하는 프림에 instanceable = true를 지정해야 프로토타입을 공유합니다. ③ 인스",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-053",
+  "lessonIds": [
+   "L-D4-06"
+  ],
+  "prereq": [],
+  "concept": "인스턴스 프록시",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "인스턴스 프록시",
+    "status": "taught",
+    "lesson": "L-D4-06",
+    "section": "본문 P2",
+    "snippet": "타입을 공유합니다. ③ 인스턴스 아래 자식은 인스턴스 프록시라서 개별 편집할 수 없고 기본 Travers",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-054",
+  "lessonIds": [
+   "L-D4-07"
+  ],
+  "prereq": [],
+  "concept": "나중에 기준값을 바꾸는 것은 신뢰를 무너뜨림",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "나중에 기준값을 바꾸는",
+    "status": "taught",
+    "lesson": "L-D4-07",
+    "section": "본문 P8",
+    "snippet": " 숨기거나, 활동 수치로 성공을 주장하거나, 나중에 기준값을 바꾸는 것은 사례의 신뢰를 무너뜨립니다.",
+    "elsewhere": []
+   }
+  ]
+ },
+ {
+  "id": "QM-05-055",
+  "lessonIds": [
+   "L-D4-08"
+  ],
+  "prereq": [],
+  "concept": "USD는 Pixar에서 시작, 2016 오픈소스, AOUSD 2023",
+  "verdict": "충분",
+  "needles": [
+   {
+    "needle": "Pixar에서",
+    "status": "taught",
+    "lesson": "L-D4-08",
+    "section": "본문 P4",
+    "snippet": "1단계. USD의 출발 USD는 Pixar에서 영화 제작 파이프라인을 위해 개발되었고 20",
+    "elsewhere": []
+   },
+   {
+    "needle": "2016",
+    "status": "taught",
+    "lesson": "L-D4-08",
+    "section": "본문 P1",
+    "snippet": "이 레슨의 목표】 USD의 출발(Pixar, 2016년 오픈소스)과 AOUSD의 역할을 알고, '",
+    "elsewhere": []
+   }
+  ]
+ }
+]
